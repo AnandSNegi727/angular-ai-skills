@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AMOUNTISREQUIRED" xml:space="preserve">
+    <value>Amount is required - Line</value>
+  </data>
+  <data name="AUTHENTICATE" xml:space="preserve">
+    <value>Authenticate</value>
+  </data>
+  <data name="AWARDTYPEREQUIRED" xml:space="preserve">
+    <value>Award Type is required</value>
+  </data>
+  <data name="AWARDULOADFAILED" xml:space="preserve">
+    <value>Award Upload Failed.</value>
+  </data>
+  <data name="BATCHID" xml:space="preserve">
+    <value>Batch ID</value>
+  </data>
+  <data name="BLACKOUTNAMEREQUIRED" xml:space="preserve">
+    <value>Black Out Name required</value>
+  </data>
+  <data name="BOENDDATETIMEREQ" xml:space="preserve">
+    <value>Black Out End Date &amp; Time is required</value>
+  </data>
+  <data name="BOSTARTDATETIMEREQ" xml:space="preserve">
+    <value>Black Out Start Date &amp; Time is required</value>
+  </data>
+  <data name="BROWSETOBULKUPDATEFILE" xml:space="preserve">
+    <value>Browse To Bulk Update File</value>
+  </data>
+  <data name="BUCKETADJUSTMENTUPLOADFAILED" xml:space="preserve">
+    <value>Bucket Adjustment upload failed.</value>
+  </data>
+  <data name="BUCKETAWARDTYPENAMEREQ" xml:space="preserve">
+    <value>Bucket Award Type Name is required</value>
+  </data>
+  <data name="BUCKETREQUIRED" xml:space="preserve">
+    <value>Bucket required</value>
+  </data>
+  <data name="BUCKETVIEWISREQUIRED" xml:space="preserve">
+    <value>BucketView is required - Line</value>
+  </data>
+  <data name="BULKUPDATEFINISHED" xml:space="preserve">
+    <value>Bulk update finished.</value>
+  </data>
+  <data name="CANNOTFINDGIVENCSVFILE" xml:space="preserve">
+    <value>Cannot find given CSV/XLSX file.</value>
+  </data>
+  <data name="CORPPROPISREQUIRED" xml:space="preserve">
+    <value>CorpProp is required - Line</value>
+  </data>
+  <data name="DASHLINE" xml:space="preserve">
+    <value>- Line</value>
+  </data>
+  <data name="DOMAIN" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="DONE" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="DOWNLOADSAMPLE" xml:space="preserve">
+    <value>Download Sample</value>
+  </data>
+  <data name="DUPLICATEAWARD" xml:space="preserve">
+    <value>Duplicate Award Found</value>
+  </data>
+  <data name="ENDDATETIMEISREQUIRED" xml:space="preserve">
+    <value>End Date Time is required - Line</value>
+  </data>
+  <data name="ENDTIMEREQ" xml:space="preserve">
+    <value>End Time is required</value>
+  </data>
+  <data name="ENTERPASSWORD" xml:space="preserve">
+    <value>Enter Password</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ERRORINSERTINGPLAYERAWARD" xml:space="preserve">
+    <value>Error Inserting/Updating Player Award</value>
+  </data>
+  <data name="ERRORINSERTINGTIER" xml:space="preserve">
+    <value>Error Inserting Tier</value>
+  </data>
+  <data name="ERRORPROPERTY" xml:space="preserve">
+    <value>Error in Property Update</value>
+  </data>
+  <data name="FAILED" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="FAILTOGETUSERDETAILS" xml:space="preserve">
+    <value>Fail to get user login details.</value>
+  </data>
+  <data name="FAILTOLOGIN" xml:space="preserve">
+    <value>Fail to login.</value>
+  </data>
+  <data name="FILENOTAVAILABLEFORDOWNLOAD" xml:space="preserve">
+    <value>File not available for download</value>
+  </data>
+  <data name="FRIDAY" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="GENERICERROR" xml:space="preserve">
+    <value>Error while processing the request. Check logs for more detail.</value>
+  </data>
+  <data name="IMAGEBEGINBULKUPDATE" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/buttonBeginBulkUpdate.png</value>
+  </data>
+  <data name="IMAGEBEGINBULKUPDATEINACTIVE" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/buttonBeginBulkUpdateInactive.png</value>
+  </data>
+  <data name="IMAGEBUTTONSIGNIN" xml:space="preserve">
+    <value>/BulkUpdateUtility/Images/buttonSignIn.png</value>
+  </data>
+  <data name="IMAGEREPROCESS" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/buttonReprocess.png</value>
+  </data>
+  <data name="IMAGERETRANSMMIT" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/buttonRetransmit.png</value>
+  </data>
+  <data name="IMAGEROLLBAKCRED" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/rollback_red.png</value>
+  </data>
+  <data name="IMG1" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img1.png</value>
+  </data>
+  <data name="IMG2" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img2.png</value>
+  </data>
+  <data name="IMG3" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img3.png</value>
+  </data>
+  <data name="IMG4" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img4.png</value>
+  </data>
+  <data name="IMG5" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img5.png</value>
+  </data>
+  <data name="IMG6" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img6.png</value>
+  </data>
+  <data name="IMG7" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img7.png</value>
+  </data>
+  <data name="IMG8" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/img8.png</value>
+  </data>
+  <data name="INTIALRECORDS" xml:space="preserve">
+    <value>1000 / 1000</value>
+  </data>
+  <data name="INVALID" xml:space="preserve">
+    <value>Invalid</value>
+  </data>
+  <data name="INVALIDADJUSTMENTAMOUNT" xml:space="preserve">
+    <value>Invalid adjustment amount.</value>
+  </data>
+  <data name="INVALIDADJUSTMENTDATE" xml:space="preserve">
+    <value>Invalid Adjustment Date. Adjustment Date Should Be Today or Past Date.</value>
+  </data>
+  <data name="INVALIDBOENDDATETIME" xml:space="preserve">
+    <value>Invalid Blackout End Date &amp; Time</value>
+  </data>
+  <data name="INVALIDBOSTARTDATETIME" xml:space="preserve">
+    <value>Invalid Blackout Start Date &amp; Time</value>
+  </data>
+  <data name="INVALIDENDDATE" xml:space="preserve">
+    <value>Invalid  End Date  - Line</value>
+  </data>
+  <data name="INVALIDEXPIRATIONDATE" xml:space="preserve">
+    <value>Invalid Expiration Date for freeplay bucket. Expiration Date Should Be Today or Future Date.</value>
+  </data>
+  <data name="INVALIDLOGINTRYAGAIN" xml:space="preserve">
+    <value>Invalid login. Please try again.</value>
+  </data>
+  <data name="INVALIDPASSWORD" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="INVALIDSTARTDATE" xml:space="preserve">
+    <value>Invalid  Start Date  - Line</value>
+  </data>
+  <data name="INVALIDUNIVERSALPLAYERID" xml:space="preserve">
+    <value>Invalid Universal ID</value>
+  </data>
+  <data name="LOYALTYUPDATE" xml:space="preserve">
+    <value>Loyalty Update</value>
+  </data>
+  <data name="LOYALTYUPDATEERROR" xml:space="preserve">
+    <value>Error in Loyalty update</value>
+  </data>
+  <data name="MONDAY" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="MUSTSPECIFYCSVFILEUPLOAD" xml:space="preserve">
+    <value>Must specify CSV/XLSX file for upload.</value>
+  </data>
+  <data name="NAMEISREQUIRED" xml:space="preserve">
+    <value>Name is required - Line</value>
+  </data>
+  <data name="NEWBULKUPDATE" xml:space="preserve">
+    <value>NEW BULK UPDATE</value>
+  </data>
+  <data name="NOPERMISSIONPRIVATEAWARD" xml:space="preserve">
+    <value>User does not have the permission to upload Private Awards.</value>
+  </data>
+  <data name="OASISLOYALTYMASSIMPORTER" xml:space="preserve">
+    <value>OASIS LOYALTY Mass Importer</value>
+  </data>
+  <data name="OPEN" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="OPENBULKUPDATECSVFILE" xml:space="preserve">
+    <value>Open Bulk Update CSV/XLSX File</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PASSWORDREQUIRED" xml:space="preserve">
+    <value>Password Required</value>
+  </data>
+  <data name="PLAYERAWARDUPLOADFAILED" xml:space="preserve">
+    <value>Player Award Upload Failed</value>
+  </data>
+  <data name="PLAYERCOMPUPLOADFAILED" xml:space="preserve">
+    <value>Player Comp Upload failed.</value>
+  </data>
+  <data name="PLAYERTIERUPLOADFAILED" xml:space="preserve">
+    <value>Player Tier Upload Failed.</value>
+  </data>
+  <data name="PLEASESELECTANOTHERFILEUSEDPREVIOUSLY" xml:space="preserve">
+    <value>Please select another file, {0} has been used previously</value>
+  </data>
+  <data name="PLEASESELECTUPDATETYPEBEFOREDOWNLOADING" xml:space="preserve">
+    <value>Please select Update type before downloading.</value>
+  </data>
+  <data name="PREVIOUSBULKUPDATE" xml:space="preserve">
+    <value>PREVIOUS BULK UPDATE</value>
+  </data>
+  <data name="PROCESSED" xml:space="preserve">
+    <value>Processed</value>
+  </data>
+  <data name="RECORDSPROCESSED" xml:space="preserve">
+    <value>Record Processed</value>
+  </data>
+  <data name="RECORDSUPLOADED" xml:space="preserve">
+    <value>Records Uploaded</value>
+  </data>
+  <data name="RECORDSVALIDATED" xml:space="preserve">
+    <value>Records Validated</value>
+  </data>
+  <data name="REMEMBERMYDOMAIN" xml:space="preserve">
+    <value>Remember my Domain</value>
+  </data>
+  <data name="REMEMBERMYUSERID" xml:space="preserve">
+    <value>Remember my User ID</value>
+  </data>
+  <data name="REQUESTEDTRANSACTIONCANNOTBEROLLBACK" xml:space="preserve">
+    <value>Requested transaction can not be rolled back.</value>
+  </data>
+  <data name="REQUESTEDTRANSACTIONROLLBACKSUCCESSFULLY" xml:space="preserve">
+    <value>Requested transaction Rollback successfully</value>
+  </data>
+  <data name="SATURDAY" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="SCHEDULETYPEREQ" xml:space="preserve">
+    <value>Schedule Type is required</value>
+  </data>
+  <data name="SELECTABULKUPDATE" xml:space="preserve">
+    <value>SELECT A BULK UPDATE</value>
+  </data>
+  <data name="SELECTUPDATETYPE" xml:space="preserve">
+    <value>Select Update Type</value>
+  </data>
+  <data name="STARTDATETIMEISREQUIRED" xml:space="preserve">
+    <value>Start Date Time is required - Line</value>
+  </data>
+  <data name="SUCCESS" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="SUNDAY" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="THURSDAY" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="TRACKPROGRESS" xml:space="preserve">
+    <value>TRACK PROGRESS</value>
+  </data>
+  <data name="TRANSMITTED" xml:space="preserve">
+    <value>Transmitted</value>
+  </data>
+  <data name="TUESDAY" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="UNIVERSALIDREQUIRED" xml:space="preserve">
+    <value>Universal ID required</value>
+  </data>
+  <data name="UPDATEPLAYERDATAINCMS" xml:space="preserve">
+    <value>UPDATE PLAYER DATA IN CMS</value>
+  </data>
+  <data name="UPDATEPLAYERDATAINOASISLOYALTY" xml:space="preserve">
+    <value>UPDATE PLAYER DATA IN OASIS LOYALTY</value>
+  </data>
+  <data name="UPDATETYPENOTFOUND" xml:space="preserve">
+    <value>Update Type Not Found. Can't Proceed.</value>
+  </data>
+  <data name="UPDATETYPENOTSELECTED" xml:space="preserve">
+    <value>Update Type Not Selected</value>
+  </data>
+  <data name="UPLOADTOOASISLOYALTY" xml:space="preserve">
+    <value>UPLOAD TO OASIS LOYALTY</value>
+  </data>
+  <data name="USERID" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="WEDNESDAY" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+</root>

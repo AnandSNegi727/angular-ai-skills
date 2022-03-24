@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="HA.HALo.Lounge.Client.CtrlDialogBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1024">
+    <Grid>
+        <Image Grid.Row="0" Grid.Column="0" Source="pack://siteoforigin:,,,/Assets/lightBox.png" Width="1024" Height="768"></Image>
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="415" Height="332">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="68" />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Image Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Source="pack://siteoforigin:,,,/Assets/dialogBox.png" Width="415" Height="332" VerticalAlignment="Center" HorizontalAlignment="Center"></Image>
+            <Button Grid.Row="0" Grid.Column="0" Height="40" Width="40" Margin="0,0,12,0" HorizontalAlignment="Right" Style="{StaticResource stlBtnX}" Background="Transparent" VerticalAlignment="Center" Name="Close" Click="Close_Click" GotTouchCapture="Close_GotTouchCapture" ClickMode="Release"></Button>
+            <TextBlock Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Name="TxtMessage" Width="300" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" FontSize="30" FontWeight="Bold" Margin="40"></TextBlock>
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Name="StkOverride" Visibility="Collapsed"  >
+                <Button Margin="20" Name="Override" Style="{StaticResource stlBtnOverride}" Background="Transparent" Click="Override_Click"></Button>
+            </StackPanel>
+        </Grid>
+        
+        
+        
+    </Grid>
+</UserControl>

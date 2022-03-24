@@ -1,0 +1,164 @@
+.ig_Office2010BlueControl
+{
+	background-color:White;
+	font-size:xx-small;
+	font-family: verdana;
+	color:Black;
+}
+
+
+.ig_Office2010BlueItem
+{
+	background-color:White;
+	font-size:10px;
+	font-family: verdana;
+	/*padding-left:15px;*/
+}
+
+
+.ig_Office2010BlueButton
+{
+	cursor:hand;
+}
+
+
+.ig_Office2010BlueButtonHover
+{
+}
+
+
+.ig_Office2010BlueButtonPressed
+{
+}
+
+
+.ig_Office2010BlueButtonDisabled
+{
+}
+
+
+.ig_Office2010BlueHover
+{
+}
+
+
+.ig_Office2010BlueSelected
+{
+}
+
+
+.ig_Office2010BlueDisabled
+{
+}
+
+
+.ig_Office2010BlueHeader
+{
+}
+
+
+.ig_Office2010BlueFooter
+{
+}
+
+
+.ig_Office2010BlueEditWithButtons
+{
+}
+
+
+.ig_Office2010BlueEdit
+{
+}
+
+
+.ig_Office2010BlueEditInContainer
+{
+}
+
+
+.ig_Office2010BlueAlt
+{
+	border-top:solid 1px white;
+	border-right:solid 0px white;
+	border-bottom:solid 1px white;
+	border-left:solid 0px #FFFFFF;
+	
+}
+
+
+.ig_Office2010BlueDropDown
+{
+}
+
+
+.ig_Office2010BlueEditSelected
+{
+}
+
+.ig_Office2010BlueAjaxIndicatorBlock
+{
+	background-color:#909090;
+	filter: alpha(opacity : 30);
+	opacity: 0.3;
+}
+
+
+.ig_Office2010BlueAjaxIndicator
+{
+}
+
+.ms-WPBody .ig_Office2010BlueControl TD
+{
+	border-bottom:none;
+	background-color:transparent;
+	font-size:xx-small;
+}
+.ms-WPBody .ig_Office2010BlueControl TD
+{
+	background-color:inherit;
+	font:inherit;
+}
+.ms-WPBody .ig_Office2010BlueControl TABLE
+{
+	font-size:xx-small;
+	border-collapse:separate;
+}
+.ms-WPBody .ig_Office2010BlueControl TABLE
+{
+	font:inherit;
+}
+.ms-WPBody .igdw_Windows7Control TD
+{
+	background-color:white;
+}
+.ms-WPBody .igmc_Windows7Control TD
+{
+	border:none;
+	background-color:transparent;
+	font-size:xx-small;
+}
+.ms-WPBody .igmc_Windows7Control TD
+{
+	border:inherit;
+	background-color:inherit;
+	font:inherit;
+}
+.ms-WPBody .igmc_Windows7Control TABLE
+{
+	font-size:xx-small;
+}
+.ms-WPBody .igmc_Windows7Control TABLE
+{
+	font:inherit;
+}
+.ms-WPBody .igte_Windows7EditWithButtons TD
+{
+	border-bottom:none;
+	background-color:transparent;
+	font-size:1px;
+}
+.ms-WPBody .igte_Windows7EditWithButtons TABLE
+{
+	font-size:1px;
+}

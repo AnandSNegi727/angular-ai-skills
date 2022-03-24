@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.PhoneUpdate" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.PhoneUpdate" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="" namespace="http://schemas.boydgaming.com/spyder/halo/2012/12" />
+  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Data.Halo.Phone" />
+  <xs:complexType name="PhoneUpdateNotification">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.boydgaming.com/spyder/halo/2012/12" base="q1:SpyderHaloBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Audit" nillable="true" type="q1:AuditData" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Data.Halo.Phone" minOccurs="0" name="Phone" nillable="true" type="q2:PhoneUpdateData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PhoneUpdateNotification" nillable="true" type="tns:PhoneUpdateNotification" />
+  <xs:complexType name="PhoneUpdateReturn">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.boydgaming.com/spyder/halo/2012/12" base="q3:SpyderHaloBase">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Data.Halo.Phone" minOccurs="0" name="PhoneUpdate" nillable="true" type="q4:PhoneUpdateData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PhoneUpdateReturn" nillable="true" type="tns:PhoneUpdateReturn" />
+</xs:schema>

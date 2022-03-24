@@ -1,0 +1,28 @@
+﻿using HA.HALo.WebApp.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace BUSINESS.Interfaces
+{
+    /// <summary>
+    /// Interface IPlayerManager
+    /// </summary>
+    public interface IPlayerManager
+    {
+        /// <summary>
+        /// Gets the player corporate reward information.
+        /// </summary>
+        /// <param name="fileData">The file data.</param>
+        /// <param name="failedToUploadIDs">The failed to upload i ds.</param>
+        /// <returns>CorporateRewardInfo.</returns>
+        CorporateRewardInfo GetPlayerCorporateRewardInfo(List<string> fileData, List<PlayerInfo> failedToUploadIDs, long propertyId, bool dapOverride);
+
+        /// <summary>
+        /// Adds the remove deaceased flag.
+        /// </summary>
+        /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
+        void AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
+    }
+}

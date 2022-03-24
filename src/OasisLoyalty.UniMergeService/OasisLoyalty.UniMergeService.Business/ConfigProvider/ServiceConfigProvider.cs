@@ -1,0 +1,63 @@
+﻿using HA.Common.Shared.Interfaces;
+using HA.Common.Shared.Entities;
+using System;
+using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using HA.Common.Container;
+
+namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
+{
+    /// <summary>
+    /// Service Config Provider.
+    /// </summary>
+    /// <seealso cref="HA.Common.Shared.Interfaces.IServiceConfigProvider" />
+    public class ServiceConfigProvider : IServiceConfigProvider
+    {
+        #region Private variables
+        private IUniMergeServiceDAL _uniMergeServiceDal = null;
+        private ILogger _logger = null;
+		#endregion
+
+		#region Constructor
+		/// <summary>
+		/// Initializes a new instance of the <see cref="ServiceConfigProvider"/> class.
+		/// </summary>
+		public ServiceConfigProvider()
+		{
+			_uniMergeServiceDal = Unity.Resolve<IUniMergeServiceDAL>();
+			_logger = Unity.Resolve<ILogger>();
+		}
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ServiceConfigProvider"/> class.
+        /// </summary>
+        /// <param name="uniMergeServiceDal">The uni merge service dal.</param>
+        /// <param name="logger">The logger.</param>
+        public ServiceConfigProvider(IUniMergeServiceDAL uniMergeServiceDal, ILogger logger)
+        {
+            _uniMergeServiceDal = uniMergeServiceDal;
+            _logger = logger;
+        }
+        #endregion
+
+        #region Methods
+        /// <summary>
+        /// Gets the service configuration.
+        /// </summary>
+        /// <param name="serviceName">Name of the service.</param>
+        /// <returns></returns>
+        public ServiceConfig GetServiceConfig(string serviceName)
+        {
+            ServiceConfig serviceConfig = new ServiceConfig();
+            try
+            {
+                serviceConfig = _uniMergeServiceDal.GetServiceConfigValues(serviceName);
+            }
+            catch(Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            return serviceConfig;
+        }
+        #endregion
+    }
+}

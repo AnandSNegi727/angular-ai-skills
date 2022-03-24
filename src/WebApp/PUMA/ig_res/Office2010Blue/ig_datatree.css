@@ -1,0 +1,233 @@
+.igdt_Office2010BlueControl
+{
+	background-color:Transparent;
+	font-size:xx-small;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border:solid 1px Transparent;
+	color:Black;
+}
+
+
+.igdt_Office2010BlueControlActive
+{
+}
+
+
+.igdt_Office2010BlueControlDisabled
+{
+}
+
+
+.igdt_Office2010BlueDataLoadingContainer
+{
+}
+
+
+.igdt_Office2010BlueDataLoadingMessage
+{
+}
+
+
+/* //////////////////// GROUP STYLES //////////////////// */
+.igdt_Office2010BlueNodeGroup
+{
+	margin-left:0px;
+	padding-left:0px;
+	list-style: none;
+	
+}
+
+
+.igdt_Office2010BlueNodeHolder
+{
+	white-space: nowrap;
+	display: block;
+	float: left;
+	width: 99%;
+}
+
+
+.igdt_Office2010BlueNodeImage
+{
+	margin-top:2px;
+	margin-right:5px;
+	float: left;
+	vertical-align:middle;
+}
+
+
+.igdt_Office2010BlueNode
+{
+	line-height: 20px;
+	display: block;
+	cursor:pointer;
+	color:#1F3976;
+	text-decoration:none;
+}
+
+
+.igdt_Office2010BlueNodeRoot
+{
+	font-weight:bold;
+	color:#21272D;
+	vertical-align:middle;
+}
+
+
+.igdt_Office2010BlueNodeParent
+{
+}
+
+
+.igdt_Office2010BlueNodeSelected
+{
+	background-color:#A9C1DE;
+	display: block;
+}
+
+
+.igdt_Office2010BlueNodeActive
+{
+	background-color:#A9C1DE;
+	display: block;
+	line-height: 20px;
+}
+
+
+.igdt_Office2010BlueNodeHover
+{
+	background-color:#A7CDF0;
+	display: block;
+}
+
+
+.igdt_Office2010BlueNodeDisabled
+{
+	color:Gray;
+}
+
+
+.igdt_Office2010BlueInternalNodeEditor
+{
+	border:solid 1px #CCCCCC;
+	padding-left:2px;
+}
+
+
+.igdt_Office2010BlueNodeHolder img
+{
+	padding:0px;
+	white-space: nowrap;
+	float: left;
+}
+
+
+.igdt_Office2010BlueNodeHolderHover
+{
+}
+
+/* //////////////////// GROUP STYLES //////////////////// */
+
+/****************************************************/
+/* Added for WebDataTree Drag And Drop funtionality */
+/****************************************************/
+
+
+/*CSS class that will define the style applied before or after some node. 
+If the space between the nodes is accepted as potential drop target this class will define 
+some separator/dashed line that will show where the new node will be placed*/
+/*The DropIndicator purpose is to guide the user where the node will be inserted 
+when they drop it*/
+.igdt_Office2010BlueDropIndicator
+{
+    border      : 1px solid #767676;
+    padding     : 1px 8px 3px 4px;
+    background  : #e4e5f0 url(./images/igdt_DropIndicatorBg.jpg) repeat-x scroll 0 0 ;
+    
+    color       : #4C4C4C;
+    cursor      : default;
+    font-family : Segoe UI,Arial,Verdana,Helvetica,sans-serif;
+    font-size   : 12px;
+
+    height:20px;
+}
+
+.igdt_Office2010BlueDropIndicator img
+{
+    position:relative;
+    top:3px;
+    margin-right:5px;
+    width:16px;
+    height:16px;
+}
+.igdt_Office2010BlueDropIndicator span
+{
+    position:relative;
+    top:-1px;
+}
+
+/*CSS class that will be applied just before the Dropping event is fired on a node if it is a possible drop target. 
+For example when you drag over concrete node its color will change to alert the user he will drop inside the highlighted node.*/
+.igdt_Office2010BlueDropTarget
+{
+    background-color:#CFE4FE;
+	background-repeat:repeat-x;
+	background-position:notset notset ;
+	background-image: url('images/igdt_bgdt_selected.gif');
+	border-top:solid 1px #cedef1;
+	border-bottom:solid 1px #cedef1;
+	line-height:18px;
+}
+
+/*Applied on the cloned node that is being dragged*/
+.igdt_Office2010BlueDragMarkup
+{
+    cursor: move;
+
+    font-family:Verdana,Arial,Helvetica,sans-serif;
+    font-size:xx-small;
+	padding:0;
+	
+	background-color:#CFE4FE;
+	background-repeat:repeat-x;
+	background-position:notset notset ;
+	background-image: url('images/igdt_dragMarkupBg.gif');
+	border-top:solid 1px #84ACDD;
+	border-bottom:solid 1px #84ACDD;
+	display: block;
+
+	width:150px;
+	height:20px;
+}
+    .igdt_Office2010BlueDragMarkup *{margin:0; padding:0;border:none}
+    
+    .igdt_Office2010BlueDragMarkup a	
+    {
+	    vertical-align:middle;
+	    height:20px;
+    }
+
+/* Applied to the line shown, when inserting between two nodes.*/
+.igdt_Office2010BlueDropInsertLine
+{
+  border: 2px dotted #84acdd;
+}
+
+.igdt_Office2010BlueNodeGroupDragDrop {
+	list-style :none;	
+	margin-left: 0px;
+	padding-left: 0px;
+	padding-bottom: 2px;
+	padding-top: 2px;
+}
+
+.igdt_Office2010BlueNodeHolderDragDrop {
+	white-space:nowrap;
+}
+
+.igdt_Office2010BlueNodeHolderDragDrop img {
+    vertical-align:middle;
+    float:left;
+    padding:0;
+    white-space:nowrap;
+    }

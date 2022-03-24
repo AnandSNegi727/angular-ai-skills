@@ -1,0 +1,520 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4623A3E9-DE97-4450-84FE-B595BDC8F9C9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HALo.SideCar.Client.AutoUpdater</RootNamespace>
+    <AssemblyName>HALo.SideCar.Client.AutoUpdater</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Common\External\SharpZip\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="BaseClasses\ConfigFileManager.cs" />
+    <Compile Include="Service References\SideCarService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Services\DialogArgs.cs" />
+    <Compile Include="Services\DialogService.cs" />
+    <Compile Include="ViewModels\ErrorWindowViewModel.cs" />
+    <Compile Include="ViewModels\MainWindowViewModel.cs" />
+    <Compile Include="Views\ErrorWindow.xaml.cs">
+      <DependentUpon>ErrorWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ZipHelper\ZipFile.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BaseClasses\RelayCommand.cs" />
+    <Compile Include="BaseClasses\ViewModelBase.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Views\ErrorWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AccountDetailsInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AddressType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ADGroupDepartmentXref.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ADGroupFunctions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AppMessages.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AssignedOffer.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ATIScreenDef.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAward.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAwardBalance.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAwardDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketDisplayName.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarning.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRating.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingSlotDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingTableDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCompEarnings.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCompTransactions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCreditEarningInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCreditSpentHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Comment.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CommentPriority.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CommentType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompdetailsInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompItemInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointEarningRating.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingSlotDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingTableDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactInformatio.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactSMS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactSocial.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CountryCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DAPPlayerPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DiscretionaryComps.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DomainInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EmailType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EnrollmentException.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EnrollmentTypeCriteria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ExecHostInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.FlagType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GetCurrentVersionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointEarningRating.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingSlotDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingTableDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.HurdleType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.IdentificationTypeField.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.IncompleteProfileFlags.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Interest.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.LinkTypeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.LockTypeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Offer.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OfferReasonCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OfferRestrictions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OtherCriteria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OutletInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OveflowEarning.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OveflowEarningsDet.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OverrideTypeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PageInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PendingEarning.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PhoneType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerAddress.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerEmail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerEnrollmentInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerHost.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerHostDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerIdentification.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerInfoSyncData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerOfferData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerOptin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerPhone.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerPromotion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerSearch.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerSurvivorInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PreferenceCategory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PreferenceProperty.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEvent.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventEntriesDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventPrize.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventPrizeCriteria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.propertyIdDet.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PropertyInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PushEnrollmentData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ReasonCodeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.RedeemRoomRates.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.RunningBalance.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SetClientVersionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SmsType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SocialType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StateDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusHistoryInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusPoint.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TheoreticalEarnings.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TierInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TierPointEarningRating.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TransactionLimitValidate.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TypeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.UC_X_BucketType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SideCarService\HALoSideCarService.wsdl" />
+    <None Include="Service References\SideCarService\SideCarService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SideCarService\SideCarService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="System.Data.DataSet.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Error.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Error.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\SideCarService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SideCarService\SideCarService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SideCarService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SideCarService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SideCarService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

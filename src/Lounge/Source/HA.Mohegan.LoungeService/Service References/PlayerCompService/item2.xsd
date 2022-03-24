@@ -1,0 +1,1758 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.gamingstandards.com/s2s/schemas/v1.2.6/pli" elementFormDefault="qualified" targetNamespace="http://www.gamingstandards.com/s2s/schemas/v1.2.6/pli" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd3" namespace="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" />
+  <xs:import schemaLocation="http://localhost:53655/playerCompService/v1.1.0/?xsd=xsd5" namespace="http://www.gamingstandards.com/s2s/schemas/v1.2.6/Ext1" />
+  <xs:complexType name="c_validatePlayerAck">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q1:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="pinValidationId" type="xs:hexBinary" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerPins">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q2:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPinAck">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q3:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_deletePlayerPin">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q4:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPinAction">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q5:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="transAction" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerProgram">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q6="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q6:c_baseExtension">
+        <xs:attribute form="qualified" name="playerProgramId" type="xs:string" />
+        <xs:attribute form="qualified" name="programId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="programName" type="xs:string" />
+        <xs:attribute form="qualified" name="programType" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="programNotify" type="xs:boolean" />
+        <xs:attribute form="qualified" name="programState" type="xs:string" />
+        <xs:attribute form="qualified" name="startDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute form="qualified" name="endDateTime" type="xs:dateTime" />
+        <xs:attribute default="true" form="qualified" name="playerProgramActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerCardPinInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q7:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_requiredIdReader">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q8="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q8:c_baseExtension">
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerProfile">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q9="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q9:c_baseExtension">
+        <xs:attribute default="" form="qualified" name="title" type="xs:string" />
+        <xs:attribute form="qualified" name="firstName" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="middleName" type="xs:string" />
+        <xs:attribute form="qualified" name="lastName1" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="lastName2" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="generation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="suffix" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="preferredName" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="maidenName" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="fullName" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="playerRank" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="rankName" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="playerVIP" type="xs:boolean" />
+        <xs:attribute form="qualified" name="birthDate" type="xs:date" />
+        <xs:attribute default="S2S_unknown" form="qualified" name="maritalState" type="xs:string" />
+        <xs:attribute form="qualified" name="anniversaryDate" type="xs:date" />
+        <xs:attribute default="S2S_unknown" form="qualified" name="genderType" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="playerHeight" type="xs:long" />
+        <xs:attribute default="" form="qualified" name="heightUom" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="playerWeight" type="xs:long" />
+        <xs:attribute default="" form="qualified" name="weightUom" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="hairColor" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="eyeColor" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="skinColor" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="localeCode" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="geographicId" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="playerPrivacy" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="pinProtected" type="xs:boolean" />
+        <xs:attribute form="qualified" name="playerProperty" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="junketRepId" type="xs:string" />
+        <xs:attribute form="qualified" name="registeredDateTime" type="xs:dateTime" />
+        <xs:attribute default="" form="qualified" name="registeredProperty" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="registeredEmployee" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="ctrComplete" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="marketingMessages" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="gamePlayProtected" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="playerActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerAddress">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q10="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q10:c_baseExtension">
+        <xs:attribute form="qualified" name="addressId" type="xs:string" />
+        <xs:attribute form="qualified" name="addressType" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressCareOf" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressLine1" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressLine2" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressLine3" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressLine4" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressSuburb" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="addressCity" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="stateProvCode" type="xs:string" />
+        <xs:attribute form="qualified" name="countryCode" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="postCode" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="postCodeExt" type="xs:string" />
+        <xs:attribute default="S2S_incomplete" form="qualified" name="addressState" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="legalAddress" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="primaryAddress" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="mailToAddress" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="excludeAddress" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="returnedMail" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="plainWrapper" type="xs:boolean" />
+        <xs:attribute default="" form="qualified" name="addressComment" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="addressActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPhone">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q11="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q11:c_baseExtension">
+        <xs:attribute form="qualified" name="phoneId" type="xs:string" />
+        <xs:attribute form="qualified" name="phoneType" type="xs:string" />
+        <xs:attribute form="qualified" name="phoneCountry" type="xs:string" />
+        <xs:attribute form="qualified" name="phoneAreaCode" type="xs:string" />
+        <xs:attribute form="qualified" name="phoneNumber" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="phoneExt" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="primaryPhone" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="callToPhone" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="excludePhone" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="phoneDisconnected" type="xs:boolean" />
+        <xs:attribute default="" form="qualified" name="phoneComment" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="phoneActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerEmail">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q12="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q12:c_baseExtension">
+        <xs:attribute form="qualified" name="emailId" type="xs:string" />
+        <xs:attribute form="qualified" name="emailType" type="xs:string" />
+        <xs:attribute form="qualified" name="emailAddress" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="primaryEmail" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="sendToEmail" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="excludeEmail" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="emailUndeliverable" type="xs:boolean" />
+        <xs:attribute default="" form="qualified" name="emailComment" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="emailActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerIdent">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q13="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q13:c_baseExtension">
+        <xs:attribute form="qualified" name="identId" type="xs:string" />
+        <xs:attribute form="qualified" name="identType" type="xs:string" />
+        <xs:attribute form="qualified" name="countryCode" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="stateProvCode" type="xs:string" />
+        <xs:attribute form="qualified" name="identNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="identExpiry" type="xs:date" />
+        <xs:attribute default="false" form="qualified" name="identVerified" type="xs:boolean" />
+        <xs:attribute form="qualified" name="verifiedDateTime" type="xs:dateTime" />
+        <xs:attribute default="" form="qualified" name="verifiedStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="verifiedEmployee" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="identActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerComment">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q14="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q14:c_baseExtension">
+        <xs:attribute form="qualified" name="commentId" type="xs:string" />
+        <xs:attribute form="qualified" name="recordedDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="recordedStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="recordedEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="commentSource" type="xs:string" />
+        <xs:attribute form="qualified" name="commentText" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="commentPriority" type="xs:int" />
+        <xs:attribute default="false" form="qualified" name="commentMandatory" type="xs:boolean" />
+        <xs:attribute form="qualified" name="commentExpiry" type="xs:date" />
+        <xs:attribute default="true" form="qualified" name="commentActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerStop">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q15="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q15:c_baseExtension">
+        <xs:attribute form="qualified" name="stopType" type="xs:string" />
+        <xs:attribute default="S2S_warning" form="qualified" name="stopAction" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="stopActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerTag">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q16="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q16:c_baseExtension">
+        <xs:attribute form="qualified" name="tagId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="tagName" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="playerTagActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerAttribute">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q17="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q17:c_baseExtension">
+        <xs:attribute form="qualified" name="attributeId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="attributeName" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="playerAttributeValue" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="playerAttributeActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerRelation">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q18="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q18:c_baseExtension">
+        <xs:attribute form="qualified" name="employeeId" type="xs:string" />
+        <xs:attribute form="qualified" name="relationType" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="relationActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerLink">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q19="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q19:c_baseExtension">
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="linkType" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="linkActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerClub">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q20="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q20:c_baseExtension">
+        <xs:attribute form="qualified" name="clubId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="clubName" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="clubNotify" type="xs:boolean" />
+        <xs:attribute form="qualified" name="playerClubEffDate" type="xs:date" use="required" />
+        <xs:attribute form="qualified" name="playerClubExpDate" type="xs:date" use="required" />
+        <xs:attribute default="true" form="qualified" name="playerClubActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerGroup">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q21="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q21:c_baseExtension">
+        <xs:attribute form="qualified" name="groupId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="groupName" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="groupNotify" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="playerGroupActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerPinInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q22="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q22:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q23="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q23:c_baseExtension">
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+        <xs:attribute default="S2S_unknown" form="qualified" name="idEncoding" type="xs:string" />
+        <xs:attribute form="qualified" name="idCreatedDateTime" type="xs:dateTime" />
+        <xs:attribute default="" form="qualified" name="idCreatedStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="idCreatedEmployee" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="pinProtected" type="xs:boolean" />
+        <xs:attribute form="qualified" name="idExpiry" type="xs:date" />
+        <xs:attribute default="false" form="qualified" name="idLost" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="idActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerKeyPair">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q24="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q24:c_baseExtension">
+        <xs:attribute form="qualified" name="keyPairId" type="xs:long" use="required" />
+        <xs:attribute form="qualified" name="securityType" type="xs:string" />
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="keyValue" type="xs:hexBinary" />
+        <xs:attribute form="qualified" name="keyPairExpiry" type="xs:dateTime" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPin">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q25="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q25:c_baseExtension">
+        <xs:attribute form="qualified" name="keyPairId" type="xs:long" use="required" />
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="pinNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="securityInfo" type="xs:hexBinary" />
+        <xs:attribute default="true" form="qualified" name="pinActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerAccount">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q26="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q26:c_baseExtension">
+        <xs:attribute form="qualified" name="accountId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="accountName" type="xs:string" />
+        <xs:attribute form="qualified" name="accountType" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="pinProtected" type="xs:boolean" />
+        <xs:attribute form="qualified" name="currencyCode" type="xs:string" />
+        <xs:attribute xmlns:q27="http://www.gamingstandards.com/s2s/schemas/v1.2.6/Ext1" default="S2S_cashable" form="qualified" name="creditType" type="q27:t_creditTypes" />
+        <xs:attribute form="qualified" name="accountExpiry" type="xs:dateTime" />
+        <xs:attribute default="false" form="qualified" name="withdrawOk" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="depositOk" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="selectAmount" type="xs:boolean" />
+        <xs:attribute default="0" form="qualified" name="localDefaultAmount" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="localWithdrawMin" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="localWithdrawMax" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="localWithdrawInc" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="localDepositMin" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="localDepositMax" type="xs:long" />
+        <xs:attribute default="XXX" form="qualified" name="foreignCode" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="foreignRate" type="xs:long" />
+        <xs:attribute form="qualified" name="foreignExpiry" type="xs:dateTime" />
+        <xs:attribute default="0" form="qualified" name="foreignDefaultAmount" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignWithdrawMin" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignWithdrawMax" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignWithdrawInc" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignDepositMin" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignDepositMax" type="xs:long" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerBalance">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q28="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q28:c_baseExtension">
+        <xs:attribute form="qualified" name="accountId" type="xs:string" />
+        <xs:attribute default="S2S_all" form="qualified" name="compLocId" type="xs:string" />
+        <xs:attribute default="S2S_all" form="qualified" name="compItemId" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="accountFrozen" type="xs:boolean" />
+        <xs:attribute default="0" form="qualified" name="accountBalance" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="accountAvailability" type="xs:long" />
+        <xs:attribute default="XXX" form="qualified" name="foreignCode" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="foreignRate" type="xs:long" />
+        <xs:attribute form="qualified" name="foreignExpiry" type="xs:dateTime" />
+        <xs:attribute default="0" form="qualified" name="foreignBalance" type="xs:long" />
+        <xs:attribute default="0" form="qualified" name="foreignAvailability" type="xs:long" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerAddress">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q29="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q29:c_baseExtension">
+        <xs:attribute form="qualified" name="playerAddressId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerPhone">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q30="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q30:c_baseExtension">
+        <xs:attribute form="qualified" name="playerPhoneId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerEmail">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q31="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q31:c_baseExtension">
+        <xs:attribute form="qualified" name="playerEmailId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerIdent">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q32="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q32:c_baseExtension">
+        <xs:attribute form="qualified" name="playerIdentId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerImage">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q33="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q33:c_baseExtension">
+        <xs:attribute form="qualified" name="playerImageId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerComment">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q34="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q34:c_baseExtension">
+        <xs:attribute form="qualified" name="playerCommentId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerStop">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q35="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q35:c_baseExtension">
+        <xs:attribute form="qualified" name="stopType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerTag">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q36="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q36:c_baseExtension">
+        <xs:attribute form="qualified" name="tagId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerAttribute">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q37="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q37:c_baseExtension">
+        <xs:attribute form="qualified" name="attributeId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerRelation">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q38="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q38:c_baseExtension">
+        <xs:attribute form="qualified" name="employeeId" type="xs:string" />
+        <xs:attribute form="qualified" name="relationType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerLink">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q39="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q39:c_baseExtension">
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="linkType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerClub">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q40="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q40:c_baseExtension">
+        <xs:attribute form="qualified" name="clubId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerGroup">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q41="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q41:c_baseExtension">
+        <xs:attribute form="qualified" name="groupId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerJunket">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q42="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q42:c_baseExtension">
+        <xs:attribute form="qualified" name="junketId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerProgram">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q43="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q43:c_baseExtension">
+        <xs:attribute form="qualified" name="playerProgramId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerInfoAck">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q44="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q44:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_deletePlayerInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q45="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q45:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerInfoAction">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q46="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q46:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="transAction" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerQueries">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q47="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q47:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerQuery">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q48="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q48:c_baseExtension">
+        <xs:attribute form="qualified" name="searchOption" type="xs:string" />
+        <xs:attribute default="S2S_exactMatch" form="qualified" name="matchType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_searchPlayer">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q49="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q49:c_baseExtension">
+        <xs:attribute form="qualified" name="searchOption" type="xs:string" />
+        <xs:attribute form="qualified" name="searchValue" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q50="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q50:c_baseExtension">
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="fullName" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="playerActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerCards">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q51="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q51:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCardAck">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q52="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q52:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerByCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q53="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q53:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_deletePlayerCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q54="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q54:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCardAction">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q55="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q55:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="transAction" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerKeyPairInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q56="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q56:c_baseExtension">
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="keyPairId" type="xs:long" use="required" />
+        <xs:attribute form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="securityType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerJunket">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q57="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q57:c_baseExtension">
+        <xs:attribute form="qualified" name="junketId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="junketName" type="xs:string" />
+        <xs:attribute form="qualified" name="junketRepId" type="xs:string" />
+        <xs:attribute form="qualified" name="junketStartDate" type="xs:date" use="required" />
+        <xs:attribute form="qualified" name="junketEndDate" type="xs:date" use="required" />
+        <xs:attribute default="false" form="qualified" name="junketNotify" type="xs:boolean" />
+        <xs:attribute default="" form="qualified" name="badgeId" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="badgeLost" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="playerJunketActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerBalanceList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q58="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q58:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerBalance">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerBalance" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="playerPin">
+    <xs:complexType>
+      <xs:complexContent mixed="false">
+        <xs:extension base="tns:c_playerPin" />
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="c_getPlayerInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q59="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q59:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerAddress">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerAddress" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerPhone">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerPhone" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerEmail">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerEmail" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerIdent">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerIdent" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerImage">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerImage" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerComment">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerComment" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerStop">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerStop" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerTag">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerTag" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerAttribute">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerAttribute" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerRelation">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerRelation" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerLink">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerLink" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerClub">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerClub" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerGroup">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerGroup" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerJunket">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerJunket" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="getPlayerProgram">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_getPlayerProgram" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="false" form="qualified" name="includeRelations" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeLinks" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeAttributes" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeStops" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeTags" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includePrograms" type="xs:boolean" />
+        <xs:attribute default="true" form="qualified" name="includeActive" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeJunkets" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeClubs" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeGroups" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeProfile" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeAddresses" type="xs:boolean" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="includeImages" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeComments" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeIdents" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includePhones" type="xs:boolean" />
+        <xs:attribute default="false" form="qualified" name="includeEmails" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerInfoUpdate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q60="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q60:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProfile">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProfile" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAddress">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAddress" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPhone">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPhone" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerEmail">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerEmail" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerIdent">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerIdent" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerImage">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerImage" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerComment">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerComment" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerStop">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerStop" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerTag">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerTag" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAttribute">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAttribute" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerRelation">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerRelation" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerLink">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerLink" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerClub">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerClub" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerGroup">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerGroup" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerJunket">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerJunket" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProgram">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProgram" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerImage">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q61="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q61:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="imageData">
+            <xs:complexType>
+              <xs:simpleContent>
+                <xs:extension base="tns:c_imageData">
+                  <xs:anyAttribute />
+                </xs:extension>
+              </xs:simpleContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="verifiedDateTime" type="xs:dateTime" />
+        <xs:attribute default="false" form="qualified" name="imageVerified" type="xs:boolean" />
+        <xs:attribute default="S2S_unknown" form="qualified" name="imageEncoding" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="imageActive" type="xs:boolean" />
+        <xs:attribute default="" form="qualified" name="verifiedEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="verifiedStation" type="xs:string" />
+        <xs:attribute form="qualified" name="capturedDateTime" type="xs:dateTime" />
+        <xs:attribute form="qualified" name="imageType" type="xs:string" />
+        <xs:attribute form="qualified" name="imageId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="imageURI" type="xs:anyURI" />
+        <xs:attribute default="" form="qualified" name="capturedEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="capturedStation" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_imageData">
+    <xs:simpleContent>
+      <xs:extension base="xs:base64Binary" />
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="c_addPlayerInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q62="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q62:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProfile">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProfile" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAddress">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAddress" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPhone">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPhone" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerEmail">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerEmail" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerIdent">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerIdent" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerImage">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerImage" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerComment">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerComment" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerStop">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerStop" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerTag">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerTag" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAttribute">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAttribute" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerRelation">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerRelation" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerLink">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerLink" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerClub">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerClub" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerGroup">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerGroup" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerJunket">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerJunket" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProgram">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProgram" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_modifyPlayerInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q63="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q63:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProfile">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProfile" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAddress">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAddress" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPhone">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPhone" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerEmail">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerEmail" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerIdent">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerIdent" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerImage">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerImage" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerComment">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerComment" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerStop">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerStop" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerTag">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerTag" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAttribute">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAttribute" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerRelation">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerRelation" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerLink">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerLink" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerClub">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerClub" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerGroup">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerGroup" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerJunket">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerJunket" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProgram">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProgram" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerQueryList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q64="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q64:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerQuery">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerQuery" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="0" form="qualified" name="maxSupportedResults" type="xs:long" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_queryPlayerInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q65="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q65:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="searchPlayer">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_searchPlayer" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="0" form="qualified" name="maxQueryResults" type="xs:long" />
+        <xs:attribute default="" form="qualified" name="lastPlayerId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="lastQueryId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute default="true" form="qualified" name="includeActive" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerResultList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q66="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q66:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerResult">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerResult" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="0" form="qualified" name="remainingResults" type="xs:long" />
+        <xs:attribute default="" form="qualified" name="lastPlayerId" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="lastQueryId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute default="0" form="qualified" name="currentResults" type="xs:long" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCardList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q67="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q67:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerCard">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerCard" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCardUpdate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q68="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q68:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerCard">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerCard" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerByCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q69="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q69:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerCard">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerCard" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_addPlayerCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q70="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q70:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerCard">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerCard" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_modifyPlayerCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q71="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q71:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerCard">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerCard" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerKeyPairInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q72="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q72:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerKeyPair">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerKeyPair" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPinInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q73="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q73:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="requiredIdReader">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_requiredIdReader" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerCardPinInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q74="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q74:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="requiredIdReader">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_requiredIdReader" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_validatePlayerPin">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q75="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q75:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_validatePlayerCard">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q76="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q76:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="S2S_magCard" form="qualified" name="idReaderType" type="xs:string" />
+        <xs:attribute form="qualified" name="idNumber" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPinList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q77="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q77:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerPinUpdate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q78="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q78:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_addPlayerPin">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q79="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q79:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_modifyPlayerPin">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q80="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q80:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="transStation" type="xs:string" />
+        <xs:attribute form="qualified" name="transDateTime" type="xs:dateTime" use="required" />
+        <xs:attribute default="" form="qualified" name="transApproved" type="xs:string" />
+        <xs:attribute default="" form="qualified" name="transEmployee" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="requiredDevices" type="xs:int" use="required" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerAccounts">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q81="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q81:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="pinValidationId" type="xs:hexBinary" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerAccountList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q82="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q82:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAccount">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAccount" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_getPlayerBalances">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q83="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q83:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPin">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPin" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute default="" form="qualified" name="accountId" type="xs:string" />
+        <xs:attribute default="false" form="qualified" name="includeAll" type="xs:boolean" />
+        <xs:attribute default="S2S_all" form="qualified" name="compItemId" type="xs:string" />
+        <xs:attribute default="S2S_all" form="qualified" name="compLocId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+        <xs:attribute form="qualified" name="pinValidationId" type="xs:hexBinary" />
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="c_playerInfoList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q84="http://www.gamingstandards.com/s2s/schemas/v1.2.6/" base="q84:c_baseElement">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProfile">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProfile" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAddress">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAddress" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerPhone">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerPhone" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerEmail">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerEmail" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerIdent">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerIdent" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerImage">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerImage" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerComment">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerComment" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerStop">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerStop" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerTag">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerTag" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerAttribute">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerAttribute" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerRelation">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerRelation" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerLink">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerLink" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerClub">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerClub" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerGroup">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerGroup" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerJunket">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerJunket" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="playerProgram">
+            <xs:complexType>
+              <xs:complexContent mixed="false">
+                <xs:extension base="tns:c_playerProgram" />
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:any minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute form="qualified" name="playerId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientId" type="xs:string" />
+        <xs:attribute form="qualified" name="clientType" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+</xs:schema>

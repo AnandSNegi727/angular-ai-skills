@@ -1,0 +1,143 @@
+﻿.igtab_THCenterGray
+{
+	background: transparent url(../Images/igtab_THRightSel1_grey.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+}
+.igtab_THCenterArrow
+{
+	background: transparent url(../Images/igtab_THRight.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+}
+.igtab_THCenterOver
+{
+	background: transparent url(../Images/igtab_THRightSel1_over.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+}
+.igtab_THTailSelRight
+{
+	background: transparent url(../Images/igtab_THRightSel.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+}
+.igtab_THCenterRed
+{
+	background: transparent url(../Images/igtab_THRightSel1_red.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+}
+.igtab_THTabNew
+{
+	background-color: #BA0202;
+	width: 144px;
+}
+.igtab_THTabGrey
+{
+	width: 144px;
+}
+
+
+
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%8*/
+.igtab_THCenterGray1
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_grey1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+}
+.igtab_THCenterArrow1
+{
+	background: transparent url(../Images/Forms/igtab_THRight1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+	
+}
+.igtab_THCenterOver1
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_over1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+	
+}
+.igtab_THTailSelRight1
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+	
+}
+.igtab_THCenterRed1
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_red1.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+	
+}
+.igtab_THTabNew1
+{
+	background-color: #BA0202;
+	width: 195px;
+}
+.igtab_THTabGrey1
+{
+	width: 195px;
+	
+}
+/*#################################################*/
+
+.igtab_THCenterGray2
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_grey1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+}
+.igtab_THCenterArrow2
+{
+	background: transparent url(../Images/Forms/igtab_THRight1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+	
+}
+.igtab_THCenterOver2
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_over1.png) no-repeat;
+	background-position: top right;
+	color: #000000;
+	
+}
+.igtab_THTailSelRight2
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+	
+}
+.igtab_THCenterRed2
+{
+	background: transparent url(../Images/Forms/igtab_THRightSel1_red1.png) no-repeat;
+	background-position: top right;
+	color: #ffffff;
+	
+}
+.igtab_THTabNew2
+{
+	background-color: #BA0202;
+	width: 166px;
+}
+.igtab_THTabGrey2
+{
+	width: 166px;
+	
+}
+
+.igtab_THTails
+{
+	width:182px;
+}
+
+.igtab_THTails1
+{
+	width:181px;
+}

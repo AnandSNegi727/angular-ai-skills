@@ -1,0 +1,296 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UpdateContactInformation_PopUP.aspx.cs"
+    Inherits="HA.HALo.WebApp.UpdateContactInformation_PopUP" %>
+
+<!DOCTYPE html>
+<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+    Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
+<%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+
+    <!--stylesheets-->
+    <link href="Themes/google-font.css" rel="stylesheet" />
+    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="Themes/ionicons.min.css" rel="stylesheet" />
+    <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+    <link href="Themes/custom.css" rel="stylesheet" />
+
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <style type="text/css">
+        #close .close-link {
+            display: none;
+        }
+
+        .window .close-link {
+            display: none;
+        }
+
+        #wdgValidPopup {
+            border: 1px solid #ccc !important;
+            height: 215px !important;
+        }
+
+        #WebCancelDialog {
+            border: 1px solid #ccc !important;
+            height: 215px !important;
+        }
+
+        #wdgDiscardPopup {
+            border: 1px solid #ccc !important;
+            height: 190px !important;
+        }
+
+        .igdw_BodyEdgeLeft, .igdw_BodyEdgeRight, .igdw_BodyCornerBottomLeft,
+        .igdw_BodyEdgeBottom, .igdw_BodyCornerBottomRight {
+            display: none;
+        }
+
+        .igdw_HeaderContent {
+            background-color: #17a2b8 !important;
+        }
+
+        .igdw_HeaderCornerLeft {
+            background-position: top left;
+            background-color: #17a2b8 !important;
+            width: 9px;
+        }
+
+        .igdw_HeaderCornerRight {
+            background-position: top right;
+            background-color: #17a2b8 !important;
+            width: 9px;
+        }
+
+        .igdw_BodyContent {
+            overflow: hidden !important;
+        }
+
+        .igdw_BodyContentArea {
+            height: 190px !important;
+        }
+    </style>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            enablePreference();
+        });
+        function enablePreference() {
+            if ($('#chkPreferred').is(':checked')) {
+                $("#chkPreference").attr("disabled", false);
+                $('label[title = Preference]').css("color", "");
+            } else {
+                $("#chkPreference").attr("disabled", true);
+                $("#chkPreference").attr("checked", false);
+                $('label[title = Preference]').css("color", "#b3afaf");
+            }
+        }
+        function CancelPopup() {
+            parent.FramePopUp1.src = "about:blank";
+            parent.dialog1.style.display = 'None';
+            parent.mask.style.display = 'None';
+            parent.launchWindow('#dialog1', 'ManageContactInformation.aspx?Child=0', 'Manage Contact Information', 1);
+        }
+
+        function CancelPopupContact() {
+            parent.hideModalPopup('lgCommonModalPopup1');
+            parent.LoadPlayerDashBoard();
+        }
+
+        function RefreshDashBoard() {
+            parent.LoadPlayerDashBoard();
+        }
+    </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server"
+            EnablePageMethods="True" AsyncPostBackTimeout="99999">
+            <Scripts>
+                <asp:ScriptReference Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+                    Name="Infragistics.Web.UI.SharedScripts.igDragDrop.js" />
+            </Scripts>
+        </asp:ScriptManager>
+        <div>
+            <div>
+
+                <asp:Panel runat="server" ID="pnlSocial" Visible="True" CssClass="modal-body pt-1">
+                    <asp:HiddenField runat="server" ID="hdnSocialType" />
+                    <asp:HiddenField runat="server" ID="hdnAccountIdentifier" />
+
+                    <div class="row form-group">
+                        <div class="col col-md">
+                            Social Type
+                            <asp:DropDownList runat="server" ID="ddlSocialType" CssClass="form-control form-control-sm" />
+                        </div>
+                        <div class="col col-md">
+                            Account Name
+                            <asp:TextBox runat="server" ID="txtAccountIdentifier" MaxLength="32" CssClass="form-control form-control-sm BtnPhoneValidation" />
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col col-md">
+                            Status
+                            <asp:DropDownList runat="server" ID="ddlStatus" CssClass="form-control form-control-sm BtnPhoneValidation">
+                                <asp:ListItem Text="Active" Value="1" Selected="True"></asp:ListItem>
+                                <asp:ListItem Text="Inactive" Value="0"></asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+                        <div class="col col-md"></div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col col-md">
+                            <div class="form-check">
+                                <input type="checkbox" id="chkOptIn" runat="server" />
+                                <label for="<%=chkOptIn.ClientID %>" title="Opt-In">
+                                    Opt-In
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col col-md">
+                            <div class="form-check">
+                                <input type="checkbox" id="chkPreferred" runat="server" onchange="enablePreference();" />
+                                <label for="<%=chkPreferred.ClientID %>" title="Preferred">
+                                    Preferred
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col col-md">
+                            <div class="form-check">
+                                <input type="checkbox" id="chkPreference" runat="server" />
+                                <label for="<%=chkPreference.ClientID %>" title="Preference">
+                                    Global Preference
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col col-md">
+                            <div class="form-check">
+                                <input type="checkbox" id="chkBadContact" runat="server" />
+                                <label for="<%=chkBadContact.ClientID %>" title="Bad">
+                                    Bad
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row ">
+                        <div class="col col-md text-center">
+                            <asp:Label ID="lblErrorMsg" runat="server" ForeColor="Red"></asp:Label>
+                        </div>
+                    </div>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlSocialCommand" runat="server" CssClass="modal-footer text-right">
+                    <asp:Button runat="server" ID="btnCancelSocial" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancelSocial_Click" />
+                    <asp:Button ID="btnSaveSocial" runat="server" CssClass="btn btn-sm btn-info" Text="Save" OnClick="btnSaveSocial_Click" />
+                </asp:Panel>
+            </div>
+            <ig:WebDialogWindow ID="wdgValidPopup" runat="server" Modal="True"
+                Width="90%" WindowState="Hidden" InitialLocation="Centered" CssClass="">
+                <ContentPane>
+                    <Template>
+                        <div class="row form-group">
+                            <div class="col col-md text-center mt-4">
+                                <asp:Label ID="lblSaveChanges" runat="server" Text="Are you sure you want to save these changes?" Font-Bold="true"></asp:Label>
+                                <asp:Label ID="lblAfterUpdate" runat="server" Text="The Contact Information has been updated." Font-Bold="true" Visible="false"></asp:Label>
+                                <asp:Label ID="lblError" runat="server" Text="Something went wrong." Font-Bold="true" Visible="false"></asp:Label>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col col-md text-center mt-4">
+                                <asp:Button CssClass="btn btn-sm btn-secondary" ID="btnProceedCancel" Text="Cancel" runat="server" OnClick="btnProceedCancel_Click" />
+                                <asp:Button CssClass="btn btn-sm btn-info" ID="btnProceed" Text="OK" runat="server" OnClick="btnProceed_Click" />
+                                <asp:Button CssClass="btn btn-sm btn-info" ID="btnAfterUpdate" Text="OK" runat="server" OnClick="btnAfterUpdate_Click" Visible="false" />
+                            </div>
+                        </div>
+                    </Template>
+                </ContentPane>
+                <Header CaptionText="Confirmation" CssClass="popup-header bg-color backgr">
+                    <CloseBox Visible="false"></CloseBox>
+                </Header>
+                <AutoPostBackFlags WindowStateChange="On" />
+                <AutoPostBackFlags WindowStateChange="On"></AutoPostBackFlags>
+            </ig:WebDialogWindow>
+
+            <ig:WebDialogWindow ID="WebCancelDialog" runat="server" Modal="True"
+                Width="90%" WindowState="Hidden" InitialLocation="Centered" CssClass="">
+                <ContentPane>
+                    <Template>
+                        <div class="row form-group">
+                            <div class="col col-md text-center mt-4">
+                                <b>Are you sure you want to discard your changes?</b>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-md text-center mt-4">
+                                <asp:Button CssClass="btn btn-sm btn-secondary" ID="btnDiscardCancel" Text="Cancel" runat="server" OnClick="btnDiscardCancel_Click" />
+                                <asp:Button CssClass="btn btn-sm btn-info" ID="btnDiscardOk" Text="OK" runat="server" OnClick="btnDiscardOk_Click" />
+                            </div>
+                        </div>
+
+                    </Template>
+                </ContentPane>
+                <Header CaptionText="Confirmation" CssClass="popup-header bg-color backgr">
+                    <CloseBox Visible="false"></CloseBox>
+                </Header>
+                <AutoPostBackFlags WindowStateChange="On" />
+                <AutoPostBackFlags WindowStateChange="On"></AutoPostBackFlags>
+            </ig:WebDialogWindow>
+            <asp:HiddenField ID="hdnCheckCancel" runat="server" />
+            <asp:HiddenField ID="hdnSuccess" runat="server" />
+            <asp:HiddenField ID="hdnPlayerSocialID" runat="server" />
+        </div>
+    </form>
+</body>
+</html>
+
+<script type="text/javascript">
+
+
+    $('#<%=ddlStatus.ClientID %>').change(function () {
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
+        if (selectedStatus == 1 || selectedStatus == 3 || selectedStatus == 4) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', false);
+        }
+
+        if (selectedStatus == 2) {
+            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+        }
+    });
+
+    $('#<%= chkOptIn.ClientID %>').click(function () {
+        var selectedStatus = $('#<%=ddlStatus.ClientID %>').val();
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == false && selectedStatus != 4 && selectedStatus != 1) {
+            $('#<%=ddlStatus.ClientID %>').val(3)
+        }
+
+        if ($('#<%=chkOptIn.ClientID%>').prop('checked') == true) {
+            $('#<%=ddlStatus.ClientID %>').val(2);
+        }
+    });
+
+
+
+    $('#<%=txtAccountIdentifier.ClientID %>').change(function () {
+        var SocialText = $('#<%=txtAccountIdentifier.ClientID%>').val();
+        if ($.trim(SocialText).length == 0) {
+            return false;
+        }
+        else {
+
+            $('#<%=ddlStatus.ClientID%>').val("2");
+            $('#<%=chkOptIn.ClientID%>').prop('checked', true);
+            return true;
+        }
+
+    });
+
+</script>

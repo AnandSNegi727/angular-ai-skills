@@ -1,0 +1,529 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D7F912D3-15A7-4F4F-8990-758FBBB33B3F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HALo.BulkUpdateUtility</RootNamespace>
+    <AssemblyName>BulkUpdateUtility</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-14\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Ati.Buckets.Models.1.0.0-6\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+    </Reference>
+    <Reference Include="Authentication.Module, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\ATI.Authentication.Module.0.0.0-12\lib\netstandard2.0\Authentication.Module.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper.Plumbing, Version=1.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\ATI.Dapper.Plumbing.1.0.1-3\lib\netstandard2.0\Dapper.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Excel">
+      <HintPath>..\..\Common\External\Excel\Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.Common">
+      <HintPath>..\..\Common\Internal\HA.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.Common.Authentication">
+      <HintPath>..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\..\Common\External\SharpZip\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="IdentityModel, Version=3.10.10.0, Culture=neutral, PublicKeyToken=e7877f4675df049f, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\IdentityModel.3.10.10\lib\net452\IdentityModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.EventSource, Version=1.1.28.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Diagnostics.Tracing.EventSource.Redist.1.1.28\lib\net46\Microsoft.Diagnostics.Tracing.EventSource.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.DotNet.PlatformAbstractions.2.0.4\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Configuration.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Configuration.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Configuration.Binder.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.DependencyInjection.2.2.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.DependencyInjection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyModel, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.DependencyModel.2.0.4\lib\net451\Microsoft.Extensions.DependencyModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Http, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Http.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Logging.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Logging.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Options.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Options.ConfigurationExtensions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.IdentityModel.JsonWebTokens.6.9.0\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.IdentityModel.Logging.6.9.0\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Microsoft.IdentityModel.Tokens.6.9.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitMQ.Client, Version=6.0.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\RabbitMQ.Client.6.2.1\lib\net461\RabbitMQ.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitSdk, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\ATI.Systems2.RabbitSdk.1.2.0-10\lib\netstandard2.0\RabbitSdk.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitSdk.Impl, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\ATI.Systems2.RabbitSdk.1.2.0-10\lib\netstandard2.0\RabbitSdk.Impl.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Serilog.2.8.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Plumbing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\ATI.Serilog.Plumbing.0.0.0-9\lib\netstandard2.0\Serilog.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Settings.Configuration, Version=3.1.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Serilog.Settings.Configuration.3.1.0\lib\net461\Serilog.Settings.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.Console, Version=3.1.1.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\Serilog.Sinks.Console.3.1.1\lib\net45\Serilog.Sinks.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.RollingFileAlternate">
+      <HintPath>..\..\..\Libraries\nugetPackages\Serilog.Sinks.RollingFileAlternate.2.0.9\lib\net451\Serilog.Sinks.RollingFileAlternate.dll</HintPath>
+    </Reference>
+    <Reference Include="SerilogMetrics, Version=2.1.0.0, Culture=neutral, PublicKeyToken=d4b150f150627b06, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\SerilogMetrics.2.1.0\lib\net46\SerilogMetrics.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.ComponentModel.Annotations.4.5.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Configuration.ConfigurationManager.4.7.0\lib\net461\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Data.SqlClient.4.8.0\lib\net461\System.Data.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.IdentityModel.Tokens.Jwt.6.9.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Security.AccessControl.4.7.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Security.Permissions.4.7.0\lib\net461\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Security.Principal.Windows.4.7.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Threading.Channels.4.7.1\lib\net461\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\Libraries\nugetPackages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="API Helper\ApiHelper.cs" />
+    <Compile Include="API Helper\BucketInfoHelper.cs" />
+    <Compile Include="BulkUpdateUtilityInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="BulkUpdateUtilityInstaller.Designer.cs">
+      <DependentUpon>BulkUpdateUtilityInstaller.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CMSProcessor\CMSProcessor.cs" />
+    <Compile Include="DAL\AuthenticationDAL.cs" />
+    <Compile Include="DAL\RollOutDAL.cs" />
+    <Compile Include="Entities\AddressNCOA.cs" />
+    <Compile Include="Entities\BucketAwardBlackoutDetail.cs" />
+    <Compile Include="Entities\BucketAwardType.cs" />
+    <Compile Include="Entities\BucketAdjustment.cs" />
+    <Compile Include="Entities\Enums\BucketStatus.cs" />
+    <Compile Include="Entities\OnboardingRun.cs" />
+    <Compile Include="Entities\PlayerAward.cs" />
+    <Compile Include="Entities\PlayerComp.cs" />
+    <Compile Include="Entities\PlayerTier.cs" />
+    <Compile Include="Entities\SampleFileNames.cs" />
+    <Compile Include="Entities\UpdateTypes.cs" />
+    <Compile Include="HALoProcessor\AwardTypeProcessor.cs" />
+    <Compile Include="HALoProcessor\BaseHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\BucketAdjustmentProcessor.cs" />
+    <Compile Include="HALoProcessor\BucketAwardExclusionProcessor.cs" />
+    <Compile Include="HALoProcessor\CardTierHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\CompHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\GiftsProcessor.cs" />
+    <Compile Include="HALoProcessor\OfferExclusionProcessor.cs" />
+    <Compile Include="HALoProcessor\OfferMasterDisclaimerProcessor.cs" />
+    <Compile Include="HALoProcessor\PickXEntryHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\PlayerAwardProcessor.cs" />
+    <Compile Include="HALoProcessor\PlayerCompsHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\PointHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\EmailHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\NCOAHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\OfferMasterProcessor.cs" />
+    <Compile Include="HALoProcessor\OfferProcessor.cs" />
+    <Compile Include="HALoProcessor\OptinProcessor.cs" />
+    <Compile Include="HALoProcessor\PhoneHALoProcessor.cs" />
+    <Compile Include="HALoProcessor\POSTerminalGroupsProcessor.cs" />
+    <Compile Include="HALoProcessor\RemarksMemosProcessor.cs" />
+    <Compile Include="HALoProcessor\TierPointHALoProcessor.cs" />
+    <Compile Include="Helper\TimeZoneHelper.cs" />
+    <Compile Include="Interfaces\IRollBack.cs" />
+    <Compile Include="Interfaces\IHALoProcessor.cs" />
+    <Compile Include="Interfaces\ProgressEventHandler.cs" />
+    <Compile Include="Logger\LoggingManagerBulkUpload.cs" />
+    <Compile Include="Rollback\BaseRollback.cs" />
+    <Compile Include="Rollback\BucketAdjustmentRollback.cs" />
+    <Compile Include="Rollback\BucketExclusionRollback.cs" />
+    <Compile Include="Rollback\CompRollback.cs" />
+    <Compile Include="Rollback\GiftsRollback.cs" />
+    <Compile Include="Rollback\OfferMasterRollback.cs" />
+    <Compile Include="Rollback\OfferRollback.cs" />
+    <Compile Include="Rollback\PlayerCompsRollback.cs" />
+    <Compile Include="Rollback\POSTerminalGroupsRollback.cs" />
+    <Compile Include="Rollback\TierPointRollback.cs" />
+    <Compile Include="Uploader\AwardTypeUploader.cs" />
+    <Compile Include="Uploader\BaseUploader.cs" />
+    <Compile Include="Uploader\BucketAwardExclusionUploader.cs" />
+    <Compile Include="Uploader\BucketAdjustmentUploader.cs" />
+    <Compile Include="Uploader\CardTierUploader.cs" />
+    <Compile Include="Uploader\GiftsUploader.cs" />
+    <Compile Include="Uploader\OfferExclusionUploader.cs" />
+    <Compile Include="Uploader\OfferMasterDisclaimerUploader.cs" />
+    <Compile Include="Uploader\PickXEntryUploader.cs" />
+    <Compile Include="Uploader\PlayerAwardUploader.cs" />
+    <Compile Include="Uploader\PlayerCompUploader.cs" />
+    <Compile Include="Uploader\PointUploader.cs" />
+    <Compile Include="Uploader\OfferUploader.cs" />
+    <Compile Include="Uploader\OfferMasterUploader.cs" />
+    <Compile Include="Uploader\OptinUploader.cs" />
+    <Compile Include="Uploader\POSTerminalGroupsUploader.cs" />
+    <Compile Include="Uploader\RemarksMemosUploader.cs" />
+    <Compile Include="Uploader\CompImporter.cs" />
+    <Compile Include="Uploader\EmailUploader.cs" />
+    <Compile Include="Uploader\NCOAUploader.cs" />
+    <Compile Include="Uploader\PhoneUploader.cs" />
+    <Compile Include="Uploader\TierPointImporter.cs" />
+    <Page Include="BulkUpdatePanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LoginPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BulkUpdatePanel.xaml.cs">
+      <DependentUpon>BulkUpdatePanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DAL\BulkUpdateDAL.cs" />
+    <Compile Include="Entities\UpdateType.cs" />
+    <Compile Include="Interfaces\IUploader.cs" />
+    <Compile Include="LoginPanel.xaml.cs">
+      <DependentUpon>LoginPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="ResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="app.manifest" />
+    <None Include="nuget.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="SampleFiles\Address_NCOA.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Award_BlackOut.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Award_ExcludedTimePeriod.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Award_Type.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\BucketAdjustment.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Comps.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Email.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Loyalty_Gift.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Phone.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\PickXEntry.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\PlayerComp.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Player_Award.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Point_Update.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Remarks_Memos.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\Tier.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleFiles\TierPoints.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonBeginBulkUpdate.png" />
+    <Resource Include="Images\buttonDownload.png" />
+    <Resource Include="Images\buttonReprocess.png" />
+    <Resource Include="Images\buttonSignIn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\houseAdvLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\img1.png" />
+    <Resource Include="Images\img2.png" />
+    <Resource Include="Images\img3.png" />
+    <Resource Include="Images\img4.png" />
+    <Resource Include="Images\img5.png" />
+    <Resource Include="Images\img6.png" />
+    <Resource Include="Images\img7.png" />
+    <Resource Include="Images\imgHaloLogo.png" />
+    <Resource Include="Images\radioSelected.png" />
+    <Resource Include="Images\radioUnselected.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\imgX.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonRetransmit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonBeginBulkUpdateInactive.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\img8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\rollback_gray.png" />
+    <Resource Include="Images\rollback_red.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Products\Common\OasisLoyalty.Common.MessageBroker\OasisLoyalty.Common.Bus.csproj">
+      <Project>{80F58AE3-673F-4EEF-BCB2-088A6D31A029}</Project>
+      <Name>OasisLoyalty.Common.Bus</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
+      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
+      <Name>HA.HALo.Common.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
+      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
+      <Name>HA.HALo.Common.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
+      <Project>{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}</Project>
+      <Name>HA.HALo.Common.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
+      <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
+      <Name>HA.HALo.Common.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="Resources\Resources.csproj">
+      <Project>{ba478480-0c6a-42aa-8838-9092053537ba}</Project>
+      <Name>Resources</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\greenbadge.png" />
+    <Resource Include="Images\redbadge.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

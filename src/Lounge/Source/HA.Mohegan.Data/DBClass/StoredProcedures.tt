@@ -1,0 +1,112 @@
+﻿<#@ template language="C#v3.5" debug="False" hostspecific="True"  #>
+<#@ output extension=".cs" #>
+<#@ include file="SQLServer.ttinclude" #>
+
+<#
+    var sps = GetSPs(); 
+    if(sps.Count>0){ 
+		List<KeyValuePair<string,string>> mapping = GetSPParamMapping();
+		mapping.AddRange(AdditionalSPReturnTypeMap);
+		
+		foreach (var ignoredItem in IgnoredSPReturnTypeMap)
+		{
+			//TT does not allow the != null check for the KeyValuePair variable so 
+			//we are doing this ugly way checking if an item exists and get the value 			
+			var mapItem1 = new KeyValuePair<string,string>();
+			bool foundMapItem = false;
+			foreach(var tmpMapItem in mapping)
+			{
+				if (tmpMapItem.Key.Equals(ignoredItem))
+				{
+			    	foundMapItem = true;
+					mapItem1 = tmpMapItem;
+					break;
+				}
+			}		
+			if(foundMapItem)
+			  mapping.Remove(mapItem1);			
+		}		
+#>  
+using System;
+using SubSonic;
+using SubSonic.Schema;
+using SubSonic.DataProviders;
+using System.Data;
+using System.Collections.Generic;
+using HA.Mohegan.Common.Entity;
+
+using <#=ModelNamespace#>;
+
+
+namespace <#=Namespace#>{
+	internal partial class <#=ConnectionStringName#>DB{
+
+<#  foreach(var sp in sps){#>
+<#
+	if (IgnoredSPReturnTypeMap.Any(i=>i == sp.Name))
+		continue;		
+		//TT does not allow the != null check for the KeyValuePair variable so 
+		//we are doing this ugly way checking if an item exists and get the value 
+		var mapItem2 = new KeyValuePair<string,string>();
+		bool foundMapItem = false;
+		foreach(var tmpMapItem in mapping)
+		{
+			if (tmpMapItem.Key == sp.Name)
+			{
+				foundMapItem = true;
+				mapItem2 = tmpMapItem;
+				break;
+			}
+		}
+		#>		
+<#      if ( foundMapItem == false) { #>
+        public StoredProcedure <#=sp.CleanName#>(<#=sp.ArgList#>){
+            StoredProcedure sp=new StoredProcedure("<#=sp.Name#>",this.Provider);
+<#      foreach(var par in sp.Parameters){#>
+            sp.Command.AddParameter("<#=par.Name#>",<#=par.CleanName#>,DbType.<#=par.DbType#>);
+<#      }#>
+            return sp;
+        }
+<#      }else {
+			var spReturnValue = mapItem2.Value;
+			var spReturnClassType = mapItem2.Value;
+			var spReturnIsList = mapItem2.Value.StartsWith("List");
+			if (spReturnIsList)
+			{
+				spReturnClassType = spReturnClassType.Replace("List","");
+				spReturnClassType = spReturnClassType.Replace("<","");
+				spReturnClassType = spReturnClassType.Replace(">","");
+				spReturnClassType = spReturnClassType.Trim();
+			}
+#>		public <#=spReturnValue#> <#=sp.CleanName#>(<#=sp.NullableArgList#>){
+            StoredProcedure sp=new StoredProcedure("<#=dbObjectName#><#=sp.Name#>",this.Provider);
+<#      foreach(var par in sp.Parameters){#>
+            sp.Command.AddParameter("<#=par.Name#>",<#=par.CleanName#>,DbType.<#=par.DbType#>);
+<#      }#>
+<#      if (spReturnIsList) { #>
+            return sp.ExecuteTypedList<<#=spReturnClassType#>>();			
+<#      } else { 
+            if (IsDotNetType(spReturnClassType))
+			{
+	    #>
+             return sp.ExecuteScalar<<#=spReturnClassType#>>();
+	    <#
+		     }
+			else {
+	    #>		
+		    var tempList = sp.ExecuteTypedList<<#=spReturnClassType#>>();
+		    if (tempList.Count > 0 )
+			   return tempList[0];
+		    else
+			   return null;
+		
+<#      }  }#>
+        }
+<#      }#>
+
+<#  }#>
+	}
+}
+<#  } else { #> 
+	//No Stored procedures available in this Database
+<#  }  #>

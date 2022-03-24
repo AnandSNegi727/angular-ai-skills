@@ -1,0 +1,1886 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using HA.HALo.Common.Business.System.Common;
+using HA.HALo.Common.Business.System.Configuration.Gateway;
+using HA.HALo.Common.Business.System.Configuration.Laws;
+using HA.HALo.Common.Business.Utilities;
+using HA.HALo.Common.Data;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.BusinessObjects.S2S;
+using HA.HALo.Common.Shared.BusinessObjects.Transaction;
+using HA.HALo.Common.Shared.Constants.Configuration;
+using HA.HALo.Common.Shared.Constants.Laws;
+using HA.HALo.Common.Shared.Utilities;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Entity;
+using OasisLoyalty.Common.Bus.Publisher;
+using CommonSharedEntity = HA.HALo.Common.Shared.Entity;
+
+namespace BUSINESS.SyncPlayer
+{
+    public class SyncPlayerData
+    {
+        private PennUnivDBDB db = new PennUnivDBDB();
+
+        private long _propertyId;
+        private long PlayerId;
+        private string UniversalPlayerId;
+        private string TransStation;
+        private string TransEmployee;
+        private bool ProfileChanged;
+        private bool AddressChanged;
+        private bool EmailChanged;
+        private bool IdentChanged;
+        private bool StopChanged;
+        private bool PhoneChanged;
+        private bool ClubChanged;
+        private IExclusionManager _exclusionManager;
+        private int PushEngineTotalPropertyMOD;
+        private int PushEngineTotalPlayerMOD;
+
+        public SyncPlayerData(long playerId, string universalPlayerId, string transStation, string transEmployee, long propertyId, bool profileChanged, bool addressChanged, bool emailChanged, bool identChanged, bool stopChanged, bool phoneChanged, bool clubChanged)
+        {
+            _propertyId = propertyId;
+
+            PlayerId = playerId;
+            UniversalPlayerId = universalPlayerId;
+            TransStation = transStation;
+            TransEmployee = transEmployee;
+            ProfileChanged = profileChanged;
+            AddressChanged = addressChanged;
+            EmailChanged = emailChanged;
+            IdentChanged = identChanged;
+            StopChanged = stopChanged;
+            PhoneChanged = phoneChanged;
+            ClubChanged = clubChanged;
+            _exclusionManager = new ExclusionManager(GlobalConstants.PennDB);
+        }
+
+        public void SyncPlayer(long loginUserId)
+        {
+            try
+            {
+                long messageID;
+                long propertyID = _propertyId;
+                PublishHelper publishHelper = new PublishHelper();               
+
+                UC_X_Config pushEnginePlayerModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
+                if (pushEnginePlayerModConfig == null)
+                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                PushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
+
+                UC_X_Config pushEnginePropertyModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
+                if (pushEnginePropertyModConfig == null)
+                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                PushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
+
+                int playerModValue = SafeDataUtil.SafeInt(PlayerId % PushEngineTotalPlayerMOD);
+
+                List<UC_X_Property> otherATIPropertyList = db.usp_UC_GetOther_Player_Properties(propertyID, PlayerId, "ATI");
+                List<UC_X_Property> otherBallyPropertyList = db.usp_UC_GetOther_Player_Properties(propertyID, PlayerId, "BALLY");
+
+                string outBoundMessage = string.Empty;
+                foreach (UC_X_Property property in otherATIPropertyList)
+                {
+                    try
+                    {
+                        var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
+                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATIOutboundAllMessages.s2sMessage>(s2smessage126);
+                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, "Webapp", string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = new DataSet();
+                        ds.Tables.Add(dt);
+                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("SyncPlayer", GetType().Name, ex.Message);
+                    }
+                }
+                foreach (UC_X_Property property in otherBallyPropertyList)
+                {
+                    try
+                    {
+                        var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
+                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
+                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(),  outBoundMessage,  "Webapp", string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = new DataSet();
+                        ds.Tables.Add(dt);
+                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("SyncPlayer", GetType().Name, ex.Message);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("SyncPlayer", GetType().Name, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Enrolls the foreign player.
+        /// </summary>
+        /// <param name="pushEnrollmentPropertyId">The push enrollment property identifier.</param>
+        public void EnrollForeignPlayer(long pushEnrollmentPropertyId,long loginUserId, bool isPlayerPinUpdate = false)
+        {
+            try
+            {
+                if (db.usp_UC_PL_PropPlay_GetAll(null, pushEnrollmentPropertyId, PlayerId).Count > 0)
+                {
+                    if (isPlayerPinUpdate)
+                    {
+                        var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
+                        if (playerPin != null && playerPin.Count > 0)
+                        {
+                            SyncPlayerPin(playerPin.First().PlayerPIN, pushEnrollmentPropertyId,loginUserId, true);
+                        }
+                    }
+                }
+                else
+                {
+                    PushForeignPlayer(pushEnrollmentPropertyId,loginUserId);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("EnrollForeignPlayer", GetType().Name, ex.Message);
+            }
+        }
+
+        private DataTable GetOutboundTransactionDataTable(long messageID, long propertyID, long playerId, int playerModValue, long outboundTransactionType, string transactionXML, string createdBy, string outBoundQueue, int propertyModValue)
+        {
+            DataTable dataTable = new DataTable();
+            dataTable.Columns.Add("MessageID", typeof(long));
+            dataTable.Columns.Add("PropertyID", typeof(long));
+            dataTable.Columns.Add("PlayerID", typeof(long));
+            dataTable.Columns.Add("PlayerMod", typeof(int));          
+            dataTable.Columns.Add("OutboundTransactionTypeID", typeof(long));
+            dataTable.Columns.Add("TransactionXML", typeof(string));
+            dataTable.Columns.Add("CreatedBy", typeof(string));
+            dataTable.Columns.Add("OutboundQueue", typeof(string));
+            dataTable.Columns.Add("PropertyMod", typeof(int));
+            dataTable.Columns.Add("TransactionDateTime", typeof(DateTime));         
+            dataTable.Columns.Add("CreatedDate", typeof(DateTime));           
+            dataTable.Columns.Add("UpdatedBy", typeof(string));
+            dataTable.Columns.Add("UpdatedDate", typeof(DateTime));
+            dataTable.Rows.Add(messageID, propertyID, playerId, playerModValue, outboundTransactionType, transactionXML, createdBy, outBoundQueue, propertyModValue,DateTime.Now, DateTime.Now, createdBy, DateTime.Now);
+            return dataTable;
+        }
+
+        /// <summary>
+        /// Pushes the foreign player.
+        /// </summary>
+        /// <param name="pushEnrollmentPropertyId">The push enrollment property identifier.</param>
+        /// <exception cref="System.Exception">
+        /// </exception>
+        public void PushForeignPlayer(long pushEnrollmentPropertyId,long loginUserId, bool isEnrollment = false)
+        {
+            try
+            {
+                PublishHelper publishHelper = new PublishHelper();                
+                long messageID;
+
+                UC_X_Config pushEnginePlayerModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
+                if (pushEnginePlayerModConfig == null)
+                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                PushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
+
+                UC_X_Config pushEnginePropertyModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
+                if (pushEnginePropertyModConfig == null)
+                    throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+                PushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
+
+                int playerModValue = SafeDataUtil.SafeInt(PlayerId % PushEngineTotalPlayerMOD);
+
+                List<UC_X_Property> otherATIPropertyList = new List<UC_X_Property>();
+                List<UC_X_Property> otherBallyPropertyList = new List<UC_X_Property>();
+
+                if (pushEnrollmentPropertyId > 0)
+                {
+                    otherATIPropertyList = db.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(pushEnrollmentPropertyId, "ATI");
+                    otherBallyPropertyList = db.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(pushEnrollmentPropertyId, "BALLY");
+
+                    if (otherATIPropertyList.Count > 0 || otherBallyPropertyList.Count > 0)
+                    {
+                        string propCode = otherATIPropertyList.Count > 0 ? otherATIPropertyList.First().CorpProp : otherBallyPropertyList.First().CorpProp;
+                        string propType = otherATIPropertyList.Count > 0 ? "ATI" : "BALLY";
+
+                        EnrollForeignPlayerTransaction playerObj = new EnrollForeignPlayerTransaction();
+                        playerObj.UnivPlayerID = UniversalPlayerId;
+                        playerObj.PlayerID = PlayerId;
+                        playerObj.PropertyID = pushEnrollmentPropertyId;
+                        playerObj.PropertyIDCode = propCode;
+                        playerObj.GamingDateTime = DateTime.Now;
+                        playerObj.TransDateTime = DateTime.Now;
+                        playerObj.TransStation = GlobalConstants.WebApp;
+                        playerObj.EnrollSource = GlobalConstants.WebApp;
+                        playerObj.EnrollSourceDate = DateTime.Now;
+                        playerObj.TransactionType = TransactionType.ForceEnrollment;
+
+                        var source = db.usp_UC_X_EnrollSource_GetFirst(null, playerObj.EnrollSource);
+                        long sourceId = 0;
+                        if (source == null)
+                        {
+                            sourceId = db.usp_UC_X_EnrollSource_Insert(playerObj.EnrollSource, playerObj.EnrollSource, true, DateTime.Now, TransEmployee, DateTime.Now, TransEmployee);
+                        }
+                        else
+                            sourceId = source.EnrollSourceID;
+
+                        if (PlayerId > 0)
+                        {
+                            db.usp_UC_PL_EnrollSource_Insert(PlayerId, playerObj.PropertyID, sourceId, playerObj.EnrollSourceDate, TransEmployee, DateTime.Now, TransEmployee, DateTime.Now);
+                            db.usp_UC_PL_PropPlay_Create_Update(playerObj.PropertyID, PlayerId, playerObj.GamingDateTime, DateTime.Now, TransEmployee, DateTime.Now, TransEmployee);
+                        }
+
+                        if (!isEnrollment)
+                        {
+                            db.USP_UC_PL_ExternalFlags_Add(PlayerId, playerObj.PropertyID, "ACCOUNTTYPE", "", "M", TransEmployee, GlobalConstants.WebApp);
+                        }
+
+                        var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
+                        string outBoundMessage = string.Empty;
+                        if (propType == "ATI")
+                        {
+                            var s2smessage126Enroll = ToPlayerEnrollmentS2SMessage126(playerObj, out messageID, playerObj.PropertyIDCode);
+                            string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATIOutboundAllMessages.s2sMessage>(s2smessage126Enroll, S2SVersion.S2S126);
+                            DataTable dt = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), outBoundMessage,  GlobalConstants.WebApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
+                            DataSet ds = new DataSet();
+                            ds.Tables.Add(dt);
+                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+
+                            var s2smessage126 = ToPlayerUpdateS2SMessage126(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
+                            outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATIOutboundAllMessages.s2sMessage>(s2smessage126);
+                            DataTable dtNew = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage,  GlobalConstants.WebApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
+                            DataSet dsNew = new DataSet();
+                            dsNew.Tables.Add(dtNew);
+                            publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                        }
+                        else
+                        {
+                            var s2smessage151Enroll = ToPlayerEnrollmentS2SMessage151(playerObj, playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
+                            string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<BallyAddPlayerRequest.s2sMessage>(s2smessage151Enroll, S2SVersion.S2S151);
+                            DataTable dt = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(),  outBoundMessage,  GlobalConstants.WebApp,string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
+                            DataSet ds = new DataSet();
+                            ds.Tables.Add(dt);
+                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+
+                            var s2smessage151 = ToPlayerUpdateS2SMessage151(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
+                            outBoundMessage = SerializeUtils.SerializeObjectToXmlString<BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
+                            DataTable dtNew = GetOutboundTransactionDataTable(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage,  GlobalConstants.WebApp, string.Empty, PUSHPropertyMODValue(playerObj.PropertyID));
+                            DataSet dsNew = new DataSet();
+                            dsNew.Tables.Add(dtNew);
+                            publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                        }
+
+                        if (playerPin != null && playerPin.Count > 0)
+                        {
+                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID,loginUserId, true);
+                        }
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("PushForeignPlayer", GetType().Name, ex.Message);
+            }
+        }
+
+        private ATIOutboundAllMessages.s2sMessage ToPlayerUpdateS2SMessage126(long propertyID, out long messageID, string propId = "")
+        {
+            string propCode = propId;
+
+            ATIOutboundAllMessages.s2sMessage result = new ATIOutboundAllMessages.s2sMessage();
+            PlayerBLL playerBLL = new PlayerBLL();
+
+            var player = playerBLL.GetPlayerWithPlayerID(PlayerId);
+
+            result.Items = new Object[2];
+            var header = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
+            var body = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
+
+            body.Items = new Object[1];
+            var patron = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.patron>(ref body.Items[0]);
+            patron.Item = new ATIOutboundAllMessages.updatePatron();
+            var updatePatron = patron.Item as ATIOutboundAllMessages.updatePatron;
+            updatePatron.patronTransData = new ATIOutboundAllMessages.patronTransData();
+            updatePatron.patronInfo = new ATIOutboundAllMessages.patronInfo[1];
+            updatePatron.patronInfo[0] = new ATIOutboundAllMessages.patronInfo();
+            var patronInfo = updatePatron.patronInfo[0];
+            patronInfo.patronProfile = new ATIOutboundAllMessages.patronProfile();
+            var patronProfile = patronInfo.patronProfile;
+
+            patron.propertyId = propCode;
+
+            header.fromSystem = PropertyUtils.UniversalPropertyOutboundHost(patron.propertyId);
+            header.toSystem = PropertyUtils.PropertyInboundHost(patron.propertyId);
+
+            header.messageId = db.usp_UC_X_GetNewSequenceNumber();
+            messageID = header.messageId;
+            header.dateTimeSent = Convert.ToDateTime(DateTime.Now.ToString(GlobalConstants.UtcDateTimeFormat));// TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(obj.PropertyIDCode);
+
+
+            patron.gameDate = (DateTime.Now).ToString(GlobalConstants.UtcDateTimeFormat);
+            patron.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.UtcNow;
+            patron.commandId = header.messageId;  //(int)inBoundMessage.s2sBody.patron.commandId;
+            patron.timeToLive = GatewayServiceConfig.BALLY_TimeToLive(TransactionType.PlayerUpdate); //fixme:
+            patron.sessionType = ATIOutboundAllMessages.sessionType.request;
+            //patron.sessionId = (byte)(SafeDataUtil.SafeInt(obj.sessionId));
+            //patron.sessionRetry = (byte)(SafeDataUtil.SafeInt(inBoundMessage.s2sBody.patron.sessionRetry));
+
+            patron.sessionRetry = 0;
+            //patron.clientType = "";
+            //patron.clientId = "";
+
+            updatePatron.patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.update;
+            updatePatron.patronTransData.transDateTime = Convert.ToDateTime((DateTime.Now).ToString(GlobalConstants.UtcDateTimeFormat));
+            updatePatron.patronTransData.transStation = "UNIV";
+            updatePatron.patronTransData.postedBy = "UNIV";
+            updatePatron.patronTransData.approvedBy = "";
+
+            patronInfo.patronId = new ATIOutboundAllMessages.patronId();
+            patronInfo.patronId.Value = UniversalPlayerId;
+
+            patronProfile.profileBirthday = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
+            patronProfile.profileBirthdaySpecified = true;
+
+            patronProfile.profileActive = true;
+
+            #region
+
+            #region Profile
+            {
+                if (ProfileChanged)
+                {
+                    patronProfile.profileFirstName = SafeDataUtil.SafeString(player.FirstName).Trim().ToUpper();
+                    patronProfile.profileLastName = SafeDataUtil.SafeString(player.LastName).Trim().ToUpper();
+                    patronProfile.profileFullName = SafeDataUtil.SafeString(player.FullName).Trim().ToUpper();
+                    patronProfile.profileSuffix = SafeDataUtil.SafeString(player.Suffix).Trim().ToUpper();
+                    //patronProfile.profileBirthday = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
+                    //patronProfile.profileBirthdaySpecified = true;
+
+                    UC_X_Title xTitle = playerBLL.GetTitleWithPlayerTitleID(player.TitleID ?? 0);
+                    UC_X_Title xNewTitle = null;
+
+
+                    if (xTitle != null)
+                    {
+                        xNewTitle = playerBLL.GetTitleWithPropertyAndMasterTitle(propertyID, (long)xTitle.TitleMasterID);
+
+                        if (xNewTitle != null)
+                            patronProfile.profileTitle = SafeDataUtil.SafeStringNull(xNewTitle.Title).Trim();
+                    }
+                    else
+                        patronProfile.profileTitle = null;
+
+
+                    patronProfile.profilePreferred = SafeDataUtil.SafeString(player.PreferredName).Trim().ToUpper();
+                    patronProfile.profileMiddleName = SafeDataUtil.SafeString(player.MiddleName).Trim().ToUpper();
+
+                    var physDesc = playerBLL.GetPlayerPhysicalDesc(player.PlayerID);
+                    if ((physDesc != null) && (String.IsNullOrEmpty(physDesc.GenderType) == false))
+                    {
+                        patronProfile.genderType = playerBLL.DBGenderTypeToATIGenderType(physDesc.GenderType.Trim());
+                        patronProfile.genderTypeSpecified = true;
+                    }
+                    else
+                    {
+                        patronProfile.genderTypeSpecified = false;
+                    }
+                    patronProfile.profileActive = true;
+                }
+            }
+            #endregion
+
+            #region Address
+            {
+                if (AddressChanged)
+                {
+                    List<UC_PL_Address> playerAddresses = GetConvertedAddress();//playerBLL.GetPlayerAddressWithPlayerID(PlayerId);
+
+                    if (playerAddresses != null && playerAddresses.Count() > 0)
+                    {
+                        var scrubber = new ATIAddressScrubber(propertyID);
+
+                        playerAddresses = scrubber.ValidateAddresses(playerAddresses);
+
+                        var objPatronProfileList = new List<ATIOutboundAllMessages.patronAddress>();
+
+                        foreach (UC_PL_Address address in playerAddresses)
+                        {
+                            var objPatronProfile = new ATIOutboundAllMessages.patronAddress();
+
+                            var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(address.AddressTypeID.Value, propertyID);
+                            if (addresstype.AddressTypeMasterID == scrubber.Mailing.AddressTypeMasterID)
+                                objPatronProfile.patronAddressId = scrubber.Mailing.AddressType;
+                            else
+                                objPatronProfile.patronAddressId = scrubber.Business.AddressType;
+
+                            objPatronProfile.addressCity = address.City.Trim();
+
+                            objPatronProfile.addressLine = new ATIOutboundAllMessages.patronAddressAddressLine[3];
+                            objPatronProfile.addressLine[0] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine[0].Value = SafeDataUtil.SafeString(address.Address1.Trim());
+                            objPatronProfile.addressLine[0].line = 0;
+
+                            objPatronProfile.addressLine[1] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine[1].Value = SafeDataUtil.SafeString(address.Address2.Trim());
+                            objPatronProfile.addressLine[1].line = 1;
+
+                            objPatronProfile.addressLine[2] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine[2].Value = SafeDataUtil.SafeString(address.Address3.Trim());
+                            objPatronProfile.addressLine[2].line = 2;
+
+                            var country = playerBLL.GetSendingCountryType(propertyID, address.CountryCodeID ?? 0);
+                            if (country != null)
+                                objPatronProfile.countryId = country.CountryCode;
+
+                            objPatronProfile.postCodeId = SafeDataUtil.SafeString(address.ZipCode.Trim());
+
+                            var state = playerBLL.GetPlayerStateWithCountryID(address.StateCodeID ?? 0);
+                            if (state != null)
+                                objPatronProfile.stateProvId = SafeDataUtil.SafeStringNull(state.StateCode);
+
+                            objPatronProfile.addressMailCode = ATIOutboundAllMessages.patronAddressAddressMailCode.Complete;
+
+                            //Added For Returned field added
+                            objPatronProfile.addressRtnMail = address.Returned ?? false;
+                            objPatronProfile.addressActive = address.Active ?? false;
+                            objPatronProfile.addressPrimary = address.Primary ?? false;
+                            objPatronProfile.addressMailTo = address.Active ?? false;
+
+                            objPatronProfileList.Add(objPatronProfile);
+                        }
+
+                        if (objPatronProfileList != null && objPatronProfileList.Count > 0)
+                        {
+                            patronInfo.patronAddress = objPatronProfileList.ToArray<ATIOutboundAllMessages.patronAddress>();
+                        }
+                    }
+                }
+            }
+            #endregion
+
+            #region Phone
+            {
+                if (PhoneChanged)
+                {
+                    List<UC_PL_Phone> playerPhonees = playerBLL.GetPlayerPhoneWithPlayerID(PlayerId);
+                    if (playerPhonees != null && playerPhonees.Count() > 0)
+                    {
+                        playerPhonees.RemoveAll(X => (X.Active ?? false) == false);
+
+                        var objPatronPhoneList = new List<ATIOutboundAllMessages.patronPhone>();
+                        foreach (UC_PL_Phone Phone in playerPhonees)
+                        {
+                            var Phonetype = playerBLL.GetPlayerPhoneTypeWithTypeID(Phone.PhoneTypeID ?? 0, propertyID);
+                            if (Phonetype != null)
+                            {
+                                var objPatronPhone = new ATIOutboundAllMessages.patronPhone();
+                                objPatronPhone = new ATIOutboundAllMessages.patronPhone();
+
+                                objPatronPhone.phoneAreaCode = Phone.PhoneAreaCode;
+                                objPatronPhone.phoneCallTo = Phone.CallToPhone ?? false;
+                                objPatronPhone.phoneCountryCode = Phone.PhoneCountry;
+                                objPatronPhone.phoneExclude = Phone.ExcludePhone ?? false;
+                                objPatronPhone.phoneNumber = SafeDataUtil.SafeString(Phone.PhoneNumber);
+                                objPatronPhone.phonePrimary = Phone.Primary ?? false;
+
+                                // set to true if NULL or true, false if false
+                                objPatronPhone.phoneActive = Phone.Active.HasValue && Phone.Active.Value == false ? false : true;
+
+                                objPatronPhone.patronPhoneId = Phonetype.PhoneType;
+
+                                objPatronPhoneList.Add(objPatronPhone);
+                            }
+                        }
+                        if (objPatronPhoneList != null && objPatronPhoneList.Count > 0)
+                        {
+                            patronInfo.patronPhone = objPatronPhoneList.ToArray<ATIOutboundAllMessages.patronPhone>();
+                        }
+
+                    }
+
+                }
+            }
+            #endregion
+
+            #region Email
+            {
+                if (EmailChanged)
+                {
+                    List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId);
+                    if (playerEmailes != null && playerEmailes.Count() > 0)
+                    {
+                        var objPatronEmailList = new List<ATIOutboundAllMessages.patronEmail>();
+
+                        for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
+                        {
+                            var emailType = playerBLL.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyID);
+
+                            if (emailType != null)
+                            {
+                                var objPatronEmail = new ATIOutboundAllMessages.patronEmail();
+                                objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress.Trim();
+                                objPatronEmail.emailActive = playerEmailes[iCount].Active ?? false;
+                                objPatronEmail.emailPrimary = playerEmailes[iCount].Primary ?? false;
+                                objPatronEmail.emailExclude = playerEmailes[iCount].ExcludeEmail ?? false;
+                                objPatronEmail.patronEmailId = emailType.EmailType;
+                                objPatronEmailList.Add(objPatronEmail);
+                            }
+                        }
+
+                        if (objPatronEmailList != null && objPatronEmailList.Count > 0)
+                        {
+                            patronInfo.patronEmail = objPatronEmailList.ToArray<ATIOutboundAllMessages.patronEmail>();
+                        }
+
+                    }
+                }
+            }
+            #endregion
+
+            #region Ident
+            {
+                if (IdentChanged)
+                {
+                    List<UC_PL_Identification> playerIdentes = playerBLL.GetPlayerIdentificationWithPlayerID(PlayerId);
+                    if (playerIdentes != null && playerIdentes.Count() > 0)
+                    {
+                        List<UC_X_IdentificationTypeMaster> lstIdentificationTypeMaster = playerBLL.GetIdentificationTypeMaster();
+                        bool IsSSN;
+                        var objPatronIdentList = new List<ATIOutboundAllMessages.patronIdent>();
+                        for (var iCount = 0; iCount < playerIdentes.Count; ++iCount)
+                        {
+                            var idnt = playerBLL.GetPlayerIdentWithIdentTypeID((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].IdentificationTypeID)), propertyID);
+                            if (idnt != null)
+                            {
+                                // ALLOW SSN UPDATES to go to ATI now, because in earlier versions this could cause ATI to remove SSNs 
+                                // from players' accounts
+
+                                //// do not send SSN updates to ATI
+                                //if (idnt.IdentificationTypeMasterID == GlobalConstants.IdentificationTypeMasterSSN && idnt.Active.HasValue)
+                                //    continue;
+                                IsSSN = lstIdentificationTypeMaster?.FirstOrDefault(x => x.IdentificationTypeMasterID == idnt.IdentificationTypeMasterID)?.IsSSN ?? false;
+                                var objPatronIdent = new ATIOutboundAllMessages.patronIdent();
+
+                                var country = playerBLL.GetPlayerDestinationCountryCode((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].CountryCodeID)), propertyID);
+                                if (country != null)
+                                    objPatronIdent.countryId = country.CountryCode;
+
+                                //Not setting ExpirationDate and State in case of Identification type is SSN
+                                if (!IsSSN)
+                                {
+                                    var expDate = DateUtils.GetSafeDate(playerIdentes[iCount].ExpireDate);
+                                    if (expDate != null)
+                                        objPatronIdent.identExp = (playerIdentes[iCount].ExpireDate.Value.Date == DateUtils.FirstSqlServerDate()) ? DateTime.MinValue : playerIdentes[iCount].ExpireDate.Value; ;
+                                    objPatronIdent.identExpSpecified = expDate != null;
+
+                                    var state = playerBLL.GetPlayerStateWithCountryID((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].StateCodeID)));
+                                    if (state != null)
+                                        objPatronIdent.stateProvId = SafeDataUtil.SafeStringNull(state.StateCode);
+                                }
+
+
+                                // if it exists in the DB, this is set to true
+                                // only when we are deleting is this set to false
+                                objPatronIdent.identActive = true;
+
+                                if (idnt != null)
+                                {
+                                    objPatronIdent.identId = SafeDataUtil.SafeString(idnt.IdentificationType);
+                                    objPatronIdent.patronIdentId = SafeDataUtil.SafeString(idnt.IdentificationType);
+                                }
+                                objPatronIdent.identNum = SafeDataUtil.SafeString(playerIdentes[iCount].IDNumber);
+
+                                if (String.IsNullOrEmpty(objPatronIdent.stateProvId))
+                                    objPatronIdent.stateProvId = String.Empty;
+
+                                objPatronIdentList.Add(objPatronIdent);
+                            }
+                        }
+                        if (objPatronIdentList != null && objPatronIdentList.Count > 0)
+                        {
+                            patronInfo.patronIdent = objPatronIdentList.ToArray<ATIOutboundAllMessages.patronIdent>();
+                        }
+                    }
+
+
+                }
+            }
+            #endregion
+
+            #region Stop
+            {
+                if (StopChanged)
+                {
+                    List<CommonSharedEntity.PlayerStopInfo> stopDetails = _exclusionManager.GetPlayerStopCodes(PlayerId, null, patron.propertyId, string.Empty);
+                    int dapCount = stopDetails.IsNullOrEmpty() ? 0 : stopDetails.Count;
+                    if (dapCount > 0)
+                    {
+                        patronInfo.patronStop = new ATIOutboundAllMessages.patronStop[dapCount];
+                        int nextIndex = 0;
+                        foreach (var stopCode in stopDetails)
+                        {
+                            patronInfo.patronStop[nextIndex] = new ATIOutboundAllMessages.patronStop();
+                            var objPatronStop = patronInfo.patronStop[nextIndex];
+                            objPatronStop.endDateTime = stopCode.EndDateTime;
+                            objPatronStop.endDateTimeSpecified = true;
+                            objPatronStop.startDateTime = stopCode.EffectiveDateTime;
+                            objPatronStop.startDateTimeSpecified = true;
+                            objPatronStop.stopAction = ATIOutboundAllMessages.patronStopStopAction.Warning;
+                            objPatronStop.stopActive = true;
+                            objPatronStop.stopId = stopCode.StopType;
+                            nextIndex++;
+                        }
+                    }
+                }
+            }
+            #endregion
+
+            #region Clubs
+            {
+
+                if (ClubChanged)
+                {
+                    UC_PL_Tier playerTier = playerBLL.GetPlayerTier(PlayerId);
+                    UC_X_Tier tier = null;
+                    if (playerTier != null)
+                    {
+                        tier = playerBLL.GetTier(playerTier.TierID);
+                    }
+
+                    if (tier != null)
+                    {
+                        patronInfo.patronClub = new ATIOutboundAllMessages.patronClub[1];
+                        patronInfo.patronClub[0] = new ATIOutboundAllMessages.patronClub();
+
+                        if (PropertyUtils.PropertyVersion(propertyID) == S2SVersion.S2S126)
+                        {
+                            patronInfo.patronClub[0].clubId = tier.ATITierID;
+                        }
+                        else
+                        {
+                            patronInfo.patronClub[0].clubId = tier.BallyTierID;
+                        }
+                        patronInfo.patronClub[0].clubExpDate = playerTier.ExpirationDate ?? DateTime.UtcNow;
+                        patronInfo.patronClub[0].clubEffDate = playerTier.EarnedDate ?? DateTime.UtcNow;
+
+                        patronInfo.patronClub[0].clubActive = true;
+
+
+                    }
+
+                    ATIOutboundAllMessages.patronCustom playerCardCustom = null;
+                    UC_PL_Card playerCard = playerBLL.GetPlayerCard(PlayerId, true);
+                    playerCardCustom = new ATIOutboundAllMessages.patronCustom();
+                    playerCardCustom.patronCustomId = "cardSuffix";
+
+                    if (playerCard != null)
+                        playerCardCustom.patronCustomValue = SafeDataUtil.SafeString(playerCard.CardSuffix);
+
+                    if (String.IsNullOrEmpty(playerCardCustom.patronCustomValue))
+                        playerCardCustom.patronCustomValue = "0";
+
+                    patronInfo.patronCustom = new ATIOutboundAllMessages.patronCustom[1];
+                    patronInfo.patronCustom[0] = playerCardCustom;
+                }
+            }
+            #endregion
+
+            #region Custom Card Suffix
+            //ATIOutboundAllMessages.patronCustom playerCardCustom = null;
+            //UC_PL_Card playerCard = playerBLL.GetPlayerCard(playerID);
+            //if (playerCard != null)
+            //{
+            //    playerCardCustom = new ATIOutboundAllMessages.patronCustom();
+            //    playerCardCustom.patronCustomId = "cardSuffix";
+            //    playerCardCustom.patronCustomValue = SafeDataUtil.SafeString(playerCard.CardSuffix);
+            //}
+            #endregion
+
+            ATIOutboundAllMessages.patronCustom playerPropertyCustom = null;
+            #region Player Property
+            //RAHUL KUMAR: COMMENTED FOR TICKET # 177
+            //PlayerBLL pBLL = new PlayerBLL();
+            //UC_PL_DomProp plDompProp = pBLL.GetPlayerDompProp(obj.PlayerID);
+            //if (plDompProp != null)
+            //{
+            //    string corpProp = PropertyUtils.PropertyCodeFromId(plDompProp.DominantProperty ?? 0);
+            //    if (corpProp != null && corpProp != string.Empty)
+            //    {
+            //        playerPropertyCustom = new ATIOutboundAllMessages.patronCustom();
+            //        playerPropertyCustom.patronCustomId = "playerProperty";
+            //        playerPropertyCustom.patronCustomValue = corpProp;
+            //    }
+            //}
+            #endregion
+
+            if (playerPropertyCustom != null)
+            {
+                patronInfo.patronCustom = new ATIOutboundAllMessages.patronCustom[1];
+                patronInfo.patronCustom[0] = playerPropertyCustom;
+            }
+
+            #region Pin
+            {
+                //List<UC_PL_PlayerPIN> playerPin = tDal.GetPlayerPINWithPlayerID(playerID);
+                //if (playerPin != null && playerPin.Count() > 0)
+                //{
+                //    patronInfo.patronPIN = new ATIOutboundAllMessages.patronPIN();
+                //    patronInfo.patronPIN.pinNumber = playerPin[0].PlayerPIN;
+                //}
+            }
+            #endregion
+            #endregion
+
+            return result;
+        }
+
+        private BallyModifyPlayerInfoRequest.s2sMessage ToPlayerUpdateS2SMessage151(long propertyId, out long messageID, string propId = "")
+        {
+
+            string propCode = propId;
+            BallyModifyPlayerInfoRequest.s2sMessage result = new BallyModifyPlayerInfoRequest.s2sMessage();
+            result.s2sBody = new BallyModifyPlayerInfoRequest.s2sMessageS2sBody();
+            result.s2sHeader = new BallyModifyPlayerInfoRequest.s2sMessageS2sHeader();
+            result.s2sBody.playerInfo = new BallyModifyPlayerInfoRequest.playerInfo();
+            result.s2sBody.playerInfo.modifyPlayerInfo = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfo();
+
+            result.s2sHeader.fromSystem = PropertyUtils.UniversalPropertyOutboundHost(propertyId);
+            result.s2sHeader.toSystem = PropertyUtils.PropertyInboundHost(propertyId);
+
+            PlayerBLL playerBLL = new PlayerBLL();
+            result.s2sHeader.messageId = db.usp_UC_X_GetNewSequenceNumber();
+            messageID = result.s2sHeader.messageId;
+            result.s2sHeader.dateTimeSent = (DateTime)HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now);
+
+            result.s2sBody.playerInfo.transDateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            result.s2sBody.playerInfo.transStation = TransStation;
+            result.s2sBody.playerInfo.transEmployee = TransEmployee;
+
+            result.s2sBody.playerInfo.gameDate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            result.s2sBody.playerInfo.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+
+            List<UC_PL_Address> previousAddressList = null;
+
+            string title = null;
+            var player = playerBLL.GetPlayerWithPlayerID(PlayerId);
+            UC_X_Title xTitle = playerBLL.GetTitleWithPlayerTitleID(player.TitleID ?? 0);
+
+            if (xTitle != null)
+                title = xTitle.Title;
+
+            PopulateUpdatePlayerStructureFromDB(previousAddressList, PlayerId, UniversalPlayerId, propertyId, propCode, TransactionType.PlayerUpdate, result, null, ProfileChanged, AddressChanged, EmailChanged, IdentChanged, StopChanged, PhoneChanged, ClubChanged, false, (title != null && title.Trim() == "") ? true : false);
+            return result;
+
+        }
+
+        private UC_X_Config LoadConfigurationByName(string configurationName)
+        {
+            UC_X_Config config = db.usp_UC_X_Config_GetFirst(null, configurationName);
+            return config;
+        }
+
+        private List<UC_X_ConfigDetail> LoadConfigurationDetailsByConfigurationName(string configurationName)
+        {
+            UC_X_Config config = LoadConfigurationByName(configurationName);
+            if (config == null)
+                return null;
+            List<UC_X_ConfigDetail> configList = db.usp_UC_X_ConfigDetail_GetAll(null, config.ConfigID);
+            return configList;
+        }
+
+        public int PUSHPropertyMODValue(long propertyID)
+        {
+            return (int)propertyID % PushEngineTotalPropertyMOD;
+        }
+
+        public void SyncPlayerPin(string pin, long sourcePropertyId,long loginUserId, bool isForeignEnrollment = false)
+        {
+            long messageId = 0;
+            PublishHelper publishHelper = new PublishHelper();
+
+            UC_X_Config pushEnginePlayerModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
+            if (pushEnginePlayerModConfig == null)
+                throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+            PushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
+
+            UC_X_Config pushEnginePropertyModConfig = LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
+            if (pushEnginePropertyModConfig == null)
+                throw new Exception("Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId);
+            PushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
+
+            int playerModValue = SafeDataUtil.SafeInt(PlayerId % PushEngineTotalPlayerMOD);
+
+            List<UC_X_Property> otherATIPropertyList = db.usp_UC_GetOther_Player_Properties(_propertyId, PlayerId, "ATI");
+            List<UC_X_Property> otherBallyPropertyList = db.usp_UC_GetOther_Player_Properties(_propertyId, PlayerId, "BALLY");
+
+            if (isForeignEnrollment)
+            {
+                otherATIPropertyList = db.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(sourcePropertyId, "ATI");
+                otherBallyPropertyList = db.usp_UC_X_Property_GetPushEnrollmentPropertyDetail(sourcePropertyId, "BALLY");
+            }
+
+            string propCode = string.Empty;
+            PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
+            DataSet ds = propDetailDal.GetPropertyByPropID(sourcePropertyId);
+            if (ds != null && ds.Tables[0].Rows.Count > 0)
+                propCode = ds.Tables[0].Rows[0]["CorpProp"].ToString();
+
+            PinCreateAndUpdateTransaction cardCreateUpdateObj = new PinCreateAndUpdateTransaction();
+            cardCreateUpdateObj.GamingDateTime = DateTime.Now;
+            cardCreateUpdateObj.IsPinCreate = true;
+            cardCreateUpdateObj.Pin = pin;
+            cardCreateUpdateObj.PinActive = true;
+            cardCreateUpdateObj.PlayerID = PlayerId;
+            cardCreateUpdateObj.PlayerMod = playerModValue;
+            cardCreateUpdateObj.PropertyID = sourcePropertyId;
+            cardCreateUpdateObj.PropertyIDCode = propCode;
+            //cardCreateUpdateObj.S2SMessage = null;
+            cardCreateUpdateObj.TransactionType = TransactionType.PinCreate;
+            cardCreateUpdateObj.TransactionVersion = S2SVersion.S2S151;
+            cardCreateUpdateObj.TransDateTime = DateTime.Now;
+            cardCreateUpdateObj.TransStation = TransStation;
+            cardCreateUpdateObj.TrTransEmployee = TransEmployee;
+            cardCreateUpdateObj.UnivPlayerID = UniversalPlayerId;
+
+            string outBoundMessage = string.Empty;
+            foreach (UC_X_Property property in otherATIPropertyList)
+            {
+                var s2smessage126 = ToPinCreateS2SMessage126(cardCreateUpdateObj, false, out messageId, property);
+
+                outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATIOutboundAllMessages.s2sMessage>(s2smessage126);
+                DataTable dt = GetOutboundTransactionDataTable(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), outBoundMessage, GlobalConstants.WebApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                DataSet dsNew = new DataSet();
+                dsNew.Tables.Add(dt);
+                publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+            }
+
+            foreach (UC_X_Property property in otherBallyPropertyList)
+            {
+                var s2smessage151 = ToPinUpdateS2SMessage151(cardCreateUpdateObj, true, out messageId, property);
+
+                outBoundMessage = SerializeUtils.SerializeObjectToXmlString<BallyPinUpdateRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
+                DataTable dt = GetOutboundTransactionDataTable(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), outBoundMessage, GlobalConstants.WebApp, string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                DataSet dsNew = new DataSet();
+                dsNew.Tables.Add(dt);
+                publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+            }
+        }
+
+        private ATIOutboundAllMessages.s2sMessage ToPinCreateS2SMessage126(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
+        {
+            messageID = 0;
+            var result = new ATIOutboundAllMessages.s2sMessage();
+
+            result.Items = new Object[2];
+
+            var header = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
+
+            var body = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
+
+            body.Items = new Object[1];
+            var patron = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.patron>(ref body.Items[0]);
+
+
+            patron.Item = new Object();
+            patron.Item = new ATIOutboundAllMessages.updatePatron();
+            var updatePatron = patron.Item as ATIOutboundAllMessages.updatePatron;
+
+            var patroninfo = new ATIOutboundAllMessages.patronInfo[1];
+            patroninfo[0] = new ATIOutboundAllMessages.patronInfo();
+            updatePatron.patronInfo = patroninfo;
+
+            var patronTransData = new ATIOutboundAllMessages.patronTransData();
+            updatePatron.patronTransData = patronTransData;
+
+            var patronPin = new ATIOutboundAllMessages.patronPIN();
+            patroninfo[0].patronPIN = patronPin;
+
+            #region ATI
+
+            var currenPropId = property == null ? obj.PropertyIDCode : property.CorpProp;
+            header.fromSystem = PropertyUtils.UniversalPropertyOutboundHost(currenPropId);
+            header.toSystem = PropertyUtils.PropertyInboundHost(currenPropId);
+
+
+            header.messageId = db.usp_UC_X_GetNewSequenceNumber();
+            messageID = header.messageId;
+            header.referencemessageId = SafeDataUtil.SafeLong(messageID);
+            header.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
+
+
+            if (property == null)
+            {
+                patron.propertyId = obj.PropertyIDCode;
+                patron.commandId = header.messageId; // inBoundMessage.s2sBody.patron.commandId;
+            }
+            else
+            {
+                patron.propertyId = property.CorpProp;
+                patron.commandId = header.messageId; //(uint)SafeDataUtil.SafeInt(SafeDataUtil.SafeInt(property.CorpPropMsg).ToString() + inBoundMessage.s2sBody.patron.commandId.ToString());
+            }
+
+            patron.dateTime = DateTime.Now;
+
+            patron.timeToLive = GatewayServiceConfig.ATI_TimeToLive(TransactionType.PinCreate); ;
+            patron.sessionType = ATIOutboundAllMessages.sessionType.request;
+            //patron.sessionRetry = inBoundMessage.s2sBody.patron.sessionRetry;
+
+
+            patroninfo[0].patronId = new ATIOutboundAllMessages.patronId { Value = obj.UnivPlayerID.Trim() };
+            patronPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
+            patronPin.pinActive = obj.PinActive;
+
+            if (obj.TransactionType == TransactionType.PinCreate)
+                patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.add;
+            else if (obj.TransactionType == TransactionType.PinUpdate)
+                patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.update;
+
+            patronTransData.transDateTime = obj.TransDateTime;
+            patronTransData.transStation = "UNIV";
+            patronTransData.postedBy = "UNIV";
+            patronTransData.approvedBy = "";
+
+            #endregion
+
+            return result;
+        }
+
+        private BallyPinUpdateRequest.s2sMessage ToPinUpdateS2SMessage151(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
+        {
+            messageID = 0;
+            BallyPinUpdateRequest.s2sMessage result = new BallyPinUpdateRequest.s2sMessage();
+            result.s2sBody = new BallyPinUpdateRequest.s2sMessageS2sBody();
+            result.s2sHeader = new BallyPinUpdateRequest.s2sMessageS2sHeader();
+            result.s2sBody.playerInfo = new BallyPinUpdateRequest.playerInfo();
+            result.s2sBody.playerInfo.modifyPlayerPin = new BallyPinUpdateRequest.playerInfoModifyPlayerPin();
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin = new BallyPinUpdateRequest.playerInfoModifyPlayerPinPlayerPin();
+
+            #region Bally PIN Create
+
+            var currenPropId = property == null ? obj.PropertyIDCode : property.CorpProp;
+            result.s2sHeader.fromSystem = PropertyUtils.UniversalPropertyOutboundHost(currenPropId);
+            result.s2sHeader.toSystem = PropertyUtils.PropertyInboundHost(currenPropId);
+
+            result.s2sHeader.messageId = db.usp_UC_X_GetNewSequenceNumber();
+            messageID = result.s2sHeader.messageId;
+            result.s2sHeader.referenceMessageId = 0;//SafeDataUtil.SafeLong(inBoundMessage.s2sHeader.messageId)
+            result.s2sHeader.referenceMessageIdSpecified = true;
+            result.s2sHeader.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
+
+            if (property == null)
+            {
+                result.s2sBody.playerInfo.propertyId = obj.PropertyIDCode;
+                result.s2sBody.playerInfo.commandId = result.s2sHeader.messageId;// SafeDataUtil.SafeLong(inBoundMessage.s2sBody.playerInfo.commandId);
+            }
+            else
+            {
+                result.s2sBody.playerInfo.propertyId = property.CorpProp;
+                result.s2sBody.playerInfo.commandId = result.s2sHeader.messageId;// SafeDataUtil.SafeLong(property.CorpPropMsg + SafeDataUtil.SafeString(inBoundMessage.s2sBody.playerInfo.commandId));
+            }
+            result.s2sBody.playerInfo.dateTime = DateTime.Now;
+
+            result.s2sBody.playerInfo.transEmployee = "UNIV";
+            result.s2sBody.playerInfo.commandId = messageID;
+            result.s2sBody.playerInfo.commandIdSpecified = true;
+            result.s2sBody.playerInfo.timeToLive = GatewayServiceConfig.BALLY_TimeToLive(TransactionType.PinCreate);
+            result.s2sBody.playerInfo.timeToLiveSpecified = true;
+            result.s2sBody.playerInfo.retryCount = 0;
+            result.s2sBody.playerInfo.retryCountSpecified = true;
+            //result.s2sBody.playerInfo.sessionId = SafeDataUtil.SafeLong(inBoundMessage.s2sBody.playerInfo.sessionId);
+            //result.s2sBody.playerInfo.sessionIdSpecified = true;
+            //result.s2sBody.playerInfo.sessionRetry = SafeDataUtil.SafeInt(inBoundMessage.s2sBody.playerInfo.sessionRetry);
+            //result.s2sBody.playerInfo.sessionRetrySpecified = true;
+
+            result.s2sBody.playerInfo.sessionType = ATIOutboundAllMessages.sessionType.request.ToString();
+            result.s2sBody.playerInfo.clientId = GatewayServiceConfig.BALLY_CLIENTID;
+            result.s2sBody.playerInfo.clientType = GlobalConstants.S2S_SYSTEM;
+            result.s2sBody.playerInfo.transAction = ATIOutboundAllMessages.patronTransDataTransAction.add.ToString();
+            result.s2sBody.playerInfo.transDateTime = DateTime.Now;
+            result.s2sBody.playerInfo.transApproved = "";
+            result.s2sBody.playerInfo.modifyPlayerPin.playerId = obj.UnivPlayerID.Trim();
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = true;
+            #endregion
+
+            return result;
+        }
+
+        public bool PopulateUpdatePlayerStructureFromDB(List<UC_PL_Address> previousAddresses, long playerId, string univPlayerId, long propertyId, string propertyCode, TransactionType transactionType, BallyModifyPlayerInfoRequest.s2sMessage objResponse, long? transactionID, bool includeProfileChanged = true, bool includeAddress = true, bool includeEmail = true, bool includeIdent = true, bool includeStop = true, bool includePhone = true, bool includeCard = true, bool includePin = true, bool blankTitle = false, long OriginatingPropertyID = 0)
+        {
+            //var objPatronTagList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag>();
+            PlayerBLL playerbll = new PlayerBLL();
+            //string hostSubType = playerbll.GetHostSubType(propertyId);
+            objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerId = univPlayerId.Trim();
+            objResponse.s2sBody.playerInfo.propertyId = propertyCode;
+
+            objResponse.s2sBody.playerInfo.commandId = GatewayServiceConfig.BALLY_CommandID();
+            objResponse.s2sBody.playerInfo.commandIdSpecified = true;
+            objResponse.s2sBody.playerInfo.sessionId = GatewayServiceConfig.BALLY_SessionID();
+            objResponse.s2sBody.playerInfo.sessionIdSpecified = true;
+            objResponse.s2sBody.playerInfo.sessionType = "response";
+            objResponse.s2sBody.playerInfo.sessionRetry = 0;
+            objResponse.s2sBody.playerInfo.sessionRetrySpecified = false;
+            objResponse.s2sBody.playerInfo.retryCount = 0;
+            objResponse.s2sBody.playerInfo.retryCountSpecified = false;
+            objResponse.s2sBody.playerInfo.sessionType = "request";
+            objResponse.s2sBody.playerInfo.timeToLive = GatewayServiceConfig.BALLY_TimeToLive(transactionType);
+            objResponse.s2sBody.playerInfo.timeToLiveSpecified = false;
+            objResponse.s2sBody.playerInfo.clientId = GatewayServiceConfig.BALLY_CLIENTID;
+            objResponse.s2sBody.playerInfo.clientType = GlobalConstants.S2S_SYSTEM;
+            objResponse.s2sBody.playerInfo.transAction = "update";
+            objResponse.s2sHeader.referenceMessageId = 0;
+            objResponse.s2sHeader.referenceMessageIdSpecified = false;
+
+            var player = playerbll.GetPlayerWithPlayerID(playerId);
+
+            //Modified for registeredDateTime start --- need to review
+            //DateTime registeredDateTime = new DateTime();
+            //registeredDateTime = playerbll.GetEnrollDate(playerId);
+            //End
+            var flags = db.USP_UC_PL_ExternalFlags_Get(playerId, propertyId);
+
+            objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
+
+            if (includeProfileChanged)
+            {
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.firstName = SafeDataUtil.SafeUpperStringNull(player.FirstName);
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.lastName1 = SafeDataUtil.SafeUpperStringNull(player.LastName);
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.fullName = SafeDataUtil.SafeUpperStringNull(player.FullName);
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.middleName = SafeDataUtil.SafeUpperStringNull(player.MiddleName);
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.birthDateSpecified = true;
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.registeredDateTime = DateUtils.GetSafeDate(player.CreatedDate) ?? DateTime.Now; ;
+                //objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.registeredDateTime = DateUtils.GetSafeDate(registeredDateTime) ?? DateTime.Now; ;
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.registeredDateTimeSpecified = true;
+
+                UC_X_Title xTitle = db.usp_UC_X_Title_GetByKey(player.TitleID);
+                UC_X_Title xNewTitle = null;
+
+                if (xTitle != null)
+                    xNewTitle = db.usp_UC_X_Title_GetFirst(null, null, null, propertyId, null, xTitle.TitleMasterID);
+                else
+                    db.usp_UC_L_LawsProcess_AddLog(transactionID, "Error", "Title information not available with Player record.");
+
+                if (xNewTitle != null)
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.title = SafeDataUtil.SafeStringNull(xNewTitle.Title);
+                else
+                {
+                    if (blankTitle)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.title = "";
+                    }
+                    else
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.title = null;
+                    }
+                }
+
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.preferredName = SafeDataUtil.SafeUpperStringNull(player.PreferredName);
+
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.suffix = SafeDataUtil.SafeUpperStringNull(player.Suffix);
+                objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerVIP = player.PlayerVIP ?? false;
+
+                if (flags.Exists(f => f.ExternalFlagType == ExternalFlagTypes.ACCOUNTSTATUS))
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.accountStatus = flags.Find(f => f.ExternalFlagType == ExternalFlagTypes.ACCOUNTSTATUS).ExternalFlagValue;
+
+                if (flags.Exists(f => f.ExternalFlagType == ExternalFlagTypes.ACCOUNTTYPE))
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.accountType = flags.Find(f => f.ExternalFlagType == ExternalFlagTypes.ACCOUNTTYPE).ExternalFlagValue;
+
+                var physDesc = db.usp_UC_PL_PhysicalDesc_GetFirst(null, player.PlayerID);
+                if (physDesc != null)
+                {
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.eyeColor = physDesc.PlayerEyeColor;
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.genderType = playerbll.DBGenderTypeToBallyGenderType(physDesc.GenderType);
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.hairColor = physDesc.PlayerHairColor;
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerHeight = SafeDataUtil.SafeLong(physDesc.PlayerHeight);
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerHeightSpecified = (objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerHeight != 0);
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerWeight = SafeDataUtil.SafeLong(physDesc.PlayerWeight);
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerWeightSpecified = (objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerWeight != 0); ;
+                }
+            }
+
+            UC_PL_DomProp plDompProp = playerbll.GetPlayerDompProp(playerId);
+            if (plDompProp != null)
+            {
+                string corpProp = PropertyUtils.PropertyCodeFromId(plDompProp.DominantProperty ?? 0);
+                if (corpProp != null && corpProp != string.Empty)
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.playerProperty = corpProp;
+            }
+
+            #region Clubs
+            if (includeCard)
+            {
+                UC_PL_Tier playerTier = playerbll.GetPlayerTier(playerId);
+                UC_X_Tier tier = null;
+                if (playerTier != null)
+                {
+                    tier = playerbll.GetTier(playerTier.TierID);
+                }
+
+                if (tier != null)
+                {
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerClub();
+
+                    UC_PL_Card playerCard = playerbll.GetPlayerCard(playerId, true);
+
+                    if (PropertyUtils.PropertyVersion(propertyId) == S2SVersion.S2S126)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.clubId = tier.ATITierID;
+                    }
+                    else
+                    {
+                        if (playerCard != null)
+                            objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.clubId = SafeDataUtil.SafeStringNull(SafeDataUtil.SafeString(playerCard.CardID));
+                        //objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.clubId = tier.BallyTierID;
+                    }
+
+                    if (playerTier.ExpirationDate != null)
+                    {
+                        //objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubExpDate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(playerTier.ExpirationDate ?? DateTime.Now) ?? DateTime.Now;
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubExpDate = playerTier.ExpirationDate ?? DateTime.Now;
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubExpDateSpecified = true;
+                    }
+                    else
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubExpDateSpecified = false;
+                    }
+
+                    // playerClub active always
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubActive = true;
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubActiveSpecified = true;
+
+                    //if (playerTier.EarnedDate != null)
+                    //{
+                    //    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubEffDate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(playerTier.EarnedDate ?? DateTime.Now) ?? DateTime.Now;
+                    //    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubEffDateSpecified = true;
+                    //}
+                    //else
+                    //{
+                    //    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubEffDateSpecified = false;
+
+                    //}
+
+                    // always set effective date to DateTime.Now and always send it
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubEffDate = DateTime.Now;
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.playerClubEffDateSpecified = true;
+
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.clubName = tier.TierName;
+
+
+                    if (playerCard != null)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.cardSuffix = SafeDataUtil.SafeInt(playerCard.CardSuffix);
+                        //objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.cardId = SafeDataUtil.SafeStringNull(SafeDataUtil.SafeString(playerCard.CardID));
+                    }
+                    else
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.cardSuffix = 0;
+                    // always send the suffix..
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub.cardSuffixSpecified = true;
+
+
+
+                }
+            }
+            #endregion
+
+            #region Address
+
+            if (includeAddress)
+            {
+                List<UC_PL_Address> playerAddresses = GetConvertedAddress();
+
+                if (playerAddresses != null && playerAddresses.Count() > 0)
+                {
+                    var objPatronAddressList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
+                    //objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerAddress;
+
+                    new BallyAddressScrubber().ValidateAddresses(player.PlayerID, playerAddresses, propertyId);
+
+                    foreach (UC_PL_Address address in playerAddresses)
+                    {
+                        var addresstype = playerbll.GetPlayerAddressTypeWithTypeID(address.AddressTypeID ?? 0, propertyId);
+                        if (addresstype != null)
+                        {
+                            var objPatronAddress = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
+                            UC_PL_Address oldAddress = null;
+
+                            if (previousAddresses != null)
+                            {
+                                oldAddress = (from ADD in previousAddresses
+                                              where ADD.PlayerAddrID == address.PlayerAddrID
+                                              select ADD).FirstOrDefault();
+                            }
+
+                            objPatronAddress = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
+
+                            if (SafeDataUtil.SafeString(address.City).Trim() != string.Empty)
+                                objPatronAddress.addressCity = address.City.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.City).Trim() != string.Empty)
+                            {
+                                objPatronAddress.addressCity = string.Empty;
+                            }
+
+                            if (SafeDataUtil.SafeString(address.Address1).Trim() != string.Empty)
+                                objPatronAddress.addressLine1 = address.Address1.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.Address1).Trim() != string.Empty)
+                            {
+                                objPatronAddress.addressLine1 = string.Empty;
+                            }
+
+                            //Added For Returned field added
+                            objPatronAddress.returnedMail = address.Returned ?? false;
+                            objPatronAddress.returnedMailSpecified = true;
+
+                            if (SafeDataUtil.SafeString(address.Address2).Trim() != string.Empty)
+                                objPatronAddress.addressLine2 = address.Address2.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.Address2).Trim() != string.Empty)
+                            {
+                                objPatronAddress.addressLine2 = string.Empty;
+                            }
+                            if (SafeDataUtil.SafeString(address.Address3).Trim() != string.Empty)
+                                objPatronAddress.addressLine3 = address.Address3.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.Address3).Trim() != string.Empty)
+                            {
+                                objPatronAddress.addressLine3 = string.Empty;
+                            }
+
+                            if (SafeDataUtil.SafeString(address.ZipCode).Trim() != string.Empty)
+                                objPatronAddress.postCode = address.ZipCode.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.ZipCode).Trim() != string.Empty)
+                            {
+                                objPatronAddress.postCode = string.Empty;
+                            }
+
+                            // zip + 4 processing
+                            if (SafeDataUtil.SafeString(address.ZipPlusFour).Trim() != string.Empty)
+                                objPatronAddress.postCodeExt = address.ZipPlusFour.Trim();
+                            else if (oldAddress != null && SafeDataUtil.SafeString(oldAddress.ZipPlusFour).Trim() != string.Empty)
+                            {
+                                objPatronAddress.postCodeExt = string.Empty;
+                            }
+
+                            objPatronAddress.primaryAddress = address.Primary ?? false;
+                            objPatronAddress.primaryAddressSpecified = true;
+                            objPatronAddress.mailToAddress = address.Active ?? false;
+                            objPatronAddress.mailToAddressSpecified = true;
+
+                            if (addresstype != null)
+                            {
+                                objPatronAddress.addressType = addresstype.AddressType;
+                                objPatronAddress.addressId = addresstype.AddressTypeDesc;
+                            }
+
+                            var country = playerbll.GetSendingCountryType(propertyId, address.CountryCodeID ?? 0);
+                            if (country != null)
+                                objPatronAddress.countryCode = country.CountryCode;
+
+                            var state = playerbll.GetPlayerStateWithCountryID(address.StateCodeID ?? 0);
+                            if (state != null)
+                                objPatronAddress.stateProvCode = SafeDataUtil.SafeString(state.StateCode);
+
+                            if (flags.Exists(f => f.ExternalFlagType == ExternalFlagTypes.ADDRESS && f.ExternalFlag == objPatronAddress.addressType))
+                                objPatronAddress.addressStatus = flags.Find(f => f.ExternalFlagType == ExternalFlagTypes.ADDRESS && f.ExternalFlag == objPatronAddress.addressType).ExternalFlagValue;
+
+                            objPatronAddressList.Add(objPatronAddress);
+
+                            //#region PlayerTag
+                            //if (hostSubType == "1")
+                            //{
+                            //    var objPatronAddressOptInTag = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    var objPatronAddressPreferredTag = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    //objPatronAddressOptInTag.tagId = "ADDRESSOPTIN";
+                            //    objPatronAddressOptInTag.tagId = "ADOP";
+                            //    //objPatronAddressOptInTag.tagName = addresstype.AddressType.Trim().ToUpper();
+                            //    objPatronAddressOptInTag.tagName = addresstype.AddressType.Trim().ToUpper();
+                            //    objPatronAddressOptInTag.tagActive = address.OptIn ?? false;
+                            //    objPatronAddressOptInTag.tagActiveSpecified = true;
+                            //    //objPatronAddressPreferredTag.tagId = "ADDRESSPREFERRED";
+                            //    objPatronAddressPreferredTag.tagId = "ADPR";
+                            //    objPatronAddressPreferredTag.tagName = addresstype.AddressType.Trim().ToUpper();
+                            //    objPatronAddressPreferredTag.tagActive = address.Preferred ?? false;
+                            //    objPatronAddressPreferredTag.tagActiveSpecified = true;
+                            //    objPatronTagList.Add(objPatronAddressOptInTag);
+                            //    objPatronTagList.Add(objPatronAddressPreferredTag);
+                            //}
+                            //#endregion
+                        }
+                    }
+
+                    if (objPatronAddressList != null && objPatronAddressList.Count > 0)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerAddress = objPatronAddressList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
+                    }
+                }
+            }
+
+            #endregion
+
+            if (includeEmail)
+            {
+                List<UC_PL_Email> playerEmailes = playerbll.GetPlayerEmailWithPlayerID(playerId);
+                if (playerEmailes != null && playerEmailes.Count() > 0)
+                {
+
+                    var objPatronEmailList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
+                    for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
+                    {
+                        var emailType = playerbll.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyId);
+                        if (emailType != null)
+                        {
+                            var objPatronEmail = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail();
+
+                            string ContactTypeName = playerEmailes[iCount].Name;
+                            string ConfigValue = PlayerDAL.GetConfigDetailsByConfigCode("POPULATEEMPTYCONTACTVALUE");
+
+                            if ((ContactTypeName == "X" || ContactTypeName == "R") && ConfigValue == "Y")
+                                objPatronEmail.emailAddress = string.Empty;
+                            else
+                                objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress;
+
+                            objPatronEmail.emailStatus = ContactTypeName;
+                            objPatronEmail.excludeEmail = playerEmailes[iCount].ExcludeEmail ?? false;
+                            if (emailType != null)
+                            {
+                                objPatronEmail.emailId = emailType.EmailType;
+                            }
+                            objPatronEmailList.Add(objPatronEmail);
+                            //#region PlayerTag
+                            //if (hostSubType == "1")
+                            //{                              
+                            //    var objEmailOptin = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    var objEmailPreferred = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    objEmailOptin.tagId = "EMAILOPTIN";
+                            //    objEmailOptin.tagName = emailType.EmailType.Trim().ToUpper();
+                            //    objEmailOptin.tagActive = playerEmailes[iCount].Optin ?? false;
+                            //    objEmailOptin.tagActiveSpecified = true;
+
+                            //    objEmailPreferred.tagId = "EMAILPREFERRED";
+                            //    objEmailPreferred.tagName = emailType.EmailType.Trim().ToUpper();
+                            //    objEmailPreferred.tagActive = playerEmailes[iCount].Preferred ?? false;
+                            //    objEmailPreferred.tagActiveSpecified = true;
+                            //    objPatronTagList.Add(objEmailOptin);
+                            //    objPatronTagList.Add(objEmailPreferred);
+                            //    #endregion
+                            //}
+                            //if (flags.Exists(f => f.ExternalFlagType == ExternalFlagTypes.EMAIL && f.ExternalFlag == objPatronEmail.emailId))
+                            //    objPatronEmail.emailStatus = flags.Find(f => f.ExternalFlagType == ExternalFlagTypes.EMAIL && f.ExternalFlag == objPatronEmail.emailId).ExternalFlagValue;
+
+
+                        }
+                    }
+
+                    if (objPatronEmailList != null && objPatronEmailList.Count > 0)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerEmail = objPatronEmailList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
+                    }
+
+                }
+            }
+
+            if (includeIdent)
+            {
+                List<UC_PL_Identification> playerIdentes = playerbll.GetPlayerIdentificationWithPlayerID(playerId);
+
+                if (playerIdentes != null && playerIdentes.Count() > 0)
+                {
+                    List<UC_X_IdentificationTypeMaster> lstIdentificationTypeMaster = playerbll.GetIdentificationTypeMaster();
+                    bool IsSSN;
+                    var objPatronIdentList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
+
+                    for (var iCount = 0; iCount < playerIdentes.Count; ++iCount)
+                    {
+                        var idnt = playerbll.GetPlayerIdentWithIdentTypeID((long)(playerIdentes[iCount].IdentificationTypeID ?? 0), propertyId);
+                        if (idnt != null)
+                        {
+                            IsSSN = lstIdentificationTypeMaster?.FirstOrDefault(x => x.IdentificationTypeMasterID == idnt.IdentificationTypeMasterID)?.IsSSN ?? false;
+                            var objPatronIdent = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent();
+
+                            var country = playerbll.GetPlayerDestinationCountryCode((long)(playerIdentes[iCount].CountryCodeID ?? 0), propertyId);
+                            if (country != null)
+                                objPatronIdent.countryCode = country.CountryCode;
+
+                            //Not setting ExpirationDate and State in case of Identification type is SSN
+                            if (!IsSSN)
+                            {
+                                if (playerIdentes[iCount].ExpireDate != null)
+                                {
+                                    objPatronIdent.identExpiry = (playerIdentes[iCount].ExpireDate.Value.Date == DateUtils.FirstSqlServerDate()) ? DateTime.MinValue : playerIdentes[iCount].ExpireDate.Value;
+                                }
+
+                                var state = playerbll.GetPlayerStateWithCountryID((long)(playerIdentes[iCount].StateCodeID ?? 0));
+                                if (state != null)
+                                    objPatronIdent.stateProvCode = state.StateCode;
+                            }
+
+                            objPatronIdent.identExpirySpecified = true;
+
+                            if (idnt != null)
+                            {
+                                objPatronIdent.identId = idnt.IdentificationDesc;
+                                objPatronIdent.identType = SafeDataUtil.SafeString(idnt.IdentificationType);
+                            }
+
+                            objPatronIdent.identNumber = SafeDataUtil.SafeString(playerIdentes[iCount].IDNumber);
+
+                            if (DateUtils.IsDateValid(playerIdentes[iCount].IDVerifyDate))
+                            {
+                                objPatronIdent.verifiedDateTime = playerIdentes[iCount].IDVerifyDate.Value;
+                                objPatronIdent.verifiedDateTimeSpecified = true;
+                            }
+                            else
+                            {
+                                objPatronIdent.verifiedDateTimeSpecified = false;
+                            }
+
+                            objPatronIdentList.Add(objPatronIdent);
+                        }
+                    }
+
+                    if (objPatronIdentList != null && objPatronIdentList.Count > 0)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerIdent = objPatronIdentList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
+                    }
+
+
+                }
+            }
+
+            if (includePhone)
+            {
+                List<UC_PL_Phone> playerPhonees = playerbll.GetPlayerPhoneWithPlayerID(playerId);
+
+                if (playerPhonees != null && playerPhonees.Count() > 0)
+                {
+                    playerPhonees.RemoveAll(X => (X.Active ?? false) == false);
+
+                    var objPatronPhoneList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
+                    foreach (UC_PL_Phone Phone in playerPhonees)
+                    {
+                        var Phonetype = playerbll.GetPlayerPhoneTypeWithTypeID(Phone.PhoneTypeID ?? 0, propertyId);
+                        if (Phonetype != null)
+                        {
+                            string ContactTypeName = Phone.Name;
+                            string ConfigValue = PlayerDAL.GetConfigDetailsByConfigCode("POPULATEEMPTYCONTACTVALUE");
+
+                            var objPatronPhone = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
+                            objPatronPhone = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
+                            objPatronPhone.callToPhone = Phone.CallToPhone ?? false;
+                            objPatronPhone.callToPhoneSpecified = true;
+                            objPatronPhone.phoneCountry = Phone.PhoneCountry;
+                            objPatronPhone.excludePhone = Phone.ExcludePhone ?? false;
+                            if ((ContactTypeName == "X" || ContactTypeName == "R") && ConfigValue == "Y")
+                                objPatronPhone.phoneNumber = string.Empty;
+                            else
+                                objPatronPhone.phoneNumber = string.Concat(SafeDataUtil.SafeString(Phone.PhoneAreaCode), SafeDataUtil.SafeString(Phone.PhoneNumber));
+
+                            objPatronPhone.primaryPhone = Phone.Primary ?? false;
+                            objPatronPhone.primaryPhoneSpecified = true;
+
+                            if (Phonetype != null)
+                            {
+                                objPatronPhone.phoneId = Phonetype.PhoneTypeDesc;
+                                objPatronPhone.phoneType = Phonetype.PhoneType;
+                            }
+
+                            objPatronPhone.phoneStatus = ContactTypeName;
+                            objPatronPhoneList.Add(objPatronPhone);
+
+                            //#region PlayerTag
+                            //if (hostSubType == "1")
+                            //{
+                            //    var objPhoneOptin = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    var objPhonePreferred = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag();
+                            //    objPhoneOptin.tagId = "PHONEOPTIN";
+                            //    objPhoneOptin.tagName = Phonetype.PhoneType.Trim().ToUpper();
+                            //    objPhoneOptin.tagActive = Phone.Optin ?? false;
+                            //    objPhoneOptin.tagActiveSpecified = true;
+
+                            //    objPhonePreferred.tagId = "PHONEPREFERRED";
+                            //    objPhonePreferred.tagName = Phonetype.PhoneType.Trim().ToUpper();
+                            //    objPhonePreferred.tagActive = Phone.Preferred ?? false;
+                            //    objPhonePreferred.tagActiveSpecified = true;
+                            //    objPatronTagList.Add(objPhoneOptin);
+                            //    objPatronTagList.Add(objPhonePreferred);
+                            //}
+                            //#endregion
+                            //if (flags.Exists(f => f.ExternalFlagType == ExternalFlagTypes.PHONE && f.ExternalFlag == objPatronPhone.phoneType))
+                            //    objPatronPhone.phoneStatus = flags.Find(f => f.ExternalFlagType == ExternalFlagTypes.PHONE && f.ExternalFlag == objPatronPhone.phoneType).ExternalFlagValue;
+
+                        }
+                    }
+                    if (objPatronPhoneList != null && objPatronPhoneList.Count > 0)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerPhone = objPatronPhoneList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
+                    }
+                }
+            }
+
+            if (includeStop)
+            {
+                List<CommonSharedEntity.PlayerStopInfo> stopDetails = _exclusionManager.GetPlayerStopCodes(playerId, null, objResponse.s2sBody.playerInfo.propertyId, string.Empty);
+                int dapCount = stopDetails.IsNullOrEmpty() ? 0 : stopDetails.Count;
+                if (dapCount > 0)
+                {
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop[dapCount];
+                    int nextIndex = 0;
+                    foreach (var stopCode in stopDetails)
+                    {
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop[nextIndex] = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop();
+                        var objPatronStop = objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop[nextIndex];
+                        objPatronStop.stopEffectiveDate = stopCode.EffectiveDateTime;
+                        objPatronStop.stopEffectiveDateSpecified = true;
+                        objPatronStop.stopActive = true;
+                        objPatronStop.stopActiveSpecified = true;
+                        objPatronStop.stopType = stopCode.StopType;
+                        nextIndex++;
+                    }
+                }
+            }
+
+            if (includePin)
+            {
+                UC_PL_PlayerPIN playerPin = playerbll.GetPlayerPINWithPlayerID(playerId);
+                if (playerPin != null)
+                {
+                    if (playerPin.PlayerPIN != string.Empty)
+                    {
+                        if (objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile == null) objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.pinNumber = SafeDataUtil.SafeString(playerPin.PlayerPIN);
+                    }
+                }
+            }
+            //if (objPatronTagList != null && objPatronTagList.Count > 0)
+            //{
+            //    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerTag = objPatronTagList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerTag>();
+            //}  
+
+            return true;
+        }
+
+        private List<UC_PL_Address> GetConvertedAddress()
+        {
+            List<UC_PL_Address> plAddresses = new List<UC_PL_Address>();
+
+            try
+            {
+                var addresses = UpdateContactInformationDAL.GetPlayerAddress(PlayerId);
+
+                addresses = addresses.Where(X => !X.IsTempAddress || (X.IsTempAddress && X.TempAddressStartDateTime <= DateTime.Now && X.TempAddressEndDateTime >= DateTime.Now)).ToList();
+
+                var tempAddresses = addresses.Where(X => X.IsTempAddress).Select(A => A.AddressType).ToList();
+
+                addresses.RemoveAll(X => !X.IsTempAddress && tempAddresses.Contains(X.AddressType));
+
+                foreach (PlayerAddress address in addresses)
+                {
+                    plAddresses.Add(new UC_PL_Address
+                    {
+                        PlayerAddrID = address.ID,
+                        AddressTypeID = address.AddressTypeID,
+                        City = address.City,
+                        Address1 = address.Address1,
+                        Address2 = address.Address2,
+                        Address3 = address.Address3,
+                        Returned = address.Bad,
+                        ZipCode = address.ZipCode,
+                        ZipPlusFour = address.ZipPlusFour,
+                        Active = address.Active,
+                        CountryCodeID = address.CountryCodeID,
+                        StateCodeID = address.StateCodeID,
+                        Primary = address.Preferred,
+                        OptIn = address.OptIn,
+                        Preferred = address.Preferred
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetConvertedAddress", GetType().Name, ex.Message);
+            }
+            return plAddresses;
+        }
+
+        public BallyAddPlayerRequest.s2sMessage ToPlayerEnrollmentS2SMessage151(EnrollForeignPlayerTransaction obj, long PropertyIDToSend, out long messageID, string propId = "")
+        {
+
+            BallyAddPlayerRequest.s2sMessage result = new BallyAddPlayerRequest.s2sMessage();
+            PlayerBLL playerBLL = new PlayerBLL();
+
+            UC_PL_Player player = null;
+
+            if (obj.UnivPlayerID == null || obj.UnivPlayerID.Trim() == string.Empty)
+            {
+                player = playerBLL.GetPlayerWithPlayerID(SafeDataUtil.SafeLong(obj.PlayerID));
+                if (player != null)
+                {
+                    obj.UnivPlayerID = SafeDataUtil.SafeString(player.UniversalPlayerID);
+                }
+
+
+                if (obj.UnivPlayerID == null || obj.UnivPlayerID.Trim() == string.Empty)
+                {
+                    throw new ApplicationException("Player ID does not exist.");
+                }
+            }
+            else
+            {
+                player = playerBLL.GetPlayerWithPlayerID(SafeDataUtil.SafeLong(obj.PlayerID));
+                if (player != null)
+                {
+                    obj.UnivPlayerID = SafeDataUtil.SafeString(player.UniversalPlayerID);
+                }
+            }
+
+            long playerID = SafeDataUtil.SafeLong(obj.PlayerID);
+
+
+            result.s2sHeader = new BallyAddPlayerRequest.s2sMessageS2sHeader();
+            result.s2sBody = new BallyAddPlayerRequest.s2sMessageS2sBody();
+            var header = result.s2sHeader;
+            var body = result.s2sBody;
+
+            result.s2sBody.playerInfo = new BallyAddPlayerRequest.playerInfo();
+            var playerInfo = result.s2sBody.playerInfo;
+
+            result.s2sBody.playerInfo.addPlayerInfo = new BallyAddPlayerRequest.playerInfoAddPlayerInfo();
+            var addPlayerInfo = result.s2sBody.playerInfo.addPlayerInfo;
+
+
+            //if (String.IsNullOrEmpty(propId))
+            //    playerInfo.propertyId = obj.PropertyIDCode;
+            //else
+            //    playerInfo.propertyId = propId;
+
+            long propertyID = PropertyIDToSend; // SafeDataUtil.SafeLong(playerInfo.propertyId);
+
+            playerInfo.propertyId = PropertyUtils.PropertyCodeFromId(propertyID);
+
+
+            if (playerInfo.propertyId == null || playerInfo.propertyId.Trim() == string.Empty)
+            {
+                throw new ApplicationException("Property code does not exist.");
+            }
+
+            header.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(playerInfo.propertyId));
+            header.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(playerInfo.propertyId));
+
+            header.messageId = SafeDataUtil.SafeLong(db.usp_UC_X_GetNewSequenceNumber());
+            messageID = header.messageId;
+            header.referenceMessageId = 0;
+            header.referenceMessageIdSpecified = true;
+
+            header.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(playerInfo.propertyId);
+
+            playerInfo.gameDate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateUtils.GetSafeDate(obj.GamingDateTime) ?? DateTime.Now) ?? DateTime.Now;
+
+            playerInfo.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+
+            playerInfo.timeToLive = GatewayServiceConfig.BALLY_TimeToLive(TransactionType.PlayerEnrollment);
+
+            playerInfo.sessionType = "request";
+
+            playerInfo.sessionRetry = 0;
+            playerInfo.sessionRetrySpecified = true;
+
+            playerInfo.retryCount = 0;
+            playerInfo.retryCountSpecified = true;
+
+            playerInfo.sessionId = GatewayServiceConfig.BALLY_SessionID();
+            playerInfo.sessionIdSpecified = true;
+
+            playerInfo.commandId = GatewayServiceConfig.BALLY_CommandID();
+            playerInfo.commandIdSpecified = true;
+
+            playerInfo.transDateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateUtils.GetSafeDate(obj.TransDateTime) ?? DateTime.Now) ?? DateTime.Now;
+            playerInfo.transStation = SafeDataUtil.SafeString(obj.TransStation).Trim().Length == 0 ? null : SafeDataUtil.SafeString(obj.TransStation).Trim();
+
+
+            playerInfo.clientId = GatewayServiceConfig.BALLY_CLIENTID;
+            playerInfo.clientType = GlobalConstants.S2S_SYSTEM;
+
+            addPlayerInfo.playerId = SafeDataUtil.SafeString(obj.UnivPlayerID).Trim();
+
+            addPlayerInfo.playerProfile = new BallyAddPlayerRequest.playerInfoAddPlayerInfoPlayerProfile();
+            addPlayerInfo.playerProfile.firstName = SafeDataUtil.SafeString(player.FirstName).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.FirstName).Trim().ToUpper();
+            addPlayerInfo.playerProfile.lastName1 = SafeDataUtil.SafeString(player.LastName).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.LastName).Trim().ToUpper();
+            addPlayerInfo.playerProfile.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
+            addPlayerInfo.playerProfile.middleName = SafeDataUtil.SafeString(player.MiddleName).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.MiddleName).Trim().ToUpper();
+            addPlayerInfo.playerProfile.fullName = SafeDataUtil.SafeString(player.FullName).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.FullName).Trim().ToUpper();
+            addPlayerInfo.playerProfile.playerActive = true;
+            addPlayerInfo.playerProfile.playerActiveSpecified = true;
+            addPlayerInfo.playerProfile.preferredName = SafeDataUtil.SafeString(player.PreferredName).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.PreferredName).Trim().ToUpper();
+
+
+            UC_X_Title xTitle = db.usp_UC_X_Title_GetByKey(player.TitleID);
+            UC_X_Title xNewTitle = null;
+
+            if (xTitle != null)
+                xNewTitle = db.usp_UC_X_Title_GetFirst(null, null, null, PropertyIDToSend, null, xTitle.TitleMasterID);
+            else
+                db.usp_UC_L_LawsProcess_AddLog(null, "Error", "Title information not available with Player record.");
+
+            if (xNewTitle != null)
+                addPlayerInfo.playerProfile.title = SafeDataUtil.SafeString(xNewTitle.Title);
+            else
+                addPlayerInfo.playerProfile.title = null;
+
+
+            //addPlayerInfo.playerProfile.title = SafeDataUtil.SafeString(player.Title).Trim().Length == 0 ? null : SafeDataUtil.SafeString(player.Title).Trim().ToUpper();
+
+            return result;
+
+        }
+
+        public ATIOutboundAllMessages.s2sMessage ToPlayerEnrollmentS2SMessage126(EnrollForeignPlayerTransaction obj, out long messageID, string propId = "")
+        {
+
+            ATIOutboundAllMessages.s2sMessage result = new ATIOutboundAllMessages.s2sMessage();
+            PlayerBLL playerBLL = new PlayerBLL();
+
+            UC_PL_Player player = null;
+
+            if (obj.UnivPlayerID == null || obj.UnivPlayerID.Trim() == string.Empty)
+            {
+                player = playerBLL.GetPlayerWithPlayerID(SafeDataUtil.SafeLong(obj.PlayerID));
+                if (player != null)
+                {
+                    obj.UnivPlayerID = SafeDataUtil.SafeString(player.UniversalPlayerID);
+                }
+
+
+                if (obj.UnivPlayerID == null || obj.UnivPlayerID.Trim() == string.Empty)
+                {
+                    throw new ApplicationException("Player ID does not exist.");
+                }
+            }
+            else
+            {
+                player = playerBLL.GetPlayerWithPlayerID(SafeDataUtil.SafeLong(obj.PlayerID));
+                if (player != null)
+                {
+                    obj.UnivPlayerID = SafeDataUtil.SafeString(player.UniversalPlayerID);
+                }
+            }
+
+            long playerID = SafeDataUtil.SafeLong(obj.PlayerID);
+
+            result.Items = new Object[2];
+            var header = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
+            var body = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
+
+            body.Items = new Object[1];
+            var patron = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.patron>(ref body.Items[0]);
+            patron.Item = new ATIOutboundAllMessages.addPatron();
+            var addPatron = patron.Item as ATIOutboundAllMessages.addPatron;
+            addPatron.patronTransData = new ATIOutboundAllMessages.patronTransData();
+            addPatron.addPatronInfo = new ATIOutboundAllMessages.addPatronAddPatronInfo[1];
+            addPatron.addPatronInfo[0] = new ATIOutboundAllMessages.addPatronAddPatronInfo();
+            var patronInfo = addPatron.addPatronInfo[0];
+
+            if (String.IsNullOrEmpty(propId))
+                patron.propertyId = obj.PropertyIDCode;
+            else
+                patron.propertyId = propId;
+
+            long propertyID = SafeDataUtil.SafeLong(patron.propertyId);
+
+            if (patron.propertyId == null || patron.propertyId.Trim() == string.Empty)
+            {
+                throw new ApplicationException("Property code does not exist.");
+            }
+
+            header.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(patron.propertyId));
+            header.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(patron.propertyId));
+
+            header.messageId = SafeDataUtil.SafeLong(db.usp_UC_X_GetNewSequenceNumber());
+            messageID = header.messageId;
+            header.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(patron.propertyId);
+
+            patron.gameDate = (DateUtils.GetSafeDate(obj.GamingDateTime) ?? DateTime.UtcNow).ToString(GlobalConstants.UtcDateTimeFormat);
+            patron.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            patron.commandId = SafeDataUtil.SafeLong(header.messageId);
+            patron.timeToLive = 30000;
+            patron.sessionType = ATIOutboundAllMessages.sessionType.request;
+
+            patron.sessionRetry = 0;
+
+            addPatron.patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.add;
+            addPatron.patronTransData.transDateTime = DateUtils.GetSafeDate(obj.TransDateTime) ?? DateTime.UtcNow;
+            addPatron.patronTransData.transStation = GlobalConstants.TransStation;
+            addPatron.patronTransData.postedBy = GlobalConstants.TransPostedBy;
+            //addPatron.patronTransData.approvedBy = ;
+
+            patronInfo.patronId = new ATIOutboundAllMessages.patronId();
+            if (obj != null)
+                patronInfo.patronId.Value = SafeDataUtil.SafeString(obj.UnivPlayerID).Trim();
+            else
+            {
+                throw new ApplicationException("Player Universal ID does not exist.");
+            }
+
+
+            patronInfo.firstName = SafeDataUtil.SafeString(player.FirstName).ToUpper();
+            patronInfo.lastName = SafeDataUtil.SafeString(player.LastName).ToUpper();
+            patronInfo.birthDate = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
+            patronInfo.middleName = SafeDataUtil.SafeString(player.MiddleName).ToUpper();
+
+            return result;
+        }
+    }
+
+    public class PinCreateAndUpdateTransaction
+    {
+        public string UnivPlayerID { get; set; }
+        public string PropertyIDCode { get; set; }
+        public long PlayerID { get; set; }
+        public long PropertyID { get; set; }
+        public TransactionType TransactionType { get; set; }
+        public long TransactionID { get; set; }
+        public DateTime TransDateTime { get; set; }
+        public string TransStation { get; set; }
+        public string TrTransEmployee { get; set; }
+        public DateTime GamingDateTime { get; set; }
+        public HA.HALo.Common.Shared.BusinessObjects.S2S.S2SVersion TransactionVersion { get; set; }
+        public object S2SMessage { get; set; }
+        public int PlayerMod { get; set; }
+        public string Pin { get; set; }
+
+        public bool PinActive { get; set; }
+
+        public bool IsPinCreate { get; set; }
+    }
+
+    public class EnrollForeignPlayerTransaction
+    {
+        public string UnivPlayerID { get; set; }
+        public string PropertyIDCode { get; set; }
+        public long PlayerID { get; set; }
+        public long PropertyID { get; set; }
+        public TransactionType TransactionType { get; set; }
+        public DateTime GamingDateTime { get; set; }
+        public DateTime TransDateTime { get; set; }
+        public string TransStation { get; set; }
+        public string EnrollSource { get; set; }
+        public string ReferenceMessageId { get; set; }
+        public DateTime EnrollSourceDate { get; set; }
+        public bool IncludeProfile { get; set; }
+        public bool IncludeAddresses { get; set; }
+        public bool IncludePhones { get; set; }
+        public bool IncludeEmails { get; set; }
+        public bool IncludeIdents { get; set; }
+        public bool IncludeStops { get; set; }
+        public bool IncludeRelations { get; set; }
+        public bool IncludeClubs { get; set; }
+        public bool IncludePin { get; set; }
+    }
+}

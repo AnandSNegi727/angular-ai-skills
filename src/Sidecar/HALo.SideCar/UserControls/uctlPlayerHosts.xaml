@@ -1,0 +1,139 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.UctlPlayerHosts"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"              
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"  
+             mc:Ignorable="d" 
+             Height="Auto" Width="Auto" Loaded="UctlPlayerHosts_OnLoaded" >
+    <UserControl.Resources>
+
+    </UserControl.Resources>
+    <Grid x:Name="ModalPopUpHolder">         
+            <Grid  x:Name="ModalPopUpHolderInner" Width="auto"  Height="auto">
+                <Border Name="DialogPanel" Height="auto" Width="auto" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+                    <StackPanel Height="440">
+                        <StackPanel>
+                            <Grid Background="{DynamicResource TitleBackGroundColor}">
+                                <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" ></TextBlock>
+                                <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    <Grid Margin="0,0,0,0"  VerticalAlignment="Top" HorizontalAlignment="Center" Height="440" Width="490" ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" >
+                        <StackPanel Orientation="Vertical" Margin="0,0,0,0" Name="StackPlayerPrimaryHostXamGrid">
+                            <Label Name="PrimaryHostLabel"  Content="User's Primary Host" Padding="8,4,0,0"  FontWeight="Bold"></Label>
+                            <DataGrid AutoGenerateColumns="False" Height="134" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
+                                    Margin="2,6,2,0" Name="PlayerPrimaryHostXamGrid" VerticalAlignment="Top" Width="475" SelectedItem="{Binding SelectedHost}" 
+                                          SelectionMode="Single" IsReadOnly="True" RowHeaderWidth="0">
+                                <DataGrid.Columns>
+                                    <DataGridHyperlinkColumn Header="First Name" Binding="{Binding Path=HostFirstName}" Width="165" >
+                                        <DataGridHyperlinkColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#FF424242" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </DataGridHyperlinkColumn.HeaderStyle>
+                                        <DataGridHyperlinkColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <EventSetter Event="Hyperlink.Click" Handler="OnHyperlinkClick" />
+                                            </Style>
+                                        </DataGridHyperlinkColumn.ElementStyle>
+                                    </DataGridHyperlinkColumn>
+                                    <DataGridTextColumn Header="Host Type" Binding="{Binding Path=HostType}" Width="110">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#FF424242" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="Host Location" Binding="{Binding Path=HostLocation}" Width="200">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#FF424242" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="0,150,0,0" Name="StackPlayerHostXamGrid">
+                                <DataGrid AutoGenerateColumns="False" Height="190" HorizontalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
+                                    Margin="2,20,2,0" Name="PlayerHostXamGrid" VerticalAlignment="Top" Width="475" SelectedItem="{Binding SelectedHost}" 
+                                          SelectionMode="Single"  VirtualizingStackPanel.VirtualizationMode="Standard" CanUserAddRows="False" SelectionUnit="Cell" RowHeaderWidth="0">
+                                
+                                <DataGrid.Columns>
+                                        <DataGridHyperlinkColumn Header="First Name" Binding="{Binding Path=HostFirstName}" Width="135" >
+                                            <DataGridHyperlinkColumn.HeaderStyle>
+                                                <Style TargetType="ContentControl">
+                                                    <Setter Property="Background"  Value="#FF424242" />
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </Style>
+                                            </DataGridHyperlinkColumn.HeaderStyle>
+                                            <DataGridHyperlinkColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <EventSetter Event="Hyperlink.Click" Handler="OnHyperlinkClick" />
+                                                </Style>
+                                            </DataGridHyperlinkColumn.ElementStyle>
+                                        </DataGridHyperlinkColumn>
+                                        <DataGridTextColumn Header="Host Type" Binding="{Binding Path=HostType}" Width="100">
+                                            <DataGridTextColumn.HeaderStyle>
+                                                <Style TargetType="ContentControl">
+                                                    <Setter Property="Background"  Value="#FF424242" />
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </Style>
+                                            </DataGridTextColumn.HeaderStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Host Location" Binding="{Binding Path=HostLocation}" Width="160">
+                                            <DataGridTextColumn.HeaderStyle>
+                                                <Style TargetType="ContentControl">
+                                                    <Setter Property="Background"  Value="#FF424242" />
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </Style>
+                                            </DataGridTextColumn.HeaderStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTemplateColumn Header="Primary"  Width="80">
+                                            <DataGridTemplateColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#FF424242" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                           </DataGridTemplateColumn.HeaderStyle>
+                                           <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <RadioButton Name="rbtnPrimary" GroupName="{Binding Path=HostType}" IsChecked="{Binding Path=IsPrimary, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="{Binding Path=IsEnabled}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                                </DataGrid>
+                            <StackPanel Orientation="Horizontal" Name="StackPrimaryHostAction">
+                                <Label Name="lblSaveMessage" Foreground="Red" Width="300" Margin="10, 2, 0, 0"></Label>
+                                <Button Content="Reset" Name="btnResetPrimary" Height="19" Width="45" HorizontalAlignment="left" Margin="73, 2, 10, 0" Background="#FF424242" Foreground="Gray" IsEnabled="False" Click="btnResetPrimary_Click"/>
+                                <Button Content="Save" Height="19" Name="btnSavePrimary" Width="45" HorizontalAlignment="Right" Margin="0" Background="#FF424242" Foreground="Gray" IsEnabled="False" Click="btnSavePrimary_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Hosts in User's Location" Name="btnPlayerHostsUsersLocation" Height="23" Width="150" HorizontalAlignment="left" Margin="10, 0, 0, 10" Background="#FF424242" Foreground="White" Click="btnPlayerHostsUsersLocation_Click" />
+                                <Button Content="All Hosts" Name="btnPlayerHostsAll" Height="23" Width="80" HorizontalAlignment="left" Margin="10, 0, 10, 10" Background="#FF424242" Foreground="White" Click="btnPlayerHostsAll_Click" />
+                                <Button Content="Close" Height="23" Name="btnClose" Width="75" HorizontalAlignment="Right" Margin="10, 0, 10, 10" Background="#FF424242" Foreground="White" Click="btnClose_Click" />
+                            </StackPanel>
+                            </StackPanel>
+                        </Grid>                    
+                </StackPanel>
+                </Border>             
+        </Grid>         
+    </Grid>
+</UserControl>

@@ -1,0 +1,1189 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.MobileControls;
+using System.Web.UI.WebControls;
+using Entity;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Entity;
+using Infragistics.Web.UI.GridControls;
+using HA.HALo.WebApp.BUSINESS;
+using System.Threading;
+using BUSINESS.SyncPlayer;
+using HA.HALo.WebApp.App_Constants;
+using HA.HALo.WebApp.Resources;
+using HA.HALo.Common.Shared;
+using BUSINESS.DAL;
+using System.Drawing;
+using System.Web;
+
+namespace HA.HALo.WebApp
+{
+    public partial class DashBoardContactInformation : System.Web.UI.Page
+    {
+        #region Private Constants
+        /// <summary>
+        /// The contact permission MSG
+        /// </summary>
+        private const string CONTACT_PERMISSION_MSG = "You don't have permission to view contact information, please contact to administrator.";
+        /// <summary>
+        /// The contact active tab
+        /// </summary>
+        private const string CONTACT_ACTIVE_TAB = "ContactActiveTab";
+        /// <summary>
+        /// The playerid
+        /// </summary>
+        private const string PLAYERID = "PlayerId";
+        /// <summary>
+        /// Archived
+        /// </summary>
+        private const string ARCHIVED = "ARCHIVED";
+        /// <summary>
+        /// The defaultprop
+        /// </summary>
+        private const string DEFAULT_PROP = "DefaultProp";
+        /// <summary>
+        /// The credit limited
+        /// </summary>
+        private const string CREDIT_LIMITED = "IsCreditOrLimited";
+        /// <summary>
+        /// The deceased flag
+        /// </summary>
+        private const string DECEASED_FLAG = "Deceased";
+        /// <summary>
+        /// The new flagtypename
+        /// </summary>
+        private const string NEW_FLAGTYPENAME = "Deceased/Inactive";
+        /// <summary>
+        /// The isplayerdeceased
+        /// </summary>
+        private const string ISPLAYERDECEASED = "IsPlayerDeceased";
+        /// <summary>
+        /// The player identifier
+        /// </summary>
+        private long playerID = 0;
+        /// <summary>
+        /// The Archived alert
+        /// </summary>
+        private const string ARCHIVEDALERT = "ARCHIVEDALERT";
+        /// <summary>
+        /// The warn message
+        /// </summary>
+        /// 
+        private const string NotAllowedAccountStatus = "NotAllowedAccountStatus";
+        #endregion
+
+        #region Variables & Objects
+        private GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
+        private SessionInfo _objSessionInfo = new SessionInfo();
+        private string _universalPlayerId = "";
+
+        private PlayerStatusFlagsDAL objPlayerStatusFlagsDAL = new PlayerStatusFlagsDAL();
+        private PlayerStatusFlags objPlayerStatusFlags = new PlayerStatusFlags();
+        private GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
+        private PlayerManager objPlayerManager = new PlayerManager();
+        #endregion
+
+        /// <summary>
+        /// Handles the Load event of the Page control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            btnDelete.Attributes.Add("onclick", "return DeleteConfirmation();");
+            string groupList = string.Empty;
+            if (Session[AppConstants.ADGroup_List] != null)
+            {
+                groupList = Convert.ToString(Session[AppConstants.ADGroup_List]);
+            }
+            if (Session[AppConstants.User_SessionData] != null)
+            {
+                _objSessionInfo = (SessionInfo)Session[AppConstants.User_SessionData];
+            }
+            objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+            if (objGroupPermissionInfo.VIEWCONTACTINFORMATION)
+            {
+                btnDelete.Attributes.Add("onclick", "return DeleteConfirmation();");
+                if (Session[AppConstants.Str_UniversalPlayerID] != null)
+                    _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
+
+                hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
+            hdnEditCMSInfoPermission.Value = objGroupPermissionInfo.EDITCMSCREDITACCOUNT.ToString();
+            hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
+                Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session["PlayerId"]));
+                if (!IsPostBack)
+                {
+                    if (_universalPlayerId != string.Empty)
+                    {
+                        BindPerferedContactInfo();
+                        BindPlayerFlags();
+                        btnEdit.Visible = btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                        if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                        {
+                            btnAdd.Enabled = false;
+                        }
+                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
+                        {
+                            optPhysicalAddress.Enabled = false;
+                        }
+                        if (Session[CONTACT_ACTIVE_TAB] != null)
+                        {
+                            LinkButton cssender = new LinkButton();
+                            cssender.ID = Convert.ToString(Session[CONTACT_ACTIVE_TAB]);
+                            //btnCommon_Click(cssender, null);
+                            Session.Remove(CONTACT_ACTIVE_TAB);
+                        }
+                    }
+
+                }
+            }
+            else
+            {
+                dvContactInformation.Visible = false;
+                dvError.Visible = true;
+                dvError.InnerText = CONTACT_PERMISSION_MSG;
+            }
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), AppConstants.STOP_PARENT, AppConstants.STOP_PARENT_METHOD, true);
+
+        }
+
+        /// <summary>
+        /// Bind Player Flags
+        /// </summary>
+        private void BindPlayerFlags()
+        {
+            Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+            string filter = "FlagTypeName = 'Deceased' OR FlagTypeName= 'Do Not Contact'";
+            DataSet dsStatus = objPlayerStatusFlagsDAL.GetPlayerStatusFlagsList(playerId);
+            dsStatus.Tables[0].DefaultView.RowFilter = filter;
+            DataTable dtStatus = dsStatus.Tables[0].DefaultView.ToTable();
+            chkPlayerStatus.DataSource = dtStatus;
+            chkPlayerStatus.DataValueField = "FlagTypeID";
+            chkPlayerStatus.DataTextField = "FlagTypeName";
+            chkPlayerStatus.DataBind();
+
+            for (int i = 0; i < dtStatus.Rows.Count; i++)
+            {
+                bool isActive = Convert.ToBoolean(dtStatus.Rows[i]["Active"]);
+                chkPlayerStatus.Items[i].Selected = isActive;
+
+                if (chkPlayerStatus.Items[i].Text == DECEASED_FLAG)
+                {
+                    chkPlayerStatus.Items[i].Text = NEW_FLAGTYPENAME;
+                    Session["Deceased"] = isActive;
+                }
+            }
+        }
+
+        #region Contact Tabs
+
+        private void BindPhysicalAddress()
+        {
+            try
+            {
+                Session["CIAddressList"] = null;
+                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
+                if (listPlayerAdd != null)
+                {
+                    Session["CIAddressList"] = listPlayerAdd;
+                    wdgPhysicalAddress.ClearDataSource();
+                    wdgPhysicalAddress.DataSource = listPlayerAdd;
+                    wdgPhysicalAddress.DataBind();
+
+                    foreach (GridRecord rec in wdgPhysicalAddress.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred");
+                            chkPreferred.Enabled = false;
+                            var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
+                            chkBad.Enabled = false;
+                        }
+                        var hdnIsTempAddress = (HiddenField)rec.Items[8].FindControl("hdnIsTempAddress");
+                        if (hdnIsTempAddress.Value.ToLower() == "true")
+                        {
+                            rec.Items[0].CssClass = "temporaryAddress";
+                            rec.Items[1].CssClass = "temporaryAddress";
+                            rec.Items[2].CssClass = "temporaryAddress";
+                            rec.Items[3].CssClass = "temporaryAddress";
+                            rec.Items[4].CssClass = "temporaryAddress";
+                            rec.Items[5].CssClass = "temporaryAddress";
+                            rec.Items[6].CssClass = "temporaryAddress";
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+            }
+        }
+
+        private void BindEmailAddress()
+        {
+            try
+            {
+                Session["CIEmailList"] = null;
+                List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                if (listPlayerEmail != null)
+                {
+                    Session["CIEmailList"] = listPlayerEmail;
+                    WdgEmailAddress.ClearDataSource();
+                    WdgEmailAddress.DataSource = listPlayerEmail;
+                    WdgEmailAddress.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+            }
+        }
+
+        private void BindPhone()
+        {
+            try
+            {
+                Session["CIPhoneList"] = null;
+                List<PlayerPhone> listPlayerPhone = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
+                if (listPlayerPhone != null)
+                {
+                    Session["CIPhoneList"] = listPlayerPhone;
+                    wdgPhone.ClearDataSource();
+                    wdgPhone.DataSource = listPlayerPhone;
+                    wdgPhone.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+            }
+        }
+
+        private void BindSocial()
+        {
+            try
+            {
+                Session["CISocialList"] = null;
+                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                List<ContactSocial> listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(playerId, null);
+                if (listPlayerSocial != null)
+                {
+                    Session["CISocialList"] = listPlayerSocial;
+                    wdgSocial.ClearDataSource();
+                    wdgSocial.DataSource = listPlayerSocial;
+                    wdgSocial.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+            }
+        }
+
+        private void BindSms()
+        {
+            try
+            {
+                Session["CISmsList"] = null;
+                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                List<ContactSMS> listPlayerSms = UpdateContactInformationDAL.getPlayerSMS(playerId, null);
+                if (listPlayerSms != null)
+                {
+                    Session["CISmsList"] = listPlayerSms;
+                    wdgSMS.ClearDataSource();
+                    wdgSMS.DataSource = listPlayerSms;
+                    wdgSMS.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "DashBoardContactInformation", ex.Message);
+            }
+        }
+
+        private void BindPerferedContactInfo()
+        {
+            try
+            {
+                Int64 playerId = Convert.ToInt64(Session["PlayerId"]);
+                List<PlayerAddress> listPlayerAdd = UpdateContactInformationDAL.GetPlayerAddress(playerId);
+                List<PlayerEmail> listPlayerEmail = UpdateContactInformationDAL.GetAllEmail(_universalPlayerId);
+                List<PlayerPhone> listPlayerPhone = UpdateContactInformationDAL.getPlayerPhone(_universalPlayerId);
+                List<ContactSMS> listPlayerSms = UpdateContactInformationDAL.getPlayerSMS(playerId, null);
+                List<ContactSocial> listPlayerSocial = UpdateContactInformationDAL.getPlayerSocial(playerId, null);
+                var lstGlobalListEntities = new List<ListEntity>();
+                int count = 0;
+                foreach (var item in listPlayerAdd)
+                {
+                    if (!item.IsTempAddress)
+                    {
+                        count = count + 1;
+                    }
+                }
+                Session["NonTempAddress"] = count;
+                Session["listPlayerAdd"] = listPlayerAdd.Count;
+                var add = listPlayerAdd.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                if (add != null)
+                {
+                    string strAddress2 = string.IsNullOrEmpty(add.Address2) ? "" : (" " + add.Address2);
+                    string strAddress3 = string.IsNullOrEmpty(add.Address3) ? "" : (" " + add.Address3);
+                    string strCity = string.IsNullOrEmpty(add.City) ? "" : (" " + add.City);
+                    string strState = string.IsNullOrEmpty(add.StateCode) ? "" : (", " + add.StateCode);
+                    string strZip = string.IsNullOrEmpty(add.ZipCode) ? "" : (" " + add.ZipCode);
+                    string strcountry = string.IsNullOrEmpty(add.CountryCode) ? "" : (", " + add.CountryCode);
+                    string completeaddress = add.Address1 + strAddress2 + strAddress3 + strCity + strState + strZip +
+                                             strcountry;
+                    lblAddress.Text = add.Address1;
+                    optPhysicalAddress.Checked = Convert.ToBoolean(add.GlobalPrefrence);
+                    optPhysicalAddress.Enabled = true;
+                    lstGlobalListEntities.Add(new ListEntity { ID = add.ID, Name = "optPhysicalAddress" });
+                }
+                else
+                    optPhysicalAddress.Checked = optPhysicalAddress.Enabled = false;
+
+                var email = listPlayerEmail.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                if (email != null)
+                {
+                    lblEmail.Text = email.EmailAddress;
+                    optEmailAddress.Checked = Convert.ToBoolean(email.GlobalPrefrence);
+                    optEmailAddress.Enabled = true;
+                    lstGlobalListEntities.Add(new ListEntity { ID = email.ID, Name = "optEmailAddress" });
+                }
+                else
+                    optEmailAddress.Checked = optEmailAddress.Enabled = false;
+
+                var phone = listPlayerPhone.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                if (phone != null)
+                {
+                    string phoneNumber = phone.FormattedPhoneNumber;
+                    lblPhone.Text = phoneNumber;
+                    optPhone.Checked = Convert.ToBoolean(phone.GlobalPrefrence);
+                    optPhone.Enabled = true;
+                    lstGlobalListEntities.Add(new ListEntity { ID = phone.ID, Name = "optPhone" });
+                }
+                else
+                    optPhone.Checked = optPhone.Enabled = false;
+
+
+                var social = listPlayerSocial.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                if (social != null)
+                {
+                    lblSocialNetwork.Text = social.AccountIdentifier;
+                    optSocial.Checked = Convert.ToBoolean(social.GlobalPreferences);
+                    optSocial.Enabled = true;
+                    lstGlobalListEntities.Add(new ListEntity { ID = social.PlayerSocialID, Name = "optSocial" });
+                }
+                else
+                    optSocial.Checked = optSocial.Enabled = false;
+
+                var sms = listPlayerSms.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                if (sms != null)
+                {
+                    lblSMS.Text = sms.FormattedPhoneNumber;
+                    optSMS.Checked = Convert.ToBoolean(sms.GlobalPreferences);
+                    optSMS.Enabled = true;
+                    lstGlobalListEntities.Add(new ListEntity { ID = sms.PlayerSMSID, Name = "optSMS" });
+                }
+                else
+                    optSMS.Checked = optSMS.Enabled = false;
+
+                ViewState["lstGlobalListEntities"] = lstGlobalListEntities;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("DashBoardContactInformation", "BindPerferedontactInfo", ex.Message);
+            }
+        }
+
+        #endregion
+
+        #region Button Events
+
+        protected void btnCommon_Click(object sender, EventArgs e)
+        {
+            btnDelete.Visible = false;
+            lblMessage.Text = String.Empty;
+            string buttonId = string.Empty;
+            if (sender != null && sender is Button)
+            {
+                var ctrl = (Button)sender;
+                buttonId = ctrl.ID;
+            }
+            else if (sender != null && sender is LinkButton)
+            {
+                var ctrl = (LinkButton)sender;
+                buttonId = ctrl.ID;
+            }
+            btnEmailAddress.CssClass =
+                btnPhone.CssClass = btnSocial.CssClass = btnSMS.CssClass = btnPhysicalAddress.CssClass = "btn btn-sm btn-block btn-outline-info";
+            switch (buttonId)
+            {
+                case "lnkPhysicalAddress":
+                case "btnPhysicalAddress":
+                    btnAdd.OnClientClick = "ShowUpdateAddressContactPopup(0)";
+                    pnlPhysical.Visible = pnlTabSection.Visible = true;
+                    pnlEmailAddress.Visible = pnlPhone.Visible = pnlSocial.Visible = pnlSMS.Visible = false;
+                    BindPhysicalAddress();
+                    btnPhysicalAddress.AddCssClass("btn-info");
+                    btnPhysicalAddress.RemoveCssClass("btn-outline-info");
+                    Session["ContactActiveTab"] = "lnkPhysicalAddress";
+                    if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                    {
+                        btnSave.Enabled = false;
+                        btnEdit.Enabled = false;
+                        btnAdd.Enabled = false;
+                        lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
+
+                        if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
+                            lblCrLtMsg.Text = "Credit Account. Update allowed with Permission only";
+                        else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
+                            lblCrLtMsg.Text = "Limited Account. Update allowed with Permission only";
+                        else
+                            lblCrLtMsg.Text = string.Empty;
+                    }
+                    if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                    {
+                        btnAdd.Enabled = false;
+                    }
+                    btnEdit.Enabled = false;
+                    break;
+                case "lnkEmailAddress":
+                case "btnEmailAddress":
+                    btnSave.Enabled = true;
+                    btnEdit.Enabled = false;
+                    btnAdd.Enabled = true;
+                    lblCrLtMsg.Visible = false;
+                    btnAdd.OnClientClick = "ShowUpdateEmailContactPopup(0)";
+                    pnlEmailAddress.Visible = pnlTabSection.Visible = true;
+                    pnlPhone.Visible = pnlPhysical.Visible = pnlSocial.Visible = pnlSMS.Visible = false;
+                    BindEmailAddress();
+                    btnEmailAddress.AddCssClass("btn-info");
+                    btnEmailAddress.RemoveCssClass("btn-outline-info");
+                    if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                    {
+                        btnAdd.Enabled = false;
+                    }
+                    Session["ContactActiveTab"] = "lnkEmailAddress";
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    break;
+                case "lnkPhone":
+                case "btnPhone":
+                    btnSave.Enabled = true;
+                    btnEdit.Enabled = false;
+                    btnAdd.Enabled = true;
+                    lblCrLtMsg.Visible = false;
+                    btnAdd.OnClientClick = "ShowUpdateTelephoneContactPopup(0)";
+                    pnlPhone.Visible = pnlTabSection.Visible = true;
+                    pnlPhysical.Visible = pnlEmailAddress.Visible = pnlSocial.Visible = pnlSMS.Visible = false;
+                    BindPhone();
+                    btnPhone.AddCssClass("btn-info");
+                    btnPhone.RemoveCssClass("btn-outline-info");
+
+                    if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                    {
+                        btnAdd.Enabled = false;
+                    }
+                    Session["ContactActiveTab"] = "lnkPhone";
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    break;
+                case "lnkSocial":
+                case "btnSocial":
+                    btnSave.Enabled = true;
+                    btnEdit.Enabled = false;
+                    btnAdd.Enabled = true;
+                    lblCrLtMsg.Visible = false;
+                    btnAdd.OnClientClick = "ShowUpdateSocialContactPopup(0)";
+                    pnlSocial.Visible = pnlTabSection.Visible = true;
+                    pnlPhysical.Visible = pnlEmailAddress.Visible = pnlPhone.Visible = pnlSMS.Visible = false;
+                    BindSocial();
+                    btnSocial.AddCssClass("btn-info");
+                    btnSocial.RemoveCssClass("btn-outline-info");
+
+                    if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                    {
+                        btnAdd.Enabled = false;
+                    }
+                    Session["ContactActiveTab"] = "lnkSocial";
+                    break;
+                case "lnkSMS":
+                case "btnSMS":
+                    btnSave.Enabled = true;
+                    btnEdit.Enabled = false;
+                    btnAdd.Enabled = true;
+                    lblCrLtMsg.Visible = false;
+                    btnAdd.OnClientClick = "ShowUpdateSMSContactPopup(0)";
+                    pnlSMS.Visible = pnlTabSection.Visible = true;
+                    pnlPhysical.Visible = pnlEmailAddress.Visible = pnlPhone.Visible = pnlSocial.Visible = false;
+                    BindSms();
+                    btnSMS.AddCssClass("btn-info");
+                    btnSMS.RemoveCssClass("btn-outline-info");
+
+                    if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+                    {
+                        btnAdd.Enabled = false;
+                    }
+                    Session["ContactActiveTab"] = "lnkSMS";
+                    break;
+            }
+        }
+
+        protected void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (pnlPhysical.Visible == true && wdgPhysicalAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgPhysicalAddress.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                string id = onekey[0].ToString();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowUpdateAddressContactPopup",
+                    "ShowUpdateAddressContactPopup(" + id + ");", true);
+            }
+            else if (pnlEmailAddress.Visible == true && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                string id = onekey[0].ToString();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowUpdateEmailContactPopup",
+                    "ShowUpdateEmailContactPopup(" + id + ");", true);
+            }
+            else if (pnlPhone.Visible == true && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgPhone.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                string id = onekey[0].ToString();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowUpdateTelephoneContactPopup",
+                    "ShowUpdateTelephoneContactPopup(" + id + ");", true);
+            }
+            else if (pnlSocial.Visible == true && wdgSocial.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSocial.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                string id = onekey[0].ToString();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowUpdateSocialContactPopup",
+                    "ShowUpdateSocialContactPopup(" + id + ");", true);
+            }
+
+            else if (pnlSMS.Visible == true && wdgSMS.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgSMS.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                string id = onekey[0].ToString();
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowUpdateSMSContactPopup",
+                    "ShowUpdateSMSContactPopup(" + id + ");", true);
+            }
+        }
+
+        /// <summary>
+        /// Handles the OnClick event of the btnSave control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnSave_OnClick(object sender, EventArgs e)
+        {
+            try
+            {
+                #region Update Player Flags
+                bool isPlayerDeceased = Convert.ToBoolean(Session[ISPLAYERDECEASED]);
+                foreach (ListItem li in chkPlayerStatus.Items)
+                {
+                    objPlayerStatusFlags.FlagTypeID = Convert.ToInt64(li.Value);
+                    objPlayerStatusFlags.Active = li.Selected;
+                    objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[PLAYERID].ToString());
+                    objPlayerStatusFlags.CreatedBy = _objSessionInfo.LoginName;
+                    objPlayerStatusFlags.userId = _objSessionInfo.LoginName;
+                    objPlayerStatusFlags.authorizerID = _objSessionInfo.LoginName;
+                    objPlayerStatusFlags.sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
+                    objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(objPlayerStatusFlags);
+                    if (li.Text == NEW_FLAGTYPENAME && li.Selected && !isPlayerDeceased)
+                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), true, _objSessionInfo.LoginName);
+                    else if(li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
+                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), false, _objSessionInfo.LoginName);
+
+                }
+                SetMessage(Resource.Contact_Updated, true);
+                #endregion
+
+                #region Update Player Address Flags
+                if (pnlPhysical.Visible)
+                {
+                    foreach (GridRecord rec in wdgPhysicalAddress.Rows)
+                    {
+                        object value = rec.DataKey[0];
+                        var chkOpt = (CheckBox)rec.Items[7].FindControl("chkOpt");
+                        var chkBad = (CheckBox)rec.Items[9].FindControl("chkBad");
+                        var rdbPreferred = (RadioButton)rec.Items[8].FindControl("rdbPreferred"); //
+                        var isTemp = (HiddenField)rec.Items[8].FindControl("hdnIsTempAddress");
+                        var objPlayerAddress = new PlayerAddress
+                        {
+                            ID = Convert.ToInt64(value),
+                            Preferred = rdbPreferred.Checked,
+                            UpdatedBy = _objSessionInfo.LoginName,
+                            UpdatedDate = DateTime.Now,
+                            Bad = chkBad.Checked,
+                            Active = true,
+                            OptIn = chkOpt.Checked,
+                            GlobalPrefrence = null,
+                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
+                            IsTempAddress = Convert.ToBoolean(isTemp.Value),
+                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            userId = _objSessionInfo.LoginName,
+                            authorizerID = null
+                        };
+                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        {
+                            SetMessage(Resource.Optin_Required, false);
+                            return;
+                        }
+                        else
+                        {
+                            UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+                        }
+                    }
+
+                    BindPhysicalAddress();
+                }
+                #endregion
+
+                #region Update Player Email Flags
+
+                if (pnlEmailAddress.Visible)
+                {
+                    foreach (GridRecord rec in WdgEmailAddress.Rows)
+                    {
+                        object value = rec.DataKey[0];
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+
+                        var objPlayerEmail = new PlayerEmail
+                        {
+                            ID = Convert.ToInt64(value),
+                            Preferred = rdbPreferred.Checked,
+                            UpdatedBy = _objSessionInfo.LoginName,
+                            UpdatedDate = DateTime.Now,
+                            Active = true,
+                            OptIn = chkOpt.Checked,
+                            GlobalPrefrence = null,
+                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
+                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            userId = _objSessionInfo.LoginName,
+                            authorizerID = null
+                        };
+                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        {
+                            SetMessage(Resource.Optin_Required, false);                            
+                            return;
+                        }
+                        else
+                        {
+                            UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+                        }
+                    }
+
+                    BindEmailAddress();
+                }
+
+                #endregion
+
+                #region Update Player Phone Flags
+
+                if (pnlPhone.Visible)
+                {
+                    foreach (GridRecord rec in wdgPhone.Rows)
+                    {
+                        object value = rec.DataKey[0];
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+
+                        var objPlayerPhone = new PlayerPhone
+                        {
+                            ID = Convert.ToInt64(value),
+                            Preferred = rdbPreferred.Checked,
+                            UpdatedBy = _objSessionInfo.LoginName,
+                            UpdatedDate = DateTime.Now,
+                            OptIn = chkOpt.Checked,
+                            Active = true,
+                            GlobalPrefrence = null,
+                            PlayerId = Convert.ToInt64(Session[PLAYERID].ToString()),
+                            sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null,
+                            userId = _objSessionInfo.LoginName,
+                            authorizerID = null
+                        };
+                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        {
+                            SetMessage(Resource.Optin_Required, false);                            
+                            return;
+                        }
+                        else
+                        {
+                            UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+                        }
+                    }
+
+                    BindPhone();
+                }
+
+                #endregion
+
+                #region Update Player Social Flags
+
+                if (pnlSocial.Visible)
+                {
+                    foreach (GridRecord rec in wdgSocial.Rows)
+                    {
+                        object value = rec.DataKey[0];
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var objContactSocial = new ContactSocial
+                        {
+                            PlayerSocialID = Convert.ToInt64(value),
+                            Preferred = rdbPreferred.Checked,
+                            UpdatedBy = _objSessionInfo.LoginName,
+                            UpdatedDate = DateTime.Now,
+                            Status = true,
+                            OptIn = chkOpt.Checked,
+                            GlobalPreferences = null,
+                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString()),
+                        };
+                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        {
+                            SetMessage(Resource.Optin_Required, false);                            
+                            return;
+                        }
+                        else
+                        {
+                            UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+                        }
+                    }
+                    BindSocial();
+                }
+
+                #endregion
+
+                #region Update Player SMS Flags
+
+                if (pnlSMS.Visible)
+                {
+                    foreach (GridRecord rec in wdgSMS.Rows)
+                    {
+                        object value = rec.DataKey[0];
+                        var chkOpt = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                        var rdbPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                        var objContactSMS = new ContactSMS
+                        {
+                            PlayerSMSID = Convert.ToInt64(value),
+                            Preferred = rdbPreferred.Checked,
+                            UpdatedBy = _objSessionInfo.LoginName,
+                            UpdatedDate = DateTime.Now,
+                            OptIn = chkOpt.Checked,
+                            Status = true,
+                            GlobalPreferences = null,
+                            PlayerID = Convert.ToInt64(Session[PLAYERID].ToString())
+                        };
+                        if (rdbPreferred.Checked && !chkOpt.Checked)
+                        {
+                            SetMessage(Resource.Optin_Required, false);                            
+                            return;
+                        }
+                        else
+                        {
+                            UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSMS);
+                        }
+                    }
+                    BindSms();
+                }
+                #endregion
+
+                SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
+                
+                BindPerferedContactInfo();
+                BindPlayerFlags();
+
+                if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                {
+                    optPhysicalAddress.Enabled = false;
+                }
+
+                foreach (ListItem li in chkPlayerStatus.Items)
+                {
+                    if (li.Text == NEW_FLAGTYPENAME && li.Selected)
+                        Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("btnSave_OnClick", GetType().Name, ex.Message);
+            }
+        }
+
+        private void SyncPlayerAfterUpdate(long playerID, string universalPlayerID)
+        {
+            try
+            {
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out loginUserId);
+                new Thread(() =>
+                {
+                    try
+                    {
+                        //Sending 0 propertyID so that it can send the request to own CMS as well
+                        SyncPlayerData syncPlayer = new SyncPlayerData(playerID, universalPlayerID, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                        syncPlayer.SyncPlayer(loginUserId);
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                    }
+                }
+                ).Start();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+            }
+        }
+
+        protected void btnCancel_OnClick(object sender, EventArgs e)
+        {
+            BindPerferedContactInfo();
+            BindPlayerFlags();
+            pnlTabSection.Visible = false;
+            if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                optPhysicalAddress.Enabled = false;
+            }
+            btnSave.Enabled = true;
+        }
+
+        #endregion
+
+        protected void chkPlayerStatus_OnSelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool isDeceased = false;
+            foreach (ListItem li in chkPlayerStatus.Items)
+            {
+                if (li.Text.ToUpper().Contains("DECEASED") && li.Selected)
+                {
+                    isDeceased = true;
+                }
+
+            }
+            if (!isDeceased) return;
+            foreach (ListItem li in chkPlayerStatus.Items)
+            {
+                li.Selected = true;
+            }
+        }
+
+        protected void optGlobalPreference_OnCheckedChanged(object sender, EventArgs e)
+        {
+            var opt = (RadioButton)sender;
+            var lstGlobalListEntities = (List<ListEntity>)ViewState["lstGlobalListEntities"];
+            var result = lstGlobalListEntities.FirstOrDefault(x => x.Name.Equals(opt.ID));
+
+            if (result.Name == "optPhysicalAddress")
+            {
+                PlayerAddress lstPlayerAddress = EnrollmentDAL.GetAddress(Convert.ToInt64(Session["PlayerId"].ToString()), Convert.ToInt64(result.ID)).FirstOrDefault(x => x.ID == Convert.ToInt64(result.ID));
+                bool isTemporary = false;
+                if (lstPlayerAddress.TempAddressEndDateTime > DateTime.MinValue && lstPlayerAddress.TempAddressStartDateTime > DateTime.MinValue)
+                    isTemporary = true;
+                else
+                    isTemporary = false;
+                var objPlayerAddress = new PlayerAddress
+                {
+                    ID = Convert.ToInt64(result.ID),
+                    Primary = true,
+                    GlobalPrefrence = true,
+                    UpdatedBy = _objSessionInfo.LoginName,
+                    UpdatedDate = DateTime.Now,
+                    Active = true,
+                    OptIn = lstPlayerAddress.OptIn,
+                    IsTempAddress = isTemporary,
+                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
+                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    userId = _objSessionInfo.LoginName,
+                    authorizerID = null
+                };
+                UpdateContactInformationDAL.UpdateContactInformationMailDefault(objPlayerAddress);
+            }
+            else if (result.Name == "optEmailAddress")
+            {
+                var emailAddress = EnrollmentDAL.GetEmail(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var objPlayerEmail = new PlayerEmail
+                {
+                    ID = Convert.ToInt64(result.ID),
+                    Primary = true,
+                    GlobalPrefrence = true,
+                    UpdatedBy = _objSessionInfo.LoginName,
+                    UpdatedDate = DateTime.Now,
+                    Active = true,
+                    OptIn = emailAddress.OptIn,
+                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
+                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    userId = _objSessionInfo.LoginName,
+                    authorizerID = null
+                };
+                UpdateContactInformationDAL.UpdateContactInformationEmail(objPlayerEmail);
+            }
+            else if (result.Name == "optPhone")
+            {
+                var playerPhone = EnrollmentDAL.GetPhone(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var objPlayerPhone = new PlayerPhone
+                {
+                    ID = Convert.ToInt64(result.ID),
+                    Primary = true,
+                    GlobalPrefrence = true,
+                    UpdatedBy = _objSessionInfo.LoginName,
+                    UpdatedDate = DateTime.Now,
+                    Active = true,
+                    OptIn = playerPhone.OptIn,
+                    PlayerId = Convert.ToInt64(Session["PlayerId"].ToString()),
+                    sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                    userId = _objSessionInfo.LoginName,
+                    authorizerID = null
+                };
+                UpdateContactInformationDAL.UpdatePlayerPhone(objPlayerPhone);
+            }
+            else if (result.Name == "optSocial")
+            {
+                var playerSocial = EnrollmentDAL.GetSocial(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var objContactSocial = new ContactSocial
+                {
+                    PlayerSocialID = Convert.ToInt64(result.ID),
+                    // Preferred = true,
+                    GlobalPreferences = true,
+                    UpdatedBy = _objSessionInfo.LoginName,
+                    UpdatedDate = DateTime.Now,
+                    Status = true,
+                    OptIn = playerSocial.OptIn,
+                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
+                };
+                UpdateContactInformationDAL.UpdateContactInfoSocial(objContactSocial);
+            }
+            else if (result.Name == "optSMS")
+            {
+                var playerSms = EnrollmentDAL.GetSms(Convert.ToInt64(Session["PlayerId"].ToString()), result.ID).FirstOrDefault();
+                var objContactSms = new ContactSMS
+                {
+                    PlayerSMSID = Convert.ToInt64(result.ID),
+                    //Preferred = true,
+                    GlobalPreferences = true,
+                    UpdatedBy = _objSessionInfo.LoginName,
+                    UpdatedDate = DateTime.Now,
+                    Status = true,
+                    OptIn = playerSms.OptIn,
+                    PlayerID = Convert.ToInt64(Session["PlayerId"].ToString()),
+                };
+                UpdateContactInformationDAL.UpdateContactInfoSMS(objContactSms);
+            }
+
+            SyncPlayerAfterUpdate(Convert.ToInt64(Session[PLAYERID].ToString()), _universalPlayerId);
+            SetMessage("Contact preference updated successfully", true);            
+        }
+
+        
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            SessionInfo _objSessionInfoPage = new SessionInfo();
+            if (Session["UserSessionData"] != null)
+            {
+                _objSessionInfoPage = (SessionInfo)Session["UserSessionData"];
+            }
+            if (pnlEmailAddress.Visible == true && WdgEmailAddress.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = WdgEmailAddress.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                long id = Convert.ToInt64(onekey[0].ToString());
+
+                if (IsAnyOtherPreferred(id, "Email"))
+                {
+                    SetMessage("Changes cannot be saved without any other email preferred selection.", false);                    
+                }
+                else
+                {
+                    EnrollmentDAL.DeleteEmail(new PlayerEmail
+                    {
+                        ID = id,
+                        Active = false,
+                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                        userId = _objSessionInfoPage.LoginName,
+                        authorizerID = null
+                    });
+                    SetMessage("Email deleted successfully.", true);
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnEdit.Enabled = false;
+                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
+                }
+            }
+            else if (pnlPhone.Visible == true && wdgPhone.Behaviors.Selection.SelectedRows.Count > 0)
+            {
+                GridRecord one = wdgPhone.Behaviors.Selection.SelectedRows[0];
+                var onekey = one.DataKey;
+                long id = Convert.ToInt64(onekey[0].ToString());
+
+                if (IsAnyOtherPreferred(id, "Phone"))
+                {
+                    SetMessage("Changes cannot be saved without any other phone preferred selection.", false);                    
+                }
+                else
+                {
+                    EnrollmentDAL.DeletePhone(new PlayerPhone
+                    {
+                        ID = id,
+                        Active = false,
+                        sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null,
+                        userId = _objSessionInfoPage.LoginName,
+                        authorizerID = null
+                    });
+                    SetMessage("Phone deleted successfully", true);                    
+                    btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnDelete.Enabled = false;
+                    btnEdit.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+                    btnEdit.Enabled = false;
+                    SyncPlayerAfterUpdate(Convert.ToInt64(Session["PlayerId"].ToString()), _universalPlayerId);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshPage", "RefreshPage();", true);                    
+                }
+            }
+        }
+
+        protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
+        {
+            btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+        }
+
+        protected void WdgEmailAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
+        {
+            btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+        }
+
+        protected void wdgPhone_RowSelectionChanged(object sender, SelectedRowEventArgs e)
+        {
+            btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+        }
+
+        protected void wdgSocial_RowSelectionChanged(object sender, SelectedRowEventArgs e)
+        {
+            btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+        }
+
+        protected void wdgSMS_RowSelectionChanged(object sender, SelectedRowEventArgs e)
+        {
+            btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+        }
+
+        private bool IsAnyOtherPreferred(long playerTypeID, string inputType)
+        {
+            bool result = false;
+            if (inputType == "Email")
+            {
+                List<PlayerEmail> lstPlayerEmailCI = (List<PlayerEmail>)Session["CIEmailList"];
+                if (lstPlayerEmailCI.Count > 0)
+                {
+                    lstPlayerEmailCI = lstPlayerEmailCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
+                    if (lstPlayerEmailCI.Count == 1)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            else if (inputType == "Phone")
+            {
+                List<PlayerPhone> lstPlayerPhoneCI = (List<PlayerPhone>)Session["CIPhoneList"];
+                if (lstPlayerPhoneCI.Count > 0)
+                {
+                    lstPlayerPhoneCI = lstPlayerPhoneCI.Where(x => x.ID == playerTypeID && x.Active == true && x.Preferred == true).ToList();
+                    if (lstPlayerPhoneCI.Count == 1)
+                    {
+                        result = true;
+                    }
+                }
+            }
+            return result;
+        }
+
+        protected void Page_LoadComplete(object sender, EventArgs e)
+        {
+            if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
+            {
+                btnSave.Visible = optPhysicalAddress.Enabled = optEmailAddress.Enabled = optPhone.Enabled = optSocial.Enabled = optSMS.Enabled = false;
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the lnkEditEnroll control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void lnkEditEnroll_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Archived)
+                {
+                    Session[ARCHIVED] = Archived;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), ARCHIVEDALERT, "$(function(){showModelPopup('Alert', '', 'warn', '" + (string)GetGlobalResourceObject("Global", NotAllowedAccountStatus).ToString() + "');});", true);
+                }
+                else
+                {
+                    Response.Redirect("EnrollNewPlayer.aspx?Mode=Edit");
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("lnkEditEnroll_Click", "PlayerDashBoard", ex.Message);
+            }
+        }
+
+        private bool Archived
+        {
+            get
+            {
+                if (Session["Archived"] != null)
+                {
+                    return (bool)Session["Archived"];
+                }
+                else
+                {
+                    playerID = Convert.ToInt64(Session["PlayerId"].ToString());
+                    PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
+                    DataTable dtPlayerArchivalStatus = null;
+                    dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerID);
+                    if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
+                    {
+                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
+                    }
+                    return Archived;
+                }
+            }
+            set
+            {
+                Session["Archived"] = value;
+            }
+        }
+        /// <summary>
+        /// Update Alert on UI
+        /// </summary>
+        /// <param name="message"></param>
+        /// <param name="success"></param>
+        private void SetMessage(string message, bool success)
+        {
+            lblMessage.Text = message;
+            lblMessage.ForeColor = success ? Color.Green : Color.Red;
+        }
+    }
+}

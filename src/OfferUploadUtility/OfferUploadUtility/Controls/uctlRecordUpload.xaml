@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="OfferUploadUtility.Controls.UcRecordUpload"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lang="clr-namespace:Resources;assembly=Resources"
+             mc:Ignorable="d" Loaded="UcRecordUpload_Loaded">
+            
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!-- First row -->
+        <StackPanel  Grid.Row="0">
+            <Label Name="lblHearderStep1" Style="{StaticResource InnerHeader}" Content="{x:Static lang:Resource.StepUploadToOASISLOYALTY}" />
+        </StackPanel>        
+        <!-- Second row -->
+        <Grid Grid.Column="0" Grid.Row="1" Name="UploadRegion">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="45"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="1" VerticalAlignment="Bottom" Content="{x:Static lang:Resource.RecordsUploaded}" />
+            <Label Grid.Column="1" Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Right" Name="UploadProgressLabel"></Label>
+            <ProgressBar Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" Height="20" Width="300" Value="0" Name="UploadToHaLoProgressBar"></ProgressBar>
+        </Grid>
+        <!-- Third row -->
+        <Grid Grid.Column="0" Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center">
+                <Button Focusable="False" Style="{StaticResource RoundButtonTemplate}" HorizontalAlignment="Center" Content="{x:Static lang:Resource.Cancel}" Name="ButtonCancel" Click="ButtonCancel_Click">
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

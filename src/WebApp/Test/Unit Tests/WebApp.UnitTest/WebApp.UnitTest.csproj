@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6C14C481-D679-4041-8DFF-739D31664375}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebApp.UnitTest</RootNamespace>
+    <AssemblyName>WebApp.UnitTest</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
+    <IsCodedUITest>False</IsCodedUITest>
+    <TestProjectType>UnitTest</TestProjectType>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    <Reference Include="HA.Common.Authentication, Version=13.5.3700.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Common\Internal\HA.Common.Authentication.13.5.3700\lib\HA.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="Moq">
+      <HintPath>..\..\..\..\..\Common\External\Moq\Moq.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+  <ItemGroup>
+    <Compile Include="Data\ChecksumUtilHelperTests.cs" />
+    <Compile Include="Manager\AssetGroupManagerTest.cs" />
+    <Compile Include="Manager\BalanceExpirationManagerTest.cs" />
+    <Compile Include="Manager\BCOProgramManagerTest.cs" />
+    <Compile Include="Manager\BulkBalanceExpirationManagerTest.cs" />
+    <Compile Include="Manager\ConfigDetailsManagerTest.cs" />
+    <Compile Include="Manager\CustomButtonConfigurationManagerTest.cs" />
+    <Compile Include="Manager\DashBoardBucketAwardManagerTest.cs" />
+    <Compile Include="Manager\CampaignManagementManagerTest.cs" />
+    <Compile Include="Manager\AccessContolManagerTest.cs" />
+    <Compile Include="Manager\ConfigBucketDetailManagerTest.cs" />
+    <Compile Include="Manager\CorporateRewardManagerTest.cs" />
+    <Compile Include="Manager\DashBoardOfferManagerTest.cs" />
+    <Compile Include="Manager\DashboardPlayPlusManagerTest.cs" />
+    <Compile Include="Manager\DashBoardTierHistoryManagerTest.cs" />
+    <Compile Include="Manager\DashBoardTPEarningsManagerTest.cs" />
+    <Compile Include="Manager\EarningRulesBucketManagerTest.cs" />
+    <Compile Include="Manager\EarningRulesTestManagerTest.cs" />
+    <Compile Include="Manager\EditMenuManagerTest.cs" />
+    <Compile Include="Manager\EnrollmentConfigurationManagerTest.cs" />
+    <Compile Include="Manager\EnrollmentManagerTest.cs" />
+    <Compile Include="Manager\ErrorLoggerManagerTest.cs" />
+    <Compile Include="Manager\ExcessiveCoinRatingManagerTest.cs" />
+    <Compile Include="Manager\ExclusionPlanManagerTest.cs" />
+    <Compile Include="Manager\ExclusionUserAlertsManagerTest.cs" />
+    <Compile Include="Manager\ExpirationRulesAssosciateTransTypeManagerTest.cs" />
+    <Compile Include="Manager\FunctionAuthorizationManagerTest.cs" />
+    <Compile Include="Manager\ConfigADGroupManagerTest.cs" />
+    <Compile Include="Manager\ExpirationRuleTestManagerTest.cs" />
+    <Compile Include="Manager\GroupPermissionManagerTest.cs" />
+    <Compile Include="Manager\LoginManagerTest.cs" />
+    <Compile Include="Manager\ManageCampaignManagerTest.cs" />
+    <Compile Include="Manager\ManualTierExpirationManagerTest.cs" />
+    <Compile Include="Manager\MenuManagerTest.cs" />
+    <Compile Include="Manager\MergeAccountEntryManagerTest.cs" />
+    <Compile Include="Manager\MergeAccountInquiryManagerTest.cs" />
+    <Compile Include="Manager\MergeAccountManagerTest.cs" />
+    <Compile Include="Manager\MergeAccountVerifcationManagerTest.cs" />
+    <Compile Include="Manager\OfferDisclaimersManagerTest.cs" />
+    <Compile Include="Manager\OverflowEarningsManagerTest.cs" />
+    <Compile Include="Manager\PeriodicAwardsManagerTest.cs" />
+    <Compile Include="Manager\PlayerManagerTest.cs" />
+    <Compile Include="Manager\PropertyGroupManagerTest.cs" />
+    <Compile Include="Manager\PropertyPlayManagerTest.cs" />
+    <Compile Include="Manager\SoftwareVersionManagerTest.cs" />
+    <Compile Include="Manager\TierConfigManagerTest.cs" />
+    <Compile Include="Manager\TierExpirationTestManagerTest.cs" />
+    <Compile Include="Manager\TierInfoManagerTest.cs" />
+    <Compile Include="Manager\TourManagerTest.cs" />
+    <Compile Include="Manager\TripManagerTest.cs" />
+    <Compile Include="Manager\ReportConfigurationManagerTest.cs" />
+    <Compile Include="Manager\ExpirationRulesBucketManagerTest.cs" />
+    <Compile Include="Manager\ConfigurationPropertyManagerTest.cs" />
+    <Compile Include="Manager\DiscountManagerTest.cs" />
+    <Compile Include="Manager\OfferTypeManagerTest.cs" />
+    <Compile Include="Manager\SystemMessageManagerTest.cs" />
+    <Compile Include="Manager\GroupManagerTest.cs" />
+    <Compile Include="Manager\TripConfigManagerTest.cs" />
+    <Compile Include="Manager\PropertyManagerTest.cs" />
+    <Compile Include="Manager\EventBlockManagerTest.cs" />
+    <Compile Include="Manager\BucketTypeManagerTest.cs" />
+    <Compile Include="Manager\ExclusionManagementManagerTest.cs" />
+    <Compile Include="Manager\ExpenseRevenueManagerTest.cs" />
+    <Compile Include="Manager\VoidPlayerRatingManagerTest.cs" />
+    <Compile Include="Manager\UserSessionManagerTest.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utitlity\CardReaderTest.cs" />
+    <Compile Include="Utitlity\ConversionHelperTest.cs" />
+    <Compile Include="Utitlity\CurrencyHelperTest.cs" />
+    <Compile Include="Utitlity\EncryptionUtilTest.cs" />
+    <Compile Include="Utitlity\FormValidatorTest.cs" />
+    <Compile Include="Utitlity\TemplateParserTest.cs" />
+    <Compile Include="Utitlity\ValidatePinTest.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\Products\Common\OasisLoyalty.Common.Utility\OasisLoyalty.Common.Utility.csproj">
+      <Project>{18585570-e938-4350-be88-a286681d3ee1}</Project>
+      <Name>OasisLoyalty.Common.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
+      <Project>{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}</Project>
+      <Name>HA.HALo.Common.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
+      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
+      <Name>HA.HALo.Common.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
+      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
+      <Name>HA.HALo.Common.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
+      <Project>{0f9ce842-4734-4096-9258-f049e5fabf80}</Project>
+      <Name>HA.HALo.Common.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\BUSINESS\Business.csproj">
+      <Project>{a36ea930-5365-460d-8458-2ab2b361e17c}</Project>
+      <Name>Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entity\Entity.csproj">
+      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
+      <Name>Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HA.Flex.DAL\HA.Flex.DAL.csproj">
+      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
+      <Name>HA.Flex.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HA.Flex.Data\HA.Flex.Data.csproj">
+      <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
+      <Name>HA.Flex.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\PUMA\WebApp.csproj">
+      <Project>{857694fb-51a1-457d-91b4-70e0166711b1}</Project>
+      <Name>WebApp</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </When>
+  </Choose>
+  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AUTHORIZED_COMP_OUTLETS_MISSING" xml:space="preserve">
+    <value>Tenth column should be Authorized Comp Outlets.</value>
+  </data>
+  <data name="AUTHORIZED_COMP_OUTLETS_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Authorized Comp Outlets in Row</value>
+  </data>
+  <data name="BucketViewLable" xml:space="preserve">
+    <value>Select Bucket</value>
+  </data>
+  <data name="BUCKET_MISSING" xml:space="preserve">
+    <value>First column should be Bucket.</value>
+  </data>
+  <data name="BUCKET_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Bucket Name in Row</value>
+  </data>
+  <data name="CancelNoButton" xml:space="preserve">
+    <value>NO</value>
+  </data>
+  <data name="CancelYesButton" xml:space="preserve">
+    <value>YES</value>
+  </data>
+  <data name="CompLimitCancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CompLimitCopyButton" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CompLimitSaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CompLimitsCaptionText" xml:space="preserve">
+    <value>Comp Limits</value>
+  </data>
+  <data name="CompLimitsTitle" xml:space="preserve">
+    <value>Comp Limits and Authorized Outlets</value>
+  </data>
+  <data name="CompOutletsTitle" xml:space="preserve">
+    <value>Authorized Comp Outlets</value>
+  </data>
+  <data name="COPY_BUCKET_HOST" xml:space="preserve">
+    <value>Copy Bucket Limits</value>
+  </data>
+  <data name="COPY_ERROR" xml:space="preserve">
+    <value>Please select Target Buckets to Copy</value>
+  </data>
+  <data name="Copy_Saved_Limits_Error" xml:space="preserve">
+    <value>Please save the Source Bucket Limits.</value>
+  </data>
+  <data name="ERROR_FILE" xml:space="preserve">
+    <value>Some error occured while uploading, click</value>
+  </data>
+  <data name="ERROR_FILE_UPLOAD" xml:space="preserve">
+    <value>File not uploaded. Please try again.</value>
+  </data>
+  <data name="ERROR_MESSAGE" xml:space="preserve">
+    <value>Error, please see logs for more details.</value>
+  </data>
+  <data name="FilterBucketText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="GridBucketColumn" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="GuestOverrideCheck" xml:space="preserve">
+    <value>Per Guest Per Gaming Day Override</value>
+  </data>
+  <data name="INVALID_UPLOADED_FILE" xml:space="preserve">
+    <value>Uploaded file is invalid.</value>
+  </data>
+  <data name="IS_REQUIRED" xml:space="preserve">
+    <value>is required.</value>
+  </data>
+  <data name="MaxLimitPerGuestLabel" xml:space="preserve">
+    <value>Maximum Limit Per Guest Per Gaming Day</value>
+  </data>
+  <data name="MaxLimitPerTransLabel" xml:space="preserve">
+    <value>Maximum Limit Per Transaction</value>
+  </data>
+  <data name="MaxLimitPerUserLabel" xml:space="preserve">
+    <value>Maximum Limit Per User Per Gaming Day</value>
+  </data>
+  <data name="MaxNegativeLimitLabel" xml:space="preserve">
+    <value>Maximum Limit For Negative Comp Issuance</value>
+  </data>
+  <data name="MAX_LIMIT_FOR_NEGATIVE_COMP_MISSING" xml:space="preserve">
+    <value>Fourth column should be Maximum Limit For Negative Comp Issuance.</value>
+  </data>
+  <data name="MAX_LIMIT_NEG_GREATER_THAN_OR_EQUAL_ZERO" xml:space="preserve">
+    <value>Maximum Limit For Negative Comp Issuance should be greater than or equal to 0 in Row</value>
+  </data>
+  <data name="MAX_LIMIT_NEG_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Maximum Limit For Negative Comp Issuance in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_GUEST_GREATER_THAN_OR_EQUAL_ZERO" xml:space="preserve">
+    <value>Maximum Limit Per Guest should be greater than or equal to 0 in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_GUEST_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Maximum Limit Per Guest Per Gaming Day in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_GUEST_PER_GAMING_DAY_MISSING" xml:space="preserve">
+    <value>Fifth column should be Maximum Limit Per Guest Per Gaming Day.</value>
+  </data>
+  <data name="MAX_LIMIT_PER_TRANS_GREATER_THAN_OR_EQUAL_ZERO" xml:space="preserve">
+    <value>Maximum Limit Per Transaction should be greater than or equal to 0 in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_TRANS_MISSING" xml:space="preserve">
+    <value>Second column should be Maximum Limit Per Transaction.</value>
+  </data>
+  <data name="MAX_LIMIT_PER_TRANS_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Maximum Limit Per Transaction in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_USER_GREATER_THAN_OR_EQUAL_ZERO" xml:space="preserve">
+    <value>Maximum Limit Per User should be greater than or equal to 0 in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_USER_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Maximum Limit Per User Per Gaming Day in Row</value>
+  </data>
+  <data name="MAX_LIMIT_PER_USER_PER_GAMING_DAY_MISSING" xml:space="preserve">
+    <value>Third column should be Maximum Limit Per User Per Gaming Day.</value>
+  </data>
+  <data name="MAX_NEGATIVE_COMP_BALANCE_OVERRIDE_MISSING" xml:space="preserve">
+    <value>Ninth column should be Maximum Negative Comp Balance Override.</value>
+  </data>
+  <data name="MAX_NEG_LIMIT_NOT_ALLOWED" xml:space="preserve">
+    <value>Maximum Limit For Negative Comp Issuance is not allowed in Row</value>
+  </data>
+  <data name="NegativeOverrideCheck" xml:space="preserve">
+    <value>Maximum Negative Comp Balance Override</value>
+  </data>
+  <data name="NEG_OVERRIDE_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Maximum Negative Comp Balance Override in Row</value>
+  </data>
+  <data name="NO_CHANGE" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
+  <data name="NUMBER_OF_COLUMNS_ARE_INVALID" xml:space="preserve">
+    <value>Number of columns are invalid.</value>
+  </data>
+  <data name="ONLY_UPLOAD_XLS_OR_XLSX_FILE" xml:space="preserve">
+    <value>Only upload .xls or .xlsx file</value>
+  </data>
+  <data name="OutletsAuthorizedLabel" xml:space="preserve">
+    <value>Authorized Outlets</value>
+  </data>
+  <data name="OutletsNotAuthorizedLabel" xml:space="preserve">
+    <value>Outlets NOT Authorized</value>
+  </data>
+  <data name="OutsideRange" xml:space="preserve">
+    <value>is outside the supported range. Max Allowed '{0}'</value>
+  </data>
+  <data name="PER_GUEST_OVERRIDE_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Per Guest Per Gaming Day Override in Row</value>
+  </data>
+  <data name="PER_GUEST_PER_GAMING_DAY_OVERRIDE_MISSING" xml:space="preserve">
+    <value>Eighth column should be Per Guest Per Gaming Day Override.</value>
+  </data>
+  <data name="PER_TRANSACTION_OVERRIDE_MISSING" xml:space="preserve">
+    <value>Sixth column should be Per Transaction Override.</value>
+  </data>
+  <data name="PER_TRANS_OVERRIDE_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Per Transaction Override in Row</value>
+  </data>
+  <data name="PER_USER_OVERRIDE_PARSE_ERROR" xml:space="preserve">
+    <value>Error in Parsing Per User Per Gaming Day Override in Row</value>
+  </data>
+  <data name="PER_USER_PER_GAMING_DAY_OVERRIDE_MISSING" xml:space="preserve">
+    <value>Seventh column should be Per User Per Gaming Day Override.</value>
+  </data>
+  <data name="PLEASE_SELECT_FILE" xml:space="preserve">
+    <value>Please select a .xls or .xlsx file</value>
+  </data>
+  <data name="RECORDS_WITH_SAME_BUCKET" xml:space="preserve">
+    <value>There are few records with same bucket.</value>
+  </data>
+  <data name="RECORD_OUT_OF" xml:space="preserve">
+    <value>record(s) out of</value>
+  </data>
+  <data name="RowTooltip" xml:space="preserve">
+    <value>Click to select this row</value>
+  </data>
+  <data name="SAVE_COPY_MESSAGE" xml:space="preserve">
+    <value>Do you want to proceed saving copied limits?</value>
+  </data>
+  <data name="SAVE_MESSAGE" xml:space="preserve">
+    <value>Information Saved!</value>
+  </data>
+  <data name="SAVE_UPLOAD_MESSAGE" xml:space="preserve">
+    <value>Do you want to proceed saving uploaded limits?</value>
+  </data>
+  <data name="SUCCESS_PROCESSED_MESSAGE" xml:space="preserve">
+    <value>record(s) are processed successfully.</value>
+  </data>
+  <data name="TargetBucketViewLabel" xml:space="preserve">
+    <value>Target Buckets</value>
+  </data>
+  <data name="TransactionOverrideCheck" xml:space="preserve">
+    <value>Per Transaction Override</value>
+  </data>
+  <data name="UploadCancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="UploadExcelButton" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="UploadExcelFileButton" xml:space="preserve">
+    <value>Upload Excel</value>
+  </data>
+  <data name="UploadExcelTitle" xml:space="preserve">
+    <value>Upload Excel</value>
+  </data>
+  <data name="UPLOAD_PRIMARY_HOST" xml:space="preserve">
+    <value>Upload Primary Host</value>
+  </data>
+  <data name="UserOverrideCheck" xml:space="preserve">
+    <value>Per User Per Gaming Day Override</value>
+  </data>
+  <data name="VERIFY_THE_UPLOADED_FILE" xml:space="preserve">
+    <value>Please verify the uploaded file.</value>
+  </data>
+</root>

@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="GiftPointsRedemptionClient.Controls.UctlSelectDropAddress"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"  Name="DropAddressControl" Loaded="UctlSelectDropAddress_OnLoaded" Height="698" Width="1024">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="1024">
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="480"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="82"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.Column="0">
+            <StackPanel Grid.Row="0" Grid.Column="0">
+                <Label Content="DROP SHIP ADDRESS: Click 'USE' to use this shipping address, Click 'X' to delete a shipping address on file." Style="{StaticResource lblGlobal}"></Label>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="0" Margin="5 0 0 0">
+            <StackPanel Grid.Row="0" Grid.Column="0">
+                <ItemsControl Name="itemsAddress">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            
+                            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+                                <TextBox Name="txtAddressName" Style="{StaticResource txtGlobal}" Text="{Binding CompleteAddress}" HorizontalAlignment="Left" Width="826" IsReadOnly="True"></TextBox>
+                                <Button Name="btnUse" Content="USE" Style="{StaticResource ButtonW120}" HorizontalContentAlignment="Center" Click="BtnUse_OnClick" Tag="{Binding Id}" Margin="0 0 6 0"></Button>
+                                <Button Name="btnDelete" HorizontalContentAlignment="Center" Style="{StaticResource ButtonH50}" Background="{StaticResource ButtonProminentBackground}" Click="BtnDelete_OnClick" Tag="{Binding Id}"  Margin="0 0 0 0">
+                                    <Image Source="../Images/Delete.png"></Image>
+                                </Button>
+                            </StackPanel>                            
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Grid.Column="0" Margin="5 0 0 0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Name="btnBack" Grid.Column="0" HorizontalAlignment="Left" Content="Back" Style="{StaticResource ButtonW120}" HorizontalContentAlignment="Center" Click="BtnBack_OnClick" Margin="0 0 0 0"></Button>
+                <Button Grid.Row="0" Name="btnNext" Grid.Column="1" HorizontalAlignment="Right" Content="Next" Style="{StaticResource ButtonW120}" HorizontalContentAlignment="Center" Click="BtnNext_OnClick"></Button>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="3" Grid.Column="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Name="btnDoNotChagne" Style="{StaticResource ButtonW252}" HorizontalContentAlignment="Center" Click="BtnDoNotChagne_OnClick">
+                    <TextBlock TextAlignment="Center">CHANGED MY<LineBreak />MIND - DO NOT SHIP<LineBreak />DROP SHIP</TextBlock>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Name="btnReturnToShoppingCart" Style="{StaticResource ButtonW252}" HorizontalContentAlignment="Center" Click="btnReturnToShoppingCart_OnClick">
+                    <TextBlock TextAlignment="Center">RETURN TO<LineBreak />SHOPPING CART</TextBlock>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" Name="btnAnyThese" Style="{StaticResource ButtonW252}" HorizontalContentAlignment="Center" Click="BtnAnyThese_OnClick">
+                    <TextBlock TextAlignment="Center">DON'T USE<LineBreak />ANY OF THESE</TextBlock>
+                </Button>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

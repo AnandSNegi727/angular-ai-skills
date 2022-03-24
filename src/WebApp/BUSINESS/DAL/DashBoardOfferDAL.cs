@@ -1,0 +1,567 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System.Data.Common;
+
+using System.Data;
+using HA.HALo.WebApp.Entity;
+using BUSINESS.Interfaces;
+using HA.HALo.Common.Shared;
+using System.Reflection;
+using Entity;
+using HA.Common.Authentication;
+using HA.HALo.Common.Shared.Utilities;
+
+namespace HA.HALo.WebApp.Business
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <seealso cref="BUSINESS.Interfaces.IDashboardOfferDAL" />
+    public class DashBoardOfferDAL: IDashboardOfferDAL
+    {
+        #region Constants
+        private const string PLAYER_ID_VAR_NAME = "PlayerID";
+        private const string PROPERTY_FILTER_VAR_NAME = "PropertyIDs";
+        private const string DEFAULT_PROPERTY_VAR_NAME = "DefaultPropertyID";
+        private const string GET_ACTIVE_MASTER_OFFERS_PROCEDURE_NAME = "OFR.USP_UC_PL_Offer_Get_NotAssignedByPlayer";
+        private const string OFFER_MASTER_ID_PARAM_NAME = "OfferMasterId";
+        private const string OFFER_TYPE_ID_PARAM_NAME = "OfferTypeId";
+        private const string OFFER_NAME_PARAM_NAME = "OfferName";
+        private const string OFFER_CODE_PARAM_NAME = "OfferCode";
+        private const string OFFER_TYPE_PARAM_NAME = "OfferTypeName";
+        private const string OFFER_START_DATE_PARAM_NAME = "AvailableStartDate";
+        private const string OFFER_END_DATE_PARAM_NAME = "AvailableEndDate";
+        private const string OFFER_BLACKOUT_PARAM_NAME = "BlackOut";
+        private const string OFFER_AMOUNT_PARAM_NAME = "Amount";
+        private const string OFFER_PROPERTY_PARAM_NAME = "PropertyName";
+        private const string IS_KIOSK_PARAM_NAME = "IsKiosk";
+        private const string TOP = "@Top";
+        private const string SKIP = "@Skip";
+        #endregion
+        #region GetOfferByPlayerID
+
+        /// <summary>
+        /// Gets the offer reason.
+        /// </summary>
+        /// <returns></returns>
+        public DataSet GetOfferReason()
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferReason_Get");
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetOfferReason", "DashBoardOfferDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+
+        /// <summary>
+        /// Gets the offer.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="Status">The status.</param>
+        /// <param name="PropertyIDs">The property i ds.</param>
+        /// <param name="DefaultPropertyID">The default property identifier.</param>
+        /// <param name="DAPOVERRIDE"></param>
+        /// <returns></returns>
+        public DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, bool DAPOVERRIDE, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidToDate)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_PL_Offer_Get_ActiveByPlayer");
+                if (PlayerID != 0)
+                    db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, "StatusList", DbType.AnsiString, Status);
+                if (PropertyIDs != "")
+                    db.AddInParameter(dbCommand, "PropertyIDs", DbType.String, PropertyIDs);
+                if (DefaultPropertyID != 0)
+                    db.AddInParameter(dbCommand, "DefaultPropertyID", DbType.Int64, DefaultPropertyID);
+                db.AddInParameter(dbCommand, "DapOverride", DbType.Boolean, DAPOVERRIDE);
+                db.AddInParameter(dbCommand, TOP, DbType.Int32, top);
+                db.AddInParameter(dbCommand, SKIP, DbType.Int32, skip);
+                if (!string.IsNullOrEmpty(offerName))
+                    db.AddInParameter(dbCommand, "OfferName", DbType.String, offerName);
+                if (ValidDateFrom != null)
+                    db.AddInParameter(dbCommand, "ValidFromDate", DbType.DateTime, ValidDateFrom);
+                if (ValidToDate != null)
+                    db.AddInParameter(dbCommand, "ValidToDate", DbType.DateTime, ValidToDate);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetOffer", "DashBoardOfferDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+
+
+        /// <summary>
+        /// Gets the dap property list.
+        /// </summary>
+        /// <param name="OfferMasterID">The offer master identifier.</param>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns></returns>
+        public DataSet GetDapPropertyList(long OfferMasterID, long playerId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_GetPropertyID");
+                db.AddInParameter(dbCommand, "OfferMasterId", DbType.Int64, OfferMasterID);
+                db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, playerId);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetOffer", "GetDapPropertyList", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+        /// <summary>
+        /// Gets the active offer master.
+        /// </summary>
+        /// <returns></returns>
+        public DataSet GetActiveOfferMaster()
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferMaster_GetActive");
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetActiveOfferMaster", "DashBoardOfferDAL", ex.Message);
+            }
+
+            return ds;
+        }
+
+        /// <summary>
+        /// Gets the not assigned offer.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="propertyIDs">The property i ds.</param>
+        /// <param name="defaultPropertyID">The default property identifier.</param>
+        /// <returns></returns>
+        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
+        {
+            List<MasterOffer> offers = new List<MasterOffer>();
+            MasterOffer masterOffer;
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(GET_ACTIVE_MASTER_OFFERS_PROCEDURE_NAME);
+                if (playerID != 0)
+                    db.AddInParameter(dbCommand, PLAYER_ID_VAR_NAME, DbType.Int64, playerID);
+                if (!string.IsNullOrEmpty(propertyIDs))
+                    db.AddInParameter(dbCommand, PROPERTY_FILTER_VAR_NAME, DbType.String, propertyIDs);
+                if (defaultPropertyID != 0)
+                    db.AddInParameter(dbCommand, DEFAULT_PROPERTY_VAR_NAME, DbType.Int64, defaultPropertyID);
+                db.AddInParameter(dbCommand, TOP, DbType.Int32, top);
+                db.AddInParameter(dbCommand, SKIP, DbType.Int32, skip);
+                if (!string.IsNullOrWhiteSpace(offerName))
+                    db.AddInParameter(dbCommand, "OfferName", DbType.AnsiString, offerName);
+                if (validFrom.HasValue)
+                    db.AddInParameter(dbCommand, "ValidFromDate", DbType.DateTime, validFrom.Value);
+                if (validTo.HasValue)
+                    db.AddInParameter(dbCommand, "ValidToDate", DbType.DateTime, validTo.Value);
+
+                DataSet dsMasterOffers = db.ExecuteDataSet(dbCommand);
+
+                if (dsMasterOffers != null && dsMasterOffers.Tables.Count > 0)
+                {
+                    foreach (DataRow offer in dsMasterOffers.Tables[0].AsEnumerable())
+                    {
+                        masterOffer = new MasterOffer();
+                        masterOffer.OfferMasterId = SafeDataUtil.SafeLong(offer[OFFER_MASTER_ID_PARAM_NAME]);
+                        masterOffer.OfferTypeId = SafeDataUtil.SafeLong(offer[OFFER_TYPE_ID_PARAM_NAME]);
+                        masterOffer.OfferName = SafeDataUtil.SafeString(offer[OFFER_NAME_PARAM_NAME]);
+                        masterOffer.OfferCode = SafeDataUtil.SafeString(offer[OFFER_CODE_PARAM_NAME]);
+                        masterOffer.OfferTypeName = SafeDataUtil.SafeString(offer[OFFER_TYPE_PARAM_NAME]);
+                        masterOffer.AvailableStartDate = SafeDataUtil.SafeDateTime(offer[OFFER_START_DATE_PARAM_NAME]);
+                        masterOffer.AvailableEndDate = SafeDataUtil.SafeDateTime(offer[OFFER_END_DATE_PARAM_NAME]);
+                        masterOffer.BlackOut = SafeDataUtil.SafeInt(offer[OFFER_BLACKOUT_PARAM_NAME]);
+                        masterOffer.Amount = SafeDataUtil.SafeDecimal(offer[OFFER_AMOUNT_PARAM_NAME]);
+                        masterOffer.PropertyName = SafeDataUtil.SafeString(offer[OFFER_PROPERTY_PARAM_NAME]);
+                        masterOffer.IsKiosk = SafeDataUtil.SafeBool(offer[IS_KIOSK_PARAM_NAME].ToString());
+
+                        offers.Add(masterOffer);
+                    }
+                }
+            }
+            catch (Exception ex) 
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return offers;
+        }
+
+        /// <summary>
+        /// Gets the offer detail.
+        /// </summary>
+        /// <param name="PlayerOfferID">The player offer identifier.</param>
+        /// <param name="OfferMasterID">The offer master identifier.</param>
+        /// <param name="propertyIDs">The property i ds.</param>
+        /// <returns></returns>
+        public DataSet GetOfferDetail(long PlayerOfferID = 0, long OfferMasterID = 0, string propertyIDs = "")
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_PL_Offer_GetByPlayerOfferID");
+                if (PlayerOfferID != 0)
+                    db.AddInParameter(dbCommand, "PlayerOfferID", DbType.Int64, PlayerOfferID);
+                if (OfferMasterID != 0)
+                    db.AddInParameter(dbCommand, "OfferMasterId", DbType.Int64, OfferMasterID);
+                if (propertyIDs != "")
+                    db.AddInParameter(dbCommand, "PropertyIDs", DbType.String, propertyIDs);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetOfferDetail", "DashBoardOfferDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+        /// <summary>
+        /// Gets the offer exculsion.
+        /// </summary>
+        /// <param name="OfferMasterPropertyId">The offer master property identifier.</param>
+        /// <returns></returns>
+        public DataSet GetOfferExculsion(long OfferMasterPropertyId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("OFR.UC_X_OfferMasterExclusion_GetByOfferId");
+                db.AddInParameter(dbCommand, "offerMasterId", DbType.Int64, OfferMasterPropertyId);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetOfferExculsion", "DashBoardOfferDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Usps the uc pl offer insert.
+        /// </summary>
+        /// <param name="OfferMasterId">The offer master identifier.</param>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="PlayerMod">The player mod.</param>
+        /// <param name="OutletID">The outlet identifier.</param>
+        /// <param name="GamingDate">The gaming date.</param>
+        /// <param name="TransactionDate">The transaction date.</param>
+        /// <param name="Quantity">The quantity.</param>
+        /// <param name="GrossAmount">The gross amount.</param>
+        /// <param name="Memo">The memo.</param>
+        /// <param name="Expiration">The expiration.</param>
+        /// <param name="Status">The status.</param>
+        /// <param name="UserID">The user identifier.</param>
+        /// <param name="RedeemdDate">The redeemd date.</param>
+        /// <param name="VoidedDate">The voided date.</param>
+        /// <param name="UpdatedBy">The updated by.</param>
+        /// <param name="ValidationNumber">The validation number.</param>
+        /// <param name="AuthorizerID">The authorizer identifier.</param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, string GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID=null,string authorizerID=null)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.usp_UC_PL_Offer_Insert");
+            try
+            {
+                db.AddInParameter(dbCommand, "@OfferMasterId ", DbType.Int64, OfferMasterId);
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, PlayerMod);
+                db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, OutletID);
+                db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, GamingDate);
+                db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, TransactionDate);
+                db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, Quantity);
+                db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, GrossAmount);
+                db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, Memo);
+                db.AddInParameter(dbCommand, "@Expiration", DbType.DateTime, Expiration);
+                db.AddInParameter(dbCommand, "@Status", DbType.Int64, Status);
+                db.AddInParameter(dbCommand, "@UserID", DbType.AnsiString, UserID);
+                db.AddInParameter(dbCommand, "@source", DbType.String, Entity.StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, sourcePropertyID);
+
+                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                long iret = 0;
+                iret = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("usp_UC_PL_Offer_Insert", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc pl offer remove offer from player.
+        /// </summary>
+        /// <param name="PlayerOfferID">The player offer identifier.</param>
+        /// <param name="updatedBy">The updated by.</param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public int usp_UC_PL_Offer_RemoveOfferFromPlayer(long PlayerOfferID, string updatedBy, long? sourcePropertyID, string authorizerID)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.usp_UC_PL_Offer_RemoveOfferFromPlayer");
+            try
+            {
+                db.AddInParameter(dbCommand, "@ID", DbType.Int64, PlayerOfferID);
+                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
+                db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+                int iret = 0;
+                iret = db.ExecuteNonQuery(dbCommand);
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.usp_UC_PL_Offer_RemoveOfferFromPlayer", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc pl offer reserve offer.
+        /// </summary>
+        /// <param name="PlayerOfferID">The player offer identifier.</param>
+        /// <param name="isReserve">if set to <c>true</c> [is reserve].</param>
+        /// <param name="updatedBy">The updated by.</param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public int usp_UC_PL_Offer_ReserveOffer(long PlayerOfferID, bool isReserve, string updatedBy, long? sourcePropertyID, string authorizerID)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.usp_UC_PL_Offer_Reserve");
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerOfferID", DbType.Int64, PlayerOfferID);
+                db.AddInParameter(dbCommand, "@IsReserve", DbType.Boolean, isReserve);
+                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
+                db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+                int iret = 0;
+                iret = db.ExecuteNonQuery(dbCommand);
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.usp_UC_PL_Offer_ReserveOffer", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc pl offer void by offer master identifier.
+        /// </summary>
+        /// <param name="OfferId">The offer identifier.</param>
+        /// <returns></returns>
+        public int usp_UC_PL_Offer_VoidByOfferMasterId(long OfferId)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.usp_UC_PL_Offer_VoidByOfferMasterId");
+            try
+            {
+                db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferId);
+                int iret = 0;
+                iret = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.usp_UC_PL_Offer_VoidByOfferMasterId", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc pl offer redeem redeem.
+        /// </summary>
+        /// <param name="PlayerOfferID">The player offer identifier.</param>
+        /// <param name="RedemptionAmount">The redemption amount.</param>
+        /// <param name="OutletId">The outlet identifier.</param>
+        /// <param name="RedeemedBy">The redeemed by.</param>
+        /// <param name="RedeemPropertyID">The redeem property identifier.</param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="userId"></param>
+        /// <param name="authorizerID"></param>
+        /// <param name="isDapOverride"></param>
+        /// <returns></returns>
+        public long usp_UC_PL_OfferRedeem_Redeem(long PlayerOfferID, decimal RedemptionAmount, long? OutletId, string RedeemedBy, long RedeemPropertyID, long? sourcePropertyID, string userId, string authorizerID, bool isDapOverride)
+        {
+            var currDefaultPropertyTime = Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, RedeemPropertyID);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.usp_UC_PL_OfferRedeem_Redeem");
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerOfferID", DbType.Int64, PlayerOfferID);
+                if(OutletId != null)
+                {
+                    db.AddInParameter(dbCommand, "@OutletId", DbType.Int64, OutletId.GetValueOrDefault());
+                }
+                db.AddInParameter(dbCommand, "@RedemptionAmount", DbType.Decimal, RedemptionAmount);
+                db.AddInParameter(dbCommand, "@RedeemedBy", DbType.AnsiString, RedeemedBy);
+                db.AddInParameter(dbCommand, "@RedeemPropertyID", DbType.Int64, RedeemPropertyID);
+                db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, RedeemedBy + " - WEBAPP");
+                db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, sourcePropertyID);
+                db.AddInParameter(dbCommand, "@userId", DbType.String, RedeemedBy);
+                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, currDefaultPropertyTime);
+                db.AddInParameter(dbCommand, "@IsDAPOverride", DbType.Boolean, isDapOverride);
+                long iret = 0;
+                iret = Convert.ToInt64(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.usp_UC_PL_OfferRedeem_Redeem", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc x offer master void by offer master identifier.
+        /// </summary>
+        /// <param name="OfferId">The offer identifier.</param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="userId"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public int USP_UC_X_OfferMaster_VoidByOfferMasterId(long OfferId,long? sourcePropertyID, string userId, string authorizerID)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("ofr.USP_UC_X_OfferMaster_VoidByOfferMasterId");
+            db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+            db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, sourcePropertyID);
+            db.AddInParameter(dbCommand, "@userId", DbType.String, userId);
+            db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, DateTime.Now);
+            try
+            {
+                db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferId);
+                int iret = 0;
+                iret = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.USP_UC_X_OfferMaster_VoidByOfferMasterId", "DashBoardOfferDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc x property current datetime.
+        /// </summary>
+        /// <param name="propertyID">The property identifier.</param>
+        /// <returns></returns>
+        public DateTime usp_UC_X_Property_CurrentDatetime(long propertyID)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Property_CurrentDatetime");
+            try
+            {
+                db.AddInParameter(dbCommand, "@propertyID", DbType.Int64, propertyID);
+                DateTime iret = Convert.ToDateTime(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ofr.usp_UC_X_Property_CurrentDatetime", "DashBoardOfferDAL", ex.Message);
+                return DateTime.Now;
+            }
+        }
+
+        /// <summary>
+        /// Assigneds the offer by barcode.
+        /// </summary>
+        /// <param name="barCode">The bar code.</param>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="UserID">The user identifier.</param>
+        /// <param name="_lnPropId">The ln property identifier.</param>
+        /// <param name="propertyIDs">The property i ds.</param>
+        /// <returns></returns>
+        public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+            DataSet dsData = new DataSet();
+            try
+            {
+                dbCommand = db.GetStoredProcCommand("OFR.USP_UC_PL_AssignedOfferByBarcode");
+                db.AddInParameter(dbCommand, "@barcode", DbType.String, barCode);
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
+                db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, _lnPropId);
+                db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
+                dsData = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("AssignedOfferByBarcode", "ManageCampaignDAL", ex.Message);
+            }
+            return dsData;
+        }
+    }
+}

@@ -1,0 +1,82 @@
+﻿<Window x:Class="BalanceLookupWidget.Notification"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:BalanceLookupWidget.UserConrols"
+             mc:Ignorable="d" 
+              WindowStartupLocation="CenterScreen" Name="NotificationWindow" ResizeMode="NoResize" MouseDown="Notification_MouseDown"
+        WindowStyle="None" SnapsToDevicePixels="True" WindowState="Normal" Width="500" Height="450">
+    <Grid Background="{StaticResource WindowBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackground}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="250"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Label Content="Notification" Style="{StaticResource lblHeader}" Grid.Column="0"></Label>
+        </Grid>
+        <Grid Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="20" Width="460">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="50"></RowDefinition>
+                
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40*"></ColumnDefinition>
+                <ColumnDefinition Width="60*"> </ColumnDefinition>
+
+
+                </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Name="lblMessage" Style="{StaticResource lblMessage}" FontSize="18" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblLongText"> </AccessText>
+            </Label>
+           
+            <Label Grid.Column="0" Grid.Row="1" Name="lblOfferName" Style="{StaticResource lblMessage}" FontSize="12" Width="360" Visibility="Collapsed" >
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblOfferLongText"></AccessText>
+            </Label>
+            <Label Content="for" Name="lblfor" Style="{StaticResource lblMessage}" Grid.Column="0" Grid.Row="2" FontSize="12" Width="100"  Visibility="Collapsed" ></Label>
+            <Label Grid.Column="1" Grid.Row="2" Name="lblPlayerName" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblPlayerLongText"></AccessText>
+            </Label>
+            <Label Content="Player ID: " Name="lblPlr" Style="{StaticResource lblMessage}" Grid.Column="0"  Grid.Row="3" FontSize="12" Width="100"  Visibility="Collapsed" ></Label>
+            <Label Grid.Column="1" Grid.Row="3" Name="lblPlayerID" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblPlayerIDLong"></AccessText>
+            </Label>
+            <Label Content="Start Date : "  Name="lblStrDate"  Style="{StaticResource lblMessage}" Grid.Column="0"  Grid.Row="4" FontSize="12" Width="100"   Visibility="Collapsed"  ></Label>
+            <Label Grid.Column="1" Grid.Row="4" Name="lblStartDate" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblStartLong"></AccessText>
+            </Label>
+            <Label Content="End Date : "  Name="lblEnDate"  Style="{StaticResource lblMessage}" Grid.Column="0"  Grid.Row="5" FontSize="12" Width="100"   Visibility="Collapsed"  ></Label>
+            <Label Grid.Column="1" Grid.Row="5" Name="lblEndDate" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblEndLong"></AccessText>
+            </Label>
+
+            <Label Content="Location: "  Name="lblLoc"  Style="{StaticResource lblMessage}" Grid.Column="0"  Grid.Row="6" FontSize="12" Width="100"   Visibility="Collapsed"  ></Label>
+            <Label Grid.Column="1" Grid.Row="6" Name="lblLocation" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblLocationLong"></AccessText>
+            </Label>
+            <Label Content="Redeem Date/Time: " Name="lblRed" Style="{StaticResource lblMessage}" Grid.Column="0"  Grid.Row="7" FontSize="12" Width="120"   Visibility="Collapsed"  ></Label>
+            <Label Grid.Column="1" Grid.Row="7" Name="lblRedeemDatetime" Style="{StaticResource lblMessage}" FontSize="12" Width="360">
+                <AccessText TextWrapping="WrapWithOverflow" Name="lblRedeemDatetimeLong"></AccessText>
+            </Label>
+            <StackPanel Grid.Row="8" HorizontalAlignment="Right" FlowDirection="LeftToRight" Height="50" Orientation="Horizontal">
+                <Button Content="Cancel" Style="{StaticResource TextButtons}"  Width="80" Height="40"  Margin="0 0 10 0" Visibility="Collapsed" Name="btnCancel" Click="btnCancel_Click"></Button>
+                <Button  Content="OK" Style="{StaticResource TextButtons}"  Width="80" Height="40" Name="btnok" Click="Btnok_OnClick"></Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

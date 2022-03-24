@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="QuickMerge.Controls.uctlSingleMergeSteps"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="50" d:DesignWidth="350">
+    <Grid>
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="175"></ColumnDefinition>
+                <ColumnDefinition Width="175"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <ProgressBar Foreground="#74B9C0" Name="StepsProgressBar"  Grid.Row="0" Grid.Column="0"
+                         Height="30" VerticalAlignment="Center" Margin="5,0,2,0" Value="{Binding ProgressBarValue, Mode=OneWay}">
+                <ProgressBar.Background>
+                    <ImageBrush ImageSource="/QuickMerge;component/Images/progressbar-base.png"></ImageBrush>
+                </ProgressBar.Background>
+            </ProgressBar>
+            <Label Name="StepsCompletedLabel" Margin="0,0,10,0" Grid.Row="0" Grid.Column="1" Content="{Binding ParentMessage}"></Label>
+            <Label Name="StepsSubCompletedLabel" Margin="0,15,10,0" Grid.Row="0" Grid.Column="1" FontSize="10" Foreground="#7D7D7D" Content="{Binding SubMessage}"></Label>
+        </Grid>
+    </Grid>
+</UserControl>

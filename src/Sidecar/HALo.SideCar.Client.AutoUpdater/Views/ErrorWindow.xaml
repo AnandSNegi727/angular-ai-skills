@@ -1,0 +1,35 @@
+﻿<Window x:Class="HALo.SideCar.Client.AutoUpdater.Views.ErrorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Loyalty Lite Auto Update Error" Height="300" Width="450" Icon="/HALo.SideCar.Client.AutoUpdater;component/logo.ico" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Image Source="/HALo.SideCar.Client.AutoUpdater;component/Error.jpg" VerticalAlignment="Top" Margin="5,20,5,0"/>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+            <TextBlock Margin="10,20,5,0" Height="60" TextWrapping="Wrap">There was an error while processing the automatic update for Loyalty Lite. Please contact your IT Team with the following information.</TextBlock>
+            <StackPanel Grid.Row="1">
+                <StackPanel Orientation="Horizontal" Height="20" Margin="10,0,10,0">
+                    <TextBlock>New Version :</TextBlock>
+                    <TextBlock Text="{Binding NewVersion}" Margin="5,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Height="20" Margin="10,0,10,0">
+                    <TextBlock>Old Version :</TextBlock>
+                    <TextBlock Text="{Binding OldVersion}" Margin="5,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Height="70" Margin="10,0,10,0">
+                    <TextBlock>Error Message :</TextBlock>
+                    <TextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" TextTrimming="WordEllipsis" Height="Auto" ToolTip="{Binding ErrorText}" Width="230" Margin="5,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <Button HorizontalAlignment="Right" Grid.Row="2"  Width="60" VerticalAlignment="Bottom" Margin="0,0,15,10" Command="{Binding CloseCommand}">OK</Button>
+        </Grid>
+    </Grid>
+</Window>

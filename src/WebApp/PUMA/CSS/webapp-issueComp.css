@@ -1,0 +1,57 @@
+﻿.tdOne
+{
+    font-weight: bold;
+    text-align: right;
+}
+.inputBox
+{
+    font: 12px arial, helvetica, sans-serif;
+    color: #666;
+    padding: 3px;
+    border: 1px solid #d5d5d5;
+    background: url(../images/input-bg.jpg) top left repeat-x #fafafa;
+    width: 200px;
+}
+.ddlinputbox
+{
+    width: 268px;
+    height: 25px;
+}
+.style1
+{
+    width: 100%;
+}
+.style2
+{
+    width: 166px;
+}
+.style5
+{
+    width: 148px;
+}
+.style6
+{
+    width: 150px;
+}
+.Display1
+{
+    display: none;
+}
+.calendercontainer
+{
+    position: relative;
+}
+
+.calendercontainer .calendar
+{
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+}
+
+.calendercontainer #imgIssueddate
+{
+    position: absolute;
+    right: -31px;
+    top: 3px;
+}

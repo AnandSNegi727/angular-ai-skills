@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenScraper", "ScreenScraper.csproj", "{966454B1-66CC-476D-BC07-10162F86F5EA}"
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 1
+		SccProjectUniqueName0 = ScreenScraper.csproj
+		SccProjectName0 = \u0022$/HouseAdvantage/ScreenScrapingIBMHost/ScreenScraper\u0022,\u0020EALRAAAA
+		SccLocalPath0 = .
+		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{966454B1-66CC-476D-BC07-10162F86F5EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{966454B1-66CC-476D-BC07-10162F86F5EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{966454B1-66CC-476D-BC07-10162F86F5EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{966454B1-66CC-476D-BC07-10162F86F5EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="QuickMerge.Controls.uctlContactAdmin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"             
+             mc:Ignorable="d"  Width="760" Height="317"
+             d:DesignHeight="320" d:DesignWidth="700" Loaded="UctlContactAdmin_OnLoaded">
+    <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">
+        <Grid Background="{StaticResource WindowBackground}">
+            <Border  HorizontalAlignment="Center" VerticalAlignment="Center"  BorderBrush="#BCBCBC" BorderThickness="1,1,1,1"/>
+            <Image Source="/QuickMerge;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
+            <Label Content="Database could not be reached. Please contact the IT department." FontWeight="Bold"  RenderTransformOrigin="0.495,0.631"  
+               Foreground="{StaticResource ErrorMessage}" FontSize="14" VerticalContentAlignment="Top" HorizontalContentAlignment="Center" Margin="0,120,0,0"/>
+            <Button Content="Close" HorizontalAlignment="Left" Margin="311,191,0,0" VerticalAlignment="Top" Width="144" Height="48" Style="{StaticResource ButtonStyle}" Click="Button_Click"/>
+        </Grid>
+    </Border>
+</UserControl>

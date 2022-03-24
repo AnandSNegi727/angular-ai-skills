@@ -1,0 +1,406 @@
+﻿<Window x:Class="QuickMerge.Controls.SingleMerge.uctlUniverseMerge"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStartupLocation="CenterOwner"
+        Title="Merge Running..." Height="520" Width="600" Background="Transparent" AllowsTransparency="True" WindowStyle="None" ResizeMode="NoResize"
+        Loaded="Window_Loaded" BorderBrush="#ccc" BorderThickness="1">
+    <Grid Background="{StaticResource WindowBackground}">
+        <Grid Grid.Row="1" VerticalAlignment="Top" Background="Black">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"></RowDefinition>
+            </Grid.RowDefinitions>
+            <TextBlock Name="TxtTitle" Text="Merge Running..." Foreground="White" VerticalAlignment="Center" FontSize="20" Margin="10 0"></TextBlock>
+        </Grid>
+        <Grid Margin="0 50" Height="auto" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"></ColumnDefinition>
+                <ColumnDefinition Width="300"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Margin="0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Player Info" Margin="0 0" Height="50" Padding="15 15" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Background="#eee"></TextBlock>
+            </Grid>
+            <Grid Grid.Column="1" Background="#eee" HorizontalAlignment="Left">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="50"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"></ColumnDefinition>
+                    <ColumnDefinition Width="100"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Tier Points" Margin="0 0" Padding="15 15" Grid.Row="0"></TextBlock>
+                <TextBlock Text="Comp Points" Margin="0 0" Padding="15 15" Grid.Row="1"></TextBlock>
+                <TextBlock Text="Stop Code" Margin="0 0" Padding="15 15" Grid.Row="2"></TextBlock>
+                <TextBlock Text="Play" Margin="0 0" Padding="15 15" Grid.Row="3"></TextBlock>
+                <TextBlock Text="Achivers" Margin="0 0" Padding="15 15" Grid.Row="4"></TextBlock>
+                <TextBlock Text="Status" Margin="0 0" Padding="15 15" Grid.Row="5"></TextBlock>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="0" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="TPStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="1" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="CPStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="2" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="SCStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="3" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="PlayStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="4" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="AchiverStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="5" Margin="10 5 10 0">
+                    <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
+                        <Rectangle.Fill>
+                            <ImageBrush x:Name="StatusStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <Grid Height="50" Background="#eee" VerticalAlignment="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"></RowDefinition>
+            </Grid.RowDefinitions>
+            <TextBlock Name="LabelCountProgress" Text="0" VerticalAlignment="Center" Margin="5 0" Width="25" Grid.Column="0" HorizontalAlignment="Left"></TextBlock>
+            <TextBlock Name="TotalCategoriesCount" Text="   of 6 categories merged" VerticalAlignment="Center" Margin="13 0" Grid.Column="0"></TextBlock>
+            <Button VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,10,15,0" Style="{StaticResource ButtonStyle}" Content="Ok" Name="btnOk" Click="btnOk_OnClick" IsEnabled="False" Grid.Column="1" />
+            <Button VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,10,125,0" Style="{StaticResource ButtonStyle}" Content="Retry" Name="btnRetry" Click="btnRetry_Click" IsEnabled="False" Visibility="Collapsed" Grid.Column="1" />
+        </Grid>
+        <Grid Margin="0 50" Height="auto" VerticalAlignment="Top" Visibility="Visible">
+
+            <TabControl Name="tabUniverse" TabStripPlacement="Left" Background="#ffd7d7d7" BorderThickness="0">
+                <TabItem Name="tiPlayer" Header="Player" Width="220" Height="50" HorizontalContentAlignment="Left" HorizontalAlignment="Left" VerticalContentAlignment="Top" VerticalAlignment="Top" >
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Width="375" >
+                        <Grid Width="350" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Universal ID</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Member Since Date</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Addresses</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Phone Numbers</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Email</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Marketing Preferences</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Player Image</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Player Identification Image</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Dominant Property</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Dominant Reason</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Theo Win by Property data</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Point Earned data</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Player Host</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >DAP Status</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >DAP Plans</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Interests</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Comments</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Links</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >PIN Number</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Status Codes</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Hotel Reservation history</TextBlock>
+                            </StackPanel>
+                            <StackPanel Name="PlayerDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1">
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                            </StackPanel>
+                            <StackPanel Name="PlayerSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                            </StackPanel>
+                            <StackPanel Name="PlayerFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Name="tiPlayerInfo" Header="Player Info" Width="220" Height="50" HorizontalContentAlignment="Left" HorizontalAlignment="Left" VerticalContentAlignment="Top" VerticalAlignment="Top" >
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Width="375" >
+                        <Grid Width="350" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Addresses</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Phone Numbers</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Email</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Title</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Middle Name</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Suffix</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Nickname</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Gender</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Identification</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Host</TextBlock>
+                            </StackPanel>
+                            <StackPanel Name="PlayerInfoDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1">
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}"/>
+                            </StackPanel>
+                            <StackPanel Name="PlayerInfoSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}"/>
+                            </StackPanel>
+                            <StackPanel Name="PlayerInfoFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}"/>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+                             
+               
+              
+                <TabItem Name="tiBuckets" Header="Bucket Balances" Width="220" Height="50">
+                    <Grid Width="350" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.ColumnSpan="2">
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" Visibility="{Binding InventoryCashVisible}">Bucket Balances</TextBlock>
+                            
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <StackPanel Name="BucketsDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                            </StackPanel>
+                            <StackPanel Name="BucketsSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                            </StackPanel>
+                            <StackPanel Name="BucketsFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                            </StackPanel>
+                           </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Name="tiTierPoint" Width="220" Height="50" Header="Tier">
+                    <Grid Width="350" HorizontalAlignment="Left" >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25"><Run Text="{Binding Tier}"/></TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25"><Run Text="{Binding Tier}"/> Change History</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}"><Run Text="{Binding TierPoints}"/> Balance</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}"><Run Text="{Binding TierPoints}"/> Earned Today</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}">Slot <Run Text="{Binding TierPoints}"/> Earned</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}">Table <Run Text="{Binding TierPoints}"/> Earned</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}">Retail <Run Text="{Binding TierPoints}"/> Earned</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25" Visibility="{Binding TierPointsVisible}">Manual <Run Text="{Binding TierPoints}"/> Adjustments</TextBlock>
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" VerticalAlignment="Center" Margin="20 10" Height="25">Net Change data</TextBlock>
+                        </StackPanel>
+                        <StackPanel Name="TPDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1">
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                        </StackPanel>
+                        <StackPanel Name="TPSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                        </StackPanel>
+                        <StackPanel Name="TPFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" Visibility="{Binding TierPointsVisible}"/>
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Name="tiPlayerData" Header="Play Data" Width="220" Height="50">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Width="350" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Slot Ratings</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Table Ratings</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Retail Ratings</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Trip History</TextBlock>
+                                <TextBlock Style="{StaticResource txtUniversalTextBlock}" >Voided Ratings</TextBlock>                               
+                            </StackPanel>
+                            <StackPanel Name="PlayerDataDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1">
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatus}" />                                
+                            </StackPanel>
+                            <StackPanel Name="PlayerDataSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />                               
+                            </StackPanel>
+                            <StackPanel Name="PlayerDataFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                                <Image Style="{StaticResource ImgUniverseMergeStatusError}" />                                
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>               
+                <TabItem Name="tiHosts" Header="Hosts" Width="220" Height="50">
+                    <Grid Width="350" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0">
+                            <TextBlock Style="{StaticResource txtUniversalTextBlock}" Text="Player Hosts Merged" />
+                            <TextBlock Name="txtHostMergeAlert" Style="{StaticResource txtUniversalTextBlock}" Text="The player is associated with multiple hosts. Please visit         WebApp for more information." TextWrapping="Wrap" FontSize="9" Foreground="Red"/>
+                        </StackPanel>
+                        <StackPanel Name="HostsDefaultPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1">
+                            <Image Style="{StaticResource ImgUniverseMergeStatus}" />
+                        </StackPanel>
+                        <StackPanel Name="HostsSuccessPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                            <Image Style="{StaticResource ImgUniverseMergeStatusSuccess}" />
+                        </StackPanel>
+                        <StackPanel Name="HostsFailPanel" Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" Visibility="Collapsed">
+                            <Image Style="{StaticResource ImgUniverseMergeStatusError}" />
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

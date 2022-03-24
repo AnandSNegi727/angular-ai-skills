@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using HA.HALo.Common.Shared.BusinessObjects.Univ;
+
+namespace HALo.SideCar.Entity
+{
+    /// <summary>
+    /// Interface IEarningRatingDetail
+    /// </summary>
+    public interface IEarningRatingDetail
+    {
+        /// <summary>
+        /// Gets or sets the type.
+        /// This Type is being used to decide UI element to update in xaml.cs
+        /// </summary>
+        /// <value>
+        /// The type.
+        /// </value>
+        RatingType Type { get; set; }
+    }
+}

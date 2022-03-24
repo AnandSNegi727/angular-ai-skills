@@ -1,0 +1,456 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="BatchID" xml:space="preserve">
+    <value>Batch ID:</value>
+  </data>
+  <data name="BeginUpload" xml:space="preserve">
+    <value>Begin Upload</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>Enter Password:</value>
+  </data>
+  <data name="ErrorReport" xml:space="preserve">
+    <value>Error Report</value>
+  </data>
+  <data name="Errors" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File:</value>
+  </data>
+  <data name="ForgotUsername" xml:space="preserve">
+    <value>Forgot Username / Password ?</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="NewUpload" xml:space="preserve">
+    <value>New Upload</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Next Step</value>
+  </data>
+  <data name="OfferImport" xml:space="preserve">
+    <value>Offer Import</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PreviousUpload" xml:space="preserve">
+    <value>Previous Upload</value>
+  </data>
+  <data name="RecordsOpen" xml:space="preserve">
+    <value>Records Open:</value>
+  </data>
+  <data name="RecordsProcessed" xml:space="preserve">
+    <value>Records Processed:</value>
+  </data>
+  <data name="RecordsUploaded" xml:space="preserve">
+    <value>Records Uploaded:</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Remember Me</value>
+  </data>
+  <data name="RetryAll" xml:space="preserve">
+    <value>Retry All</value>
+  </data>
+  <data name="SelectUploadSource" xml:space="preserve">
+    <value>Select an Upload Source</value>
+  </data>
+  <data name="SelectUploadType" xml:space="preserve">
+    <value>Select Upload Type:</value>
+  </data>
+  <data name="StartOver" xml:space="preserve">
+    <value>Start Over</value>
+  </data>
+  <data name="Step1SelectUploadSource" xml:space="preserve">
+    <value>Step 1 - Select an Upload Source</value>
+  </data>
+  <data name="StepBrowseToUploadFile" xml:space="preserve">
+    <value>Step 3 - Browse to Upload File</value>
+  </data>
+  <data name="StepSelectUploadType" xml:space="preserve">
+    <value>Step 2 - Select Upload Type</value>
+  </data>
+  <data name="StepUploadPlayerData" xml:space="preserve">
+    <value>Step 6 - Upload Player Data</value>
+  </data>
+  <data name="StepUploadToOASISLOYALTY" xml:space="preserve">
+    <value>Step 5 - Upload to OASIS LOYALTY</value>
+  </data>
+  <data name="StepVerifyBeginUpload" xml:space="preserve">
+    <value>Step 4 - Verify + Begin Upload</value>
+  </data>
+  <data name="UploadFinished" xml:space="preserve">
+    <value>Upload Finished</value>
+  </data>
+  <data name="UploadType" xml:space="preserve">
+    <value>Upload Type:</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="ViewErrors" xml:space="preserve">
+    <value>View Errors -</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>The process cannot access the file because it is being used by another process.</value>
+  </data>
+  <data name="CampaignSheetCannotBeUploadedWithoutData" xml:space="preserve">
+    <value>Campaigns sheet cannot be uploaded without data.</value>
+  </data>
+  <data name="Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="DomainMissing" xml:space="preserve">
+    <value>Please select Domain</value>
+  </data>
+  <data name="DuplicateCampaignName" xml:space="preserve">
+    <value>| Duplicate Campaign Name:</value>
+  </data>
+  <data name="DuplicateCampaignNum" xml:space="preserve">
+    <value>| Duplicate Campaign #:</value>
+  </data>
+  <data name="DuplicateOfferName" xml:space="preserve">
+    <value>| Duplicate Offer Name:</value>
+  </data>
+  <data name="DuplicateOfferNum" xml:space="preserve">
+    <value>| Duplicate Offer #:</value>
+  </data>
+  <data name="ErrorIn" xml:space="preserve">
+    <value>Error in</value>
+  </data>
+  <data name="ErrorOccuredAtLine" xml:space="preserve">
+    <value>Error occured at line</value>
+  </data>
+  <data name="ErrorWhileCreatingBatchId" xml:space="preserve">
+    <value>Error while creating Batch Id, try again later.</value>
+  </data>
+  <data name="HasBeenUsedPreviously" xml:space="preserve">
+    <value>has been used previously</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>Invalid Username or Password</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="OffersSheetCannotBeUploadedWithoutData" xml:space="preserve">
+    <value>Offers sheet cannot be uploaded without data.</value>
+  </data>
+  <data name="OfferUpload" xml:space="preserve">
+    <value>Offer Upload</value>
+  </data>
+  <data name="OpenBulkUpdateCSVFile" xml:space="preserve">
+    <value>Open Bulk Update CSV File</value>
+  </data>
+  <data name="PasswordMissing" xml:space="preserve">
+    <value>Please enter Password</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Please enter passowrd to begin upload process</value>
+  </data>
+  <data name="PlayerUpload" xml:space="preserve">
+    <value>Player Upload</value>
+  </data>
+  <data name="PleaseSelectAnotherFile" xml:space="preserve">
+    <value>Please select another file,</value>
+  </data>
+  <data name="PleaseUploadSheetWithData" xml:space="preserve">
+    <value>Player Upload sheet cannot be uploaded without data.</value>
+  </data>
+  <data name="PleaseUploadValidBoydSheet" xml:space="preserve">
+    <value>Please upload valid Boyd sheet.</value>
+  </data>
+  <data name="PleaseUploadValidSheet" xml:space="preserve">
+    <value>Please upload valid sheet.</value>
+  </data>
+  <data name="PleaseUploadValidStandardSheet" xml:space="preserve">
+    <value>Please upload valid Standard sheet.</value>
+  </data>
+  <data name="PossibleDupCampCode" xml:space="preserve">
+    <value>Possible duplicate Campaign Code</value>
+  </data>
+  <data name="PreUploadErrors" xml:space="preserve">
+    <value>Pre Upload Errors</value>
+  </data>
+  <data name="SegmentSheetCannotBeUploadedWithoutData" xml:space="preserve">
+    <value>Segments sheet cannot be uploaded without data.</value>
+  </data>
+  <data name="SelectBatchId" xml:space="preserve">
+    <value>Please select any batch id to continue</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>Please select File to upload</value>
+  </data>
+  <data name="SelectOne" xml:space="preserve">
+    <value>-- Select One --</value>
+  </data>
+  <data name="SelectUpdateType" xml:space="preserve">
+    <value>Please select any Update Type to continue</value>
+  </data>
+  <data name="UnknownReason" xml:space="preserve">
+    <value>- Unknown reason</value>
+  </data>
+  <data name="UploadSource" xml:space="preserve">
+    <value>Upload Source:</value>
+  </data>
+  <data name="UserDoesNotHavePermissions" xml:space="preserve">
+    <value>User does not have permissions to use this function</value>
+  </data>
+  <data name="UserNameMissing" xml:space="preserve">
+    <value>Please enter Username</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="WouldYouLikeToProceed" xml:space="preserve">
+    <value>, would you like to proceed?</value>
+  </data>
+  <data name="XLSFiles" xml:space="preserve">
+    <value>XLS Files (.xls)|*.xlsx</value>
+  </data>
+  <data name="BudgetAllocated" xml:space="preserve">
+    <value>Budget Allocated</value>
+  </data>
+  <data name="CampaignCode" xml:space="preserve">
+    <value>Campaign Code</value>
+  </data>
+  <data name="CampaignName" xml:space="preserve">
+    <value>Campaign Name</value>
+  </data>
+  <data name="CampaignNum" xml:space="preserve">
+    <value>Campaign #</value>
+  </data>
+  <data name="Campaigns" xml:space="preserve">
+    <value>Campaigns</value>
+  </data>
+  <data name="ColumnIsRequired" xml:space="preserve">
+    <value>Column is Required.</value>
+  </data>
+  <data name="Distribution" xml:space="preserve">
+    <value>Distribution</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value>End Time</value>
+  </data>
+  <data name="ErrorReadingFile" xml:space="preserve">
+    <value>Error reading file.</value>
+  </data>
+  <data name="EstimatedRevenue" xml:space="preserve">
+    <value>Estimated Revenue</value>
+  </data>
+  <data name="GamingTaxRate" xml:space="preserve">
+    <value>Gaming Tax Rate</value>
+  </data>
+  <data name="InvalidAssociatedCampaign" xml:space="preserve">
+    <value>Invalid Associated Campaign.</value>
+  </data>
+  <data name="InvalidAssociatedCampaignIDs" xml:space="preserve">
+    <value>Invalid Associated Campaign IDs.</value>
+  </data>
+  <data name="InvalidDisplayEndDate" xml:space="preserve">
+    <value>Invalid Display End Date</value>
+  </data>
+  <data name="InvalidDisplayStartDate" xml:space="preserve">
+    <value>Invalid Display Start Date</value>
+  </data>
+  <data name="InvalidEndDate" xml:space="preserve">
+    <value>Invalid End Date</value>
+  </data>
+  <data name="InvalidFriendlyDate" xml:space="preserve">
+    <value>Invalid Friendly Date</value>
+  </data>
+  <data name="InvalidStartDate" xml:space="preserve">
+    <value>Invalid Start Date</value>
+  </data>
+  <data name="IsRequired" xml:space="preserve">
+    <value>is Required.</value>
+  </data>
+  <data name="MiscellaneousCosts" xml:space="preserve">
+    <value>Miscellaneous Costs</value>
+  </data>
+  <data name="MustBeNumeric" xml:space="preserve">
+    <value>must be numeric.</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="OverheadPerDay" xml:space="preserve">
+    <value>Overhead Per Day</value>
+  </data>
+  <data name="PostagePerPiece" xml:space="preserve">
+    <value>Postage Per Piece</value>
+  </data>
+  <data name="PrintPerPiece" xml:space="preserve">
+    <value>Print Per Piece</value>
+  </data>
+  <data name="ProgramSubtype" xml:space="preserve">
+    <value>Program Subtype</value>
+  </data>
+  <data name="ProgramType" xml:space="preserve">
+    <value>Program Type</value>
+  </data>
+  <data name="ReminderType" xml:space="preserve">
+    <value>Reminder Type</value>
+  </data>
+  <data name="Segments" xml:space="preserve">
+    <value>Segments</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="VisibleBeforeDays" xml:space="preserve">
+    <value>Visible Before Days</value>
+  </data>
+  <data name="DOWNLOADSAMPLE" xml:space="preserve">
+    <value>Download Sample</value>
+  </data>
+  <data name="FILENOTAVAILABLEFORDOWNLOAD" xml:space="preserve">
+    <value>File not available for download</value>
+  </data>
+  <data name="CLUBBEDERRORMSG" xml:space="preserve">
+    <value>Private offers can not be clubbed with Non-Private offers in a segment.</value>
+  </data>
+  <data name="UserDoesNotHavePermissionsPrivateOffer" xml:space="preserve">
+    <value>User does not have permission to upload private offer.</value>
+  </data>
+</root>

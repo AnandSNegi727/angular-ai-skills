@@ -1,0 +1,68 @@
+﻿using System.Runtime.CompilerServices;
+using HA.HALo.Common.Shared;
+using HA.HALo.Lounge.Common.Interfaces;
+
+namespace HA.HALo.Lounge.Data
+{
+    public class Logger : ILogger
+    {
+        /// <summary>
+        /// The database
+        /// </summary>
+        static HALoLoungeDBDB db = new HALoLoungeDBDB();
+
+        /// <summary>
+        /// Logs the message.
+        /// </summary>
+        /// <param name="logLevel"></param>
+        /// <param name="message"></param>
+        /// <param name="playerID"></param>
+        /// <param name="loungeID"></param>
+        /// <param name="callerMethodName"></param>
+        /// <param name="FiilePath"></param>
+        /// <param name="lineNumber"></param>
+        public void LogMessage(Common.Entity.LogLevel logLevel, string message, long playerID = 0, long loungeID = 0, [CallerMemberName] string callerMethodName = "",
+            [CallerFilePath] string FiilePath = "",
+            [CallerLineNumber] int lineNumber = 0)
+        {
+            string playerDetail = playerID > 0 ? $"PlayerId: {playerID} | " : string.Empty;
+            string loungeDetail = loungeID > 0 ? $"LoungeID: {loungeID} | " : string.Empty;
+            string messageTolog = $"{loungeDetail}{playerDetail}{message}";
+            switch (logLevel)
+            {
+                case Common.Entity.LogLevel.Error:
+                    {
+                        LoggingManager.WriteError(messageTolog, callerMethodName, FiilePath, lineNumber);
+                    }
+                    break;
+                case Common.Entity.LogLevel.Info:
+                    {
+                        LoggingManager.WriteInfo(messageTolog, callerMethodName, FiilePath, lineNumber);
+                    }
+                    break;
+                case Common.Entity.LogLevel.Warning:
+                    {
+                        LoggingManager.WriteWarning(messageTolog, callerMethodName, FiilePath, lineNumber);
+                    }
+                    break;
+                default:
+                    { 
+                        LoggingManager.WriteDebug(messageTolog, callerMethodName, FiilePath, lineNumber); 
+                    }
+                    break;
+            }
+        }
+        /// <summary>
+        /// Logs the user login.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="applicationName">Name of the application.</param>
+        /// <param name="result">The result.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="ipAddress">The ip address.</param>
+        public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress)
+        {
+            db.USP_UC_L_OverrideLog_LoginResult(userId, applicationName, result, propertyId, ipAddress);
+        }
+    }
+}

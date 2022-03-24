@@ -1,0 +1,531 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Confirm_Password_Required_Msg" xml:space="preserve">
+    <value>Enter Confirm Password</value>
+  </data>
+  <data name="Domain_Required_Msg" xml:space="preserve">
+    <value>Please select the Domain</value>
+  </data>
+  <data name="EnterComment" xml:space="preserve">
+    <value>Enter Your Comment</value>
+  </data>
+  <data name="EnterPassword" xml:space="preserve">
+    <value>Enter Your Password</value>
+  </data>
+  <data name="Error_Message_No_Permission" xml:space="preserve">
+    <value>USER DOES NOT HAVE PERMISSION.</value>
+  </data>
+  <data name="FromDate_InvalidFilter" xml:space="preserve">
+    <value>From Date is an invalid filter.</value>
+  </data>
+  <data name="FromDate_Required" xml:space="preserve">
+    <value>From Date required.</value>
+  </data>
+  <data name="Function_Permission_For_Status" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
+  <data name="Information_Text" xml:space="preserve">
+    <value>INFORMATION</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="Invalid_User_Or_Password" xml:space="preserve">
+    <value>Invalid User Name or Password</value>
+  </data>
+  <data name="New_Password_Required_Msg" xml:space="preserve">
+    <value>Enter New Password</value>
+  </data>
+  <data name="Offers_Text" xml:space="preserve">
+    <value>OFFERS!</value>
+  </data>
+  <data name="OfrRedeem_Error" xml:space="preserve">
+    <value>This process did not complete successfully, Please contact IT.</value>
+  </data>
+  <data name="Ofr_Assigned_Msg" xml:space="preserve">
+    <value>Offer {0} assigned successfully to Player {1} {2}</value>
+  </data>
+  <data name="Ofr_Redeem_Msg" xml:space="preserve">
+    <value>Player {0}  {1} has successfully redeemed {2} for {3} </value>
+  </data>
+  <data name="Old_New_Pwd_Match_Msg" xml:space="preserve">
+    <value>New password should not be same as Old password</value>
+  </data>
+  <data name="Old_Password_Required_Msg" xml:space="preserve">
+    <value>Enter Old Password</value>
+  </data>
+  <data name="PasswordExpireMsg" xml:space="preserve">
+    <value>Your password has expired. Do you wish to change?</value>
+  </data>
+  <data name="Password_ChangeMsg" xml:space="preserve">
+    <value>You are required to change your password at first logon</value>
+  </data>
+  <data name="Permission_Not_Granted" xml:space="preserve">
+    <value>User does not have Permission to Issue Comps.</value>
+  </data>
+  <data name="Permission_Not_Granted_With_Negative_Balances" xml:space="preserve">
+    <value>User does't have the permission to issue comps with negative balances.</value>
+  </data>
+  <data name="PlayerID_InvalidFilter" xml:space="preserve">
+    <value>Player ID is an invalid filter.</value>
+  </data>
+  <data name="PlayerID_Required" xml:space="preserve">
+    <value>Player ID required.</value>
+  </data>
+  <data name="Player_Enroll_Error_Message" xml:space="preserve">
+    <value>Error Generating Universal ID</value>
+  </data>
+  <data name="Popup_AddError_Msg" xml:space="preserve">
+    <value>Error adding {0} to player {1}</value>
+  </data>
+  <data name="Popup_ErrorRemove_Msg" xml:space="preserve">
+    <value>Error removing {0} from player {1}</value>
+  </data>
+  <data name="Popup_Error_Msg" xml:space="preserve">
+    <value>Error {0} {1} from player {2}</value>
+  </data>
+  <data name="Popup_Msg" xml:space="preserve">
+    <value>You've added {0} to player {1}</value>
+  </data>
+  <data name="Popup_Remove_Msg" xml:space="preserve">
+    <value>Removed {0} from player {1}</value>
+  </data>
+  <data name="Popup_VoidError_Msg" xml:space="preserve">
+    <value>Error voiding {0}</value>
+  </data>
+  <data name="Popup_Void_Msg" xml:space="preserve">
+    <value>Offer {0} voided</value>
+  </data>
+  <data name="PropertyId_InvalidFilter" xml:space="preserve">
+    <value>Property Id is an invalid filter.</value>
+  </data>
+  <data name="PropertyId_Required" xml:space="preserve">
+    <value>Property Id required.</value>
+  </data>
+  <data name="Pwd_Not_Matched_Msg" xml:space="preserve">
+    <value>New password and confirm password not matched</value>
+  </data>
+  <data name="Redeem_Offer_Msg" xml:space="preserve">
+    <value>Offer cannot be redeemed before {0}.</value>
+  </data>
+  <data name="ReqBarcode" xml:space="preserve">
+    <value>Please enter Barcode</value>
+  </data>
+  <data name="SelectReason" xml:space="preserve">
+    <value>Select a Reason</value>
+  </data>
+  <data name="Select_Bucket_Msg" xml:space="preserve">
+    <value>Please save a bucket first.</value>
+  </data>
+  <data name="ToDate_InvalidFilter" xml:space="preserve">
+    <value>To Date is an invalid filter.</value>
+  </data>
+  <data name="ToDate_Required" xml:space="preserve">
+    <value>To Date required.</value>
+  </data>
+  <data name="UserID_Required_Msg" xml:space="preserve">
+    <value>Enter the  User ID</value>
+  </data>
+  <data name="User_Not_Authorised" xml:space="preserve">
+    <value>User Not Authorized Due to Player Property Relationship.</value>
+  </data>
+  <data name="ManageHosts_Permissions_To_View_Host_Definitions" xml:space="preserve">
+    <value>You Don't Have Permissions To View Host Definitions</value>
+  </data>
+  <data name="ManageHosts_Blank_HostIDValue" xml:space="preserve">
+    <value>--</value>
+  </data>
+  <data name="DashBoardComps_Temp_player_not_redeem_comp" xml:space="preserve">
+    <value>Temporary player can not redeem comp</value>
+  </data>
+  <data name="DashBoardComps_Player_not_Valid" xml:space="preserve">
+    <value>Player not Valid</value>
+  </data>
+  <data name="Bind_Grid" xml:space="preserve">
+    <value>BindGrid</value>
+  </data>
+  <data name="Display_Software_Versions" xml:space="preserve">
+    <value>DisplaySoftwareVersions</value>
+  </data>
+  <data name="CompanyCodeExist" xml:space="preserve">
+    <value>Corporate Reward with same company code already exists.</value>
+  </data>
+  <data name="CorporateRewardExist" xml:space="preserve">
+    <value>Corporate Reward with same name already exists.</value>
+  </data>
+  <data name="CorporateReward_Error" xml:space="preserve">
+    <value>Error while saving Corporate Reward.</value>
+  </data>
+  <data name="CorporateReward_Success" xml:space="preserve">
+    <value>Corporate Reward saved successfully.</value>
+  </data>
+  <data name="CorporateReward_Add_Edit_Delete_Error" xml:space="preserve">
+    <value>User is not allowed to add, update and deactivate a Corporate Reward.</value>
+  </data>
+  <data name="DashBoardComps" xml:space="preserve">
+    <value>DashBoardComps.aspx.cs</value>
+  </data>
+  <data name="DashBoardComps_btnRedeemOK_OnClick" xml:space="preserve">
+    <value>btnRedeemOK_OnClick</value>
+  </data>
+  <data name="BindDataGrid_No_Data_Found" xml:space="preserve">
+    <value>No Data Found</value>
+  </data>
+  <data name="DashBoardTierPointEarnings_BindDataGrid_Msg" xml:space="preserve">
+    <value>BindDataGrid</value>
+  </data>
+  <data name="DashBoardTierPointEarnings_Page_Msg" xml:space="preserve">
+    <value>DashBoardTierPointEarnings</value>
+  </data>
+  <data name="ADD_EDIT_CORPORATE_REWARD" xml:space="preserve">
+    <value>uc_AddEditCorporateReward.ascx.cs</value>
+  </data>
+  <data name="CORPORATE_REWARD" xml:space="preserve">
+    <value>CorporateRewards.aspx.cs</value>
+  </data>
+  <data name="EDIT_CORPORATEREWARD_CLICK" xml:space="preserve">
+    <value>btnEditCorporateReward_Click</value>
+  </data>
+  <data name="HIDE_PROGRESS_BAR" xml:space="preserve">
+    <value>HideProgressBar</value>
+  </data>
+  <data name="SAVE_CLICK" xml:space="preserve">
+    <value>btnSave_Click</value>
+  </data>
+  <data name="DashboardPointTransaction_BindPointDetails_BindCompDetails" xml:space="preserve">
+    <value>BindCompDetails</value>
+  </data>
+  <data name="DashboardPointTransaction_BindPointDetails_DashBoardComps" xml:space="preserve">
+    <value>DashBoardComps</value>
+  </data>
+  <data name="BTN_WAITING_LIST_CLICK" xml:space="preserve">
+    <value>btnWaitingList_Click</value>
+  </data>
+  <data name="OVERRIDE_ON_OK" xml:space="preserve">
+    <value>ucOverride1_OnOnOK</value>
+  </data>
+  <data name="VIEW_BLOCK" xml:space="preserve">
+    <value>ViewBlock</value>
+  </data>
+  <data name="AWARD_EVENT_DETAIL" xml:space="preserve">
+    <value>AwardEventDetail</value>
+  </data>
+  <data name="IMAGE_BTN_ACCESS_LIST" xml:space="preserve">
+    <value>imgBtnAccessListSave_OnClick</value>
+  </data>
+  <data name="IS_PLAYER_TIER_VALID" xml:space="preserve">
+    <value>IsPlayerTierValid</value>
+  </data>
+  <data name="COMPING_GROUP_PERMISSIONS" xml:space="preserve">
+    <value>CompingGroupPermission</value>
+  </data>
+  <data name="PAGE_LOAD" xml:space="preserve">
+    <value>Page_Load</value>
+  </data>
+  <data name="Contact_Updated" xml:space="preserve">
+    <value>Contact information updated successfully</value>
+  </data>
+  <data name="Enter_Comment" xml:space="preserve">
+    <value>Enter Your Comment</value>
+  </data>
+  <data name="Enter_Password" xml:space="preserve">
+    <value>Enter Your Password</value>
+  </data>
+  <data name="Optin_Required" xml:space="preserve">
+    <value>Opt-In is required, if preferred is selected.</value>
+  </data>
+  <data name="Select_Reason" xml:space="preserve">
+    <value>Please Select Reason</value>
+  </data>
+  <data name="Exception_Msg" xml:space="preserve">
+    <value>An exception has occured please contact IT admin.</value>
+  </data>
+  <data name="Player_Added_Msg" xml:space="preserve">
+    <value>{0} {1} has been added to the Purge Exception List</value>
+  </data>
+  <data name="Player_Exist_Msg" xml:space="preserve">
+    <value>Player already exist's in Purge Exception List</value>
+  </data>
+  <data name="Player_NotFound_Msg" xml:space="preserve">
+    <value>Player Not Found!</value>
+  </data>
+  <data name="Player_Removed_Msg" xml:space="preserve">
+    <value>{0} {1} has been removed from the Purge Exception List</value>
+  </data>
+  <data name="Invalid_OfferStart_OfferEnd_Date_Msg" xml:space="preserve">
+    <value>Invalid Offer Start date or End date.</value>
+  </data>
+  <data name="Invalid_Offer_Expiration_Date_Msg" xml:space="preserve">
+    <value>Invalid Offer Expiration date.</value>
+  </data>
+  <data name="Invalid_Offer_Expiration_Days_Hours_Msg" xml:space="preserve">
+    <value>Invalid Offer Expiration Days/Hours (Range 1-255).</value>
+  </data>
+  <data name="Offer_Expiration_Days_Hours_Outside_Range_Msg" xml:space="preserve">
+    <value>Expiration Days/Hours should not be greater than the difference of Offer End date &amp; Offer Start date.</value>
+  </data>
+  <data name="Offer_Expiration_Outside_Range_Msg" xml:space="preserve">
+    <value>Expiration Date Time should be after the Offer End Date.</value>
+  </data>
+  <data name="PROMO_ACCOUNT_FROZEN" xml:space="preserve">
+    <value>Account Frozen for Player/Linked Player.</value>
+  </data>
+  <data name="BUCKET_PROPERTY" xml:space="preserve">
+    <value>No Bucket Property to add!</value>
+  </data>
+  <data name="CSV_can_not_contain_more_than_25K_records" xml:space="preserve">
+    <value>CSV can not contain more than 25000 records.</value>
+  </data>
+  <data name="Only_CSV_file_type_is_allowed" xml:space="preserve">
+    <value>Only CSV file type is allowed</value>
+  </data>
+  <data name="Something_went_wrong_please_try_again_later" xml:space="preserve">
+    <value>Something went wrong. Please try again later</value>
+  </data>
+  <data name="Uploaded_csv_file_is_not_in_proper_format" xml:space="preserve">
+    <value>Uploaded .csv file is not in proper format</value>
+  </data>
+  <data name="ERROR_INVALID_EXPIRATION_DATE" xml:space="preserve">
+    <value>Please enter valid Expiration date.</value>
+  </data>
+  <data name="BLANK_COMP_LIMITS" xml:space="preserve">
+    <value>Per Transaction or Per User or Per Guest or Negative Issuance Limit cannot be blank.</value>
+  </data>
+  <data name="BLANK_NEGATIVE_COMP_LIMIT" xml:space="preserve">
+    <value>Limit for Negative comp issuance cannot be blank.</value>
+  </data>
+  <data name="BLANK_PER_TRANSACTION_LIMIT" xml:space="preserve">
+    <value>Per Transaction Dollar Limit cannot be blank.</value>
+  </data>
+  <data name="BLANK_PER_USER_LIMIT" xml:space="preserve">
+    <value>Comp limit per user per Gaming day cannot be blank.</value>
+  </data>
+  <data name="SAVE_MESSAGE" xml:space="preserve">
+    <value>Information Saved!</value>
+  </data>
+  <data name="DEFAULT_LIMIT" xml:space="preserve">
+    <value>0.00</value>
+  </data>
+  <data name="EMPTY_GUEST_LIMITS" xml:space="preserve">
+    <value>Comp Limit Per Guest Per Gaming Day Cannot be blank.</value>
+  </data>
+  <data name="GUEST_LIMITS_UPDATED" xml:space="preserve">
+    <value>Comp Limit Per Guest Per Gaming Day Saved successfully.</value>
+  </data>
+  <data name="BLANK_ADJUSTMENT" xml:space="preserve">
+    <value>Max Adjustment cannot be blank.</value>
+  </data>
+  <data name="SELECT_BUCKET" xml:space="preserve">
+    <value>Select Bucket Type</value>
+  </data>
+  <data name="EXCESS_COMP_COUNT" xml:space="preserve">
+    <value>Comp count is more than the configured value.</value>
+  </data>
+  <data name="GUEST_LIMIT_REACHED" xml:space="preserve">
+    <value>Guest Limit has reached and the Comp/Dcomp cannot be issued.</value>
+  </data>
+  <data name="INVALID_DATE_RANGE" xml:space="preserve">
+    <value>Please enter valid Issued Date range.</value>
+  </data>
+  <data name="INVALID_ISSUE_DATE" xml:space="preserve">
+    <value>Please enter valid Issued Date.</value>
+  </data>
+  <data name="ISSUE_COMP_FUTURE_DATE_ERROR" xml:space="preserve">
+    <value>User do not have permission to modify the date of a Comp to a future date.</value>
+  </data>
+  <data name="ISSUE_COMP_NEGATIVE_MESSAGE" xml:space="preserve">
+    <value>User doesn't have the permission to Issue Comps which takes Comp Balance to negative.</value>
+  </data>
+  <data name="ISSUE_COMP_PAST_DATE_ERROR" xml:space="preserve">
+    <value>User do not have permission to modify the date of a Comp to a prior date.</value>
+  </data>
+  <data name="ISSUE_COMP_PERMISSION_DISABLED" xml:space="preserve">
+    <value>User doesn't have the permission to Issue Comps.</value>
+  </data>
+  <data name="ISSUE_DCOMP_FUTURE_DATE_ERROR" xml:space="preserve">
+    <value>User do not have permission to modify the date of a Discretionary comp to a future date.</value>
+  </data>
+  <data name="ISSUE_DCOMP_NEGATIVE_MESSAGE" xml:space="preserve">
+    <value>User doesn't have the permission to Issue Discretionary Comps which takes Discretionary Comps Balance to negative.</value>
+  </data>
+  <data name="ISSUE_DCOMP_PAST_DATE_ERROR" xml:space="preserve">
+    <value>User do not have permission to modify the date of a Discretionary Comp to a prior date.</value>
+  </data>
+  <data name="ISSUE_DCOMP_PERMISSION_DISABLED" xml:space="preserve">
+    <value>User doesn't have the permission to Issue Discretionary Comps.</value>
+  </data>
+  <data name="MM_DD_YYYY_FORMAT" xml:space="preserve">
+    <value>MM/dd/yyyy</value>
+  </data>
+  <data name="NEGATIVE_LIMIT_REACHED" xml:space="preserve">
+    <value>Negative Limit for User has reached and Comp/Dcomp cannot be issued.</value>
+  </data>
+  <data name="PLAYER_PROPERTY_RELATION_ERROR" xml:space="preserve">
+    <value>User Not Authorized Due to Player Property Relationship.</value>
+  </data>
+  <data name="SECONDARY_AUTHORIZATION_MESSAGE" xml:space="preserve">
+    <value>The Limit has been reached. Secondary authorized user credentials are required to proceed.</value>
+  </data>
+  <data name="SQL_MAX_DATE" xml:space="preserve">
+    <value>12/31/9999 11:59:59 PM</value>
+  </data>
+  <data name="SQL_MIN_DATE" xml:space="preserve">
+    <value>1/1/1753 12:00:00 AM</value>
+  </data>
+  <data name="TRANSACTION_LIMIT_REACHED" xml:space="preserve">
+    <value>Per Transaction Limit reached and Comp/Dcomp cannot be issued.</value>
+  </data>
+  <data name="USER_LIMIT_REACHED" xml:space="preserve">
+    <value>User Limit has reached and the Comp/Dcomp cannot be issued.</value>
+  </data>
+  <data name="COMP_LIMITS_ERROR" xml:space="preserve">
+    <value>Error while saving the Comp/Dcomp Limits.</value>
+  </data>
+  <data name="EXCESS_DCOMP_COUNT" xml:space="preserve">
+    <value>Discretionary Comp count is more than the configured value.</value>
+  </data>
+  <data name="GUEST_LIMIT_OVERRIDE" xml:space="preserve">
+    <value>The authorizer is not allowed to override the Per Guest Limit.</value>
+  </data>
+  <data name="NEGATIVE_LIMIT_OVERRIDE" xml:space="preserve">
+    <value>The authorizer is not allowed to override the Negative Limit.</value>
+  </data>
+  <data name="TRANSACTION_LIMIT_OVERRIDE" xml:space="preserve">
+    <value>The authorizer is not allowed to override the Per Transaction Limit.</value>
+  </data>
+  <data name="USER_LIMIT_OVERRIDE" xml:space="preserve">
+    <value>The authorizer is not allowed to override the Per User Limit.</value>
+  </data>
+  <data name="UNAUTHORIZED_SECONDARY_USER" xml:space="preserve">
+    <value>Secondary User is not authorized to Issue selected Comp/Discretionary Comp.</value>
+  </data>
+  <data name="Negative_Adjustment_Validation_Msg" xml:space="preserve">
+    <value>Adjusted balance is more than the available {0} balance.</value>
+  </data>
+  <data name="TICKET_PICKED_UP_ERROR" xml:space="preserve">
+    <value>Tickets already picked up.</value>
+  </data>
+  <data name="ALLOW_NEGATIVE_NOT_CHECKED" xml:space="preserve">
+    <value>Allow negative balance on bucket is not checked</value>
+  </data>
+  <data name="DUPLICATE_EMAIL" xml:space="preserve">
+    <value>Duplicate email address.</value>
+  </data>
+</root>

@@ -1,0 +1,129 @@
+﻿/* gridview tables */
+.gridview .table td, .gridview .table th {
+    text-align: center;
+}
+
+.gridview .table td, .gridview .table th {
+    padding: .45rem;
+}
+
+.table.table-head-fixed tbody tr:nth-child(1) th {
+    background-color: #fff;
+    border-bottom: 0;
+    box-shadow: inset 0 1px 0 #dee2e6, inset 0 -1px 0 #dee2e6;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.pagination-ys {
+    padding-left: 0;
+    margin: 20px 0;
+    border-radius: 4px;
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+}
+
+    .pagination-ys table > tbody > tr > td {
+        display: inline;
+        border: none;
+    }
+
+        .pagination-ys table > tbody > tr > td > a,
+        .pagination-ys table > tbody > tr > td > span {
+            position: relative;
+            float: left;
+            padding: 8px 12px;
+            line-height: 1.42857143;
+            text-decoration: none;
+            color: #007bff;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            margin-left: -1px;
+        }
+
+        .pagination-ys table > tbody > tr > td > span {
+            position: relative;
+            float: left;
+            padding: 8px 12px;
+            line-height: 1.42857143;
+            text-decoration: none;
+            margin-left: -1px;
+            z-index: 2;
+            color: #243546;
+            background-color: #f5f5f5;
+            border-color: #dddddd;
+            cursor: default;
+        }
+
+        .pagination-ys table > tbody > tr > td:first-child > a,
+        .pagination-ys table > tbody > tr > td:first-child > span {
+            margin-left: 0;
+            border-bottom-left-radius: 4px;
+            border-top-left-radius: 4px;
+        }
+
+        .pagination-ys table > tbody > tr > td:last-child > a,
+        .pagination-ys table > tbody > tr > td:last-child > span {
+            border-bottom-right-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+        .pagination-ys table > tbody > tr > td > a:hover,
+        .pagination-ys table > tbody > tr > td > span:hover,
+        .pagination-ys table > tbody > tr > td > a:focus,
+        .pagination-ys table > tbody > tr > td > span:focus {
+            color: #0056b3;
+            background-color: #eeeeee;
+            border-color: #dddddd;
+        }
+
+.ellipsis {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+    .ellipsis td {
+        padding-bottom: 10px;
+        padding-top: 10px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+.collapsed-row {
+    display: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+.DetailView, .MemoView {
+    background: #ffffff;
+    height: 215px;
+    overflow: auto;
+}
+
+    .DetailView table td {
+        border: none;
+        padding: 2px 10px;
+        font-size: 0.9em;
+    }
+
+    .DetailView tr td:first-child {
+        font-weight: 600;
+    }
+
+.DetailView {
+    width: 50%;
+    border: 1px solid #dee2e6;
+    border-radius: 2px;
+    float: left;
+    margin-right: 5px;
+}
+
+.MemoView {
+    border: 1px solid #dee2e6;
+    border-radius: 2px;
+    padding: 2px 10px;
+}

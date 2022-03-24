@@ -1,0 +1,125 @@
+﻿<UserControl x:Class="HA.HALo.Lounge.Client.ctrlVoidLounge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:local="clr-namespace:HA.HALo.Lounge.Client"
+              mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1024">
+    <Grid>
+        <Image Grid.Row="0" Grid.Column="0" Source="pack://siteoforigin:,,,/Assets/lightBox.png" Width="1024" Height="768"></Image>
+        <Grid  Height="593" Width="944" Name="grdVoidLounge">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0"/>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="0" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="1" Margin="0">
+                <Grid>
+                    <Border Background="LightGray"></Border>
+                    <Border Name="brdCard">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="110"/>
+                                <RowDefinition Height="2.5*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid  Background="LightGray" x:Name="gridPlayerInfo" Grid.Row="0" Grid.Column="0"  >
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel  MinWidth="250" HorizontalAlignment="Left" Margin="20 20 0 0">
+                                        <TextBlock   Text="{Binding PlayerFullName}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding UniversalPlayerID}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding TodaysTierPointLabel}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding BirthDate}" Style="{StaticResource stlTbBlack}"/>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Left" Margin="20 20 0 0" MinWidth="200">
+                                        <TextBlock Text="{Binding PlayerTierName}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding EntriesPerDayLabel}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding EntriesRedeemedLabel}" Style="{StaticResource stlTbBlack}"/>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Left" Margin="20 20 0 0" MinWidth="300">
+                                        <TextBlock Text="{Binding PointsEarnedInLastNTripsLabel}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding LastTripDateLabel}" Style="{StaticResource stlTbBlack}"/>
+                                        <TextBlock Text="{Binding TotalTripsWithoutPlayLabel}" Style="{StaticResource stlTbBlack}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="1" Margin="0 20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="*"></ColumnDefinition>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="50"></RowDefinition>
+                                    <RowDefinition Height="20"></RowDefinition>
+                                    <RowDefinition Height="270"></RowDefinition>
+                                    <RowDefinition Height="*"></RowDefinition>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TextWrapping="Wrap" VerticalAlignment="Top" HorizontalAlignment="Center" TextAlignment="Center" FontSize="30" FontWeight="Bold" Text="VOID LOUNGE VISITS"></TextBlock>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Name="TripCountLabel" Text="Last 10 trips to the lounge with No Play" FontWeight="Bold"></TextBlock>
+
+                                <ListView Grid.Column="1" Height="270" Grid.Row="2"  Name="lvTrips" ItemsSource="{Binding AveragingParameters}" IsManipulationEnabled="False" HorizontalContentAlignment="Center" FontSize="16" VerticalAlignment="Top" >
+                                    <ListView.View>
+                                        <GridView AllowsColumnReorder="False">
+
+                                            <GridViewColumn Header="Date" Width="400" >
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding StrTripDate}" HorizontalAlignment="Center"  />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+
+                                            <GridViewColumn Header="Void" Width="400">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox  x:Name="chkVoid" IsChecked="{Binding IsVoided}" HorizontalAlignment="Center" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+
+                            </Grid>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="50,0,0,0">
+                                <Button Margin="0 10 20 10" TabIndex="4" Name="btnVoidLoungeVisit" Style="{StaticResource stlBtnVoidLoungeVisit}" IsDefault="True" Background="Transparent" Click="btnVoidLoungeVisit_Click" Height="41" Width="330"></Button>
+                                <Button Name="btnCancel" TabIndex="5" Style="{StaticResource stlBtnCancel}" Background="Transparent" IsCancel="True" ClickMode="Release" Click="btnCancel_Click"></Button>
+                            </StackPanel>
+                            <Grid  Grid.Row="2" HorizontalAlignment="Right" Name="GrdRuleDisplay" Width="350" Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="30" />
+                                    <RowDefinition Height="30" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding WarningMessage}" FontWeight="Bold" Foreground="Red">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Style.Triggers>
+                            <EventTrigger RoutedEvent="Label.Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.2" BeginTime="0" Duration="0:0:1" AutoReverse="True"  RepeatBehavior="Forever" />
+                                        <!--<ColorAnimation Storyboard.TargetProperty="(Foreground).(SolidColorBrush.Color)" From="White" To="LightGray" BeginTime="0" Duration="0:0:3" RepeatBehavior="Forever"/>-->
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Grid.Column="0" Grid.Row="1" Text="{Binding LossMessage}" FontWeight="Bold"></TextBlock>
+                                <TextBlock Grid.Column="0" Grid.Row="2" Text="{Binding EarnMessage}" FontWeight="Bold"></TextBlock>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+        <local:ctrlOverride x:Name="CtrlOverride" Visibility="Collapsed" Grid.RowSpan="5" OnOverride="CtrlOverride_OnOverride" OnClose="CtrlOverride_OnClose"></local:ctrlOverride>
+    </Grid>
+</UserControl>

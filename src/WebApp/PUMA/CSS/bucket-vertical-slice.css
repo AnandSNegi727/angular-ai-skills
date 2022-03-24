@@ -1,0 +1,439 @@
+﻿
+.btn-head {
+    text-align: center;
+    margin-top: 8px !important;
+    margin-right: 1px !important;
+    background-color: #424342;
+    color: White;
+    height: 34px;
+    width: auto;
+    border: none;
+    font-size: 13px !important;
+}
+
+body .W5002 {
+    width: 552px !important;
+}
+
+.W200 {
+    width: 204px !important;
+}
+
+.dialog_window {
+    border: none;
+    width: 470px !important;
+    top: 7px !important;
+}
+
+.dialog_title {
+    text-transform: uppercase;
+    height: 38px;
+    background-color: white;
+}
+
+.cancel_title {
+    text-transform: uppercase;
+    height: 30px;
+    background-color: #17a2b8 !important;
+}
+
+.dialog_caption {
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+    margin-left: 8px;
+}
+
+.cancel_caption {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    margin-left: 8px;
+}
+
+.dialog_content {
+    border: none;
+    padding: 18px;
+    width: 410px
+}
+
+.message {
+    font-size: 15px;
+}
+
+.dialog_buttons {
+    margin-top: 32px;
+    text-align: right !important;
+}
+
+.dialog_button {
+    float: right;
+    background: none;
+    border: none;
+    font-weight: bold;
+}
+
+    .dialog_button:hover {
+        color: skyblue;
+        border: none;
+    }
+
+.R4 {
+    margin-right: 3px;
+}
+
+.R20 {
+    margin-right: 19px;
+}
+
+.B10 {
+    margin-bottom: 10px;
+}
+
+.L10 {
+    margin-left: 10px;
+}
+
+.T3 {
+    margin-top: 3px;
+}
+
+.T8 {
+    margin-top: 8px;
+}
+
+.C2 {
+    column-count: 2;
+    display: inline;
+}
+
+.desc {
+    margin-bottom: 0px;
+    vertical-align: middle;
+}
+
+.rowHeight {
+    line-height: 22px;
+}
+
+.title {
+    font-size: 12px !important;
+}
+
+.scroller {
+    overflow: auto;
+    /*border: solid lightgray;*/
+    /*border-width: 1px;*/
+}
+
+.Bullet {
+    margin-top: -10px;
+    font-size: 30px;
+}
+
+div[disabled] {
+    pointer-events: none;
+    /* for "disabled" effect */
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pnldisabled {
+    pointer-events: none;
+    /* for "disabled" effect */
+    opacity: 0.5;
+    cursor: default;
+}
+
+.TextBoxBucketName {
+    margin-right: 5px;
+}
+
+fieldset {
+    margin: 8px;
+    /*border: 1px solid silver;
+            padding: 8px;
+            border-radius: 4px;*/
+}
+
+.legendlabel {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+input[type=checkbox][disabled] + label {
+    color: #ccc;
+}
+
+select[disabled] {
+    color: #ccc;
+    pointer-events: none;
+    /* for "disabled" effect */
+    opacity: 0.5;
+    cursor: default;
+}
+
+span[disabled] {
+    color: #ccc !important;
+    pointer-events: none;
+    /* for "disabled" effect */
+    cursor: default;
+}
+
+.error-box {
+    border: 1px solid red;
+}
+
+.GridView1 {
+    text-align: right;
+    border-width: 1px;
+    border-style: solid;
+    padding: 0px;
+    font-family: Arial;
+    font-size: 12px;
+}
+
+    .GridView1 TR TH {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: White;
+        text-decoration: none;
+        text-align: start;
+        line-height: 16px;
+        padding-left: 5px;
+        border-left: solid 1px #424342;
+        border-right: solid 1px #424342;
+        border-bottom: solid 1px #424342;
+    }
+
+    .GridView1 TR TD {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: Black;
+        text-decoration: none;
+        line-height: 16px;
+        padding-left: 5px;
+        padding-right: 10px;
+        border: none;
+        text-align: left;
+    }
+
+.grid-row {
+    background-color: white;
+}
+
+    .grid-row:hover {
+        background-color: darkgray;
+        cursor: pointer;
+    }
+
+.grid-alt-row {
+    background-color: #e6e6e6;
+}
+
+    .grid-alt-row:hover {
+        background-color: darkgray;
+        cursor: pointer;
+    }
+
+.selected-row {
+    background-color: darkgray;
+    cursor: pointer;
+}
+
+.gridpager, .gridpager td {
+    background-color: black;
+    color: yellow !important;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+    .gridpager a {
+        color: white;
+        font-weight: normal;
+    }
+
+
+.pnlEarningTimePeriod {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 25px 5px 5px 5px;
+    position: relative;
+}
+
+.pnlConversionPanelCss {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 25px 5px 25px 5px;
+    position: relative;
+}
+
+.lblEarningTimePeriod {
+    position: absolute;
+    background: #ffff;
+    margin-top: -28px;
+    position: absolute;
+    top: 15px;
+    left: 5px;
+    background: white;
+}
+
+.lblConversionRatioCss {
+    position: absolute;
+    background: #ffff;
+    margin-top: -28px;
+    position: absolute;
+    top: 15px;
+    left: 5px;
+    background: white;
+}
+
+.pnlRedemptionTimePeriod {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 25px 5px 5px 5px;
+    position: relative;
+}
+
+.lblRedemptionTimePeriod {
+    position: absolute;
+    background: #ffff;
+    margin-top: -28px;
+    position: absolute;
+    top: 15px;
+    left: 5px;
+    background: white;
+}
+
+.rbSpace {
+    margin-left: 3px;
+}
+
+.rblNumeric {
+    margin-right: 10px;
+}
+
+.txtAlignRT {
+    text-align: right;
+}
+
+.fieldset {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 0px 5px 5px;
+    position: relative;
+}
+
+.legend {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    margin-top: -20px;
+}
+
+.dvlegend {
+    overflow: auto;
+    height: 117px;
+    margin-top: -7px;
+}
+
+.lblbktSetting {
+    position: absolute;
+    background: #ffff;
+    margin-top: -4px;
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    background: white;
+}
+
+.pnlUpdateLimits {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 5px 5px 5px;
+    position: relative;
+}
+
+.pnlEUniversalLimits {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 5px 5px 5px;
+    position: relative;
+}
+
+.pnlEPropertyLimits {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 5px 5px 5px;
+    position: relative;
+}
+
+.lblPropertyLimits {
+    font-size: 12Px;
+    font-weight: bold;
+}
+
+.pnlEBucketTierDefinition1 {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 5px 5px 5px;
+    position: relative;
+}
+
+.dvGrid {
+    border-color: #e6e6e6;
+    border-width: 1px;
+    border-style: Solid;
+    border-radius: 5px;
+    padding: 15px 5px 5px 5px;
+    position: relative;
+}
+
+.tempAlignMent {
+    margin-top: 11Px;
+}
+
+.uLimits {
+    padding: 15px 0px 5px 5px;
+    position: relative;
+}
+
+.btnAddTierLimit {
+    bottom: 5px;
+    right: 0;
+    position: absolute;
+}
+
+.pnlMiddle {
+    margin-top: 22Px;
+}
+
+.rblEBucketType label {
+    margin-right: 7Px;
+}
+
+input[type="radio"] {
+    vertical-align: middle;
+}
+.igdw_BodyContentArea {
+  width: 405px !important;
+}
