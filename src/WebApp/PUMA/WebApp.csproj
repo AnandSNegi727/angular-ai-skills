@@ -17,8 +17,10 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
-    <FileUpgradeFlags></FileUpgradeFlags>
-    <UpgradeBackupLocation></UpgradeBackupLocation>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
     <OldToolsVersion>3.5</OldToolsVersion>
     <UseIISExpress>true</UseIISExpress>
     <TargetFrameworkProfile />
@@ -54,11 +56,47 @@
     <Reference Include="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\AjaxControlToolkit.19.1.0\lib\net40\AjaxControlToolkit.dll</HintPath>
     </Reference>
+    <Reference Include="Api.ResponseModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Api.ResponseModel.0.0.0-5\lib\netstandard2.0\Api.ResponseModel.dll</HintPath>
+    </Reference>
     <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-14\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-20\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-21\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.External.DataMagine, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.1.0.0-1-Daily\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-1-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Shared.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Authentication.Module, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Authentication.Module.0.0.0-12\lib\netstandard2.0\Authentication.Module.dll</HintPath>
@@ -69,6 +107,9 @@
     <Reference Include="ClosedXML, Version=0.95.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ClosedXML.0.95.3\lib\net46\ClosedXML.dll</HintPath>
     </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
+    </Reference>
     <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
     </Reference>
@@ -78,212 +119,164 @@
     <Reference Include="DocumentFormat.OpenXml, Version=2.7.2.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\DocumentFormat.OpenXml.2.7.2\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
     </Reference>
-    <Reference Include="Excel">
-      <HintPath>..\..\..\Common\External\Excel\Excel.dll</HintPath>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Excel, Version=2.1.2.3, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Excel.2.1.2.3\lib\Excel.dll</HintPath>
     </Reference>
     <Reference Include="ExcelNumberFormat, Version=1.0.10.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ExcelNumberFormat.1.0.10\lib\net20\ExcelNumberFormat.dll</HintPath>
     </Reference>
-    <Reference Include="HA.Common, Version=1.0.1.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\Internal\HA.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Authentication, Version=13.5.3700.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\Internal\HA.Common.Authentication.13.5.3700\lib\HA.Common.Authentication.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Shared">
-      <HintPath>..\..\..\Common\Internal\HA.Common.Shared.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Halo.PlayerPin, Version=13.5.3700.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\Internal\HA.Halo.PlayerPin.dll</HintPath>
-    </Reference>
-    <Reference Include="ICSharpCode.SharpZipLib">
-      <HintPath>..\..\..\Common\External\SharpZip\ICSharpCode.SharpZipLib.dll</HintPath>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
     </Reference>
     <Reference Include="IdentityModel, Version=3.10.10.0, Culture=neutral, PublicKeyToken=e7877f4675df049f, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\IdentityModel.3.10.10\lib\net452\IdentityModel.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.Web.Design.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.Web.Design.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.Web.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.Web.Design.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.Web.jQuery.Design.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.Web.jQuery.Design.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.Web.jQuery.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.Web.jQuery.Design.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.Web.jQuery.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.Web.jQuery.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.Web.jQuery.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.Web.jQuery.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.Web.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.Web.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.Web.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Shared.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Shared.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Shared.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Shared.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.Misc.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.Misc.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.Misc.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.Misc.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Design.Win.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Design.Win.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Design.Win.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Documents.Core.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Documents.Core.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Documents.Core.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Core.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Documents.Excel.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Documents.Excel.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Documents.Excel.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Excel.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Documents.IO.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Documents.IO.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Documents.IO.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.IO.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Documents.Reports.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Documents.Reports.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Documents.Reports.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Reports.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Documents.Word.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Documents.Word.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Documents.Word.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Word.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Misc.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Misc.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Misc.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Misc.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Misc.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.Misc.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Misc.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Misc.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.Shared.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.Shared.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.Shared.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Shared.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraChart.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.UltraChart.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraChart.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraChart.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraGauge.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.UltraGauge.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraGauge.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraGauge.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.UltraWebCalcManager.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebCalcManager.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.UltraWebChart.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebChart.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.UltraWebGauge.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.UltraWebGauge.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.UltraWebGauge.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebGauge.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebDataInput.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebDataInput.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.WebDataInput.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebDataInput.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebHtmlEditor.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebHtmlEditor.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.WebHtmlEditor.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebHtmlEditor.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebResizingExtender.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebResizingExtender.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebResizingExtender.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebResizingExtender.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebSchedule.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebSchedule.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.WebSchedule.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebSchedule.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Infragistics35.WebUI.WebSpellChecker.v11.2.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebSpellChecker.v11.2.dll</HintPath>
     </Reference>
-    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2.Design, Version=11.2.20112.1019, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\ASP.NET\CLR3.5\Bin\Design\Infragistics35.WebUI.WebSpellChecker.v11.2.Design.dll</HintPath>
+    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebSpellChecker.v11.2.Design.dll</HintPath>
     </Reference>
-    <Reference Include="itextsharp, Version=5.5.9.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\iTextSharp\itextsharp.dll</HintPath>
+    <Reference Include="itextsharp, Version=5.5.8.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\iTextSharp.5.5.8\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Diagnostics.Tracing.EventSource, Version=1.1.28.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -298,11 +291,11 @@
     <Reference Include="Microsoft.Extensions.Caching.Memory, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Caching.Memory.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Memory.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Configuration, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll</HintPath>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.5.0.0\lib\net461\Microsoft.Extensions.Configuration.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Binder.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
@@ -331,8 +324,8 @@
     <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Options.ConfigurationExtensions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Primitives.5.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.JsonWebTokens.6.9.0\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
@@ -343,41 +336,58 @@
     <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.Tokens.6.9.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.Unity">
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.Unity.dll</HintPath>
+    <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Interception, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Interception.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.Configuration.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Microsoft\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.Common.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Microsoft\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Microsoft\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NPOI, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\NPOI\NPOI.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.2.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\NPOI.2.2.1\lib\net40\NPOI.OpenXmlFormats.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
+    <Reference Include="Prism, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Core.7.2.0.1422\lib\net45\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Wpf.7.2.0.1422\lib\net45\Prism.Wpf.dll</HintPath>
+    </Reference>
     <Reference Include="RabbitMQ.Client, Version=6.0.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\RabbitMQ.Client.6.2.1\lib\net461\RabbitMQ.Client.dll</HintPath>
     </Reference>
@@ -390,8 +400,14 @@
     <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Serilog.2.8.0\lib\net46\Serilog.dll</HintPath>
     </Reference>
+    <Reference Include="Serilog.Extensions.Logging, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Extensions.Logging.2.0.2\lib\net461\Serilog.Extensions.Logging.dll</HintPath>
+    </Reference>
     <Reference Include="Serilog.Plumbing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Serilog.Plumbing.0.0.0-9\lib\netstandard2.0\Serilog.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Settings.AppSettings, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Settings.AppSettings.2.2.2\lib\net45\Serilog.Settings.AppSettings.dll</HintPath>
     </Reference>
     <Reference Include="Serilog.Settings.Configuration, Version=3.1.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Serilog.Settings.Configuration.3.1.0\lib\net461\Serilog.Settings.Configuration.dll</HintPath>
@@ -399,11 +415,17 @@
     <Reference Include="Serilog.Sinks.Console, Version=3.1.1.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Serilog.Sinks.Console.3.1.1\lib\net45\Serilog.Sinks.Console.dll</HintPath>
     </Reference>
+    <Reference Include="Serilog.Sinks.File, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.File.4.1.0\lib\net45\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
     <Reference Include="Serilog.Sinks.RollingFileAlternate, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Serilog.Sinks.RollingFileAlternate.2.0.9\lib\net451\Serilog.Sinks.RollingFileAlternate.dll</HintPath>
     </Reference>
     <Reference Include="SerilogMetrics, Version=2.1.0.0, Culture=neutral, PublicKeyToken=d4b150f150627b06, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\SerilogMetrics.2.1.0\lib\net46\SerilogMetrics.dll</HintPath>
+    </Reference>
+    <Reference Include="SubSonic.Core, Version=3.0.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\SubSonic.3.0.0.4\lib\SubSonic.Core.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />
@@ -442,13 +464,16 @@
     </Reference>
     <Reference Include="System.Net" />
     <Reference Include="System.Net.Http, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
     <Reference Include="System.Numerics" />
     <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
     </Reference>
     <Reference Include="System.Printing" />
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
@@ -484,6 +509,9 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Wpf.7.2.0.1422\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
@@ -3186,8 +3214,6 @@
     <Content Include="ViewTourDetails.aspx" />
     <Content Include="VoidBulkUploadAwards.aspx" />
     <Content Include="VoidBulkUploadAward_Popup.aspx" />
-    <Content Include="VoidPlayerRatingPopup.ascx" />
-    <Content Include="VoidPlayerRatings.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -5815,54 +5841,8 @@
     <Compile Include="VoidBulkUploadAward_Popup.aspx.designer.cs">
       <DependentUpon>VoidBulkUploadAward_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="VoidPlayerRatingPopup.ascx.cs">
-      <DependentUpon>VoidPlayerRatingPopup.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="VoidPlayerRatingPopup.ascx.designer.cs">
-      <DependentUpon>VoidPlayerRatingPopup.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="VoidPlayerRatings.aspx.cs">
-      <DependentUpon>VoidPlayerRatings.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="VoidPlayerRatings.aspx.designer.cs">
-      <DependentUpon>VoidPlayerRatings.aspx</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Source\ExternalInterfaces\HA.HALo.External\Source\DataMagine\HA.HALo.External.DataMagine\HA.HALo.External.DataMagine.csproj">
-      <Project>{e9c374f3-8e97-45e4-8f2f-641c069a0472}</Project>
-      <Name>HA.HALo.External.DataMagine</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Common\Source\HA.Common\Ha.Util.ExclusionControl\Ha.Util.ExclusionControl.csproj">
-      <Project>{192dc2dc-d9a9-490f-88c1-76835d9f679f}</Project>
-      <Name>Ha.Util.ExclusionControl</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
-      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
-      <Name>HA.HALo.Common.Utility</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\HA.Mohegan.Lounge.PlayerInfoGatewayClient\HA.Mohegan.Lounge.PlayerInfoGatewayClient.csproj">
-      <Project>{e360679b-feec-4a2e-b43d-91f2a20b8225}</Project>
-      <Name>HA.Mohegan.Lounge.PlayerInfoGatewayClient</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
-      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
-      <Name>HA.HALo.Common.Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
-      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
-      <Name>HA.HALo.Common.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0f9ce842-4734-4096-9258-f049e5fabf80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0f9ce842-4734-4096-9258-f049e5fabf80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
     <ProjectReference Include="..\HA.Flex.DAL\HA.Flex.DAL.csproj">
       <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
       <Name>HA.Flex.DAL</Name>
@@ -8448,7 +8428,8 @@
           <IISUrl>http://localhost:5001/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl></CustomServerUrl>
+          <CustomServerUrl>
+          </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>

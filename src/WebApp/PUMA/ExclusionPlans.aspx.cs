@@ -1038,8 +1038,8 @@ namespace HA.HALo.WebApp
             encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
             String connectionstring = ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ToString();
             List<PlayerExclusionData> objexclusion = new List<PlayerExclusionData>();
-            var objExclusion = new Ha.Util.ExclusionControl.ExclusionHelper(connectionstring);
-            result = objExclusion.Encrypt(IDs);
+            var objExclusion = string.Empty;//new Ha.Util.ExclusionControl.ExclusionHelper(connectionstring);
+            result = string.Empty;//objExclusion.Encrypt(IDs);
             return result;
         }
         protected void imgbtnup_Click(object sender, EventArgs e)
