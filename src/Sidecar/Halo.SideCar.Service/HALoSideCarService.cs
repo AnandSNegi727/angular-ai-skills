@@ -31,6 +31,7 @@ using HA.HALo.Common.Data.BucketsApiHelper;
 using HA.HALo.Common.Data.Interface;
 using HA.HALo.Common.Shared;
 using HA.HALo.Common.Shared.BusinessObjects;
+using HA.HALo.Common.Shared.BusinessObjects.Transaction;
 using HA.HALo.Common.Shared.Entity;
 using HA.HALo.Common.Shared.Helpers;
 using HA.HALo.Common.Shared.Utilities;
@@ -45,7 +46,7 @@ using Oasis.Loyalty.Common.Shared.Entity;
 using Oasis.Loyalty.Common.Shared.Enum;
 using OasisLoyalty.Common.Bus;
 using static HA.HALo.Common.Shared.CoreCommonEnums;
-using Authentication = HA.Common.Authentication;
+using CommonAuthentication = HA.Common.Authentication;
 using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using BoTransaction = Ati.Buckets.Models.BO.Transactions;
 using BucketType = HA.HALo.Common.Shared.CoreCommonEnums.BucketType;
@@ -57,7 +58,6 @@ using ExpirationRuleInfo = HA.HALo.Common.Shared.Entity.ExpirationRuleInfo;
 using reflection = System.Reflection;
 using SharedEntity = HA.HALo.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
-using HA.HALo.Common.Shared.BusinessObjects.Transaction;
 
 namespace HALo.SideCar.Service
 {
@@ -10055,9 +10055,9 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
-        public List<Authentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
+        public List<CommonAuthentication.ActiveDirectoryGroupInfo> GetActiveDirectoryGroups()
         {
-            var result = new List<Authentication.ActiveDirectoryGroupInfo>();
+            var result = new List<CommonAuthentication.ActiveDirectoryGroupInfo>();
             try
             {
                 result = _dataAccessLayer.GetActiveDirectoryGroups();

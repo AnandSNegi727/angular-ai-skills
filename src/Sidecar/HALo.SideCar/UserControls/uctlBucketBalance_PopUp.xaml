@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
              xmlns:VM="clr-namespace:HALo.SideCar.Client.ViewModel"
              xmlns:Cnvrt="clr-namespace:HALo.SideCar.Client.Converter"
-             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=HA.HALo.Common.Shared"
+             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:beh="clr-namespace:HALo.SideCar.Client.Behaviors"

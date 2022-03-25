@@ -12708,7 +12708,8 @@ namespace HALo.SideCar.Business
                     {
                         playerInfo.UniversalPlayerId = playerInfo.UniversalPlayerId.PadLeft(9, '0');
                     }
-                    string HexValue = new Ha.Util.ExclusionControl.ExclusionHelper(connectionString).Encrypt(objEnrollmentSpyder.UniversalPlayerID);
+                    string key = getEncryptionKey();
+                    string HexValue = HA.HALo.Common.Shared.Utilities.EncryptionUtil.Encrypt(objEnrollmentSpyder.UniversalPlayerID, key);
                     UpdatePlayerHex(objEnrollmentSpyder.PlayerId, HexValue);
 
                     //Update 

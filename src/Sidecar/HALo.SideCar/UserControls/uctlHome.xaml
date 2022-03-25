@@ -10,8 +10,8 @@
              xmlns:l="clr-namespace:HALo.SideCar.Client"
              xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"
              xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
-             xmlns:shared="clr-namespace:HA.HALo.Common.Shared;assembly=HA.HALo.Common.Shared"
-             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=HA.HALo.Common.Shared"
+             xmlns:shared="clr-namespace:HA.HALo.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              Height="auto" Width="auto" Loaded="UserControl_Loaded" Background="Transparent"   BorderThickness="0" BorderBrush="Transparent" Unloaded="UserControl_Unloaded">
     <UserControl.Resources>
         <converter:AppModeToVisibilityConverter x:Key="appModeToVisibilityConverter" />

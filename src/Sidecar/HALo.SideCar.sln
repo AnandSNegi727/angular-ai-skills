@@ -23,7 +23,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{94315B1C-9
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unit Tests", "Unit Tests", "{B2405DEC-8CA3-4A98-8D10-F5E4E7051F3C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{C2AE02F0-A30C-4C9B-A95E-4FAFE4968CE0}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{03ADEAFB-901B-4106-A5FF-24147B3B704E}"
 	ProjectSection(SolutionItems) = preProject
 		HALo.SideCar.vsmdi = HALo.SideCar.vsmdi
 		Local.testsettings = Local.testsettings
@@ -38,17 +38,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SideCarHostConsole", "Test\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenScraper", "ScreenScrapingDLL\ScreenScraper.csproj", "{966454B1-66CC-476D-BC07-10162F86F5EA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.ExternalInterface", "..\Core\Common\HA.HALo.Common.ExternalInterface\HA.HALo.Common.ExternalInterface.csproj", "{357A5AC0-11EE-4848-913C-FE9359D79D76}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.Mohegan.Lounge.PlayerInfoGatewayClient", "..\Core\Common\HA.Mohegan.Lounge.PlayerInfoGatewayClient\HA.Mohegan.Lounge.PlayerInfoGatewayClient.csproj", "{E360679B-FEEC-4A2E-B43D-91F2A20B8225}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{8B20C982-D43C-4F76-B170-8371740D5E6B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Business", "..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj", "{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Data", "..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj", "{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Shared", "..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj", "{0F9CE842-4734-4096-9258-F049E5FABF80}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HALo.SideCar.ClientSetUpHelper", "HALo.SideCar.ClientSetUpHelper\HALo.SideCar.ClientSetUpHelper.csproj", "{2505AD34-3ACD-48B1-93F0-DB7C4DCB16EB}"
 EndProject
@@ -61,17 +51,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SideCar.Client.UnitTest", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SideCar.Service.UnitTest", "Test\Unit Tests\SideCar.UnitTest\SideCar.Service.UnitTest.csproj", "{E75513A5-FB7A-4609-AC57-DD6E5898E3D9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OasisLoyalty.Common.Utility", "..\..\Products\Common\OasisLoyalty.Common.Utility\OasisLoyalty.Common.Utility.csproj", "{18585570-E938-4350-BE88-A286681D3EE1}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Utility", "..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj", "{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ha.Util.ExclusionControl", "..\Common\Source\HA.Common\Ha.Util.ExclusionControl\Ha.Util.ExclusionControl.csproj", "{192DC2DC-D9A9-490F-88C1-76835D9F679F}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OasisLoyalty.Common.Bus", "..\..\Products\Common\OasisLoyalty.Common.MessageBroker\OasisLoyalty.Common.Bus.csproj", "{80F58AE3-673F-4EEF-BCB2-088A6D31A029}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{03ADEAFB-901B-4106-A5FF-24147B3B704E}"
 	ProjectSection(SolutionItems) = preProject
+		HALo.SideCar.vsmdi = HALo.SideCar.vsmdi
+		Local.testsettings = Local.testsettings
+		logo.ico = logo.ico
 		nuget.config = nuget.config
+		TraceAndTestImpact.testsettings = TraceAndTestImpact.testsettings
 	EndProjectSection
 EndProject
 Global
@@ -158,56 +144,6 @@ Global
 		{966454B1-66CC-476D-BC07-10162F86F5EA}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{966454B1-66CC-476D-BC07-10162F86F5EA}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{966454B1-66CC-476D-BC07-10162F86F5EA}.Release|x86.ActiveCfg = Release|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Release|Any CPU.Build.0 = Release|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{357A5AC0-11EE-4848-913C-FE9359D79D76}.Release|x86.ActiveCfg = Release|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225}.Release|x86.ActiveCfg = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|x86.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|x86.ActiveCfg = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|x86.ActiveCfg = Release|Any CPU
 		{2505AD34-3ACD-48B1-93F0-DB7C4DCB16EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2505AD34-3ACD-48B1-93F0-DB7C4DCB16EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2505AD34-3ACD-48B1-93F0-DB7C4DCB16EB}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -254,54 +190,6 @@ Global
 		{E75513A5-FB7A-4609-AC57-DD6E5898E3D9}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{E75513A5-FB7A-4609-AC57-DD6E5898E3D9}.Release|x86.ActiveCfg = Release|Any CPU
 		{E75513A5-FB7A-4609-AC57-DD6E5898E3D9}.Release|x86.Build.0 = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|x86.Build.0 = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|x86.ActiveCfg = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|x86.Build.0 = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Debug|x86.Build.0 = Debug|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|x86.ActiveCfg = Release|Any CPU
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|x86.Build.0 = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|x86.Build.0 = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|x86.ActiveCfg = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|x86.Build.0 = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|x86.Build.0 = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Any CPU.Build.0 = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|x86.ActiveCfg = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -311,98 +199,12 @@ Global
 		{C2AE02F0-A30C-4C9B-A95E-4FAFE4968CE0} = {B2405DEC-8CA3-4A98-8D10-F5E4E7051F3C}
 		{FADD6996-4CB5-40A1-B5CE-4A27C6478E52} = {94315B1C-906D-408B-89D7-2C2305772B8A}
 		{06901E32-0315-468A-879B-C432C726DD42} = {FADD6996-4CB5-40A1-B5CE-4A27C6478E52}
-		{357A5AC0-11EE-4848-913C-FE9359D79D76} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{E360679B-FEEC-4A2E-B43D-91F2A20B8225} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{0F9CE842-4734-4096-9258-F049E5FABF80} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
 		{95402FA5-5A5C-4D97-9169-CFBD81810216} = {B2405DEC-8CA3-4A98-8D10-F5E4E7051F3C}
 		{E75513A5-FB7A-4609-AC57-DD6E5898E3D9} = {B2405DEC-8CA3-4A98-8D10-F5E4E7051F3C}
-		{18585570-E938-4350-BE88-A286681D3EE1} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029} = {8B20C982-D43C-4F76-B170-8371740D5E6B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPath = es\Unity.2.1.505.0\lib\NET35;es\Unity.Interception.2.1.505.0\lib\NET35;es\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {239254FA-EAEA-4DEE-A46E-89B85E98470D}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 21
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://uslv-atfsapp-01:8080/tfs/defaultcollection
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = ..\\Core\\Common\\Source\\HA.HALo.Common.Business\\HA.HALo.Common.Business.csproj
-		SccProjectTopLevelParentUniqueName1 = HALo.SideCar.sln
-		SccProjectName1 = ../Core/Common/Source/HA.HALo.Common.Business
-		SccLocalPath1 = ..\\Core\\Common\\Source\\HA.HALo.Common.Business
-		SccProjectUniqueName2 = ..\\Core\\Common\\Source\\HA.HALo.Common.Data\\HA.HALo.Common.Data.csproj
-		SccProjectTopLevelParentUniqueName2 = HALo.SideCar.sln
-		SccProjectName2 = ../Core/Common/Source/HA.HALo.Common.Data
-		SccLocalPath2 = ..\\Core\\Common\\Source\\HA.HALo.Common.Data
-		SccProjectUniqueName3 = ..\\Core\\Common\\Source\\HA.HALo.Common.Shared\\HA.HALo.Common.Shared.csproj
-		SccProjectTopLevelParentUniqueName3 = HALo.SideCar.sln
-		SccProjectName3 = ../Core/Common/Source/HA.HALo.Common.Shared
-		SccLocalPath3 = ..\\Core\\Common\\Source\\HA.HALo.Common.Shared
-		SccProjectUniqueName4 = ..\\Core\\Common\\HA.HALo.Common.ExternalInterface\\HA.HALo.Common.ExternalInterface.csproj
-		SccProjectTopLevelParentUniqueName4 = HALo.SideCar.sln
-		SccProjectName4 = ../Core/Common/HA.HALo.Common.ExternalInterface
-		SccLocalPath4 = ..\\Core\\Common\\HA.HALo.Common.ExternalInterface
-		SccProjectUniqueName5 = ..\\Core\\Common\\HA.Mohegan.Lounge.PlayerInfoGatewayClient\\HA.Mohegan.Lounge.PlayerInfoGatewayClient.csproj
-		SccProjectTopLevelParentUniqueName5 = HALo.SideCar.sln
-		SccProjectName5 = ../Core/Common/HA.Mohegan.Lounge.PlayerInfoGatewayClient
-		SccLocalPath5 = ..\\Core\\Common\\HA.Mohegan.Lounge.PlayerInfoGatewayClient
-		SccProjectUniqueName6 = Halo.SideCar.Business\\HALo.SideCar.Business.csproj
-		SccProjectName6 = Halo.SideCar.Business
-		SccLocalPath6 = Halo.SideCar.Business
-		SccProjectUniqueName7 = HALo.SideCar.Client.AutoUpdater\\HALo.SideCar.Client.AutoUpdater.csproj
-		SccProjectName7 = HALo.SideCar.Client.AutoUpdater
-		SccLocalPath7 = HALo.SideCar.Client.AutoUpdater
-		SccProjectUniqueName8 = HALo.SideCar.ClientSetUpHelper\\HALo.SideCar.ClientSetUpHelper.csproj
-		SccProjectName8 = HALo.SideCar.ClientSetUpHelper
-		SccLocalPath8 = HALo.SideCar.ClientSetUpHelper
-		SccProjectUniqueName9 = HALo.SideCar.Entity\\HALo.SideCar.Entity.csproj
-		SccProjectName9 = HALo.SideCar.Entity
-		SccLocalPath9 = HALo.SideCar.Entity
-		SccProjectUniqueName10 = Halo.SideCar.Service\\HALo.SideCar.Service.csproj
-		SccProjectName10 = Halo.SideCar.Service
-		SccLocalPath10 = Halo.SideCar.Service
-		SccProjectUniqueName11 = HALo.SideCar.ServiceHost\\HALo.SideCar.ServiceHost.csproj
-		SccProjectName11 = HALo.SideCar.ServiceHost
-		SccLocalPath11 = HALo.SideCar.ServiceHost
-		SccProjectUniqueName12 = HALo.SideCar\\HALo.SideCar.Client.csproj
-		SccProjectName12 = HALo.SideCar
-		SccLocalPath12 = HALo.SideCar
-		SccProjectUniqueName13 = ScreenScrapingDLL\\ScreenScraper.csproj
-		SccProjectName13 = ScreenScrapingDLL
-		SccLocalPath13 = ScreenScrapingDLL
-		SccProjectUniqueName14 = Test\\Functional\u0020Tests\\SideCarHostConsole\\SideCarHostConsole.csproj
-		SccProjectTopLevelParentUniqueName14 = HALo.SideCar.sln
-		SccProjectName14 = Test/Functional\u0020Tests/SideCarHostConsole
-		SccLocalPath14 = Test\\Functional\u0020Tests\\SideCarHostConsole
-		SccProjectUniqueName15 = Test\\Unit\u0020Tests\\SideCar.Client.UnitTest\\SideCar.Client.UnitTest.csproj
-		SccProjectTopLevelParentUniqueName15 = HALo.SideCar.sln
-		SccProjectName15 = Test/Unit\u0020Tests/SideCar.Client.UnitTest
-		SccLocalPath15 = Test\\Unit\u0020Tests\\SideCar.Client.UnitTest
-		SccProjectUniqueName16 = Test\\Unit\u0020Tests\\SideCar.UnitTest\\SideCar.Service.UnitTest.csproj
-		SccProjectTopLevelParentUniqueName16 = HALo.SideCar.sln
-		SccProjectName16 = Test/Unit\u0020Tests/SideCar.UnitTest
-		SccLocalPath16 = Test\\Unit\u0020Tests\\SideCar.UnitTest
-		SccProjectUniqueName17 = ..\\..\\Products\\Common\\OasisLoyalty.Common.Utility\\OasisLoyalty.Common.Utility.csproj
-		SccProjectTopLevelParentUniqueName17 = HALo.SideCar.sln
-		SccProjectName17 = ../../Products/Common/OasisLoyalty.Common.Utility
-		SccLocalPath17 = ..\\..\\Products\\Common\\OasisLoyalty.Common.Utility
-		SccProjectUniqueName18 = ..\\Core\\Common\\HA.HALo.Common.Utility\\HA.HALo.Common.Utility.csproj
-		SccProjectTopLevelParentUniqueName18 = HALo.SideCar.sln
-		SccProjectName18 = ../Core/Common/HA.HALo.Common.Utility
-		SccLocalPath18 = ..\\Core\\Common\\HA.HALo.Common.Utility
-		SccProjectUniqueName19 = ..\\Common\\Source\\HA.Common\\Ha.Util.ExclusionControl\\Ha.Util.ExclusionControl.csproj
-		SccProjectTopLevelParentUniqueName19 = HALo.SideCar.sln
-		SccProjectName19 = ../Common/Source/HA.Common/Ha.Util.ExclusionControl
-		SccLocalPath19 = ..\\Common\\Source\\HA.Common\\Ha.Util.ExclusionControl
-		SccProjectUniqueName20 = ..\\..\\Products\\Common\\OasisLoyalty.Common.MessageBroker\\OasisLoyalty.Common.Bus.csproj
-		SccProjectTopLevelParentUniqueName20 = HALo.SideCar.sln
-		SccProjectName20 = ../../Products/Common/OasisLoyalty.Common.MessageBroker
-		SccLocalPath20 = ..\\..\\Products\\Common\\OasisLoyalty.Common.MessageBroker
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = HALo.SideCar.vsmdi
