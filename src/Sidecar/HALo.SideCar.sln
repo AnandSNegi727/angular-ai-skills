@@ -38,8 +38,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SideCarHostConsole", "Test\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenScraper", "ScreenScrapingDLL\ScreenScraper.csproj", "{966454B1-66CC-476D-BC07-10162F86F5EA}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{8B20C982-D43C-4F76-B170-8371740D5E6B}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HALo.SideCar.ClientSetUpHelper", "HALo.SideCar.ClientSetUpHelper\HALo.SideCar.ClientSetUpHelper.csproj", "{2505AD34-3ACD-48B1-93F0-DB7C4DCB16EB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HALo.SideCar.Client.AutoUpdater", "HALo.SideCar.Client.AutoUpdater\HALo.SideCar.Client.AutoUpdater.csproj", "{4623A3E9-DE97-4450-84FE-B595BDC8F9C9}"
