@@ -1,10 +1,10 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using ATI.Loyalty.Common.Utiliy.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ATI.Loyalty.Utility;
 
 namespace HA.HALo.Common.Utiliy.Data.Tests
 {
