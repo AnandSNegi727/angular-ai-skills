@@ -408,8 +408,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="HA.ActiveDirectory.dll" />
-    <Content Include="HALo.SideCar.Bussiness.csproj" />
     <None Include="Service References\SpyderService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
