@@ -9,21 +9,20 @@ using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages.Request.Transactions;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace BUSINESS.Manager
 {

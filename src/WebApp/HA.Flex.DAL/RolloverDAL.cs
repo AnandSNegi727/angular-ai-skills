@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
-using System.Data.Common;
 using System.Data;
+using System.Data.Common;
+using ATI.Loyalty.Common.Shared;
 using HA.Flex.DAL.Utilities;
-using HA.HALo.Common.Shared;
+using HA.Flex.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace HA.Flex.DAL
 {

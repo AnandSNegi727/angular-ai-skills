@@ -13,22 +13,25 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Dcomp;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.PlayerPin;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using HA.Common.Authentication;
 using HA.Flex.DAL;
-using HA.Halo.PlayerPin;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
@@ -36,10 +39,8 @@ using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
 using static System.Reflection.MethodBase;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
 using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
@@ -3831,8 +3832,8 @@ namespace HA.HALo.WebApp.UserControls
 
         private void BindBalanceSummary(long propertyId)
         {
-            var gamingDateTime = Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
-            var propertyDateTime = Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+            var gamingDateTime = TimeZoneHelper.Instance.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
+            var propertyDateTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
 
             if (_bucketInfoCollection != null)
             {

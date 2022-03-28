@@ -1,4 +1,5 @@
-﻿using HA.HALo.Common.Shared;
+﻿using ATI.Loyalty.Common.Shared;
+using HA.HALo.Common.Shared;
 using HA.HALo.WebApp.Entity;
 using System;
 using System.Collections.Generic;

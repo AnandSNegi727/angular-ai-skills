@@ -5,21 +5,21 @@ using System.Linq;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Enums;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {
-	public partial class ViewConfigurableExclusion_Popup : BasePage
+    public partial class ViewConfigurableExclusion_Popup : BasePage
 	{
 		#region Constants
 		private const string CONFIGURABLE_EXCLUSION_KEY = "ConfigurableExclusion";

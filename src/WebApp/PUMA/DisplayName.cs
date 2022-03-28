@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.CodeDom;
 using System.Web.Compilation;
-using System.CodeDom;
 using System.Web.UI;
-using HA.HALo.Common.Shared;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp
 {

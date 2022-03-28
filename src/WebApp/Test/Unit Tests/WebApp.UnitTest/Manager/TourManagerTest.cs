@@ -1,22 +1,16 @@
 ﻿using System;
-using System.Text;
-using System.Linq;
 using System.Collections.Generic;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using BUSINESS.Manager;
-using BUSINESS.Interfaces;
-using Moq;
-using HA.HALo.Common.Data;
-using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
-using HA.HALo.Common.Shared;
+using System.Linq;
 using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using Oasis.Loyalty.Common.Shared.Enum;
-using Oasis.Loyalty.Common.Shared.Entity;
+using BUSINESS.Interfaces;
+using BUSINESS.Manager;
 using Entity;
+using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
+using HA.HALo.Common.Data;
+using HA.HALo.Common.Shared;
+using HA.HALo.WebApp.Entity;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace WebApp.UnitTest.Manager

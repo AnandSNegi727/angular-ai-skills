@@ -1,12 +1,5 @@
-﻿using System;
+﻿using HA.HALo.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using HA.HALo.Common.Data;
-using Moq;
-using HA.HALo.WebApp.Business;
-using System.Data;
-using HA.HALo.Common.Shared.Entity;
-using System.Collections.Generic;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace WebApp.UnitTest.Manager
 {

@@ -2,15 +2,16 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Utilities;
 using BUSINESS.Interfaces;
-using Entity;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
-using HA.HALo.Common.Shared.Utilities;
+//using Entity;
+//using Ent = HA.HALo.WebApp.Entity;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using HA.HALo.WebApp.Entity;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using Entity;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -64,7 +65,7 @@ namespace HA.HALo.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Common.Shared.GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
             _universalDAL = new PennUnivDBDB();
         }
 

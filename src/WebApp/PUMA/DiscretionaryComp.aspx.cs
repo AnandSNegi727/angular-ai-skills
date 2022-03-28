@@ -1,10 +1,4 @@
-﻿using Ati.Buckets.Models.BO.Comp;
-using HA.HALo.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -12,7 +6,12 @@ using System.Reflection;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using Ati.Buckets.Models.BO.Comp;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonHelper;
+using HA.HALo.WebApp.Entity;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using Comp = Ati.Buckets.Models.BO.Comp;
 
 namespace HA.HALo.WebApp

@@ -1,19 +1,19 @@
-﻿using BUSINESS.Manager;
-using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using Infragistics.Web.UI.GridControls;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
+using BUSINESS.Manager;
+using Entity;
+using HA.HALo.WebApp.Entity;
+using Infragistics.Web.UI.GridControls;
 using DAL = BUSINESS.DAL;
 
 namespace HA.HALo.WebApp
 {
-	public partial class ManageCampaigns : System.Web.UI.Page
+    public partial class ManageCampaigns : System.Web.UI.Page
     {
         #region Members
         readonly CampaignManagementManager _manager = new CampaignManagementManager();

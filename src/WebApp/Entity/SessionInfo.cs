@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
-using HA.Common.Authentication;
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.Text;
+using ATI.Loyalty.Common.Authentication;
 
 namespace HA.HALo.WebApp.Entity
 {
