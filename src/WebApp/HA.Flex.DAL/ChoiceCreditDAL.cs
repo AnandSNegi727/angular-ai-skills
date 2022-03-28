@@ -2,12 +2,17 @@
 using System.Collections.Generic;
 using System.Data;
 using System.ServiceModel;
-using ATI.Loyalty.Common.Shared;
-using HA.Flex.DAL.ActivityEvents;
-using HA.Flex.DAL.Utilities;
+
+using Microsoft.Practices.EnterpriseLibrary.Data;
+
 using HA.Flex.Data.ChoiceCredit;
 using HA.Flex.Data.Config;
-using Microsoft.Practices.EnterpriseLibrary.Data;
+using HA.Flex.DAL.ActivityEvents;
+using HA.Flex.DAL.Utilities;
+using HA.HALo.Common.Utility.Utilities;
+using System.Configuration;
+using System.Data.Common;
+using HA.HALo.Common.Shared;
 
 namespace HA.Flex.DAL
 {

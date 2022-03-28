@@ -1,8 +1,16 @@
 ﻿using System;
-using ATI.Loyalty.Common.Shared;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.Data.Config;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+
 using Microsoft.Practices.EnterpriseLibrary.Data;
+
+using HA.Flex.DAL;
+using HA.Flex.DAL.Utilities;
+
+using HA.Flex.Data.Config;
+using HA.HALo.Common.Shared;
 
 namespace HA.Flex.DAL
 {

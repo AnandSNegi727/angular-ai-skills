@@ -2,7 +2,7 @@
 using BUSINESS.Interfaces;
 using System;
 using System.Data;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace BUSINESS.Manager
 {

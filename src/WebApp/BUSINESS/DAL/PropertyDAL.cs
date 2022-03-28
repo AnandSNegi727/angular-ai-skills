@@ -11,7 +11,6 @@ using HA.HALo.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using HA.HALo.Common.Shared;
 using System.Reflection;
-using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {

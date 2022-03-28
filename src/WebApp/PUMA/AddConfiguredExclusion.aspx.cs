@@ -7,20 +7,20 @@ using System.Linq;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Helpers;
-using ATI.Loyalty.Common.Shared.Interface;
-using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Manager;
 using Entity;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Interface;
+using HA.HALo.Common.Shared.Utilities;
+using HA.HALo.Common.Utiliy.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Enums;
 using HA.HALo.WebApp.Utils;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {

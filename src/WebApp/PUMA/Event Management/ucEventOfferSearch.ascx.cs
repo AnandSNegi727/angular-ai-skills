@@ -1,14 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.IO;
 using System.Linq;
+using System.Web;
+using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Shared.Utilities;
+using System.Data;
 using BUSINESS.DAL;
+using HA.HALo.WebApp.Business;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using HA.HALo.WebApp.EventManagement;
+using System.IO;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
+using HA.HALo.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Event_Management
 {

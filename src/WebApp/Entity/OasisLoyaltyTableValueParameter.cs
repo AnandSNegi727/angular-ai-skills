@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Oasis.Loyalty.Common.Shared.Entity;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Entity;
 using HA.HALo.WebApp.Entity;
 using Microsoft.SqlServer.Server;
 

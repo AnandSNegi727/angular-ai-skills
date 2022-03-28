@@ -1,7 +1,12 @@
-﻿using System;
+﻿using Entity;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Entity;
+using HA.HALo.WebApp.Entity;
+using System;
 using System.Collections.Generic;
 using System.Data;
-using ATI.Loyalty.Common.Shared.Entity;
+using System.Linq;
+using System.Text;
 
 namespace BUSINESS.Interfaces
 {

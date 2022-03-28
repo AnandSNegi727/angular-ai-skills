@@ -10,7 +10,7 @@ using HA.Flex.DAL.Utilities;
 using System.Text.RegularExpressions;
 using HA.Flex.Data.Achiever;
 using System.Data.Common;
-using ATI.Loyalty.Common.Shared;
+using HA.HALo.Common.Shared;
 
 namespace HA.Flex.DAL
 {

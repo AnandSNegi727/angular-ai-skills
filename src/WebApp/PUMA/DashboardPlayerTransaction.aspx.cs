@@ -15,19 +15,18 @@ using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
+using Excel.Log.Logger;
+using HA.Common.Authentication;
 using HA.Flex.DAL;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
@@ -35,11 +34,13 @@ using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
 using Newtonsoft.Json;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using Oasis.Loyalty.Common.Shared.Entity;
+using Oasis.Loyalty.Common.Shared.Enum;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 using TransactionType = Entity.Enums.TransactionType;
+using OutletStatusEnum = HA.HALo.Common.Shared.BucketApiEnums.OutletStatus;
 
 namespace HA.HALo.WebApp
 {
@@ -227,7 +228,7 @@ namespace HA.HALo.WebApp
 
             //BindProperty
             PropertyManager propertyManager = new PropertyManager();
-            List<ATI.Loyalty.Common.Shared.Property> lstPropertyCollection = new List<ATI.Loyalty.Common.Shared.Property>();
+            List<Common.Shared.Property> lstPropertyCollection = new List<Common.Shared.Property>();
             lstPropertyCollection = propertyManager.GetAllProperties(true);
             lstPropertyCollection.OrderBy(x => x.PropertyName).ToList();
 

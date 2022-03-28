@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Data;
-using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using HA.HALo.Common.Shared;

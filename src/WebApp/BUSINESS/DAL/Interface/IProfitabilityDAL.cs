@@ -1,4 +1,4 @@
-﻿using ATI.Loyalty.Common.Shared.Entity;
+﻿using HA.HALo.Common.Shared.Entity;
 using HA.HALo.WebApp.Entity;
 
 namespace BUSINESS.DAL.Interface

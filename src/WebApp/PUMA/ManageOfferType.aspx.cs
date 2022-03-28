@@ -6,7 +6,7 @@ using HA.HALo.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {

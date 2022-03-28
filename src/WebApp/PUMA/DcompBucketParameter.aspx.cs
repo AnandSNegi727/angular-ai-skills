@@ -14,7 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Web;
 using System.Web.UI.WebControls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {

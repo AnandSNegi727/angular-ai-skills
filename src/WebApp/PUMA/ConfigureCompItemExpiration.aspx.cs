@@ -1,16 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO;
+﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.Messages.Request.Transactions;
+using ATIOutboundAllMessages;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
+using ClosedXML;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.Lounge.Common;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {
@@ -81,10 +85,10 @@ namespace HA.HALo.WebApp
         private void BindProperty()
         {
             PropertyManager propertyManager = new PropertyManager();
-            List<ATI.Loyalty.Common.Shared.Property> lstProperty = new List<ATI.Loyalty.Common.Shared.Property>();
+            List<Common.Shared.Property> lstProperty = new List<Common.Shared.Property>();
             lstProperty = propertyManager.GetAllProperties(true);
             lstProperty.OrderBy(x => x.PropertyName).ToList();
-            lstProperty.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
+            lstProperty.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
             ddlExpireComp.DataSource = lstProperty;
             ddlExpireComp.DataTextField = "PropertyName";
             ddlExpireComp.DataValueField = "PropertyID";

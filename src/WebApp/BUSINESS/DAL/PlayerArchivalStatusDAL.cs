@@ -1,13 +1,13 @@
-﻿using System;
+﻿using BUSINESS.PlayerArchivalStatusModels;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Interface;
+using HA.HALo.WebApp.Business;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System;
 using System.Data;
 using System.Data.Common;
 using System.Reflection;
 using System.Transactions;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Interface;
-using BUSINESS.PlayerArchivalStatusModels;
-using HA.HALo.WebApp.Business;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
 {

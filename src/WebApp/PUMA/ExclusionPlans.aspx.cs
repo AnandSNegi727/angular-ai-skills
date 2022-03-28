@@ -1,16 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using BUSINESS.Manager;
+﻿using BUSINESS.Manager;
 using Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.LayoutControls;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Configuration;
+using HA.HALo.Common.Shared;
 
 namespace HA.HALo.WebApp
 {

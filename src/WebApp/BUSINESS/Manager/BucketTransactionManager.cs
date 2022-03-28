@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Shared;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using System.Data;
+using HA.HALo.Common.Data;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Helpers;
+using static HA.HALo.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp.Business
 {
