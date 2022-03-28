@@ -1,5 +1,5 @@
-﻿using Entity;
-using HA.HALo.Common.Shared.Constants.Global;
+using Entity;
+using ATI.Loyalty.Common.Shared.Constants.Global;
 using System;
 using System.Collections.Generic;
 using System.Data;

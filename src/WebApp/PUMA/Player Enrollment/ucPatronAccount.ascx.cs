@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -7,8 +7,8 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.Common.Shared;
-using dbUtility = HA.HALo.Common.Shared.Utilities.DBUtil;
+using ATI.Loyalty.Common.Shared;
+using dbUtility = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using System.Text;
 using HA.HALo.WebApp.UserControls;
 

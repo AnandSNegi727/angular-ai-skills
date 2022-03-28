@@ -1,7 +1,7 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;
@@ -15,8 +15,8 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using HA.HALo.Common.Shared.Utilities;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.ConfigurableExclusion
 {

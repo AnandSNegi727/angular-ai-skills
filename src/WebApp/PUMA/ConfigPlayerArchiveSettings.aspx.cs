@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Web.UI.WebControls;
@@ -14,12 +14,12 @@ using ClosedXML.Excel;
 using System.IO;
 using System.Text;
 using HA.HALo.WebApp.Enums;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Linq;
 using System.Globalization;
 using System.Collections;
 using HA.HALo.WebApp.App_Constants;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {

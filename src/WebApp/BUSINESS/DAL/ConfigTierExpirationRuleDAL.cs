@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,7 @@ using Entity;
 using System.Data.Common;
 using HA.HALo.WebApp.Utitlity;
 using System.Data;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
 using System.Transactions;
 

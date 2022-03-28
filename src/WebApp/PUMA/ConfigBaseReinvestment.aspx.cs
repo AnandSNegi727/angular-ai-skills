@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
@@ -14,7 +14,7 @@ using HA.Lounge.Common;
 using BUSINESS.Utitlity;
 using System.Reflection;
 using HA.HALo.WebApp.CommonBase;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {

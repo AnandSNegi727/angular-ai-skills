@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using BUSINESS.Interfaces;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using System.Data;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace UnitTests
 {

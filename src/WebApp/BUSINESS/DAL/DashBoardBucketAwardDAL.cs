@@ -1,8 +1,8 @@
-﻿using ATI.OasisLoyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Data.TVPs;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.Common.Data.TVPs;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
@@ -71,7 +71,7 @@ namespace HA.HALo.WebApp.Business
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
                     var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
-                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(HA.HALo.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                     dataPointStatusTvp.AddRange(itemsToPass);
                     dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
                 }
@@ -147,7 +147,7 @@ namespace HA.HALo.WebApp.Business
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
                     var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
-                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(HA.HALo.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                     dataPointStatusTvp.AddRange(itemsToPass);
                     dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
                 }

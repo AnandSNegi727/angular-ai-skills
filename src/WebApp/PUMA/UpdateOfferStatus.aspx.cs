@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
@@ -9,8 +9,8 @@ using System.Web.UI.WebControls;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages.Request;
 using BUSINESS.Manager;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
@@ -180,7 +180,7 @@ namespace HA.HALo.WebApp
             long? sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
             objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
             string UpdatedBy = Convert.ToString(objSessionInfo.LoginName);
-            DateTime dtEndDate = Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, sourcePropertyID.GetValueOrDefault());
+            DateTime dtEndDate = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, sourcePropertyID.GetValueOrDefault());
             if (!string.IsNullOrEmpty(txtEndDate.Text) && DateTime.TryParse(txtEndDate.Text, out userProvidedDate))
             {
                 dtEndDate = new DateTime(userProvidedDate.Year, userProvidedDate.Month, userProvidedDate.Day, dtEndDate.Hour, dtEndDate.Minute, dtEndDate.Second);
@@ -306,7 +306,7 @@ namespace HA.HALo.WebApp
                 long? sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
                 objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 string updatedBy = Convert.ToString(objSessionInfo.LoginName);
-                DateTime dtEndDate = Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, sourcePropertyID.GetValueOrDefault());
+                DateTime dtEndDate = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, sourcePropertyID.GetValueOrDefault());
                 if (!string.IsNullOrEmpty(txtEndDate.Text) && DateTime.TryParse(txtEndDate.Text, out userProvidedDate))
                 {
                     dtEndDate = new DateTime(userProvidedDate.Year, userProvidedDate.Month, userProvidedDate.Day, dtEndDate.Hour, dtEndDate.Minute, dtEndDate.Second);

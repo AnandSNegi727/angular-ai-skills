@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -8,17 +8,17 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.UI.WebControls;
-using ATI.Oasis.Loyalty.Common.Shared.Entity;
-using ATI.Oasis.Loyalty.Common.Utiliy.Utilities;
+using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.Manager;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.UserControls;
 using HA.HALo.WebApp.Utils;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Utility.Utilities;
 
 namespace HA.HALo.WebApp
 {

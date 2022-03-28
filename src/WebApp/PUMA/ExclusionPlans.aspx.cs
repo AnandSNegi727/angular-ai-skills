@@ -1,4 +1,4 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
@@ -12,7 +12,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp
 {

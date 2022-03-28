@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -6,10 +6,10 @@ using System.Linq;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Enums;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Serilog;
 
 namespace BUSINESS.Utility

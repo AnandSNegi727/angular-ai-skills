@@ -1,7 +1,7 @@
-﻿using CacheManager;
+using CacheManager;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS
 {

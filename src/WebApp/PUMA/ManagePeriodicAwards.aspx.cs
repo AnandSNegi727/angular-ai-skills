@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -13,8 +13,8 @@ using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;

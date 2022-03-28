@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Activities.Statements;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +16,7 @@ using System.Configuration;
 using System.EnterpriseServices;
 using Entity;
 using HA.Flex.DAL;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
 using Infragistics.Web.UI.LayoutControls;
 
 namespace HA.HALo.WebApp

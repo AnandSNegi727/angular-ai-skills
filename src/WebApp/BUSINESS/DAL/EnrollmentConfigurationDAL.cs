@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -8,16 +8,16 @@ using System.IO;
 using System.Linq;
 using System.Web.Configuration;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Transactions;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data.TVPs;
 using BUSINESS.DAL.Interface;
 
 namespace BUSINESS.DAL

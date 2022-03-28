@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,10 +10,10 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Utitlity;
 using BUSINESS.Config;
 using System.Configuration;
-using HA.HALo.Common.Utility.Utilities;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Shared.Entity;
 using System.Web.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
 
 namespace HA.HALo.WebApp.Business
@@ -26,7 +26,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(HA.HALo.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_getCompIssuedetailForPrint");
 
             if (CompDetailid != 0)
@@ -118,7 +118,7 @@ namespace HA.HALo.WebApp.Business
             {
                 if (dataReader != null)
                 {
-                    String connString = ConfigurationManager.ConnectionStrings[HA.HALo.Common.Shared.GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    String connString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString].ConnectionString;
                     while (dataReader.Read())
                     {
                         CompdetailsInfo objCompodetInfo = new CompdetailsInfo();
@@ -161,7 +161,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             decimal dec_DiscretionaryComp = 0;
-            Database db = DatabaseFactory.CreateDatabase(HA.HALo.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_DiscComp_GroupByProperty");
 
             if (_lnplayerID != 0)

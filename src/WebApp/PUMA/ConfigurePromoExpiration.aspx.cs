@@ -1,8 +1,8 @@
-﻿using BUSINESS;
+using BUSINESS;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Helpers;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.UserControls;

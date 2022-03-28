@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -9,16 +9,16 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
-using HA.HALo.Common.Shared;
-using Oasis.Loyalty.Common.Shared.Entity;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using Oasis.Loyalty.Common.Shared.Enum;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using System.Web.UI;
 using System.Collections.Generic;
 using Entity;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Player_Enrollment
 {

@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using BUSINESS.Config;
 using BUSINESS.DAL.Interface;
 using Serilog;

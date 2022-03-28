@@ -1,12 +1,12 @@
-﻿using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using BUSINESS;
 using BUSINESS.Manager;
 using Entity;
-using HA.Halo.PlayerPin;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
@@ -22,7 +22,7 @@ using System.Web;
 using System.Web.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static HA.HALo.Common.Shared.Helpers.CardReaderHelper;
+using static ATI.Loyalty.Common.Shared.Helpers.CardReaderHelper;
 
 namespace HA.HALo.WebApp
 {

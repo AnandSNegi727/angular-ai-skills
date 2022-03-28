@@ -1,4 +1,4 @@
-﻿using Entity;
+using Entity;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;

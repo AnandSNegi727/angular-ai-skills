@@ -1,17 +1,17 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
 using System.Transactions;
 using System.Data.SqlClient;
 using BUSINESS.PlayerArchiveModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
-using HA.HALo.Common.Shared.Interface;
+using ATI.Loyalty.Common.Shared.Interface;
 
 namespace BUSINESS.DAL
 {

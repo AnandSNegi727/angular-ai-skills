@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -14,10 +14,10 @@ using Entity;
 using Infragistics.Web.UI.EditorControls;
 using System.Web.UI.HtmlControls;
 using System.Drawing;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
-using extensionInvoke = HA.HALo.Common.Shared.Utilities.ExtensionInvoke;
-using dBUtil = HA.HALo.Common.Shared.Utilities.DBUtil;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
+using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 
 namespace HA.HALo.WebApp.Player_Enrollment
 {

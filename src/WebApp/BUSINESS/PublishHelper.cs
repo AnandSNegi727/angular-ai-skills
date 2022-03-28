@@ -1,13 +1,13 @@
-﻿using Ati.Buckets.Models.BO.Point;
+using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Messages;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.Transaction;
-using HA.HALo.Common.Utiliy.Utilities;
-using OasisLoyalty.Common.Bus;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Bus;
 using System;
 using System.Configuration;
 using System.Data;
+using ATI.Loyalty.Common.Utility.Utilities;
 
 namespace BUSINESS
 {

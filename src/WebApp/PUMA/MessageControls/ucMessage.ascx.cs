@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Enums;
+using HA.HALo.WebApp.Enums;
 using System;
 using System.Web.UI;
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.ServiceModel;
@@ -9,10 +9,10 @@ using HA.Flex.Data.ChoiceCredit;
 using HA.Flex.Data.Config;
 using HA.Flex.DAL.ActivityEvents;
 using HA.Flex.DAL.Utilities;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
 using System.Configuration;
 using System.Data.Common;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.Flex.DAL
 {

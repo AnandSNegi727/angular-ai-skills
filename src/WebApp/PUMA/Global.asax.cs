@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Web;
 using System.Web.SessionState;
 using Ati.Buckets.Gateway.Client;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 

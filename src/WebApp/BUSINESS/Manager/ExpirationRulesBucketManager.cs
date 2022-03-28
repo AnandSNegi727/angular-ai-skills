@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,9 +10,9 @@ using HA.HALo.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using Entity;
 using BUSINESS;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace HA.HALo.WebApp.Business
 {

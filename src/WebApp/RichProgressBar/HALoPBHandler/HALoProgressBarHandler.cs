@@ -1,4 +1,4 @@
-﻿using HALoPBServerControl;
+using HALoPBServerControl;
 using System;
 using System.Web;
 

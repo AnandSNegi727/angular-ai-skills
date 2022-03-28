@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -8,7 +8,7 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;

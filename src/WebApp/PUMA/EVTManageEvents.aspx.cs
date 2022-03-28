@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HA.HALo.WebApp.Entity;
 using System.Data;
 using BUSINESS.DAL;

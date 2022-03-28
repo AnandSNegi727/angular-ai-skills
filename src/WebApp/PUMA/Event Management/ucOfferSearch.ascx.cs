@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -9,7 +9,7 @@ using Infragistics.Web.UI.GridControls;
 using System.IO;
 using BUSINESS.Manager;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Event_Management
 {

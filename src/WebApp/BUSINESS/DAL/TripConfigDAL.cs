@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -27,7 +27,7 @@ namespace BUSINESS.DAL
 
         public TripConfigDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(HA.HALo.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 

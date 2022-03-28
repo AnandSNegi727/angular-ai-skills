@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Reflection;
@@ -9,7 +9,7 @@ using System.Text;
 using System.IO;
 using Entity;
 using HA.HALo.WebApp.Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using System.Configuration;
 using System.Web.UI;
 

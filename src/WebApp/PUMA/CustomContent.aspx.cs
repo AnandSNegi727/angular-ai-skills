@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Web.UI;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using System.Web;

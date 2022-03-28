@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -6,15 +6,15 @@ using System.Data.Common;
 using System.Web;
 using BUSINESS.SyncPlayer;
 using Entity;
-using HA.Common.Enrollment;
+using ATI.Loyalty.Common.Enrollment;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.SqlTypes;
-using HA.HALo.Common.Business.System.Common;
-using CommonSharedEntity = HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.System.Common;
+using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace HA.HALo.WebApp.Business
 {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -9,7 +9,7 @@ using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;

@@ -1,4 +1,4 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using HA.HALo.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;

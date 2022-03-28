@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.CompItemExpiration;
 using HA.HALo.WebApp.Entity;
 using System;

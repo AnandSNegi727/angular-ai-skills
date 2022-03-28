@@ -1,4 +1,4 @@
-﻿using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Data;

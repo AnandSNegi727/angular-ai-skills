@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.TVParameters;
+using Ati.Buckets.Models.TVParameters;
 using BUSINESS.DAL;
 using System;
 using System.Collections.Generic;

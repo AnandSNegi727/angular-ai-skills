@@ -1,4 +1,4 @@
-﻿namespace HA.HALo.WebApp.Entity
+namespace HA.HALo.WebApp.Entity
 {
     public enum OverRideType
     {

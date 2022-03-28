@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 
 namespace HA.Lounge.Common.Interfaces

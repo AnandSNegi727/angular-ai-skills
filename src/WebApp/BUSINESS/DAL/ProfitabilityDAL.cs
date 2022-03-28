@@ -1,14 +1,13 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using System.Reflection;
 using System.Transactions;
-using ATI.Oasis.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.DAL.Interface;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -200,7 +199,7 @@ namespace BUSINESS.DAL
                         // DataPoint status TVP
                         if (!configurationData.DataPoints.IsNullOrEmpty())
                         {
-                            OasisLoyaltyTableValueParameter<ExpenseRevenue> dataPointStatusTvp = new OasisLoyaltyTableValueParameter<ExpenseRevenue>(HA.HALo.Common.Shared.GlobalConstants.ProfitabilityDataPointStatus_TVP);
+                            OasisLoyaltyTableValueParameter<ExpenseRevenue> dataPointStatusTvp = new OasisLoyaltyTableValueParameter<ExpenseRevenue>(ATI.Loyalty.Common.Shared.GlobalConstants.ProfitabilityDataPointStatus_TVP);
                             dataPointStatusTvp.AddRange(configurationData.DataPoints);
                             dbCommand.Parameters.Add(dataPointStatusTvp.PopulateInputParameter<ExpenseRevenue>("@ProfitabilityDataPointStatus", configurationData.DataPoints));
                         }
@@ -208,7 +207,7 @@ namespace BUSINESS.DAL
                         // DataPoint Buckets Mapping TVP
                         if (!configurationData.DataPointBucketViewMapping.IsNullOrEmpty())
                         {
-                            OasisLoyaltyTableValueParameter<ProfitabilityDataPointBucketViewMap> dataPointBucketsTvp = new OasisLoyaltyTableValueParameter<ProfitabilityDataPointBucketViewMap>(HA.HALo.Common.Shared.GlobalConstants.ProfitabilityDataPointBuckets_TVP);
+                            OasisLoyaltyTableValueParameter<ProfitabilityDataPointBucketViewMap> dataPointBucketsTvp = new OasisLoyaltyTableValueParameter<ProfitabilityDataPointBucketViewMap>(ATI.Loyalty.Common.Shared.GlobalConstants.ProfitabilityDataPointBuckets_TVP);
                             dataPointBucketsTvp.AddRange(configurationData.DataPointBucketViewMapping);
                             dbCommand.Parameters.Add(dataPointBucketsTvp.PopulateInputParameter<ProfitabilityDataPointBucketViewMap>("@ProfitabilityDataPointBuckets", configurationData.DataPointBucketViewMapping));
                         }

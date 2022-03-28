@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI.WebControls;
 using System.Data;
 using HA.HALo.WebApp.Business;
@@ -9,9 +9,9 @@ using HA.HALo.WebApp.Entity;
 using System.Linq;
 using System.Drawing;
 using System.Collections.Generic;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 
 namespace HA.HALo.WebApp.Player_Enrollment
 {

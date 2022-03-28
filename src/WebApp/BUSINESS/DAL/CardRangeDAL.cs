@@ -1,4 +1,4 @@
-﻿#region Namespaces
+#region Namespaces
 
 using System;
 using Entity;
@@ -8,7 +8,7 @@ using HA.Flex.DAL;
 using HA.HALo.WebApp.Entity;
 using System.Data.Common;
 using System.Data;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 
 #endregion Namespaces

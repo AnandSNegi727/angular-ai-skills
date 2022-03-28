@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
 using HA.HALo.WebApp.Entity;

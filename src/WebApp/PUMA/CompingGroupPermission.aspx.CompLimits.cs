@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +17,7 @@ using System.Data;
 using System.Text;
 using static HA.HALo.WebApp.Resources.Resource;
 using HA.HALo.WebApp.CommonHelper;
-using OutletStatusEnum = HA.HALo.Common.Shared.BucketApiEnums.OutletStatus;
+using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
 namespace HA.HALo.WebApp
 {

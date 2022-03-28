@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using ATI.Oasis.Loyalty.Common.Data;
-using ATI.Oasis.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
 using BUSINESS.DAL;
 using BUSINESS.DAL.Interface;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace BUSINESS.Manager
 {

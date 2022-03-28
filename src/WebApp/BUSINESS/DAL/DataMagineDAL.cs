@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.External.DataMagine.DataMagine;
+using ATI.Loyalty.External.DataMagine.DataMagine;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Business;
 

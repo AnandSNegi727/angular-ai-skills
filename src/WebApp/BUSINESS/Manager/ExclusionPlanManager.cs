@@ -1,4 +1,4 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using System;
 using System.Collections.Generic;
 using System.Data;

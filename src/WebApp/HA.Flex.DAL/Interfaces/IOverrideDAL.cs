@@ -1,4 +1,4 @@
-﻿using HA.Flex.Data;
+using HA.Flex.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;

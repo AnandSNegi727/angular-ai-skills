@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -12,8 +12,8 @@ using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;

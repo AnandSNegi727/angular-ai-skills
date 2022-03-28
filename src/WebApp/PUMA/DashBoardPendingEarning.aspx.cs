@@ -1,27 +1,3 @@
-﻿using Ati.Buckets.Models.BO.BucketView;
-using Ati.Buckets.Models.BO.Earnings;
-using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.Messages.Request;
-using Ati.Buckets.Models.SearchOptions;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.ExtendedBucketModels;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using HA.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Resources;
-using HA.HALo.WebApp.Utils;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -34,7 +10,31 @@ using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.Earnings;
+using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Messages.Request;
+using Ati.Buckets.Models.SearchOptions;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using HA.Flex.DAL;
+using HA.Flex.Data;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonHelper;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Resources;
+using HA.HALo.WebApp.Utils;
 using DAL = BUSINESS.DAL;
+using BUSINESSEXT = BUSINESS.ExtendedBucketModels;
 
 namespace HA.HALo.WebApp
 {
@@ -583,22 +583,22 @@ namespace HA.HALo.WebApp
             {
                 //BindProperty
                 PropertyManager propertyManager = new PropertyManager();
-                List<Common.Shared.Property> lstProperty = new List<Common.Shared.Property>();
+                List<ATI.Loyalty.Common.Shared.Property> lstProperty = new List<ATI.Loyalty.Common.Shared.Property>();
                 lstProperty = propertyManager.GetAllProperties(true);
                 lstProperty.OrderBy(x => x.PropertyName).ToList();
-                lstProperty.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
+                lstProperty.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
                 ddlProperty.DataSource = lstProperty;
                 ddlProperty.DataTextField = "PropertyName";
                 ddlProperty.DataValueField = "PropertyID";
                 ddlProperty.DataBind();
-
+                
                 //BindTransactionType
-                List<TransactionTypes> lstTransTypes = new List<TransactionTypes>();
+                List<BUSINESSEXT.TransactionTypes> lstTransTypes = new List<BUSINESSEXT.TransactionTypes>();
                 DAL.TransactionTypeDal dal = new DAL.TransactionTypeDal();
                 lstTransTypes = dal.GetTransactionInitiators();
                 lstTransTypes = lstTransTypes.Where(x => x.IsVisible).ToList();
                 lstTransTypes = lstTransTypes?.OrderBy(x => x.Description).ToList();
-                lstTransTypes.Insert(0, new TransactionTypes { TransactionTypeID = -1, Description = "--Select Transaction Type--" });
+                lstTransTypes.Insert(0, new BUSINESSEXT.TransactionTypes { TransactionTypeID = -1, Description = "--Select Transaction Type--" });
                 ddlTransactionType.DataSource = lstTransTypes;
                 ddlTransactionType.DataTextField = "Description";
                 ddlTransactionType.DataValueField = "TransactionTypeID";

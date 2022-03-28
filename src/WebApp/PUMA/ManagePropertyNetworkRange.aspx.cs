@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Net;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
-using HA.HALo.Common.Shared.BusinessObjects.NetworkSubnet;
+using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 

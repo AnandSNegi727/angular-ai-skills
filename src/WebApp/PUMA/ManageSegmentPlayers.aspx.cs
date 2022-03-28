@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Web.UI;
 using BUSINESS.Manager;
@@ -9,11 +9,11 @@ using HA.HALo.WebApp.Business;
 using Infragistics.Web.UI.ListControls;
 using System.Text.RegularExpressions;
 using ListItem = System.Web.UI.WebControls.ListItem;
-using Oasis.Loyalty.Common.Shared.Enum;
-using Oasis.Loyalty.Common.Shared.Entity;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.CommonBase;
 using System.Collections.Generic;
 

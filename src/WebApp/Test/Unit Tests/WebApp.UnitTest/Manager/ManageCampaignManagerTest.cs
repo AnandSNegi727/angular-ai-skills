@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.Entity;

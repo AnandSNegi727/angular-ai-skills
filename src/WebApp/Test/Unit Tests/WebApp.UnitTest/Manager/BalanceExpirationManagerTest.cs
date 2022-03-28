@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using HA.Flex.DAL;

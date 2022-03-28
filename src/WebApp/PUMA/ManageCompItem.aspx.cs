@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,12 +8,12 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Outlet;
 using BUSINESS.Utitlity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
-using OutletStatusEnum = HA.HALo.Common.Shared.BucketApiEnums.OutletStatus;
+using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
 namespace HA.HALo.WebApp
 {

@@ -1,11 +1,11 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Resources;
@@ -18,10 +18,10 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static HA.HALo.Common.Shared.CoreCommonEnums;
-using Oasis.Loyalty.Common.Shared.Enum;
-using Oasis.Loyalty.Common.Shared.Entity;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp

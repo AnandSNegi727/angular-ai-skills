@@ -1,4 +1,4 @@
-﻿using Entity;
+using Entity;
 using HA.HALo.WebApp.Business;
 using System;
 using System.Collections.Generic;
@@ -17,11 +17,11 @@ using System.Reflection;
 using System.Globalization;
 using Ati.Buckets.Models.BO.Cache.Limits;
 using HA.Flex.Data;
-using HA.HALo.Common.Shared.Constants.Global;
+using ATI.Loyalty.Common.Shared.Constants.Global;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
 using BUSINESS.Manager;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
 using Ati.Buckets.Models.BO.BucketView;
 
 namespace HA.HALo.WebApp

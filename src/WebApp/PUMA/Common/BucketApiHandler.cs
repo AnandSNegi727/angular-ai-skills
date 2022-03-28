@@ -1,8 +1,8 @@
-﻿using HA.HALo.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using System;
 using System.Configuration;
 using System.Web;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp.CommonHelper
 {

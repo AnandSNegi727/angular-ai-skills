@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Data;
-using HA.HALo.Common.Shared.BusinessObjects.NetworkSubnet;
+using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 
 namespace BUSINESS.Interfaces
 {

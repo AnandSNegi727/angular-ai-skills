@@ -1,4 +1,4 @@
-﻿using BUSINESS.Config;
+using BUSINESS.Config;
 using BUSINESS.DAL.Interface;
 using BUSINESS.ExtendedBucketModels;
 using HA.HALo.WebApp.Business;

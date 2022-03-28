@@ -1,13 +1,13 @@
-﻿#region Namespaces
+#region Namespaces
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using HA.Flex.DAL;
 using System.Collections.Generic;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
 #endregion Namespaces

@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Transactions;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL

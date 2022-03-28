@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -18,8 +18,8 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Utils;
 
 namespace HA.HALo.WebApp

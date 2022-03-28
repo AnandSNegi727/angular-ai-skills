@@ -1,4 +1,4 @@
-﻿namespace HALoPBServerControl
+namespace HALoPBServerControl
 {
     using System;
     using System.Globalization;

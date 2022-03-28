@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Business.Utilities;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Business.Utilities;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Data;
 using Entity;
 
 namespace HA.HALo.WebApp.Business

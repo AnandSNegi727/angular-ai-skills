@@ -1,9 +1,9 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Messages.Request;
 using BUSINESS.Manager;
-using HA.HALo.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
@@ -18,9 +18,9 @@ using System.Drawing;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using NPOI.SS.Formula.Functions;
-using OutletStatusEnum = HA.HALo.Common.Shared.BucketApiEnums.OutletStatus;
+using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
 namespace HA.HALo.WebApp
 {

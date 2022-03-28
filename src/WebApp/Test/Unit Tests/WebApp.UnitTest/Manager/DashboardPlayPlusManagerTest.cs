@@ -1,7 +1,7 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;

@@ -1,5 +1,5 @@
-﻿using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,7 +7,7 @@ using System.Web;
 using System.Web.UI;
 using DAL = BUSINESS.DAL;
 using System.Linq;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
 namespace HA.HALo.WebApp.UserControls.Filters
 {

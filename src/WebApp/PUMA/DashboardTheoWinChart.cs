@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Business;
 using System;
 using System.Data;
 using Reflection = System.Reflection;

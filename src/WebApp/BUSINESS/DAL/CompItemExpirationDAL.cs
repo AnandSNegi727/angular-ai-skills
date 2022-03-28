@@ -1,9 +1,9 @@
-﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.CompItemExpiration;
 using BUSINESS.Interfaces;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;

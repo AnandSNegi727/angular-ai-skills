@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Entity;
 
 namespace HA.HALo.WebApp.Business

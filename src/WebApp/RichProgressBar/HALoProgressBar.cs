@@ -1,4 +1,4 @@
-﻿using HALoPBServerControl.HALoPBControlBase;
+using HALoPBServerControl.HALoPBControlBase;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

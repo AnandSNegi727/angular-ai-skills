@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -11,17 +11,17 @@ using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Helpers;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 

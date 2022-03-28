@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -6,10 +6,10 @@ using System.Web.UI;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
-using HA.Halo.PlayerPin;
+using ATI.Loyalty.PlayerPin;
 using BUSINESS.SyncPlayer;
 using System.Threading;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Web;
 
 namespace HA.HALo.WebApp
@@ -160,7 +160,7 @@ namespace HA.HALo.WebApp
                             if (StrPinValidMsg == "")
                             {
                                 _objPin.PropertyID = PropId;
-                                _objPin.Pin = Halo.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                                _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                                 _objPin.TransStation = Request.UserHostAddress;
                                 _objPin.TransEmployee = objSessionInfo.LoginName;
                                 _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -212,7 +212,7 @@ namespace HA.HALo.WebApp
                         if (StrPinValidMsg == "")
                         {
                             _objPin.PropertyID = PropId;
-                            _objPin.Pin = Halo.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                            _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                             _objPin.TransStation = Request.UserHostAddress;
                             _objPin.TransEmployee = objSessionInfo.LoginName;
                             _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -263,7 +263,7 @@ namespace HA.HALo.WebApp
                         if (StrPinValidMsg == "")
                         {
                             _objPin.PropertyID = PropId;
-                            _objPin.Pin = Halo.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                            _objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                             _objPin.TransStation = Request.UserHostAddress;
                             _objPin.TransEmployee = objSessionInfo.LoginName;
                             _objPin.ModifiedBy = objSessionInfo.LoginName;
@@ -335,7 +335,7 @@ namespace HA.HALo.WebApp
                         if (PlayerID != 0)
                         {
                             string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                            string _encryptedPIN = Halo.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
+                            string _encryptedPIN = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(txtConfirmPin.Text, encryptionKey);
                             bool isPlayerPinValid;
 
                             isPlayerPinValid = PlayerPinDAL.ProcessPINRepeatValidate(PlayerID, _encryptedPIN);

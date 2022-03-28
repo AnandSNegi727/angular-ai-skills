@@ -1,4 +1,4 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.Framework.Data;

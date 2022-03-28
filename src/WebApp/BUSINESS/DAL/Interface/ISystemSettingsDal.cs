@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using System.Collections.Generic;
 
 namespace BUSINESS.DAL.Interface

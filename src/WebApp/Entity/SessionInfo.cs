@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using HA.Common.Authentication;
+using System.Collections.Generic;
+using ATI.Loyalty.Common.Authentication;
 using System;
 using System.Text;
 

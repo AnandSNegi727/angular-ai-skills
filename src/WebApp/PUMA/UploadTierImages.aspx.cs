@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HA.HALo.WebApp.Entity;
 using System.Data;
 using HA.HALo.WebApp.Business;
@@ -11,7 +11,7 @@ using HA.HALo.WebApp.App_Constants;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using HA.HALo.Common.Data.Helper;
+using ATI.Loyalty.Common.Data.Helper;
 
 namespace HA.HALo.WebApp
 {

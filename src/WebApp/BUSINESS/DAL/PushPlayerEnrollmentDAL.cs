@@ -1,8 +1,8 @@
-﻿using Ati.Buckets.Models.TVParameters;
+using Ati.Buckets.Models.TVParameters;
 using Entity;
 using HA.Flex.DAL;
 using HA.Flex.DAL.Utilities;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.SqlServer.Server;
 using System;

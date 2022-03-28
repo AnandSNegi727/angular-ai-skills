@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.Comp;
 using System;
 using System.Collections.Generic;

@@ -1,5 +1,5 @@
-﻿using Entity;
-using HA.HALo.Common.Shared.Utilities;
+using Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;

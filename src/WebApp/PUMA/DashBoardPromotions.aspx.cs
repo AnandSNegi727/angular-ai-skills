@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Web.UI;
 using BUSINESS;
@@ -7,17 +7,17 @@ using Infragistics.Web.UI.GridControls;
 using HA.HALo.WebApp.Entity;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.Data;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.BUSINESS;
 using Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Reflection;
-using Oasis.Loyalty.Common.Shared.Enum;
-using Oasis.Loyalty.Common.Shared.Entity;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using ATI.Oasis.Loyalty.Common.Data.Interface;
-using ATI.Oasis.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.DAL.Interface;
 using BUSINESS.Manager;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 

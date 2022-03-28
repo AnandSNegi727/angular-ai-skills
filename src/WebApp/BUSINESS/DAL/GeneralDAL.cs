@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using HA.HALo.WebApp.Entity;
 
 namespace BUSINESS.DAL

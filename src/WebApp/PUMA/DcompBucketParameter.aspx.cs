@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Dcomp;
 using HA.Flex.DAL;
@@ -14,7 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Web;
 using System.Web.UI.WebControls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace HA.HALo.WebApp
 {

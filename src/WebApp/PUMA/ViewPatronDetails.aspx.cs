@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -12,17 +12,17 @@ using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages;
 using Ati.Buckets.Models.Messages.Request.Transactions;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
@@ -33,8 +33,8 @@ using HA.HALo.WebApp.Utils;
 using HA.HALo.WebApp.Utitlity;
 using Infragistics.Web.UI.Framework.Data;
 using Infragistics.Web.UI.GridControls;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 namespace HA.HALo.WebApp
 {
     public partial class ViewPatronDetails : BasePage

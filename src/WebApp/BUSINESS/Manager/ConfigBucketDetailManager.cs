@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using BUSINESS.Interfaces;
 
 namespace HA.HALo.WebApp.Business

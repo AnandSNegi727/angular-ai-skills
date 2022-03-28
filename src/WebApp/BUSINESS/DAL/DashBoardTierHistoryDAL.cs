@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Reflection;
 using BUSINESS.Interfaces;
 using BUSINESS.Utitlity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace HA.HALo.WebApp.Business

@@ -1,9 +1,9 @@
-﻿
+
 using System.Collections.Generic;
 using System.Data;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared.BusinessObjects.NetworkSubnet;
+using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 
 namespace BUSINESS.Manager
 {

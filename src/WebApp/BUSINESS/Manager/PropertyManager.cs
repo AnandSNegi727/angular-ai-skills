@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Data;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Entity;
 
 namespace BUSINESS.Manager

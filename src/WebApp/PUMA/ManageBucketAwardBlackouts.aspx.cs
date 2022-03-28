@@ -1,6 +1,6 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;

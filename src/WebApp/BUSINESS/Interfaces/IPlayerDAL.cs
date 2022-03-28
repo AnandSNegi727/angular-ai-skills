@@ -1,5 +1,5 @@
-﻿using Entity;
-using HA.HALo.Common.Shared.BusinessObjects;
+using Entity;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
 using HA.HALo.WebApp.Entity;
 using System;
 using System.Collections.Generic;

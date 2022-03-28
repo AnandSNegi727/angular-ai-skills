@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,9 +14,9 @@ using System.Drawing;
 using System.Text.RegularExpressions;
 using HA.HALo.WebApp.App_Constants;
 using Entity;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp.Player_Enrollment
 {

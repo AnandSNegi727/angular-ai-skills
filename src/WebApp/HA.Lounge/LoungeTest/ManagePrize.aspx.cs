@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -10,7 +10,7 @@ using HA.Flex.DAL;
 using HA.Flex.Data;
 using HA.HALo.WebApp.Entity;
 using HA.Flex.Data.Prize;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace LoungeTest
 {

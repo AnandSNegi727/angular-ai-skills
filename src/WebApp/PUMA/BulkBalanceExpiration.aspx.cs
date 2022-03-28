@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
@@ -13,7 +13,7 @@ using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using ClosedXML.Excel;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;

@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
 using HA.HALo.WebApp.Entity;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,6 @@
-﻿using BUSINESS.PlayerArchivalStatusModels;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Interface;
+using BUSINESS.PlayerArchivalStatusModels;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Interface;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

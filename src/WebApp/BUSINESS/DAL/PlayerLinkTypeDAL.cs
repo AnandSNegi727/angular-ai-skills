@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
 using BUSINESS.Utitlity;
 using System.Data.SqlClient;

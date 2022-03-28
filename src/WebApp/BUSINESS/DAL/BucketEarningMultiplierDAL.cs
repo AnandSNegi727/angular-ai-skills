@@ -1,12 +1,12 @@
-﻿using BUSINESS.DAL.Interface;
-using HA.HALo.Common.Shared.Helpers;
+using BUSINESS.DAL.Interface;
+using ATI.Loyalty.Common.Shared.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using ConnectionString = BUSINESS.Config.ConnectionString;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace BUSINESS.DAL
 {

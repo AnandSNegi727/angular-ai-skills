@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Configuration;
 using System.Data;
 
@@ -34,7 +34,7 @@ namespace HA.HALo.WebApp.Business
 			var dbLoggingEnabled = ConfigurationManager.AppSettings.Get("DataBaseLogging");
 			if (!string.IsNullOrEmpty(dbLoggingEnabled) && dbLoggingEnabled.Equals("true", System.StringComparison.InvariantCultureIgnoreCase))
 			{
-				HA.HALo.Common.Data.CoreCommonErrorLoggerDAL.ErrorLog(LogType, SourceType, LogMessage);
+				ATI.Loyalty.Common.Data.CoreCommonErrorLoggerDAL.ErrorLog(LogType, SourceType, LogMessage);
 			}
 		}
 
@@ -44,7 +44,7 @@ namespace HA.HALo.WebApp.Business
 		/// <returns></returns>
 		public static DataSet GetErrorLogDetails()
 		{
-			return HA.HALo.Common.Data.CoreCommonErrorLoggerDAL.GetErrorLogDetails();
+			return ATI.Loyalty.Common.Data.CoreCommonErrorLoggerDAL.GetErrorLogDetails();
 		}
 
 		/// <summary>
@@ -54,7 +54,7 @@ namespace HA.HALo.WebApp.Business
 		/// <param name="bl_Cleared">if set to <c>true</c> [bl cleared].</param>
 		public static void ErrorLogUpdate(long ln_ErrorLogID, bool bl_Cleared)
 		{
-			HA.HALo.Common.Data.CoreCommonErrorLoggerDAL.ErrorLogUpdate(ln_ErrorLogID, bl_Cleared);
+			ATI.Loyalty.Common.Data.CoreCommonErrorLoggerDAL.ErrorLogUpdate(ln_ErrorLogID, bl_Cleared);
 		}
 
 		#endregion Methods

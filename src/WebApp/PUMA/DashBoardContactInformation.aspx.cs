@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -14,7 +14,7 @@ using System.Threading;
 using BUSINESS.SyncPlayer;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Resources;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
 using System.Drawing;
 using System.Web;

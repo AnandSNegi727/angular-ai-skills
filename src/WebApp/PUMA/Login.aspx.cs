@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -7,12 +7,12 @@ using System.Linq;
 using System.Text;
 using System.Web;
 using System.Web.UI;
-using HA.Common.Authentication;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Data.Helper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.NetworkSubnet;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data.Helper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
@@ -444,7 +444,7 @@ namespace HA.HALo.WebApp
                     Session["UserTimezone"] = ClientTimeZone.Value;
                     double timeZoneOffset = 0;
                     Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
-                    TimeZoneInfo tmZoneInfo = Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
+                    TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
                     Session["TimeZone"] = tmZoneInfo.StandardName;
                     Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
 
@@ -516,7 +516,7 @@ namespace HA.HALo.WebApp
                         #endregion Network Subnet Management
 
                         Session["LoginProperties"] = sb;
-                        Session["OffsetByProperty"] = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyOffset(Convert.ToInt64(Session["DefaultProp"]));
+                        Session["OffsetByProperty"] = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyOffset(Convert.ToInt64(Session["DefaultProp"]));
                     }
                     catch (Exception ex)
                     {

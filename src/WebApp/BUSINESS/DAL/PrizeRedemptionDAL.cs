@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -7,8 +7,8 @@ using System.Linq;
 using System.Transactions;
 using Entity;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 

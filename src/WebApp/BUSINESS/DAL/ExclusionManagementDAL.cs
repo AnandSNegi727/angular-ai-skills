@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -535,8 +535,8 @@ namespace BUSINESS.DAL
                                 PlayerStatusCodeId = DBUtil.Parse<long>(row["PlayerStatusCodeId"], 0),
                                 Property = DBUtil.Parse<string>(row["PropertyName"], string.Empty),
                                 ExclusionPlanName = DBUtil.Parse<string>(row["StatusCode"], string.Empty),
-                                StartDate = row["StartDate"] == DBNull.Value ? string.Empty : DBUtil.Parse<DateTime>(row["StartDate"]).ToString(HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat),
-                                EndDate = row["EndDate"] == DBNull.Value ? string.Empty : DBUtil.Parse<DateTime>(row["EndDate"]).ToString(HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat),
+                                StartDate = row["StartDate"] == DBNull.Value ? string.Empty : DBUtil.Parse<DateTime>(row["StartDate"]).ToString(ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat),
+                                EndDate = row["EndDate"] == DBNull.Value ? string.Empty : DBUtil.Parse<DateTime>(row["EndDate"]).ToString(ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat),
                                 Active = DBUtil.Parse<bool>(row["Active"], false),
                                 IsRemovable = DBUtil.Parse<bool>(row["IsExclusionRemove"], false),
                                 Comment = DBUtil.Parse<string>(row["Comments"], string.Empty),

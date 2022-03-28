@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -17,26 +17,26 @@ using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages.Request;
 using Ati.Buckets.Models.SearchOptions;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Resources;
 using HA.HALo.WebApp.Utils;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using BusinessTransactionType = BUSINESS.ExtendedBucketModels;
 using DAL = BUSINESS.DAL;
 
@@ -535,10 +535,10 @@ namespace HA.HALo.WebApp
             {
                 //BindProperty
                 PropertyManager propertyManager = new PropertyManager();
-                List<Common.Shared.Property> lstProperty = new List<Common.Shared.Property>();
+                List<ATI.Loyalty.Common.Shared.Property> lstProperty = new List<ATI.Loyalty.Common.Shared.Property>();
                 lstProperty = propertyManager.GetAllProperties(true);
                 lstProperty.OrderBy(x => x.PropertyName).ToList();
-                lstProperty.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
+                lstProperty.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
                 ddlProperty.DataSource = lstProperty;
                 ddlProperty.DataTextField = "PropertyName";
                 ddlProperty.DataValueField = "PropertyID";

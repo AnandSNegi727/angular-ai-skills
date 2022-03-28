@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HA.HALo.WebApp.Entity;
 using HA.Flex.Data;

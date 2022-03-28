@@ -1,7 +1,7 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using Entity;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;

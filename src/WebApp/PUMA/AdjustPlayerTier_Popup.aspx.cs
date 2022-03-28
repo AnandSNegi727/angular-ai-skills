@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -6,7 +6,7 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.Entity;
 using System.Text;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Web;
 using System.Globalization;
 using BUSINESS;

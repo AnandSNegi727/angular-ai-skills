@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BUSINESS.Manager;
 using Entity;
 using HA.HALo.WebApp.Entity;

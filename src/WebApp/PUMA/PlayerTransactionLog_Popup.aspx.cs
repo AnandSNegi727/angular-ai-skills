@@ -1,5 +1,5 @@
-﻿using Entity;
-using HA.HALo.Common.Shared;
+using Entity;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
@@ -68,11 +68,11 @@ namespace HA.HALo.WebApp
                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                 if (sp.Transactions[0].From != GlobalConstants.NONE)
                 {
-                    sp.Transactions[0].From = Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].From, decryptionKey);
+                    sp.Transactions[0].From = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].From, decryptionKey);
                 }
                 if (sp.Transactions[0].To != GlobalConstants.NONE)
                 {
-                    sp.Transactions[0].To = Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].To, decryptionKey);
+                    sp.Transactions[0].To = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].To, decryptionKey);
                 }
             }
             ContainerGrid child = new ContainerGrid();

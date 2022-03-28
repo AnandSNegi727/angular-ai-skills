@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -7,11 +7,11 @@ using HA.Flex.Data;
 using HA.HALo.WebApp.Business;
 using System.Data;
 using HA.HALo.WebApp.Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using System.Configuration;
-using HA.Halo.PlayerPin;
+using ATI.Loyalty.PlayerPin;
 using static System.String;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp
 {

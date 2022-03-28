@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -12,22 +12,22 @@ using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.Enums;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using ClosedXML.Excel;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BucketApiEnums;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
@@ -35,8 +35,8 @@ using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
 using Infragistics.Web.UI.GridControls;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
@@ -280,7 +280,7 @@ namespace HA.HALo.WebApp
             set => ViewState["PlayerAwardsStore"] = value;
         }
 
-        private List<HA.HALo.Common.Shared.Property> Properties
+        private List<ATI.Loyalty.Common.Shared.Property> Properties
         {
             get => new PropertyManager().GetAllProperties(true).OrderBy(x => x.PropertyName).ToList();
         }

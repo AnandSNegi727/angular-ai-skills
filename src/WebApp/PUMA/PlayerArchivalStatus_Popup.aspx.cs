@@ -1,8 +1,8 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using BUSINESS.PlayerArchivalStatusModels;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
@@ -14,13 +14,13 @@ using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using HA.HALo.WebApp.BUSINESS;
-using HA.Common.Authentication;
-using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Utilities;
 using BUSINESS.Manager;
 using System.Linq;
 using Entity;
 using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {

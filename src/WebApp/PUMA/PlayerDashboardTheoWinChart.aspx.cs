@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.UltraChart.Resources.Appearance;
 using System;

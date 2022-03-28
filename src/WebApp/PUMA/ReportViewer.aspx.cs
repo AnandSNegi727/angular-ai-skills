@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -9,7 +9,7 @@ using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Business;
 using System.Data;
 using System.Net;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using Infragistics.Documents.Reports.PDF;
 
 namespace HA.HALo.WebApp
@@ -469,13 +469,13 @@ namespace HA.HALo.WebApp
                 }
                 if (FromDate != string.Empty && rptParameterInfo["TransactionFrom"] != null)
                 {
-                    Common.Shared.LoggingManager.WriteError("TransactionFrom:" + FromDate);
+                    ATI.Loyalty.Common.Shared.LoggingManager.WriteError("TransactionFrom:" + FromDate);
                     parameters[i] = new ReportParameter("TransactionFrom", FromDate, true);
                     i += 1;
                 }
                 if (ToDate != string.Empty && rptParameterInfo["TransactionTo"] != null)
                 {
-                    Common.Shared.LoggingManager.WriteError("TransactionTo:" + ToDate);
+                    ATI.Loyalty.Common.Shared.LoggingManager.WriteError("TransactionTo:" + ToDate);
                     parameters[i] = new ReportParameter("TransactionTo", ToDate, true);
                     i += 1;
                 }
@@ -763,7 +763,7 @@ namespace HA.HALo.WebApp
                     {
                         if (parameter != null)
                         {
-                            Common.Shared.LoggingManager.WriteInfo("ParametersToReportViewer:" + parameter.Name + "=" + parameter.Values[0]);
+                            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("ParametersToReportViewer:" + parameter.Name + "=" + parameter.Values[0]);
                         }
                     }
                     

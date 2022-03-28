@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Web.UI.WebControls;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.Data;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;

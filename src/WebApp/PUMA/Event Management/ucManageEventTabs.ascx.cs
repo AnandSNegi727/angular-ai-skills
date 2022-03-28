@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Entity;
 using System;
 using System.Web.UI.WebControls;
 

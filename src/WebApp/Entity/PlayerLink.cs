@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 namespace HA.HALo.WebApp.Entity
 {
     [Serializable]

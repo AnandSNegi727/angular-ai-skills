@@ -1,4 +1,4 @@
-﻿using BUSINESS.Utitlity;
+using BUSINESS.Utitlity;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

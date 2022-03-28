@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Entity;
 using System.Collections.Generic;
 

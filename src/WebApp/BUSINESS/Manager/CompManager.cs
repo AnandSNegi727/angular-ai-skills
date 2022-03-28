@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +8,7 @@ using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.BUSINESS;
 using BUSINESS.Utitlity;
 using BUSINESS.Interface;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 namespace HA.HALo.WebApp.Business
 {
     public class CompManager

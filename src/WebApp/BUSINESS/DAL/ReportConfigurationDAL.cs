@@ -1,6 +1,6 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

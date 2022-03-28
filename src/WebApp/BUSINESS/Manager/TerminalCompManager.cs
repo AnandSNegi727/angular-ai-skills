@@ -1,4 +1,4 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using Entity;
 using HA.Flex.DAL;
 using System;

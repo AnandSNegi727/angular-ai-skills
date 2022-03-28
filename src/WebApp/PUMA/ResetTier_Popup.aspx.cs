@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using System.Collections.Generic;
 
 namespace HA.HALo.WebApp

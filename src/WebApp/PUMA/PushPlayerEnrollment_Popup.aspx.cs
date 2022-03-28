@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -11,7 +11,7 @@ using HA.HALo.WebApp.BUSINESS;
 using System.Text;
 using System.Threading;
 using BUSINESS.SyncPlayer;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.CommonBase;
 using System.Globalization;
 using Ati.Buckets.Models.TVParameters;

@@ -1,13 +1,13 @@
-﻿using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
 using HA.Flex.DAL.Utilities;
 using HA.Flex.Data;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.Entity;
@@ -15,8 +15,8 @@ using HA.HALo.WebApp.Player_Enrollment;
 using HA.HALo.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -31,10 +31,9 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data.SqlTypes;
 using System.Web;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
-using extensionInvoke = HA.HALo.Common.Shared.Utilities.ExtensionInvoke;
-using HA.HALo.Common.Shared.Entity;
-using dBUtil = HA.HALo.Common.Shared.Utilities.DBUtil;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
+using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 
 namespace HA.HALo.WebApp
 {
@@ -3408,8 +3407,8 @@ namespace HA.HALo.WebApp
                 #region GET ActiveDirectoryGroups
 
                 domainName = objUserSessionInfo.ADGroupName;
-                HA.Common.Authentication.ADConfigSettingsInfo objConfigDetails = objLoginManager.getADSettingsDetails(domainName);
-                List<HA.Common.Authentication.ActiveDirectoryGroupInfo> lstActiveDirGrpInfo;
+                ATI.Loyalty.Common.Authentication.ADConfigSettingsInfo objConfigDetails = objLoginManager.getADSettingsDetails(domainName);
+                List<ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo> lstActiveDirGrpInfo;
                 lstActiveDirGrpInfo = objLoginManager.getADUserGroup(objConfigDetails, objUserSessionInfo.Userid, TxtAuthorisationPwd.Text.Trim());
                 #endregion
                 if (lstActiveDirGrpInfo != null && lstActiveDirGrpInfo.Count > 0)

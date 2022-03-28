@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -7,13 +7,13 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Enums;
 using HA.HALo.WebApp.UserControls;
-using dBUtil = HA.HALo.Common.Shared.Utilities.DBUtil;
+using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 
 namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 {

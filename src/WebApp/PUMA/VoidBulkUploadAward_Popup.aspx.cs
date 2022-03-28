@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.Transactions;
+using Ati.Buckets.Models.BO.Transactions;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using System;

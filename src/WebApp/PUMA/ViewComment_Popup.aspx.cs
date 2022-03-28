@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -11,7 +11,7 @@ using System.Drawing;
 using System.Data;
 using HA.HALo.WebApp.Utitlity;
 using HA.HALo.WebApp.Business;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Entity;
 using BUSINESS;
 

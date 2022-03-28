@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -9,7 +9,7 @@ using System.Web.UI.WebControls;
 using BUSINESS;
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.Lounge.Common;

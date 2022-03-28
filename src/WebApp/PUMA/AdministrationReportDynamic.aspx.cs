@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -14,9 +14,9 @@ using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.ReportFilterHelper;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
@@ -279,7 +279,7 @@ namespace HA.HALo.WebApp
         {
             long propID = Convert.ToInt64(Session["DefaultProp"]);
 
-            string timeZone = TimeZoneHelper.GetTimeZoneAbbreviationByPropertyId(propID);
+            string timeZone = ATI.Loyalty.Common.Data.Helper.TimeZoneHelper.GetTimeZoneAbbreviationByPropertyId(propID);
             string WebAppVersion = ConfigurationManager.AppSettings[APP_VERSION];
             string culture = CultureInfo.CurrentCulture.Name;
             LoggingManager.WriteInfo("CultureBrowser:" + culture);

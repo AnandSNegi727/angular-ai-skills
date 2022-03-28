@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using BUSINESS.Interfaces;
@@ -8,8 +8,8 @@ using Entity;
 using HA.HALo.WebApp.Entity;
 using BUSINESS;
 using System.Data;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace WebApp.UnitTest.Manager
 {

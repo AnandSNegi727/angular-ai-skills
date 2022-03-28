@@ -1,6 +1,6 @@
-﻿using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using BUSINESS.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

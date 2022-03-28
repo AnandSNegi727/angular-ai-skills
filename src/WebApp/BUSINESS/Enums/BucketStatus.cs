@@ -1,4 +1,4 @@
-﻿namespace BUSINESS.Enums
+namespace BUSINESS.Enums
 {
 	public enum BucketStatus
 	{

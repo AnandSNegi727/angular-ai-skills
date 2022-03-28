@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Web.UI;
 using BUSINESS;
@@ -7,7 +7,7 @@ using Infragistics.Web.UI.GridControls;
 using HA.HALo.WebApp.Entity;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.Data;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.BUSINESS;

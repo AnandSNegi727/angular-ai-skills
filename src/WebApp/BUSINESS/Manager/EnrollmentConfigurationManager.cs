@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +6,7 @@ using System.Data;
 using BUSINESS.DAL;
 using HA.HALo.WebApp.Entity;
 using Entity;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.DAL.Interface;
 
 namespace BUSINESS.Manager

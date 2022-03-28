@@ -1,6 +1,6 @@
-﻿using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using HA.Flex.DAL;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;

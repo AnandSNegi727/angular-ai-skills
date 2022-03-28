@@ -1,7 +1,7 @@
-﻿using System.Data;
+using System.Data;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Data;
 
 namespace HA.HALo.WebApp.Business
 {

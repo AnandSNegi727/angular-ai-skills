@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -15,18 +15,18 @@ using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Transactions;
 using Ati.Buckets.Models.Enums;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.Data;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
@@ -34,13 +34,13 @@ using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using static System.Reflection.MethodBase;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
 using static HA.HALo.WebApp.Resources.Resource;
 using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
-using OutletStatusEnum = HA.HALo.Common.Shared.BucketApiEnums.OutletStatus;
+using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
 namespace HA.HALo.WebApp
 {
@@ -865,7 +865,7 @@ namespace HA.HALo.WebApp
                 _timeZoneWrapper = new TimeZoneWrapper();
                 long.TryParse(ddlProperty.SelectedValue, out long propertyId);
 
-                var currDefaultPropertyTime = HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+                var currDefaultPropertyTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
                 var gamingDate = _timeZoneWrapper.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
                 var adgroupCompLimitDetails = (new OutletDAL()).GetPlayerCompLimits(PlayerId, adGroupIds, bucketViewId, gamingDate, SessionUserId);
 
@@ -1437,7 +1437,7 @@ namespace HA.HALo.WebApp
                 var bucketEndDates = new List<DateTime>();
 
                 long.TryParse(ddlProperty.SelectedValue, out long propertyId);
-                var currDefaultPropertyTime = HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
+                var currDefaultPropertyTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
                 compIssuedDate = Convert.ToDateTime($"{txtIssuedDate.Text} {currDefaultPropertyTime.ToString("hh:mm:ss tt")}");
 
                 if (_bucketViewCollection != null && _bucketInfoCollection != null)

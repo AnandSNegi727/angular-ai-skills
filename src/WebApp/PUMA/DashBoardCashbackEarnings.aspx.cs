@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,10 +8,10 @@ using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.Business;
 using System.Data;
 using System.Configuration;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Resources;
 
 namespace HA.HALo.WebApp

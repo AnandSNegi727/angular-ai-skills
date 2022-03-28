@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.MessageControls;
+using HA.HALo.WebApp.MessageControls;
 using System.Data;
 using System.Linq;
 using System.Web.UI;

@@ -1,7 +1,7 @@
-﻿using BUSINESS.DAL;
+using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using System;
 using System.Collections.Generic;

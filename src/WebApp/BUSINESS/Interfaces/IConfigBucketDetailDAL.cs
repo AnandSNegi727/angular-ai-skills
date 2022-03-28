@@ -1,4 +1,4 @@
-﻿using HA.Lounge.Data;
+using HA.Lounge.Data;
 using System.Collections.Generic;
 using System.Data;
 

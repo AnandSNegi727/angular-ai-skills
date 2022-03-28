@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -11,12 +11,12 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.Messages.Request.Transactions;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
@@ -1004,7 +1004,7 @@ namespace HA.HALo.WebApp
             {
                 TimeZoneWrapper timeZoneWrapper = new TimeZoneWrapper();
                 string timeZone = timeZoneWrapper.GetTimeZoneInfo(Convert.ToInt64(ddlProperty.SelectedValue));
-                dtOffset = Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(timeZone, expirationDate.Value);
+                dtOffset = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(timeZone, expirationDate.Value);
             }
 
             return dtOffset;

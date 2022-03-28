@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -8,9 +8,9 @@ using System.Reflection;
 using System.Transactions;
 using Entity;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -163,7 +163,7 @@ namespace HA.HALo.WebApp.Business
                     SqlCommand sqlComm = new SqlCommand("usp_UCXAdGroupCompLimitsXref_sel", objSqlCon);
                     sqlComm.Parameters.Add(new SqlParameter() { ParameterName = "@PlayerID", Direction = ParameterDirection.Input, DbType = DbType.Int64, Value = playerId });
                     List<ADGroupID_TVP> adGroupItems = this.GetADGroupTVP(adGroupIDs);
-                    OasisLoyaltyTableValueParameter<ADGroupID_TVP> tvp = new OasisLoyaltyTableValueParameter<ADGroupID_TVP>(HA.HALo.Common.Shared.GlobalConstants.ADGroupIDs_TVP);
+                    OasisLoyaltyTableValueParameter<ADGroupID_TVP> tvp = new OasisLoyaltyTableValueParameter<ADGroupID_TVP>(ATI.Loyalty.Common.Shared.GlobalConstants.ADGroupIDs_TVP);
                     tvp.AddRange(adGroupItems);
                     sqlComm.Parameters.Add(tvp.PopulateInputParameter<ADGroupID_TVP>("@tADGroupID", adGroupItems));
                     sqlComm.Parameters.Add(new SqlParameter() { ParameterName = "@BucketViewID", Direction = ParameterDirection.Input, DbType = DbType.Int32, Value = bucketViewId });

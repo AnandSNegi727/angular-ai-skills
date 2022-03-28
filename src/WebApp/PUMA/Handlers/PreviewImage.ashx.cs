@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web;
 using System.Web.SessionState;
 using HA.HALo.WebApp.Business;

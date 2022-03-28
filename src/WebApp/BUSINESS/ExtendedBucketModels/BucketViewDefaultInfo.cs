@@ -1,5 +1,5 @@
-﻿using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

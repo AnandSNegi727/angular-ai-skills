@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Data;
-using ATI.Oasis.Loyalty.Common.Data;
-using ATI.Oasis.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Business
 {

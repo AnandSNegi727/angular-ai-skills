@@ -1,7 +1,7 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
-using HA.Common.Authentication;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
+using Ati.Buckets.Models.BO.BucketStore;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonHelper;

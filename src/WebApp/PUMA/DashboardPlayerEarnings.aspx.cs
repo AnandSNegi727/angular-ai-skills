@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -19,9 +19,9 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity.Enums;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
@@ -880,10 +880,10 @@ namespace HA.HALo.WebApp
             {
                 //BindProperty
                 PropertyManager propertyManager = new PropertyManager();
-                List<Common.Shared.Property> lstProperty = new List<Common.Shared.Property>();
+                List<ATI.Loyalty.Common.Shared.Property> lstProperty = new List<ATI.Loyalty.Common.Shared.Property>();
                 lstProperty = propertyManager.GetAllProperties(true);
                 lstProperty.OrderBy(x => x.PropertyName).ToList();
-                lstProperty.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
+                lstProperty.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
                 ddlProperty.DataSource = lstProperty;
                 ddlProperty.DataTextField = "PropertyName";
                 ddlProperty.DataValueField = "PropertyID";

@@ -1,4 +1,4 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using HA.HALo.WebApp.BUSINESS;
 using System;
 using System.Collections.Generic;

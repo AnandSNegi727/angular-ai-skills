@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -7,8 +7,8 @@ using Entity;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL
 {

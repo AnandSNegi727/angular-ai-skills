@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Data;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.Entity;

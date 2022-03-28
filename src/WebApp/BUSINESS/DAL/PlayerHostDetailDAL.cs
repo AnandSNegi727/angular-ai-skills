@@ -1,4 +1,4 @@
-﻿#region Namespaces
+#region Namespaces
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,11 +7,11 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web.Configuration;
 using Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using HA.Flex.DAL;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 #endregion Namespaces
 namespace BUSINESS.DAL

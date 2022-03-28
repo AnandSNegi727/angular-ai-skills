@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -12,7 +12,7 @@ using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Business;
 using HA.Lounge.DAL;
 using HA.Lounge.Common.Sql;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Reflection;
 using HA.HALo.WebApp.CommonBase;
 

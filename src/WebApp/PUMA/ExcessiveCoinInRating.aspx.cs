@@ -1,15 +1,15 @@
-﻿using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.Entity;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -246,10 +246,10 @@ namespace HA.HALo.WebApp
         {
             //BindProperty     
             PropertyManager propertyManager = new PropertyManager();
-            List<Common.Shared.Property> lstPropertyCollection = new List<Common.Shared.Property>();
+            List<ATI.Loyalty.Common.Shared.Property> lstPropertyCollection = new List<ATI.Loyalty.Common.Shared.Property>();
             lstPropertyCollection = propertyManager.GetAllProperties(true);
             lstPropertyCollection.OrderBy(x => x.PropertyName).ToList();
-            lstPropertyCollection.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "All" });
+            lstPropertyCollection.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "All" });
             ddlProperty.DataSource = lstPropertyCollection;
             ddlProperty.DataTextField = "PropertyName";
             ddlProperty.DataValueField = "PropertyID";

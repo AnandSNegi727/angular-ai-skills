@@ -1,5 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using HA.HALo.Common.Utiliy.Data;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using ATI.Loyalty.Common.Utiliy.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;

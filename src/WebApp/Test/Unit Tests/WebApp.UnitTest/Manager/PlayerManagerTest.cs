@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,10 +8,10 @@ using Moq;
 using BUSINESS.Interfaces;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using System.Runtime.Serialization;
 using System.Data.SqlClient;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Common.Data;
 using System.Data;
 
 namespace WebApp.UnitTest.Manager

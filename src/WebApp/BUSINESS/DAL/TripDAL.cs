@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,14 +9,14 @@ using System.Data;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Utitlity;
 using BUSINESS.Interfaces;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
 using ConnectionString = BUSINESS.Config.ConnectionString;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared.Helpers;
 using BUSINESS.ExtendedBucketModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
-using HA.HALo.Common.Data.TVPs;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -100,7 +100,7 @@ namespace HA.HALo.WebApp.Business
                         if (!profitabilityBucketViewIds.IsNullOrEmpty())
                         {
                             var itemsToPass = profitabilityBucketViewIds.Select(b => new BucketViewIdDetail() { BucketViewId = b });
-                            TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(HA.HALo.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                            TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                             dataPointStatusTvp.AddRange(itemsToPass);
                             command.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@LoggedInUserActiveBucketViews", itemsToPass));
                         }

@@ -1,6 +1,6 @@
-﻿using BUSINESS.ReportFilterHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using BUSINESS.ReportFilterHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;

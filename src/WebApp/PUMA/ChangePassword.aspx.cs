@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.IO;
 using System.Linq;
-using HA.Common.Authentication;
-using HA.HALo.Common.Data.Helper;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Data.Helper;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Resources;

@@ -1,7 +1,7 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;

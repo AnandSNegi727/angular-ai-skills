@@ -1,4 +1,4 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -6,7 +6,7 @@ using Moq;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 
 namespace WebApp.UnitTest.Manager
 {

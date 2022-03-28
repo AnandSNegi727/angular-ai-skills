@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +10,7 @@ using HA.Flex.DAL;
 using HA.Flex.DAL.Utilities;
 
 using HA.Flex.Data.Config;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.Flex.DAL
 {

@@ -1,11 +1,11 @@
-﻿using BUSINESS;
+using BUSINESS;
 using BUSINESS.Interfaces;
 using BUSINESS.SpyderService;
 using Entity;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;

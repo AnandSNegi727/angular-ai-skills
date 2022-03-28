@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -13,9 +13,9 @@ using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
 using BUSINESS.Utitlity;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonHelper;
@@ -1246,7 +1246,7 @@ namespace HA.HALo.WebApp
         {
             long propID = Convert.ToInt64(Session["DefaultProp"]);
 
-            string timeZone = TimeZoneHelper.GetTimeZoneByPropertyId(propID);
+            string timeZone = ATI.Loyalty.Common.Data.Helper.TimeZoneHelper.GetTimeZoneByPropertyId(propID);
 
             timeZone = GetShortTimeZoneFormat(timeZone);
 

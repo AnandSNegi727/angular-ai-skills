@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -6,9 +6,9 @@ using System.Data.Common;
 using System.Data.SqlClient;
 using System.Transactions;
 using BUSINESS.Interfaces;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 using HA.Flex.DAL;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;

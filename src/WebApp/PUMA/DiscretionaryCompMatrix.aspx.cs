@@ -1,4 +1,4 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using HA.Flex.DAL;
 using HA.Flex.Data;
 using HA.HALo.WebApp.Business;

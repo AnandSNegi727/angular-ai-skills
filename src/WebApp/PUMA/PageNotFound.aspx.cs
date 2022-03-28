@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;

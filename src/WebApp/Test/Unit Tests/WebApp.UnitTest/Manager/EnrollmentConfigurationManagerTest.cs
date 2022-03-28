@@ -1,9 +1,9 @@
-﻿using BUSINESS.DAL.Interface;
+using BUSINESS.DAL.Interface;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared.Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

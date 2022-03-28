@@ -1,17 +1,17 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Text.RegularExpressions;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Manager;
 using Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Utitlity;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Infragistics.Web.UI.ListControls;
 
 namespace HA.HALo.WebApp

@@ -1,6 +1,6 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using BUSINESS.Manager;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Common.Data;
 using HA.HALo.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;

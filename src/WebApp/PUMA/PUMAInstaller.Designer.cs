@@ -1,4 +1,4 @@
-﻿namespace HA.HALo.WebApp
+namespace HA.HALo.WebApp
 {
     partial class PUMAInstaller
     {

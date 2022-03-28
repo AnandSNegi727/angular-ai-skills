@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
@@ -6,8 +6,8 @@ using Infragistics.Web.UI.GridControls;
 using System.Text.RegularExpressions;
 using HA.HALo.WebApp.App_Constants;
 using System.Configuration;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utility.Utilities;
 
 namespace HA.HALo.WebApp
 {

@@ -1,4 +1,4 @@
-﻿using HA.Flex.DAL;
+using HA.Flex.DAL;
 using HA.Flex.DAL.Interfaces;
 using HA.Flex.Data;
 using HA.HALo.WebApp.Entity;

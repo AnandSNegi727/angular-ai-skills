@@ -1,4 +1,4 @@
-﻿using BUSINESS.Interfaces;
+using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;

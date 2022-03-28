@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using BUSINESS.DAL;
 using Entity;
 using BUSINESS.Interfaces;

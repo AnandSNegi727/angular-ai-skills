@@ -1,9 +1,9 @@
-﻿using System.Data;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Web.UI;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.MessageControls;
 

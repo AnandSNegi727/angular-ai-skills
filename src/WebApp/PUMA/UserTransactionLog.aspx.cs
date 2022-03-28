@@ -1,7 +1,7 @@
-﻿using BUSINESS.Manager;
+using BUSINESS.Manager;
 using Entity;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
@@ -138,10 +138,10 @@ namespace HA.HALo.WebApp
         {
             //BindProperty
             PropertyManager propertyManager = new PropertyManager();
-            List<Common.Shared.Property> lstProperty = new List<Common.Shared.Property>();
+            List<ATI.Loyalty.Common.Shared.Property> lstProperty = new List<ATI.Loyalty.Common.Shared.Property>();
             lstProperty = propertyManager.GetAllProperties(true);
             lstProperty.OrderBy(x => x.PropertyName).ToList();
-            lstProperty.Insert(0, new Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
+            lstProperty.Insert(0, new ATI.Loyalty.Common.Shared.Property { PropertyID = -1, PropertyName = "--Select Property--" });
             ddlPropCode.DataSource = lstProperty;
             ddlPropCode.DataTextField = "PropertyName";
             ddlPropCode.DataValueField = "PropertyID";
@@ -238,11 +238,11 @@ namespace HA.HALo.WebApp
                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                 if (sp.Transactions[0].From != GlobalConstants.NONE)
                 {
-                    sp.Transactions[0].From = Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].From, decryptionKey);
+                    sp.Transactions[0].From = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].From, decryptionKey);
                 }
                 if (sp.Transactions[0].To != GlobalConstants.NONE)
                 {
-                    sp.Transactions[0].To = Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].To, decryptionKey);
+                    sp.Transactions[0].To = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.DecryptIdentificationNumber(sp.Transactions[0].To, decryptionKey);
                 }
             }
 

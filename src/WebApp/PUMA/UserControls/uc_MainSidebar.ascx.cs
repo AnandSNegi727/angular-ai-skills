@@ -1,27 +1,27 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
-using HA.Halo.PlayerPin;
+using ATI.Loyalty.PlayerPin;
 using System.Data;
 using System.Text;
 using System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Manager.Class;
 using Entity;
 using BUSINESS.Manager;
 using System.Reflection;
 using System.IO;
 using HA.HALo.WebApp.App_Constants;
 using System.Text.RegularExpressions;
-using HA.HALo.Common.Data.Helper;
+using ATI.Loyalty.Common.Data.Helper;
 
 namespace HA.HALo.WebApp.UserControls
 {
@@ -909,7 +909,7 @@ namespace HA.HALo.WebApp.UserControls
             List<MenuDetailsInfo> lstMenuDetailsInfo;
             if (Session[MENU_DETAILS] == null)
             {
-                lstMenuDetailsInfo = (new MenuManager()).getAccessMenu(adGroupList, Convert.ToBoolean(Session[Common.Shared.GlobalConstants.IsRestrictedPermission]));
+                lstMenuDetailsInfo = (new MenuManager()).getAccessMenu(adGroupList, Convert.ToBoolean(Session[ATI.Loyalty.Common.Shared.GlobalConstants.IsRestrictedPermission]));
                 RemoveExtraMenuLink(lstMenuDetailsInfo);
                 Session[MENU_DETAILS] = lstMenuDetailsInfo;
             }
@@ -1151,7 +1151,7 @@ namespace HA.HALo.WebApp.UserControls
             bool result = false;
             if (base.Session[DEFAULT_PROP] != null)
             {
-                DateTime propertyTime = HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, _propertyId);
+                DateTime propertyTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, _propertyId);
                 List<PlayerExclusionFlagStatus> exclusionFlagStatus = _manager.GetPatronExclusionsPlanStatus(PlayerId, propertyTime);
                 if (exclusionFlagStatus != null && exclusionFlagStatus.Any())
                 {
