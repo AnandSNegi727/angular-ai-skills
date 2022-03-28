@@ -1,0 +1,1219 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using HA.Lounge.Common.Interfaces;
+using HA.Lounge.Data;
+using System.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using HA.Flex.DAL;
+using HA.Flex.DAL.Utilities;
+using HA.HALo.Common.Shared;
+using System.Data.SqlClient;
+
+namespace HA.Lounge.DAL
+{
+    public class LoungeDAL
+    {
+        private IDbConnect _conn;
+        public LoungeDAL(IDbConnectFactory conn)
+        {
+            _conn = conn.Create();
+        }
+
+        #region Location & Lounge
+        public List<LocationObject> GetLocationList(string ADGroupNames)
+        {
+            List<LocationObject> list = new List<LocationObject>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("USP_UC_X_ADGroupPropXref_Get");
+                cmd.Parameters.Add(_conn.NewParameter("ADGroupIds", DbType.String, null));
+                cmd.Parameters.Add(_conn.NewParameter("ADGroupNames", DbType.String, ADGroupNames));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LocationObject();
+                        data.PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID"));
+                        //data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.DefaultFlag = reader.GetBoolean(reader.GetOrdinal("DefaultFlag"));
+                        data.PropertyName = reader.GetString(reader.GetOrdinal("PropertyName"));
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public List<LoungeObject> GetLoungeList(long? Id, long? PropertyID)
+        {
+            List<LoungeObject> list = new List<LoungeObject>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_Lounge_Get");
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, Id));
+                cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, PropertyID));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LoungeObject();
+                        data.ID = SafeDataUtil.SafeLong(reader["ID"]);
+                        data.Name = SafeDataUtil.SafeString(reader["Name"]);
+                        data.Description = SafeDataUtil.SafeString(reader["Description"]);
+                        data.NonGamingCompPrice = SafeDataUtil.SafeDecimal(reader["NonGamingCompPrice"]);
+                        data.RevenueCenter = SafeDataUtil.SafeString(reader["RevenueCenter"]);
+                        data.OutletID = SafeDataUtil.SafeLong(reader["OutletID"]);
+                        data.AccessType = SafeDataUtil.SafeString(reader["AccessType"]);
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public List<Outlet> GetOutletListActive(long? ID, long? PropertyID)
+        {
+            List<Outlet> list = new List<Outlet>();
+
+            list = GetOutletList(ID, PropertyID, true);
+
+            return list;
+        }
+        public List<Outlet> GetOutletList(long? ID, long? PropertyID, bool Active)
+        {
+            List<Outlet> list = new List<Outlet>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("dbo.usp_UC_X_Outlet_GetAll");
+                cmd.Parameters.Add(_conn.NewParameter("OutletID", DbType.Int64, ID));
+                cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, PropertyID));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, Active));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new Outlet();
+                        data.OutletID = SafeDataUtil.SafeLong(reader["OutletID"]);
+                        data.OutletName = SafeDataUtil.SafeString(reader["OutletName"]);
+                        data.Active = SafeDataUtil.SafeBool(reader["Active"]);
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+
+        }
+        public bool InsUpdDelLounge(LoungeObject one)
+        {
+
+            int rows = -1;
+            var data = new ScheduleObject();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return false;
+
+            try
+            {
+                IDbCommand cmd;
+                if (one.ID == 0)
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_Lounge_Insert");
+                    cmd.Parameters.Add(_conn.NewParameter("CreatedBy", DbType.String, one.UpdatedBy));
+                }
+                else
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_Lounge_Update");
+                    cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.ID));
+                    cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+                }
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
+                if (one.Active)
+                {
+                    if (one.Name!=null) cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
+                    if (one.Description!=null) cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
+                    cmd.Parameters.Add(_conn.NewParameter("NonGamingCompPrice", DbType.Double, one.NonGamingCompPrice));
+                    if (one.RevenueCenter!=null) cmd.Parameters.Add(_conn.NewParameter("RevenueCenter", DbType.String, one.RevenueCenter));
+                    if (one.PropertyID!=0) cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, one.PropertyID));
+                    if (one.OutletID!=0) cmd.Parameters.Add(_conn.NewParameter("OutletID", DbType.Int64, one.OutletID));
+                    if (one.AccessType!=null) cmd.Parameters.Add(_conn.NewParameter("AccessType", DbType.String, one.AccessType));
+
+                }
+
+                rows = cmd.ExecuteNonQuery();
+
+            }
+            catch (Exception)
+            {
+            }
+
+            return rows > 0;
+        }
+        #endregion
+
+        #region Schedule & Override Schedule
+        public List<ScheduleObject> GetLoungeSchedule(long? ScheduleID, long? LoungeId)
+        {
+            List<ScheduleObject> list = new List<ScheduleObject>();
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeSchedule_Get");
+                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, ScheduleID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new ScheduleObject();
+                        data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
+                        data.Description = reader.GetString(reader.GetOrdinal("Description"));
+                        data.PeakPrice = reader.GetDecimal(reader.GetOrdinal("PeakPrice"));
+                        data.OffPeakPrice = reader.GetDecimal(reader.GetOrdinal("OffPeakPrice"));
+                        data.Monday = reader.GetBoolean(reader.GetOrdinal("Monday"));
+                        data.Tuesday = reader.GetBoolean(reader.GetOrdinal("Tuesday"));
+                        data.Wednesday = reader.GetBoolean(reader.GetOrdinal("Wednesday"));
+                        data.Thursday = reader.GetBoolean(reader.GetOrdinal("Thursday"));
+                        data.Friday = reader.GetBoolean(reader.GetOrdinal("Friday"));
+                        data.Saturday = reader.GetBoolean(reader.GetOrdinal("Saturday"));
+                        data.Sunday = reader.GetBoolean(reader.GetOrdinal("Sunday"));
+                        if (!reader.IsDBNull(reader.GetOrdinal("BucketViewID")))
+                            data.BucketViewID = reader.GetInt16(reader.GetOrdinal("BucketViewID"));
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public List<OverrideScheduleObject> GetLoungeOverrideSchedule(long? OverrideScheduleID, long? LoungeId)
+        {
+            List<OverrideScheduleObject> list = new List<OverrideScheduleObject>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Get");
+                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, OverrideScheduleID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+
+                using(var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new OverrideScheduleObject();
+                        data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
+                        data.Description = reader.GetString(reader.GetOrdinal("Description"));
+                        data.Price = reader.GetDecimal(reader.GetOrdinal("Price"));
+                        data.StartTime = reader.GetDateTime(reader.GetOrdinal("StartTime"));
+                        data.EndTime = reader.GetDateTime(reader.GetOrdinal("EndTime"));
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public ScheduleObject InsUpdLoungeSchedule(ScheduleObject one)
+        {
+            long Id = 0;
+            string spName = string.Empty;
+            var data = new ScheduleObject();
+            try
+            {             
+                var  db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);                
+               
+                if (one.ScheduleID == 0)               
+                    spName = "LNG.usp_UC_X_LoungeSchedule_Insert";                
+                else
+                    spName = "LNG.usp_UC_X_LoungeSchedule_Update";                
+
+                using (SqlConnection con = new SqlConnection(db.ConnectionString))
+                {
+                    SqlTransaction transaction;
+                    if (con.State == ConnectionState.Closed)
+                    {
+                        con.Open();
+                    }
+                    transaction = con.BeginTransaction();
+                    using (SqlCommand cmd = new SqlCommand(spName, con, transaction))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        if (one.ScheduleID == 0)
+                        {
+                            SqlParameter ID = new SqlParameter("@ID", SqlDbType.BigInt)
+                            {
+                                Direction = ParameterDirection.Output
+                            };
+                            cmd.Parameters.Add(ID);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@ID", one.ScheduleID);                          
+                        }
+                        cmd.Parameters.AddWithValue("@LoungeID",one.LoungeID);
+                        cmd.Parameters.AddWithValue("@Name", one.Name);
+                        cmd.Parameters.AddWithValue("@Description", one.Description);
+                        cmd.Parameters.AddWithValue("@OffPeakPrice", one.OffPeakPrice);
+                        cmd.Parameters.AddWithValue("@PeakPrice", one.PeakPrice);
+                        cmd.Parameters.AddWithValue("@Monday", one.Monday);
+                        cmd.Parameters.AddWithValue("@Tuesday", one.Tuesday);
+                        cmd.Parameters.AddWithValue("@Wednesday", one.Wednesday);
+                        cmd.Parameters.AddWithValue("@Thursday", one.Thursday);
+                        cmd.Parameters.AddWithValue("@Friday", one.Friday);
+                        cmd.Parameters.AddWithValue("@Saturday", one.Saturday);
+                        cmd.Parameters.AddWithValue("@Sunday", one.Sunday);
+                        cmd.Parameters.AddWithValue("@Active", one.Active);
+                        cmd.Parameters.AddWithValue("@UpdatedBy", one.UpdatedBy);
+                        cmd.Parameters.AddWithValue("@BucketViewID", one.BucketViewID);
+                        cmd.ExecuteNonQuery();
+                        transaction.Commit();
+                        Id = Convert.ToInt64(cmd.Parameters["@ID"].Value);
+                    }
+                }
+
+                using (SqlConnection con = new SqlConnection(db.ConnectionString))
+                {
+                    SqlTransaction transaction;
+                    if (con.State == ConnectionState.Closed)
+                    {
+                        con.Open();
+                    }
+                    transaction = con.BeginTransaction();
+                    using (SqlCommand cmd = new SqlCommand("LNG.usp_UC_X_LoungeSchedule_Get", con, transaction))
+                    {
+                        if (one.ScheduleID == 0)
+                        {                           
+                            cmd.Parameters.AddWithValue("@ID", Id);
+                            cmd.Parameters.AddWithValue("@LoungeID", DBNull.Value);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@ID", one.ScheduleID);
+                            cmd.Parameters.AddWithValue("@LoungeID", DBNull.Value);
+                        }
+
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                data.ScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
+                                data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                                data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                                data.Name = reader.GetString(reader.GetOrdinal("Name"));
+                                data.Description = reader.GetString(reader.GetOrdinal("Description"));
+                                data.PeakPrice = reader.GetDecimal(reader.GetOrdinal("PeakPrice"));
+                                data.OffPeakPrice = reader.GetDecimal(reader.GetOrdinal("OffPeakPrice"));
+                                data.Monday = reader.GetBoolean(reader.GetOrdinal("Monday"));
+                                data.Tuesday = reader.GetBoolean(reader.GetOrdinal("Tuesday"));
+                                data.Wednesday = reader.GetBoolean(reader.GetOrdinal("Wednesday"));
+                                data.Thursday = reader.GetBoolean(reader.GetOrdinal("Thursday"));
+                                data.Friday = reader.GetBoolean(reader.GetOrdinal("Friday"));
+                                data.Saturday = reader.GetBoolean(reader.GetOrdinal("Saturday"));
+                                data.Sunday = reader.GetBoolean(reader.GetOrdinal("Sunday"));
+                            }
+                            reader.Close();
+                        }                       
+                    }
+                    transaction.Commit();
+                }               
+            }
+            catch (Exception)
+            {
+            }
+            return data;
+        }
+        public OverrideScheduleObject InsUpdLoungeOverrideSchedule(OverrideScheduleObject one)
+        {
+
+            var data = new OverrideScheduleObject();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd;
+                if (one.OverrideScheduleID == 0)
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Insert");
+                }
+                else
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Update");
+                    cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.OverrideScheduleID));
+                }
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
+                cmd.Parameters.Add(_conn.NewParameter("Price", DbType.Decimal, one.Price));
+                cmd.Parameters.Add(_conn.NewParameter("@StartTime", DbType.DateTime, one.StartTime));
+                cmd.Parameters.Add(_conn.NewParameter("@EndTime", DbType.DateTime, one.EndTime));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        data.OverrideScheduleID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.Name = reader.GetString(reader.GetOrdinal("Name"));
+                        data.Description = reader.GetString(reader.GetOrdinal("Description"));
+                        data.Price = reader.GetDecimal(reader.GetOrdinal("Price"));
+                        data.StartTime = reader.GetDateTime(reader.GetOrdinal("StartTime"));
+                        data.EndTime = reader.GetDateTime(reader.GetOrdinal("EndTime"));
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return data;
+        }
+        public bool DelLoungeOverrideSchedule(OverrideScheduleObject one)
+        {
+            int rows = -1;
+            if (!_conn.IsConnected && !_conn.Connect())
+                return false;
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideSchedule_Delete");
+                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.OverrideScheduleID));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+            }
+            return rows > 0;
+        }
+        #endregion
+
+        #region Rule & Override Rule
+        public long InsUpdLoungeTierRule(UC_X_LoungeTierRule one)
+        {
+
+            long rt = 0;
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return rt;
+
+            try
+            {
+                IDbCommand cmd;
+                if (one.ID == 0)
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeTierRule_Insert");
+                }
+                else
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeTierRule_Update");
+                    cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
+                }
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
+                cmd.Parameters.Add(_conn.NewParameter("EarnedPoints", DbType.Decimal, one.EarnedPoints));
+                cmd.Parameters.Add(_conn.NewParameter("EarnedTripsCount", DbType.Int32, one.EarnedTripsCount));
+                cmd.Parameters.Add(_conn.NewParameter("LostAmount", DbType.Decimal, one.LostAmount));
+                cmd.Parameters.Add(_conn.NewParameter("LostInDays", DbType.Int32, one.LostInDays));
+                cmd.Parameters.Add(_conn.NewParameter("DisplayPointsForTrips", DbType.Int32, one.DisplayPointsForTrips));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read()) rt = SafeDataUtil.SafeLong(reader[0]);
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return rt;
+        }
+        public long InsUpdLoungeOverrideTierRule(UC_X_LoungeOverrideTierRule one)
+        {
+
+            long rt = 0;
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return rt;
+
+            try
+            {
+                IDbCommand cmd;
+                if (one.ID == 0)
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideTierRule_Insert");
+                }
+                else
+                {
+                    cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideTierRule_Update");
+                    cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
+                }
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, one.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, one.Description));
+                cmd.Parameters.Add(_conn.NewParameter("@StartTime", DbType.DateTime, one.StartTime));
+                cmd.Parameters.Add(_conn.NewParameter("@EndTime", DbType.DateTime, one.EndTime));
+                cmd.Parameters.Add(_conn.NewParameter("EarnedPoints", DbType.Decimal, one.EarnedPoints));
+                cmd.Parameters.Add(_conn.NewParameter("EarnedTripsCount", DbType.Int32, one.EarnedTripsCount));
+                cmd.Parameters.Add(_conn.NewParameter("LostAmount", DbType.Decimal, one.LostAmount));
+                cmd.Parameters.Add(_conn.NewParameter("LostInDays", DbType.Int32, one.LostInDays));
+                cmd.Parameters.Add(_conn.NewParameter("DisplayPointsForTrips", DbType.Int32, one.DisplayPointsForTrips));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, one.Active));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+                cmd.Parameters.Add(_conn.NewParameter("CompanionsPerDay", DbType.Int32, one.CompanionsPerDay));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read()) rt = SafeDataUtil.SafeLong(reader[0]);
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return rt;
+        }
+
+        public List<UC_X_LoungeTierRule> GetLoungeTierRule(long? TierID, long? LoungeId)
+        {
+            List<UC_X_LoungeTierRule> list = new List<UC_X_LoungeTierRule>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeTierRule_GetAll");
+                cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, true));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new UC_X_LoungeTierRule();
+                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.TierID = SafeDataUtil.SafeLong(reader["TierID"]);
+                        data.EarnedPoints = SafeDataUtil.SafeDecimal(reader["EarnedPoints"]);
+                        data.EarnedTripsCount = SafeDataUtil.SafeInt(reader["EarnedTripsCount"]);
+                        data.LostAmount = SafeDataUtil.SafeDecimal(reader["LostAmount"]);
+                        data.LostInDays = SafeDataUtil.SafeInt(reader["LostInDays"]);
+                        data.DisplayPointsForTrips = SafeDataUtil.SafeInt(reader["DisplayPointsForTrips"]);
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public List<UC_X_LoungeOverrideTierRule> GetLoungeOverrideTierRule(long? TierID, long? LoungeId, long? ID=null)
+        {
+            List<UC_X_LoungeOverrideTierRule> list = new List<UC_X_LoungeOverrideTierRule>();
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideTierRule_GetAll");
+                if (ID == null)
+                {
+                    if (TierID!=null) cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierID));
+                    if (LoungeId!=null) cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeId));
+                }
+                else
+                {
+                    cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, ID));
+                }
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, true));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new UC_X_LoungeOverrideTierRule();
+                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
+                        data.Name = SafeDataUtil.SafeString(reader["Name"]);
+                        data.Description = SafeDataUtil.SafeString(reader["Description"]);
+                        data.StartTime = SafeDataUtil.SafeDateTime(reader["StartTime"]);
+                        data.EndTime = SafeDataUtil.SafeDateTime(reader["EndTime"]);
+                        data.TierID = SafeDataUtil.SafeLong(reader["TierID"]);
+                        data.EarnedPoints = SafeDataUtil.SafeDecimal(reader["EarnedPoints"]);
+                        data.EarnedTripsCount = SafeDataUtil.SafeInt(reader["EarnedTripsCount"]);
+                        data.LostAmount = SafeDataUtil.SafeDecimal(reader["LostAmount"]);
+                        data.LostInDays = SafeDataUtil.SafeInt(reader["LostInDays"]);
+                        data.DisplayPointsForTrips = SafeDataUtil.SafeInt(reader["DisplayPointsForTrips"]);
+                        data.CompanionsPerDay = SafeDataUtil.SafeInt(reader["CompanionsPerDay"]);
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public bool DelLoungeOverrideTierRule(UC_X_LoungeOverrideTierRule one)
+        {
+            int rows = -1;
+            if (!_conn.IsConnected && !_conn.Connect())
+                return false;
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_X_LoungeOverrideTierRule_Delete");
+                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, one.ID));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+            }
+            return rows > 0;
+        }
+
+        #endregion
+
+        public bool AddLounge(long playerId, LoungeObject obj)
+        {
+            int rows = -1;
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return false;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("usp_UC_X_Lounge_Insert");
+                cmd.Parameters.Add(_conn.NewParameter("Name", DbType.String, obj.Name));
+                cmd.Parameters.Add(_conn.NewParameter("Description", DbType.String, obj.Description));
+                cmd.Parameters.Add(_conn.NewParameter("Active", DbType.Boolean, obj.Active));
+                cmd.Parameters.Add(_conn.NewParameter("NonGamingCompPrice", DbType.Double, obj.NonGamingCompPrice));
+                cmd.Parameters.Add(_conn.NewParameter("RevenueCenter", DbType.String, obj.RevenueCenter));
+                cmd.Parameters.Add(_conn.NewParameter("CreatedBy", DbType.String, obj.CreatedBy));
+
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+
+            }
+
+            return rows > 0;
+        }
+
+        #region Lounge Tier
+
+        public List<LoungeTier> GetLoungeTier(long? ID, long? TierId, long? PropertyID, long? LoungeID)
+        {
+            List<LoungeTier> list = new List<LoungeTier>();
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("LNG.usp_UC_PL_LoungeTier_Get");
+                cmd.Parameters.Add(_conn.NewParameter("ID", DbType.Int64, ID));
+                cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, TierId));
+                cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, PropertyID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, LoungeID));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LoungeTier();
+                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID"));
+                        data.LoungeID = reader.GetInt64(reader.GetOrdinal("LoungeID"));
+                        data.TierID = reader.GetInt64(reader.GetOrdinal("TierID"));
+                        data.FreeEntry = reader.GetBoolean(reader.GetOrdinal("FreeEntry"));
+                        data.EntriesPerDay = reader.GetInt32(reader.GetOrdinal("EntriesPerDay"));
+                        data.CompanionsPerDay = SafeDataUtil.SafeInt(reader["CompanionsPerDay"]);
+                        data.UpdatedBy = reader.GetValue(reader.GetOrdinal("UpdatedBy")).ToString();
+                        list.Add(data);
+                    }
+                    reader.Close();
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
+        public bool UpdLoungeTier(LoungeTier one)
+        {
+
+            if (!_conn.IsConnected && !_conn.Connect())
+                return false;
+
+            try
+            {
+                IDbCommand cmd;
+                bool rt = false;
+                cmd = _conn.CreateProcedure("LNG.usp_UC_PL_LoungeTier_Update");
+                cmd.Parameters.Add(_conn.NewParameter("PropertyID", DbType.Int64, one.PropertyID));
+                cmd.Parameters.Add(_conn.NewParameter("LoungeID", DbType.Int64, one.LoungeID));
+                cmd.Parameters.Add(_conn.NewParameter("TierID", DbType.Int64, one.TierID));
+                cmd.Parameters.Add(_conn.NewParameter("UpdatedBy", DbType.String, one.UpdatedBy));
+                cmd.Parameters.Add(_conn.NewParameter("FreeEntry", DbType.Boolean, one.FreeEntry));
+                cmd.Parameters.Add(_conn.NewParameter("EntriesPerDay", DbType.Int32, one.EntriesPerDay));
+                cmd.Parameters.Add(_conn.NewParameter("CompanionsPerDay", DbType.Int32, one.CompanionsPerDay));
+               
+                using (var reader = cmd.ExecuteReader())
+                {
+                     rt = reader.Read();
+                }
+                return rt;
+            }
+            catch (Exception)
+            {
+            }
+
+            return false;
+        }
+
+        #endregion
+
+    }
+
+
+    public class LoungeListDAL
+    {
+        Database db;
+
+        public LoungeListDAL()
+        {
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+        }
+
+        public long FindPlayerID(string universalPlayerID)
+        {
+            long result = 0;
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_AV_FindPlayerID);
+                db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerID);
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        result = SafeDataUtil.SafeLong(reader["PlayerID"]);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+        #region Patron Lists
+
+        public void BeginLoungeInvitedPatronsRun(LoungePatronsRun run)
+        {
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Insert);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, run.LoungeID);
+                db.AddInParameter(cmd, "@ListFile", DbType.String, run.ListFile);
+                db.AddInParameter(cmd, "@User", DbType.String, run.User);
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        run.ID = SafeDataUtil.SafeLong(reader["RunID"]);
+                        run.RunDate = SafeDataUtil.SafeDateTime(reader["RunDate"]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //RSTD: Exception
+
+                throw ex;
+            }
+        }
+
+        public void AddLoungeInvitedPatron(long InvitedPatronRunID, long LoungeID, LoungePatrons invitedPatron)
+        {
+            try
+            {
+                string sproc = null;
+
+                if (InvitedPatronRunID != 0)
+                {
+                    sproc = DBCommands.usp_UC_PL_InvitedPatronsUnsaved_Insert;
+                }
+                else
+                {
+                    sproc = DBCommands.usp_UC_PL_InvitedPatrons_Insert;
+                }
+
+                var cmd = db.GetStoredProcCommand(sproc);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+                db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, invitedPatron.UniversalPlayerID);
+                db.AddInParameter(cmd, "@RunID", DbType.Int64, InvitedPatronRunID);
+                db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, invitedPatron.BlackListed);
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        invitedPatron.ID = SafeDataUtil.SafeLong(reader["InviteID"]);
+                        invitedPatron.InvitedDate = SafeDataUtil.SafeDateTime(reader["InviteDate"]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //RSTD: Exception
+
+                throw ex;
+            }
+        }
+
+        public bool CompleteLoungeInvitedPatronsRun(long InvitedPatronRunID)
+        {
+            int result = -1;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_CommitRun);
+
+                db.AddInParameter(cmd, "@RunID", DbType.Int64, InvitedPatronRunID);
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        result = SafeDataUtil.SafeInt(reader["Result"]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //RSTD: Exception
+
+                throw ex;
+            }
+
+            if (result == 1)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool ClearLoungeInvitedPatrons(long LoungeID)
+        {
+            int result = -1;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ClearList);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        result = SafeDataUtil.SafeInt(reader["Result"]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                //RSTD: Exception
+
+                throw ex;
+            }
+
+            if (result == 1)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+
+
+        public List<LoungePatrons> GetAchieverInvitedPatronsUnsaved(long? RunID, long? LoungeID)
+        {
+            List<LoungePatrons> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsUnsaved_Get);
+
+                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+
+                result = new List<LoungePatrons>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LoungePatrons();
+
+                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
+                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        public List<LoungePatrons> GetAchieverInvitedPatrons(long? RunID, long? LoungeID)
+        {
+            List<LoungePatrons> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_Get);
+
+                db.AddInParameter(cmd, "@RunID", DbType.Int64, RunID);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+
+                result = new List<LoungePatrons>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LoungePatrons();
+
+                        //data.PlayerID = SafeDataUtil.SafeLong(reader["PlayerID"]);
+                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        public List<LoungePatronsRun> GetAchieverInvitedPatronsRun(long LoungeID)
+        {
+            List<LoungePatronsRun> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatronsRun_Get);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+
+                result = new List<LoungePatronsRun>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new LoungePatronsRun();
+
+                        data.ID = SafeDataUtil.SafeLong(reader["RunID"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        //public long ListInvitedPlayersCount(string universalPlayerId, long achieverId)
+        //{
+        //    long result = 0;
+
+        //    try
+        //    {
+        //        var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronInvitedEventsCount);
+
+        //        db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerId);
+        //        db.AddInParameter(cmd, "@AchieverID", DbType.Int64, achieverId);
+
+        //        result = 0;
+
+        //        using (var reader = db.ExecuteReader(cmd))
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                result = SafeDataUtil.SafeLong(reader["Count"]);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        //RSTD: Exception
+        //    }
+
+        //    return result;
+        //}
+
+        public List<PlayerLoungePatrons> ListPlayerInvitedEvents(string universalPlayerId, long loungeId, long pageSize, long pageIndex)
+        {
+            List<PlayerLoungePatrons> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronForPlayer);
+
+                db.AddInParameter(cmd, "@UniversalPlayerID", DbType.String, universalPlayerId);
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, loungeId);
+                db.AddInParameter(cmd, "@PageSize", DbType.Int64, pageSize);
+                db.AddInParameter(cmd, "@PageIndex", DbType.Int64, pageIndex);
+
+                result = new List<PlayerLoungePatrons>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new PlayerLoungePatrons();
+
+                        data.UniversalPlayerID = SafeDataUtil.SafeString(reader["UniversalPlayerID"]);
+                        data.RunID = SafeDataUtil.SafeLong(reader["RunID"]);
+                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        public long ListInvitedPlayersCount(long LoungeId, bool blackListed)
+        {
+            long result = 0;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLoungeCount);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeId);
+                db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
+
+                result = 0;
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        result = SafeDataUtil.SafeLong(reader["Count"]);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+        public List<PlayerLoungePatrons> ListInvitedPlayers(long LoungeId, bool blackListed, long pageSize, long pageIndex)
+        {
+            List<PlayerLoungePatrons> result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_PL_InvitedPatrons_ListPatronsForLounge);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeId);
+                db.AddInParameter(cmd, "@BlackListed", DbType.Boolean, blackListed);
+                db.AddInParameter(cmd, "@PageSize", DbType.Int64, pageSize);
+                db.AddInParameter(cmd, "@PageIndex", DbType.Int64, pageIndex);
+
+                result = new List<PlayerLoungePatrons>();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    while (reader.Read())
+                    {
+                        var data = new PlayerLoungePatrons();
+
+                        data.UniversalPlayerID = SafeDataUtil.SafeString(reader["UniversalPlayerID"]);
+                        data.RunID = SafeDataUtil.SafeLong(reader["RunID"]);
+                        data.BlackListed = SafeDataUtil.SafeBool(reader["BlackListed"]);
+
+                        result.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+
+
+        public List<PlayerLoungePatrons> GetInvitedPlayers(int startRows, int maxRows, long LoungeID, Boolean Blacklist)
+        {
+            if (LoungeID == 0)
+                return new List<PlayerLoungePatrons>();
+            else
+                return ListInvitedPlayers(LoungeID, Blacklist, maxRows, startRows / maxRows + 1);
+        }
+        public int GetInvitedPlayersCount(long LoungeID, Boolean Blacklist)
+        {
+            if (LoungeID == 0)
+                return 0;
+            else
+                return (int)ListInvitedPlayersCount(LoungeID, Blacklist);
+        }
+
+        #endregion 
+
+        #region Lounge Access
+        public LoungeAccess GetLoungeAccess(long LoungeID)
+        {
+            LoungeAccess result = null;
+
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Get);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
+
+                result = new LoungeAccess();
+
+                using (var reader = db.ExecuteReader(cmd))
+                {
+                    if (reader.Read())
+                    {
+                        result.ID = SafeDataUtil.SafeLong(reader["ID"]);
+                        result.ListBasedAccess = SafeDataUtil.SafeBool(reader["ListBasedAccess"]);
+                        result.FreeEntryWithListAccess = SafeDataUtil.SafeBool(reader["FreeEntryWithListAccess"]);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                //RSTD: Exception
+            }
+
+            return result;
+        }
+        public void UpdateLoungeAccess(LoungeAccess one)
+        {
+            try
+            {
+                var cmd = db.GetStoredProcCommand(DBCommands.usp_UC_X_LoungeAccess_Update);
+
+                db.AddInParameter(cmd, "@LoungeID", DbType.Int64, one.ID);
+                db.AddInParameter(cmd, "@UpdatedBy", DbType.String, one.UpdatedBy);
+                db.AddInParameter(cmd, "@FreeEntryWithListAccess", DbType.Boolean, one.FreeEntryWithListAccess);
+                db.AddInParameter(cmd, "@ListBasedAccess", DbType.Boolean, one.ListBasedAccess);
+                db.ExecuteNonQuery(cmd);
+            }
+            catch (Exception ex)
+            {
+                //RSTD: Exception
+
+                throw ex;
+            }
+        }
+        #endregion
+
+    }
+}

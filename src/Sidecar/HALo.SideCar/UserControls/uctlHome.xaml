@@ -1,0 +1,1246 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.UctlHome"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:igOB="http://infragistics.com/OutlookBar"
+             xmlns:igEditors="http://infragistics.com/Editors"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             xmlns:l="clr-namespace:HALo.SideCar.Client"
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"
+             xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:shared="clr-namespace:HA.HALo.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             Height="auto" Width="auto" Loaded="UserControl_Loaded" Background="Transparent"   BorderThickness="0" BorderBrush="Transparent" Unloaded="UserControl_Unloaded">
+    <UserControl.Resources>
+        <converter:AppModeToVisibilityConverter x:Key="appModeToVisibilityConverter" />
+        <Image x:Key="pinImage"
+       Width="14"
+       Height="14" 
+       Source="/HALo.SideCar.Client;component/Images/PinIcon_Green.png" />
+        <Image x:Key="unPinImage"
+       Width="14"
+       Height="14"
+       Source="/HALo.SideCar.Client;component/Images/PinIcon_White.png" />
+
+        <Style x:Key="pinButtonStyle"
+       TargetType="{x:Type ToggleButton}">
+            <Setter Property="Content" Value="{DynamicResource unPinImage}" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Content" Value="{DynamicResource pinImage}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <commonConverters:NegativeNumberSignToBoolConvertor x:Key="negativeToBoolConvertor"/>
+        <Style x:Key="CellStyle" TargetType="ContentControl">
+            <Setter Property="BorderThickness" Value="0"></Setter>
+            <Setter Property="Height" Value="25"></Setter>
+            <Setter Property="Padding" Value="10,0,0,0"></Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=BucketBalance, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                    <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+      
+        <ControlTemplate x:Key="ButtonBaseControlTemplate" TargetType="{x:Type ButtonBase}">
+            <ContentPresenter ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="#FFADADAD"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </UserControl.Resources>
+
+    <Grid Name="GridSideCar">
+        <Grid.Resources>
+            <Style x:Key="ColumnColor" TargetType="ContentControl">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+        </Grid.Resources>
+        <acv:DockableContainer IsLoggedIn="False" IsAppLocked="True" IsUserLocked="True" x:Name="DockableControl">
+            <acv:DockableContainer.RightPanelContent>
+                <Border Grid.Column="1" BorderBrush="#DAD9D9" BorderThickness="2" Background="#DAD9D9" Width="236" Height="auto" Name="BorderSideCar">
+                    <Grid Name="gridMenu" StackPanel.MouseDown="Grid_MouseDown" Width=" auto" Height="auto">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <!--<StackPanel Orientation="Horizontal" Background="#999A9B" Height="auto" Width="236">-->
+                            <DockPanel Background="#999A9B" Height="auto" Width="auto">
+                                <StackPanel HorizontalAlignment="Left" Orientation="Vertical" Background="#999A9B" Height="auto" Width="auto">
+                                    <Label Content="SIDECAR 13.0" Foreground="White" Name="ProductVersionLabel"></Label>
+                                    <Label Name="LoginedUserNameLabel" Foreground="White"></Label>
+                                </StackPanel>
+                                <Button Name="btnApplicationExit" Background="#999A9B" BorderThickness="0"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                HorizontalAlignment="Right" Height="20px" Width="auto" Margin="0,0,12,0"
+                Click="btnApplicationExit_Click">
+                                    <Image Source="/HALo.SideCar.Client;component/Images/buttonExit.png" />
+                                </Button>
+                            </DockPanel>
+                            <!--</StackPanel>-->
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <StackPanel Orientation="Vertical" Name="LoginStackPanel" Background="White" Width="auto">
+                                <StackPanel Name="LoginTitle"  Background="{DynamicResource TitleBackGroundColor}" Height="25" Orientation="Horizontal">
+
+                                    <Label Content="LOG IN" Margin="144 0 0 0"  Foreground="White" FontWeight="Heavy"></Label>
+                                    <Image Margin="5,0,5,0" Width="22" Source="/HALo.SideCar.Client;component/Images/iconLogin.png"></Image>
+
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" Margin="0,10,0,0" Width="auto">
+                                    <Label Content="Enter your User ID" Padding="0" Margin="12,0,0,0" FontWeight="Heavy"></Label>
+                                    <TextBox Width="205" Name="UserIDTextBox"  Margin="10,0,0,0" HorizontalAlignment="Left">
+                                    </TextBox>
+                                    <Label Content="Enter your Password"  Padding="0" Margin="12,5,0,0" FontWeight="Heavy"></Label>
+                                    <PasswordBox Width="205" Name="PasswordTextBox" Margin="10,0,0,0" HorizontalAlignment="Left" >
+                                    </PasswordBox>
+                                    <Label Name="ChangePasslblLink" Margin="90,0,0,-10">
+                                        <Hyperlink Name="ChangePassLink" Click="ChangePassLink_Click">Change my Password?</Hyperlink>
+                                    </Label>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" Margin="0,10,0,0" Width=" auto">
+                                    <Label Content="Domain Name" Padding="0"  Margin="12,0,0,0" FontWeight="Heavy"></Label>
+                                    <ComboBox Width="205" Name="DomainComboBox" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                    </ComboBox>
+                                    <CheckBox Margin="20,5,0,0" Name="SaveDomainNameCheckbox" Content="Save Domain Name"></CheckBox>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="35,10,0,10" Width=" auto">
+                                    <Button Name="SubmitButton"   Margin="0,0,10,0" Click="SubmitButton_Click" Style="{StaticResource SubmitButtonStyle}">
+
+                                    </Button>
+
+                                    <Button  Name="CancelButton"  Click="CancelButton_Click" Style="{StaticResource CancelButtonStyle}">
+
+                                    </Button>
+
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Vertical" Name="LogOutStackPanel" Visibility="Collapsed" Width="auto">
+                                <StackPanel Background="#DAD9D9" Height="25" Orientation="Horizontal">
+                                    <Image Margin="34,0,0,0" Name="UserVerificationBadge" />
+                                    <Label Content="LOG OUT" Margin="85,0,0,0"  Foreground="Black" FontWeight="Heavy"></Label>
+                                    <Button Name="LogOutButton" Margin="5,0,5,0" Click="LogOutButton_Click" Style="{StaticResource LogoutButtonStyle}">
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <ToggleButton Name="PinLoggedOut" Visibility="{Binding ApplicationMode, ElementName=DockableControl,Converter={StaticResource appModeToVisibilityConverter}}" IsChecked="{Binding IsAppLocked, ElementName=DockableControl, Mode=TwoWay}"  Width="20" Height="20" Margin="5 3 0 0" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource pinButtonStyle}" Template="{DynamicResource ButtonBaseControlTemplate}" Click="ToggleButton_Click"></ToggleButton>
+                        </Grid>
+                        <Grid Grid.Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+
+                            </Grid>
+                            <Grid Grid.Row="1" >
+                                <StackPanel  Orientation="Vertical"  >
+                                    <StackPanel Name="SearchPlayerBorderStackPanel" Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                    <StackPanel Name="SearchPlayerStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="SearchPlayerStackPanel_IsVisibleChanged">
+                                        <TextBlock Margin="7,5,0,0" Name="SearchPlayerTextBlock" FontWeight="Bold">Player Search</TextBlock>
+                                        <Image Margin="120,0,0,0"  Name="PlSearchImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed" HorizontalAlignment="Right" ></Image>
+                                    </StackPanel>
+
+                                    <StackPanel Name="SearchPlayerSubStackPanel" Visibility="Collapsed" Background="#FFFFFF">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="30"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>
+                                                <RowDefinition Height="25"/>
+                                                <RowDefinition Height="20"/>                                             
+                                            </Grid.RowDefinitions>
+                                            <Label Grid.Row="1" Content="Player ID/Name" Height="20" VerticalAlignment="Bottom" Padding="12,3,0,0" FontWeight="Bold"></Label>
+                                            <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                                <TextBox Name="PlayerIDTextBox" Width="175" Margin="10,0,0,0">
+                                                </TextBox>
+                                                <Button Name="PlayerSearchButton" Width="24" Height="24"  Margin="6,0,0,0" Click="PlayerSearchButton_Click" IsDefault="True">
+                                                    <Button.Template>
+                                                        <ControlTemplate>
+                                                            <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                                                <Image Source="/HALo.SideCar.Client;component/Images/search.png" Width="24" Height="24"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </StackPanel>                                          
+                                            <Label Grid.Row="3" Content="City" Padding="12,4,0,0" FontWeight="Bold"></Label>
+                                            <TextBox Name="CityTextBox" Width="205" Grid.Row="4" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            </TextBox>
+                                            <StackPanel Grid.Row="5" Orientation="Horizontal">
+                                                <Label  Content="State" Padding="12,4,0,0"  FontWeight="Bold"></Label>
+                                                <Label  Content="Date of Birth" Padding="0,4,0,0" Margin="80,0,0,0"  FontWeight="Bold"></Label>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Row="6" Orientation="Horizontal">
+                                                <ComboBox Name="StateComboBox" Width="90" Margin="10,0,18,0">
+                                                </ComboBox>
+                                                <igEditors:XamDateTimeEditor Name="EarningFromDateEditor" Width="97"  AutoFillDate="MonthAndYear" DropDownButtonDisplayMode="Always" Mask="{}{date}" Margin="0" HorizontalAlignment="Stretch" Visibility="Visible" />
+                                            </StackPanel>
+                                            <Label  Grid.Row="7" Content="Dominant Property" Padding="12,4,0,0"  FontWeight="Bold"></Label>
+                                            <ComboBox Width="205" Name="DominantPropertyComboBox" Grid.Row="8" Margin="10,0,10,0" HorizontalAlignment="Left">
+                                            </ComboBox>
+                                            <Label  Grid.Row="9" Name="PlayerSearchTierLabel"  Content="Tier" Padding="12,4,0,0"  FontWeight="Bold"></Label>
+                                            <ComboBox Width="205" Name="TierComboBox" Grid.Row="10" Margin="10,0,10,0" HorizontalAlignment="Left">
+                                            </ComboBox>
+                                            <Label Grid.Row="11" Content="Email Address" Padding="12,4,0,0" FontWeight="Bold"></Label>
+                                            <TextBox Name="EmailTextBox" Width="205" MaxLength="320" Grid.Row="12" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            </TextBox>
+                                            <Label Grid.Row="13" Content="Phone Number" Padding="12,4,0,0" FontWeight="Bold"></Label>
+                                            <TextBox Name="PhoneTextBox" Width="205" MaxLength="13" PreviewTextInput="PhoneTextBox_PreviewTextInput" Grid.Row="14" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            </TextBox>
+                                            <Label  Grid.Row="15"  Content="In-House" Padding="12,4,0,0"  FontWeight="Bold"></Label>
+                                            <ComboBox Width="205" Name="InHouseComboBox" Grid.Row="16" Margin="10,0,10,0" HorizontalAlignment="Left">
+                                            </ComboBox>
+
+                                            <CheckBox Margin="10,16,0,0" Name="ArchivedAccountCheckBox" Content="Include Archived Accounts"/>
+
+                                        </Grid>
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="2">
+                                <StackPanel  Orientation="Vertical" >
+                                    <StackPanel Name="ViewPlayerDashboardBorderStackPanel" Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                    <StackPanel Name="ViewPlayerDashboardStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="ViewPlayerDashboardStackPanel_IsVisibleChanged">
+                                        <TextBlock Margin="7,5,0,0" Name="ViewPlayerDashboardTextBlock" FontWeight="Bold">Player Dashboard</TextBlock>
+                                        <StackPanel Orientation="Horizontal" Width="Auto"  Margin="80,0,0,0" HorizontalAlignment="Right">
+                                            <Image Name="LockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/lock_icon.png" HorizontalAlignment="Right" ></Image>
+                                            <Image Name="UnlockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/unlock_icon.png" HorizontalAlignment="Right"   Visibility="Collapsed"></Image>
+                                            <Image Name="PlDashboardImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Name="PlDashboardSubStackPanel" Visibility="Collapsed" Background="#FFFFFF">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="15"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                                <RowDefinition Height="Auto"></RowDefinition>
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="90"/>
+                                                    <ColumnDefinition Width="auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Image Grid.Column="0" Height="100" Name="PlayerImage" VerticalAlignment="Top" Margin="0 10"></Image>
+                                                <Image Grid.Column="0" Height="100" Name="DefaultImage" Margin="0 5" Source="/HALo.SideCar.Client;component/Images/iconPerson.PNG" VerticalAlignment="Top"></Image>
+                                                <StackPanel Grid.Column="1" Orientation="Vertical">
+                                                    <TextBlock TextWrapping="WrapWithOverflow" Name="NameLabel" Width="125" Padding="0,4,0,0" FontWeight="Bold" HorizontalAlignment="Left" Margin="5"></TextBlock>
+                                                    <TextBlock Name="PlayerIdLabel" FontWeight="Bold" HorizontalAlignment="Left" Width="130" Margin="5 0" TextWrapping="Wrap"></TextBlock>
+                                                    <Label Name="DOBLabel" FontWeight="Bold" ></Label>
+                                                    <TextBlock Name="StatusLabel"  Margin="5,5" FontWeight="Bold" HorizontalAlignment="Left" ></TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                            <StackPanel Grid.Row="2" Orientation="Vertical">
+                                                <StackPanel Orientation="Horizontal" Margin="10 0">
+                                                    <Border Height="25" Width="25" Background="#A3E4D7" Margin="5" Name="bdrInterest" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" MouseLeftButtonUp="bdrInterest_MouseLeftButtonUp" >In</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#EF9A9A" Margin="5" Name="brdIsConfigurableExclusion" Visibility="Collapsed" MouseLeftButtonUp="brdIsConfigurableExclusion_MouseLeftButtonUp">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold">Fl</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#F44336" Margin="5" Name="brdIsDap" Visibility="Collapsed" MouseLeftButtonUp="brdIsDap_MouseLeftButtonUp">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold">EX</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#9FA8DA" Margin="5" Name="brdIsMerged" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" MouseLeftButtonUp="brdIsMerged_MouseLeftButtonUp">Me</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#45B39D" Margin="5" Name="bdrHost" Visibility="Collapsed" MouseLeftButtonUp="BdrHost_OnMouseLeftButtonUp">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Hs</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#FFEB3B" Margin="5" Name="bdrCheckedIn" Visibility="Collapsed" MouseLeftButtonUp="bdrCheckedIn_MouseLeftButtonUp">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Ht</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#FFF59D" Margin="5" Name="bdrInHouse" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Ih</TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#ABEBC6" Margin="5" Name="brdCommentCount" Visibility="Collapsed" MouseLeftButtonUp="brdCommentCount_MouseLeftButtonUp">
+                                                        <TextBlock Name="CommentCount"  HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#D7BDE2" Margin="5" Name="brdCr" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Cr"  FontWeight="Bold" MouseLeftButtonUp="CR_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#7DCEA0" Margin="5" Name="brdTr" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Tr"  FontWeight="Bold" MouseLeftButtonUp="TR_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#7B1FA2" Margin="5" Name="brdLt" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="LT"  FontWeight="Bold" MouseLeftButtonUp="LT_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#FFCC80" Margin="5" Name="inComProfile" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Bd"  FontWeight="Bold" MouseLeftButtonUp="IN_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#000000" Margin="5" Name="brdDonot" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="NC"  FontWeight="Bold" MouseLeftButtonUp="NC_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#9E9E9E" Margin="5" Name="brdDeceased" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="DI"  FontWeight="Bold" MouseLeftButtonUp="DC_MouseLeftButtonUp"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#FFA726" Margin="5" Name="brdIDExpired" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="ID"  MouseLeftButtonUp="ID_OnMouseLeftButtonUp" FontWeight="Bold"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#AF7AC5" Margin="5" Name="brdTempAc" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="TM"  MouseLeftButtonUp="Tm_OnMouseLeftButtonUp" FontWeight="Bold"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#52BE80" Margin="5" Name="brdTempAddress" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Sa"  MouseLeftButtonUp="Sa_OnMouseLeftButtonUp" FontWeight="Bold"></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#FB8C00" Margin="5" Name="IsPromoFz" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="FZ" FontWeight="Bold" ToolTip="Frozen Account" MouseLeftButtonUp="IsPromoFz_OnMouseLeftButtonUp" ></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#EF6C00" Margin="5" Name="brdIsPinLocked" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="BP" FontWeight="Bold" ToolTip="Bad PIN" MouseLeftButtonUp="TextBlock_MouseLeftButtonUp" ></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#5D4037" Margin="5" Name="btnAR" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="AR" FontWeight="Bold" ToolTip="Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#BCAAA4" Margin="5" Name="btnNA" Visibility="Collapsed">
+                                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="NA" FontWeight="Bold" ToolTip="Not Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
+                                                  </Border>
+                                                    <Border Height="25" Width="25" Background="#C39BD3" Margin="5" Name="btnBucketBalanceException" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="BX" FontWeight="Bold" MouseLeftButtonUp="TextBlock_MouseLeftButtonUp_BalanceException" ></TextBlock>
+                                                    </Border>
+                                                    <Border Height="25" Width="25" Background="#303F9F" Margin="5" Name="brdMergeError" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="MR"  MouseLeftButtonUp="MR_OnMouseLeftButtonUp" FontWeight="Bold" ToolTip="{x:Static shared:GlobalConstants.MergeErrorFlag}"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <Grid >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="MemberSinceLabel" FontWeight="Bold" TextWrapping="Wrap" Width="234" Padding="10,0,0,0"  Grid.Column="0"></TextBlock>
+                                                </Grid>
+                                                <Grid >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="ExpirationDate" FontWeight="Bold" TextWrapping="Wrap" Width="234" Padding="10,0,0,0"  Grid.Column="0"></TextBlock>
+                                                </Grid>
+
+                                                <Grid >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="AccountTypeLabel"  FontWeight="Bold"  Width="234" TextWrapping="WrapWithOverflow" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                </Grid>
+                                                <Grid >
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="EnrollmentPropertyLabel"  FontWeight="Bold"  Width="234" TextWrapping="WrapWithOverflow" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                </Grid>
+                                                <Grid  Margin="0 10 0 0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="OccupationLabel"  FontWeight="Bold"  Width="225" TextWrapping="Wrap" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                </Grid>
+
+                                                <Grid Name="DashBoardNextTierPanel" Margin="0 10 0 0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Label Name="DashBoardNextTierLabel"  Content ="Points to Next Tier:" Height="16" Padding="10,0,0,0" Grid.Column="0"></Label>
+                                                    <Label Name="PointsToNextTierLabel" Content ="" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" Grid.Column="1"></Label>
+                                                </Grid>
+                                                
+                                                <Grid  Margin="0 10 0 0" Name="DashboardTierPoints">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardTierPointsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardTierPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Grid  Margin="0 2 0 0" Name="DashboardTierPointsEarnedToday">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardTodaydTierPoints"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardTodaysTierPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Grid  Margin="0 2 0 0" Name="DashboardPromoBucketPanel">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardPromoPointsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardPromoPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Grid  Margin="0 2 0 0" Name="DashboardPromoBucketAwardsPanel">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardPromoAwards"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardPromoAwardsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Expander Name="primaryPointBucketExpander" HorizontalAlignment="Left" FontWeight="Bold" Header="Primary Point BucketView: $0 " ExpandDirection="Down" IsExpanded="False" Margin="0,0,0,0">
+                                                    <TextBlock TextWrapping="Wrap" FontWeight="Normal">
+                                                        <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center">
+                                                            <ig:XamGrid Margin="0,0,0,0" Padding="0,0,0,0" BorderThickness="0" x:Name="PrimaryPointSubBucketGrid" VerticalAlignment="Top" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="20" HeaderVisibility="Hidden" >
+                                                                <ig:XamGrid.Columns>
+                                                                    <ig:TextColumn Key="BucketName" TextWrapping="Wrap" IsResizable="False" HeaderText="Bucket" MinimumWidth="150" Width="150" IsReadOnly="True" CellStyle="{StaticResource CellStyle}"></ig:TextColumn>
+                                                                    <ig:TextColumn Key="BucketBalance" IsResizable="False"  HeaderText="Bucket Balance" IsReadOnly="True" MinimumWidth="50" Width="50" HorizontalContentAlignment="Right" CellStyle="{StaticResource CellStyle}"></ig:TextColumn>
+                                                                </ig:XamGrid.Columns>
+                                                            </ig:XamGrid>
+                                                        </Grid>
+                                                    </TextBlock>
+                                                </Expander>
+                                                <Grid  Margin="0 0 0 0" Name="PrimaryPointBucketPanel1">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardPrimaryPointsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardPrimaryPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+                                                <Grid  Margin="0 0 0 0" Name="PrimaryPointBucketPanel2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardTodaysPrimaryPoints"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardTodaysPrimaryPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+                                                <Grid  Margin="0 0 0 0" Name="PrimaryPointBucketPanel3">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardPrimaryPointsAwards"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardTierPointsAwardsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Expander Name="oasisCompBucketExpander" HorizontalAlignment="Left" FontWeight="Bold" Header="Oasis Comp Bucket: $0 " ExpandDirection="Down" IsExpanded="False" Margin="0,0,0,0">
+                                                    <TextBlock TextWrapping="Wrap" FontWeight="Normal">
+                                                        <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+                                                            <ig:XamGrid Margin="0,0,0,0" Padding="0,0,0,0"  BorderThickness="0" x:Name="OasisCompSubBucketGrid" VerticalAlignment="Top" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="20" HeaderVisibility="Hidden" >
+                                                                <ig:XamGrid.Columns>
+                                                                    <ig:TextColumn Key="BucketName" TextWrapping="Wrap" IsResizable="False"  HeaderText="Bucket" MinimumWidth="150" Width="150" IsReadOnly="True" CellStyle="{StaticResource CellStyle}"></ig:TextColumn>
+                                                                    <ig:TextColumn Key="BucketBalance" IsResizable="False"  HeaderText="Bucket Balance" IsReadOnly="True" MinimumWidth="50" Width="50" HorizontalContentAlignment="Right" CellStyle="{StaticResource CellStyle}"></ig:TextColumn>
+                                                                </ig:XamGrid.Columns>
+                                                            </ig:XamGrid>
+                                                        </Grid>                                                       
+                                                    </TextBlock>
+                                                </Expander>
+                                                <Grid  Margin="0 0 0 0" Name="OasisCompBucketPanel">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardOasisCompBucketLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="DashboardOasisCompBucketValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+                                                
+                                                <Grid  Margin="0 0 0 0" Name="OasisCompBucketEarnedTodayPanel">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="OasisCompBucketEarnedTodayLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="OasisCompBucketEarnedTodayValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+                                                <Grid  Margin="0 0 0 0" Name="OasisCompBucketAwardsPanel">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="OasisCompBucketAwardsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <Label Name="OasisCompBucketAwardsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+                                                
+
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Row="8" >
+                                                <TextBlock Name="MissingInfoLabel" FontWeight="Bold" Width="230" Padding="10,0,0,0" TextWrapping="WrapWithOverflow" ></TextBlock>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Row="9" VerticalAlignment="Center">
+                                                <TextBlock Name="FlagsLabel"  FontWeight="Bold"  Width="234" TextWrapping="WrapWithOverflow" Padding="10,0,0,0"></TextBlock>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Row="10" Orientation="Vertical"  VerticalAlignment="Top" >
+                                                <Label Content ="Jump to Linked Accounts" Margin="7,0,10,0" FontWeight="Bold"></Label>
+                                                <ComboBox Width="210" Name="JumpedToLinkedAccountComboBox" Grid.Row="17" Margin="12,0,10,10" HorizontalAlignment="Left" SelectionChanged="JumpedToLinkedAccountComboBox_SelectionChanged"/>
+                                            </StackPanel>
+
+                                        </Grid>
+
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="3" >
+                                <StackPanel  Orientation="Vertical" >
+                                    <StackPanel Name="PlayerActionsBorderStackPanel" Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                    <StackPanel Name="PlayerActionsStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="PlayerActionsStackPanel_IsVisibleChanged" >
+                                        <TextBlock Margin="7,5,0,0"  Name="PlayerActionsTextBlock" FontWeight="Bold">Player Actions</TextBlock>
+                                        <Image Margin="120,0,5,0" Name="PlActionsImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                    </StackPanel>
+
+                                    <StackPanel Name="PlActionsSubStackPanel" Visibility="Collapsed">
+                                        <ScrollViewer Height="475" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top">
+                                            <StackPanel>
+                                                <Grid Grid.Row="0">
+                                                    <StackPanel Orientation="Vertical" Name="AdjustPlayerStatusStackPanel">
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="AdjustPlayerStatusTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Adjust Player Tier</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="1">
+                                                    <StackPanel Orientation="Vertical" Name="AdjustChoiceCreditsStackPanel" Visibility="Hidden" >
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="AdjustChoiceCreditsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Adjust Choice Credits</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="2">
+                                                    <StackPanel Orientation="Vertical" Name="AdjustBucketBalanceStackPanel" >
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="AdjustPromoTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Adjust Bucket Value</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="3">
+                                                    <StackPanel Orientation="Vertical" Name="LinkPlayerStackPanel" >
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="LinkPlayerTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Link Player</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="4">
+                                                    <StackPanel Orientation="Vertical" Name="UnlinkPlayerStackPanel">
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="UnlinkPlayerTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Unlink Player</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                               
+                                                <Grid Grid.Row="6">
+                                                    <StackPanel Orientation="Vertical" Name="PlayerInformationSyncStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="PlayerInformationSyncTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Information Sync</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="7">
+                                                    <StackPanel Orientation="Vertical" Name="PushPlayerEnrollmentStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="PushPlayerEnrollmentTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Push Player Enrollment</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="8">
+                                                    <StackPanel Orientation="Vertical" Name="ManagePlayerInterestStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ManagePlayerInterestTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Manage Player Interest</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="9">
+                                                    <StackPanel Orientation="Vertical" Name="ViewCommentStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewCommentTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">View Comments</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="10">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPromotionStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPromotionTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">View Promotions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="11">
+                                                    <StackPanel Orientation="Vertical"  Name="ViewPlayerOffersStackPanel">
+
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPlayerOffersTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Offers</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="12">
+                                                    <StackPanel Orientation="Vertical"  Name="IssueCompStackPanel">
+
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewIssueCompTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Issue Comp</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="13">
+                                                    <StackPanel Orientation="Vertical"  Name="OptInStackPanel">
+
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewOptInTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Opt In</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="14">
+                                                    <StackPanel Orientation="Vertical" Name="AdjustGiftPointsStackPanel" Visibility="Hidden" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="AdjustGiftPointsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Adjust Gift Points</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="15">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPendingEarningsStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPendingEarningsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">View Pending Earnings</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="16">
+                                                    <StackPanel Orientation="Vertical" Name="ManageContactInformationStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ManageContactInformationTextBlock" Margin="7,5,0,0" MouseDown="Grid_MouseDown" FontFamily="Helvetica" FontSize="12" >Manage Contact Information</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="17">
+                                                    <StackPanel Orientation="Vertical" Name="PrintCardStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="PrintCardTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Print Card</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="18">
+                                                    <StackPanel Orientation="Vertical" Name="ManageGuestPreferencesStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ManageGuestPreferencesTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Manage Guest Preferences</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="19">
+                                                    <StackPanel Orientation="Vertical" Name="EditEnrollPlayerStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="EditEnrollPlayerTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Edit Patron Data</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                
+                                                <Grid Grid.Row="20">
+                                                    <StackPanel Orientation="Vertical" Name="EventBlockStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="EventBlockTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Event Block</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="21">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPointTransactionsStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPointTransactionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Transactions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="22">
+                                                    <StackPanel Orientation="Vertical" Name="ViewPromoTransactionsStackPanel" >
+                                                        <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPromoTransactionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Promo Transactions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="23">
+                                                    <StackPanel Orientation="Vertical" Name="ViewKioskPromotionsStackPanel" >
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewKioskPromotionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Kiosk Promotions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="24">
+                                                    <StackPanel Orientation="Vertical" Name="ArchivePlayerStatusStackPanel">
+                                                        <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
+                                                            <TextBlock Name="PlayerArchivalStatusTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Archival Status</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="25">
+                                                    <StackPanel Orientation="Vertical" Name="AddResetPlayerPinStackPanel" >
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="AddResetPinTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Add Pin</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="26">
+                                                    <StackPanel Orientation="Vertical" Name="ViewProfitabilityStackPanel" >
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewProfitabilityTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Profitability</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="27">
+                                                    <StackPanel Orientation="Vertical" Visibility="Collapsed" Name="ViewPlayerTransactionsStackPanel" >
+                                                        <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="ViewPlayerTransactionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Transactions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="28">
+                                                    <StackPanel Orientation="Vertical" Name="BalanceExpirationExceptionStackPanel" >
+
+                                                        <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                            <TextBlock Name="BalanceExpirationExceptionTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Balance Expiration Exception</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="29">
+                                                    <StackPanel Orientation="Vertical" Name="ViewManagePlayerExclusionsStackPanel">
+                                                        <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
+                                                            <TextBlock Name="ViewManagePlayerExclusionsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Manage Player Exclusions</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <!--<Grid Grid.Row="29">
+                                                    <StackPanel Orientation="Vertical" Name="ArchivePlayerStatusStackPanel">
+                                                        <StackPanel VerticalAlignment="Center" Height="25" Background="#FFFFFF">
+                                                            <TextBlock Name="PlayerArchivalStatusTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Archival Status</TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel  Background="#DAD9D9" Height="3">
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>-->
+                                            </StackPanel>
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="4">
+                                <StackPanel Orientation="Vertical" >
+                                    <StackPanel Name="PlayerHistoryBorderStackPanel" Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                    <StackPanel VerticalAlignment="Center" Height="25" Orientation="Horizontal" Name="PlayerHistoryStackPanel"  Background="#DAD9D9" IsVisibleChanged="PlayerHistoryStackPanel_IsVisibleChanged">
+                                        <TextBlock Margin="7,5,0,0" Name="PlayerHistoryTextBlock" FontWeight="Bold">Player History</TextBlock>
+                                        <Image Margin="120,0,5,0" Name="PlHistoryImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                    </StackPanel>
+                                    <StackPanel Name="PlHistorySubStackPanel" Visibility="Collapsed">
+                                        <StackPanel>
+                                            <Grid Grid.Row="0">
+                                                <StackPanel Orientation="Vertical" Name="ViewBucketBalancePopupStackPanel" >
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewBucketBalancePopupTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Bucket Balances Popup</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="1">
+                                                <StackPanel Orientation="Vertical" Name="ViewPlayerStatusHistoryStackPanel" >
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewPlayerStatusHistoryTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Status History</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="2">
+                                                <StackPanel Orientation="Vertical" Name="ViewStatuspointEarningsStackPanel" Visibility="Collapsed">
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewStatuspointEarningsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Status Point Earnings</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                            </Grid>                                                                                        
+                                            <Grid Grid.Row="5">
+                                                <StackPanel Orientation="Vertical" Visibility="Collapsed"  Name="ViewCompTransactionsHistStackPanel">
+
+                                                    <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewCompTransactionsHistTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Choice Comp Transactions</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="6">
+                                                <StackPanel Orientation="Vertical"  Name="ViewDiscretionaryCompTabStackPanel">
+
+                                                    <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewDiscretionaryCompTransactionsHistTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Discretionary Comps</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>                                            
+                                            <Grid Grid.Row="8">
+                                                <StackPanel Orientation="Vertical"  Name="ViewPlayerRunningBalancesHistStackPanel">
+
+                                                    <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewPlayerRunningBalancesHistTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Running Balances</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="9">
+                                                <StackPanel Orientation="Vertical"  Name="CashbackEarningsHistStackPanel">
+
+                                                    <StackPanel VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="CashbackEarningsHistTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Player Earnings</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="10">
+                                                <StackPanel Orientation="Vertical" Visibility="Collapsed" Name="ViewGiftPointStackPanel">
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewGiftpointEarningsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Gifts Point Earnings</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                            </Grid>
+                                            <Grid Grid.Row="11">
+                                                <StackPanel Orientation="Vertical" Name="ViewManageOverflowEarningsStackPanel">
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewManageOverflowEarningsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Manage Overflow Earnings</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                            </Grid>
+                                            <Grid Grid.Row="12">
+                                                <StackPanel Orientation="Vertical" Name="ViewBucketAwardsStackPanel">
+
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewBucketAwardsTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" >Bucket Awards</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                            </Grid>
+
+                                            <Grid Grid.Row="13">
+                                                <StackPanel Orientation="Vertical" Name="PlayerTransactionLogStackPanel" >
+                                                    <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="PlayerTransactionLogTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown">Player Transaction Log</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <Grid Grid.Row="14">
+                                                <StackPanel Orientation="Vertical" Name="ViewUserTransactionLogStackPanel">
+                                                    <StackPanel  VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
+                                                        <TextBlock Name="ViewUserTransactionLogTextBlock" Margin="7,5,0,0" FontFamily="Helvetica" FontSize="12" MouseDown="Grid_MouseDown" >User Transaction Log</TextBlock>
+                                                    </StackPanel>
+                                                    <StackPanel  Background="#DAD9D9" Height="3">
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>                           
+                            <Grid Grid.Row="6">
+
+                                <StackPanel Orientation="Vertical"   Name="EnrollPlayerStackPanel" Visibility="Collapsed">
+                                    <StackPanel VerticalAlignment="Center" Height="25" >
+                                        <TextBlock Name="EnrollPlayer"  FontWeight="Bold" Margin="7,5,0,0"  >Enroll Player</TextBlock>
+                                    </StackPanel>
+                                    <StackPanel  Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Grid.Row="7">
+
+                                <StackPanel Orientation="Vertical"   Name="TicketPickUpStackPanel" Visibility="Collapsed">
+                                    <StackPanel VerticalAlignment="Center" Height="25" >
+                                        <TextBlock Name="TicketPickUpTextBlock"  FontWeight="Bold" Margin="7,5,0,0">Ticket Pick Up</TextBlock>
+                                    </StackPanel>
+                                    <StackPanel  Background="#999A9B" Height="3">
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                        </Grid>
+                        <Grid Grid.Row="3" Background="#E5E5E5" Width="auto" Height="auto"></Grid>
+
+                    </Grid>
+                </Border>
+            </acv:DockableContainer.RightPanelContent>
+            <acv:DockableContainer.LeftPanelContent>
+                <Grid  Grid.Column="0" Name="grdMainControlHolder">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <!--<Viewbox>-->
+                    <Grid x:Name="ModalPopUpHolder" Grid.Row="0" Height="auto" Width="auto">
+
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" >
+                            <Grid  x:Name="ModalPopUpHolderInner" Width="auto"  Height="auto">
+                                <Border Name="PatronMatchPanel" Height="auto" Width="auto" VerticalAlignment="Center" HorizontalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0"  Visibility="Hidden">
+                                    <StackPanel Height="auto" Width="auto">
+                                        <StackPanel>
+                                            <Grid Name="ModalPopUpHolderInnerTitle" Background="{DynamicResource TitleBackGroundColor}">
+                                                <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >PATRON MATCH</TextBlock>
+                                                <Button Name="CloseButton" Background="Transparent" BorderBrush="Transparent" Foreground="White" HorizontalAlignment="Right" Click="CloseButton_Click" FontWeight="Black" FontSize="12" Margin="1,1,1,1" Height="21" Width="21" ToolTip="Close" Style="{StaticResource CloseButtonStyle}">
+
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!--<Grid Margin="0,0,0,0" Height="auto" Width="auto"  VerticalAlignment="Top" HorizontalAlignment="Center">
+                            
+                            
+                            <ig:XamGrid  Background="GhostWhite" 
+                            Margin="0,0,0,0" x:Name="PatronMatchxamGrid" 
+                            CellClicked="PatronMatchxamGrid_CellClicked"
+                            Height="auto" VerticalAlignment="Top"   AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
+                                <ig:XamGrid.SelectionSettings>
+                                    <ig:SelectionSettings CellClickAction="SelectRow" CellSelection="Single" RowSelection="Single" />
+                                </ig:XamGrid.SelectionSettings>
+                                <ig:XamGrid.Columns>
+                                    <ig:TextColumn Key="UniversalPlayerId" HeaderText="Player ID" IsReadOnly="True">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="LastName" HeaderText="Last Name" IsReadOnly="True">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="FirstName" HeaderText="First Name" IsReadOnly="True">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="MiddleName" HeaderText="MI" IsReadOnly="True" Width="auto" >
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="City" HeaderText="City" IsReadOnly="True" >
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="State" HeaderText="ST" IsReadOnly="True"  Width="auto">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="DateOfBirth" HeaderText="DOB" IsReadOnly="True" FormatString="{}{0:d}">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="PropertyName" HeaderText="Prop" IsReadOnly="True" Width="auto">
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="TierName" HeaderText="Tier" IsReadOnly="True" >
+                                        <ig:TextColumn.HeaderStyle>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Background"  Value="#91191D" />
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </Style>
+                                        </ig:TextColumn.HeaderStyle>
+                                    </ig:TextColumn>
+                                    
+                                </ig:XamGrid.Columns>
+                                <ig:XamGrid.EditingSettings>
+                                    <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                                </ig:XamGrid.EditingSettings>
+                                <
+                                <ig:XamGrid.PagerSettings>
+                                    <ig:PagerSettings AllowPaging="Bottom" PageSize="13"  />
+                                </ig:XamGrid.PagerSettings>
+                                <ig:XamGrid.SortingSettings>
+                                    <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                </ig:XamGrid.SortingSettings>
+                            </ig:XamGrid>
+                           
+                            <Label Name="NoPlayerFound" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+
+                        </Grid>-->
+                                        <Grid Margin="0,0,0,0" Height="auto" Width="auto"  VerticalAlignment="Top" HorizontalAlignment="Center">
+
+
+                                            <ig:XamGrid  Background="GhostWhite" x:Name="PatronMatchxamGrid"
+                  CellClicked="PatronMatchxamGrid_CellClicked" Margin="0,0,0,0"
+                  Height="575" VerticalAlignment="Top"   AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
+                                                <ig:XamGrid.Resources>
+                                                    <Style TargetType="{x:Type ig:CellControl}" x:Key="DapPlayerStyle">
+                                                        <Style.Triggers>
+                                                           <DataTrigger Binding="{Binding HasPropertyDAPPlan}" Value="True">
+                                                                <Setter Property="Background" Value="#E8E6D1" />
+                                                                <Setter Property="Foreground" Value="Transparent" />
+                                                                <Setter Property="FontWeight" Value="Bold"></Setter>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding HasPropertyDAPPlan}" Value="True">
+                                                                <DataTrigger.EnterActions>
+                                                                    <BeginStoryboard>
+                                                                        <Storyboard x:Name="PropBlink" AutoReverse="True" RepeatBehavior="Forever">
+                                                                            <ColorAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetProperty="(Foreground).(SolidColorBrush.Color)">
+                                                                                <EasingColorKeyFrame KeyTime="00:00:0.8"  Value="Orange" />
+                                                                            </ColorAnimationUsingKeyFrames>
+
+                                                                        </Storyboard>
+                                                                    </BeginStoryboard>
+                                                                </DataTrigger.EnterActions>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding HasDAPPlan}" Value="True">
+                                                                <DataTrigger.EnterActions>
+                                                                    <BeginStoryboard>
+                                                                        <Storyboard x:Name="Blink" AutoReverse="True" RepeatBehavior="Forever">
+                                                                            <ColorAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetProperty="(Foreground).(SolidColorBrush.Color)">
+                                                                                <EasingColorKeyFrame KeyTime="00:00:0.8"  Value="#FC1608" />
+                                                                            </ColorAnimationUsingKeyFrames>
+
+                                                                        </Storyboard>
+                                                                    </BeginStoryboard>
+                                                                </DataTrigger.EnterActions>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsInHouse}" Value="YES">
+                                                                <Setter Property="Foreground" Value="Green" />
+                                                                <Setter Property="FontWeight" Value="Bold"></Setter>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding HasDAPPlan}" Value="True">
+                                                                <Setter Property="Background" Value="#E8E6D1" />
+                                                                <Setter Property="Foreground" Value="Transparent" />
+                                                                <Setter Property="FontWeight" Value="Bold"></Setter>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsPlayerMerged}" Value="True">
+                                                                <Setter Property="Foreground" Value="RoyalBlue" />
+                                                                <Setter Property="FontWeight" Value="Bold"></Setter>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ig:XamGrid.Resources>
+
+                                                <ig:XamGrid.SelectionSettings>
+                                                    <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                                </ig:XamGrid.SelectionSettings>
+                                                <ig:XamGrid.Columns>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="UniversalPlayerId" HeaderText="Player ID" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="LastName" HeaderText="Last Name" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="FirstName" HeaderText="First Name" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="MiddleName" HeaderText="MI" IsReadOnly="True" Width="55" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="City" HeaderText="City" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="State" HeaderText="ST" IsReadOnly="True"  Width="55" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="DateOfBirth" HeaderText="DOB" IsReadOnly="True" FormatString="{}{0:d}" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="PropertyName" HeaderText="Prop" IsReadOnly="True" Width="65" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="TierName" HeaderText="Tier" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="HasDAPPlan" HeaderText="HasDAPPlan" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                                    <ig:TextColumn CellStyle="{StaticResource DapPlayerStyle}" Key="IsInHouse" HeaderText="In-House" IsReadOnly="True" Width="65" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+
+                                                    <!--<ig:TextColumn Key="Host" HeaderText="Host" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>-->
+                                                </ig:XamGrid.Columns>
+                                                <ig:XamGrid.EditingSettings>
+                                                    <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                                                </ig:XamGrid.EditingSettings>
+                                                <!--<ig:XamGrid.FilteringSettings>
+                                                    <ig:FilteringSettings AllowFiltering="FilterMenu"/>
+                                                </ig:XamGrid.FilteringSettings>-->
+                                                <ig:XamGrid.PagerSettings>
+                                                    <ig:PagerSettings AllowPaging="Bottom" PageSize="13"  />
+                                                </ig:XamGrid.PagerSettings>
+                                                <ig:XamGrid.SortingSettings>
+                                                    <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                                </ig:XamGrid.SortingSettings>
+                                            </ig:XamGrid>
+                                            <Label Name="NoPlayerFound" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+
+
+                            </Grid>
+                        </ScrollViewer>
+                        <Border Name="LoadingPanel" VerticalAlignment="Center" HorizontalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="1" Margin="25,62,25,12" Visibility="Hidden" >
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="80"/>
+                                </Grid.RowDefinitions>
+                                <Grid Name="LoadingTitle" Background="{DynamicResource TitleBackGroundColor}" Grid.Row="0">
+                                    <TextBlock  Margin="5,0,0,0"  FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White">Loading</TextBlock>
+                                </Grid>
+                                <Grid Width="200" Grid.Row="1">
+                                    <TextBlock Name="MessageTextBlock" TextAlignment="Center" VerticalAlignment="Center" FontSize="11" Margin="5,0,0,0" FontWeight="Black"  TextWrapping="WrapWithOverflow" >
+                    &lt;Message>
+                                    </TextBlock>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <!--</Viewbox>-->
+                    <!--<Grid Grid.Row="2" Background="#DAD9D9" Name="gridFooter" Height="150" Margin="0,0,0,0" VerticalAlignment="Bottom"></Grid>-->
+                </Grid>
+            </acv:DockableContainer.LeftPanelContent>
+        </acv:DockableContainer>
+        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed"  IsVisibleChanged="ConfirmBox_IsVisibleChanged"></acv:uctlConfirmationBox>
+    </Grid>
+
+
+</UserControl>

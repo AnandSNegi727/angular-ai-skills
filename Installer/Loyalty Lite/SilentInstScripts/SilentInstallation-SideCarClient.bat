@@ -1,0 +1,9 @@
+set SetupEXE=SideCarClient-10.1000.401.4
+set SERVICE_IP=172.28.70.6:8090
+set ATI_DB_SERVER=172.28.70.24
+set ATI_DB_NAME=WinOasis
+set ATI_DB_USER=sa
+set ATI_DB_PASSWORD=Password1
+
+"%SetupEXE%" /s /v" /qn /lv installlog_SideCarClient.txt" /v"EDIT_SERVICE_IP=%SERVICE_IP%" /v"EDIT_ATIDB_SERVER=%ATI_DB_SERVER%" /v"EDIT_ATIDB_NAME=%ATI_DB_NAME%" /v"EDIT_ATIDB_USER=%ATI_DB_USER%" /v"EDIT_ATIDB_PASSWORD=%ATI_DB_PASSWORD%" /debuglog
+

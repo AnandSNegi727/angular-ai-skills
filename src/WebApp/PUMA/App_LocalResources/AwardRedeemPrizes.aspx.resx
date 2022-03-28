@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADDRESS_MANDATORY_FOR_M" xml:space="preserve">
+    <value>Address Is Mandatory For Prizes With Status Marked As 'M'</value>
+  </data>
+  <data name="ALERT" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="AWARD_EVENT_PRIZE_DETAILS" xml:space="preserve">
+    <value>Award Event Prize Details</value>
+  </data>
+  <data name="AWARD_REDEEM_PRIZES" xml:space="preserve">
+    <value>Award Redeem Prizes</value>
+  </data>
+  <data name="BACK" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="BUCKET_BALANCE_MSG" xml:space="preserve">
+    <value>Player has no balance for</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CHARGE" xml:space="preserve">
+    <value>Charge</value>
+  </data>
+  <data name="COMMENT" xml:space="preserve">
+    <value>Comment:</value>
+  </data>
+  <data name="COUNTRY" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="DDL_SELECT" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="DROP_SHIP_ADDRESS" xml:space="preserve">
+    <value>Drop Ship Address (*)</value>
+  </data>
+  <data name="DROP_SHIP_THIS_PRIZE" xml:space="preserve">
+    <value>Drop Ship This Prize</value>
+  </data>
+  <data name="EMAIL" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ENTER_COMMENT" xml:space="preserve">
+    <value>Enter Your Comment</value>
+  </data>
+  <data name="ENTER_PASSWORD" xml:space="preserve">
+    <value>Enter Your Password</value>
+  </data>
+  <data name="ENTER_PIN" xml:space="preserve">
+    <value>Enter Pin</value>
+  </data>
+  <data name="ENTER_PLAYER_PIN" xml:space="preserve">
+    <value>Enter Player Pin</value>
+  </data>
+  <data name="ENTER_SHIP_ADDRESS" xml:space="preserve">
+    <value>Enter Shipping Address</value>
+  </data>
+  <data name="ENTER_SHOPPING_LIST" xml:space="preserve">
+    <value>Enter shopping list</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="EXC_MESSAGE" xml:space="preserve">
+    <value>Exception Message</value>
+  </data>
+  <data name="FIND_PLAYER" xml:space="preserve">
+    <value>Find Player</value>
+  </data>
+  <data name="FUN_NOT_ALLOWED" xml:space="preserve">
+    <value>Function not allowed due to account status.</value>
+  </data>
+  <data name="GRD_COST" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="GRD_QTY" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="GRD_REDEEM_USING" xml:space="preserve">
+    <value>Redeem Using</value>
+  </data>
+  <data name="GRD_STATUS" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="INVALID_EMAIL" xml:space="preserve">
+    <value>Invalid E-Mail ID</value>
+  </data>
+  <data name="INVALID_PASSWORD" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="INVALID_PIN" xml:space="preserve">
+    <value>Pin is not valid</value>
+  </data>
+  <data name="INVALID_SPLIT_VALUES" xml:space="preserve">
+    <value>Invalid Split Values</value>
+  </data>
+  <data name="IS" xml:space="preserve">
+    <value>is </value>
+  </data>
+  <data name="LBL_CITY" xml:space="preserve">
+    <value>City (*)</value>
+  </data>
+  <data name="LBL_STATE" xml:space="preserve">
+    <value>State (*)</value>
+  </data>
+  <data name="LBL_ZIPCODE" xml:space="preserve">
+    <value>Zip Code (*)</value>
+  </data>
+  <data name="LOADING" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="MAX_DAILY_REDEMPTION_LIMIT_REACHED" xml:space="preserve">
+    <value>Max Daily Redemption Limit reached</value>
+  </data>
+  <data name="MAX_SPLIT_EXCEEDS" xml:space="preserve">
+    <value>Max Split Exceeded. Max Split is :</value>
+  </data>
+  <data name="MAX_TRANS_REDEMPTION_LIMIT_REACHED" xml:space="preserve">
+    <value>Max Single Transaction Redemption Limit reached</value>
+  </data>
+  <data name="MAX_TRAN_LIMIT" xml:space="preserve">
+    <value>Maximum transaction limit for this bucket</value>
+  </data>
+  <data name="MESSAGE" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="MIN_TRANS_REDEMPTION_LIMIT_NOT_MET" xml:space="preserve">
+    <value>Min Single Transaction Redemption Limit not met</value>
+  </data>
+  <data name="MORE" xml:space="preserve">
+    <value> more</value>
+  </data>
+  <data name="NEXT" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NOT_SUFFICIENT_BALANCE" xml:space="preserve">
+    <value>You Don't Have Sufficient Balance To Redeem Selected Prizes</value>
+  </data>
+  <data name="NO_CHARGE" xml:space="preserve">
+    <value>No Charge</value>
+  </data>
+  <data name="NO_PRIZE_SELECTED" xml:space="preserve">
+    <value>No Prize Selected For Redemption</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="PHONE_NUMBER" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="PLAYER_ACC_TEMPERED" xml:space="preserve">
+    <value>Player Account is tempered. Return this Prize and unfreeze player account. Try again to redeem the Prize.</value>
+  </data>
+  <data name="PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="PLAYER_IS_NOT_PARTICIPANT" xml:space="preserve">
+    <value>The player is not a participant in this event.</value>
+  </data>
+  <data name="PLAYER_NAME" xml:space="preserve">
+    <value>Player Name</value>
+  </data>
+  <data name="PLAYER_NAME_COLON" xml:space="preserve">
+    <value>Player Name:</value>
+  </data>
+  <data name="PLAYER_NOT_FOUND" xml:space="preserve">
+    <value>Player Not Found</value>
+  </data>
+  <data name="PLEASE_ENTER_VALUES_MSG" xml:space="preserve">
+    <value>Please enter required fields</value>
+  </data>
+  <data name="PRINT_PDF" xml:space="preserve">
+    <value>Print PDF</value>
+  </data>
+  <data name="PRINT_SHOPPING_LIST" xml:space="preserve">
+    <value>Print Shopping List</value>
+  </data>
+  <data name="PRINT_TEXT" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="PRIZE_NAME" xml:space="preserve">
+    <value>Prize Name</value>
+  </data>
+  <data name="PRIZE_NOT_REDEEMED" xml:space="preserve">
+    <value>Prizes Not Redeemed. Please try again.</value>
+  </data>
+  <data name="PRIZE_REDEEMED_SUCCESS" xml:space="preserve">
+    <value>Prize Redeemed Successfully.</value>
+  </data>
+  <data name="PRIZE_VALUE" xml:space="preserve">
+    <value>Prize Value</value>
+  </data>
+  <data name="PRIZE_VOUCHER_PRINT" xml:space="preserve">
+    <value>Prize Voucher Print</value>
+  </data>
+  <data name="REASON" xml:space="preserve">
+    <value>Reason:</value>
+  </data>
+  <data name="REDEEM" xml:space="preserve">
+    <value>Redeem</value>
+  </data>
+  <data name="REDEEMABLE_EVENTS" xml:space="preserve">
+    <value>Redeemable Events</value>
+  </data>
+  <data name="REDEEM_PRIZES_LIST" xml:space="preserve">
+    <value>Redeemed Prizes List</value>
+  </data>
+  <data name="REQUIRED" xml:space="preserve">
+    <value>*Required</value>
+  </data>
+  <data name="REQ_PRIZE_VALUE" xml:space="preserve">
+    <value>Prize Value Is Required</value>
+  </data>
+  <data name="REQ_SPLIT" xml:space="preserve">
+    <value>Splits Required</value>
+  </data>
+  <data name="SAVE" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SEARCH" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SELECT_DDL" xml:space="preserve">
+    <value>--Select--</value>
+  </data>
+  <data name="SELECT_EVENT_FIRST" xml:space="preserve">
+    <value>Please Select An Event First</value>
+  </data>
+  <data name="SELECT_PLAYER_FIRST" xml:space="preserve">
+    <value>Please Select An Player First</value>
+  </data>
+  <data name="SELECT_REASON" xml:space="preserve">
+    <value>Select a Reason</value>
+  </data>
+  <data name="SHIPPING_ADD_SAVE_SUCCESS" xml:space="preserve">
+    <value>Shipping Address Saved</value>
+  </data>
+  <data name="SHIPPING_NOT_SAVE" xml:space="preserve">
+    <value>Shipping Address Not Saved</value>
+  </data>
+  <data name="SHIP_ADD_UPDATE" xml:space="preserve">
+    <value>Shipping Address Updated</value>
+  </data>
+  <data name="SPLIT" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="SPLIT_COUNT" xml:space="preserve">
+    <value>Split Count</value>
+  </data>
+  <data name="SPLIT_NOT_SAVED" xml:space="preserve">
+    <value>Splits Not Saved</value>
+  </data>
+  <data name="SPLIT_SAVE_SUCCESS" xml:space="preserve">
+    <value>Splits Saved Successfully</value>
+  </data>
+  <data name="SPLIT_UPDATE_SUCCESS" xml:space="preserve">
+    <value>Splits Updated Successfully</value>
+  </data>
+  <data name="SPLIT_VALUES" xml:space="preserve">
+    <value>Split Values</value>
+  </data>
+  <data name="SPLI_VALUE_POPUP" xml:space="preserve">
+    <value>Split Value</value>
+  </data>
+  <data name="SUM_SPLIT_VALUE_MSG" xml:space="preserve">
+    <value>Sum Of All Splits Should Be Equal To Prize Value</value>
+  </data>
+  <data name="SWIPE_ENTER_PLAYER_ID" xml:space="preserve">
+    <value>Swipe or Enter Player ID</value>
+  </data>
+  <data name="TIER_COLON" xml:space="preserve">
+    <value>Tier :</value>
+  </data>
+  <data name="TOTAL_POINTS_TO_REDEEM" xml:space="preserve">
+    <value>Total Points To Redeem :</value>
+  </data>
+  <data name="TO_REDEEM" xml:space="preserve">
+    <value> to redeem</value>
+  </data>
+  <data name="USER_NOT_AUTHORIZED" xml:space="preserve">
+    <value>User does not have permissions to use this function</value>
+  </data>
+  <data name="VALIDATE_PIN" xml:space="preserve">
+    <value>Validate Pin</value>
+  </data>
+  <data name="VIEW" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="VIEW_PLAYER_BALANCE" xml:space="preserve">
+    <value>View Player Balance</value>
+  </data>
+  <data name="YOU_NEED" xml:space="preserve">
+    <value> You need</value>
+  </data>
+</root>

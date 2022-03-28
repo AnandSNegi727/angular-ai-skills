@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HALo.SideCar.Business" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Business" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:simpleType name="HALoSideCarDataAccess.OverRideType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="AdjustTierPoint" />
+      <xs:enumeration value="Adjustplayertier" />
+      <xs:enumeration value="AdjustCompEarning" />
+      <xs:enumeration value="IssueComp" />
+      <xs:enumeration value="AdjustChoiceCredit" />
+      <xs:enumeration value="Linkplayer" />
+      <xs:enumeration value="Unlinkplayer" />
+      <xs:enumeration value="RedeemChoiceCredit" />
+      <xs:enumeration value="ResetTier" />
+      <xs:enumeration value="DeleteDAP" />
+      <xs:enumeration value="PinUpdate" />
+      <xs:enumeration value="AddPlayerToPromotionList" />
+      <xs:enumeration value="VoidComp" />
+      <xs:enumeration value="VoidDiscretionaryComp" />
+      <xs:enumeration value="AssignOffer" />
+      <xs:enumeration value="DeleteOffer" />
+      <xs:enumeration value="AdjustCashbackPoints" />
+      <xs:enumeration value="AdjustAwarded">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10015</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AdjustActivated">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10016</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PurgeException">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20017</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="RedeemOffer">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">30018</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="UserLogin">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20019</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AdjustGiftPoints">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20021</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AdjustTheoEarning">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20022</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ReserveOffer">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20023</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="HALoSideCarDataAccess.OverRideType" nillable="true" type="tns:HALoSideCarDataAccess.OverRideType" />
+</xs:schema>

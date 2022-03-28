@@ -1,0 +1,552 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Attachment" xml:space="preserve">
+    <value>attachment; filename=SeedBucket.xlsx</value>
+  </data>
+  <data name="BgColor" xml:space="preserve">
+    <value>bg-color</value>
+  </data>
+  <data name="btnCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="BucketSeedValidCrtErrMsg" xml:space="preserve">
+    <value>Please enter valid criteria.</value>
+  </data>
+  <data name="ChkSpanActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="CmdTypeDel" xml:space="preserve">
+    <value>del</value>
+  </data>
+  <data name="ColAmount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="ColBalanceExpirationRuleID" xml:space="preserve">
+    <value>BalanceExpirationRuleID</value>
+  </data>
+  <data name="ColInsertedBy" xml:space="preserve">
+    <value>InsertedBy</value>
+  </data>
+  <data name="ColInsertedDTO" xml:space="preserve">
+    <value>InsertedDTO</value>
+  </data>
+  <data name="ColNameBucketBal" xml:space="preserve">
+    <value>Bucket Balance</value>
+  </data>
+  <data name="ColNameUniversalId" xml:space="preserve">
+    <value>Universal ID</value>
+  </data>
+  <data name="ColPropertyID" xml:space="preserve">
+    <value>PropertyID</value>
+  </data>
+  <data name="ColUniversalPlayerID" xml:space="preserve">
+    <value>UniversalPlayerID</value>
+  </data>
+  <data name="ContentDesp" xml:space="preserve">
+    <value>Content-Disposition</value>
+  </data>
+  <data name="DdlCriteriaValue1" xml:space="preserve">
+    <value>% of Bucket Balance</value>
+  </data>
+  <data name="DdlCriteriaValue2" xml:space="preserve">
+    <value>Fixed Amount</value>
+  </data>
+  <data name="DdlCrtFixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="ddlExprOldrThnValue1" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="ddlExprOldrThnValue2" xml:space="preserve">
+    <value>Weeks</value>
+  </data>
+  <data name="ddlExprOldrThnValue3" xml:space="preserve">
+    <value>Months</value>
+  </data>
+  <data name="ddlExprOldrThnValue4" xml:space="preserve">
+    <value>Quarters</value>
+  </data>
+  <data name="ddlExprOldrThnValue5" xml:space="preserve">
+    <value>Years</value>
+  </data>
+  <data name="DdlStatusValue1" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="DdlStatusValue2" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="DdlStatusValue3" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="DeleteExistingTierValues" xml:space="preserve">
+    <value>Please delete the existing tier seeded values to override the new values.</value>
+  </data>
+  <data name="DivCriteriaValueTxt" xml:space="preserve">
+    <value>Criteria</value>
+  </data>
+  <data name="DivMaxValueTxt" xml:space="preserve">
+    <value>Max Bucket Value</value>
+  </data>
+  <data name="DivMinValueTxt" xml:space="preserve">
+    <value>Min Bucket Value</value>
+  </data>
+  <data name="EmptySpace" xml:space="preserve">
+    <value>&amp;nbsp;</value>
+  </data>
+  <data name="ErrExpRuleDeleMsg" xml:space="preserve">
+    <value>ExpirationRule is marked for deletion. Click save to confirm.</value>
+  </data>
+  <data name="ErrExpSeeLogs" xml:space="preserve">
+    <value>Error, see log for more details</value>
+  </data>
+  <data name="ErrMsgDefBuckSeeding" xml:space="preserve">
+    <value>Please define bucket seeding.</value>
+  </data>
+  <data name="ErrMsgDuplicateUId" xml:space="preserve">
+    <value>Duplicate record with same Universal ID</value>
+  </data>
+  <data name="ErrMsgEnvalidColumn" xml:space="preserve">
+    <value>File has invalid column name.</value>
+  </data>
+  <data name="ErrMsgExpirationSelectRule" xml:space="preserve">
+    <value>Kindly select a expiration Rule.</value>
+  </data>
+  <data name="ErrMsgExpRuleSaveSuccess" xml:space="preserve">
+    <value>Expiration Rule created successfully.</value>
+  </data>
+  <data name="ErrMsgExpRuleUpdateSuccess" xml:space="preserve">
+    <value>Expiration Rule updated successfully.</value>
+  </data>
+  <data name="ErrMsgFileType" xml:space="preserve">
+    <value>Please upload only csv or xlsx file.</value>
+  </data>
+  <data name="ErrMsgFineNotSelected" xml:space="preserve">
+    <value>Invalid file or Please select file to upload.</value>
+  </data>
+  <data name="ErrMsgInvalidColNo" xml:space="preserve">
+    <value>Invalid no of colums.</value>
+  </data>
+  <data name="ErrMsgInvalidFile" xml:space="preserve">
+    <value>Invalid file.</value>
+  </data>
+  <data name="ErrMsgInvBucketBal" xml:space="preserve">
+    <value>Invalid Bucket Balance at Row:</value>
+  </data>
+  <data name="ErrMsgInvUId" xml:space="preserve">
+    <value>Invalid Universal ID at Row:</value>
+  </data>
+  <data name="ErrMsgOlderThan" xml:space="preserve">
+    <value>Expiration Older than Value</value>
+  </data>
+  <data name="ExpRuleDetail" xml:space="preserve">
+    <value>Expiration Rule Detail</value>
+  </data>
+  <data name="ExpRuleErrMsg1" xml:space="preserve">
+    <value>There can be only one active rule per bucket.</value>
+  </data>
+  <data name="ExpRuleErrMsg2" xml:space="preserve">
+    <value>Please contact administrator.Error in saving Expiration Rule.</value>
+  </data>
+  <data name="ExpRuleErrMsg3" xml:space="preserve">
+    <value>Error in saving ExpirationRule.</value>
+  </data>
+  <data name="FilePath" xml:space="preserve">
+    <value>~/SampleDownloads/Limits/SeedBucket.xlsx"</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>application/vnd.ms-excel</value>
+  </data>
+  <data name="FrequencyRunEveryDay" xml:space="preserve">
+    <value>Frequency: Run Every</value>
+  </data>
+  <data name="FrequencyRunEveryMonth" xml:space="preserve">
+    <value>Frequency: Run Every</value>
+  </data>
+  <data name="FrequencyRunEveryWeek" xml:space="preserve">
+    <value>Frequency: Run Every</value>
+  </data>
+  <data name="FrequencyRunEveryYear" xml:space="preserve">
+    <value>Frequency: Run Every</value>
+  </data>
+  <data name="GrdColumn1" xml:space="preserve">
+    <value>Min Bucket Value-Max Bucket Value</value>
+  </data>
+  <data name="GrdColumn2" xml:space="preserve">
+    <value>TierName</value>
+  </data>
+  <data name="GrdColumn3" xml:space="preserve">
+    <value>Criteria</value>
+  </data>
+  <data name="GrdColumn4" xml:space="preserve">
+    <value>% Bucket Balance/Fixed Seeded Amount</value>
+  </data>
+  <data name="GrdColumn5" xml:space="preserve">
+    <value>Carry over Max Bucket Value</value>
+  </data>
+  <data name="GrdHeaderCarrOver" xml:space="preserve">
+    <value>Carry over Max &lt;br/&gt;Bucket Value</value>
+  </data>
+  <data name="GrdHeaderCriteria" xml:space="preserve">
+    <value>Criteria</value>
+  </data>
+  <data name="GrdHeaderMinMax" xml:space="preserve">
+    <value>Min Bucket Value &lt;br/&gt;Max Bucket  Value</value>
+  </data>
+  <data name="GrdHeaderPercBalanceandFixed" xml:space="preserve">
+    <value>%Bucket Balance/&lt;br/&gt;Fixed Seeded Amount</value>
+  </data>
+  <data name="GrdHeaderTier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="InvalidFileUploadErrMsg" xml:space="preserve">
+    <value>Invalid file to upload.</value>
+  </data>
+  <data name="Label11Txt" xml:space="preserve">
+    <value>Bucket to Expire</value>
+  </data>
+  <data name="lblExpirationRuleTxt" xml:space="preserve">
+    <value>Expiration Rule Name</value>
+  </data>
+  <data name="MaxMinRangeErrMsg" xml:space="preserve">
+    <value>Please enter valid Min Max Bucket Value range.</value>
+  </data>
+  <data name="MaxValueErrMsg" xml:space="preserve">
+    <value>Please enter Max Bucket  Value.</value>
+  </data>
+  <data name="MaxValueValidErrMsg" xml:space="preserve">
+    <value>Please enter valid Max Bucket Value.</value>
+  </data>
+  <data name="MinValueErrMsg" xml:space="preserve">
+    <value>Please enter Min Bucket Value.</value>
+  </data>
+  <data name="Month1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Month10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Month11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Month12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="Month2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Month3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Month4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Month5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Month6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Month7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Month8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Month9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="PerFixErrMsg" xml:space="preserve">
+    <value>Please enter valid Bucket Balance/ Fixed Seeded Amount.</value>
+  </data>
+  <data name="PnlExpirationRuleHeading" xml:space="preserve">
+    <value>Expiration Rules</value>
+  </data>
+  <data name="PopUPHeader" xml:space="preserve">
+    <value>Configure Range</value>
+  </data>
+  <data name="RedPageName" xml:space="preserve">
+    <value>ConfigExpirationRule.aspx</value>
+  </data>
+  <data name="ReqExpDate" xml:space="preserve">
+    <value>Expiration Date</value>
+  </data>
+  <data name="ReqExpirationDate" xml:space="preserve">
+    <value>Fixed Expiration Date</value>
+  </data>
+  <data name="ReqExpirationName" xml:space="preserve">
+    <value>ExpirationRule Name</value>
+  </data>
+  <data name="ReqExpirationNameLocalize" xml:space="preserve">
+    <value>ExpirationRule Name</value>
+  </data>
+  <data name="ReqExpirationTime" xml:space="preserve">
+    <value>Fixed Expiration Time</value>
+  </data>
+  <data name="ReqExpTime" xml:space="preserve">
+    <value>Expiration Time</value>
+  </data>
+  <data name="ReqInactiveValue" xml:space="preserve">
+    <value>Inactivity Value</value>
+  </data>
+  <data name="ReqMaxValue" xml:space="preserve">
+    <value>Max Bucket Value.</value>
+  </data>
+  <data name="ReqMinValue" xml:space="preserve">
+    <value>Min Bucket  Value.</value>
+  </data>
+  <data name="ReqMonthDay" xml:space="preserve">
+    <value>Month Day</value>
+  </data>
+  <data name="ReqNoOfTrips" xml:space="preserve">
+    <value>No. of Trips</value>
+  </data>
+  <data name="ReqRunValue" xml:space="preserve">
+    <value>Run Value</value>
+  </data>
+  <data name="ReqScTabbMonthDay" xml:space="preserve">
+    <value>Month Day for Schedule Tab</value>
+  </data>
+  <data name="ReqScTabStartTime" xml:space="preserve">
+    <value>Start time for Schedule Tab</value>
+  </data>
+  <data name="ReqStartTime" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="ScRunValueErrMsg" xml:space="preserve">
+    <value>Run Value for Schedule Tab</value>
+  </data>
+  <data name="ScTabDateErrMsg" xml:space="preserve">
+    <value>Expiration Date for Schedule Tab</value>
+  </data>
+  <data name="ScTabTimeErrMsg" xml:space="preserve">
+    <value>Expiration Time for Schedule Tab</value>
+  </data>
+  <data name="SeedPlayer" xml:space="preserve">
+    <value>Seed Bucket Balance by Player</value>
+  </data>
+  <data name="SeedTypeByPlayer" xml:space="preserve">
+    <value>ByPlayer</value>
+  </data>
+  <data name="SeedTypeByRange" xml:space="preserve">
+    <value>ByRange</value>
+  </data>
+  <data name="SessionTest" xml:space="preserve">
+    <value>TEST</value>
+  </data>
+  <data name="SpanCarryOver" xml:space="preserve">
+    <value>Carry over Max Bucket Value</value>
+  </data>
+  <data name="SpanExpBalAfter" xml:space="preserve">
+    <value>Expire balance after</value>
+  </data>
+  <data name="SpanExpDate" xml:space="preserve">
+    <value>Expire on date</value>
+  </data>
+  <data name="SpanInactivePlayer" xml:space="preserve">
+    <value>Expire balance if player is inactive for</value>
+  </data>
+  <data name="SpanMonthOn" xml:space="preserve">
+    <value>Month on</value>
+  </data>
+  <data name="SpanOlderThan" xml:space="preserve">
+    <value>Expire balance older than</value>
+  </data>
+  <data name="SpanOntimeOcc" xml:space="preserve">
+    <value>One time occurence</value>
+  </data>
+  <data name="SpanRecalculate" xml:space="preserve">
+    <value>Recalculate Tier Before Bucket Expiration</value>
+  </data>
+  <data name="SpanRecuringExp" xml:space="preserve">
+    <value>Recurring Expiration</value>
+  </data>
+  <data name="SpanRunDays" xml:space="preserve">
+    <value>Days at</value>
+  </data>
+  <data name="SpanSeedAmtOrPerc" xml:space="preserve">
+    <value> % Bucket Balance/ Fixed Amount</value>
+  </data>
+  <data name="SpanSeedBucked" xml:space="preserve">
+    <value>Seed Bucket Balance by Range</value>
+  </data>
+  <data name="SpanTrips" xml:space="preserve">
+    <value>Trips</value>
+  </data>
+  <data name="SpanWeeKon" xml:space="preserve">
+    <value>Week on</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value>Please enter correct Max value.</value>
+  </data>
+  <data name="Tab1" xml:space="preserve">
+    <value>Tab1</value>
+  </data>
+  <data name="Tab2" xml:space="preserve">
+    <value>Tab2</value>
+  </data>
+  <data name="Tab3" xml:space="preserve">
+    <value>Tab3</value>
+  </data>
+  <data name="TierErrMsg" xml:space="preserve">
+    <value>Please select either Min Max Bucket Value or Tier.</value>
+  </data>
+  <data name="TxtTemplate" xml:space="preserve">
+    <value>Template Sample</value>
+  </data>
+  <data name="TypeCsv" xml:space="preserve">
+    <value>.csv</value>
+  </data>
+  <data name="Typexls" xml:space="preserve">
+    <value>.xls</value>
+  </data>
+  <data name="Typexlsx" xml:space="preserve">
+    <value>.xlsx</value>
+  </data>
+  <data name="UIDMaxLenght" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="UIDMinLenght" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="WeekDay1" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="WeekDay2" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="WeekDay3" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="WeekDay4" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="WeekDay5" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="WeekDay6" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="WeekDay7" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+</root>

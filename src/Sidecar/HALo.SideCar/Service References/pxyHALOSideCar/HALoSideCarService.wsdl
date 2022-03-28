@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="HALoSideCarService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:1185/HALoSideCarService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:1185/HALoSideCarService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:1185/HALoSideCarService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IHALoSideCarService_getADDomain_InputMessage">
+    <wsdl:part name="parameters" element="tns:getADDomain" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getADDomain_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getADDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_authenticateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:authenticateUser" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_authenticateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:authenticateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_searchPlayer_InputMessage">
+    <wsdl:part name="parameters" element="tns:searchPlayer" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_searchPlayer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:searchPlayerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getPropertyList_InputMessage">
+    <wsdl:part name="parameters" element="tns:getPropertyList" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getPropertyList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getPropertyListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getTierList_InputMessage">
+    <wsdl:part name="parameters" element="tns:getTierList" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getTierList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getTierListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getExecHostList_InputMessage">
+    <wsdl:part name="parameters" element="tns:getExecHostList" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getExecHostList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getExecHostListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getAccountDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:getAccountDetails" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getAccountDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getAccountDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusTypes" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getReasonCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:getReasonCodes" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getReasonCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getReasonCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getLockTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:getLockTypes" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getLockTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getLockTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustPlayerStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:adjustPlayerStatus" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustPlayerStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:adjustPlayerStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustStatusPoints_InputMessage">
+    <wsdl:part name="parameters" element="tns:adjustStatusPoints" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustStatusPoints_OutputMessage">
+    <wsdl:part name="parameters" element="tns:adjustStatusPointsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustMomentumDollars_InputMessage">
+    <wsdl:part name="parameters" element="tns:adjustMomentumDollars" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustMomentumDollars_OutputMessage">
+    <wsdl:part name="parameters" element="tns:adjustMomentumDollarsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustUnlinkPlayer_InputMessage">
+    <wsdl:part name="parameters" element="tns:adjustUnlinkPlayer" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustUnlinkPlayer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:adjustUnlinkPlayerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustLinkPlayer_InputMessage">
+    <wsdl:part name="parameters" element="tns:adjustLinkPlayer" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_adjustLinkPlayer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:adjustLinkPlayerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusHistory" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getChoiceCreditEarnings_InputMessage">
+    <wsdl:part name="parameters" element="tns:getChoiceCreditEarnings" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getChoiceCreditEarnings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getChoiceCreditEarningsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusPointEarnings_InputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusPointEarnings" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStatusPointEarnings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getStatusPointEarningsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getChoiceCreditSpentHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:getChoiceCreditSpentHistory" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getChoiceCreditSpentHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getChoiceCreditSpentHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_LogEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogEvent" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_LogEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_LogError_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogError" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_LogError_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogErrorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStates_InputMessage">
+    <wsdl:part name="parameters" element="tns:getStates" />
+  </wsdl:message>
+  <wsdl:message name="IHALoSideCarService_getStates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getStatesResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IHALoSideCarService">
+    <wsdl:operation name="getADDomain">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getADDomain" message="tns:IHALoSideCarService_getADDomain_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getADDomainResponse" message="tns:IHALoSideCarService_getADDomain_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="authenticateUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/authenticateUser" message="tns:IHALoSideCarService_authenticateUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/authenticateUserResponse" message="tns:IHALoSideCarService_authenticateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="searchPlayer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/searchPlayer" message="tns:IHALoSideCarService_searchPlayer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/searchPlayerResponse" message="tns:IHALoSideCarService_searchPlayer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getPropertyList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getPropertyList" message="tns:IHALoSideCarService_getPropertyList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getPropertyListResponse" message="tns:IHALoSideCarService_getPropertyList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getTierList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getTierList" message="tns:IHALoSideCarService_getTierList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getTierListResponse" message="tns:IHALoSideCarService_getTierList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getExecHostList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getExecHostList" message="tns:IHALoSideCarService_getExecHostList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getExecHostListResponse" message="tns:IHALoSideCarService_getExecHostList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getAccountDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getAccountDetails" message="tns:IHALoSideCarService_getAccountDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getAccountDetailsResponse" message="tns:IHALoSideCarService_getAccountDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatusTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusTypes" message="tns:IHALoSideCarService_getStatusTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusTypesResponse" message="tns:IHALoSideCarService_getStatusTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getReasonCodes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getReasonCodes" message="tns:IHALoSideCarService_getReasonCodes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getReasonCodesResponse" message="tns:IHALoSideCarService_getReasonCodes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getLockTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getLockTypes" message="tns:IHALoSideCarService_getLockTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getLockTypesResponse" message="tns:IHALoSideCarService_getLockTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="adjustPlayerStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustPlayerStatus" message="tns:IHALoSideCarService_adjustPlayerStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustPlayerStatusResponse" message="tns:IHALoSideCarService_adjustPlayerStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="adjustStatusPoints">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustStatusPoints" message="tns:IHALoSideCarService_adjustStatusPoints_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustStatusPointsResponse" message="tns:IHALoSideCarService_adjustStatusPoints_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="adjustMomentumDollars">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustMomentumDollars" message="tns:IHALoSideCarService_adjustMomentumDollars_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustMomentumDollarsResponse" message="tns:IHALoSideCarService_adjustMomentumDollars_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="adjustUnlinkPlayer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustUnlinkPlayer" message="tns:IHALoSideCarService_adjustUnlinkPlayer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustUnlinkPlayerResponse" message="tns:IHALoSideCarService_adjustUnlinkPlayer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="adjustLinkPlayer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustLinkPlayer" message="tns:IHALoSideCarService_adjustLinkPlayer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/adjustLinkPlayerResponse" message="tns:IHALoSideCarService_adjustLinkPlayer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatusHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusHistory" message="tns:IHALoSideCarService_getStatusHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusHistoryResponse" message="tns:IHALoSideCarService_getStatusHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getChoiceCreditEarnings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getChoiceCreditEarnings" message="tns:IHALoSideCarService_getChoiceCreditEarnings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getChoiceCreditEarningsResponse" message="tns:IHALoSideCarService_getChoiceCreditEarnings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatusPointEarnings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusPointEarnings" message="tns:IHALoSideCarService_getStatusPointEarnings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatusPointEarningsResponse" message="tns:IHALoSideCarService_getStatusPointEarnings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getChoiceCreditSpentHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getChoiceCreditSpentHistory" message="tns:IHALoSideCarService_getChoiceCreditSpentHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getChoiceCreditSpentHistoryResponse" message="tns:IHALoSideCarService_getChoiceCreditSpentHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/LogEvent" message="tns:IHALoSideCarService_LogEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/LogEventResponse" message="tns:IHALoSideCarService_LogEvent_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogError">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/LogError" message="tns:IHALoSideCarService_LogError_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/LogErrorResponse" message="tns:IHALoSideCarService_LogError_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getStates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IHALoSideCarService/getStates" message="tns:IHALoSideCarService_getStates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IHALoSideCarService/getStatesResponse" message="tns:IHALoSideCarService_getStates_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IHALoSideCarService" type="tns:IHALoSideCarService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getADDomain">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getADDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="authenticateUser">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/authenticateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="searchPlayer">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/searchPlayer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPropertyList">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getPropertyList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTierList">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getTierList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getExecHostList">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getExecHostList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAccountDetails">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getAccountDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatusTypes">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getStatusTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getReasonCodes">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getReasonCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getLockTypes">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getLockTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="adjustPlayerStatus">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/adjustPlayerStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="adjustStatusPoints">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/adjustStatusPoints" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="adjustMomentumDollars">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/adjustMomentumDollars" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="adjustUnlinkPlayer">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/adjustUnlinkPlayer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="adjustLinkPlayer">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/adjustLinkPlayer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatusHistory">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getStatusHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getChoiceCreditEarnings">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getChoiceCreditEarnings" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStatusPointEarnings">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getStatusPointEarnings" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getChoiceCreditSpentHistory">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getChoiceCreditSpentHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogEvent">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/LogEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogError">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/LogError" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getStates">
+      <soap:operation soapAction="http://tempuri.org/IHALoSideCarService/getStates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="HALoSideCarService">
+    <wsdl:port name="BasicHttpBinding_IHALoSideCarService" binding="tns:BasicHttpBinding_IHALoSideCarService">
+      <soap:address location="http://localhost:1185/HALoSideCarService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,275 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using HA.HALo.Common.Shared;
+using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Client.Utilities;
+using HALo.SideCar.Entity;
+
+namespace HALo.SideCar.Client.UserControls
+{
+    /// <summary>
+    /// Interaction logic for uctlUpdateContactInfoSocialPopup.xaml
+    /// </summary>
+    public partial class uctlUpdateContactInfoSocialPopup : UserControl
+    {
+        ClientManager clientManager = new ClientManager();
+        static ContactSocial _social = new ContactSocial();
+        private static string Action;
+        public uctlUpdateContactInfoSocialPopup()
+        {
+            InitializeComponent();
+            bindSocial();
+            bindStatus();
+            if (Action == "Add")
+            {
+                DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SOCIAL";
+            }
+            else
+            {
+                SocialTypeComboBox.SelectedValue = _social.SocialTypeID;
+                txtAccountName.Text = _social.AccountIdentifier;
+                StatusComboBox.SelectedValue = Convert.ToString(Convert.ToInt16(_social.ContactStatusTypeID));
+                chkBad.IsChecked = _social.BadSocial;
+                chkOptin.IsChecked = _social.OptIn;
+                chkPreferred.IsChecked = _social.Preferred;
+                chkGlobalPreference.IsChecked = _social.GlobalPreferences;
+                DialogTitleLabel.Text = "UPDATE CONTACT INFORMATION-SOCIAL";
+
+            }
+        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                this.Visibility = Visibility.Hidden;
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoSocialPopup CloseButton_Click -->" + ex.Message);
+            }
+        }
+        private void bindSocial()
+        {
+            var ds = clientManager.GetSocialTypeList();
+            if (ds != null && ds.Count > 0)
+            {
+                SocialTypeComboBox.ItemsSource = ds;
+                SocialTypeComboBox.DisplayMemberPath = "SocialTypeName";
+                SocialTypeComboBox.SelectedValuePath = "SocialTypeID";
+            }
+        }
+        private void bindStatus()
+        {
+            List<TelephoneStatus> lst = clientManager.GetContactTypeStatus();
+            if (lst.Count > 0)
+            {
+                StatusComboBox.ItemsSource = lst;
+                StatusComboBox.DisplayMemberPath = "Description";
+                StatusComboBox.SelectedValuePath = "ID";
+                if (Action == "Add")
+                {
+                    if (lst.Exists(X => X.Description == "None Provided"))
+                        StatusComboBox.SelectedItem = lst.Where(X => X.Description == "None Provided").First();
+                    else
+                        StatusComboBox.SelectedIndex = 0;
+                }
+            }
+        }
+        public static void SetAction(string action, ContactSocial social = null)
+        {
+            Action = action;
+            _social = social;
+
+        }
+        private bool Validate()
+        {
+            bool retVal = true;
+            if (SocialTypeComboBox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Social Type required");
+                retVal = false;
+            }
+            else if (txtAccountName.Text == String.Empty && !(StatusComboBox.SelectedValue.ToString() == "1" || StatusComboBox.SelectedValue.ToString() == "4"))
+            {
+                MessageBox.Show("Account Name Required");
+                retVal = false;
+            }
+            else if (StatusComboBox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Status required");
+                retVal = false;
+            }
+            if (IsPreferredRequired(_social.PlayerSocialID))
+            {
+                if (!Convert.ToBoolean(chkPreferred.IsChecked))
+                {
+                    MessageBox.Show(GlobalConstants.PlayerPreferredRequired);
+                    retVal = false;
+                }
+                else if (!Convert.ToBoolean(chkOptin.IsChecked))
+                {
+                    MessageBox.Show(GlobalConstants.PlayerOptInRequired);
+                    retVal = false;
+                }
+            }
+
+            if (Convert.ToBoolean(chkGlobalPreference.IsChecked))
+            {
+                if (!Convert.ToBoolean(chkPreferred.IsChecked))
+                {
+                    MessageBox.Show("Preferred is required, if globalpreference is selected.");
+                    retVal = false;
+                }
+            }
+
+            bool res = ValidateType(ClientManager.AccountDetails.PlayerId, _social.PlayerSocialID, SocialTypeComboBox.Text);
+            if (!res)
+            {
+                MessageBox.Show("Social Type cannot be duplicate.");
+                retVal = false;
+            }
+            
+            return retVal;
+        }
+        private void Savebutton_Click(object sender, RoutedEventArgs e)
+        {
+            string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
+            string[] split = cookie.Split(new Char[] { ',' });
+            if (Action == "Add")
+                _social = new ContactSocial();
+            _social.PlayerID = ClientManager.AccountDetails.PlayerId;
+            _social.SocialTypeID = Convert.ToInt64(SocialTypeComboBox.SelectedValue);
+            _social.AccountIdentifier = txtAccountName.Text;
+            _social.Status = true;
+            _social.ContactStatusTypeID = Convert.ToInt64(StatusComboBox.SelectedValue);
+            _social.OptIn = Convert.ToBoolean(chkOptin.IsChecked);
+            _social.Preferred = Convert.ToBoolean(chkPreferred.IsChecked);
+            _social.GlobalPreferences = Convert.ToBoolean(chkGlobalPreference.IsChecked);
+            _social.BadSocial = Convert.ToBoolean(chkBad.IsChecked);
+
+            if (Validate())
+            {
+                if (Action == "Add")
+                {
+                    //_social.Preferred = _social.OptIn = true;
+                    _social.CreatedBy = split[0].ToString();
+                    _social.CreatedDate = Convert.ToDateTime(DateTime.Now);
+                    clientManager.InsertContactInfoSocial(_social);
+                }
+                else
+                {
+                    _social.UpdatedBy = split[0].ToString();
+                    _social.UpdatedDate = Convert.ToDateTime(DateTime.Now);
+                    clientManager.UpdateContactInfoSocial(_social);
+                }
+                uctlManagePlayerContactInformation.ManageSetAction("SocialNetworkAccountstxt");
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
+            }
+
+        }
+
+        private void Cancelbutton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                uctlManagePlayerContactInformation.ManageSetAction("SocialNetworkAccountstxt");
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.ManagePlayerContactInformation);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUpdateContactInfoSocialPopup Cancelbutton_Click -->" + ex.Message);
+            }
+        }
+
+        private bool ValidateType(long playerID, long playerSocialID, string socialType)
+        {
+            bool result = false;
+
+            List<ContactSocial> lstPlayerAddressCI = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            if (playerSocialID == 0)
+            {
+                result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
+            }
+            else
+            {
+                bool IsSame = false;
+                IsSame = lstPlayerAddressCI.Where(x => x.PlayerSocialID == playerSocialID && x.Type == socialType).Count() > 0;
+                if (IsSame)
+                {
+                    result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() <= 1;
+
+                }
+                else
+                {
+                    result = lstPlayerAddressCI.Where(x => x.Type == socialType).Count() < 1;
+                }
+            }
+            return result;
+        }
+
+        private void chkOptin_Click(object sender, RoutedEventArgs e)
+        {
+            if (chkOptin.IsChecked == false && Convert.ToString(StatusComboBox.SelectedValue) != "4" && Convert.ToString(StatusComboBox.SelectedValue) != "1")
+            {
+                StatusComboBox.SelectedValue = "3";
+            }
+            if (chkOptin.IsChecked == true)
+            {
+                StatusComboBox.SelectedValue = "2";
+            }
+        }
+
+        private void StatusComboBox_DropDownClosed(object sender, EventArgs e)
+        {
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 1 || Convert.ToInt64(StatusComboBox.SelectedValue) == 3 || Convert.ToInt64(StatusComboBox.SelectedValue) == 4)
+            {
+                chkOptin.IsChecked = false;
+            }
+
+            if (Convert.ToInt64(StatusComboBox.SelectedValue) == 2)
+            {
+                chkOptin.IsChecked = true;
+            }
+        }
+
+        private void txtAccountName_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtAccountName.Text))
+            {
+                StatusComboBox.Text = "Yes";
+                chkOptin.IsChecked = true;
+            }
+            else
+            {
+                StatusComboBox.Text = "None Provided";
+                chkOptin.IsChecked = false;
+            }
+
+        }
+
+        /// <summary>
+        /// Check whether preferred required
+        /// </summary>
+        /// <param name="playerSocialId"></param>
+        /// <returns></returns>
+        private bool IsPreferredRequired(long playerSocialId)
+        {
+            bool result = true;
+            List<ContactSocial> lstContactSocial = clientManager.getPlayerSocial(ClientManager.AccountDetails.PlayerId);
+            if (lstContactSocial != null && lstContactSocial.Count > 0)
+            {
+                lstContactSocial = lstContactSocial.Where(x => x.Preferred == true).ToList();
+                if (lstContactSocial.Count > 0 && (playerSocialId == 0 || lstContactSocial[0].PlayerSocialID != playerSocialId))
+                {
+                    result = false;
+                }
+            }
+            return result;
+        }
+
+    }
+}

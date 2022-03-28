@@ -1,0 +1,148 @@
+﻿
+.igdw_HeaderCaption {
+    text-transform: capitalize !important;
+}
+
+.igdw_BodyEdgeRight, .igdw_BodyEdgeBottom, .igdw_BodyCornerBottomLeft, .igdw_BodyCornerBottomRight, .igdw_BodyEdgeLeft {
+    display: none !important;
+}
+
+
+.ig-dialog .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 600px !important;
+    height: 500px !important;
+    overflow: hidden;
+}
+
+.ig-dialogUpdate .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 810px !important;
+    height: 500px !important;
+    overflow: hidden;
+}
+
+.ig-dialogEmailNotification .igdw_Control {
+    background: #f4f4f4;
+    border: 2px solid black;
+    width: 605px !important;
+    height: 510px !important;
+    overflow: hidden;
+}
+
+.igdw_BodyContentArea {
+    height: 485px !important;
+}
+
+.ig-dialogRemovePlayer .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 510px !important;
+    height: 300px !important;
+    overflow: hidden;
+}
+
+.ig-dialog.noHeight .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 600px !important;
+    overflow: hidden;
+    height: 600px !important;
+}
+
+.ig-dialog.noHeight .igdw_BodyContent {
+    height: 550px !important;
+}
+
+.offerdatepicker {
+    width: 100px;
+    margin-left: 5px;
+    margin-right: 10px;
+}
+
+.offertimepicker {
+    width: 80px;
+    margin-right: 10px;
+    z-index: 1000000;
+}
+
+.W120 {
+    width: 140px;
+}
+
+tr td label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+tr td {
+    padding: 5px;
+}
+
+.hide {
+    visibility: hidden;
+}
+
+.ui-timepicker-wrapper {
+    z-index: 1000000;
+}
+
+.bgPopUpColor {
+    background-color: #f4f4f4;
+}
+
+.lbl {
+    line-height: 20px;
+}
+
+input[type="submit"]:disabled {
+    background-color: silver !important;
+    cursor: not-allowed !important;
+}
+
+.igdw_HeaderCornerLeft {
+    background-color: #001F5F
+}
+
+.igdw_HeaderContent {
+    background-color: #001F5F
+}
+
+.igdw_HeaderContent {
+    background-color: #001F5F
+}
+
+.igdw_HeaderCornerRight {
+    background-color: #001F5F
+}
+
+.error-msg {
+    display: block;
+}
+
+label {
+    display: inline;
+    margin-bottom: .5rem;
+}
+
+
+#dvCampaignOfferPopup .form-control {
+    display: inline-block;
+}
+
+#dvCampaignOfferPopup .modal-dialog {
+    max-width: 800px;
+}
+
+#dvCampaignOfferPopup table {
+    width: 100% !important;
+}
+
+.modal.show .modal-dialog {
+    max-width: 500px;
+}
+.igdw_BodyContent {
+    height: 520px !important;
+}

@@ -1,0 +1,1 @@
+﻿This file will help to create a log folder under application installation.

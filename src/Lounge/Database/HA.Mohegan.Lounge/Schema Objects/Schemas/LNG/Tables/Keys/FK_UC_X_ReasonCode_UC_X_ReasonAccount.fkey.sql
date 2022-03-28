@@ -1,0 +1,3 @@
+﻿ALTER TABLE [LNG].[UC_X_ReasonCode]
+    ADD CONSTRAINT [FK_UC_X_ReasonCode_UC_X_ReasonAccount] FOREIGN KEY ([AccountID]) REFERENCES [LNG].[UC_X_ReasonAccount] ([ID]) ON DELETE NO ACTION ON UPDATE NO ACTION;
+

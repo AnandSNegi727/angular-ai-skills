@@ -1,0 +1,496 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlManagePlayerContactInformation"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
+             xmlns:igDP="http://infragistics.com/DataPresenter" 
+             xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
+             Height="Auto" Width="700" d:DesignWidth="700" Background="Transparent"
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"   
+             >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="95*"/>
+            <RowDefinition Height="237*"/>
+        </Grid.RowDefinitions>
+        <Border Name="DialogPanel" Height="auto" Width="auto" Margin="0,62,0,0" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0" Grid.RowSpan="2">
+            <StackPanel Width="700" Height="Auto">
+                <StackPanel>
+                    <Grid Background="{DynamicResource TitleBackGroundColor}">
+                        <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >Manage Player Contact Information</TextBlock>
+                        <Button Name="CloseButton" Margin="0,2,5,2" Click="CloseButton_Click" HorizontalAlignment="Right" Grid.Column="1" Style="{StaticResource CloseButtonStyle}"></Button>
+                    </Grid>
+                </StackPanel>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <StackPanel Name="stkpnlContactInfo" Width="700" Height="Auto" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Visibility="Collapsed">
+                        <Grid Margin="10 10 0 0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Margin="0 0 0 10">
+                                <Button Name="PhysicalAddressbutton" Click="TabButton_Click" Content="Physical Address" Height="40" Width="110"  Background="{DynamicResource TitleBackGroundColor}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"></Button>
+                                <Button Name="EmailAddressbutton" Click="TabButton_Click" Content="Email Address" Height="40" Width="110" Margin="10 0 0 0" Background="{DynamicResource TitleBackGroundColor}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"></Button>
+                                <Button Name="Phonebutton" Click="TabButton_Click" Content="Phone" Height="40" Width="110" Margin="10 0 0 0" Background="{DynamicResource TitleBackGroundColor}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"></Button>
+                                <Button Name="Socialbutton" Click="TabButton_Click" Content="Social" Height="40" Width="110" Margin="10 0 0 0" Background="{DynamicResource TitleBackGroundColor}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"></Button>
+                                <Button Name="SMSbutton" Click="TabButton_Click" Content="SMS" Height="40" Width="110" Margin="10 0 0 0" Background="{DynamicResource TitleBackGroundColor}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"></Button>
+                            </StackPanel>
+                            <StackPanel Name="stkpnlPhysical" Grid.Row="1" Grid.Column="0" Width="700" Margin="0 0 10 0" Visibility="Collapsed">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="AddressxamGrid" Margin="0,0,0,0" CellClicked="AddressxamGrid_CellClicked"  HorizontalAlignment="Left"
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="675" Height="150">
+                                    <ig:XamGrid.Resources>
+                                        <converter:TempAddressColorConverter x:Key="colorConverter" />
+                                    </ig:XamGrid.Resources>
+                                    <ig:XamGrid.SelectionSettings>
+                                        <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                    </ig:XamGrid.SelectionSettings>
+                                    <ig:XamGrid.Columns>
+                                        <ig:TemplateColumn Key="AddressType" HeaderText="Type" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="50">
+                                                        <TextBlock Text="{Binding AddressType}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn Key="Address1" HeaderText="Address 1" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="100">
+                                                        <TextBlock Text="{Binding Address1}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn Key="Address2" HeaderText="Address 2" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding Address2}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn Key="City" HeaderText="City" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding City}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+
+                                        <ig:TemplateColumn Key="StateCode" HeaderText="State" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="55">
+                                                        <TextBlock Text="{Binding StateCode}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+
+                                        <ig:TemplateColumn Key="ZipCode" HeaderText="Zip Code" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding ZipCode}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn Key="ZipPlusFour" HeaderText="+4" Visibility="Collapsed"  IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding ZipPlusFour}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+
+                                        <ig:TemplateColumn Key="CountryCode" HeaderText="Country" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="75">
+                                                        <TextBlock Text="{Binding CountryCode}" Foreground="{Binding IsTempAddress, Converter={StaticResource colorConverter}}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        
+                                        <ig:TextColumn Key="IsTempAddress" HeaderText="IsTempAddress" Visibility="Collapsed" IsReadOnly="True"  Width="75"></ig:TextColumn>
+                                        <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="20">
+                                                        <CheckBox Name="chkBoxOptIn" IsEnabled="true" IsChecked="{Binding OptIn}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="55">
+                                                        <RadioButton Name="RdbRadioButton" IsEnabled="true" GroupName="rdbAddress" IsChecked="{Binding Preferred}" Tag="{Binding ID}"></RadioButton>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadAddress">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="15">
+                                                        <CheckBox Name="chkBoxBadAddress" IsEnabled="true" IsChecked="{Binding BadAddress}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
+
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+                                </ig:XamGrid>
+                            </StackPanel>
+                            <StackPanel Name="stkpnlEmail" Grid.Row="1" Grid.Column="0" Width="700" Margin="0 0 10 0" Visibility="Collapsed">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="EmailxamGrid" Margin="0,0,0,0" CellClicked="EmailxamGrid_CellClicked" 
+                                          HorizontalAlignment="Left"
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="675" Height="150">
+                                    <ig:XamGrid.SelectionSettings>
+                                        <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                    </ig:XamGrid.SelectionSettings>
+                                    <ig:XamGrid.Columns>
+                                        <ig:TextColumn Key="EmailTypeDesc" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
+                                        <ig:TextColumn Key="EmailAddress" HeaderText="Email Address" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxOptIn" IsEnabled="true" IsChecked="{Binding OptIn}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <RadioButton Name="RdbRadioButton" IsEnabled="true" GroupName="rdbEmail" IsChecked="{Binding Preferred}" Tag="{Binding ID}"></RadioButton>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadEmail">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxBadEmail" IsEnabled="true" IsChecked="{Binding BadEmail}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        
+                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}"></ComboBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
+
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+                                </ig:XamGrid>
+                            </StackPanel>
+                            <StackPanel Name="stkpnlPhone" Grid.Row="1" Grid.Column="0" Margin="0 0 10 0" Width="700" Visibility="Collapsed">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="PhonexamGrid" Margin="0,0,0,0" CellClicked="PhonexamGrid_CellClicked"
+                                         HorizontalAlignment="Left"
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="675" Height="150">
+                                    <ig:XamGrid.SelectionSettings>
+                                        <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                    </ig:XamGrid.SelectionSettings>
+                                    <ig:XamGrid.Columns>
+                                        <ig:TextColumn Key="PhoneTypeDesc" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
+                                        <ig:TextColumn Key="FormattedPhoneNumber" HeaderText="Phone Number" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn" >
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxOptIn" IsEnabled="true" IsChecked="{Binding OptIn}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <RadioButton Name="RdbRadioButton" IsEnabled="true" GroupName="rdbPhone" IsChecked="{Binding Preferred}" Tag="{Binding ID}"></RadioButton>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadPhone">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxBadPhone" IsEnabled="true" IsChecked="{Binding BadPhone}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}"></ComboBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
+
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+                                </ig:XamGrid>
+                            </StackPanel>
+                            <StackPanel Name="stkpnlSocial" Grid.Row="1" Grid.Column="0" Width="700" Margin="0 0 10 0" Visibility="Collapsed">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="SocialxamGrid" Margin="0,0,0,0" CellClicked="SocialxamGrid_CellClicked" 
+                                          HorizontalAlignment="Left"
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="675" Height="150">
+                                    <ig:XamGrid.SelectionSettings>
+                                        <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                    </ig:XamGrid.SelectionSettings>
+                                    <ig:XamGrid.Columns>
+                                        <ig:TextColumn Key="Type" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
+                                        <ig:TextColumn Key="AccountIdentifier" HeaderText="Social Network Account" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxOptIn" IsEnabled="true" IsChecked="{Binding OptIn}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <RadioButton Name="RdbRadioButton" IsEnabled="true" GroupName="rdbSocial" IsChecked="{Binding Preferred}" Tag="{Binding PlayerSocialID}"></RadioButton>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSocial">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxBadSocial" IsEnabled="true" IsChecked="{Binding BadSocial}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}"></ComboBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                    </ig:XamGrid.Columns>
+
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+
+                                </ig:XamGrid>
+                            </StackPanel>
+                            <StackPanel Name="stkpnlSMS" Grid.Row="1" Grid.Column="0" Width="700" Margin="0 0 10 0" Visibility="Collapsed">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="SMSxamGrid" Margin="0,0,0,0" CellClicked="SMSxamGrid_CellClicked" 
+                                          HorizontalAlignment="Left"
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="675" Height="150">
+                                    <ig:XamGrid.SelectionSettings>
+                                        <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                    </ig:XamGrid.SelectionSettings>
+                                    <ig:XamGrid.Columns>
+                                        <ig:TextColumn Key="Type" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
+                                        <ig:TextColumn Key="FormattedPhoneNumber" HeaderText="SMS Account" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxOptIn" IsEnabled="true" IsChecked="{Binding OptIn}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Preferred" Key="Preferred">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <RadioButton Name="RdbRadioButton" IsEnabled="true" GroupName="rdbSMS" IsChecked="{Binding Preferred}" Tag="{Binding PlayerSMSID}"></RadioButton>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn HeaderText="Bad" Key="BadSMS">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <CheckBox Name="chkBoxBadSMS" IsEnabled="true" IsChecked="{Binding BadSMS}"></CheckBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+
+                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}"></ComboBox>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                    </ig:XamGrid.Columns>
+
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+                                </ig:XamGrid>
+                            </StackPanel>
+                            <Label Name="lblNoRecord" Grid.Row="1" Grid.Column="0" Visibility="Collapsed" Content="No Data Found"></Label>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 10 0 0">
+                                <Label Name="lblMessageCredit"  Visibility="Collapsed"  Grid.Row="0" Grid.Column="0" Content="" Margin="0 0 375 0" Foreground="#ff0000"></Label>
+                                <Button Name="Addbutton" Content="Add" Click="Addbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
+                                <Button Name="Editbutton" Content="Edit" Click="Editbutton_Click" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
+                                <Button Name="Deletebutton" Content="Delete" Click="Deletebutton_Click"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Margin="0 0 10 0" Height="25" Width="60"></Button>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Name="GlobalContactPreferences" Width="700" Height="Auto" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0" Margin="10 10 10 0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="25"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Grid.Column="0" Background="{DynamicResource TitleBackGroundColor}">
+                                <TextBlock Name="GlobalContactPreferenceLabel"  HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,5,0,0" FontWeight="Bold" >Global Contact Preference</TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition></RowDefinition>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="430"></ColumnDefinition>
+                                        <ColumnDefinition></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,15,0,0" Width="450">
+                                        <Border Name="gridPanel" Height="auto" Width="auto" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0">
+                                            <Grid Name="GlobalPreference">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="160"></ColumnDefinition>
+                                                    <ColumnDefinition Width="90"></ColumnDefinition>
+                                                    <ColumnDefinition Width="150"></ColumnDefinition>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Background="{DynamicResource TitleBackGroundColor}" Grid.Row="0" Grid.Column="0">
+                                                    <Label Name="labelContactPreferenceType" Content="Contact Preference Type" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Foreground="White" Margin="1,0,0,0" FontWeight="Bold"></Label>
+                                                </StackPanel>
+                                                <StackPanel Background="{DynamicResource TitleBackGroundColor}" Grid.Row="0" Grid.Column="1">
+                                                    <Label Name="labelPreferred" Content="Preferred" Background="{DynamicResource TitleBackGroundColor}" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0" Grid.Column="1" Foreground="White" Margin="5,0,0,0" FontWeight="Bold"></Label>
+                                                </StackPanel>
+                                                <StackPanel Background="{DynamicResource TitleBackGroundColor}" Grid.Row="0" Grid.Column="2">
+                                                    <Label Name="labelPreferredValue" Content="Preferred Value" Background="{DynamicResource TitleBackGroundColor}" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0" Grid.Column="2" Foreground="White" Margin="5,0,0,0" FontWeight="Bold"></Label>
+                                                </StackPanel>
+                                                <TextBlock PreviewMouseDown="PreferenceType_PreviewMouseDown" TextDecorations="Underline" Foreground="Blue" Name="PhysicalAddresstxt" Text="Physical Address" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5 5 0 3" Grid.Row="1" Grid.Column="0"></TextBlock>
+                                                <TextBlock PreviewMouseDown="PreferenceType_PreviewMouseDown" TextDecorations="Underline" Foreground="Blue" Name="EmailAddresstxt" Text="Email Address" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="5 5 0 3"></TextBlock>
+                                                <TextBlock PreviewMouseDown="PreferenceType_PreviewMouseDown" TextDecorations="Underline" Foreground="Blue" Name="Phonetxt" Text="Phone" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="3" Grid.Column="0" Margin="5 5 0 3"></TextBlock>
+                                                <TextBlock PreviewMouseDown="PreferenceType_PreviewMouseDown" TextDecorations="Underline" Foreground="Blue" Name="SocialNetworkAccountstxt" Text="Social Network Accounts" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="4" Grid.Column="0" Margin="5 5 0 3"></TextBlock>
+                                                <TextBlock PreviewMouseDown="PreferenceType_PreviewMouseDown" TextDecorations="Underline" Foreground="Blue" Name="SMStxt" Text="SMS" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Grid.Column="0" Margin="5 5 0 3"></TextBlock>
+                                                <RadioButton Name="rdbtnPhysicalAddress" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1" GroupName="rd" Checked="rdbtnPreferred_Checked"></RadioButton>
+                                                <RadioButton Name="rdbtnEmailAddress" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2" Grid.Column="1" GroupName="rd" Checked="rdbtnPreferred_Checked"></RadioButton>
+                                                <RadioButton Name="rdbtnPhone" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Grid.Column="1" GroupName="rd" Checked="rdbtnPreferred_Checked"></RadioButton>
+                                                <RadioButton Name="rdbtnSocialNetworkAccounts" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4" Grid.Column="1" GroupName="rd" Checked="rdbtnPreferred_Checked"></RadioButton>
+                                                <RadioButton Name="rdbtnSMS" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Grid.Column="1" GroupName="rd" Checked="rdbtnPreferred_Checked"></RadioButton>
+                                                <Label Name="labelPreferredValPhysicalAddress" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="1" Grid.Column="2"></Label>
+                                                <Label Name="labelPreferredValEmailAddress" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="2" Grid.Column="2"></Label>
+                                                <Label Name="labelPreferredValPhone" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="3" Grid.Column="2"></Label>
+                                                <Label Name="labelPreferredValSocialNetwork" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="4" Grid.Column="2"></Label>
+                                                <Label Name="labelPreferredValSMS" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Grid.Column="2"></Label>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" Margin="0 40 0 0">
+                                        <ListBox Height="180" Width="240" Name="lstPlayerFlag" ScrollViewer.VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="{x:Null}">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Path=Item.FlagTypeName}" Width="220" Height="30" Padding="10,0,0,0" Click="CheckBox_Checked"/>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                            <Grid Grid.Row="2" Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"></ColumnDefinition>
+                                    <ColumnDefinition></ColumnDefinition>
+                                    <ColumnDefinition></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Label Name="lblMessage" Grid.Row="0" Grid.Column="0"></Label>
+                                <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right">
+                                    <Button Name="Savebutton" Content="Save" Click="Savebutton_Click"  Margin="0 0 10 0" Height="25" Width="60" Background="{DynamicResource TitleBackGroundColor}" Foreground="White"></Button>
+                                    <Button Name="Cancelbutton" Content="Cancel" Click="Cancelbutton_Click"  Height="25" Width="60" Margin="0 10 20 10" Background="{DynamicResource TitleBackGroundColor}" Foreground="White"></Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+       
+        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed"  IsVisibleChanged="ConfirmBox_IsVisibleChanged"></acv:uctlConfirmationBox>
+        <acv:uctlAuthorizationBox x:Name="addPlayerAuthPopUp" Visibility="Hidden"/>        
+    </Grid>
+</UserControl>
+
+

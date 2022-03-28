@@ -1,0 +1,193 @@
+.igmc_Control
+{
+	background-color: #eee;
+	border:1px solid #BBBBBB;
+	width: 225px;
+	height: 200px;
+	padding: 0px;
+	margin: 0px;
+	font-family:Arial,Helvetica,sans-serif;
+}
+
+.igmc_DOW
+{
+	background-color: #eeeeee;
+	background-repeat:repeat-x;
+	background-position:top;
+	background-image: url(images/igmc_dowbg.gif);
+	font-size:11px;
+	border-width:0px;
+	border-bottom:solid 1px #CCCCCC;
+	padding: 0px ;
+	text-align:center;
+	font-weight: bold;
+}
+
+.igmc_NextPrev
+{
+	margin: 0px;
+	padding: 0px;
+	font-size:xx-small;
+	color: #FFFFFF;
+	padding: 0px 3px;
+}
+
+.igmc_HoverNextPrev
+{
+	cursor: pointer;
+	color: #BA0202;
+}
+
+.igmc_PressedNextPrev
+{
+}
+
+.igmc_Footer
+{
+	background-color: #FFFFFF;
+	background-image: url(images/igmc_footerbg.gif);
+	background-repeat:repeat-x;
+	border-top: 1px solid #dddddd;
+	font-size:11px;
+	text-align:center;	
+}
+
+.igmc_HoverFooter
+{
+	background-color: #F1F1F1;
+	background-image: url(images/igmc_footerbghover.gif);
+	background-repeat:repeat-x;
+	cursor: pointer;
+}
+
+.igmc_PressedFooter
+{
+	background-color: #FFFFFF;
+	background-image: url(images/igmc_footerbgpressed.gif);
+	background-repeat:repeat-x;
+}
+
+.igmc_Header
+{
+	background-color: #B0B0B0;
+	background-repeat:repeat-x;
+	background-position:top;
+	background-image: url(images/igmc_headerbg.png);
+	font-size:10px;
+	border-bottom: 1px solid #6691B8;
+}
+
+.igmc_MonthYear
+{
+	font-size:12px;
+	font-weight:bold;
+	padding:0px 2px;
+	color: #000000;
+}
+
+.igmc_PressedMonthYear
+{
+	color: #BA0202;
+}
+
+.igmc_HoverMonthYear
+{
+	cursor: pointer;
+	color: #BA0202;
+	
+}
+
+.igmc_Day
+{
+	background-color:#FFFFFF;
+	font-size:11px;
+	text-align:center;
+	border: 1px solid #FFFFFF;
+}
+
+.igmc_WeekNumber
+{
+	border: 1px solid #F8F8F8;
+	background-color: #F8F8F8;
+	background-repeat:repeat-x;
+	background-position:top;
+	background-image: url(images/igmc_weekbg.gif);
+	font-weight: bold;
+}
+
+.igmc_WeekendDay
+{
+	background-color:#FAFAFA;
+	border: 1px solid #FAFAFA;
+}
+
+.igmc_OtherMonthDay
+{
+	color:#AAAAAA;
+	background-image: none;
+}
+
+.igmc_TodayDay
+{
+	background-color: #BA0202;
+	color: #FFFFFF;
+}
+
+.igmc_SelectedDay
+{
+	background-color: #DDDDDD;
+	font-weight:bold;
+}
+
+.igmc_FocusDay
+{
+	background-color: #C4C4C4;
+	color:#FFFFFF;
+	border-color: #989898;
+}
+
+.igmc_HoverDay
+{
+	background-color: #BA0202;
+	background-image: url(images/igmc_dayselected.gif);
+	background-repeat: repeat-x;
+	color:#FFFFFF;
+	font-weight: bold;
+}
+
+
+
+.igmc_DisabledDay
+{
+	color:#EEE;
+}
+
+/* CSS classes for Month and Year selection Popup in header */
+.igmc_List
+{
+	background:#FFFFFF;
+	border:1px solid #666666;
+}
+
+.igmc_Item
+{
+	font-size:8pt;
+	background:#F7F7F7;
+	text-align: center;
+}
+
+.igmc_SelectedItem
+{
+	background-color: #BA0202;
+	background-image: url(images/igmc_dayselected.gif);
+	background-repeat: repeat-x;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+
+.igmc_HoverItem
+{
+	background-color: #BA0202;
+	color: #FFFFFF;
+	cursor: pointer;
+}

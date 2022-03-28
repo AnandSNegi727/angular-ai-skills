@@ -1,0 +1,1762 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9900C52B-C08D-49D2-AEDD-A4FE90040712}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HALo.SideCar.Client</RootNamespace>
+    <AssemblyName>HALo.SideCar.Client</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <PublishUrl>http://localhost/HALo.SideCar.Client/</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>12.5.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>b9c1d343</NuGetPackageImportStamp>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="Api.ResponseModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Api.ResponseModel.0.0.0-5\lib\netstandard2.0\Api.ResponseModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-21\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-1-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="CacheManager, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.CacheManager.0.0.0-7\lib\netstandard2.0\CacheManager.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper.Plumbing, Version=1.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Dapper.Plumbing.1.0.1-3\lib\netstandard2.0\Dapper.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Excel, Version=2.1.2.3, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Excel.2.1.2.3\lib\Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.Controls.Grids.XamGrid.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.Controls.Grids.XamGrid.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.Controls.Menus.XamMenu.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.Controls.Menus.XamMenu.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.DataManager.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.DataManager.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.DataPresenter.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.DataPresenter.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.Editors.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.Editors.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.OutlookBar.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.OutlookBar.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.v11.2, Version=11.2.20112.2316, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Infragistics.WPF.11.2.0\lib\WPF\Version 2316\InfragisticsWPF4.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.11.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\log4net.2.0.0\lib\net40-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.EventSource, Version=1.1.28.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Diagnostics.Tracing.EventSource.Redist.1.1.28\lib\net46\Microsoft.Diagnostics.Tracing.EventSource.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.DotNet.PlatformAbstractions.2.0.4\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\MicrosoftExpressionInteractions.3.0.40218.0\lib\net45\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Caching.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Caching.Memory.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.5.0.0\lib\net461\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Abstractions.5.0.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Binder.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.DependencyInjection.2.2.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.DependencyInjection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyModel, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.DependencyModel.2.0.4\lib\net451\Microsoft.Extensions.DependencyModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Logging.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Logging.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Options.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Options.ConfigurationExtensions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Primitives.5.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.JsonWebTokens.6.9.0\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.Logging.6.9.0\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.Tokens.6.9.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Interception, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Interception.Configuration, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Unity.Interception.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.Interception.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PADLL_DOT_NET, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PADLL.1.0.0\lib\PADLL_DOT_NET.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Prism, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Core.7.2.0.1422\lib\net45\Prism.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=7.2.0.1422, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Wpf.7.2.0.1422\lib\net45\Prism.Wpf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RabbitMQ.Client, Version=6.0.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\RabbitMQ.Client.6.2.1\lib\net461\RabbitMQ.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitSdk, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Systems2.RabbitSdk.1.2.0-10\lib\netstandard2.0\RabbitSdk.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitSdk.Impl, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Systems2.RabbitSdk.1.2.0-10\lib\netstandard2.0\RabbitSdk.Impl.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.2.9.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Extensions.Logging, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Extensions.Logging.2.0.2\lib\net461\Serilog.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Plumbing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Serilog.Plumbing.0.0.0-9\lib\netstandard2.0\Serilog.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Settings.AppSettings, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Settings.AppSettings.2.2.2\lib\net45\Serilog.Settings.AppSettings.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Settings.Configuration, Version=3.1.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Settings.Configuration.3.1.0\lib\net461\Serilog.Settings.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.Console, Version=3.1.1.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.Console.3.1.1\lib\net45\Serilog.Sinks.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.File, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.File.4.1.0\lib\net45\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.RollingFileAlternate, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.RollingFileAlternate.2.0.9\lib\net451\Serilog.Sinks.RollingFileAlternate.dll</HintPath>
+    </Reference>
+    <Reference Include="SerilogMetrics, Version=2.1.0.0, Culture=neutral, PublicKeyToken=d4b150f150627b06, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\SerilogMetrics.2.1.0\lib\net46\SerilogMetrics.dll</HintPath>
+    </Reference>
+    <Reference Include="SubSonic.Core, Version=3.0.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\SubSonic.3.0.0.4\lib\SubSonic.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.ComponentModel.Annotations.4.5.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Configuration.ConfigurationManager.4.7.0\lib\net461\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Data.SqlClient, Version=4.6.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Data.SqlClient.4.8.0\lib\net461\System.Data.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.IdentityModel.Tokens.Jwt.6.9.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Security.AccessControl.4.7.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Security.Permissions.4.7.0\lib\net461\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Security.Principal.Windows.4.7.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Threading.Channels, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Threading.Channels.4.7.1\lib\net461\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Prism.Wpf.7.2.0.1422\lib\net45\System.Windows.Interactivity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="AppCode\AppModeToVisibilityConverter.cs" />
+    <Compile Include="AppCode\boolReadOnlyConveter.cs" />
+    <Compile Include="AppCode\BoolToVisibility.cs" />
+    <Compile Include="AppCode\CompPrint.cs" />
+    <Compile Include="AppCode\CompPrintExt.cs" />
+    <Compile Include="AppCode\InfragisticsCellControlToCellValueConvertor.cs" />
+    <Compile Include="AppCode\FormValidator.cs" />
+    <Compile Include="AppCode\InverseBoolConverter.cs" />
+    <Compile Include="AppCode\InverseBoolToVisibility.cs" />
+    <Compile Include="AppCode\NegativeToColorConverter .cs" />
+    <Compile Include="AppCode\Printing\Common\ContentType.cs" />
+    <Compile Include="AppCode\Printing\Common\PrintData.cs" />
+    <Compile Include="AppCode\Printing\Common\PrinterException.cs" />
+    <Compile Include="AppCode\Printing\Common\PrintSettings.cs" />
+    <Compile Include="AppCode\Printing\Common\PrintTemplate.cs" />
+    <Compile Include="AppCode\Printing\Common\TemplateParser.cs" />
+    <Compile Include="AppCode\Printing\Printers\KITXPrinter.cs" />
+    <Compile Include="AppCode\TempAddressColorConverter.cs" />
+    <Compile Include="AppCode\BucketTransactionTypeToBoolConverter.cs" />
+    <Compile Include="AppCode\TransactionTypeToBoolConverter.cs" />
+    <Compile Include="AppCode\ValidatePin.cs" />
+    <Compile Include="AppCode\VoidButtonVisibiltyConverter.cs" />
+    <Compile Include="AppCode\Win32Native.cs" />
+    <Compile Include="Behaviors\EventToCommandBehavior.cs" />
+    <Compile Include="BusinessLogics\ClientManagerWrapper.cs" />
+    <Compile Include="BusinessLogics\CommonBusiness.cs" />
+    <Compile Include="BusinessLogics\PlayerBusiness.cs" />
+    <Compile Include="Common\BucketInfoHelper.cs" />
+    <Compile Include="Entities\PromoTransaction.cs" />
+    <Compile Include="Entities\PromoTransactionsDetail.cs" />
+    <Compile Include="Interfaces\IBucketsBalancesDetailView.cs" />
+    <Compile Include="ServiceClientConnection\HALoSideCarServiceClient.cs" />
+    <Compile Include="Entities\BucketTypes.cs" />
+    <Compile Include="Installer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Installer.Designer.cs">
+      <DependentUpon>Installer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IClientManagerWrapper.cs" />
+    <Compile Include="Interfaces\IPlayerBusiness.cs" />
+    <Compile Include="Interfaces\IPointTransactionDetailView.cs" />
+    <Compile Include="Interfaces\IPlayerTierHistoryDetailView.cs" />
+    <Compile Include="Manager\ClientManager.cs" />
+    <Compile Include="Manager\IClientManager.cs" />
+    <Compile Include="MessageHelper\Messenger.cs" />
+    <Compile Include="Resources\Resource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resource\ResourceFile.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResourceFile.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CardService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBucketsBalancesDetailView.xaml.cs">
+      <DependentUpon>uctlBucketsBalancesDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\TransportDetail.xaml.cs">
+      <DependentUpon>TransportDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlActiveEventSchedules.xaml.cs">
+      <DependentUpon>uctlActiveEventSchedules.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAddExclusionPopUp.xaml.cs">
+      <DependentUpon>uctlAddExclusionPopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAddPatrontoEvent.xaml.cs">
+      <DependentUpon>uctlAddPatrontoEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAddPlayerPin.xaml.cs">
+      <DependentUpon>uctlAddPlayerPin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAdjustBucketValue.xaml.cs">
+      <DependentUpon>uctlAdjustBucketValue.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBalaceExpirationException_PopUp.xaml.cs">
+      <DependentUpon>uctlBalaceExpirationException_PopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBalanceExpirationException.xaml.cs">
+      <DependentUpon>uctlBalanceExpirationException.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBucketAwardBlackout.xaml.cs">
+      <DependentUpon>uctlBucketAwardBlackout.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBucketBalance_PopUp.xaml.cs">
+      <DependentUpon>uctlBucketBalance_PopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlCancelCurrentEnrollment_NotificationPopup.xaml.cs">
+      <DependentUpon>uctlCancelCurrentEnrollment_NotificationPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlChangePassword.xaml.cs">
+      <DependentUpon>uctlChangePassword.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlCompItemSearchGrid.xaml.cs">
+      <DependentUpon>uctlCompItemSearchGrid.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlCompViewDetail.xaml.cs">
+      <DependentUpon>uctlCompViewDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlConfirmEncoreNumber.xaml.cs">
+      <DependentUpon>uctlConfirmEncoreNumber.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayer.xaml.cs">
+      <DependentUpon>uctlEnrollPlayer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayerNotificationSpyder_Popup.xaml.cs">
+      <DependentUpon>uctlEnrollPlayerNotificationSpyder_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayerNotification_Popup.xaml.cs">
+      <DependentUpon>uctlEnrollPlayerNotification_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayerScanPopup.xaml.cs">
+      <DependentUpon>uctlEnrollPlayerScanPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayer_PrintCard.xaml.cs">
+      <DependentUpon>uctlEnrollPlayer_PrintCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEnrollPlayer_succesPopup.xaml.cs">
+      <DependentUpon>uctlEnrollPlayer_succesPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEventBlocks.xaml.cs">
+      <DependentUpon>uctlEventBlocks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEventScheduleBlockUniversalId.xaml.cs">
+      <DependentUpon>uctlEventScheduleBlockUniversalId.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEventTicketPickUp.xaml.cs">
+      <DependentUpon>uctlEventTicketPickUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerCR.xaml.cs">
+      <DependentUpon>uctlFlagPlayerCR.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerLT.xaml.cs">
+      <DependentUpon>uctlFlagPlayerLT.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerTempAddress.xaml.cs">
+      <DependentUpon>uctlFlagPlayerTempAddress.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerTR.xaml.cs">
+      <DependentUpon>uctlFlagPlayerTR.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlGlobalPreference.xaml.cs">
+      <DependentUpon>uctlGlobalPreference.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlGuestPreferencesPreview.xaml.cs">
+      <DependentUpon>uctlGuestPreferencesPreview.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlHotelReservation.xaml.cs">
+      <DependentUpon>uctlHotelReservation.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlIdExpiredPopup.xaml.cs">
+      <DependentUpon>uctlIdExpiredPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlLinkEncoreAccount_Popup.xaml.cs">
+      <DependentUpon>uctlLinkEncoreAccount_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlOfferRedeemByBarcode.xaml.cs">
+      <DependentUpon>uctlOfferRedeemByBarcode.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPickXTicketPrint.xaml.cs">
+      <DependentUpon>uctlPickXTicketPrint.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerAddress.xaml.cs">
+      <DependentUpon>uctlPlayerAddress.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerArchivalStatus_Popup.xaml.cs">
+      <DependentUpon>uctlPlayerArchivalStatus_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerEarnings.xaml.cs">
+      <DependentUpon>uctlPlayerEarnings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerEmail.xaml.cs">
+      <DependentUpon>uctlPlayerEmail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerFrozenAccount.xaml.cs">
+      <DependentUpon>uctlPlayerFrozenAccount.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerGuestPreferences.xaml.cs">
+      <DependentUpon>uctlPlayerGuestPreferences.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerIdentification.xaml.cs">
+      <DependentUpon>uctlPlayerIdentification.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerPin.xaml.cs">
+      <DependentUpon>uctlPlayerPin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerPossibleDuplicateAccount.xaml.cs">
+      <DependentUpon>uctlPlayerPossibleDuplicateAccount.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerSearchShortcut.xaml.cs">
+      <DependentUpon>uctlPlayerSearchShortcut.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerSMS.xaml.cs">
+      <DependentUpon>uctlPlayerSMS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerSocial.xaml.cs">
+      <DependentUpon>uctlPlayerSocial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerTelephone.xaml.cs">
+      <DependentUpon>uctlPlayerTelephone.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerTierHistDetail.xaml.cs">
+      <DependentUpon>uctlPlayerTierHistDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerTransactionLog_Popup.xaml.cs">
+      <DependentUpon>uctlPlayerTransactionLog_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerTransactions.xaml.cs">
+      <DependentUpon>uctlPlayerTransactions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPointTransactionDetail.xaml.cs">
+      <DependentUpon>uctlPointTransactionDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlProfitability.xaml.cs">
+      <DependentUpon>uctlProfitability.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromoTransactionDetail.xaml.cs">
+      <DependentUpon>uctlPromoTransactionDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromoTransactions.xaml.cs">
+      <DependentUpon>uctlPromoTransactions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPropertyDapPlans.xaml.cs">
+      <DependentUpon>uctlPropertyDapPlans.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlRedeemCompTrans.xaml.cs">
+      <DependentUpon>uctlRedeemCompTrans.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBucketAwardsDetails.xaml.cs">
+      <DependentUpon>uctlBucketAwardsDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlBucketAwards.xaml.cs">
+      <DependentUpon>uctlBucketAwards.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlDiscretionaryComps.xaml.cs">
+      <DependentUpon>uctlDiscretionaryComps.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlManagePlayerContactInformation.xaml.cs">
+      <DependentUpon>uctlManagePlayerContactInformation.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UserControls\uctlNotAssignedBucketAwards.xaml.cs">
+      <DependentUpon>uctlNotAssignedBucketAwards.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlCompRatingEarningDetail.xaml.cs">
+      <DependentUpon>uctlCompRatingEarningDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPrintPlayerCard.xaml.cs">
+      <DependentUpon>uctlPrintPlayerCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlRedeemComps.xaml.cs">
+      <DependentUpon>uctlRedeemComps.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlConfirmReassign.xaml.cs">
+      <DependentUpon>uctlConfirmReassign.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlConfirmReinstate.xaml.cs">
+      <DependentUpon>uctlConfirmReinstate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAddPlayerPromotion.xaml.cs">
+      <DependentUpon>uctlAddPlayerPromotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAllOffers.xaml.cs">
+      <DependentUpon>uctlAllOffers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAllPromotion.xaml.cs">
+      <DependentUpon>uctlAllPromotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlAuthorizationBox.xaml.cs">
+      <DependentUpon>uctlAuthorizationBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlChoiceCompTransactions.xaml.cs">
+      <DependentUpon>uctlChoiceCompTransactions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlEditPendingEarningStatus.xaml.cs">
+      <DependentUpon>uctlEditPendingEarningStatus.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagDeceasedPlayerPopUp.xaml.cs">
+      <DependentUpon>uctlFlagDeceasedPlayerPopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagDoNotContactPopUp.xaml.cs">
+      <DependentUpon>uctlFlagDoNotContactPopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlFlagIncompleteProfilePopUp.xaml.cs">
+      <DependentUpon>uctlFlagIncompleteProfilePopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlIssueComp.xaml.cs">
+      <DependentUpon>uctlIssueComp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlManageOverflowEarnings.xaml.cs">
+      <DependentUpon>uctlManageOverflowEarnings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlMessageBoxOffers.xaml.cs">
+      <DependentUpon>uctlMessageBoxOffers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlOfferDetails.xaml.cs">
+      <DependentUpon>uctlOfferDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlOfferRestrictions.xaml.cs">
+      <DependentUpon>uctlOfferRestrictions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlOptin.xaml.cs">
+      <DependentUpon>uctlOptin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlOverFlowEarnings.xaml.cs">
+      <DependentUpon>uctlOverFlowEarnings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPendingEarning.xaml.cs">
+      <DependentUpon>uctlPendingEarning.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerAssignedOffers.xaml.cs">
+      <DependentUpon>uctlPlayerAssignedOffers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerDAPPlans.xaml.cs">
+      <DependentUpon>uctlPlayerDAPPlans.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerHostDetail.xaml.cs">
+      <DependentUpon>uctlPlayerHostDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerHosts.xaml.cs">
+      <DependentUpon>uctlPlayerHosts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\DelayTimer.cs" />
+    <Compile Include="UserControls\DockableContainer.cs" />
+    <Compile Include="UserControls\uctlAdjustPlayerStatus.xaml.cs">
+      <DependentUpon>uctlAdjustPlayerStatus.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlCommentPreview.xaml.cs">
+      <DependentUpon>uctlCommentPreview.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlConfirmationBox.xaml.cs">
+      <DependentUpon>uctlConfirmationBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlHome.xaml.cs">
+      <DependentUpon>uctlHome.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlLinkPlayer.xaml.cs">
+      <DependentUpon>uctlLinkPlayer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlMessageBox.xaml.cs">
+      <DependentUpon>uctlMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPatronMatch.xaml.cs">
+      <DependentUpon>uctlPatronMatch.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerComment.xaml.cs">
+      <DependentUpon>uctlPlayerComment.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerInformationSync.xaml.cs">
+      <DependentUpon>uctlPlayerInformationSync.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerInterests.xaml.cs">
+      <DependentUpon>uctlPlayerInterests.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerOfferDetails.xaml.cs">
+      <DependentUpon>uctlPlayerOfferDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPlayerPromotion.xaml.cs">
+      <DependentUpon>uctlPlayerPromotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromotion.xaml.cs">
+      <DependentUpon>uctlPromotion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromotionEvent.xaml.cs">
+      <DependentUpon>uctlPromotionEvent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromotionEventPickX.xaml.cs">
+      <DependentUpon>uctlPromotionEventPickX.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromotionEventPrize.xaml.cs">
+      <DependentUpon>uctlPromotionEventPrize.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPromotionUnAssignedEvents.xaml.cs">
+      <DependentUpon>uctlPromotionUnAssignedEvents.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlPushPlayerEnrollment.xaml.cs">
+      <DependentUpon>uctlPushPlayerEnrollment.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlRedeemComp.xaml.cs">
+      <DependentUpon>uctlRedeemComp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlRedeemOffer.xaml.cs">
+      <DependentUpon>uctlRedeemOffer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlRunningBalances.xaml.cs">
+      <DependentUpon>uctlRunningBalances.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlStatusHistory.xaml.cs">
+      <DependentUpon>uctlStatusHistory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlStatusPointEarnings.xaml.cs">
+      <DependentUpon>uctlStatusPointEarnings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlTempAccountPopup.xaml.cs">
+      <DependentUpon>uctlTempAccountPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUnlinkPlayer.xaml.cs">
+      <DependentUpon>uctlUnlinkPlayer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUpdateContactInfoEmailPopup.xaml.cs">
+      <DependentUpon>uctlUpdateContactInfoEmailPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUpdateContactInfoPhonePopup.xaml.cs">
+      <DependentUpon>uctlUpdateContactInfoPhonePopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUpdateContactInfoAddressPopup.xaml.cs">
+      <DependentUpon>uctlUpdateContactInfoAddressPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUpdateContactInfoSMSPopup.xaml.cs">
+      <DependentUpon>uctlUpdateContactInfoSMSPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUpdateContactInfoSocialPopup.xaml.cs">
+      <DependentUpon>uctlUpdateContactInfoSocialPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlUserTransactionLog_Popup.xaml.cs">
+      <DependentUpon>uctlUserTransactionLog_Popup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlVerifyReassign.xaml.cs">
+      <DependentUpon>uctlVerifyReassign.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlViewExclusionPopUp.xaml.cs">
+      <DependentUpon>uctlViewExclusionPopUp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlViewPatronAccount.xaml.cs">
+      <DependentUpon>uctlViewPatronAccount.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uctlVoidConfirmation.xaml.cs">
+      <DependentUpon>uctlVoidConfirmation.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\CardReader.cs" />
+    <Compile Include="Utilities\RelayCommand.cs" />
+    <Compile Include="Utilities\StringModifier.cs" />
+    <Compile Include="Utilities\UIHelper.cs" />
+    <Compile Include="Utilities\ViewModelBasecs.cs" />
+    <Compile Include="ViewModel\BucketAwardViewModel.cs" />
+    <Compile Include="ViewModel\BucketBalance_PopUpViewModel.cs" />
+    <Compile Include="ViewModel\BucketsBalancesDetailViewModel.cs" />
+    <Compile Include="ViewModel\PushPlayerEnrollmentVM.cs" />
+    <Compile Include="ViewModel\AddExclusionPopupVM.cs" />
+    <Compile Include="ViewModel\CardSwipeConfig.cs" />
+    <Compile Include="ViewModel\CheckedListVM.cs" />
+    <Compile Include="ViewModel\EventTicketPickUpVM.cs" />
+    <Compile Include="ViewModel\MultiSelectSearchFiltersVM.cs" />
+    <Compile Include="ViewModel\PlayerArchivalStatusVM.cs" />
+    <Compile Include="ViewModel\PlayerSearchShortcutVM.cs" />
+    <Compile Include="ViewModel\PointTransactionDetailVM.cs" />
+    <Compile Include="ViewModel\ProfitabilityViewModel.cs" />
+    <Compile Include="ViewModel\PlayerTierHistoryDetailVM.cs" />
+    <Compile Include="ViewModel\TheoEarningsCalcVM.cs" />
+    <Compile Include="ViewModel\ViewExclusionPopUpVM.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="ResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlBucketsBalancesDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\TransportDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlActiveEventSchedules.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlAddExclusionPopUp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlAddPatrontoEvent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlAddPlayerPin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlAdjustBucketValue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlBalaceExpirationException_PopUp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlBalanceExpirationException.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlBucketAwardBlackout.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlBucketBalance_PopUp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlCancelCurrentEnrollment_NotificationPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlChangePassword.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlCompItemSearchGrid.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlCompViewDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlConfirmEncoreNumber.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayerNotificationSpyder_Popup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayerNotification_Popup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayerScanPopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayer_PrintCard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEnrollPlayer_succesPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEventBlocks.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEventScheduleBlockUniversalId.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlEventTicketPickUp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerCR.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerLT.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerTempAddress.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerTR.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlGlobalPreference.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlGuestPreferencesPreview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlHotelReservation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlIdExpiredPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlLinkEncoreAccount_Popup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlOfferRedeemByBarcode.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPickXTicketPrint.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerAddress.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerArchivalStatus_Popup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerEarnings.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerEmail.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerFrozenAccount.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerGuestPreferences.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerIdentification.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerPin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerPossibleDuplicateAccount.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerSearchShortcut.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerSMS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerSocial.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerTelephone.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerTierHistDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerTransactionLog_Popup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerTransactions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPointTransactionDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlProfitability.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPromoTransactionDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromoTransactions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPropertyDapPlans.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlRedeemCompTrans.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlBucketAwardsDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlBucketAwards.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlDiscretionaryComps.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlManagePlayerContactInformation.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlNotAssignedBucketAwards.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlCompRatingEarningDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPrintPlayerCard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlRedeemComps.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlConfirmReassign.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlConfirmReinstate.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlAddPlayerPromotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlAllOffers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlAllPromotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlAuthorizationBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlChoiceCompTransactions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlEditPendingEarningStatus.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlFlagDeceasedPlayerPopUp.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlFlagDoNotContactPopUp.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlFlagIncompleteProfilePopUp.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlIssueComp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlManageOverflowEarnings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlMessageBoxOffers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlOfferDetails.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlOfferRestrictions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlOptin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlOverFlowEarnings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPendingEarning.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerAssignedOffers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerDAPPlans.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerHostDetail.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerHosts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlAdjustPlayerStatus.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlCommentPreview.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlConfirmationBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlHome.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlLinkPlayer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlMessageBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPatronMatch.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerComment.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerInformationSync.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlPlayerInterests.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerOfferDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPlayerPromotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromotion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromotionEvent.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromotionEventPickX.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromotionEventPrize.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPromotionUnAssignedEvents.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlPushPlayerEnrollment.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlRedeemComp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlRedeemOffer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlRunningBalances.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlStatusHistory.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlStatusPointEarnings.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlTempAccountPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlUnlinkPlayer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUpdateContactInfoEmailPopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUpdateContactInfoPhonePopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUpdateContactInfoAddressPopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUpdateContactInfoSMSPopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUpdateContactInfoSocialPopup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlUserTransactionLog_Popup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlVerifyReassign.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlViewExclusionPopUp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlViewPatronAccount.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\uctlVoidConfirmation.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Resource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resource\ResourceFile.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ResourceFile.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\DataSources\ATI.Oasis.Loyalty.Common.Shared.BusinessObjects.Exclusion.PlayerExclusionFlagStatus.datasource" />
+    <None Include="Properties\DataSources\ATI.Oasis.Loyalty.Common.Shared.Entity.ExpenseRevenue.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.BusinessObjects.BucketBalanceDataStore.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.Entity.BucketPrizeDetail1.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.Entity.PointTransactionDetail1.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.Entity.PromoTransactionDetail.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.UC_X_BucketType.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.UC_X_ConfigPropDetail2.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.UC_X_OptinType.datasource" />
+    <None Include="Properties\DataSources\HA.HALo.Common.Shared.UC_X_Property.datasource" />
+    <None Include="Properties\DataSources\HA.Halo.PlayerPin.PlayerPin2.datasource" />
+    <None Include="Properties\DataSources\HALo.ScreenScraper.PageInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.AccountDetailsInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.AddressType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ADGroup.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ADGroupDepartmentXref.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ADGroupFunctions.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.AppMessages.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.AssignedOffer.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ATIScreenDef.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BlockAllocationStatus.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BucketAward.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BucketAwardBalance.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BucketAwardBlackoutDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BucketAwardDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.BucketDisplayName.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CashBackEarning.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CashBackEarningRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CashBackEarningRatingDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CashBackEarningRatingSlotDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CashBackEarningRatingTableDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ChoiceCompEarnings.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ChoiceCompTransactions.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ChoiceCreditEarningInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ChoiceCreditSpentHistory.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.Comment.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CommentPriority.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CommentType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompdetailsInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompItemInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompPointEarningRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompPointRatingDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompPointRatingSlotDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CompPointRatingTableDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ConfigDetailValues.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ConfigSubBucketDisplayName.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ContactInformatio.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ContactSMS.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ContactSocial.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.CountryCode.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.DAPPlayerDetails.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.DAPPlayerPlans.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.DiscretionaryComps.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.DomainInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EarningHotelRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EarningParimutuelRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EarningRatingSlotDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EarningRatingTableDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EarningRetailRatingDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EmailType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EnrollmentException1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EnrollmentSpyder.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EnrollmentTypeCriteria.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EnrollmentTypeCriteria1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EventBlockCount.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EventBlocks.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EventSchedule.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.EventSheduleBlock.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ExclusionPlan.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ExecHostInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ExpirationRule.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.FlagType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GetCurrentVersionResponse1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GiftPointEarningRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GiftPointInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GiftPointRatingDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GiftPointRatingSlotDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GiftPointRatingTableDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.GuestList.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.HotelStay.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.HurdleType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.IdentificationTypeField.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.IncompleteProfileFlags.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.Interest.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.InterestCategory.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.KioskUrl1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.LinkTypeInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.LockTypeInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.LoyaltyConfiguration.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.Offer.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OfferReasonCode.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OfferRestrictions.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OtherCriteria.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OutletInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OveflowEarning.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OveflowEarningsDet.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.OverrideTypeInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PendingEarning.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PhoneType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerAddress.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerEmail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerEnrollmentInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerExclusionFlagStatus.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerHost.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerHostDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerIdentification.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerInfoSyncData.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerInterest.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerOfferData.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerOptin.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerPhone.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerPromotion.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerSearch.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerSurvivorInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PlayerTransactionLogs.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PointDetailInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PopupManagerInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PreferenceCategory.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PreferenceProperty.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PromotionEvent.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PromotionEventEntriesDetail.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PromotionEventPrize.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PromotionEventPrizeCriteria.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PromoTransactionDetail1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PropertyDAPPlayerPlans.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.propertyIdDet.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PropertyInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.PushEnrollmentData.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.ReasonCodeInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.RedeemRoomRates.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.RunningBalance.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.SetClientVersionResponse1.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.SmsType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.SocialType.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StateDetails.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StatusHistoryInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StatusInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StatusPoint.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StatusPointEarningInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.StatusPointInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TheoreticalEarnings.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TierImageInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TierInfo.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TierName.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TierPointEarningRating.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.Tour.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TransactionLimitValidate.datasource" />
+    <None Include="Properties\DataSources\HALo.SideCar.Entity.TypeInfo.datasource" />
+    <None Include="Properties\DataSources\Oasis.Loyalty.Common.Shared.Entity.PlayerRestriction.datasource" />
+    <None Include="Properties\DataSources\Oasis.LoyaltyLite.Entity.PopupManagerInfo.datasource" />
+    <None Include="Properties\DataSources\System.Data.DataSet.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\CardService\CardService.wsdl" />
+    <None Include="Service References\CardService\item.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CardService\item1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CardService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\btnclose.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\confirm.png" />
+    <Resource Include="Images\override.png" />
+    <Resource Include="Images\search.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\login.png" />
+    <Resource Include="Images\logout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\cancel.png" />
+    <Resource Include="Images\submit-btn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\cross.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
+      <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
+      <Name>HALo.SideCar.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+      <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
+      <Name>HALo.SideCar.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Halo.SideCar.Service\HALo.SideCar.Service.csproj">
+      <Project>{53C26C9E-2C01-4FEB-B0C0-D4E870AC49E0}</Project>
+      <Name>HALo.SideCar.Service</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
+      <Project>{966454B1-66CC-476D-BC07-10162F86F5EA}</Project>
+      <Name>ScreenScraper</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\ProfilePhoto.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\lock_icon.png" />
+    <Resource Include="Images\unlock_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\close-btn-red.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="obj\Release\UserControls\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonCancel.png" />
+    <Resource Include="Images\buttonCancel_ON.png" />
+    <Resource Include="Images\buttonOK.png" />
+    <Resource Include="Images\buttonOK_ON.png" />
+    <Resource Include="Images\buttonSubmit.png" />
+    <Resource Include="Images\buttonSubmit_ON.png" />
+    <Resource Include="Images\iconFilter.png" />
+    <Resource Include="Images\iconLogin.png" />
+    <Resource Include="Images\iconLogout.png" />
+    <Resource Include="Images\iconPerson.png" />
+    <Resource Include="Images\iconX.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonClose.png" />
+    <Resource Include="Images\buttonRedeem.png" />
+    <Resource Include="Images\buttonStop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\preloader.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonExit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\avatar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\buttonRedeemDeselected.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\dragThumb.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\unlock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\lock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\PinIcon_Green.png" />
+    <Resource Include="Images\PinIcon_White.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\TheoreticalCal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="WindowsInstaller">
+      <Guid>{000C1092-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>1033</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\greenTick.png" />
+    <Resource Include="Images\star.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\1.png" />
+    <Resource Include="Images\2.png" />
+    <Resource Include="Images\3.png" />
+    <Resource Include="Images\4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\defaultCard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Black_card.png" />
+    <Resource Include="Images\Diamond_Card.png" />
+    <Resource Include="Images\Gold_card.png" />
+    <Resource Include="Images\Silver_card.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\linkAccount.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\DefaultTier.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Onyx_Card.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CardService\item.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CardService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CardService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CardService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\greenbadge.png" />
+    <Resource Include="Images\redbadge.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\view-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\edit-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Bucket\ExclusiveBucket.jpg" />
+    <Resource Include="Images\Bucket\FreeplayBucket.jpg" />
+    <Resource Include="Images\Bucket\frozen.png" />
+    <Resource Include="Images\Bucket\NotVisibleToUser.jpg" />
+    <Resource Include="Images\Bucket\TierPointBucket.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="userdetails.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>-->
+  <Import Project="..\..\..\nugetPackages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets" Condition="Exists('..\..\..\nugetPackages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\..\nugetPackages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\..\nugetPackages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets'))" />
+  </Target>
+  <Target Name="AfterBuild">
+    <ItemGroup>
+      <!-- Set the collection of files to Zip-->
+      <FilesToZip Include="$(TargetDir)\*.dll" />
+      <FilesToZip Include="$(TargetDir)\*.exe" />
+      <FilesToZip Include="$(TargetDir)\*Client.exe.config" />
+    </ItemGroup>
+    <MSBuild.ExtensionPack.Compression.DNZip RemoveRoot="$(TargetDir)" TaskAction="Create" CompressFiles="@(FilesToZip)" ZipFileName="$(TargetDir)\HaloSideCarUpdate.zip" />
+  </Target>
+</Project>

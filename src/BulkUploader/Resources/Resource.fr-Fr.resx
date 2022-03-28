@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AMOUNTISREQUIRED" xml:space="preserve">
+    <value>Un montant est requis - Ligne</value>
+  </data>
+  <data name="AUTHENTICATE" xml:space="preserve">
+    <value>Authentifier</value>
+  </data>
+  <data name="AWARDULOADFAILED" xml:space="preserve">
+    <value>Échec du téléchargement de la récompense.</value>
+  </data>
+  <data name="BATCHID" xml:space="preserve">
+    <value>ID de lot</value>
+  </data>
+  <data name="BROWSETOBULKUPDATEFILE" xml:space="preserve">
+    <value>Parcourir le fichier de mise à jour en masse</value>
+  </data>
+  <data name="BUCKETVIEWISREQUIRED" xml:space="preserve">
+    <value>BucketView est requis - Ligne</value>
+  </data>
+  <data name="BULKUPDATEFINISHED" xml:space="preserve">
+    <value>Mise à jour en masse terminée.</value>
+  </data>
+  <data name="CANNOTFINDGIVENCSVFILE" xml:space="preserve">
+    <value>Impossible de trouver le fichier CSV / XLSX donné.</value>
+  </data>
+  <data name="CORPPROPISREQUIRED" xml:space="preserve">
+    <value>CorpProp est requis - Ligne</value>
+  </data>
+  <data name="DASHLINE" xml:space="preserve">
+    <value>- Ligne</value>
+  </data>
+  <data name="DOMAIN" xml:space="preserve">
+    <value>Domaine</value>
+  </data>
+  <data name="DONE" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="DOWNLOADSAMPLE" xml:space="preserve">
+    <value>Télécharger l'exemple</value>
+  </data>
+  <data name="ENDDATETIMEISREQUIRED" xml:space="preserve">
+    <value>Date de fin L'heure est requise - Ligne</value>
+  </data>
+  <data name="ENTERPASSWORD" xml:space="preserve">
+    <value>Entrer le mot de passe</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="FAILED" xml:space="preserve">
+    <value>Échoué</value>
+  </data>
+  <data name="FILENOTAVAILABLEFORDOWNLOAD" xml:space="preserve">
+    <value>Fichier non téléchargeable</value>
+  </data>
+  <data name="IMAGEBEGINBULKUPDATE" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonBeginBulkUpdate.png</value>
+  </data>
+  <data name="IMAGEBEGINBULKUPDATEINACTIVE" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonBeginBulkUpdateInactive.png</value>
+  </data>
+  <data name="IMAGEBUTTONSIGNIN" xml:space="preserve">
+    <value>/BulkUpdateUtility/Images/fr-Fr/buttonSignIn.png</value>
+  </data>
+  <data name="IMAGEREPROCESS" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonReprocess.png</value>
+  </data>
+  <data name="IMAGERETRANSMMIT" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonRetransmit.png</value>
+  </data>
+  <data name="IMAGEROLLBAKCRED" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/rollback_red.png</value>
+  </data>
+  <data name="IMG1" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img1.png</value>
+  </data>
+  <data name="IMG2" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img2.png</value>
+  </data>
+  <data name="IMG3" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img3.png</value>
+  </data>
+  <data name="IMG4" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img4.png</value>
+  </data>
+  <data name="IMG5" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img5.png</value>
+  </data>
+  <data name="IMG6" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img6.png</value>
+  </data>
+  <data name="IMG7" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img7.png</value>
+  </data>
+  <data name="IMG8" xml:space="preserve">
+    <value>/BulkUpdateUtility;component/Images/fr-Fr/img8.png</value>
+  </data>
+  <data name="INTIALRECORDS" xml:space="preserve">
+    <value>1000 / 1000</value>
+  </data>
+  <data name="INVALID" xml:space="preserve">
+    <value>Invalide</value>
+  </data>
+  <data name="INVALIDENDDATE" xml:space="preserve">
+    <value>Date de fin non valide - ligne</value>
+  </data>
+  <data name="INVALIDPASSWORD" xml:space="preserve">
+    <value>Mot de passe incorrect</value>
+  </data>
+  <data name="INVALIDSTARTDATE" xml:space="preserve">
+    <value>Date de début non valide - ligne</value>
+  </data>
+  <data name="MUSTSPECIFYCSVFILEUPLOAD" xml:space="preserve">
+    <value>Vous devez spécifier le fichier CSV / XLSX pour le téléchargement.</value>
+  </data>
+  <data name="NAMEISREQUIRED" xml:space="preserve">
+    <value>Le nom est requis - Ligne</value>
+  </data>
+  <data name="NEWBULKUPDATE" xml:space="preserve">
+    <value>NEUES BULK UPDATE</value>
+  </data>
+  <data name="OASISLOYALTYMASSIMPORTER" xml:space="preserve">
+    <value>Importateur de masse OASIS LOYALTY</value>
+  </data>
+  <data name="OPEN" xml:space="preserve">
+    <value>ouvert</value>
+  </data>
+  <data name="OPENBULKUPDATECSVFILE" xml:space="preserve">
+    <value>Ouvrir le fichier CSV / XLSX de mise à jour en masse</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="PASSWORDREQUIRED" xml:space="preserve">
+    <value>Mot de passe requis</value>
+  </data>
+  <data name="PLAYERAWARDUPLOADFAILED" xml:space="preserve">
+    <value>Échec du téléchargement de la récompense du joueur.</value>
+  </data>
+  <data name="PLEASESELECTANOTHERFILEUSEDPREVIOUSLY" xml:space="preserve">
+    <value>Veuillez sélectionner un autre fichier, {0} a déjà été utilisé</value>
+  </data>
+  <data name="PLEASESELECTUPDATETYPEBEFOREDOWNLOADING" xml:space="preserve">
+    <value>Veuillez sélectionner le type de mise à jour avant de télécharger.</value>
+  </data>
+  <data name="PREVIOUSBULKUPDATE" xml:space="preserve">
+    <value>MISE À JOUR PRÉCÉDENTE EN VRAC</value>
+  </data>
+  <data name="PROCESSED" xml:space="preserve">
+    <value>Traité</value>
+  </data>
+  <data name="RECORDSPROCESSED" xml:space="preserve">
+    <value>Enregistrement traité</value>
+  </data>
+  <data name="RECORDSUPLOADED" xml:space="preserve">
+    <value>Enregistrements téléchargés</value>
+  </data>
+  <data name="REMEMBERMYDOMAIN" xml:space="preserve">
+    <value>N'oubliez pas mon domaine</value>
+  </data>
+  <data name="REMEMBERMYUSERID" xml:space="preserve">
+    <value>N'oubliez pas mon ID utilisateur</value>
+  </data>
+  <data name="REQUESTEDTRANSACTIONCANNOTBEROLLBACK" xml:space="preserve">
+    <value>La transaction demandée ne peut pas être annulée.</value>
+  </data>
+  <data name="REQUESTEDTRANSACTIONROLLBACKSUCCESSFULLY" xml:space="preserve">
+    <value>Opération de restauration demandée réussie.</value>
+  </data>
+  <data name="SELECTABULKUPDATE" xml:space="preserve">
+    <value>SÉLECTIONNEZ UNE MISE À JOUR EN VRAC</value>
+  </data>
+  <data name="SELECTUPDATETYPE" xml:space="preserve">
+    <value>Sélectionnez le type de mise à jour</value>
+  </data>
+  <data name="STARTDATETIMEISREQUIRED" xml:space="preserve">
+    <value>Date de début L'heure est requise - Ligne</value>
+  </data>
+  <data name="SUCCESS" xml:space="preserve">
+    <value>Succès</value>
+  </data>
+  <data name="TRACKPROGRESS" xml:space="preserve">
+    <value>SUIVRE LE PROGRÈS</value>
+  </data>
+  <data name="TRANSMITTED" xml:space="preserve">
+    <value>Transmis</value>
+  </data>
+  <data name="UPDATEPLAYERDATAINCMS" xml:space="preserve">
+    <value>METTRE À JOUR LES DONNÉES DU JOUEUR DANS LE CMS</value>
+  </data>
+  <data name="UPDATEPLAYERDATAINOASISLOYALTY" xml:space="preserve">
+    <value>METTRE À JOUR LES DONNÉES DU JOUEUR DANS LA FIDÉLITÉ OASIS</value>
+  </data>
+  <data name="UPDATETYPENOTSELECTED" xml:space="preserve">
+    <value>Type de mise à jour non sélectionné</value>
+  </data>
+  <data name="UPLOADTOOASISLOYALTY" xml:space="preserve">
+    <value>TÉLÉCHARGER À LA FIDÉLITÉ OASIS</value>
+  </data>
+  <data name="USERID" xml:space="preserve">
+    <value>Identifiant d'utilisateur</value>
+  </data>
+</root>

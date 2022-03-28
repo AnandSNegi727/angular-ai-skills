@@ -1,0 +1,210 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using HA.HALo.Lounge.Common.Interfaces;
+using HA.HALo.Lounge.Common.Entity;
+using HA.HALo.Lounge.Data;
+using HA.HALo.Lounge.Common.Enums;
+using HA.HALo.Lounge.Common.Constants;
+using HA.HALo.Common.Data.Interface;
+using HA.HALo.Common.Data.BucketsApiHelper;
+using HA.HALo.Common.Data;
+using HA.Common.Authentication.Factory;
+using System.Data;
+using Ati.Buckets.Models.Messages.Request.Transactions;
+using HA.HALo.Common.Shared.BusinessObjects.Hotel;
+using Ati.Buckets.Models.BO.Comp;
+
+namespace HA.HALo.Lounge.Business.RedemptionManager
+{
+    public class HALoCoreRedemptionManager : RedemptionManager, IRedemptionManager
+    {
+        public HALoCoreRedemptionManager() : base()
+        {
+
+        }
+
+        public RedeemResponse RedeemLoungeEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        {
+            var response = new RedeemResponse { Success = true };
+
+            long responseCode = Redeem(redeemRequest, adjustmentRequest);
+
+            if (responseCode == LoungeConstants.SingleTransactionLimitReached)
+            {
+                response.Success = false;
+                response.ErrorDescription = db.GetSoftMessage(LoungeMessageType.SingleTransactionLimitReached);
+            }
+            else if (responseCode == LoungeConstants.DailyRedemptionLimitReached)
+            {
+                response.Success = false;
+                response.ErrorDescription = db.GetSoftMessage(LoungeMessageType.DailyLimitReached);
+            }
+            else if (responseCode == LoungeConstants.BuckectTrnsId)
+            {
+                response.Success = false;
+                response.ErrorDescription = LoungeConstants.BuckectTrnsFailed;
+            }
+            else if (responseCode < 0)
+            {
+                response.Success = false;
+                response.ErrorDescription = db.GetSoftMessage(LoungeMessageType.FailedToRedeem);
+            }
+
+            _logger.LogMessage(LogLevel.Info, String.Format("Redemption result: {0} / [{1}]", response.Success, response.ErrorDescription));
+            response.redemptionId = responseCode;
+            return response;
+        }
+
+        public override long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)
+        {
+            _logger.LogMessage(LogLevel.Info, "Redeem Lounge Entry Called", redeemRequest.PlayerId, redeemRequest.LoungeId);
+
+            long returnCode = 0;
+            long? TransactionId = null;
+            try
+            {
+                if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId>0)
+                {
+                  var response= ReedemBucketEntry(redeemRequest, adjustmentRequest) ;
+                    
+                    if(response == null) { return returnCode = -16; } else { TransactionId = response; }
+                }
+                long? refID = 0;
+                if (redeemRequest.ChargedGuest > 0)
+                {
+                    _logger.LogMessage(LogLevel.Trace, "Charged Guest - Lounge Redemption Called", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                    refID = db.usp_UC_PL_LoungeRedemption_Insert(redeemRequest.PlayerId, redeemRequest.UserId, redeemRequest.LoungeId, (int)RedemptionType.Charged, redeemRequest.EntryAmount, redeemRequest.ChargedGuest, null, null, null, redeemRequest.ClientHostName, redeemRequest.IsOverride, TransactionId);
+                    if (refID > 0)
+                    {
+                        db.usp_UC_PL_LoungeRedemptionGuest_Insert(refID, redeemRequest.GuestUniversalPlayerIdCSV);
+                        _logger.LogMessage(LogLevel.Trace, "Charged Guest - Lounge Redemption Call Completed Successfully", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                        returnCode = refID.Value;
+                    }
+                    else
+                        returnCode = refID.Value;
+                }
+
+                if (returnCode == 0 && redeemRequest.CompedGuest > 0)
+                {
+                    if (redeemRequest.IsFreeEntry)
+                    {
+                        _logger.LogMessage(LogLevel.Trace, "Comped Guest, Free Entry -Lounge Redemption Called", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                        refID = db.usp_UC_PL_LoungeRedemption_Insert(redeemRequest.PlayerId, redeemRequest.UserId, redeemRequest.LoungeId, (int)RedemptionType.FreeEntry, redeemRequest.EntryAmount, 1, null, null, refID, redeemRequest.ClientHostName, redeemRequest.IsOverride, TransactionId);
+                        if (refID > 0)
+                            _logger.LogMessage(LogLevel.Trace, "Comped Guest, Free Entry -Lounge Redemption Call Completed Successfully", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                    }
+
+                    if (redeemRequest.GamingComped > 0)
+                    {
+                        _logger.LogMessage(LogLevel.Trace, "Comped Guest, Gaming Comped - Lounge Redemption Called", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                        refID = db.usp_UC_PL_LoungeRedemption_Insert(redeemRequest.PlayerId, redeemRequest.UserId, redeemRequest.LoungeId, (int)RedemptionType.GamingComp, redeemRequest.EntryAmount, redeemRequest.GamingComped, null, null, refID, redeemRequest.ClientHostName, redeemRequest.IsOverride, TransactionId);
+                        if (refID > 0)
+                            _logger.LogMessage(LogLevel.Trace, "Comped Guest, Gaming Comped - Lounge Redemption Call Completed Successfully", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                    }
+
+                    if (redeemRequest.NonGamingComped > 0)
+                    {
+                        _logger.LogMessage(LogLevel.Trace, "Comped Guest, Non Gaming Comped - Lounge Redemption Called", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                        refID = db.usp_UC_PL_LoungeRedemption_Insert(redeemRequest.PlayerId, redeemRequest.UserId, redeemRequest.LoungeId, (int)RedemptionType.NonGamingComp, redeemRequest.EntryAmount, redeemRequest.NonGamingComped, redeemRequest.ReasonCodeId, redeemRequest.CompororId, refID, redeemRequest.ClientHostName, redeemRequest.IsOverride, TransactionId);
+                        if (refID > 0)
+                            _logger.LogMessage(LogLevel.Trace, "Comped Guest, Non Gaming Comped - Lounge Redemption Call Completed Successfully", redeemRequest.PlayerId, redeemRequest.LoungeId);
+                    }
+                }
+
+                _logger.LogMessage(LogLevel.Info, "Redeeem Lounge Entry Completed Successfully", redeemRequest.PlayerId, redeemRequest.LoungeId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogMessage(LogLevel.Error, ex.Message, redeemRequest.PlayerId, redeemRequest.LoungeId);
+                returnCode = -1;
+            }
+
+            return returnCode;
+        }
+
+        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest)        {
+
+            var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
+            var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
+
+            Config objConfig = new Config();
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+
+            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            var helper = factory.Create(adjustmentRequest.Domain);
+            var groups = helper.GetADUserGroup(adjustmentRequest.UserId, adjustmentRequest.Password);
+            string grpname = groups.FirstOrDefault().GroupName;
+            long adGroupID = 0;
+            var dataset = db.getActiveDirectoryGroups();
+
+            foreach (DataRow row in dataset.Tables[0].Rows)
+            {
+                if (row["ADGroupName"].ToString().Trim() == grpname.Trim())
+                {
+                    adGroupID = Convert.ToInt64(row["ADGroupID"]);
+                }
+            }
+
+            var totalGuests = redeemRequest.ChargedGuest + (redeemRequest.CompedGuest);
+            decimal amount = (redeemRequest.EntryAmount) * totalGuests;
+            
+            AdjustmentRequestMessage requestMessage = new AdjustmentRequestMessage()
+            {
+                PlayerId = adjustmentRequest.PlayerId,
+                BucketId = adjustmentRequest.BucketId,
+                BucketViewId = adjustmentRequest.BucketViewId,
+                Amount = amount*(-1),
+                UserId = userId,
+                TransactionTypeId = Ati.Buckets.Models.Enums.TransactionTypesEnum.Redeem,
+                TransactionInitiatorId = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman,
+                TransactionInitiatorStatusId = Ati.Buckets.Models.Enums.TransactionInitiatorStatusEnum.Redeem,
+                PropertyId = objProperty.PropertyID,               
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
+                IsVoid = false,
+                Comments = null as string,
+                PasswordUsed = null,
+                ReasonID = null,
+                AdGroupId = adGroupID ,
+                DefaultPropertyId = objProperty.PropertyID,
+                PropertyGroupList= objProperty.PropertyID.ToString(),
+            };
+
+            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(db.Provider.ConnectionString, userId, null);
+            var response = bucketApiAccessLayer.PostAdjustment(requestMessage.PlayerId, requestMessage);
+            Int64? transactionId = response.Item2;
+            return transactionId;
+        }
+
+        public Int64? VoidLoungeEntry(AdjustmentRequests adjustmentRequest)
+        {
+            var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
+            var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
+
+            Config objConfig = new Config();
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+
+            var voidcomp = new CompIssueReversal()
+            {
+                Amount = null,
+                BucketViewId = adjustmentRequest.BucketViewId,
+                DefaultPropertyId = objProperty.PropertyID,
+                InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.Doorman,               
+                ParentTransactionId = adjustmentRequest.TransactionId,
+                PlayerId = adjustmentRequest.PlayerId,
+                UserId = userId,
+                TransactionInitiator = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Doorman
+            };           
+
+            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString: db.Provider.ConnectionString, sessionUserId: userId, menuId: null);
+            var transactionMessage = bucketApiAccessLayer.VoidComp(voidcomp);
+
+            Int64? transactionId = null;
+            if (transactionMessage.Item3>0)
+                transactionId = Convert.ToInt64(transactionMessage.Item3);
+
+            return transactionId;
+        }
+    }
+}

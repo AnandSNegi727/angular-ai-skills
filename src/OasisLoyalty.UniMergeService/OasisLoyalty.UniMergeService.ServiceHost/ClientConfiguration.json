@@ -1,0 +1,71 @@
+/*Exchange Type: fanout=0, direct=1, topic=2,headers=3*/
+{
+  "ApplicationId": "Ati.unimerge.service",
+
+  "Bindings": {
+    "bucketmanagmentservice": {
+      "Exchanges": [
+
+        {
+          "Name": "loyalty.unimerge.service.fanout.exchange",
+          "Type": 0,
+          "IsDurable": true,
+          "IsAutoDelete": false,
+          "IsInternal": false,
+          "Arguments": null
+        },
+        {
+          "Name": "loyalty.unimerge.service.topic.exchange",
+          "Type": 2,
+          "IsDurable": true,
+          "IsAutoDelete": false,
+          "IsInternal": false
+        }
+      ],
+      "ExchangeBindings": [
+        {
+          "SourceExchange": "loyalty.unimerge.service.fanout.exchange",
+          "DestinationExchange": "loyalty.global.fanout.exchange",
+          "RoutingKeys": null,
+          "Arguments": null
+        },
+        {
+          "SourceExchange": "loyalty.global.fanout.exchange",
+          "DestinationExchange": "loyalty.unimerge.service.topic.exchange",
+          "RoutingKeys": [ "tx.unimerge.service" ],
+          "Arguments": null
+        }
+      ],
+      "Queues": [
+        {
+          "Name": "loyalty.unimerge.service.queue",
+          "IsDurable": true,
+          "IsExclusive": false,
+          "IsAutoDelete": false,
+          "QueueExchangeBindings": [
+            {
+              "ExchangeName": "loyalty.unimerge.service.topic.exchange",
+              "RoutingKeys": [ "tx.unimerge.service" ],
+              "Arguments": null
+            }
+          ]
+
+        },
+        {
+          "Name": "loyalty.unimerge.service.queue",
+          "IsDurable": true,
+          "IsExclusive": false,
+          "IsAutoDelete": false,
+          "QueueExchangeBindings": [
+            {
+              "ExchangeName": "loyalty.unimerge.service.topic.exchange",
+              "RoutingKeys": [ "error.tx.unimerge.service" ],
+              "Arguments": null
+            }
+          ]
+
+        }
+      ]
+    }
+  }
+}

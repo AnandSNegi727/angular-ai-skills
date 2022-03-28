@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E2FA5DB6-9F02-4250-861F-2ADE6A787E07}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BatchEnrollCardPrint</RootNamespace>
+    <AssemblyName>BulkEnrollCardPrint</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DataCardWrapper">
+      <HintPath>..\..\..\Common\External\DataCard\DataCardWrapper.dll</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="HA.Common">
+      <HintPath>..\..\..\Common\Internal\HA.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.Common.Authentication">
+      <HintPath>..\..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.Common.Enrollment">
+      <HintPath>..\..\..\Common\Internal\HA.Common.Enrollment.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.PrinterTemplate">
+      <HintPath>..\..\..\Common\Internal\HA.PrinterTemplate.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.Controls.Grids.XamGrid.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.Controls.Grids.XamGrid.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.DataManager.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.DataManager.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="InfragisticsWPF4.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.DotNet.PlatformAbstractions.2.0.4\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Abstractions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Configuration.Binder.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.DependencyInjection.Abstractions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyModel, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.DependencyModel.2.0.4\lib\net451\Microsoft.Extensions.DependencyModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Options.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options.ConfigurationExtensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Options.ConfigurationExtensions.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Primitives.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.2.9.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Plumbing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\ATI.Serilog.Plumbing.1.0.0-2\lib\netstandard2.0\Serilog.Plumbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Settings.Configuration, Version=3.1.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Settings.Configuration.3.1.0\lib\net461\Serilog.Settings.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.Console, Version=3.1.1.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.Console.3.1.1\lib\net45\Serilog.Sinks.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.RollingFileAlternate, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\Serilog.Sinks.RollingFileAlternate.2.0.9\lib\net451\Serilog.Sinks.RollingFileAlternate.dll</HintPath>
+    </Reference>
+    <Reference Include="SerilogMetrics, Version=2.1.0.0, Culture=neutral, PublicKeyToken=d4b150f150627b06, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\SerilogMetrics.2.1.0\lib\net46\SerilogMetrics.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\System.Runtime.CompilerServices.Unsafe.4.4.0\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="ClientInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ClientInstaller.Designer.cs">
+      <DependentUpon>ClientInstaller.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlHistoryDetailView.xaml.cs">
+      <DependentUpon>uctlHistoryDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlHistorySearch.xaml.cs">
+      <DependentUpon>uctlHistorySearch.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DAL\CardBatchDAL.cs" />
+    <Compile Include="DAL\StateDAL.cs" />
+    <Compile Include="Entities\AuthorizationUser.cs" />
+    <Compile Include="Entities\CardBatch.cs" />
+    <Compile Include="Entities\CardBatchRun.cs" />
+    <Compile Include="Entities\CardPrint.cs" />
+    <Compile Include="Entities\EnrollmentOtherCriteria.cs" />
+    <Compile Include="Entities\BatchEnrollResponse.cs" />
+    <Compile Include="Entities\PlayerInfo.cs" />
+    <Compile Include="Entities\SearchBatch.cs" />
+    <Compile Include="Entities\StateCode.cs" />
+    <Compile Include="Enum\BatchStage.cs" />
+    <Compile Include="Entities\EncoderItem.cs" />
+    <Compile Include="Entities\PrinterInfo.cs" />
+    <Compile Include="Entities\Property.cs" />
+    <Compile Include="Enum\EncoderType.cs" />
+    <Compile Include="Service References\SpyderService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="SyncPlayer\ATIAddressScrubber.cs" />
+    <Compile Include="SyncPlayer\BallyAddressScrubber.cs" />
+    <Compile Include="SyncPlayer\SyncPlayerData.cs" />
+    <Compile Include="Utility\BindableBase.cs" />
+    <Compile Include="Utility\PropertySupport.cs" />
+    <Compile Include="Utility\RelayCommand.cs" />
+    <Page Include="Controls\uctlConfig.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlContactAdmin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlHeader.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlHistoryDetailView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlHistorySearch.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlHistory.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlHome.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlLoginPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlMessageBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\uctlPrint.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Common\Constants.cs" />
+    <Compile Include="Common\ControlRedirect.cs" />
+    <Compile Include="Controls\uctlConfig.xaml.cs">
+      <DependentUpon>uctlConfig.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlContactAdmin.xaml.cs">
+      <DependentUpon>uctlContactAdmin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlHeader.xaml.cs">
+      <DependentUpon>uctlHeader.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlHistory.xaml.cs">
+      <DependentUpon>uctlHistory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlHome.xaml.cs">
+      <DependentUpon>uctlHome.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlLoginPanel.xaml.cs">
+      <DependentUpon>uctlLoginPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlMessageBox.xaml.cs">
+      <DependentUpon>uctlMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\uctlPrint.xaml.cs">
+      <DependentUpon>uctlPrint.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DAL\AuthenticationDAL.cs" />
+    <Compile Include="DAL\ConfigDAL.cs" />
+    <Compile Include="DAL\ErrorLoggerDAL.cs" />
+    <Compile Include="DAL\PropertyDAL.cs" />
+    <Compile Include="Entities\ConfigInfo.cs" />
+    <Compile Include="Entities\Domain.cs" />
+    <Compile Include="Entities\PrintBatch.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="ResourceDictionary.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.CustomerEnrollReturn.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.HaloSpyderException.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.PointAdjustmentReturn.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.PointBalanceReturn.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.SpyderResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SpyderService\HaloSpyderWCFService.wsdl" />
+    <None Include="Service References\SpyderService\item.wsdl" />
+    <None Include="Service References\SpyderService\item.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SpyderService\item6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Alert Modal.png" />
+    <Resource Include="Images\alert-badge.png" />
+    <Resource Include="Images\houseadv-badge.png" />
+    <Resource Include="Images\imgRedX.PNG" />
+    <Resource Include="Images\maximize.PNG" />
+    <Resource Include="Images\minimize.PNG" />
+    <Resource Include="Images\signin-pressed.png" />
+    <Resource Include="Images\signin.png" />
+    <Resource Include="Images\x-red.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\SpyderService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SpyderService\item.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SpyderService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SpyderService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SpyderService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Source\ExternalInterfaces\HA.HALo.External\Source\CardPrinter\HA.Common.XPSCardPrinter\HA.Common.CardPrinter.csproj">
+      <Project>{470c10f6-1772-421d-be11-7033af1f415d}</Project>
+      <Name>HA.Common.CardPrinter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Source\HA.Common\Ha.Util.ExclusionControl\Ha.Util.ExclusionControl.csproj">
+      <Project>{192dc2dc-d9a9-490f-88c1-76835d9f679f}</Project>
+      <Name>Ha.Util.ExclusionControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
+      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
+      <Name>HA.HALo.Common.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
+      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
+      <Name>HA.HALo.Common.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
+      <Project>{0f9ce842-4734-4096-9258-f049e5fabf80}</Project>
+      <Name>HA.HALo.Common.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

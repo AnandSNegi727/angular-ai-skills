@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ATITierID" xml:space="preserve">
+    <value>ATI {0} ID</value>
+  </data>
+  <data name="AutoDemote" xml:space="preserve">
+    <value>Auto Demote</value>
+  </data>
+  <data name="AutoPromote" xml:space="preserve">
+    <value>Auto Promote</value>
+  </data>
+  <data name="BallyCardLevel" xml:space="preserve">
+    <value>Secondary System Card Level</value>
+  </data>
+  <data name="BallyTierLevel" xml:space="preserve">
+    <value>Bally {0} Level</value>
+  </data>
+  <data name="IsInvalidMsg" xml:space="preserve">
+    <value> is invalid</value>
+  </data>
+  <data name="Bonus" xml:space="preserve">
+    <value>Bonus</value>
+  </data>
+  <data name="IsReqMsg" xml:space="preserve">
+    <value> is required</value>
+  </data>
+  <data name="Bonuses" xml:space="preserve">
+    <value>Bonuses</value>
+  </data>
+  <data name="ConfigureTierBonus" xml:space="preserve">
+    <value>Configure {0} Bonus</value>
+  </data>
+  <data name="LblTierAddedMsg" xml:space="preserve">
+    <value>Tier Added</value>
+  </data>
+  <data name="ConfigureTierDetail" xml:space="preserve">
+    <value>Configure {0} Detail</value>
+  </data>
+  <data name="LblTierUpdatedMsg" xml:space="preserve">
+    <value>Tier Updated</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="NoTierMatchMsg" xml:space="preserve">
+    <value>No tiers match search criteria.</value>
+  </data>
+  <data name="DisplayExpiration" xml:space="preserve">
+    <value>Display Expiration</value>
+  </data>
+  <data name="PageName" xml:space="preserve">
+    <value>Configuration Tier Slice</value>
+  </data>
+  <data name="InvalidExpirationDays" xml:space="preserve">
+    <value>Please enter a valid expiration day(s) value.</value>
+  </data>
+  <data name="InvitationOnly" xml:space="preserve">
+    <value>Invitation Only</value>
+  </data>
+  <data name="LocalControlledUniversalPromoWarning" xml:space="preserve">
+    <value>&lt;mark&gt;Warning!&lt;/mark&gt; For any Promo Local Controlled Active Properties, players will not get Universal Promo Tier Bonus. &lt;br/&gt; Are you sure you want to configure Universal Promo Tier  Bonus?</value>
+  </data>
+  <data name="NoExpiration" xml:space="preserve">
+    <value>No Expiration</value>
+  </data>
+  <data name="PrintExpirationDate" xml:space="preserve">
+    <value>Print Expiration Date</value>
+  </data>
+  <data name="SelectItemFirst" xml:space="preserve">
+    <value>Please select a {0} first.</value>
+  </data>
+  <data name="SortOrder" xml:space="preserve">
+    <value>Sort Order</value>
+  </data>
+  <data name="SortOrderTxt" xml:space="preserve">
+    <value>Sort Order</value>
+  </data>
+  <data name="Threshold" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="TierBonusAmountNotSet" xml:space="preserve">
+    <value>Please enter amount.</value>
+  </data>
+  <data name="TierDeletedTxt" xml:space="preserve">
+    <value>Tier Deleted</value>
+  </data>
+  <data name="TierBonusDBActionSuccess" xml:space="preserve">
+    <value>{0} Bonus {1} successfully.</value>
+  </data>
+  <data name="TierDeleteErrMsg" xml:space="preserve">
+    <value>Error deleting tier</value>
+  </data>
+  <data name="TierBonusHeaderText" xml:space="preserve">
+    <value>The player will be awarded the following bucket specific bonuses when reaching this</value>
+  </data>
+  <data name="ValidTierName" xml:space="preserve">
+    <value>Tier Name</value>
+  </data>
+  <data name="TierBonusNotConfigured" xml:space="preserve">
+    <value>Tier Bonus not yet configured.</value>
+  </data>
+  <data name="ValidTierThreshold" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="MsgReachingTier" xml:space="preserve">
+    <value>The player will be awarded the following bucket specific bonuses when reaching this Tier:</value>
+  </data>
+  <data name="BONUS_MANDATORY" xml:space="preserve">
+    <value>Bonus is mandatory</value>
+  </data>
+  <data name="BUCKET_NAME" xml:space="preserve">
+    <value>Bucket Name</value>
+  </data>
+  <data name="CONFIRM_TIER_INSERT_MSG" xml:space="preserve">
+    <value>Are you sure to want to save this tier bonus?</value>
+  </data>
+  <data name="CONFIRM_TIER_UPDATE_MSG" xml:space="preserve">
+    <value>Are you sure want to update tier bonus?</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="INVALID_BONUS" xml:space="preserve">
+    <value>Bonus should not be less than or equal to zero.</value>
+  </data>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ADD_TIER" xml:space="preserve">
+    <value>Add Tier</value>
+  </data>
+  <data name="ALERT" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="ATI_TIER_ID" xml:space="preserve">
+    <value>ATI Tier ID</value>
+  </data>
+  <data name="BUCKET" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="CNF_DELETE_MSG" xml:space="preserve">
+    <value>Are you sure you want to Delete?</value>
+  </data>
+  <data name="CONFIGURE_TIER" xml:space="preserve">
+    <value>Configure Tiers</value>
+  </data>
+  <data name="CONFIGURE_TIER_BONUS" xml:space="preserve">
+    <value>Configure Tier Bonus</value>
+  </data>
+  <data name="CONFIRMATION" xml:space="preserve">
+    <value>CONFIRMATION</value>
+  </data>
+  <data name="DELETE_TIER" xml:space="preserve">
+    <value>Delete Tier</value>
+  </data>
+  <data name="DISPLAY_EXPIRATION" xml:space="preserve">
+    <value>Display Expiration</value>
+  </data>
+  <data name="INVITATION_ONLY" xml:space="preserve">
+    <value>Invitation Only</value>
+  </data>
+  <data name="NAME" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NO_PERMISSION" xml:space="preserve">
+    <value>User don't have permission for this functionality.</value>
+  </data>
+  <data name="PRINT_EXPIRATION_DATE" xml:space="preserve">
+    <value>Print Expiration Date</value>
+  </data>
+  <data name="SEC_SYS_CARD_LAVEL" xml:space="preserve">
+    <value>Secondary System Tier Level</value>
+  </data>
+  <data name="TIER_BONUS" xml:space="preserve">
+    <value>Tier Bonus</value>
+  </data>
+  <data name="TIER_BONUSES" xml:space="preserve">
+    <value>Tier Bonuses</value>
+  </data>
+  <data name="TIER_BONUS_DEL_MSG" xml:space="preserve">
+    <value>Tier Bonus deleted.</value>
+  </data>
+  <data name="TIER_BONUS_SAVE_MSG" xml:space="preserve">
+    <value>Tier Bonus saved.</value>
+  </data>
+  <data name="TIER_BONUS_UPDATE_MSG" xml:space="preserve">
+    <value>Tier Bonus updated.</value>
+  </data>
+  <data name="TIER_DETAIL" xml:space="preserve">
+    <value>Tier Detail</value>
+  </data>
+  <data name="WARNING" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="SELECT_TIER_FIRST" xml:space="preserve">
+    <value>Please select the tier first.</value>
+  </data>
+  <data name="SORT_ORDER_EXITS" xml:space="preserve">
+    <value>Sort order already exist.</value>
+  </data>
+  <data name="InvalidNumberMessage" xml:space="preserve">
+    <value>Please enter a valid number.</value>
+  </data>
+</root>

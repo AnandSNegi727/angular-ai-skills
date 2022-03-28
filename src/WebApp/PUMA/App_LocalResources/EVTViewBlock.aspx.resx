@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessListTxt" xml:space="preserve">
+    <value>Add Access List</value>
+  </data>
+  <data name="AddPlayerInvitation" xml:space="preserve">
+    <value>Add Player To Invitation List</value>
+  </data>
+  <data name="Blacklist" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="BlacklistMsg" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="BlockCountErrMsg" xml:space="preserve">
+    <value>Block Count cannot be less than assigned quantity.</value>
+  </data>
+  <data name="btnAddImportTxt" xml:space="preserve">
+    <value>Add/Import</value>
+  </data>
+  <data name="btnAddPatronTxt" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="btnCancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnClearTxt" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="btnCloseTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnPatronSearchTxt" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="btnSaveTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="btnUpdateStatusTxt" xml:space="preserve">
+    <value>Update Status</value>
+  </data>
+  <data name="btnWaitingListChangeStatusTxt" xml:space="preserve">
+    <value>Change Status</value>
+  </data>
+  <data name="ClearInvtText" xml:space="preserve">
+    <value>Are you sure you want to clear the invitation list?</value>
+  </data>
+  <data name="drpBlockOverageValue1" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="drpBlockOverageValue2" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="drpStatusListSelectedValuePickedUp" xml:space="preserve">
+    <value>Picked Up</value>
+  </data>
+  <data name="drpStatusListSelectedValueRsvp" xml:space="preserve">
+    <value>RSVP</value>
+  </data>
+  <data name="drpStatusValue1" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="drpStatusValue2" xml:space="preserve">
+    <value>InActive</value>
+  </data>
+  <data name="ErrorLogMsg" xml:space="preserve">
+    <value>Error, see log for more details.</value>
+  </data>
+  <data name="ImageButton5Txt" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="imgBtnAddPlayerSaveTxt" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="imgBtnClearInvitationListTxt" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="ImportManifestTxt" xml:space="preserve">
+    <value>Import Tour Manifest Confirmation #:</value>
+  </data>
+  <data name="LaunchActicveEventScheduleTxt" xml:space="preserve">
+    <value>LaunchActicveEventSchedule</value>
+  </data>
+  <data name="lblAvailableTxt" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="lblBlockCodeTxt" xml:space="preserve">
+    <value>Block Code</value>
+  </data>
+  <data name="lblBlockCountTxt" xml:space="preserve">
+    <value>Block Count</value>
+  </data>
+  <data name="lblBlockNameTxt" xml:space="preserve">
+    <value>Block Name</value>
+  </data>
+  <data name="lblBlockOverageTxt" xml:space="preserve">
+    <value>Block Overage</value>
+  </data>
+  <data name="lblBlockValueTxt" xml:space="preserve">
+    <value>Block Value</value>
+  </data>
+  <data name="lblBucketToChargeTxt" xml:space="preserve">
+    <value>Bucket / Consolidated</value>
+  </data>
+  <data name="lblCancelledTxt" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="lblConfirmationMsg" xml:space="preserve">
+    <value>Please enter Confirmation number.</value>
+  </data>
+  <data name="lblCostToPatronTxt" xml:space="preserve">
+    <value>Cost to Patron</value>
+  </data>
+  <data name="lblEventCodeTxt" xml:space="preserve">
+    <value>Event Code: </value>
+  </data>
+  <data name="lblEventEndTxt" xml:space="preserve">
+    <value>Event End: </value>
+  </data>
+  <data name="lblEventNameTxt" xml:space="preserve">
+    <value>Event Name: </value>
+  </data>
+  <data name="lblEventStartTxt" xml:space="preserve">
+    <value>Event Start: </value>
+  </data>
+  <data name="lblMaxNoAllowedTxr" xml:space="preserve">
+    <value>Max # Allowed</value>
+  </data>
+  <data name="lblNoShowTxt" xml:space="preserve">
+    <value>No Show</value>
+  </data>
+  <data name="lblNotificationAddressTxt" xml:space="preserve">
+    <value>Notification Email Address</value>
+  </data>
+  <data name="lblNotifyCountTxt" xml:space="preserve">
+    <value>Notify Available Count</value>
+  </data>
+  <data name="lblOfferTxt" xml:space="preserve">
+    <value>Offer</value>
+  </data>
+  <data name="lblPickedUpTxt" xml:space="preserve">
+    <value>Picked Up</value>
+  </data>
+  <data name="lblPlayerIdReqErrMsg" xml:space="preserve">
+    <value>Player ID is Required</value>
+  </data>
+  <data name="lblReservationEndTxt" xml:space="preserve">
+    <value>Reservation End</value>
+  </data>
+  <data name="lblReservationStartTxt" xml:space="preserve">
+    <value>Reservation Start</value>
+  </data>
+  <data name="lblRoomTypeTxt" xml:space="preserve">
+    <value>Hotel Room Type</value>
+  </data>
+  <data name="lblRSVPTxt" xml:space="preserve">
+    <value>RSVP</value>
+  </data>
+  <data name="lblSeatNotAvailErrMsg" xml:space="preserve">
+    <value>Seat is not available for player.</value>
+  </data>
+  <data name="lblSelectStatusErrMsg" xml:space="preserve">
+    <value>Please Select Status</value>
+  </data>
+  <data name="lblSelectStatusText" xml:space="preserve">
+    <value>Select new status</value>
+  </data>
+  <data name="lblStatusTxt" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="lblSubBcktChrgeTxt" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="lblSucessTourManifestErrMsg" xml:space="preserve">
+    <value>Please try for another Tour.</value>
+  </data>
+  <data name="lblSucessTourManifestTourErrMsg" xml:space="preserve">
+    <value>Please search for Tour.</value>
+  </data>
+  <data name="lblSucessTourSuccessMsg" xml:space="preserve">
+    <value>Successfully Added.</value>
+  </data>
+  <data name="lblTierTxt" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="lblTourNotFoundErrMsg" xml:space="preserve">
+    <value>Tour Cannot Be Found</value>
+  </data>
+  <data name="lblWaitListedTxt" xml:space="preserve">
+    <value>Wait Listed</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>List:</value>
+  </data>
+  <data name="ListClearErrMsg" xml:space="preserve">
+    <value>List Cleared</value>
+  </data>
+  <data name="NoPlayerErrMsg" xml:space="preserve">
+    <value>No Players In The List</value>
+  </data>
+  <data name="PlayerIDTxt" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="PlayerNotFoundErrMsg" xml:space="preserve">
+    <value>No Player Found</value>
+  </data>
+  <data name="Players" xml:space="preserve">
+    <value>Players:</value>
+  </data>
+  <data name="PlayerTransFailErrMsg" xml:space="preserve">
+    <value>For Player transaction failed:</value>
+  </data>
+  <data name="radBtnAccessTypeValue1" xml:space="preserve">
+    <value>Add as Included List</value>
+  </data>
+  <data name="radBtnAccessTypeValue2" xml:space="preserve">
+    <value>Add as Excluded List</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>Records:</value>
+  </data>
+  <data name="ScriptManagerSuccessMsg" xml:space="preserve">
+    <value>SuccessMessage</value>
+  </data>
+  <data name="SummaryTxt" xml:space="preserve">
+    <value>Summary Counts</value>
+  </data>
+  <data name="UpdateWaitStatusErrMsg" xml:space="preserve">
+    <value>Please select at least one Patron to change status.</value>
+  </data>
+  <data name="ViewBlockSuccessErrMsg" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ViewBlockSuccessMsg" xml:space="preserve">
+    <value>SuccessMessage('View Block updated Successfully!',0);</value>
+  </data>
+  <data name="Whitelist" xml:space="preserve">
+    <value>Included List</value>
+  </data>
+  <data name="WhitelistMsg" xml:space="preserve">
+    <value>Included List</value>
+  </data>
+  <data name="ARCHIVE_NOT_ALLOW" xml:space="preserve">
+    <value>Operation not allowed as the player is Archived.</value>
+  </data>
+  <data name="UPLOAD_ERROR" xml:space="preserve">
+    <value>Player data uploaded with errors</value>
+  </data>
+</root>

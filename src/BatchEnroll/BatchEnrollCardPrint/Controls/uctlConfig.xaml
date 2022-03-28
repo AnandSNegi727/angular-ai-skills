@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="BatchEnrollCardPrint.Controls.uctlConfig"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" Height="460" Width="915"
+             d:DesignHeight="560" d:DesignWidth="915">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition ></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition  Height="70"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="35"></RowDefinition>
+                    <RowDefinition Height="35"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Default Temporary Account Information" Name="TemporaryAccountNumberTextBlock" Style="{StaticResource FormLabelXxl}" HorizontalAlignment="Left" ></TextBlock>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Name" Name="NameTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Address" Name="AddressTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="City" Name="CityTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Zip Code" Name="ZipCodeTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+
+                <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="1" Grid.Column="1">
+                    <TextBox Name="FirstNameTextBox" Style="{StaticResource FormTextBoxSmall}" IsEnabled="False"></TextBox>
+                    <TextBox Name="LastNameTextBox" Style="{StaticResource FormTextBoxSmall}" IsEnabled="False" Margin="10 0 0 0"></TextBox>
+                </StackPanel>
+                <TextBox Grid.Row="2" Grid.Column="1" Name="AddressTextBox"  Width="310" Style="{StaticResource FormTextBox}"></TextBox>
+
+                <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
+                    <TextBox Name="CityTextBox" Style="{StaticResource FormTextBoxSmall}"></TextBox>
+                    <TextBlock  Text="State" Name="StateTextBlock" Style="{StaticResource FormLabelXxl}" ></TextBlock>
+                    <ComboBox Name="StateComboBox" Style="{StaticResource FormComboBox}" Width="90"></ComboBox>                    
+                </StackPanel>
+
+                <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="4" Grid.Column="1">
+                    <TextBox Name="ZipCodeTextBox" Style="{StaticResource FormTextBoxSmall}"></TextBox>
+                    <TextBlock Text="DOB" Name="DOBTextBlock" Style="{StaticResource FormLabelXxl}" Margin="10, 0,14, 0 "></TextBlock>
+                    <TextBox Name="TxtDob" HorizontalAlignment="Left" Width="90" IsEnabled="False" Style="{StaticResource FormTextBoxSmall}"></TextBox>      
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+        <StackPanel Name="SpPanel"  Grid.Row="1" Grid.Column="0" Margin="0 20 0 20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Spyder URL:" Name="SpyderUrlTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                <TextBox Grid.Row="0" Grid.Column="1" Width="310" Name="SpyderUrlTextBox" Style="{StaticResource FormTextBox}"></TextBox>
+            </Grid>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0 0 0 20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Temp Card Printing" Name="TempCardPrintingTextBlock" Style="{StaticResource FormLabelXxl}" HorizontalAlignment="Left" Margin="10"></TextBlock>
+                <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right">
+                    <TextBlock Text="Default # to Print:" Name="DefaultToPrintTextBlock" Style="{StaticResource FormLabelXl}"></TextBlock>
+                    <TextBox Name="DefaultToPrintTextBox" Style="{StaticResource FormTextBoxSmall}" Width="50" ></TextBox>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="1" Grid.Column="1">
+                    <TextBlock Text="Max # to Print:" Name="MaxToPrintTextBlock" Style="{StaticResource FormLabelXl}"></TextBlock>
+                    <TextBox Name="MaxToPrintTextBox" Style="{StaticResource FormTextBoxSmall}" Width="50"></TextBox>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,0" Name="stpnlActionBar">
+            <Button Content="Save" Name="Savebutton" Style="{StaticResource ButtonStyle}" Click="Savebutton_Click"></Button>
+            <Button Content="Cancel" Name="Cancelbutton" Style="{StaticResource ButtonStyle}" Click="Cancelbutton_Click"></Button>
+        </StackPanel>
+        <Border Grid.Row="3" Height="1" BorderBrush="Gray" BorderThickness="1" VerticalAlignment="Top" ></Border>
+    </Grid>
+</UserControl>

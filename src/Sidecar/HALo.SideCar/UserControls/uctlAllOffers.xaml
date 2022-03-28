@@ -1,0 +1,171 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctAllOffers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"  
+             xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             mc:Ignorable="d" 
+             Height="Auto" Width="794" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+    <UserControl.DataContext>
+        <vm:MultiSelectSearchFiltersVM></vm:MultiSelectSearchFiltersVM>
+    </UserControl.DataContext>
+    <Grid>
+        <Grid>
+            <Grid.Resources></Grid.Resources>
+            <Border Grid.Column="1" Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,100,0,20">
+                <StackPanel >
+                    <StackPanel Grid.Row="1">
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >Active Offers
+                            </TextBlock>
+                            <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2">
+                        <Grid Background="GhostWhite" Height="40">
+                            <TextBlock Name="DialogLabelMessage" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="30,0,0,0" FontWeight="Bold" Text="View Active Offers Not Assigned to Player" ></TextBlock>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal" HorizontalAlignment="Left"  Grid.Row="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>                           
+                            <TextBlock Name="DialogLabelBucket" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="18,0,0,0"  FontWeight="Bold" Text="Offer Name" ></TextBlock>
+                            <TextBlock Visibility="Hidden" Name="DialogLabelStatus" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="120,0,0,0"  FontWeight="Bold" Text="Offer Code" ></TextBlock>
+                            <TextBlock Name="DialogLabelProperty" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="180,0,0,0"  FontWeight="Bold" Text="Property" ></TextBlock>
+                            <TextBlock Name="DialogLabelOutlet" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="345,0,0,0"  FontWeight="Bold" Text="From Date" ></TextBlock>
+                            <TextBlock Name="DialogLabelDateRange" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="510,0,0,0"  FontWeight="Bold" Text="To Date" ></TextBlock>
+                            <TextBox Grid.Row="1" Width="150" Name="txtOfferName" HorizontalAlignment="Left" Height="25" Margin="18,5,0,0"></TextBox>
+                            <TextBox Visibility="Hidden" Grid.Row="1" Width="100" Name="txtOfferCode" HorizontalAlignment="Left" Height="25" Margin="120,5,0,0"></TextBox>
+                            <ComboBox Grid.Row="1" HorizontalAlignment="Left" DataContext="{Binding PropertyViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" 
+                                   Text="{Binding DropDownText, Mode=TwoWay}" Name="PropertyComboBox" FontSize="12" Margin="180,5,0,0" 
+                                   ToolTip="{Binding ToolTipText}" Visibility="{Binding DropDownVisibility}" 
+                                   IsEnabled="{Binding IsDropDownEnable, Mode=OneWay}"
+                                   VerticalAlignment="Center" Width="150" Height="25">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding SelectItemCommand}" CommandParameter="{Binding Path=SelectedValue, ElementName=propertyCmbBox}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Width="{Binding Path=Width, ElementName=propertyCmbBox}">
+                                            <TextBlock Text="{Binding ItemDisplay}" TextWrapping="Wrap"/>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <DatePicker x:Name="txtFromDate" Grid.Row="1" Height="25" Width="150" Margin="345,5,0,0"  HorizontalAlignment="Left"  />
+                            <DatePicker x:Name="txtToDate"  Grid.Row="1" Height="25" Width="150" Margin="510,5,0,0"  HorizontalAlignment="Left" />                                                        
+                            <Button Grid.Column="1"  Grid.Row="1" Name="Search" Click="Search_Click" Width="80" Height="25" Content="Search" Margin="670,0,0,0"></Button>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Grid.Row="3">
+                        <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+                            <ig:XamGrid Background="GhostWhite" Height="425" CellClicked="allOffersXamGrid_CellClicked" IsAlternateRowsEnabled="False" Name="allOffersXamGrid"  AutoGenerateColumns="False" PreviewMouseLeftButtonUp="allOffersXamGrid_PreviewMouseLeftButtonUp" Width="735">
+                                <ig:XamGrid.Resources>
+                                    <Style TargetType="{x:Type ig:CellControl}" x:Key="FlashStyle">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Restricted}" Value="R">
+                                                    </Condition>
+                                                    <Condition Binding="{Binding IsCurrentlyRestricted}" Value="True">
+                                                    </Condition>
+                                                </MultiDataTrigger.Conditions>
+                                                <MultiDataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard x:Name="Blink" AutoReverse="True" RepeatBehavior="Forever">
+                                                            <ColorAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetProperty="(Background).(SolidColorBrush.Color)">
+                                                                <EasingColorKeyFrame KeyTime="00:00:01" Value="Red" />
+                                                            </ColorAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </MultiDataTrigger.EnterActions>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Restricted}" Value="R">
+                                                    </Condition>
+                                                    <Condition Binding="{Binding IsCurrentlyRestricted}" Value="False">
+                                                    </Condition>
+                                                </MultiDataTrigger.Conditions>
+                                                <MultiDataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard x:Name="NotBlink" AutoReverse="True" RepeatBehavior="Forever">
+                                                            <ColorAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetProperty="(Background).(SolidColorBrush.Color)">
+                                                                <EasingColorKeyFrame KeyTime="00:00:00" Value="Red" />
+                                                            </ColorAnimationUsingKeyFrames>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </MultiDataTrigger.EnterActions>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{Binding Restricted}" Value="">
+                                                <Setter Property="Background" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:XamGrid.Resources>
+                                <ig:XamGrid.HeaderStyle>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+                                    </Style>
+                                </ig:XamGrid.HeaderStyle>
+                                <ig:XamGrid.Columns>
+                                    <ig:TextColumn Key="OfferName" HeaderText="Offer" IsReadOnly="True" Width="2.2*"/>
+                                    <ig:TextColumn Key="OfferCode" HeaderText="Offer Code" IsReadOnly="True" Width="2.3*"/>
+                                    <ig:TextColumn Key="OfferType" HeaderText="Offer Type" IsReadOnly="True" Width="2.3*"/>
+                                    <ig:TextColumn Key="FromDate" HeaderText="From" IsReadOnly="True" FormatString="{}{0:d}" Width="2*"/>
+                                    <ig:TextColumn Key="ToDate" HeaderText="To" IsReadOnly="True" FormatString="{}{0:d}" Width="2*"/>
+                                    <ig:TextColumn Key="AmountPresentation" HeaderText="Amount" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2*"/>
+                                    <ig:TextColumn Key="PropertyName" HeaderText="Property" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2*"/>
+                                    <ig:TextColumn Key="Restricted" HeaderText="Restricted" CellStyle="{StaticResource FlashStyle}" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2.2*"/>
+                                </ig:XamGrid.Columns>
+                                <ig:XamGrid.FilteringSettings>
+                                    <ig:FilteringSettings AllowFiltering="FilterMenu" >
+
+                                    </ig:FilteringSettings>
+                                </ig:XamGrid.FilteringSettings>
+                                <ig:XamGrid.PagerSettings>
+                                    <ig:PagerSettings AllowPaging="Bottom" PageSize="13" />
+                                </ig:XamGrid.PagerSettings>
+                                <ig:XamGrid.SortingSettings>
+                                    <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                </ig:XamGrid.SortingSettings>
+                                <ig:XamGrid.SelectionSettings>
+                                    <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
+                                </ig:XamGrid.SelectionSettings>
+                            </ig:XamGrid>
+
+                            <Label Name="NoOffers" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Grid.Row="4" Orientation="Horizontal">
+                        <Grid Height="45">
+                            <Label Name="lbViewOfferDetails" MouseLeftButtonUp="lbViewOfferDetails_MouseLeftButtonUp" IsEnabled="False" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Content="View Offer Details" Width="176" Height="25" HorizontalContentAlignment="Center" Margin="29,0,-29,0"></Label>
+                            <Label Name="lbAddPlayerToOffer" MouseLeftButtonUp="lbAddPlayerToOffer_MouseLeftButtonUp" IsEnabled="False"  VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Content="Add Player to Active Offer" Width="176" Height="25" HorizontalContentAlignment="Center" Margin="357,0,-357,0"></Label>
+                            <Label Name="lbCancelAddToPlayer" MouseLeftButtonUp="lbCancelAddToPlayer_MouseLeftButtonUp" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="White" Content="Cancel and Return to Player Offers" Width="195" Height="25" HorizontalContentAlignment="Center" Margin="547,0,-547,0"></Label>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed"  IsVisibleChanged="ConfirmBox_IsVisibleChanged"></acv:uctlConfirmationBox>
+        <acv:uctlAuthorizationBox x:Name="AuthorizationBox" AuthorizationConfirmed="AuthorizationBox_AuthorizationConfirmed"  IsVisibleChanged="AuthorizationBox_IsVisibleChanged" Visibility="Hidden"></acv:uctlAuthorizationBox>
+        <acv:uctlOfferDetails x:Name="OfferDetails" Visibility="Hidden" IsVisibleChanged="OfferDetails_IsVisibleChanged"/>
+        <acv:uctlOfferRestrictions x:Name="OfferRestrictions" Visibility="Hidden" IsVisibleChanged="OfferRestrictions_IsVisibleChanged"/>
+    </Grid>
+</UserControl>

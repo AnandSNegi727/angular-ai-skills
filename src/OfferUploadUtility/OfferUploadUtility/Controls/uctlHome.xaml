@@ -1,0 +1,121 @@
+﻿<UserControl x:Class="OfferUploadUtility.Controls.UctlHome"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:localControls="clr-namespace:OfferUploadUtility.Controls" 
+             xmlns:lang="clr-namespace:Resources;assembly=Resources"
+             mc:Ignorable="d" Width="400" Name="HomeControl"
+             d:DesignWidth="400">
+    <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2" Name="BdrHomePage">
+        <Grid Width="400" Background="{StaticResource WindowBackground}">
+            <Grid  Background="{StaticResource WindowBackground}" >
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition Height="95" />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel  Grid.Row="0" Name="StkHeader">
+                    <Label Name="LblHearderStep1" Style="{StaticResource InnerHeader}" Content="{x:Static lang:Resource.Step1SelectUploadSource}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Name="StkBulkUpdateTypeSelection">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20" />
+                            <RowDefinition Height="50" />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Column="0" Grid.Row="1">
+                            <Label Name="LblUploadSource" VerticalAlignment="Top" FontWeight="Bold" Content="{x:Static lang:Resource.SelectUploadSource}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />                                    
+                                </Grid.RowDefinitions>                              
+                            </Grid>
+                            <Label Name="LblUploadSourceValue" HorizontalAlignment="Left" Visibility="Collapsed"></Label>
+                            <ToggleButton x:FieldModifier="private" Background="White" Width="200" HorizontalAlignment="Left" Name="RdNewBulk" IsChecked="True" Click="rdNewBulk_Click" Content="{x:Static lang:Resource.NewUpload}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Height="20" Width="25">
+                                                <Image.Style>
+                                                    <Style>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" Value="True">
+                                                                <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/radio-button.png"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Image.Style>
+                                            </Image>
+                                            <ContentPresenter Content="{TemplateBinding Content}" />
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ToggleButton Background="White" Width="200" HorizontalAlignment="Left" Name="RdPreBulk" Click="rdPreBulk_Click" Visibility="Visible" Content="{x:Static lang:Resource.PreviousUpload}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Height="20" Width="25">
+                                                <Image.Style>
+                                                    <Style>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" Value="True">
+                                                                <Setter Property="Image.Source" Value="/OfferUploadUtility;component/Images/radio-button.png"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Image.Style>
+                                            </Image>
+                                            <ContentPresenter Content="{TemplateBinding Content}" />
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>                            
+                        </StackPanel>
+                        <StackPanel   Grid.Column="0" Grid.Row="2">
+                            <Label VerticalAlignment="Bottom" HorizontalAlignment="Left" FontWeight="Bold" Content="{x:Static lang:Resource.BatchID}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top" >
+                            <Label Name="BatchIdTextBox" Content="--"></Label>                            
+                            <ComboBox Visibility="Collapsed"  Name="CboBatchId" Width="150" SelectionChanged="CboBatchId_OnSelectionChanged"></ComboBox>
+                        </StackPanel>                        
+                    </Grid >
+                </StackPanel>
+                <StackPanel Name="StkBulkInformation" Visibility="Collapsed" Grid.Row="2" Grid.Column="0" Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0"  Name="LblUpdate" VerticalAlignment="Center" FontWeight="Bold" Content="{x:Static lang:Resource.UploadType}" />
+                        <Label Grid.Row="0" Grid.Column="1" Name="LblUpdateType" Content="--" VerticalAlignment="Center"></Label>
+                        <Label  Grid.Row="1" Grid.Column="0"  VerticalAlignment="Center" FontWeight="Bold" Name="LblFile" Content="{x:Static lang:Resource.File}" />
+                        <TextBlock TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" Margin="5,0,15,0" Name="LblFilePath" VerticalAlignment="Center" Text="TODO: LONG FILE PATH WILL GO HERE LIKE ctx:\ABC\XYZ.XLS"/>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Name="StcNext" Visibility="Visible">
+                    <Button Style="{StaticResource RoundButtonTemplate}" Name="ButtonNext" Click="ButtonNext_Click" Content="{x:Static lang:Resource.NextStep}" Width="200"/>
+                </StackPanel>
+                <Grid Grid.Row="4" Grid.Column="0" Name="GrControlCantiner" Visibility="Collapsed" Margin="0,15,0,0" VerticalAlignment="Top">
+                    <localControls:UctlUpdateType x:Name="uctlUpdateType"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,93 @@
+#include "ifx.h"
+export prototype CheckRequiredDatabaseDetails(HWND);
+export prototype CheckRequiredIntegrationGatewayDetails(HWND);
+
+
+///////////////////////////////////////////////////////////////////////////////
+// CheckRequiredDatabaseDetails will decide whether any mandatory Database field has been left unattended or not.
+///////////////////////////////////////////////////////////////////////////////
+
+function CheckRequiredDatabaseDetails(hMSI)
+    STRING OL_DBServer, OL_DBName, OL_DBUser, OL_DBPassword, ATI_DBServer, ATI_DBName, ATI_DBUser, ATI_DBPassword;
+    NUMBER bufferSize;
+begin
+     bufferSize = 256;
+    
+     MsiGetProperty(hMSI,"EDIT_DB_SERVER", OL_DBServer, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_DB_NAME", OL_DBName, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_DB_USER", OL_DBUser, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_DB_PASSWORD", OL_DBPassword, bufferSize);
+     
+     MsiGetProperty(hMSI,"EDIT_ATIDB_SERVER", ATI_DBServer, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_ATIDB_NAME", ATI_DBName, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_ATIDB_USER", ATI_DBUser, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_ATIDB_PASSWORD", ATI_DBPassword, bufferSize);
+     
+     
+     // Debug logs
+     //MsiGetProperty(hMSI,"RAISE_DETAILERROR_POPUP", Popup_Property, bufferSize);
+     //MessageBox(Popup_Property, INFORMATION);
+
+     // Now decide whether all mandatory fields are filled or not?
+     if (OL_DBServer = ""
+         || OL_DBName = ""
+         || OL_DBUser = ""
+         || OL_DBPassword = ""
+         || ATI_DBServer = ""
+         || ATI_DBName = ""
+         || ATI_DBUser = ""
+         || ATI_DBPassword = "") then
+       MsiSetProperty(hMSI, "RAISE_DETAILERROR_POPUP", "1");
+       MsiSetProperty(hMSI, "HALT_INVOKER_DIALOG", "DB");
+     else
+       MsiSetProperty(hMSI, "RAISE_DETAILERROR_POPUP", "0");
+       MsiSetProperty(hMSI, "HALT_INVOKER_DIALOG", "");
+     endif;
+     
+
+     // Debug logs     
+     //MsiGetProperty(hMSI,"RAISE_DETAILERROR_POPUP", Popup_Property, bufferSize);
+     //MessageBox(Popup_Property, INFORMATION);
+end;
+
+///////////////////////////////////////////////////////////////////////////////
+// CheckRequiredIntegrationGatewayDetails will decide whether any mandatory Integration Gateway field has been left unattended or not.
+///////////////////////////////////////////////////////////////////////////////
+
+function CheckRequiredIntegrationGatewayDetails(hMSI)
+    STRING IG_Schema, IG_HostIP, IG_Port, IG_Client, IG_AuthorizationKey, Offer_RC;
+    NUMBER bufferSize;
+begin
+
+     bufferSize = 256;
+    
+     MsiGetProperty(hMSI,"EDIT_OPENGATEWAY_SCHEME", IG_Schema, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_OPENGATEWAY_HOST", IG_HostIP, bufferSize);
+     MsiGetProperty(hMSI,"EDIT_OPENGATEWAY_PORT", IG_Port, bufferSize);
+     MsiGetProperty(hMSI,"INTEGRATION_GATEWAY_SESSION_CLIENT", IG_Client, bufferSize);     
+     MsiGetProperty(hMSI,"INTEGRATION_GATEWAY_SESSION_PASSWORD", IG_AuthorizationKey, bufferSize);
+     MsiGetProperty(hMSI,"OFFER_POS_TERMINAL_ID", Offer_RC, bufferSize);
+     
+     
+     // Debug logs
+     //MsiGetProperty(hMSI,"RAISE_DETAILERROR_POPUP", Popup_Property, bufferSize);
+     //MessageBox(Popup_Property, INFORMATION);
+
+     // Now decide whether all mandatory fields are filled or not?
+     if (IG_Schema = ""
+         || IG_HostIP = ""
+         || IG_Port = ""
+         || IG_Client = ""
+         || IG_AuthorizationKey = ""
+         || Offer_RC = "") then
+       MsiSetProperty(hMSI, "RAISE_DETAILERROR_POPUP", "1");
+       MsiSetProperty(hMSI, "HALT_INVOKER_DIALOG", "IG");
+     else
+       MsiSetProperty(hMSI, "RAISE_DETAILERROR_POPUP", "0");
+       MsiSetProperty(hMSI, "HALT_INVOKER_DIALOG", "");
+     endif;
+     
+     // Debug logs     
+     //MsiGetProperty(hMSI,"RAISE_DETAILERROR_POPUP", Popup_Property, bufferSize);
+     //MessageBox(Popup_Property, INFORMATION);
+end;

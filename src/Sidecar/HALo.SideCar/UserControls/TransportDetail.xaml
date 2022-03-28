@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.TransportDetail"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" Height="219" Width="479">
+    <Grid Margin="10,10,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="144*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Margin="0,0,0,10" >
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Label Name="ScheduleName" Grid.Row="1" Grid.Column="0" >Schedule Name :</Label>
+                <Label Name="lblScheduleName" Grid.Row="1" Grid.Column="1"></Label>
+                <Label Name="ArrivalDate" Grid.Row="2" Grid.Column="0"  >Arrival Date :</Label>
+                <Label Name="lblArrivalDate" Grid.Row="2" Grid.Column="1" ></Label>
+                <Label Name="DepartureDate" Grid.Row="3" Grid.Column="0" >Departure Date :</Label>
+                <Label Name="lblDepartureDate" Grid.Row="3" Grid.Column="1" ></Label>
+                <Label Name="ConfirmationNumber" Grid.Row="4" Grid.Column="0" >Confirmation Number :</Label>
+                <Label Name="lblConfirmationNumber" Grid.Row="4" Grid.Column="1" ></Label>
+                <Label Name="Operator" Grid.Row="5" Grid.Column="0" >Operator :</Label>
+                <Label Name="lblOperator" Grid.Row="5" Grid.Column="1" ></Label>
+                <Label Name="Carrier" Grid.Row="6" Grid.Column="0" >Carrier :</Label>
+                <Label Name="lblCarrier" Grid.Row="6" Grid.Column="1" ></Label>
+                <Label Name="Offer" Grid.Row="7" Grid.Column="0"  >Offer :</Label>
+                <Label Name="lblOffer" Grid.Row="7" Grid.Column="1" ></Label>
+
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

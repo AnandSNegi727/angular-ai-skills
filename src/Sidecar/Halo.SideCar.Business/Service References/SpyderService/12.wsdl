@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://schemas.boydgaming.com/spyder/halo/2012/12" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://schemas.boydgaming.com/spyder/halo/2012/12" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://schemas.boydgaming.com/spyder/halo/2012/12/Imports">
+      <xsd:import namespace="http://schemas.boydgaming.com/spyder/halo/2012/12" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.PointAdjustment" />
+      <xsd:import namespace="http://schemas.boydgaming.com/spyder/common/2012/12" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.CustomerEnroll" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.PointVoid" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Boyd.Spyder.Service.Halo.PointBalance" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="PointAdjustmentRequest">
+    <wsdl:part name="parameters" element="tns:PointAdjustmentRequest" />
+  </wsdl:message>
+  <wsdl:message name="PointAdjustmentResponse">
+    <wsdl:part name="parameters" element="tns:PointAdjustmentResponseData" />
+  </wsdl:message>
+  <wsdl:message name="SpyderHaloService_BalanceAdjustment_HaloSpyderException_FaultMessage">
+    <wsdl:part name="detail" element="tns:HaloSpyderException" />
+  </wsdl:message>
+  <wsdl:message name="PointVoidRequest">
+    <wsdl:part name="parameters" element="tns:PointVoidRequest" />
+  </wsdl:message>
+  <wsdl:message name="PointVoidResponse">
+    <wsdl:part name="parameters" element="tns:PointVoidResponseData" />
+  </wsdl:message>
+  <wsdl:message name="SpyderHaloService_BalanceAdjustmentVoid_HaloSpyderException_FaultMessage">
+    <wsdl:part name="detail" element="tns:HaloSpyderException" />
+  </wsdl:message>
+  <wsdl:message name="PointBalanceRequest">
+    <wsdl:part name="parameters" element="tns:PointBalanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="PointBalanceResponse">
+    <wsdl:part name="parameters" element="tns:PointBalanceResponseData" />
+  </wsdl:message>
+  <wsdl:message name="SpyderHaloService_GetCustomerCurrentPoints_HaloSpyderException_FaultMessage">
+    <wsdl:part name="detail" element="tns:HaloSpyderException" />
+  </wsdl:message>
+  <wsdl:message name="CustomerEnrollRequest">
+    <wsdl:part name="parameters" element="tns:CustomerEnrollRequest" />
+  </wsdl:message>
+  <wsdl:message name="CustomerEnrollResponse">
+    <wsdl:part name="parameters" element="tns:CustomerEnrollResponseData" />
+  </wsdl:message>
+  <wsdl:message name="SpyderHaloService_CustomerEnroll_HaloSpyderException_FaultMessage">
+    <wsdl:part name="detail" element="tns:HaloSpyderException" />
+  </wsdl:message>
+  <wsdl:portType name="SpyderHaloService">
+    <wsdl:operation name="BalanceAdjustment">
+      <wsdl:input wsaw:Action="BalanceAdjustment" name="PointAdjustmentRequest" message="tns:PointAdjustmentRequest" />
+      <wsdl:output wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/BalanceAdjustmentResponse" name="PointAdjustmentResponse" message="tns:PointAdjustmentResponse" />
+      <wsdl:fault wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/BalanceAdjustmentHaloSpyderExceptionFault" name="HaloSpyderException" message="tns:SpyderHaloService_BalanceAdjustment_HaloSpyderException_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BalanceAdjustmentVoid">
+      <wsdl:input wsaw:Action="BalanceAdjustmentVoid" name="PointVoidRequest" message="tns:PointVoidRequest" />
+      <wsdl:output wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/BalanceAdjustmentVoidResponse" name="PointVoidResponse" message="tns:PointVoidResponse" />
+      <wsdl:fault wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/BalanceAdjustmentVoidHaloSpyderExceptionFault" name="HaloSpyderException" message="tns:SpyderHaloService_BalanceAdjustmentVoid_HaloSpyderException_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerCurrentPoints">
+      <wsdl:input wsaw:Action="GetCustomerCurrentPoints" name="PointBalanceRequest" message="tns:PointBalanceRequest" />
+      <wsdl:output wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/GetCustomerCurrentPointsResponse" name="PointBalanceResponse" message="tns:PointBalanceResponse" />
+      <wsdl:fault wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/GetCustomerCurrentPointsHaloSpyderExceptionFault" name="HaloSpyderException" message="tns:SpyderHaloService_GetCustomerCurrentPoints_HaloSpyderException_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CustomerEnroll">
+      <wsdl:input wsaw:Action="CustomerEnroll" name="CustomerEnrollRequest" message="tns:CustomerEnrollRequest" />
+      <wsdl:output wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/CustomerEnrollResponse" name="CustomerEnrollResponse" message="tns:CustomerEnrollResponse" />
+      <wsdl:fault wsaw:Action="http://schemas.boydgaming.com/spyder/halo/2012/12/SpyderHaloService/CustomerEnrollHaloSpyderExceptionFault" name="HaloSpyderException" message="tns:SpyderHaloService_CustomerEnroll_HaloSpyderException_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

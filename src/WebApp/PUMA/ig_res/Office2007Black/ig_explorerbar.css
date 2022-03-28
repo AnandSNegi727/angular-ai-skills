@@ -1,0 +1,330 @@
+.igeb_Office2007BlackControl
+{
+	background-color:#f9f8f0;
+	font-size:14pt;
+	font-family:Locator Regular,Locator Bold, Segoe UI, Verdana, Helvetica, sans-serif;
+	border:solid 0px #4C535C;
+	border-top-width:0px;
+	/*overflow-x: hidden;*/
+	/*_overflow: hidden!important;
+	background-color:#d7cfc9;*/
+}
+
+
+.igeb_Office2007BlackGroup
+{
+	/*background-repeat:repeat-x;
+	background-position:0px -60px ;
+	background-image: url(images/c15-m15-y17-k0.jpg);*/
+	display: block;
+	height: 30px;
+	overflow: hidden;
+	line-height: 30px;
+	background-color:#d7cfc9;
+	vertical-align:middle;
+	border-bottom-style:double;
+	border-bottom-width:1px;
+	border-bottom-color:#edeada;
+	padding-top:10px;
+	color:#6c5e59;
+
+}
+
+
+.igeb_Office2007BlackGroupSelected
+{
+	/*background-repeat:repeat-x;
+	background-position:0px 0px ;
+	background-image: url(images/c28-m29-y31-k4.jpg);*/
+	background-color:#b3a69f;
+	color:White;
+}
+
+
+.igeb_Office2007BlackGroupActive
+{
+	/*background-repeat:repeat-x;
+	background-position:0px 0px ;
+	background-image: url(images/c28-m29-y31-k4.jpg);*/
+	background-color:#b3a69f;
+	color:White;
+}
+
+
+.igeb_Office2007BlackGroupHover
+{
+	/*background-repeat:repeat-x;
+	background-position:0px -30px ;
+	background-image: url(images/c28-m29-y31-k4.jpg);
+	background-color:#b2a6a9;*/
+	
+	color:White;/*#6c5e59*/
+}
+
+
+.igeb_Office2007BlackItem
+{
+	background-color:#f9f8f0;
+	line-height: 22px;
+	font-weight:normal;
+	font-size:14pt;
+	font-family: Locator Regular;
+}
+
+
+.igeb_Office2007BlackItemImage
+{
+	padding-top:5px;
+	padding-right:5px;
+	padding-left:0px;
+	vertical-align:middle;
+}
+
+
+.igeb_Office2007BlackItemSelected
+{
+	background-color:#f9f8f0;
+	background-image:url(images/ighg_Expand.gif);
+	background-repeat:no-repeat;
+	background-position:left;
+}
+
+
+.igeb_Office2007BlackItemActive
+{
+	background-color:#f9f8f0;
+}
+
+
+.igeb_Office2007BlackItemHover
+{
+	background-color:#f9f8f0;
+}
+
+
+.igeb_Office2007BlackItemDisabled
+{
+}
+
+
+.igeb_Office2007BlackGroupContents
+{
+	margin-top:0px;
+	margin-bottom:0px;
+	margin-left:0px;
+	padding-top:0px;
+	padding-bottom:0px;
+	padding-left:0px;
+	list-style: none;
+	vertical-align:baseline;
+}
+
+
+.igeb_Office2007BlackGroupLabel
+{
+	font-weight:bold;
+	font-size:14pt;
+	font-family: Locator Regular;
+	margin-left:5px;
+	padding-left:5px;
+	padding-top:5px;
+/*text-decoration:none;*/
+}
+
+
+.igeb_Office2007BlackGroupDisabled
+{
+	/*background-repeat:repeat-x;
+	background-position:0px -90px ;
+	background-image: url(images/igeb_GroupBg.png);
+	color:#000888;*/
+}
+
+
+
+.igeb_Office2007BlackGroupExpanderImage
+{
+	margin-top:5px;
+	margin-right:5px;
+	float: right;
+	
+}
+
+
+.igeb_Office2007BlackItemLabel
+{
+	/*font-weight:normal;
+	font-size:14pt;
+	font-family: Locator Regular;*/
+	color:#6c5e59;
+	display: block;
+	margin-left:20px;
+	padding-left:0px;
+}
+
+
+.igeb_Office2007BlackHolder
+{
+	
+}
+
+
+.igeb_Office2007BlackGroupLink
+{
+	margin-bottom:0px;
+	padding-bottom:0px;
+	padding-left:6px;
+	display: block;
+	/*color: #6c5e59;*/
+	text-decoration:none;
+}
+
+
+.igeb_Office2007BlackItemLink
+{
+	padding-top:2px;
+	padding-bottom:2px;
+	display: block;
+	color:#f9f8f0;
+	text-decoration:none;
+	/*font-family:Locator Regular;
+	font-weight:normal;*/
+}
+
+
+.igeb_Office2007BlackItemParent
+{
+	
+	font-size:14pt;
+	font-family:Locator Bold;
+	display: block;
+}
+
+
+.igeb_Office2007BlackGroupHover a
+{
+	/*color:#6c5e59;*/
+	
+}
+
+
+.igeb_Office2007BlackGroup a
+{
+	color:#6c5e59;
+}
+
+
+.igeb_Office2007BlackGroupSelected a visited
+{
+	/*color:#6c5e59;*/
+	
+	
+}
+
+
+/* IE 7 Disabled item fix */
+.igeb_Office2007BlackItemDisabled a visited, .igeb_Office2007BlackItemDisabled a
+{
+	/*color:#6c5e59;*/
+	
+}
+
+
+.igeb_Office2007BlackGroupHover a visited
+{
+	/*color:#6c5e59;*/
+}
+
+
+.igeb_Office2007BlackGroupActive a
+{
+	/*color:#6c5e59;*/
+	color:White;
+}
+
+
+.igeb_Office2007BlackGroup a visited
+{
+	/*color:#6c5e59;*/
+	
+}
+
+
+.igeb_Office2007BlackGroupActive a visited
+{
+	/*color:#6c5e59;*/
+	color:White;
+}
+
+
+.igeb_Office2007BlackItemHolder img
+{
+	vertical-align:middle;
+}
+
+
+/* IE 7 fix to icon bad alignment*/
+.igeb_Office2007BlackItem ,.igeb_Office2007BlackItemActive ,.igeb_Office2007BlackItemSelected
+{
+	min-height: 30px;
+	_height: 30px;
+}
+
+
+.igeb_Office2007BlackItemHolder
+{
+
+}
+
+
+.igeb_Office2007BlackGroupSelected a
+{
+	/*color:#6c5e59;*/
+	color:White;
+}
+
+
+.igeb_Office2007BlackItemContents
+{
+	margin-left:0px;
+	padding-left:0px;
+	list-style: none;
+	
+}
+/*
+		.menuitem
+        {
+        	font-family:Locator Regular;
+        	font-weight:normal;
+        	font-size:12px;
+        	background-color:#f9f8f0;
+        }
+        .menuitemlink
+        {
+        	font-family:Locator Regular;
+        	font-weight:normal;
+        	font-size:12px;
+        	background-color:#f9f8f0;
+        }
+        .menuitemhover
+        {
+        	font-family:Locator Regular;
+        	font-weight:normal;
+        	font-size:12px;
+        	background-color:#f9f8f0;
+        }
+        .menuitemactive
+        {
+        	font-family:Locator Regular;
+        	font-weight:normal;
+        	font-size:12px;
+        	background-color:#f9f8f0;
+        }
+         .menuitemdisable
+        {
+        	font-family:Locator Regular;
+        	font-weight:normal;
+        	font-size:12px;
+        	background-color:#f9f8f0;
+        }
+       */ 

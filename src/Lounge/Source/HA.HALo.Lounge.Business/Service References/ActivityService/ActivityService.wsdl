@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://services.business.mohegansun.com/v2.0.0/sgi" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ActivityService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://services.business.mohegansun.com/v2.0.0/sgi" location="http://localhost:8381/activities/2.0.0/?wsdl=wsdl0" />
+  <wsdl:types />
+  <wsdl:binding name="BasicHttpBinding_Activity" type="i0:Activity">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="updateActivity">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/updateActivity" style="document" />
+      <wsdl:input name="updateActivity1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateActivityResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createUninvitedActivity">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/createUninvitedActivity" style="document" />
+      <wsdl:input name="createUninvitedActivity1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createUninvitedActivityResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFutureActivities">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getFutureActivities" style="document" />
+      <wsdl:input name="getFutureActivities1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getFutureActivitiesResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUninvitedActivities">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getUninvitedActivities" style="document" />
+      <wsdl:input name="getUninvitedActivities1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getUninvitedActivitiesResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAcscEnteredBy">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getAcscEnteredBy" style="document" />
+      <wsdl:input name="getAcscEnteredBy1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getAcscEnteredByResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getHistoricalActivities">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getHistoricalActivities" style="document" />
+      <wsdl:input name="getHistoricalActivities1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getHistoricalActivitiesResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createActivity">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/createActivity" style="document" />
+      <wsdl:input name="createActivity1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createActivityResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getActivityResponse">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getActivityResponse" style="document" />
+      <wsdl:input name="getActivityResponse1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getActivityResponseResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getActivityCompDetails">
+      <soap:operation soapAction="http://services.business.mohegansun.com/v2.0.0/sgi/Activity/getActivityCompDetails" style="document" />
+      <wsdl:input name="getActivityCompDetails1">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getActivityCompDetailsResponse1">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ActivityService">
+    <wsdl:port name="BasicHttpBinding_Activity" binding="tns:BasicHttpBinding_Activity">
+      <soap:address location="http://localhost:8381/activities/2.0.0/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

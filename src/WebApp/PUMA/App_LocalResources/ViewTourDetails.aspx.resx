@@ -1,0 +1,904 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="alertTxt" xml:space="preserve">
+    <value>alert</value>
+  </data>
+  <data name="AuthTxt" xml:space="preserve">
+    <value>AUTHORIZATION</value>
+  </data>
+  <data name="btnAddTxt" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="btnCancelCommissionTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnCancelOfferTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnCancelRemovePlayerTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnCancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnClearTxt" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="btnCloseOnlyTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnCloseTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnConfirmRemovePlayerTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnConflictingPlayersOKTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnEditTxt" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="btnExportExcelTxt" xml:space="preserve">
+    <value>Export Excel</value>
+  </data>
+  <data name="btnExportPDFTxt" xml:space="preserve">
+    <value>Export PDF</value>
+  </data>
+  <data name="btnImportTxt" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="btnokayDappedTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnokayDeceasedTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnPopupCancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnPopupCloseTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnPopupOKTxt" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="btnPrintTxt" xml:space="preserve">
+    <value>Print Letter</value>
+  </data>
+  <data name="btnSaveCommissionTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="btnSaveOfferTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="btnSaveTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="btnStatusArrivedCancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnStatusArrivedOkTxt" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="Button1Txt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button2Txt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button3Txt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ButtonOkay" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommentRequiredTxt" xml:space="preserve">
+    <value>*Required</value>
+  </data>
+  <data name="CommissionTxt" xml:space="preserve">
+    <value> Commission</value>
+  </data>
+  <data name="CustomerSpendTxt" xml:space="preserve">
+    <value>Customer Spend</value>
+  </data>
+  <data name="DataImg" xml:space="preserve">
+    <value>data:image/jpeg;base64,{0}</value>
+  </data>
+  <data name="DateFormat" xml:space="preserve">
+    <value>MM/dd/yyyy</value>
+  </data>
+  <data name="DateFormatO" xml:space="preserve">
+    <value>{0:MM/dd/yyyy}</value>
+  </data>
+  <data name="DdlExpiryValue1" xml:space="preserve">
+    <value>Day(s)</value>
+  </data>
+  <data name="DdlExpiryValue2" xml:space="preserve">
+    <value>Hour(s)</value>
+  </data>
+  <data name="DivPopTxt" xml:space="preserve">
+    <value>divpopup('{0}')</value>
+  </data>
+  <data name="DrAddress1Header" xml:space="preserve">
+    <value>Address 1</value>
+  </data>
+  <data name="DrAddress1Value" xml:space="preserve">
+    <value>Street Address for Custome</value>
+  </data>
+  <data name="DrAddress2Header" xml:space="preserve">
+    <value>Address 2</value>
+  </data>
+  <data name="DrAddress2Value" xml:space="preserve">
+    <value>Apt#, Suite for Customer</value>
+  </data>
+  <data name="DrCardNumberHeader" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="DrCardNumberValue" xml:space="preserve">
+    <value>Card Number of Player</value>
+  </data>
+  <data name="DrCarrierHeader" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="DrCarrierValue" xml:space="preserve">
+    <value>Transportation company for this Tour</value>
+  </data>
+  <data name="DrCityHeader" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="DrCityValue" xml:space="preserve">
+    <value>City for Customer</value>
+  </data>
+  <data name="DrCommon1Header" xml:space="preserve">
+    <value>Carrier:</value>
+  </data>
+  <data name="DrCommon2Header" xml:space="preserve">
+    <value>Operator:</value>
+  </data>
+  <data name="DrCommon3Header" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="DrCommon4Header" xml:space="preserve">
+    <value>Total # of Passengers</value>
+  </data>
+  <data name="DrCommonHeader" xml:space="preserve">
+    <value>Confirmation #</value>
+  </data>
+  <data name="DrConfirmationNumberHeader" xml:space="preserve">
+    <value>Confirmation #</value>
+  </data>
+  <data name="DrConfirmationNumberValue" xml:space="preserve">
+    <value>Confirmation # of Tour</value>
+  </data>
+  <data name="DrDateAddedHeader" xml:space="preserve">
+    <value>Date Added</value>
+  </data>
+  <data name="DrDateAddedValue" xml:space="preserve">
+    <value>Date Customer was added to the Manifest</value>
+  </data>
+  <data name="DrDOBHeader" xml:space="preserve">
+    <value>DOB</value>
+  </data>
+  <data name="DrDOBValue" xml:space="preserve">
+    <value>Date of Birth of Customer</value>
+  </data>
+  <data name="DrFiltersHeader" xml:space="preserve">
+    <value>Filters:</value>
+  </data>
+  <data name="DrFiltersValue" xml:space="preserve">
+    <value>Carrier, Operator, Confirmation#</value>
+  </data>
+  <data name="DrFullNameHeader" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="DrFullNameValue" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="DrNotes" xml:space="preserve">
+    <value>Notes:</value>
+  </data>
+  <data name="DrOperatorHeader" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="DrOperatorValue" xml:space="preserve">
+    <value>Tour Group Company for this Tour</value>
+  </data>
+  <data name="DrPermissionHeader" xml:space="preserve">
+    <value>Permission</value>
+  </data>
+  <data name="DrPermissionValue" xml:space="preserve">
+    <value>TM_MANIFESTLISTREPORT</value>
+  </data>
+  <data name="DrPropertyDefinitionHeader" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="DrPropertyDefinitionValue" xml:space="preserve">
+    <value>Destination Property for Playe</value>
+  </data>
+  <data name="DrPropertyHeader" xml:space="preserve">
+    <value>Property:</value>
+  </data>
+  <data name="DrPropertyValue" xml:space="preserve">
+    <value>Property associated with tour</value>
+  </data>
+  <data name="DrRunByHeader" xml:space="preserve">
+    <value>Run by:</value>
+  </data>
+  <data name="DrRunByValue" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="DrSortByHeader" xml:space="preserve">
+    <value>Sort by:</value>
+  </data>
+  <data name="DrSortByValue" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="DrStateHeader" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="DrStateValue" xml:space="preserve">
+    <value>State for Customer</value>
+  </data>
+  <data name="DrTotalPassengersHeader" xml:space="preserve">
+    <value>Total # of Passengers</value>
+  </data>
+  <data name="DrTotalPassengersValue" xml:space="preserve">
+    <value>Number of Passengers for that Tou</value>
+  </data>
+  <data name="drTotalsHeader" xml:space="preserve">
+    <value>Totals:</value>
+  </data>
+  <data name="drTotalsValue" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="DrTypeHeader" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="DrTypeValue" xml:space="preserve">
+    <value>Transportation Type</value>
+  </data>
+  <data name="DrUserIDHeader" xml:space="preserve">
+    <value>UserID</value>
+  </data>
+  <data name="DrUserIDValue" xml:space="preserve">
+    <value>User ID of person who added customer to Manifest</value>
+  </data>
+  <data name="DrZipCodeHeader" xml:space="preserve">
+    <value>Zip Code</value>
+  </data>
+  <data name="DrZipCodeValue" xml:space="preserve">
+    <value>Zip Code for Customer</value>
+  </data>
+  <data name="ExlContentType" xml:space="preserve">
+    <value>application/vnd.ms-excel</value>
+  </data>
+  <data name="ExlFileName" xml:space="preserve">
+    <value>ExportedManifest.xls</value>
+  </data>
+  <data name="ExportToPdfFileName" xml:space="preserve">
+    <value>application/pdf</value>
+  </data>
+  <data name="ExportToPdfKey" xml:space="preserve">
+    <value>content-disposition</value>
+  </data>
+  <data name="ExportToPdfValue" xml:space="preserve">
+    <value>attachment;filename=UserDetails.pdf</value>
+  </data>
+  <data name="ExportToPdImgPath" xml:space="preserve">
+    <value>~/Images/Halo 2.png</value>
+  </data>
+  <data name="FirstLoginErrMsg" xml:space="preserve">
+    <value>firstloginpopup('{0}');</value>
+  </data>
+  <data name="GrdHeaderAddressTxt" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="GrdHeaderCardNumberTxt" xml:space="preserve">
+    <value>CardNumber</value>
+  </data>
+  <data name="GrdHeaderCityTxt" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="GrdHeaderCountryTxt" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="GrdHeaderCreatedByTxt" xml:space="preserve">
+    <value>CreatedBy</value>
+  </data>
+  <data name="GrdHeaderCreatedDateTxt" xml:space="preserve">
+    <value>CreatedDate</value>
+  </data>
+  <data name="GrdHeaderDobTxt" xml:space="preserve">
+    <value>DOB</value>
+  </data>
+  <data name="GrdHeaderFirstNameTxt" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="GrdHeaderLastNameTxt" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="GrdHeaderRemoveTxt" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="GrdHeaderStateTxt" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="GrdHeaderTierTxt" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="GrdHeaderUniversalIDTxt" xml:space="preserve">
+    <value>Universal ID</value>
+  </data>
+  <data name="GrdHeaderZipCodeTxt" xml:space="preserve">
+    <value>ZipCode</value>
+  </data>
+  <data name="HeaderName" xml:space="preserve">
+    <value>Content-Disposition</value>
+  </data>
+  <data name="HeaderValue" xml:space="preserve">
+    <value>attachment;filename={0}</value>
+  </data>
+  <data name="htmlBodyBegin" xml:space="preserve">
+    <value> &lt; html&gt;&lt;head&gt;&lt;title&gt;Print&lt;/title&gt;&lt;/head&gt;&lt;body&gt;</value>
+  </data>
+  <data name="htmlBodyEnd" xml:space="preserve">
+    <value>&lt;/body&gt;&lt;/html&gt;</value>
+  </data>
+  <data name="Label1Txt" xml:space="preserve">
+    <value>Edit Commission Strategy</value>
+  </data>
+  <data name="Label3Txt" xml:space="preserve">
+    <value>Notes:</value>
+  </data>
+  <data name="lblAdCoopTxt" xml:space="preserve">
+    <value>Ad Co-op</value>
+  </data>
+  <data name="lblAgreementIdTxt" xml:space="preserve">
+    <value>AgreementID</value>
+  </data>
+  <data name="lblAgreementScheduleIDTxt" xml:space="preserve">
+    <value>AgreementScheduleID</value>
+  </data>
+  <data name="lblAgreementTxt" xml:space="preserve">
+    <value>Agreement</value>
+  </data>
+  <data name="lblAmountValueTxt" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="lblAppAmtErrMsg" xml:space="preserve">
+    <value>Please enter appropriate Amount.</value>
+  </data>
+  <data name="lblArrivalTimeMsg" xml:space="preserve">
+    <value>Arrival Time cannot be empty.</value>
+  </data>
+  <data name="lblArrivalTimeTxt" xml:space="preserve">
+    <value>Arrival Time</value>
+  </data>
+  <data name="lblArrivedMessageTxt" xml:space="preserve">
+    <value>Are you sure you want to mark this tour as arrived ? 
+                                        The status of the tour cannot be changed once it has been marked as Arrived. 
+                                        Click OK to process the arrival and issue offers. 
+                                        Click Cancel to return to the previous screen.</value>
+  </data>
+  <data name="lblCarrierTxt" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="lblCityOfOriginTxt" xml:space="preserve">
+    <value>City Of Origin</value>
+  </data>
+  <data name="lblCommErrMsg" xml:space="preserve">
+    <value>Error while updating the commission strategy.</value>
+  </data>
+  <data name="lblCommisionStrategyTxt" xml:space="preserve">
+    <value>Commission Strategy</value>
+  </data>
+  <data name="lblConfirmationTxt" xml:space="preserve">
+    <value>Confirmation #</value>
+  </data>
+  <data name="lblDepartTimeTxt" xml:space="preserve">
+    <value>Depart Time</value>
+  </data>
+  <data name="lblDepTimeMsg" xml:space="preserve">
+    <value>Depart Time cannot be empty.</value>
+  </data>
+  <data name="lblDestinationTxt" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="lblEndDateTxt" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="lblEndStartDateMsg" xml:space="preserve">
+    <value>End Date cannot be less than Start Date.</value>
+  </data>
+  <data name="lblExpiryTxt" xml:space="preserve">
+    <value>Expiration</value>
+  </data>
+  <data name="LblInvalidPwdErrMsg" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="lblLetterTemplateTxt" xml:space="preserve">
+    <value>Letter Template</value>
+  </data>
+  <data name="lblMealsTxt" xml:space="preserve">
+    <value>Meals</value>
+  </data>
+  <data name="lblNoOfNightTxt" xml:space="preserve">
+    <value># of Nights</value>
+  </data>
+  <data name="lblOfferNameTxt" xml:space="preserve">
+    <value>Offer</value>
+  </data>
+  <data name="lblOfferTextTxt" xml:space="preserve">
+    <value>Offer</value>
+  </data>
+  <data name="lblOfferTxt" xml:space="preserve">
+    <value>Benefits</value>
+  </data>
+  <data name="lblOperatorTxt" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="lblOtherDebtsTxt" xml:space="preserve">
+    <value>Other Debts</value>
+  </data>
+  <data name="lblPassengersTxt" xml:space="preserve">
+    <value>Passengers</value>
+  </data>
+  <data name="lblPromoAmountTxt" xml:space="preserve">
+    <value>Promo</value>
+  </data>
+  <data name="lblScheduleNameTxt" xml:space="preserve">
+    <value>Schedule Name</value>
+  </data>
+  <data name="lblScheduleTypeTxt" xml:space="preserve">
+    <value>Schedule Type</value>
+  </data>
+  <data name="lblStartDateTxt" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="lblStatusTxt" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="lblTourDetailsArrTmErrMsg" xml:space="preserve">
+    <value>Arrival Time cannot be empty.</value>
+  </data>
+  <data name="lblTourDetailsTimeErrMsg" xml:space="preserve">
+    <value>Depart Time cannot be empty.</value>
+  </data>
+  <data name="lblTourEndDateErrMsg" xml:space="preserve">
+    <value>End Date cannot be less than Start Date.</value>
+  </data>
+  <data name="lblTypeTxt" xml:space="preserve">
+    <value>Agreement</value>
+  </data>
+  <data name="LetterTempCarrierAddress" xml:space="preserve">
+    <value>&lt;Carrier Address&gt;</value>
+  </data>
+  <data name="LetterTempCarrierContact" xml:space="preserve">
+    <value>&lt;Carrier Contact&gt;</value>
+  </data>
+  <data name="LetterTempCarrierName" xml:space="preserve">
+    <value>&lt;Carrier Name&gt;</value>
+  </data>
+  <data name="LetterTempCommissionStrategy" xml:space="preserve">
+    <value>&lt;Commission Strategy&gt;</value>
+  </data>
+  <data name="LetterTempConfirmation#" xml:space="preserve">
+    <value>&lt;Confirmation #&gt;</value>
+  </data>
+  <data name="LetterTempCurrentDate" xml:space="preserve">
+    <value>&lt;Current Date&gt;</value>
+  </data>
+  <data name="LetterTempCurrentTime" xml:space="preserve">
+    <value>&lt;Current Time&gt;</value>
+  </data>
+  <data name="LetterTempManifestCount" xml:space="preserve">
+    <value>&lt;Manifest Count&gt;</value>
+  </data>
+  <data name="LetterTempOperatorAddress" xml:space="preserve">
+    <value>&lt;Operator Address&gt;</value>
+  </data>
+  <data name="LetterTempOperatorContact" xml:space="preserve">
+    <value>&lt;Operator Contact&gt;</value>
+  </data>
+  <data name="LetterTempOperatorName" xml:space="preserve">
+    <value>&lt;Operator Name&gt;</value>
+  </data>
+  <data name="LetterTempTimeFormat" xml:space="preserve">
+    <value>{ 0:h:mm tt}</value>
+  </data>
+  <data name="LetterTempTourArrivalTime" xml:space="preserve">
+    <value>&lt;Tour Arrival Time&gt;</value>
+  </data>
+  <data name="LetterTempTourDepartTime" xml:space="preserve">
+    <value>&lt;Tour Depart Time&gt;</value>
+  </data>
+  <data name="LetterTempTourEndDate" xml:space="preserve">
+    <value>&lt;Tour End Date&gt;</value>
+  </data>
+  <data name="LetterTempTourStarDate" xml:space="preserve">
+    <value>&lt;Tour Start Date&gt;</value>
+  </data>
+  <data name="ManifestClearMsg" xml:space="preserve">
+    <value>Are you sure you want to clear all the players from manifest?</value>
+  </data>
+  <data name="ManifestCommonTxt" xml:space="preserve">
+    <value>ManifestCommon</value>
+  </data>
+  <data name="ManifestDefTxt" xml:space="preserve">
+    <value>ManifestDef</value>
+  </data>
+  <data name="ManifestNotesTxt" xml:space="preserve">
+    <value>ManifestNotes</value>
+  </data>
+  <data name="NameTxt" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NewLine" xml:space="preserve">
+    <value>&lt;br&gt;</value>
+  </data>
+  <data name="NoDataFound" xml:space="preserve">
+    <value>No Data Found</value>
+  </data>
+  <data name="Panel10ErrMsg" xml:space="preserve">
+    <value>Merged Victim patron(s) cannot be added to manifest.</value>
+  </data>
+  <data name="Panel11PatronMsg" xml:space="preserve">
+    <value>The Patron(s) is part of an overlapping schedule.</value>
+  </data>
+  <data name="Panel12ErrMsg" xml:space="preserve">
+    <value>Deceased patron(s) cannot be added to manifest.</value>
+  </data>
+  <data name="Panel8ErrMsg" xml:space="preserve">
+    <value>The maximum number of passengers for the tour manifest has been reached.</value>
+  </data>
+  <data name="Panel9ErrMsg" xml:space="preserve">
+    <value>Excluded patron(s) cannot be added to manifest.</value>
+  </data>
+  <data name="PasswordChgMsg" xml:space="preserve">
+    <value>You are required to change your password at first logon</value>
+  </data>
+  <data name="PasswordExpErrMsg" xml:space="preserve">
+    <value>Your password has expired. Do you wish to change?</value>
+  </data>
+  <data name="PasswordRequiredTxt" xml:space="preserve">
+    <value>*Required</value>
+  </data>
+  <data name="PatronExitsErrMsg" xml:space="preserve">
+    <value>Error - Patron(s) already exist</value>
+  </data>
+  <data name="PatronManifestMsg" xml:space="preserve">
+    <value>A patron cannot be removed from the manifest once a tour has been marked as
+                                            Active or Arrived.</value>
+  </data>
+  <data name="PerBusTxt" xml:space="preserve">
+    <value>Per Bus</value>
+  </data>
+  <data name="PerCustomerTxt" xml:space="preserve">
+    <value>Per Customer</value>
+  </data>
+  <data name="PrintFun" xml:space="preserve">
+    <value>PopupPrint('{0}'</value>
+  </data>
+  <data name="ReasonRequiredTxt" xml:space="preserve">
+    <value>*Required</value>
+  </data>
+  <data name="ScriptMgrADDFun" xml:space="preserve">
+    <value>CallPopUp('ADD');</value>
+  </data>
+  <data name="ScriptMgrADDKey" xml:space="preserve">
+    <value>CallPopUp</value>
+  </data>
+  <data name="ScriptMgrCallPopUpFun" xml:space="preserve">
+    <value>CallPopUp('BROWSE')</value>
+  </data>
+  <data name="ScriptMgrCallPopUpKey" xml:space="preserve">
+    <value>CallPopUp</value>
+  </data>
+  <data name="ScriptMgrCloseFun" xml:space="preserve">
+    <value>Close();</value>
+  </data>
+  <data name="ScriptMgrCloseKey" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ScriptMgreditClickFun" xml:space="preserve">
+    <value>editClick();</value>
+  </data>
+  <data name="ScriptMgreditClickKey" xml:space="preserve">
+    <value>editClick</value>
+  </data>
+  <data name="ScriptMgrhideProgressBarFun" xml:space="preserve">
+    <value>hideProgressBar();</value>
+  </data>
+  <data name="ScriptMgrhideProgressBarKey" xml:space="preserve">
+    <value>hideProgressBar</value>
+  </data>
+  <data name="ScriptMgrPwdChgErrMsg" xml:space="preserve">
+    <value>You are required to change your password at first log on</value>
+  </data>
+  <data name="ScriptMgrRefreshGridFun" xml:space="preserve">
+    <value>RefreshGrid();</value>
+  </data>
+  <data name="ScriptMgrRefreshGridKey" xml:space="preserve">
+    <value>RefreshGrid</value>
+  </data>
+  <data name="ScriptMgrshowProgressBarFun" xml:space="preserve">
+    <value>showProgressBar();</value>
+  </data>
+  <data name="ScriptMgrshowProgressBarKey" xml:space="preserve">
+    <value>showProgressBar</value>
+  </data>
+  <data name="ScriptShowFun" xml:space="preserve">
+    <value>scriptShow</value>
+  </data>
+  <data name="SelectBucketTxt" xml:space="preserve">
+    <value>Select Bucket</value>
+  </data>
+  <data name="SelectTxt" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="SingleSpace" xml:space="preserve">
+    <value>"&amp;nbsp"</value>
+  </data>
+  <data name="SrcTxt" xml:space="preserve">
+    <value>&lt;img src=\"{0}\"&gt;</value>
+  </data>
+  <data name="StatusArrived" xml:space="preserve">
+    <value>Arrived</value>
+  </data>
+  <data name="StatusDeparted" xml:space="preserve">
+    <value>Departed</value>
+  </data>
+  <data name="StatusInactive" xml:space="preserve">
+    <value>InActive</value>
+  </data>
+  <data name="StatusPending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="styleTxt" xml:space="preserve">
+    <value>style</value>
+  </data>
+  <data name="TableColumnAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="TableColumnCardNumber" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="TableColumnCity" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="TableColumnCountry" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="TableColumnDateAdded" xml:space="preserve">
+    <value>DateAdded</value>
+  </data>
+  <data name="TableColumnDOB" xml:space="preserve">
+    <value>DOB</value>
+  </data>
+  <data name="TableColumnFullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="TableColumnProperty" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="TableColumnState" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="TableColumnTier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="TableColumnUserID" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="TableColumnZip" xml:space="preserve">
+    <value>Zip</value>
+  </data>
+  <data name="TableCommonBlank" xml:space="preserve">
+    <value>Blank</value>
+  </data>
+  <data name="TableCommonHeader" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="TableCommonValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="TableNotesHeader" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="TableNotesValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="TieredStrategyTxt" xml:space="preserve">
+    <value>Tiered Strategy</value>
+  </data>
+  <data name="TimeFormat" xml:space="preserve">
+    <value>hh:mm tt</value>
+  </data>
+  <data name="TimeFormatBracesO" xml:space="preserve">
+    <value>{0:h:mm tt}</value>
+  </data>
+  <data name="TimeFormatO" xml:space="preserve">
+    <value>"0:hh:mm tt</value>
+  </data>
+  <data name="TourDetailActiveErrMsg" xml:space="preserve">
+    <value>Tour status can not be changes to Active as the Schedule is InActive</value>
+  </data>
+  <data name="TourDetailDepAttErrMsg" xml:space="preserve">
+    <value>Status cannot be set to Departed before the provided Depart Date Time</value>
+  </data>
+  <data name="TourDetailErrMsg" xml:space="preserve">
+    <value>Status cannot be set to Arrived before the provided Arrival Date Time</value>
+  </data>
+  <data name="TrueTxt" xml:space="preserve">
+    <value>true</value>
+  </data>
+  <data name="ViewTourTxt" xml:space="preserve">
+    <value>View Tour</value>
+  </data>
+  <data name="WdConflictingPlayersCaption" xml:space="preserve">
+    <value>Error - Patron(s) part of an overlapping schedule.</value>
+  </data>
+  <data name="WdwCaptionText" xml:space="preserve">
+    <value>Error - Patron cannot be removed</value>
+  </data>
+  <data name="WdwCommisionStartegyTxt" xml:space="preserve">
+    <value>EDIT COMMISSION STRATEGY</value>
+  </data>
+  <data name="WdwDeceasedPlayerCaption" xml:space="preserve">
+    <value>Error - Deceased Patron(s)</value>
+  </data>
+  <data name="WdwduplicatePatronExtMsg" xml:space="preserve">
+    <value>The Patron(s) already exists on the tour manifest.</value>
+  </data>
+  <data name="WdwMaxPassengerLimitCaption" xml:space="preserve">
+    <value>Error - Maximum passenger limit reached</value>
+  </data>
+  <data name="wdwOfferStyle" xml:space="preserve">
+    <value>height:57% !important</value>
+  </data>
+  <data name="WdwOfferTxt" xml:space="preserve">
+    <value>EDIT OFFER</value>
+  </data>
+  <data name="wdwPermissionRestrictedStyle" xml:space="preserve">
+    <value>height:35% !important</value>
+  </data>
+  <data name="wdwRemoveAllStyle" xml:space="preserve">
+    <value>height:35% !important</value>
+  </data>
+  <data name="wdwRemovePermissionStyle" xml:space="preserve">
+    <value>height:75% !important</value>
+  </data>
+  <data name="WdwVictimPlayerCaption" xml:space="preserve">
+    <value>Error - Merged Victim Patron(s)</value>
+  </data>
+  <data name="WebDialogWindowCaption" xml:space="preserve">
+    <value>Error - Excluded Patron(s)</value>
+  </data>
+  <data name="btnokayArchivedTxt" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Panel13ErrMsg" xml:space="preserve">
+    <value>Archived patron(s) cannot be added to manifest.</value>
+  </data>
+  <data name="WdwArchivedPlayerCaption" xml:space="preserve">
+    <value>Error - Archived Patron(s)</value>
+  </data>
+</root>

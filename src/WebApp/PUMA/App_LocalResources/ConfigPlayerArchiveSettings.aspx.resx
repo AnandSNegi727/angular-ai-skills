@@ -1,0 +1,465 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="BucketNotFound" xml:space="preserve">
+    <value>No Bucket list found.Try again later.</value>
+  </data>
+  <data name="BusinessRuleText" xml:space="preserve">
+    <value>Link Type Business Rules</value>
+  </data>
+  <data name="CancelText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DuplicateLinkTypeName" xml:space="preserve">
+    <value>Link Type Name already exists.</value>
+  </data>
+  <data name="ErrorMsg" xml:space="preserve">
+    <value>Link definition not saved. Please try again.</value>
+  </data>
+  <data name="ErrorMsg1" xml:space="preserve">
+    <value>Error, please see logs for more details</value>
+  </data>
+  <data name="SelectScheduleMonthDate" xml:space="preserve">
+    <value>Please select schedule month date</value>
+  </data>
+  <data name="GridRow1Header" xml:space="preserve">
+    <value>Link Type Business Rule - Shared Buckets</value>
+  </data>
+  <data name="GridRow2Header" xml:space="preserve">
+    <value>Maximum Players Linked with this Business Rule</value>
+  </data>
+  <data name="HeadingLinkMax" xml:space="preserve">
+    <value>Manage Link Type Detail</value>
+  </data>
+  <data name="HeadingLinkType" xml:space="preserve">
+    <value>Manage Link Type</value>
+  </data>
+  <data name="LinkTypeDesc" xml:space="preserve">
+    <value>Link Type Description</value>
+  </data>
+  <data name="LinkTypeName" xml:space="preserve">
+    <value>Link Type Name</value>
+  </data>
+  <data name="ConfigurationToolTip" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="SelectScheduleWeek" xml:space="preserve">
+    <value>Please select schedule week</value>
+  </data>
+  <data name="ManageLinkTabHeader" xml:space="preserve">
+    <value>Maximum Players Linked with this Business Rule</value>
+  </data>
+  <data name="Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="MaxCount" xml:space="preserve">
+    <value>Max Count</value>
+  </data>
+  <data name="ConfigurationWarningMsg" xml:space="preserve">
+    <value>This will discard any changes made, do you want to continue?</value>
+  </data>
+  <data name="MaxTab_ErrorMsg" xml:space="preserve">
+    <value>Link maximum not saved. Please try again.</value>
+  </data>
+  <data name="MaxTab_SuccessMsg" xml:space="preserve">
+    <value>Link maximum saved successfully.</value>
+  </data>
+  <data name="MenuName" xml:space="preserve">
+    <value>MANAGELINKINVENTORY</value>
+  </data>
+  <data name="SaveText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SearchText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ShareBucketAward" xml:space="preserve">
+    <value>Share Bucket Award</value>
+  </data>
+  <data name="ShareBuckets" xml:space="preserve">
+    <value>Share Buckets</value>
+  </data>
+  <data name="Status1" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Status2" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Status3" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="SelectScheduleMonth" xml:space="preserve">
+    <value>Please select schedule month</value>
+  </data>
+  <data name="Inactivity" xml:space="preserve">
+    <value>Inactivity Field is Required</value>
+  </data>
+  <data name="ValidateMaxCount" xml:space="preserve">
+    <value>Max Count</value>
+  </data>
+  <data name="ConfigurationWarningHeader" xml:space="preserve">
+    <value>Player Archival Configuration </value>
+  </data>
+  <data name="WarningMsg" xml:space="preserve">
+    <value>User does not have permissions to use this function.</value>
+  </data>
+  <data name="ScheduleToolTip" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="Frequency1" xml:space="preserve">
+    <value>Frequency (run every)</value>
+  </data>
+  <data name="Frequency2" xml:space="preserve">
+    <value>Frequency (run every)</value>
+  </data>
+  <data name="Onetimeoccurance" xml:space="preserve">
+    <value>One Time Occurrence</value>
+  </data>
+  <data name="Selectacivities" xml:space="preserve">
+    <value>Select Activities</value>
+  </data>
+  <data name="At" xml:space="preserve">
+    <value>at</value>
+  </data>
+  <data name="ddlDays" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Month1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Month10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Month11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Month12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="Month2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Month3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Month4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Month5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Month6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Month7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Month8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Month9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="OnDay" xml:space="preserve">
+    <value>On Day</value>
+  </data>
+  <data name="rbDaily" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="rbOneTime" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="rbYearly" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="SelectMonth" xml:space="preserve">
+    <value>Select month</value>
+  </data>
+  <data name="SelectWeek" xml:space="preserve">
+    <value>Select week</value>
+  </data>
+  <data name="WeekDay1" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="WeekDay2" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="WeekDay3" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="WeekDay4" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="WeekDay5" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="WeekDay6" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="WeekDay7" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="ActivityNotLessThenOne" xml:space="preserve">
+    <value>Activity can not be less than 1</value>
+  </data>
+  <data name="ActivityNotLessThenOneConfigTab" xml:space="preserve">
+    <value>Activity Can not be less than 1 on Configuration Tab</value>
+  </data>
+  <data name="ConfigDataNotSaved" xml:space="preserve">
+    <value>Please save the configuartion data</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days at</value>
+  </data>
+  <data name="Months" xml:space="preserve">
+    <value>Month on</value>
+  </data>
+  <data name="NoConfigActivitySelect" xml:space="preserve">
+    <value>No Configuration Activity Selected</value>
+  </data>
+  <data name="NoConfigActivitySelectOnConfigTab" xml:space="preserve">
+    <value>No Configuration Activity Selected On Configuration Tab</value>
+  </data>
+  <data name="ScheduleSaved" xml:space="preserve">
+    <value>Schedule Save Successfully </value>
+  </data>
+  <data name="ScheduleUpdate" xml:space="preserve">
+    <value>Schedule Update Successfully</value>
+  </data>
+  <data name="SelectAtleastOneScheduleType" xml:space="preserve">
+    <value>Please select atleast one schedule type</value>
+  </data>
+  <data name="SelectScheduleDate" xml:space="preserve">
+    <value>Please select schedule date</value>
+  </data>
+  <data name="SelectScheduleTime" xml:space="preserve">
+    <value>Please select schedule time</value>
+  </data>
+  <data name="WarningHeaderSchedule" xml:space="preserve">
+    <value>Player Archival Schedule</value>
+  </data>
+  <data name="Weeks" xml:space="preserve">
+    <value>Week on</value>
+  </data>
+  <data name="SelectScheduleDay" xml:space="preserve">
+    <value>Please select schedule day</value>
+  </data>
+  <data name="SaveConfigurationMsg" xml:space="preserve">
+    <value>Record Save Successfully</value>
+  </data>
+  <data name="UpdateConfigurationMsg" xml:space="preserve">
+    <value>Record Update Successfully</value>
+  </data>
+  <data name="ConfigurationInActivityExceeding" xml:space="preserve">
+    <value>Archive Players for inactivity exceeding</value>
+  </data>
+  <data name="ConfigurationPurgeBalance" xml:space="preserve">
+    <value>Purge Balance</value>
+  </data>
+  <data name="AddArchive" xml:space="preserve">
+    <value>Add Archive</value>
+  </data>
+  <data name="DonotArchive" xml:space="preserve">
+    <value>Do not Archive</value>
+  </data>
+  <data name="DownLoadFile" xml:space="preserve">
+    <value>Download Sample</value>
+  </data>
+  <data name="ErrorFile" xml:space="preserve">
+    <value>Error File</value>
+  </data>
+  <data name="ErrorListFile" xml:space="preserve">
+    <value>ErrorList.xlsx</value>
+  </data>
+  <data name="ErrorListSheetName" xml:space="preserve">
+    <value>ErrorList</value>
+  </data>
+  <data name="ExcelFileOnly" xml:space="preserve">
+    <value>Please select valid .xlsx file</value>
+  </data>
+  <data name="InvalidUploadedFile" xml:space="preserve">
+    <value>No Records to Upload in file</value>
+  </data>
+  <data name="NoDataToDownLoad" xml:space="preserve">
+    <value>No data to download</value>
+  </data>
+  <data name="NoOfErrorRecords" xml:space="preserve">
+    <value>No of Error Records</value>
+  </data>
+  <data name="NoOfProcessedRecords" xml:space="preserve">
+    <value>No of Processed Records</value>
+  </data>
+  <data name="NumberOfColumnAreInvalid" xml:space="preserve">
+    <value>No. of columns are invalid</value>
+  </data>
+  <data name="PlayerArchiveSampleFile" xml:space="preserve">
+    <value>Sample_BulkArchivePlayers.xlsx</value>
+  </data>
+  <data name="PlayerArchiveSheetName" xml:space="preserve">
+    <value>PlayerArchiveSample</value>
+  </data>
+  <data name="Playerid" xml:space="preserve">
+    <value>Player id</value>
+  </data>
+  <data name="PlayerOfColumnMissed" xml:space="preserve">
+    <value>Universal Player id column missed</value>
+  </data>
+  <data name="PlayerUpload" xml:space="preserve">
+    <value>Upload Players</value>
+  </data>
+  <data name="TotalRecords" xml:space="preserve">
+    <value>Total Records</value>
+  </data>
+  <data name="UploadFile" xml:space="preserve">
+    <value>Upload File</value>
+  </data>
+  <data name="ValidExcelFile" xml:space="preserve">
+    <value>Please select valid .xlsx file</value>
+  </data>
+  <data name="PleaseEnterPlayerId" xml:space="preserve">
+    <value>Please Enter Player Id</value>
+  </data>
+  <data name="lnkBulkUploadText" xml:space="preserve">
+    <value>LnkBulkUpload</value>
+  </data>
+  <data name="DuplicateRecords" xml:space="preserve">
+    <value>Duplicate records can not be upload</value>
+  </data>
+  <data name="WarningHeaderFileUpload" xml:space="preserve">
+    <value>You have a file pending for upload. Do you want to cancel?</value>
+  </data>
+  <data name="LinkFileError" xml:space="preserve">
+    <value>Error File</value>
+  </data>
+  <data name="IncludedActivities" xml:space="preserve">
+    <value>Included Activities</value>
+  </data>
+  <data name="InvalidUniversalID" xml:space="preserve">
+    <value>Invalid PlayerId or PlayerId does not exist in system</value>
+  </data>
+</root>

@@ -1,0 +1,132 @@
+﻿<UserControl x:Class="BatchEnrollCardPrint.Controls.uctlPrint"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" d:DesignHeight="500" d:DesignWidth="920">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0" Name="StkPanel">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Name="BatchInfoTextBlock" Text="Batch Information" Grid.Row="0" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Center"></TextBlock>
+                        <TextBlock Name="BatchNameTextBlock" Text="Batch Name" Grid.Row="1" Grid.Column="0" Style="{StaticResource FormLabelXl}" ></TextBlock>
+                        <TextBlock Name="TempCardsTextBlock" Text="# of Temp Cards" Grid.Row="2" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+                        <TextBlock Name="PropertyTextBlock" Text="Property" Grid.Row="3" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+
+                        <TextBlock Name="PrintInfoTextBlock" Text="Print Information" Grid.Row="5" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Center"></TextBlock>
+                        <TextBlock Name="PrinterNameTextBlock" Text="Printer Name" Grid.Row="6" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+                        <TextBlock Name="EncoderTypeTextBlock" Text="Encoder Type" Grid.Row="7" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+                        <TextBlock Name="PrintIntervalTextBlock" Text="Print Interval" Grid.Row="8" Grid.Column="0" Style="{StaticResource FormLabelXl}"></TextBlock>
+
+                        <TextBox Name="BatchNameTextBox" Grid.Row="1" Grid.Column="1" Width="180" Style="{StaticResource FormTextBox}"></TextBox>
+                        <TextBox Name="TempCardsTextBox" Grid.Row="2" Grid.Column="1" Width="70" Style="{StaticResource FormTextBox}"></TextBox>
+                        <ComboBox Name="PropertyComboBox" Grid.Row="3" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}" SelectionChanged="EnocoderTypeComboBox_SelectionChanged"></ComboBox>
+                        <TextBox Name="PrinterNameTextBox" Grid.Row="6" Grid.Column="1" Width="180" Style="{StaticResource FormTextBox}"></TextBox>
+                        <ComboBox Name="EnocoderTypeComboBox" Grid.Row="7" Grid.Column="1" Width="180" Style="{StaticResource FormComboBox}"></ComboBox>
+                        <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal">
+                            <TextBox Name="PrintIntervalTextBox"  Width="70" Style="{StaticResource FormTextBox}"></TextBox>
+                            <TextBlock Name="secTextBlock" Text=" (Sec.)" Height="25" Grid.Column="1" VerticalAlignment="Bottom"></TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <Grid Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0,0,5,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                            <RowDefinition Height="35"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Temporary Account Information" Name="TemporaryAccountNumberTextBlock" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Left"></TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Name" Name="NameTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Address" Name="AddressTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="City" Name="CityTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Zip Code" Name="ZipCodeTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+
+                        <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="1" Grid.Column="1">
+                            <TextBox Name="FirstNameTextBox" Style="{StaticResource FormTextBoxSmall}" IsEnabled="False"></TextBox>
+                            <TextBox Name="LastNameTextBox" Style="{StaticResource FormTextBoxSmall}" Margin="10 0 0 0" IsEnabled="False"></TextBox>
+                        </StackPanel>
+                        <TextBox Grid.Row="2" Grid.Column="1" Name="AddressTextBox" Width="310" Style="{StaticResource FormTextBox}" IsEnabled="False"></TextBox>
+
+                        <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
+                            <TextBox Name="CityTextBox" Style="{StaticResource FormTextBoxSmall}" IsEnabled="False"></TextBox>
+                            <TextBlock  Text="State" Name="StateTextBlock" Style="{StaticResource FormLabelXxl}" ></TextBlock>
+                            <ComboBox Name="StateTextBox" Style="{StaticResource FormComboBox}" IsEnabled="False" Width="90"></ComboBox>                            
+                        </StackPanel>
+
+                        <StackPanel VerticalAlignment="Center" FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="4" Grid.Column="1">
+                            <TextBox Name="ZipCodeTextBox" Style="{StaticResource FormTextBoxSmall}" IsEnabled="False"></TextBox>
+                            <TextBlock Text="DOB" Name="DOBTextBlock" Style="{StaticResource FormLabelXxl}"></TextBlock>
+                            <TextBox Name="TxtDob" Style="{StaticResource FormTextBoxSmall}" Width="90" IsEnabled="False"></TextBox>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </StackPanel>
+
+        <Grid Grid.Row="1" HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="50" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock FontWeight="Bold" VerticalAlignment="Center">Time to Complete:</TextBlock>
+            <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Name="txtTimeRemained"></TextBlock>
+            <TextBlock Grid.Column="2" FontWeight="Bold" VerticalAlignment="Center" Margin="0,12,5,12" HorizontalAlignment="Right" Width="54">(Approx.)</TextBlock>
+        </Grid>
+        
+        <Grid Grid.Row="2" Grid.Column="0" Margin="10" Height="50">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="135"/>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Name="StartButton" HorizontalAlignment="Center" Content="Start"  Style="{StaticResource ButtonStyle}" FontWeight="Bold" Height="30" Click="StartButton_OnClick"></Button>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <TextBlock FontWeight="Bold" VerticalAlignment="Center" Margin="5,0">Stage:</TextBlock>
+                <TextBlock VerticalAlignment="Center" Name="TxtCurrentBatchStage"></TextBlock>
+            </StackPanel>
+            <TextBlock Grid.Column="2" FontWeight="Bold" VerticalAlignment="Center">Progress:</TextBlock>
+            <ProgressBar Grid.Column="3" Margin="5" Height="35" Name="PbProgressBar" Maximum="100"></ProgressBar>
+        </Grid>
+        <Border Grid.Row="2" Height="1" BorderBrush="Gray" BorderThickness="1" VerticalAlignment="Top" ></Border>
+
+        <Rectangle Grid.Row="0" Grid.ColumnSpan="5" Fill="Transparent" Name="InputMask" />
+    </Grid>
+</UserControl>

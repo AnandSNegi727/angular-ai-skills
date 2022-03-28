@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ACTIVE" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ADDBUCKETAWARD" xml:space="preserve">
+    <value>Add Bucket Award</value>
+  </data>
+  <data name="ADDBUCKETAWARDTOPLAYER" xml:space="preserve">
+    <value>Add Bucket Award to Player</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="AVAILABLEAMOUNT" xml:space="preserve">
+    <value>Available Amount</value>
+  </data>
+  <data name="AWARDENDDATEPASSED" xml:space="preserve">
+    <value>Award enddate is already passed.</value>
+  </data>
+  <data name="AWARDNAME" xml:space="preserve">
+    <value>Bucket Award Name</value>
+  </data>
+  <data name="BLACKOUT" xml:space="preserve">
+    <value>Black Out</value>
+  </data>
+  <data name="BUCKET" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="BUCKETAWARD" xml:space="preserve">
+    <value>Bucket Award</value>
+  </data>
+  <data name="BUCKETAWARDS" xml:space="preserve">
+    <value>Bucket Awards</value>
+  </data>
+  <data name="BUCKETINACTIVE" xml:space="preserve">
+    <value>Bucket is inactive.</value>
+  </data>
+  <data name="BUCKETVIEW" xml:space="preserve">
+    <value>Bucket View</value>
+  </data>
+  <data name="CANCELANDRETURNTOPLAYERBUCKETAWARD" xml:space="preserve">
+    <value>Return to Player Bucket Awards</value>
+  </data>
+  <data name="DISCLAIMER" xml:space="preserve">
+    <value>Disclaimer</value>
+  </data>
+  <data name="ENDDATE" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="ERRORADDING" xml:space="preserve">
+    <value>Error adding</value>
+  </data>
+  <data name="EXPIRED" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="FUNCTIONNOTALLOWED" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
+  <data name="INVALIDAWARDSTATUS" xml:space="preserve">
+    <value>Award cannot be voided due to invalid award status.</value>
+  </data>
+  <data name="ISSUEDAMOUNT" xml:space="preserve">
+    <value>Issued Amount</value>
+  </data>
+  <data name="KIOSK" xml:space="preserve">
+    <value>Is Kiosk</value>
+  </data>
+  <data name="MEMO" xml:space="preserve">
+    <value>Memo</value>
+  </data>
+  <data name="NO_BUCKET_AWARDS_AVAILABLE" xml:space="preserve">
+    <value>No Bucket Awards Available</value>
+  </data>
+  <data name="NO_BUCKET_TRANSACTION_AVAILABLE" xml:space="preserve">
+    <value>No Bucket Transaction Available</value>
+  </data>
+  <data name="PLAYERNAME" xml:space="preserve">
+    <value>Player Name</value>
+  </data>
+  <data name="Property" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="REDEEMED" xml:space="preserve">
+    <value>Redeemed</value>
+  </data>
+  <data name="REDEEMEDAMOUNT" xml:space="preserve">
+    <value>Redeemed Amount</value>
+  </data>
+  <data name="REDEEMEDDATE" xml:space="preserve">
+    <value>Redeemed Date</value>
+  </data>
+  <data name="REDEEMEDLOCATION" xml:space="preserve">
+    <value>Redeemed Location</value>
+  </data>
+  <data name="REDEEMEDPROPERTY" xml:space="preserve">
+    <value>Redeemed Property</value>
+  </data>
+  <data name="REMAINING" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="RESTRICTED" xml:space="preserve">
+    <value>Restricted</value>
+  </data>
+  <data name="SHOWAWARDTYPES" xml:space="preserve">
+    <value>Show Bucket Awards</value>
+  </data>
+  <data name="SOURCETRANSACTIONID" xml:space="preserve">
+    <value>Source Transaction Id</value>
+  </data>
+  <data name="STARTDATE" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="STATUS" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="THISAWARDISRESTRICTED" xml:space="preserve">
+    <value>This Bucket Award is restricted.</value>
+  </data>
+  <data name="TOPLAYER" xml:space="preserve">
+    <value>to player</value>
+  </data>
+  <data name="UNIVERSALPLAYERID" xml:space="preserve">
+    <value>Universal ID</value>
+  </data>
+  <data name="USERID" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="VIEWAWARDDETAIL" xml:space="preserve">
+    <value>View Bucket Award Details</value>
+  </data>
+  <data name="VIEWBUCKETAWARDASSIGNEDTOPLAYER" xml:space="preserve">
+    <value>View Bucket Awards Assigned to Player</value>
+  </data>
+  <data name="VIEWBUCKETAWARDNOTASSIGNEDTOPLAYER" xml:space="preserve">
+    <value>View Active Bucket Award Not Assigned to Player</value>
+  </data>
+  <data name="VOIDAWARD" xml:space="preserve">
+    <value>Void Award</value>
+  </data>
+  <data name="VOIDBUCKETAWARD" xml:space="preserve">
+    <value>Void Bucket Award</value>
+  </data>
+  <data name="VOIDED" xml:space="preserve">
+    <value>Voided</value>
+  </data>
+  <data name="VOIDEDDATE" xml:space="preserve">
+    <value>Voided Date</value>
+  </data>
+  <data name="YOUHAVEADDED" xml:space="preserve">
+    <value>You have added</value>
+  </data>
+  <data name="KIOSKAWARDVOIDNOTALLOWED" xml:space="preserve">
+    <value>Kiosk Award cannot be voided</value>
+  </data>
+  <data name="SEARCHAWARDBYNAME" xml:space="preserve">
+    <value>Search by bucket award name</value>
+  </data>
+  <data name="SEARCHBUTTONTEXT" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="EGM" xml:space="preserve">
+    <value>EGM</value>
+  </data>
+  <data name="GAMINGDATE" xml:space="preserve">
+    <value>GamingDate</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="TRANSACTIONDATE" xml:space="preserve">
+    <value>Transaction Date</value>
+  </data>
+  <data name="SERVICE_ERROR_MESSAGE" xml:space="preserve">
+    <value>Transaction is still in progress, Please check logs for more details.</value>
+  </data>
+</root>

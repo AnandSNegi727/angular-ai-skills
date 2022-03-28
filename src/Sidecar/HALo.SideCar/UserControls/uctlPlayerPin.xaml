@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlPlayerPin"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:igEditors="http://infragistics.com/Editors"
+             mc:Ignorable="d" 
+              Height="121.821"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerPin_OnLoaded">
+    <Grid Margin="0,0,0,310">
+        <Border Name="DialogPanel" Height="153" Width="auto" Margin="2,-3,-2,-150" VerticalAlignment="Top" BorderThickness="0,0,0,0" Grid.Row="0" Background="#FFD0D0D0">
+            <StackPanel Width="500" Margin="1,0,-1,0">
+                <StackPanel Height="30">
+                    <Label x:Name="labelHeader" FontWeight="Bold" FontSize="15px" Content="PIN" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Name="stkpnl" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="0 0 0 0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+
+                        <Label Name="EnterPin" Grid.Row="0" Grid.Column="0" Margin="30,5,0,0"  Content="Enter PIN" HorizontalAlignment="Left" VerticalAlignment="Center" Width="214"></Label>
+                        <Label Name="EnterPinAgain" Grid.Row="0" Grid.Column="1" Margin="30,5,0,0"  Content="Enter PIN Again" HorizontalAlignment="Left" VerticalAlignment="Center" Width="214"></Label>
+                        <Label Name="lblPINMatch" Visibility="Collapsed" Grid.Row="0" Grid.Column="2" Content="PINs Do Not Match" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+                        <PasswordBox Name="txtEnterPIN" Grid.Row="1" Grid.Column="0" MaxLength="4"  Height="25" Width="225" Margin="35,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtEnterPIN_LostFocus"></PasswordBox>
+                        <PasswordBox Name="txtEnterPINAgain" Grid.Row="1" Grid.Column="1" MaxLength="4" Height="25" Width="225" Margin="35,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" LostFocus="txtEnterPINAgain_LostFocus"></PasswordBox>
+                        <Button Content="Clear PIN"  Grid.Row="1" Margin="0,5,10,0" Background="Black" Foreground="White"   Grid.Column="2" Height="25" HorizontalAlignment="Right"  Name="btnCancel" VerticalAlignment="Top" Width="105" Click="BtnCancel_OnClick" />
+                        <Label Name="lblPINRequired" Grid.Row="2" Grid.Column="0" Content="Required" Margin="30,5,0,0" FontWeight="Bold" Foreground="#ff0000" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>
+
