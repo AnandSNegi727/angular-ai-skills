@@ -1,16 +1,16 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("OfferUploadUtility.UnitTest")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("ATI.Loyalty.OfferImport.UnitTest")]
+[assembly: AssemblyDescription("ATI.Loyalty.OfferImport.UnitTest")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Microsoft")]
-[assembly: AssemblyProduct("OfferUploadUtility.UnitTest")]
-[assembly: AssemblyCopyright("Copyright © Microsoft 2017")]
+[assembly: AssemblyCompany("Aristocrat Technologies Inc")]
+[assembly: AssemblyProduct("ATI.Loyalty.OfferImport.UnitTest")]
+[assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

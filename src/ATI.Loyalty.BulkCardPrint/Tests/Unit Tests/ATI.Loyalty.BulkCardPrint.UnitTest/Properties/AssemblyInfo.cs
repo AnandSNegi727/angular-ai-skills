@@ -1,16 +1,16 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("BatchEnrollCardPrint.UnitTest")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("ATI.Loyalty.BulkCardPrint.UnitTest")]
+[assembly: AssemblyDescription("ATI.Loyalty.BulkCardPrint.UnitTest")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Microsoft")]
-[assembly: AssemblyProduct("BatchEnrollCardPrint.UnitTest")]
-[assembly: AssemblyCopyright("Copyright © Microsoft 2017")]
+[assembly: AssemblyCompany("Aristocrat Technologies Inc")]
+[assembly: AssemblyProduct("ATI.Loyalty.BulkCardPrint.UnitTest")]
+[assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

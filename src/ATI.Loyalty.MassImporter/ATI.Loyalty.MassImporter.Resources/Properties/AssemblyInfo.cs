@@ -1,16 +1,16 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Resources")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("ATI.Loyalty.MassImporter.Resources")]
+[assembly: AssemblyDescription("ATI.Loyalty.MassImporter.Resources")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Resources")]
-[assembly: AssemblyCopyright("Copyright ©  2020")]
+[assembly: AssemblyCompany("Aristocrat Technologies Inc")]
+[assembly: AssemblyProduct("ATI.Loyalty.MassImporter.Resources")]
+[assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

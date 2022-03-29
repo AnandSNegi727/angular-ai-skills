@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Resources;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -7,12 +7,12 @@ using System.Windows;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("HA.HALo.Lounge.Client")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("ATI.Loyalty.Doorman.Client.Pinnacle")]
+[assembly: AssemblyDescription("ATI.Loyalty.Doorman.Client.Pinnacle")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("House Advantage, LLC")]
-[assembly: AssemblyProduct("HA.HALo.Lounge.Client")]
-[assembly: AssemblyCopyright("House Advantage, LLC")]
+[assembly: AssemblyCompany("Copyright © 2022")]
+[assembly: AssemblyProduct("ATI.Loyalty.Doorman.Client.Pinnacle")]
+[assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -51,5 +51,5 @@ using System.Windows;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("13.0.0.0")]
-[assembly: AssemblyFileVersion("13.0.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
