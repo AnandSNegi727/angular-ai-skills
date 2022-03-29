@@ -16,8 +16,10 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
-    <FileUpgradeFlags></FileUpgradeFlags>
-    <UpgradeBackupLocation></UpgradeBackupLocation>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
     <OldToolsVersion>3.5</OldToolsVersion>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
@@ -726,24 +728,6 @@
     <Compile Include="Utitlity\ValidatePin.cs" />
     <Compile Include="Utitlity\WebAppCompManagerLogger.cs" />
     <Compile Include="ExtendedBucketModels\CompLimitsLookup.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Entity\Entity.csproj">
-      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
-      <Name>Entity</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Flex.DAL\HA.Flex.DAL.csproj">
-      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
-      <Name>HA.Flex.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Flex.Data\HA.Flex.Data.csproj">
-      <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
-      <Name>HA.Flex.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge\HA.Lounge.Data\HA.Lounge.Data.csproj">
-      <Project>{09a0e376-1854-46fc-b04c-0d788f332b0b}</Project>
-      <Name>HA.Lounge.Data</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
