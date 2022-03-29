@@ -13,7 +13,8 @@
     <ProjectTypeGuids>{3D9AD99F-2412-4246-B90B-4EAA41C64699};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <StartArguments>/client:"WcfTestClient.exe"</StartArguments>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
@@ -321,17 +322,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
       <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
       <Name>HALo.SideCar.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
       <Name>HALo.SideCar.Entity</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
-      <Project>{966454B1-66CC-476D-BC07-10162F86F5EA}</Project>
-      <Name>ScreenScraper</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

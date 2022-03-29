@@ -5,13 +5,14 @@
     <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
     <ProductVersion>8.0.30703</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{06901E32-0315-468A-879B-C432C726DD42}</ProjectGuid>
+    <ProjectGuid>{CF7D2B78-1139-47D4-B3E5-A8AE8147D13D}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ATI.Loyalty.Lite.HostConsole</RootNamespace>
     <AssemblyName>ATI.Loyalty.Lite.HostConsole</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -67,11 +68,11 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
       <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
       <Name>HALo.SideCar.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
       <Name>HALo.SideCar.Entity</Name>
     </ProjectReference>

@@ -238,22 +238,6 @@
       <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
       <Name>HA.HALo.Common.Shared</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
-      <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
-      <Name>HA.Gateways.IPlayerInfoGateway</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Mohegan.Common\HA.HALo.Lounge.Common.csproj">
-      <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
-      <Name>HA.HALo.Lounge.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Mohegan.Data\HA.HALo.Lounge.Data.csproj">
-      <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
-      <Name>HA.HALo.Lounge.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Mohegan.Lounge.PlayerInfoGatewayClient\HA.HALo.Lounge.PlayerInfoGatewayClient.csproj">
-      <Project>{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}</Project>
-      <Name>HA.HALo.Lounge.PlayerInfoGatewayClient</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

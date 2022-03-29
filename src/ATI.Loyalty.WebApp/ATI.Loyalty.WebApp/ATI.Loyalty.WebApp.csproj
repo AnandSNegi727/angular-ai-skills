@@ -17,8 +17,10 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
-    <FileUpgradeFlags></FileUpgradeFlags>
-    <UpgradeBackupLocation></UpgradeBackupLocation>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
     <OldToolsVersion>3.5</OldToolsVersion>
     <UseIISExpress>true</UseIISExpress>
     <TargetFrameworkProfile />
@@ -5841,40 +5843,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HA.Flex.DAL\HA.Flex.DAL.csproj">
-      <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
-      <Name>HA.Flex.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Flex.Data\HA.Flex.Data.csproj">
-      <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
-      <Name>HA.Flex.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\BUSINESS\Business.csproj">
-      <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
-      <Name>Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Entity\Entity.csproj">
-      <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
-      <Name>Entity</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge\HA.Lounge.Common\HA.Lounge.Common.csproj">
-      <Project>{C9410C32-0B01-467C-9E0D-BB0A4464B461}</Project>
-      <Name>HA.Lounge.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge\HA.Lounge.DAL\HA.Lounge.DAL.csproj">
-      <Project>{DE0DC461-2E35-40EF-B46D-9DD08ACB13A3}</Project>
-      <Name>HA.Lounge.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge\HA.Lounge.Data\HA.Lounge.Data.csproj">
-      <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>
-      <Name>HA.Lounge.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RichProgressBar\HALoPBServerControl.csproj">
-      <Project>{BCD43F67-F141-4928-BFB0-BE31D302406F}</Project>
-      <Name>HALoPBServerControl</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="AdjustPlayerTier_Popup.aspx" />
     <Content Include="AdministrationEarningRulesProperties.aspx" />
     <Content Include="AdministrationReport.aspx" />
@@ -8398,6 +8366,40 @@
       <SubType>Designer</SubType>
     </Content>
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
+      <Project>{a36ea930-5365-460d-8458-2ab2b361e17c}</Project>
+      <Name>ATI.Loyalty.WebApp.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
+      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.PBServerControl\ATI.Loyalty.WebApp.PBServerControl.csproj">
+      <Project>{bcd43f67-f141-4928-bfb0-be31d302406f}</Project>
+      <Name>ATI.Loyalty.WebApp.PBServerControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
+      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
+      <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HA.Lounge\ATI.Loyalty.WebApp.Doorman.Common\ATI.Loyalty.WebApp.Doorman.Common.csproj">
+      <Project>{c9410c32-0b01-467c-9e0d-bb0a4464b461}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HA.Lounge\ATI.Loyalty.WebApp.Doorman.DAL\ATI.Loyalty.WebApp.Doorman.DAL.csproj">
+      <Project>{de0dc461-2e35-40ef-b46d-9dd08acb13a3}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HA.Lounge\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
+      <Project>{09a0e376-1854-46fc-b04c-0d788f332b0b}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -8426,7 +8428,8 @@
           <IISUrl>http://localhost:5001/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl></CustomServerUrl>
+          <CustomServerUrl>
+          </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>

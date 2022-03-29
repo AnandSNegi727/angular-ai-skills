@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.MassImporter</RootNamespace>
     <AssemblyName>ATI.Loyalty.MassImporter</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -508,10 +509,6 @@
     <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
       <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
       <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Resources\Resources.csproj">
-      <Project>{ba478480-0c6a-42aa-8838-9092053537ba}</Project>
-      <Name>Resources</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

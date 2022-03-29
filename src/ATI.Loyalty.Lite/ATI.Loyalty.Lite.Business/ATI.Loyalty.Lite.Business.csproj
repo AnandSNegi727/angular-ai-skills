@@ -416,16 +416,6 @@
     <None Include="Service References\SpyderService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
-      <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
-      <Name>HALo.SideCar.Entity</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
-      <Project>{966454b1-66cc-476d-bc07-10162f86f5ea}</Project>
-      <Name>ScreenScraper</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>

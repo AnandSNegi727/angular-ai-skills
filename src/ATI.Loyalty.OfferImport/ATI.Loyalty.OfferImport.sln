@@ -1,17 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31410.357
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OfferUploadUtility", "OfferUploadUtility\OfferUploadUtility.csproj", "{739E5A87-1807-43E9-9CEF-F3E6EBBED527}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OfferUploadApplicationMode", "OfferUploadApplicationMode\OfferUploadApplicationMode.csproj", "{46C961A4-BE2A-4223-A9AE-20D5501BBC12}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{336538F8-5271-43AA-A1CE-428FA90C7AD2}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unit Tests", "Unit Tests", "{31B7C424-C7E5-4B4E-AF7D-F74982745472}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OfferUploadUtility.UnitTest", "Tests\Unit Tests\OfferUploadUtility.UnitTest\OfferUploadUtility.UnitTest.csproj", "{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}"
 EndProject
@@ -30,11 +24,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Resources", "Resources", "{78DCD951-ABC3-4C2D-ABFA-207DBA8191B8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Resources", "Resources\Resources.csproj", "{01D5B2CF-D462-4738-894D-DA9255BF112B}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OasisLoyalty.Common.Bus", "..\..\..\Products\Common\OasisLoyalty.Common.MessageBroker\OasisLoyalty.Common.Bus.csproj", "{80F58AE3-673F-4EEF-BCB2-088A6D31A029}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Utility", "..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj", "{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.OfferImport", "ATI.Loyalty.OfferImport\ATI.Loyalty.OfferImport.csproj", "{739E5A87-1807-43E9-9CEF-F3E6EBBED527}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.OfferImport.ApplicationMode", "ATI.Loyalty.OfferImport.ApplicationMode\ATI.Loyalty.OfferImport.ApplicationMode.csproj", "{46C961A4-BE2A-4223-A9AE-20D5501BBC12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.OfferImport.Resources", "ATI.Loyalty.OfferImport.Resources\ATI.Loyalty.OfferImport.Resources.csproj", "{01D5B2CF-D462-4738-894D-DA9255BF112B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.OfferImport.UnitTest", "Tests\Unit Tests\ATI.Loyalty.OfferImport.UnitTest\ATI.Loyalty.OfferImport.UnitTest.csproj", "{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -46,41 +46,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|x86.Build.0 = Debug|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Any CPU.Build.0 = Release|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|x86.ActiveCfg = Release|Any CPU
-		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|x86.Build.0 = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Any CPU.Build.0 = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|x86.ActiveCfg = Release|Any CPU
-		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|x86.Build.0 = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|x86.Build.0 = Debug|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|x86.ActiveCfg = Release|Any CPU
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|x86.Build.0 = Release|Any CPU
 		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -129,18 +94,6 @@ Global
 		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|x86.ActiveCfg = Release|Any CPU
 		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|x86.Build.0 = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|x86.Build.0 = Debug|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|x86.ActiveCfg = Release|Any CPU
-		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|x86.Build.0 = Release|Any CPU
 		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -165,65 +118,70 @@ Global
 		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|x86.ActiveCfg = Release|Any CPU
 		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}.Release|x86.Build.0 = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Debug|x86.Build.0 = Debug|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Any CPU.Build.0 = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|x86.ActiveCfg = Release|Any CPU
+		{739E5A87-1807-43E9-9CEF-F3E6EBBED527}.Release|x86.Build.0 = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Debug|x86.Build.0 = Debug|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|x86.ActiveCfg = Release|Any CPU
+		{46C961A4-BE2A-4223-A9AE-20D5501BBC12}.Release|x86.Build.0 = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Debug|x86.Build.0 = Debug|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|x86.ActiveCfg = Release|Any CPU
+		{01D5B2CF-D462-4738-894D-DA9255BF112B}.Release|x86.Build.0 = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Debug|x86.Build.0 = Debug|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|x86.ActiveCfg = Release|Any CPU
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{31B7C424-C7E5-4B4E-AF7D-F74982745472} = {336538F8-5271-43AA-A1CE-428FA90C7AD2}
-		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13} = {31B7C424-C7E5-4B4E-AF7D-F74982745472}
 		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB} = {61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}
 		{0F9CE842-4734-4096-9258-F049E5FABF80} = {61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}
 		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB} = {61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}
-		{01D5B2CF-D462-4738-894D-DA9255BF112B} = {78DCD951-ABC3-4C2D-ABFA-207DBA8191B8}
 		{80F58AE3-673F-4EEF-BCB2-088A6D31A029} = {61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}
 		{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE} = {61DA3FC1-5194-46D1-8F5D-8AA18120AC6B}
+		{01D5B2CF-D462-4738-894D-DA9255BF112B} = {78DCD951-ABC3-4C2D-ABFA-207DBA8191B8}
+		{6AF6FFD6-323D-4A71-AF5B-D8F9D7694D13} = {31B7C424-C7E5-4B4E-AF7D-F74982745472}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {6239DBB9-F07B-4A8D-A9D9-82ABAF5D881B}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 11
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://uslv-atfsapp-01:8080/tfs/defaultcollection
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = OfferUploadApplicationMode\\OfferUploadApplicationMode.csproj
-		SccProjectName1 = OfferUploadApplicationMode
-		SccLocalPath1 = OfferUploadApplicationMode
-		SccProjectUniqueName2 = OfferUploadUtility\\OfferUploadUtility.csproj
-		SccProjectName2 = OfferUploadUtility
-		SccLocalPath2 = OfferUploadUtility
-		SccProjectUniqueName3 = Tests\\Unit\u0020Tests\\OfferUploadUtility.UnitTest\\OfferUploadUtility.UnitTest.csproj
-		SccProjectTopLevelParentUniqueName3 = OfferUploadUtility.sln
-		SccProjectName3 = Tests/Unit\u0020Tests/OfferUploadUtility.UnitTest
-		SccLocalPath3 = Tests\\Unit\u0020Tests\\OfferUploadUtility.UnitTest
-		SccProjectUniqueName4 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Data\\HA.HALo.Common.Data.csproj
-		SccProjectTopLevelParentUniqueName4 = OfferUploadUtility.sln
-		SccProjectName4 = ../../Core/Common/Source/HA.HALo.Common.Data
-		SccLocalPath4 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Data
-		SccProjectUniqueName5 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Shared\\HA.HALo.Common.Shared.csproj
-		SccProjectTopLevelParentUniqueName5 = OfferUploadUtility.sln
-		SccProjectName5 = ../../Core/Common/Source/HA.HALo.Common.Shared
-		SccLocalPath5 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Shared
-		SccProjectUniqueName6 = ..\\..\\..\\Products\\Common\\OasisLoyalty.Common.Utility\\OasisLoyalty.Common.Utility.csproj
-		SccProjectName6 = ../../../Products/Common/OasisLoyalty.Common.Utility
-		SccLocalPath6 = ..\\..\\..\\Products\\Common\\OasisLoyalty.Common.Utility
-		SccProjectUniqueName7 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Business\\HA.HALo.Common.Business.csproj
-		SccProjectTopLevelParentUniqueName7 = OfferUploadUtility.sln
-		SccProjectName7 = ../../Core/Common/Source/HA.HALo.Common.Business
-		SccLocalPath7 = ..\\..\\Core\\Common\\Source\\HA.HALo.Common.Business
-		SccProjectUniqueName8 = Resources\\Resources.csproj
-		SccProjectTopLevelParentUniqueName8 = OfferUploadUtility.sln
-		SccProjectName8 = Resources
-		SccLocalPath8 = Resources
-		SccProjectUniqueName9 = ..\\..\\..\\Products\\Common\\OasisLoyalty.Common.MessageBroker\\OasisLoyalty.Common.Bus.csproj
-		SccProjectTopLevelParentUniqueName9 = OfferUploadUtility.sln
-		SccProjectName9 = ../../../Products/Common/OasisLoyalty.Common.MessageBroker
-		SccLocalPath9 = ..\\..\\..\\Products\\Common\\OasisLoyalty.Common.MessageBroker
-		SccProjectUniqueName10 = ..\\..\\Core\\Common\\HA.HALo.Common.Utility\\HA.HALo.Common.Utility.csproj
-		SccProjectTopLevelParentUniqueName10 = OfferUploadUtility.sln
-		SccProjectName10 = ../../Core/Common/HA.HALo.Common.Utility
-		SccLocalPath10 = ..\\..\\Core\\Common\\HA.HALo.Common.Utility
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;packages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

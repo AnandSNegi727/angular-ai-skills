@@ -243,17 +243,13 @@
       <Project>{18585570-E938-4350-BE88-A286681D3EE1}</Project>
       <Name>OasisLoyalty.Common.Utility</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Business\OasisLoyalty.UniMergeService.Business.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj">
       <Project>{1369da66-3466-4366-be13-911d21b31718}</Project>
       <Name>OasisLoyalty.UniMergeService.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.DAL\OasisLoyalty.UniMergeService.DAL.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj">
       <Project>{8d4d8cb8-38d0-4cb5-af5c-0f26a269bdb8}</Project>
       <Name>OasisLoyalty.UniMergeService.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
-      <Project>{e843c843-9998-40f6-b61c-6b8784a08c07}</Project>
-      <Name>OasisLoyalty.UniMergeService.Shared</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

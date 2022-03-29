@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.Doorman.ServiceConsoleTester</RootNamespace>
     <AssemblyName>ATI.Loyalty.Doorman.ServiceConsoleTester</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -42,12 +43,6 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Source\HA.Mohegan.Service\HA.HALo.Lounge.Service.csproj">
-      <Project>{651C856C-E872-48D3-B95D-204AB86C7F05}</Project>
-      <Name>HA.HALo.Lounge.Service</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
