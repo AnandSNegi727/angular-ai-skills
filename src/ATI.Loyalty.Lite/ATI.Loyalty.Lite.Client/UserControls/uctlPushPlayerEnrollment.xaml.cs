@@ -7,7 +7,7 @@ using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
 using HALo.SideCar.Client.ViewModel;
-using ATIOutboundAllMessages;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 
 namespace HALo.SideCar.Client.UserControls
 {

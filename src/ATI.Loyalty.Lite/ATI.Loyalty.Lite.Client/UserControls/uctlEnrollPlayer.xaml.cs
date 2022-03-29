@@ -18,7 +18,7 @@ using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Shared.Enum;
-using extensionInvoke = HA.HALo.Common.Shared.Utilities.ExtensionInvoke;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 
 namespace HALo.SideCar.Client.UserControls

@@ -4,7 +4,7 @@
   <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Business" />
   <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/HALo.ScreenScraper" />
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Shared" />
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" />
   <xs:element name="CheckTempAddressFlag">
     <xs:complexType>
       <xs:sequence>
@@ -3477,7 +3477,7 @@
   <xs:element name="GetBucketTypeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q167="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Shared" minOccurs="0" name="GetBucketTypeResult" nillable="true" type="q167:UC_X_BucketType" />
+        <xs:element xmlns:q167="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" minOccurs="0" name="GetBucketTypeResult" nillable="true" type="q167:UC_X_BucketType" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

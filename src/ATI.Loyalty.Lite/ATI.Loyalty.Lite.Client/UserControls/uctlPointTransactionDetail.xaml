@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:cnvrtr="clr-namespace:HALo.SideCar.Client.Converter"
-             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:commonConverters="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              mc:Ignorable="d" Width="800" Background="GhostWhite" Margin="0, 0 ,0, 90" Height="380">
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Unloaded">

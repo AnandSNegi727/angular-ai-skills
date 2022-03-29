@@ -16,18 +16,17 @@ using System.Threading;
 using System.Transactions;
 using System.Xml;
 using System.Xml.Serialization;
-using ATI.Loyalty.Common.Data.TVPs;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Enrollment;
-using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Enrollment;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.PlayerPin;
 using HALo.ScreenScraper;
 using HALo.SideCar.Business.Interface;
 using HALo.SideCar.Business.SideCarTableAdapters;
@@ -7666,7 +7665,7 @@ namespace HALo.SideCar.Business
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
                     var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
-                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(HA.HALo.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                     dataPointStatusTvp.AddRange(itemsToPass);
                     dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
                 }
@@ -7945,7 +7944,7 @@ namespace HALo.SideCar.Business
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
                     var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
-                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(HA.HALo.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                     dataPointStatusTvp.AddRange(itemsToPass);
                     dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
                 }
@@ -8503,7 +8502,7 @@ namespace HALo.SideCar.Business
             DataSet dsResult = new DataSet();
             Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
-            dtCreateddate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, lnPropId);
+            dtCreateddate = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, lnPropId);
             dbCommand = db.GetStoredProcCommand("usp_UC_PL_CompDetail_Insert");
             try
             {
@@ -9130,7 +9129,7 @@ namespace HALo.SideCar.Business
             long mresult = 0;
             Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
-            var currDefaultPropertyTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, RedeemPropertyID);
+            var currDefaultPropertyTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, RedeemPropertyID);
             dbCommand = db.GetStoredProcCommand(PROC_OFFER_REDEEM);
             try
             {
@@ -9430,7 +9429,7 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, "@CompAmount", DbType.Decimal, CompAmount);
                 db.AddInParameter(dbCommand, "@CompGross", DbType.Decimal, CompGross);
                 db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
-                db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, PropertyID));
+                db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, PropertyID));
                 db.AddInParameter(dbCommand, "@CompStatus", DbType.String, CompStatus);
                 db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, GAMINGDATE_PARAM, DbType.DateTime, DateTime.Now);
@@ -9528,7 +9527,7 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, Comp_Detail_ID, DbType.Int64, CompDetailID);
                 db.AddInParameter(dbCommand, COMP_STATUS, DbType.String, CompStatus);
                 db.AddInParameter(dbCommand, UPDATED_BY, DbType.String, UpdatedBy);
-                db.AddInParameter(dbCommand, UPDATED_DATE, DbType.DateTime, HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, PropertyId));
+                db.AddInParameter(dbCommand, UPDATED_DATE, DbType.DateTime, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, PropertyId));
 
                 long transactionId = 0;
                 transactionId = Convert.ToInt64(db.ExecuteScalar(dbCommand));
@@ -10326,7 +10325,7 @@ namespace HALo.SideCar.Business
         /// </returns>
         public static string GetHALoConnectionString()
         {
-            return HA.Common.Authentication.Cryptography.EncryptString(System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString);
+            return ATI.Loyalty.Common.Authentication.Cryptography.EncryptString(System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString);
         }
         /// <summary>
         /// Reads the player tier information.
@@ -12709,7 +12708,7 @@ namespace HALo.SideCar.Business
                         playerInfo.UniversalPlayerId = playerInfo.UniversalPlayerId.PadLeft(9, '0');
                     }
                     string key = getEncryptionKey();
-                    string HexValue = HA.HALo.Common.Shared.Utilities.EncryptionUtil.Encrypt(objEnrollmentSpyder.UniversalPlayerID, key);
+                    string HexValue = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.Encrypt(objEnrollmentSpyder.UniversalPlayerID, key);
                     UpdatePlayerHex(objEnrollmentSpyder.PlayerId, HexValue);
 
                     //Update 
@@ -17727,8 +17726,8 @@ namespace HALo.SideCar.Business
                     {
                         Ati.Buckets.Models.BO.BalanceExpiration balanceExpiration = new Ati.Buckets.Models.BO.BalanceExpiration()
                         {
-                            PlayerId = HA.Common.Authentication.DataParser.GetSafeLong(dataReader, "PlayerID", 0),
-                            DisplayName = HA.Common.Authentication.DataParser.GetSafeString(dataReader, "BucketViewDisplayName", string.Empty)
+                            PlayerId = ATI.Loyalty.Common.Authentication.DataParser.GetSafeLong(dataReader, "PlayerID", 0),
+                            DisplayName = ATI.Loyalty.Common.Authentication.DataParser.GetSafeString(dataReader, "BucketViewDisplayName", string.Empty)
                         };
                         lstBucketExceptions.Add(balanceExpiration);
                     }
@@ -17847,9 +17846,9 @@ namespace HALo.SideCar.Business
             return isPlayerPinValid;
         }
 
-        public List<ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
+        public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
-            List<ExclusionPlan> lstExclusionPlan = new List<ExclusionPlan>();
+            List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
             long configurableExclusionId = exclusionId.HasValue ? exclusionId.Value : 0;
             Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_StatusCode_Get");
@@ -17869,7 +17868,7 @@ namespace HALo.SideCar.Business
                     {
                         foreach (DataRow row in dsExclusionPlans.Tables[0].Rows)
                         {
-                            lstExclusionPlan.Add(new ExclusionPlan()
+                            lstExclusionPlan.Add(new Entity.ExclusionPlan()
                             {
                                 ExclusionPlanId = DBUtil.Parse<long>(row["StatusCodeId"], 0),
                                 Property = DBUtil.Parse<string>(row["Property"], string.Empty),
@@ -17882,7 +17881,7 @@ namespace HALo.SideCar.Business
                             });
                         }
 
-                        ExclusionPlan plan = lstExclusionPlan.FirstOrDefault(x => x.ExclusionPlanId == configurableExclusionId);
+                        Entity.ExclusionPlan plan = lstExclusionPlan.FirstOrDefault(x => x.ExclusionPlanId == configurableExclusionId);
 
                         if (dsExclusionPlans != null && dsExclusionPlans.Tables != null && dsExclusionPlans.Tables.Count > 1 && plan != null)
                         {
@@ -17912,7 +17911,7 @@ namespace HALo.SideCar.Business
             return lstExclusionPlan;
         }
 
-        public long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
+        public long AssignExclusionToPatron(Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
         {
             string output = string.Empty;
             Database db = DatabaseFactory.CreateDatabase();
@@ -17958,9 +17957,9 @@ namespace HALo.SideCar.Business
             return string.IsNullOrEmpty(output) ? -1 : Convert.ToInt64(output);
         }
 
-        public List<ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
+        public List<Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
         {
-            List<ExclusionPlan> lstExclusionPlan = new List<ExclusionPlan>();
+            List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
             Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, patronId);
@@ -17975,7 +17974,7 @@ namespace HALo.SideCar.Business
                     {
                         foreach (DataRow row in dsExclusionPlans.Tables[0].Rows)
                         {
-                            lstExclusionPlan.Add(new ExclusionPlan()
+                            lstExclusionPlan.Add(new Entity.ExclusionPlan()
                             {
                                 ExclusionPlanId = DBUtil.Parse<long>(row["StatusCodeId"], 0),
                                 Property = DBUtil.Parse<string>(row["PropertyName"], string.Empty),

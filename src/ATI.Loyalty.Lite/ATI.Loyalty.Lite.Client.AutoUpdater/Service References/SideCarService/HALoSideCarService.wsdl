@@ -9,7 +9,7 @@
       <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
       <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Business" />
       <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/HALo.ScreenScraper" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Shared" />
+      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IHALoSideCarService_CheckTempAddressFlag_InputMessage">

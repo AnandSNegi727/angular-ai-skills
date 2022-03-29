@@ -17,7 +17,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-
+using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
 
 namespace HALo.SideCar.Client.UserControls
 {

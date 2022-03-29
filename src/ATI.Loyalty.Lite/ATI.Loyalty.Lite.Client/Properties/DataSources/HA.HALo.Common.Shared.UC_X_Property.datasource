@@ -6,5 +6,5 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="UC_X_Property" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-   <TypeInfo>HA.HALo.Common.Shared.UC_X_Property, HA.HALo.Common.Shared, Version=12.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
+   <TypeInfo>ATI.Loyalty.Common.Shared.UC_X_Property, ATI.Loyalty.Common.Shared, Version=12.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
 </GenericObjectDataSource>

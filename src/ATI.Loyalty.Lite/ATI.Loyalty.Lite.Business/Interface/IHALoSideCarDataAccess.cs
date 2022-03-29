@@ -205,9 +205,9 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="playerPIN"></param>
         /// <returns></returns>
         bool ProcessPINRepeatValidate(long playerID, string playerPIN);
-        List<ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
-        long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
-        List<ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
+        List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
+        long AssignExclusionToPatron(Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
+        List<Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
         /// <summary>
         /// Get player's last activity.
         /// </summary>     

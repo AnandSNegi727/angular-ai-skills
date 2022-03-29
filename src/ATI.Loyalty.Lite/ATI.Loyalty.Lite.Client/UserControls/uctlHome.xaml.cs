@@ -2272,7 +2272,7 @@ namespace HALo.SideCar.Client.UserControls
                     return;
                 }
 
-                string decryptedURL = HA.Common.Authentication.Cryptography.DecryptString(kioskUrl.EncryptedUrl);
+                string decryptedURL = ATI.Loyalty.Common.Authentication.Cryptography.DecryptString(kioskUrl.EncryptedUrl);
                 if (string.IsNullOrEmpty(decryptedURL))
                 {
                     MessageBox.Show("Could not decrypt Kiosk Manager URL!", OASISLOYALTYLITE);

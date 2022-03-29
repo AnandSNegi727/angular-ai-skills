@@ -7,7 +7,7 @@
              xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-             xmlns:co="clr-namespace:HA.HALo.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:co="clr-namespace:ATI.Loyalty.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
              mc:Ignorable="d" 
              Height="600" Width="600" d:DesignHeight="350">
     <UserControl.DataContext>

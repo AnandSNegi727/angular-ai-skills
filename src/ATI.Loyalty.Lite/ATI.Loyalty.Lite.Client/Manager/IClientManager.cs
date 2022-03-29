@@ -5,9 +5,8 @@ using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Transactions;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using HALo.SideCar.Entity;
 
 namespace HALo.SideCar.Client.Manager
 {

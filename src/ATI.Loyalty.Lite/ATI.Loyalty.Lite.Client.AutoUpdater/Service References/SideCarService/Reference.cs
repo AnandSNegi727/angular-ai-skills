@@ -21915,7 +21915,7 @@ namespace HALo.SideCar.Client.AutoUpdater.SideCarService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UC_X_BucketType", Namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Shared")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UC_X_BucketType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared")]
     [System.SerializableAttribute()]
     public partial class UC_X_BucketType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         

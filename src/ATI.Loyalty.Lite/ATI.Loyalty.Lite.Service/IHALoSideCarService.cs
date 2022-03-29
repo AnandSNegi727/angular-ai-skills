@@ -1,25 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Data;
-using System.ServiceModel;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.PlayerPin;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
-using ATI.Loyalty.Common.Shared.Entity;
-using HALo.ScreenScraper;
-using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Entity.Enum;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
-using Oasis.LoyaltyLite.Entity;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using static HALo.SideCar.Business.HALoSideCarDataAccess;
-using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
-using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 
 /*
 namespace HALo.SideCar.Service

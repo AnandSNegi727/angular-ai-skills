@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
              xmlns:cnvrtr="clr-namespace:HALo.SideCar.Client.Converter"
-             xmlns:commonConverters="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             xmlns:commonConverters="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              mc:Ignorable="d" Width="700" Background="GhostWhite" Margin="0, 90 ,0, 90" Height="300">
     <UserControl.Resources>

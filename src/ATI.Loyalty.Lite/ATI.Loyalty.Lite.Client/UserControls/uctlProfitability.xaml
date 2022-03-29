@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
         xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
-        xmlns:cnvtr="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+        xmlns:cnvtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
         xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
         xmlns:igDP="http://infragistics.com/DataPresenter"
         mc:Ignorable="d" Width="750" Background="Transparent" Height="1000" Margin="0, 20 ,0, 90">

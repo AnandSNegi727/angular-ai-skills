@@ -151,7 +151,7 @@ namespace HALo.SideCar.Client.UserControls
             DataSet dsTransaction = null;      
             ClientManager _clientManager = new ClientManager();
             objPin.PropertyID = ClientManager.PropertyID;
-            objPin.Pin = HA.Halo.PlayerPin.EncryptionUtil.Encrypt(VerifyPinTextBox.Password.ToString(), ClientManager.EncryptionKey);
+            objPin.Pin = ATI.Loyalty.PlayerPin.EncryptionUtil.Encrypt(VerifyPinTextBox.Password.ToString(), ClientManager.EncryptionKey);
             objPin.TransStation = string.Empty;
             objPin.TransEmployee = ClientManager.LogedInUser;
             objPin.ModifiedBy = ClientManager.LogedInUser;

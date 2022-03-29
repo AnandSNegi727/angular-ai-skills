@@ -6,17 +6,16 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Runtime.Serialization;
 using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Business;
 using HALo.SideCar.Business.Interface;
@@ -24,10 +23,10 @@ using HALo.SideCar.Entity;
 using HALo.SideCar.Service;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using ATI.Loyalty.Common.Shared.Enum;
-using Oasis.LoyaltyLite.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ExclusionPlan = HALo.SideCar.Entity.ExclusionPlan;
 using RestrictionNamespace = ATI.Loyalty.Common.Shared.Entity;
+
 namespace HALo.Test.SideCar.Service
 {
     /// <summary> 
@@ -1254,7 +1253,7 @@ namespace HALo.Test.SideCar.Service
             string universalPlayerid = "AS000000001";
             Restrictions restriction = Restrictions.AddOrResetPin;
             bool hasDapOverridePermission = true;
-            RestrictionNamespace.PlayerRestriction expectedRestriction = new RestrictionNamespace.PlayerRestriction() { IsRestricted = true, Restriction = Restrictions.AddOrResetPin, ExclusionPlan = new Oasis.Loyalty.Common.Shared.Entity.ExclusionPlan() { ExclusionPlanName = "Test Plan" } };
+            RestrictionNamespace.PlayerRestriction expectedRestriction = new RestrictionNamespace.PlayerRestriction() { IsRestricted = true, Restriction = Restrictions.AddOrResetPin, ExclusionPlan = new ATI.Loyalty.Common.Shared.Entity.ExclusionPlan() { ExclusionPlanName = "Test Plan" } };
             _exclusionManager.Setup(x => x.GetPlayerRestriction(propertyId, universalPlayerid, restriction, It.IsAny<DateTime?>(), hasDapOverridePermission)).Returns(expectedRestriction);
 
             // Act
@@ -1277,7 +1276,7 @@ namespace HALo.Test.SideCar.Service
             string universalPlayerid = "AS000000001";
             Restrictions restriction = Restrictions.AddOrResetPin;
             bool hasDapOverridePermission = true;
-            RestrictionNamespace.PlayerRestriction expectedRestriction = new RestrictionNamespace.PlayerRestriction() { IsRestricted = true, Restriction = Restrictions.AddOrResetPin, ExclusionPlan = new Oasis.Loyalty.Common.Shared.Entity.ExclusionPlan() { ExclusionPlanName = "Test Plan" } };
+            RestrictionNamespace.PlayerRestriction expectedRestriction = new RestrictionNamespace.PlayerRestriction() { IsRestricted = true, Restriction = Restrictions.AddOrResetPin, ExclusionPlan = new ATI.Loyalty.Common.Shared.Entity.ExclusionPlan() { ExclusionPlanName = "Test Plan" } };
             _exclusionManager.Setup(x => x.GetPlayerRestriction(propertyId, universalPlayerid, restriction, It.IsAny<DateTime?>(), hasDapOverridePermission)).Throws(new InvalidOperationException());
 
             // Act
