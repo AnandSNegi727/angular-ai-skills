@@ -132,7 +132,7 @@ namespace OfferUploadUtility.Controls
             {
                 string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
 
-                var domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
                 var domainList = domainFactory.Get();
                 List<Domain> domains = new List<Domain>();

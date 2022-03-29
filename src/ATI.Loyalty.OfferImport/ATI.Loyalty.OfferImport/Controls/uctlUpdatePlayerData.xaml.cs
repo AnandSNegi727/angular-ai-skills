@@ -18,10 +18,6 @@ namespace OfferUploadUtility.Controls
     public partial class UctlUpdatePlayerData : UserControl
     {
         /// <summary>
-        /// The progress thread
-        /// </summary>
-        Thread progressThread;
-        /// <summary>
         /// Initializes a new instance of the <see cref="UctlUpdatePlayerData"/> class.
         /// </summary>
         public UctlUpdatePlayerData()

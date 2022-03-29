@@ -7,6 +7,7 @@ using System;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Logging;
 using System.Globalization;
+using ATI.Loyalty.Common.Data.Helper;
 
 namespace OfferUploadUtility.Controls
 {
@@ -139,7 +140,7 @@ namespace OfferUploadUtility.Controls
             {								
                 string objConfig = BulkUpdateDal.GetReportServerName("ReportServer");
 				//BulkUploadUtlity.Redirect(this, Constants.UcViewError);
-				string timeZone = HA.HALo.Common.Shared.TimeZoneHelper.GetTimeZoneAbbreviationByPropertyId(App.UserDefaultPropId);
+				string timeZone = TimeZoneHelper.GetTimeZoneAbbreviationByPropertyId(App.UserDefaultPropId);
 				var cul= CultureInfo.CurrentCulture.Name;
 				System.Diagnostics.Process.Start(objConfig + "/Pages/ReportViewer.aspx?%2fOfferReports%2fOfferUploadErrorReport&TransactionFrom=" + App.BatchStartDate + "&TransactionTo=" + App.BatchEndDate+  "&BatchID=" + App.RunId + "&TZ=" + timeZone + "&CUL=" + cul + "&rs:Command=Render");
             }
