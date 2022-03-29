@@ -44,9 +44,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Source\HA.Mohegan.Service\HA.HALo.Lounge.Service.csproj">
+    <ProjectReference Include="..\Source\ATI.Loyalty.Doorman.Service\ATI.Loyalty.Doorman.Service.csproj">
       <Project>{651C856C-E872-48D3-B95D-204AB86C7F05}</Project>
-      <Name>HA.HALo.Lounge.Service</Name>
+      <Name>ATI.Loyalty.Doorman.Service</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

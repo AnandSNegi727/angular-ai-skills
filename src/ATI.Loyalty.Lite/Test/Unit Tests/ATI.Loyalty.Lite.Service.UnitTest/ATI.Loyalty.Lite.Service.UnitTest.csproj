@@ -339,7 +339,7 @@
     </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Client\ATI.Loyalty.Lite.Client.csproj">
       <Project>{9900C52B-C08D-49D2-AEDD-A4FE90040712}</Project>
-      <Name>HALo.SideCar.Client</Name>
+      <Name>ATI.Loyalty.Lite.Client</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

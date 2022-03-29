@@ -139,9 +139,9 @@
     <Compile Include="View Models\UnMergeDetailVMTest.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
+    <ProjectReference Include="..\..\..\..\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.Shared\ATI.Loyalty.UniMergeService.Shared.csproj">
       <Project>{E843C843-9998-40F6-B61C-6B8784A08C07}</Project>
-      <Name>OasisLoyalty.UniMergeService.Shared</Name>
+      <Name>ATI.Loyalty.UniMergeService.Shared</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
       <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>

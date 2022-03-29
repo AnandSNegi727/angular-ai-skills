@@ -4,8 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>
-    </ProductVersion>
+    <ProductVersion></ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{31700135-678D-40ED-AD96-3EEC18A8232B}</ProjectGuid>
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
@@ -20,8 +19,7 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
+    <FileUpgradeFlags></FileUpgradeFlags>
     <OldToolsVersion>4.0</OldToolsVersion>
     <UpgradeBackupLocation />
     <IISExpressSSLPort />
@@ -3133,31 +3131,31 @@
   <ItemGroup>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
       <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
-      <Name>Business</Name>
+      <Name>ATI.Loyalty.WebApp.Business</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
-      <Name>Entity</Name>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
       <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
-      <Name>HA.Flex.DAL</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
-      <Name>HA.Flex.Data</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Common\ATI.Loyalty.WebApp.Doorman.Common.csproj">
       <Project>{C9410C32-0B01-467C-9E0D-BB0A4464B461}</Project>
-      <Name>HA.Lounge.Common</Name>
+      <Name>ATI.Loyalty.WebApp.Doorman.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.DAL\ATI.Loyalty.WebApp.Doorman.DAL.csproj">
       <Project>{DE0DC461-2E35-40EF-B46D-9DD08ACB13A3}</Project>
-      <Name>HA.Lounge.DAL</Name>
+      <Name>ATI.Loyalty.WebApp.Doorman.DAL</Name>
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
       <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>
-      <Name>HA.Lounge.Data</Name>
+      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -3188,12 +3186,10 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>1725</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>
-          </IISUrl>
+          <IISUrl></IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
+          <CustomServerUrl></CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>

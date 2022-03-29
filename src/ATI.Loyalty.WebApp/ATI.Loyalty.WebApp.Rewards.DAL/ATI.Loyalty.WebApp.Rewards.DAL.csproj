@@ -332,9 +332,17 @@
     <Compile Include="ValidateExpression.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HA.Flex.Data\HA.Flex.Data.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
-      <Name>HA.Flex.Data</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman\ATI.Loyalty.WebApp.Doorman.Common\ATI.Loyalty.WebApp.Doorman.Common.csproj">
+      <Project>{C9410C32-0B01-467C-9E0D-BB0A4464B461}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
+      <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

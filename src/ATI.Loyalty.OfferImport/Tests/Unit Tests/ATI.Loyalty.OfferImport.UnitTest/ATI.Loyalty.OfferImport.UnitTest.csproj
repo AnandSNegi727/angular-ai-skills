@@ -70,7 +70,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\ATI.Loyalty.OfferImport\ATI.Loyalty.OfferImport.csproj">
       <Project>{739E5A87-1807-43E9-9CEF-F3E6EBBED527}</Project>
-      <Name>OfferUploadUtility</Name>
+      <Name>ATI.Loyalty.OfferImport</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

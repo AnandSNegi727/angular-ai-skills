@@ -276,15 +276,15 @@
   <ItemGroup>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
       <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
-      <Name>HA.Flex.DAL</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Common\ATI.Loyalty.WebApp.Doorman.Common.csproj">
       <Project>{c9410c32-0b01-467c-9e0d-bb0a4464b461}</Project>
       <Name>HA.Lounge.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge.Data\HA.Lounge.Data.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
       <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>
-      <Name>HA.Lounge.Data</Name>
+      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -42,9 +42,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ReservationConsole\ReservationConsole.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.ReservationConsole\ATI.Loyalty.Doorman.ReservationConsole.csproj">
       <Project>{4ADB25D7-07E1-4C0A-BB0F-13E9A10B4749}</Project>
-      <Name>ReservationConsole</Name>
+      <Name>ATI.Loyalty.Doorman.ReservationConsole</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

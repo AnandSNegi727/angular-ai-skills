@@ -205,9 +205,9 @@
       <Project>{DF53DB58-4C75-4A80-9567-0C1B4E36D9DE}</Project>
       <Name>HA.HALo.Common.Utility</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HA.Mohegan.Common\HA.HALo.Lounge.Common.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
-      <Name>HA.HALo.Lounge.Common</Name>
+      <Name>ATI.Loyalty.Doorman.Common</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

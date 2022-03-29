@@ -11,8 +11,7 @@
     <RootNamespace>ATI.Loyalty.Lite.Client</RootNamespace>
     <AssemblyName>ATI.Loyalty.Lite.Client</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -1561,19 +1560,19 @@
   <ItemGroup>
     <ProjectReference Include="..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
       <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
-      <Name>HALo.SideCar.Business</Name>
+      <Name>ATI.Loyalty.Lite.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
-      <Name>HALo.SideCar.Entity</Name>
+      <Name>ATI.Loyalty.Lite.Entity</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Halo.SideCar.Service\HALo.SideCar.Service.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.Service\ATI.Loyalty.Lite.Service.csproj">
       <Project>{53C26C9E-2C01-4FEB-B0C0-D4E870AC49E0}</Project>
-      <Name>HALo.SideCar.Service</Name>
+      <Name>ATI.Loyalty.Lite.Service</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.ScreenScraper\ATI.Loyalty.Lite.ScreenScraper.csproj">
       <Project>{966454B1-66CC-476D-BC07-10162F86F5EA}</Project>
-      <Name>ScreenScraper</Name>
+      <Name>ATI.Loyalty.Lite.ScreenScraper</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

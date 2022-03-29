@@ -137,13 +137,13 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HA.Mohegan.Common\HA.Mohegan.Common.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
       <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
-      <Name>HA.Mohegan.Common</Name>
+      <Name>ATI.Loyalty.Doorman.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\HA.Mohegan.Data\HA.Mohegan.Data.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj">
       <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
-      <Name>HA.Mohegan.Data</Name>
+      <Name>ATI.Loyalty.Doorman.Data</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

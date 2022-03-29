@@ -91,13 +91,13 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BUSINESS\Business.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
       <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
-      <Name>Business</Name>
+      <Name>ATI.Loyalty.WebApp.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Entity\Entity.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
-      <Name>Entity</Name>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
