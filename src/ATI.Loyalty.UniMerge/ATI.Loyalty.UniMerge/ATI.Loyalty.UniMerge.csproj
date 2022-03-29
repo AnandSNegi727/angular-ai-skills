@@ -554,9 +554,9 @@
       <Project>{18585570-e938-4350-be88-a286681d3ee1}</Project>
       <Name>OasisLoyalty.Common.Utility</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
+    <ProjectReference Include="..\..\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.Shared\ATI.Loyalty.UniMergeService.Shared.csproj">
       <Project>{e843c843-9998-40f6-b61c-6b8784a08c07}</Project>
-      <Name>OasisLoyalty.UniMergeService.Shared</Name>
+      <Name>ATI.Loyalty.UniMergeService.Shared</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
       <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>

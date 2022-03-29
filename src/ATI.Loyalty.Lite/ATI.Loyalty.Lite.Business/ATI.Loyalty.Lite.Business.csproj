@@ -420,9 +420,9 @@
       <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
       <Name>ATI.Loyalty.Lite.Entity</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.ScreenScraper\ATI.Loyalty.Lite.ScreenScraper.csproj">
       <Project>{966454b1-66cc-476d-bc07-10162f86f5ea}</Project>
-      <Name>ScreenScraper</Name>
+      <Name>ATI.Loyalty.Lite.ScreenScraper</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

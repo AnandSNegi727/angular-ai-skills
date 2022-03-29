@@ -400,23 +400,23 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
       <Project>{a36ea930-5365-460d-8458-2ab2b361e17c}</Project>
-      <Name>Business</Name>
+      <Name>ATI.Loyalty.WebApp.Business</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
-      <Name>Entity</Name>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
       <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
-      <Name>HA.Flex.DAL</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
-      <Name>HA.Flex.Data</Name>
+      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp\ATI.Loyalty.WebApp.csproj">
       <Project>{857694fb-51a1-457d-91b4-70e0166711b1}</Project>
-      <Name>WebApp</Name>
+      <Name>ATI.Loyalty.WebApp</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

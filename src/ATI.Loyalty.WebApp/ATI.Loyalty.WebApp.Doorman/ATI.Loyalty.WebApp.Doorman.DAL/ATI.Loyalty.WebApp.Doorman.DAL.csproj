@@ -280,7 +280,7 @@
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Common\ATI.Loyalty.WebApp.Doorman.Common.csproj">
       <Project>{c9410c32-0b01-467c-9e0d-bb0a4464b461}</Project>
-      <Name>HA.Lounge.Common</Name>
+      <Name>ATI.Loyalty.WebApp.Doorman.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
       <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>

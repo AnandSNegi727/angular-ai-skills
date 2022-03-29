@@ -78,7 +78,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594be5-453b-4a59-974a-694022ae7a24}</Project>
-      <Name>HALo.SideCar.Entity</Name>
+      <Name>ATI.Loyalty.Lite.Entity</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

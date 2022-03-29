@@ -153,9 +153,9 @@
       <Project>{18585570-e938-4350-be88-a286681d3ee1}</Project>
       <Name>OasisLoyalty.Common.Utility</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Shared\ATI.Loyalty.UniMergeService.Shared.csproj">
       <Project>{e843c843-9998-40f6-b61c-6b8784a08c07}</Project>
-      <Name>OasisLoyalty.UniMergeService.Shared</Name>
+      <Name>ATI.Loyalty.UniMergeService.Shared</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

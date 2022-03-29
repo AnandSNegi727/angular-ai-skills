@@ -16,10 +16,8 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
+    <FileUpgradeFlags></FileUpgradeFlags>
+    <UpgradeBackupLocation></UpgradeBackupLocation>
     <OldToolsVersion>3.5</OldToolsVersion>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
@@ -885,4 +883,22 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
+      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
+      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
+      <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
+      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Doorman\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
+      <Project>{09a0e376-1854-46fc-b04c-0d788f332b0b}</Project>
+      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

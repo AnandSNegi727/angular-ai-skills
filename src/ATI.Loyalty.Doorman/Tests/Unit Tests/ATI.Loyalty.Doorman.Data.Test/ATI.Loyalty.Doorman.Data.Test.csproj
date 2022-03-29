@@ -102,9 +102,9 @@
       <Project>{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}</Project>
       <Name>ATI.Loyalty.Doorman.PlayerInfoGatewayClient</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Functional Tests\PlayerInfoServiceConsole\PlayerInfoServiceConsole.csproj">
+    <ProjectReference Include="..\..\Functional Tests\ATI.Loyalty.Doorman.PlayerInfoServiceConsole\ATI.Loyalty.Doorman.PlayerInfoServiceConsole.csproj">
       <Project>{8691463f-919c-4744-be07-872491001f8b}</Project>
-      <Name>PlayerInfoServiceConsole</Name>
+      <Name>ATI.Loyalty.Doorman.PlayerInfoServiceConsole</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

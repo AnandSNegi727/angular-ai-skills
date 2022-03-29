@@ -233,13 +233,13 @@
       <Project>{80F58AE3-673F-4EEF-BCB2-088A6D31A029}</Project>
       <Name>OasisLoyalty.Common.Bus</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.DAL\OasisLoyalty.UniMergeService.DAL.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj">
       <Project>{8d4d8cb8-38d0-4cb5-af5c-0f26a269bdb8}</Project>
-      <Name>OasisLoyalty.UniMergeService.DAL</Name>
+      <Name>ATI.Loyalty.UniMergeService.DAL</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Shared\ATI.Loyalty.UniMergeService.Shared.csproj">
       <Project>{e843c843-9998-40f6-b61c-6b8784a08c07}</Project>
-      <Name>OasisLoyalty.UniMergeService.Shared</Name>
+      <Name>ATI.Loyalty.UniMergeService.Shared</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
