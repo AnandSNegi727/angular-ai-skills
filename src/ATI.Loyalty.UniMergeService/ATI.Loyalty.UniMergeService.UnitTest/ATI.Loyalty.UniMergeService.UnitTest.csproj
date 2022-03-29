@@ -117,19 +117,19 @@
       <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
       <Name>HA.HALo.Common.Shared</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Business\OasisLoyalty.UniMergeService.Business.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj">
       <Project>{1369DA66-3466-4366-BE13-911D21B31718}</Project>
       <Name>OasisLoyalty.UniMergeService.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.DAL\OasisLoyalty.UniMergeService.DAL.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.DAL\ATI.Loyalty.UniMergeService.DAL.csproj">
       <Project>{8d4d8cb8-38d0-4cb5-af5c-0f26a269bdb8}</Project>
       <Name>OasisLoyalty.UniMergeService.DAL</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.ServiceHost\OasisLoyalty.UniMergeService.ServiceHost.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.ServiceHost\ATI.Loyalty.UniMergeService.ServiceHost.csproj">
       <Project>{98E32F8E-F9FA-4F48-9F05-99D0C12DE427}</Project>
       <Name>OasisLoyalty.UniMergeService.ServiceHost</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Shared\OasisLoyalty.UniMergeService.Shared.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Shared\ATI.Loyalty.UniMergeService.Shared.csproj">
       <Project>{E843C843-9998-40F6-B61C-6B8784A08C07}</Project>
       <Name>OasisLoyalty.UniMergeService.Shared</Name>
     </ProjectReference>

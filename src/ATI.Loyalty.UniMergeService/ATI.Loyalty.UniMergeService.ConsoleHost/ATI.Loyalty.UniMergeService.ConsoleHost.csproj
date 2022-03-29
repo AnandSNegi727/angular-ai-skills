@@ -200,7 +200,7 @@
       <Project>{80F58AE3-673F-4EEF-BCB2-088A6D31A029}</Project>
       <Name>OasisLoyalty.Common.Bus</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OasisLoyalty.UniMergeService.Business\OasisLoyalty.UniMergeService.Business.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.UniMergeService.Business\ATI.Loyalty.UniMergeService.Business.csproj">
       <Project>{1369da66-3466-4366-be13-911d21b31718}</Project>
       <Name>OasisLoyalty.UniMergeService.Business</Name>
     </ProjectReference>
