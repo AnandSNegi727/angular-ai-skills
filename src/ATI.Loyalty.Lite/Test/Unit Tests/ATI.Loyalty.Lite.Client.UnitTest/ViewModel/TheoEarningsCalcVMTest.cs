@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.ViewModel;
+using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;

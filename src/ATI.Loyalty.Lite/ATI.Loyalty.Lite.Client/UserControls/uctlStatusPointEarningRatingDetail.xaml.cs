@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using HALo.SideCar.Entity;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
-using HA.HALo.Common.Shared.BusinessObjects.Univ;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared.Helpers;
 
 namespace HALo.SideCar.Client.UserControls
 {

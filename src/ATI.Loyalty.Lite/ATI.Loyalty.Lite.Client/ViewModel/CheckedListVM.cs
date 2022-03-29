@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Utilities;
+using HALo.SideCar.Client.Utilities;
 using System;
 
 namespace HALo.SideCar.Client.ViewModel

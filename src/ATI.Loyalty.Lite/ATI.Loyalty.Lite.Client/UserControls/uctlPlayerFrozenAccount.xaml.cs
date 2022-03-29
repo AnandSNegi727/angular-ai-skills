@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using HALo.SideCar.Client.Manager;
@@ -6,12 +6,12 @@ using HALo.SideCar.Client.Utilities;
 using System.Data;
 using HALo.SideCar.Entity;
 using System.Collections.Generic;
-using HA.HALo.Common.Shared.BusinessObjects;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared.Entity;
 using System.Linq;
-using HA.HALo.Common.Shared.WPFCommonSupport.Models;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using System.ComponentModel;
 
 namespace HALo.SideCar.Client.UserControls

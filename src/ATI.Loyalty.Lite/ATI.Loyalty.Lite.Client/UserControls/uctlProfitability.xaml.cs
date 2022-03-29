@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Entities;
+using HALo.SideCar.Client.Entities;
 using System;
 using System.Collections.Generic;
 using System.Data;

@@ -1,4 +1,4 @@
-﻿using System.ServiceModel;
+using System.ServiceModel;
 using HALo.SideCar.Entity.ServiceInterface;
 
 namespace HALo.SideCar.Client.Connection

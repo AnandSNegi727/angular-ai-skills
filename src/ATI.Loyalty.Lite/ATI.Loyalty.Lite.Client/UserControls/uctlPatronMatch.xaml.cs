@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.Manager;

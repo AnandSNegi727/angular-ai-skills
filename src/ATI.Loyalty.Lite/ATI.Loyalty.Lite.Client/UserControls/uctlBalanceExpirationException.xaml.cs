@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Enums;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;

@@ -1,6 +1,6 @@
-﻿using Ati.Buckets.Models.BO.Point;
+using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;

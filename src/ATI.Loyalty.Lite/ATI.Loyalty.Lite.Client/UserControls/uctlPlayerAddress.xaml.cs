@@ -1,10 +1,10 @@
-﻿using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Data;

@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.AutoUpdater.ViewModels;
+using HALo.SideCar.Client.AutoUpdater.ViewModels;
 using HALo.SideCar.Client.AutoUpdater.Views;
 using System;
 using System.Collections.Generic;

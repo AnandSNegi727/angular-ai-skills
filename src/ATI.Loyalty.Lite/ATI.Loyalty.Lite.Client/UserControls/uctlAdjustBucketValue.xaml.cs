@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -10,12 +10,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages.Request.Transactions;
-using HA.HALo.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 

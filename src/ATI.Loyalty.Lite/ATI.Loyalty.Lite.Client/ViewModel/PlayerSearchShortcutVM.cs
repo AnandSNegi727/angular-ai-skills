@@ -1,5 +1,5 @@
-﻿using HA.HALo.Common.Business.System.Configuration.Global;
-using HA.HALo.Common.Business.System.Configuration.Laws;
+using ATI.Loyalty.Common.Business.System.Configuration.Global;
+using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
 using HALo.SideCar.Client.CardService;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;

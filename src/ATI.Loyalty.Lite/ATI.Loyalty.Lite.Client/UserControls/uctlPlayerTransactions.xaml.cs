@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -10,17 +10,17 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.SearchOptions;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BucketApiEnums;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.ViewModel;
-using Oasis.Loyalty.Common.Shared.Enum;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared.Enum;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
 namespace HALo.SideCar.Client.UserControls
 {

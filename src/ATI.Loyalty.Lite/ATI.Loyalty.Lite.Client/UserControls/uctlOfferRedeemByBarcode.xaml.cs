@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -6,7 +6,7 @@ using System.Windows.Media;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HALo.SideCar.Client.UserControls
 {

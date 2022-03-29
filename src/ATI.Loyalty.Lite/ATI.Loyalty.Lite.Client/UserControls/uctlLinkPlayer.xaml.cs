@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -11,7 +11,7 @@ using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using HALo.SideCar.Entity.Enum;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 using dataAccess = HALo.SideCar.Business.HALoSideCarDataAccess;
 
 namespace HALo.SideCar.Client.UserControls

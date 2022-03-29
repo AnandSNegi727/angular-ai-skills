@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Windows.Input;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;
 using Prism.Commands;

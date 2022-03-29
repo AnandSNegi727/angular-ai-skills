@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
 

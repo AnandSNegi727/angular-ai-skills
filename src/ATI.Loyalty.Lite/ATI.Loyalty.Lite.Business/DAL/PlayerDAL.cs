@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HALo.SideCar.Business.DAL.Interfaces;
 using HALo.SideCar.Entity;
 using System;

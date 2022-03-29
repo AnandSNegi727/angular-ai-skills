@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System;

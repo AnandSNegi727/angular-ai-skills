@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.WPFCommonSupport.Converters;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.ViewModel;
 using Infragistics.Controls.Grids;

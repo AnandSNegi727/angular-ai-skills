@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HALo.SideCar.Business;
 using HALo.SideCar.Entity;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 
 namespace SideCarHostConsole
 {

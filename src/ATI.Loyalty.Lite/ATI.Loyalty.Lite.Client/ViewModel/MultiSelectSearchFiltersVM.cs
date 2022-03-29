@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Enums;
-using HA.HALo.Common.Shared.WPFCommonSupport.ViewModels;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using HALo.SideCar.Entity.Enums;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HALo.SideCar.Client.ViewModel
 {

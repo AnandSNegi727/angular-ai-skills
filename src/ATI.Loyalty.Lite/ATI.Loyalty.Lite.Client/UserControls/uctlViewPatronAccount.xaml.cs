@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 

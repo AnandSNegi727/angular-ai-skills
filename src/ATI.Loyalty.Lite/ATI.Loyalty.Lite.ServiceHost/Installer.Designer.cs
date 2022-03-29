@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.ServiceHost
+namespace HALo.SideCar.ServiceHost
 {
     partial class Installer
     {

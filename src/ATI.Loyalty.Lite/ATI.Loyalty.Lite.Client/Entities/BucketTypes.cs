@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.Client.Entities
+namespace HALo.SideCar.Client.Entities
 {
     public static class BucketTypes
     {

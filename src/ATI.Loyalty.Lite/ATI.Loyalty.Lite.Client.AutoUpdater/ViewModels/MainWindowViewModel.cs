@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.AutoUpdater.BaseClasses;
+using HALo.SideCar.Client.AutoUpdater.BaseClasses;
 using HALo.SideCar.Client.AutoUpdater.Properties;
 using HALo.SideCar.Client.AutoUpdater.Services;
 using HALo.SideCar.Client.AutoUpdater.SideCarService;

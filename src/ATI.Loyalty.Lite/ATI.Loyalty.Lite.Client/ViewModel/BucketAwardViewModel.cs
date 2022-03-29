@@ -1,8 +1,8 @@
-﻿using Ati.Buckets.Models.BO.BucketView;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared.BucketApiEnums;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.WPFCommonSupport.ViewModels;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System.Collections.Generic;

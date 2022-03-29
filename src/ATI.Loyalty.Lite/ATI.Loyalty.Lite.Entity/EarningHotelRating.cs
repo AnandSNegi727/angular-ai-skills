@@ -1,5 +1,5 @@
-﻿using System;
-using HA.HALo.Common.Shared.BusinessObjects.Univ;
+using System;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 
 namespace HALo.SideCar.Entity
 {

@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using HALo.SideCar.Client.Utilities;
 using System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HALo.SideCar.Client.UserControls
 {

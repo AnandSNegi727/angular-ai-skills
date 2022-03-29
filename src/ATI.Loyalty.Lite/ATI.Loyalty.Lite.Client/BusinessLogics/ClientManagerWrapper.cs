@@ -1,9 +1,9 @@
-﻿using HALo.SideCar.Client.Interfaces;
+using HALo.SideCar.Client.Interfaces;
 using System;
 using System.Collections.Generic;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 
 namespace HALo.SideCar.Client.BusinessLogics
 {

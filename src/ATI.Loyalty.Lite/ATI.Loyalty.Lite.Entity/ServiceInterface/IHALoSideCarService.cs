@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,20 +13,20 @@ using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.BO.Transactions;
 using Ati.Buckets.Models.SearchOptions;
-using ATI.Oasis.Loyalty.Common.Shared.BusinessObjects.Exclusion;
-using HA.Common.Authentication;
-using HA.Halo.PlayerPin;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Entity.Enum;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BoTransaction = Ati.Buckets.Models.BO.Transactions;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
-using SharedEntity = HA.HALo.Common.Shared.Entity;
+using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
 
 namespace HALo.SideCar.Entity.ServiceInterface

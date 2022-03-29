@@ -1,9 +1,9 @@
-﻿using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +12,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using static HALo.SideCar.Client.Resources.Resource;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HALo.SideCar.Client.UserControls
 {

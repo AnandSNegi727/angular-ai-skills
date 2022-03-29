@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.Entity
+namespace HALo.SideCar.Entity
 {
     public class PageInfo
     {

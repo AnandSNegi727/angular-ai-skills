@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO;
 
 namespace HALo.SideCar.Client.Entities
 {

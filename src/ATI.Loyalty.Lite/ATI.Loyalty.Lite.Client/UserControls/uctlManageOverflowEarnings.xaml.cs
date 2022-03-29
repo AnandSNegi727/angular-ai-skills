@@ -1,8 +1,8 @@
-﻿using Ati.Buckets.Models.BO.Earnings;
+using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.Enums;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Constants.Global;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Global;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Client.Entities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
@@ -14,7 +14,7 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace HALo.SideCar.Client.UserControls
 {

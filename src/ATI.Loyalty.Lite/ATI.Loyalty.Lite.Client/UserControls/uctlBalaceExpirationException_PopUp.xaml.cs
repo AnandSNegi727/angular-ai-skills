@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Enums;
 using ATI.OasisLoyalty.BatchingService.ContractsSvc;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;

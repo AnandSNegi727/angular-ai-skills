@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.ClientSetUpHelper
+namespace HALo.SideCar.ClientSetUpHelper
 {
     partial class InstallerHelper
     {

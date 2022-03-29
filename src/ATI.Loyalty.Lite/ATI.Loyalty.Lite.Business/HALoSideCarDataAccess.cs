@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Configuration;
@@ -16,18 +16,18 @@ using System.Threading;
 using System.Transactions;
 using System.Xml;
 using System.Xml.Serialization;
-using ATI.OasisLoyalty.Common.Data.TVPs;
-using HA.Common.Authentication;
-using HA.Common.Enrollment;
-using HA.Halo.PlayerPin;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Data.TVPs;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Enrollment;
+using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.ScreenScraper;
 using HALo.SideCar.Business.Interface;
 using HALo.SideCar.Business.SideCarTableAdapters;
@@ -37,8 +37,8 @@ using HALo.SideCar.Entity.Enum;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using Microsoft.SqlServer.Server;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using SharedEntity = HA.HALo.Common.Shared.Entity;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace HALo.SideCar.Business
 {

@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Entity;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using SharedEntity = HA.HALo.Common.Shared.Entity;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace HALo.SideCar.Business.Interface
 {

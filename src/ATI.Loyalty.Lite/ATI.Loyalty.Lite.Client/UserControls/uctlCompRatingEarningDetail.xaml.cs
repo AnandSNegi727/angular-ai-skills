@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,9 +15,9 @@ using HALo.SideCar.Entity;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Utilities;
-using HA.HALo.Common.Shared.BusinessObjects.Univ;
-using HA.HALo.Common.Shared.Helpers;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
+using ATI.Loyalty.Common.Shared.Helpers;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace HALo.SideCar.Client.UserControls
 {

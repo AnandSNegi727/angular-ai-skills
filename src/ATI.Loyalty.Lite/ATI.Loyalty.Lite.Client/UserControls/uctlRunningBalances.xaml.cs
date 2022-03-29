@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,9 +15,9 @@ using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
 using HALo.SideCar.Entity.Enums;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using System.Collections.Concurrent;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace HALo.SideCar.Client.UserControls
 {

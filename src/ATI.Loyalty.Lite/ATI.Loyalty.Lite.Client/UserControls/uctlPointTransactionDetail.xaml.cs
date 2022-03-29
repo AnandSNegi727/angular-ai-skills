@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Interfaces;
+using HALo.SideCar.Client.Interfaces;
 using System.Windows.Controls;
 
 namespace HALo.SideCar.Client.UserControls

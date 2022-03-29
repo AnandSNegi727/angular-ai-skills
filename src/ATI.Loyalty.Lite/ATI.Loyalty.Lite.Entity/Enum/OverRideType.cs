@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.Entity.Enum
+namespace HALo.SideCar.Entity.Enum
 {
    /// <summary>
         /// Enum OverRideType

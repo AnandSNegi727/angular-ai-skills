@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using HA.HALo.Common.Shared.BusinessObjects.Univ;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 
 namespace HALo.SideCar.Entity
 {

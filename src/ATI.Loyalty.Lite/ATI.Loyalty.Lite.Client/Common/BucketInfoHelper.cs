@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using HALo.SideCar.Business.Enums;
 using System;

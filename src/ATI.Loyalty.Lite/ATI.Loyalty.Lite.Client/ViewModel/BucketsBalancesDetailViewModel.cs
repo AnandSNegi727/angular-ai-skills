@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Interfaces;
 using Prism.Commands;
 using Prism.Mvvm;

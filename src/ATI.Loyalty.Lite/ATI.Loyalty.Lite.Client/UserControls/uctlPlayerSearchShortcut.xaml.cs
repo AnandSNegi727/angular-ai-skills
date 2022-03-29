@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Shared.Helpers;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;

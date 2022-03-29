@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -11,15 +11,15 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System.Data.SqlTypes;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 using extensionInvoke = HA.HALo.Common.Shared.Utilities.ExtensionInvoke;
-using HA.HALo.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 
 namespace HALo.SideCar.Client.UserControls
 {

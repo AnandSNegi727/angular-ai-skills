@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

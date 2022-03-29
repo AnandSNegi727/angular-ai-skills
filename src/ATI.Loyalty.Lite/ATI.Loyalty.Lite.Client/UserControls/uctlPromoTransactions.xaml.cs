@@ -1,9 +1,9 @@
-﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.SearchOptions;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Entities;
 using HALo.SideCar.Client.Interfaces;
@@ -15,7 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using static System.String;
 using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
 

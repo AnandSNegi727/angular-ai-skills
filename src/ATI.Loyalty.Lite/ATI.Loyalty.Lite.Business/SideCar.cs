@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.Business
+namespace HALo.SideCar.Business
 {
 
 

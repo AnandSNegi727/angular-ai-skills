@@ -1,4 +1,4 @@
-﻿using HA.Common.CardReader;
+using ATI.Loyalty.Common.CardReader;
 using HALo.SideCar.Client.Manager;
 using System;
 using System.Collections.Generic;

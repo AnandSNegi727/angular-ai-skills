@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Transactions;
-using HA.HALo.Common.Shared.BusinessObjects;
-using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Entity;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HALo.SideCar.Client.Manager
 {

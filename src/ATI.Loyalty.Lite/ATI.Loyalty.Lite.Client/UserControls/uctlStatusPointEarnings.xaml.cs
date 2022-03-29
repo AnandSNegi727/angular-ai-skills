@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
@@ -7,9 +7,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared;
-using SharedEntity = HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.SearchOptions;
 using HALo.SideCar.Client.Common;

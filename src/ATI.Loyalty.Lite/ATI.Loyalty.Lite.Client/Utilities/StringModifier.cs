@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Client.Manager;
 namespace HALo.SideCar.Client.Utilities
 {
     public class StringModifier

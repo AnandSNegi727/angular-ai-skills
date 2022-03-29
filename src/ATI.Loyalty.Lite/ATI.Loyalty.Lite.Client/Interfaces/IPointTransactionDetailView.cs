@@ -1,4 +1,4 @@
-﻿namespace HALo.SideCar.Client.Interfaces
+namespace HALo.SideCar.Client.Interfaces
 {
     /// <summary>
     /// IPointTransactionDetailView Interface
