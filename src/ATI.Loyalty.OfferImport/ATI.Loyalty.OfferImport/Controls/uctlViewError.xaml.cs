@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using OfferUploadUtility.DAL;
 using System.Windows.Controls;
 using System.Windows;
@@ -6,7 +6,7 @@ using OfferUploadUtility.Common;
 using System;
 using OfferUploadUtility.Logging;
 using System.Collections.Generic;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Resources;
 
 namespace OfferUploadUtility.Controls

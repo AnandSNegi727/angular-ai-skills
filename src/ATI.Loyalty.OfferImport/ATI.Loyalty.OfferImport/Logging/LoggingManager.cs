@@ -1,6 +1,6 @@
 using System;
 using System.Diagnostics;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 namespace OfferUploadUtility.Logging
 {
     public class LoggingManager

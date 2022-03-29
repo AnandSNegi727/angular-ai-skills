@@ -1,4 +1,4 @@
-﻿using OfferUploadUtility.Common;
+using OfferUploadUtility.Common;
 using OfferUploadUtility.Logging;
 using System.Windows;
 using System.Windows.Controls;

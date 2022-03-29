@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.Common;
 using System.Net;
-using HA.Common.Authentication.Factory;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using OfferUploadUtility.Common;
 

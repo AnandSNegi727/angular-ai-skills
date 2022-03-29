@@ -1,11 +1,11 @@
-﻿using OfferUploadUtility.Common;
+using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Entities;
 using System;
 using System.Data;
 using OfferUploadUtility.Logging;
 using System.Collections.Generic;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Resources;
 
 namespace OfferUploadUtility.Uploader

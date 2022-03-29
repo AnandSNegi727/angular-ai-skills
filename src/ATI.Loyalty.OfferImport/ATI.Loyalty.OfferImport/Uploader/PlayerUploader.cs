@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Entities;

@@ -1,4 +1,4 @@
-﻿namespace OfferUploadUtility
+namespace OfferUploadUtility
 {
     partial class OfferUploadUtilityInstaller
     {

@@ -1,4 +1,4 @@
-﻿
+
 namespace OfferUploadUtility.DAL
 {
     public static class ErrorLoggerDal

@@ -1,4 +1,4 @@
-﻿namespace OfferUploadUtility.Entities
+namespace OfferUploadUtility.Entities
 {
     public class UpdateType
     {

@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
 using System.Windows;

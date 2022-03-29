@@ -1,4 +1,4 @@
-﻿using OfferUploadUtility.Entities;
+using OfferUploadUtility.Entities;
 using System;
 using System.Collections.Generic;
 

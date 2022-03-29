@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Threading;
 using Microsoft.Win32;
 using OfferUploadUtility.DAL;

@@ -1,4 +1,4 @@
-﻿namespace OfferUploadUtility.Interfaces
+namespace OfferUploadUtility.Interfaces
 {
     public interface IRollBack
     {

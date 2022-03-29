@@ -1,4 +1,4 @@
-﻿namespace OfferBulkUploadApplicationMode
+namespace OfferBulkUploadApplicationMode
 {
     partial class frmApplicationMode
     {

@@ -1,4 +1,4 @@
-﻿namespace OfferUploadUtility.Common
+namespace OfferUploadUtility.Common
 {
     public static class Constants
     {

@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Entities;

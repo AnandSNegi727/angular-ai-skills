@@ -1,6 +1,6 @@
-﻿using HA.Common.Authentication;
-using HA.Common.Utilities;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using OfferUploadUtility.Common;

@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:localControls="clr-namespace:OfferUploadUtility.Controls" 
-             xmlns:lang="clr-namespace:Resources;assembly=Resources"
+             xmlns:lang="clr-namespace:Resources;assembly=ATI.Loyalty.OfferImport.Resources"
              mc:Ignorable="d" Width="400" Name="HomeControl"
              d:DesignWidth="400">
     <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2" Name="BdrHomePage">
