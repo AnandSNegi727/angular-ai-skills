@@ -76,7 +76,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+    <ProjectReference Include="..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594be5-453b-4a59-974a-694022ae7a24}</Project>
       <Name>HALo.SideCar.Entity</Name>
     </ProjectReference>

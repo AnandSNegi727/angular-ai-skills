@@ -297,15 +297,15 @@
     <Compile Include="ViewModel\PlayerTierHistoryDetailVMTest.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
       <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
       <Name>HALo.SideCar.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
       <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
       <Name>HALo.SideCar.Entity</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\HALo.SideCar\HALo.SideCar.Client.csproj">
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Client\ATI.Loyalty.Lite.Client.csproj">
       <Project>{9900C52B-C08D-49D2-AEDD-A4FE90040712}</Project>
       <Name>HALo.SideCar.Client</Name>
     </ProjectReference>
