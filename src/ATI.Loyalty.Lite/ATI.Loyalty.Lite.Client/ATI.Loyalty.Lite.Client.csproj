@@ -1757,6 +1757,6 @@
       <FilesToZip Include="$(TargetDir)\*.exe" />
       <FilesToZip Include="$(TargetDir)\*Client.exe.config" />
     </ItemGroup>
-    <MSBuild.ExtensionPack.Compression.DNZip RemoveRoot="$(TargetDir)" TaskAction="Create" CompressFiles="@(FilesToZip)" ZipFileName="$(TargetDir)\HaloSideCarUpdate.zip" />
+    <MSBuild.ExtensionPack.Compression.DNZip RemoveRoot="$(TargetDir)" TaskAction="Create" CompressFiles="@(FilesToZip)" ZipFileName="$(TargetDir)\ATI.Loyalty.Lite.Update.zip" />
   </Target>
 </Project>
