@@ -877,24 +877,6 @@
   <ItemGroup>
     <Folder Include="Endpoints\" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
-      <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
-      <Name>ATI.Loyalty.WebApp.Entity</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
-      <Project>{ec895cd9-2efd-49a2-9a3a-33da57870d8a}</Project>
-      <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
-      <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
-      <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HA.Lounge\ATI.Loyalty.WebApp.Doorman.Data\ATI.Loyalty.WebApp.Doorman.Data.csproj">
-      <Project>{09a0e376-1854-46fc-b04c-0d788f332b0b}</Project>
-      <Name>ATI.Loyalty.WebApp.Doorman.Data</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
