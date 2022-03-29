@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.MassImporter</RootNamespace>
     <AssemblyName>ATI.Loyalty.MassImporter</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -277,28 +278,28 @@
     <Compile Include="Entities\PlayerTier.cs" />
     <Compile Include="Entities\SampleFileNames.cs" />
     <Compile Include="Entities\UpdateTypes.cs" />
-    <Compile Include="HALoProcessor\AwardTypeProcessor.cs" />
-    <Compile Include="HALoProcessor\BaseHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\BucketAdjustmentProcessor.cs" />
-    <Compile Include="HALoProcessor\BucketAwardExclusionProcessor.cs" />
-    <Compile Include="HALoProcessor\CardTierHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\CompHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\GiftsProcessor.cs" />
-    <Compile Include="HALoProcessor\OfferExclusionProcessor.cs" />
-    <Compile Include="HALoProcessor\OfferMasterDisclaimerProcessor.cs" />
-    <Compile Include="HALoProcessor\PickXEntryHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\PlayerAwardProcessor.cs" />
-    <Compile Include="HALoProcessor\PlayerCompsHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\PointHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\EmailHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\NCOAHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\OfferMasterProcessor.cs" />
-    <Compile Include="HALoProcessor\OfferProcessor.cs" />
-    <Compile Include="HALoProcessor\OptinProcessor.cs" />
-    <Compile Include="HALoProcessor\PhoneHALoProcessor.cs" />
-    <Compile Include="HALoProcessor\POSTerminalGroupsProcessor.cs" />
-    <Compile Include="HALoProcessor\RemarksMemosProcessor.cs" />
-    <Compile Include="HALoProcessor\TierPointHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\AwardTypeProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\BaseHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\BucketAdjustmentProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\BucketAwardExclusionProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\CardTierHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\CompHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\GiftsProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\OfferExclusionProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\OfferMasterDisclaimerProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\PickXEntryHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\PlayerAwardProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\PlayerCompsHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\PointHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\EmailHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\NCOAHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\OfferMasterProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\OfferProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\OptinProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\PhoneHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\POSTerminalGroupsProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\RemarksMemosProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\TierPointHALoProcessor.cs" />
     <Compile Include="Helper\TimeZoneHelper.cs" />
     <Compile Include="Interfaces\IRollBack.cs" />
     <Compile Include="Interfaces\IHALoProcessor.cs" />
