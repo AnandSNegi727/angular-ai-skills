@@ -5,14 +5,13 @@
     <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
     <ProductVersion>8.0.30703</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{4EA1CF32-3699-4148-9829-6DA54FCF44F9}</ProjectGuid>
+    <ProjectGuid>{9900C52B-C08D-49D2-AEDD-A4FE90040712}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ATI.Loyalty.Lite.Client</RootNamespace>
     <AssemblyName>ATI.Loyalty.Lite.Client</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -1559,9 +1558,21 @@
     <Resource Include="Images\cross.png" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
+    <ProjectReference Include="..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
       <Project>{3A163623-0F43-478B-A4D9-F37C7F3BC491}</Project>
       <Name>HALo.SideCar.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
+      <Project>{24594BE5-453B-4A59-974A-694022AE7A24}</Project>
+      <Name>HALo.SideCar.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Halo.SideCar.Service\HALo.SideCar.Service.csproj">
+      <Project>{53C26C9E-2C01-4FEB-B0C0-D4E870AC49E0}</Project>
+      <Name>HALo.SideCar.Service</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ScreenScrapingDLL\ScreenScraper.csproj">
+      <Project>{966454B1-66CC-476D-BC07-10162F86F5EA}</Project>
+      <Name>ScreenScraper</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

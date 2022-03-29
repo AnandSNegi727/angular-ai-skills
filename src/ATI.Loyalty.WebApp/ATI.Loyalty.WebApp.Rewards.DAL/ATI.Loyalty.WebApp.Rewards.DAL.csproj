@@ -336,6 +336,14 @@
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
       <Name>HA.Flex.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HA.Lounge\HA.Lounge.Common\HA.Lounge.Common.csproj">
+      <Project>{C9410C32-0B01-467C-9E0D-BB0A4464B461}</Project>
+      <Name>HA.Lounge.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HA.Lounge\HA.Lounge.Data\HA.Lounge.Data.csproj">
+      <Project>{09A0E376-1854-46FC-B04C-0D788F332B0B}</Project>
+      <Name>HA.Lounge.Data</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

@@ -325,15 +325,15 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Business\ATI.Loyalty.Lite.Business.csproj">
+    <ProjectReference Include="..\..\..\Halo.SideCar.Business\HALo.SideCar.Business.csproj">
       <Project>{3a163623-0f43-478b-a4d9-f37c7f3bc491}</Project>
       <Name>HALo.SideCar.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Entity\ATI.Loyalty.Lite.Entity.csproj">
+    <ProjectReference Include="..\..\..\HALo.SideCar.Entity\HALo.SideCar.Entity.csproj">
       <Project>{24594be5-453b-4a59-974a-694022ae7a24}</Project>
       <Name>HALo.SideCar.Entity</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Service\ATI.Loyalty.Lite.Service.csproj">
+    <ProjectReference Include="..\..\..\Halo.SideCar.Service\HALo.SideCar.Service.csproj">
       <Project>{53c26c9e-2c01-4feb-b0c0-d4e870ac49e0}</Project>
       <Name>HALo.SideCar.Service</Name>
     </ProjectReference>

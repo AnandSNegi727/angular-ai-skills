@@ -11,8 +11,7 @@
     <RootNamespace>ATI.Loyalty.Doorman.SecurityTestConsole</RootNamespace>
     <AssemblyName>ATI.Loyalty.Doorman.SecurityTestConsole</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -62,19 +61,19 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj">
+    <ProjectReference Include="..\..\..\Source\HA.HALo.Lounge.Business\HA.HALo.Lounge.Business.csproj">
       <Project>{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}</Project>
       <Name>HA.HALo.Lounge.Business</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
+    <ProjectReference Include="..\..\..\Source\HA.Mohegan.Common\HA.HALo.Lounge.Common.csproj">
       <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
       <Name>HA.HALo.Lounge.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj">
+    <ProjectReference Include="..\..\..\Source\HA.Mohegan.Data\HA.HALo.Lounge.Data.csproj">
       <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
       <Name>HA.HALo.Lounge.Data</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\Source\ATI.Loyalty.Doorman.Service\ATI.Loyalty.Doorman.Service.csproj">
+    <ProjectReference Include="..\..\..\Source\HA.Mohegan.Service\HA.HALo.Lounge.Service.csproj">
       <Project>{651C856C-E872-48D3-B95D-204AB86C7F05}</Project>
       <Name>HA.HALo.Lounge.Service</Name>
     </ProjectReference>
