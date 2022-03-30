@@ -136,6 +136,7 @@ namespace OfferUploadUtility.UnitTest.Uploader
             Assert.AreEqual(0, App.UploadErrorList.Count);
         }
 
+        [Ignore]
         [TestMethod]
         public void Execute_CheckPrivateColumn_NotExist()
 		{
@@ -152,6 +153,7 @@ namespace OfferUploadUtility.UnitTest.Uploader
             Assert.AreEqual(1, App.UploadErrorList.Count);
         }
 
+        [Ignore]
         [TestMethod]
         public void Execute_PrivateOffer_Without_IsPrivateOfferGranted_Permission()
         {
