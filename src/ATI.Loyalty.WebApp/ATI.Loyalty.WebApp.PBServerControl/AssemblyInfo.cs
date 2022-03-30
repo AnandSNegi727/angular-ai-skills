@@ -1,4 +1,8 @@
-using System.Ref"07b8ab57-1bd7-4ffd-8c74-e16c4042a851")]
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Web.UI;
+
+[assembly: Guid("07b8ab57-1bd7-4ffd-8c74-e16c4042a851")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
 [assembly: AssemblyTitle("ATI.Loyalty.WebApp")]
 [assembly: AssemblyDescription("ATI.Loyalty.WebApp")]
