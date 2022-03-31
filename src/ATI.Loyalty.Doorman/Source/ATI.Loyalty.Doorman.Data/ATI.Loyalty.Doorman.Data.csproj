@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ATI.Loyalty.Doorman.Data</RootNamespace>
+    <AssemblyName>ATI.Loyalty.Doorman.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="HA.Common">
+      <HintPath>..\..\..\Common\Internal\HA.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="HA.Common.Authentication">
+      <HintPath>..\..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="SubSonic.Core, Version=3.0.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Common\External\SubSonic\SubSonic.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Config.cs" />
+    <Compile Include="DBClass\Classes.cs" />
+    <Compile Include="DBClass\Context.cs" />
+    <Compile Include="DBClass\LoungeDB.cs" />
+    <Compile Include="DBClass\StoredProcedures.cs" />
+    <Compile Include="DBClass\Structs.cs" />
+    <Compile Include="Logger.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DBClass\Classes.tt" />
+    <None Include="DBClass\Context.tt" />
+    <None Include="DBClass\Settings.ttinclude" />
+    <None Include="DBClass\SQLServer.ttinclude" />
+    <None Include="DBClass\StoredProcedures.tt" />
+    <None Include="DBClass\Structs.tt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
+      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
+      <Name>HA.HALo.Common.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
+      <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
+      <Name>HA.HALo.Common.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
+      <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
+      <Name>HA.Gateways.IPlayerInfoGateway</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj">
+      <Project>{0C5736D6-563E-4032-9465-E887764DDA85}</Project>
+      <Name>ATI.Loyalty.Doorman.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.PlayerInfoGatewayClient\ATI.Loyalty.Doorman.PlayerInfoGatewayClient.csproj">
+      <Project>{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}</Project>
+      <Name>ATI.Loyalty.Doorman.PlayerInfoGatewayClient</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Library\SubSonic.Core.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DataAccess\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

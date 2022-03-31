@@ -1,0 +1,348 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using ATI.Loyalty.Common.Shared.Utilities;
+using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Client.Utilities;
+using HALo.SideCar.Client.ViewModel;
+using HALo.SideCar.Entity;
+using Infragistics.Controls.Grids;
+using ATI.Loyalty.Common.Shared;
+using static HALo.SideCar.Client.Resources.Resource;
+
+namespace HALo.SideCar.Client.UserControls
+{
+    /// <summary>
+    /// Interaction logic for uctlPlayerAddActiveOffer.xaml
+    /// </summary>
+    public partial class uctAllOffers : UserControl
+    {
+        ClientManager clientmanger = new ClientManager();
+        decimal? offerAmount = 0;
+        List<Offer> playerAssignedOffers = null;
+        public uctAllOffers()
+        {
+            InitializeComponent();
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ManageDisplayAddActiveOfferButton();
+                DialogTitleLabel.Text = string.Format("{0}                     {1}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.UniversalId);
+                BindUnAssignedOffers();
+                ClientManager.logEvent(LogLevel.INFO, "uctAllOffers.xaml loaded.");
+                //Try changing the button themes
+                AuthorizationBox.YesButton.Style = null;
+                AuthorizationBox.CancelButton.Style = null;
+
+                AuthorizationBox.YesButton.Foreground = Brushes.White;
+                AuthorizationBox.YesButton.Width = 50;
+                AuthorizationBox.YesButton.Background = Brushes.Black;
+                AuthorizationBox.CancelButton.Foreground = Brushes.White;
+                AuthorizationBox.CancelButton.Width = 50;
+                AuthorizationBox.CancelButton.Background = Brushes.Black;
+                ConfirmBox.YesButton.Style = null;
+                ConfirmBox.CancelButton.Style = null;
+                ConfirmBox.YesButton.Foreground = Brushes.White;
+                ConfirmBox.YesButton.Width = 50;
+                ConfirmBox.YesButton.Background = Brushes.Black;
+                ConfirmBox.CancelButton.Foreground = Brushes.White;
+                ConfirmBox.CancelButton.Width = 50;
+                ConfirmBox.CancelButton.Background = Brushes.Black;
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctAllOffers UserControl_Loaded -->" + ex.Message);
+            }
+        }
+
+        private void ManageDisplayAddActiveOfferButton()
+        {
+            lbAddPlayerToOffer.Visibility = Visibility.Visible;
+            var addOfferToPlayerPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
+            if (addOfferToPlayerPermission == null) { lbAddPlayerToOffer.Visibility = Visibility.Collapsed; }
+        }
+
+        private void BindUnAssignedOffers()
+        {
+            playerAssignedOffers = clientmanger.GetAllActiveOffersNotAssociatedToPlayer(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID);
+            if (playerAssignedOffers.IsNullOrEmpty())
+            {
+                lbViewOfferDetails.IsEnabled = false;
+                lbAddPlayerToOffer.IsEnabled = false;
+                allOffersXamGrid.ItemsSource = playerAssignedOffers;
+                App.getMessage("NoActOffr");//This message has to be changed
+                ClientManager.Message = string.Format(ClientManager.Message, App.DisplayComp.BucketName);
+                NoOffers.Content = ClientManager.Message;
+            }
+            else
+            {
+                allOffersXamGrid.ItemsSource = playerAssignedOffers;
+                allOffersXamGrid.Visibility = Visibility.Visible;
+                NoOffers.Content = "";
+            }
+        }
+
+        private void UserControl_Unloaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ClientManager.logEvent(LogLevel.INFO, "uctAllOffers.xaml unloaded.");
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctAllOffers UserControl_Unloaded -->" + ex.Message);
+            }
+        }
+
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                UIHelper.RemoveComponent(this.Parent);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlChoiceCompEarnings CloseButton_Click -->" + ex.Message);
+            }
+        }
+
+        private void ConfirmBox_UserConfirmed()
+        {
+            ConfirmBox.Visibility = Visibility.Hidden;
+            ClientManager.OverrideType = ClientManager.OverRideType.AssignOffer;
+            AuthorizationBox.Visibility = Visibility.Visible;
+        }
+
+        private void ConfirmBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            try
+            {
+                if (ConfirmBox.Visibility == Visibility.Visible)
+                {
+                    DialogPanel.IsEnabled = false;
+                }
+                else
+                {
+                    DialogPanel.IsEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers ConfirmBox_IsVisibleChanged -->" + ex.Message);
+            }
+
+        }
+
+        private void AuthorizationBox_AuthorizationConfirmed()
+        {
+            try
+            {
+                long reasonCodeID = 0;
+                if (AuthorizationBox.AuthReasonCodeComboBox.SelectedValue != null)
+                    reasonCodeID = long.Parse(AuthorizationBox.AuthReasonCodeComboBox.SelectedValue.ToString());
+
+                var selectedOffer = playerAssignedOffers.FirstOrDefault(x => x.OfferMasterId.Equals(ClientManager.CurrentSelectedOfferMasterId.Value));
+                string Source = ClientManager.Source;
+                long PropertyId = ClientManager.PropertyID;
+                string AuthorizerId = ClientManager.LogedInUser;
+
+                long playerOfferId = clientmanger.AssignOfferToPlayer(selectedOffer
+                   , ClientManager.AccountDetails.PlayerId
+                   , ClientManager.PropertyID
+                   , AuthorizationBox.CommentTextBox.Text
+                   , reasonCodeID
+                   , ClientManager.LogedInUser
+                   , true, Source, PropertyId, AuthorizerId);
+                if (playerOfferId > 0)
+                {
+                    BindUnAssignedOffers();
+                    if (playerOfferId != long.MaxValue)
+                        ClientManager.Message = string.Format("You've added {0} to player {1}", ClientManager.CurrentSelectedOfferName, ClientManager.AccountDetails.PlayerName);
+                    else
+                        ClientManager.Message = GlobalConstants.SERVICE_ERROR_MESSAGE;
+
+                    ClientManager.OfferStatusTitle = "Information";
+                }
+                else
+                    ClientManager.Message = string.Format("Failed adding player {0} - {1} to {2}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.PlayerId, ClientManager.CurrentSelectedOfferName);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.Message = string.Format("Failed adding player {0} - {1} to {2} and Error :{3}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.PlayerId, ClientManager.CurrentSelectedOfferName, ex.Message);
+            }
+
+            //Rebind the grid with latest data
+
+            UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOXOFFERS);
+        }
+
+        private void AuthorizationBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            try
+            {
+                if (AuthorizationBox.Visibility == Visibility.Visible)
+                {
+                    DialogPanel.IsEnabled = true;
+                }
+                else
+                {
+                    DialogPanel.IsEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers AuthorizationBox_IsVisibleChanged -->" + ex.Message);
+            }
+        }
+
+        private void allOffersXamGrid_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (((XamGrid)sender).ActiveItem != null && ((XamGrid)sender).ActiveItem is Offer)
+            {
+                lbViewOfferDetails.IsEnabled = true;
+                lbAddPlayerToOffer.IsEnabled = true;
+            }
+        }
+
+        private void OfferDetails_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            try
+            {
+                if (OfferDetails.Visibility == Visibility.Visible)
+                {
+                    DialogPanel.IsEnabled = false;
+                }
+                else
+                {
+                    DialogPanel.IsEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers AuthorizationBox_IsVisibleChanged -->" + ex.Message);
+            }
+        }
+
+        private void lbViewOfferDetails_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+                ClientManager.CurrentSelectedOfferMasterId = selectedOffer.OfferMasterId;
+                ClientManager.CurrentSelectedPlayerOfferId = selectedOffer.PlayerOfferID;
+                ClientManager.CurrentLoadControl = UIHelper.ALLOFFERS;
+                OfferDetails.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctAllOffers UserControl_Loaded -->" + ex.Message);
+            }
+        }
+
+        private void lbAddPlayerToOffer_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                string offerName = ((Offer)(this.allOffersXamGrid.ActiveItem)).OfferName;
+                ClientManager.CurrentSelectedOfferMasterId = ((Offer)(this.allOffersXamGrid.ActiveItem)).OfferMasterId.Value;
+                ClientManager.CurrentSelectedOfferName = ((Offer)(this.allOffersXamGrid.ActiveItem)).OfferName;
+                offerAmount = ((Offer)(this.allOffersXamGrid.ActiveItem)).Amount;
+
+                ClientManager.ConfirmUpdateMessage = string.Format("add {0} - {1} to {2}"
+                    , ClientManager.AccountDetails.PlayerName
+                    , ClientManager.AccountDetails.UniversalId, offerName);
+                ConfirmBox.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers UserControl_Loaded -->" + ex.Message);
+            }
+        }
+
+        private void lbCancelAddToPlayer_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.PLAYEROFFERS);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlAllOffers UserControl_Loaded -->" + ex.Message);
+            }
+        }
+
+        private void allOffersXamGrid_CellClicked(object sender, CellClickedEventArgs e)
+        {
+            if (e.Cell.Column.HeaderText.Equals("Restricted"))
+            {
+                Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+                if (selectedOffer.Restricted.Equals("R"))
+                {
+                    ClientManager.CurrentSelectedOfferMasterId = selectedOffer.OfferMasterId;
+                    ClientManager.CurrentSelectedPlayerOfferId = selectedOffer.PlayerOfferID;
+                    this.OfferRestrictions.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        private void OfferRestrictions_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (OfferRestrictions.Visibility == Visibility.Visible)
+            {
+                List<OfferRestrictions> restrictions = ClientManager.GetOfferRestrictions(ClientManager.CurrentSelectedOfferMasterId.Value);
+                this.OfferRestrictions.offrRestrictions.ItemsSource = restrictions;
+            }
+
+        }
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            var vm = (MultiSelectSearchFiltersVM)this.DataContext;
+
+            List<long> selectedPropIds = vm.PropertyViewModel.DropDownItems.Where(x => x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
+            List<long> allProperty = vm.PropertyViewModel.DropDownItems.Where(x => !x.IsSelected && x.ItemId > 0).Select(y => y.ItemId).ToList();
+
+            string propId = selectedPropIds.Count > 0 ? string.Join(",", selectedPropIds) : string.Join(",", allProperty);            
+
+            if (!string.IsNullOrEmpty(txtFromDate.Text) && !string.IsNullOrEmpty(txtToDate.Text))
+            {
+                DateTime startDate = Convert.ToDateTime(txtFromDate.Text);
+                DateTime endDate = Convert.ToDateTime(txtToDate.Text);
+                if (startDate > endDate)
+                {
+                    allOffersXamGrid.ItemsSource = null;                   
+                    NoOffers.Content = "No active Offer exist";
+                    ClientManager.Message = GlobalConstants.INVALID_DATE_RANGE;
+                    ClientManager.Title = "Validation";
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                    Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
+                    return;
+                    
+                }
+            }
+
+            playerAssignedOffers = clientmanger.GetAllActiveOffersNotAssociatedToPlayer(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, txtOfferName.Text, txtFromDate.SelectedDate, txtToDate.SelectedDate);
+            if (playerAssignedOffers.IsNullOrEmpty())
+            {
+                lbViewOfferDetails.IsEnabled = false;
+                lbAddPlayerToOffer.IsEnabled = false;
+                allOffersXamGrid.ItemsSource = playerAssignedOffers;                
+                NoOffers.Content = "No active offer exist";// ClientManager.Message;
+            }
+            else
+            {
+                allOffersXamGrid.ItemsSource = playerAssignedOffers;
+                allOffersXamGrid.Visibility = Visibility.Visible;
+                NoOffers.Content = "";
+            }
+        }
+       
+    }
+}
