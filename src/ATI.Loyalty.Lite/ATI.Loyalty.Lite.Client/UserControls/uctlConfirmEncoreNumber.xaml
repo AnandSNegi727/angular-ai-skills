@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlConfirmEncoreNumber"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="350"
+             Margin="-45,0,0,0"
+             Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Border Name="DialogPanel" Width="350" Height="200" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="0">
+
+            <StackPanel>
+                <Grid  Width="350" Height="200" >
+                    
+                    <StackPanel>
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock Name="DialogTitleLabel" Margin="5,0,0,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White">Confirmation</TextBlock>
+                            <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="80"></RowDefinition>
+                            <RowDefinition Height="20"></RowDefinition>
+                            <RowDefinition Height="40"></RowDefinition>
+                            <RowDefinition Height="40"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Vertical" VerticalAlignment="Bottom">
+                            <TextBlock Name="txtBlockEncoreID" HorizontalAlignment="Center" Width="100">Encore ID</TextBlock>
+                            <TextBox Name="txtEncoreID" HorizontalAlignment="Center" Width="100" PreviewTextInput="NumericOnly" IsEnabled="False"></TextBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Name="txtBlockNote" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0">Click on Override button to edit Encore ID</TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Grid.Row="2" HorizontalAlignment="Center">
+                            <Button Name="OverrideButton" Foreground="Black" ToolTip="Override" Click="OverrideButton_Click"  Style="{StaticResource OverrideButtonStyle}">
+                            </Button>
+                            <Button Name="ConfirmButton" Foreground="Black" ToolTip="Confirm" Click="ConfirmButton_Click" Margin="10,0,0,0" Content="Confirm" Style="{StaticResource ConfirmButtonStyle}">
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" Orientation="Vertical" VerticalAlignment="Top" >
+                            <TextBlock Name="txtErrorMsg" HorizontalAlignment="Center" Foreground="Red" Width="220" Visibility="Collapsed" TextWrapping="Wrap"></TextBlock>
+                        </StackPanel>
+                        
+                    </Grid>
+
+                </Grid>
+                
+            </StackPanel>
+            
+
+        </Border>
+
+    </Grid>
+</UserControl>

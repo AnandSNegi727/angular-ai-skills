@@ -1,0 +1,21 @@
+﻿.calendar
+{
+    display: none;
+    position: absolute;
+}
+.style1
+{
+    width: 100px;
+}
+.Display1
+{
+    display: none;
+}
+
+.popup-align
+{
+    width: 282px !important;
+    padding-left: 59px !important;
+    padding-top: 5px !important;
+    padding-bottom: 10px;
+}

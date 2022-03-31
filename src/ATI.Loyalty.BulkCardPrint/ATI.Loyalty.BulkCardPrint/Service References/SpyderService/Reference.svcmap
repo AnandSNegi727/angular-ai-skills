@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="01dad22b-6a86-4ede-858d-9eb35def3391" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:2700" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="item.xsd" MetadataType="Schema" ID="c501d70d-3bd5-457f-8650-ff06c883b893" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd0" />
+    <MetadataFile FileName="item1.xsd" MetadataType="Schema" ID="fce44f67-fe95-4464-b322-5fe8ca4720a8" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd2" />
+    <MetadataFile FileName="item2.xsd" MetadataType="Schema" ID="aeea0217-7027-4409-b9d2-71a27770de13" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd5" />
+    <MetadataFile FileName="item3.xsd" MetadataType="Schema" ID="83ac56c6-3c90-4f82-8aa0-1011dfa8ded3" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd1" />
+    <MetadataFile FileName="item4.xsd" MetadataType="Schema" ID="90611aa6-c7ac-4db3-9315-86fc4260398d" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd6" />
+    <MetadataFile FileName="item5.xsd" MetadataType="Schema" ID="ddd2823a-0d63-4307-a9a4-b0c5d606ec8d" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd4" />
+    <MetadataFile FileName="item.wsdl" MetadataType="Wsdl" ID="576ce3cd-3e36-4bf5-97e6-b36a6ac622d3" SourceId="1" SourceUrl="http://localhost:2700/?wsdl=wsdl0" />
+    <MetadataFile FileName="item.disco" MetadataType="Disco" ID="325fbbae-804a-4539-bdcb-9ca1ed9bc547" SourceId="1" SourceUrl="http://localhost:2700/?disco" />
+    <MetadataFile FileName="item6.xsd" MetadataType="Schema" ID="507b393b-1370-4436-9716-dc59ed091334" SourceId="1" SourceUrl="http://localhost:2700/?xsd=xsd3" />
+    <MetadataFile FileName="HaloSpyderWCFService.wsdl" MetadataType="Wsdl" ID="fdddd9dd-df41-4919-b41b-40d5ab43fbf2" SourceId="1" SourceUrl="http://localhost:2700/?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

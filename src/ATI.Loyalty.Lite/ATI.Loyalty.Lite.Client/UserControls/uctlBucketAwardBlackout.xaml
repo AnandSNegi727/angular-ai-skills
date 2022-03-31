@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlBucketAwardBlackout"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"  
+             mc:Ignorable="d" 
+             Height="Auto" Width="500" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" VerticalAlignment="Center" >
+    <Grid>
+        <Grid.Resources>
+
+            <Style x:Key="ColumnColor" TargetType="ContentControl">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+
+        </Grid.Resources>
+
+        <Border Grid.Column="1" Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" 
+                BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+            <StackPanel >
+                <StackPanel Grid.Row="1">
+                    <Grid Background="{DynamicResource TitleBackGroundColor}">
+                        <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >BUCKET AWARD RESTRICTIONS</TextBlock>
+                        <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                        </Button>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Name="ViewBlackoutStackPanel" Margin="0,0,0,15">
+                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="500" >
+                        <ig:XamGrid Width="500" Height="250" Background="GhostWhite" IsAlternateRowsEnabled="True" Name="blackoutXamlGrid" AutoGenerateColumns="False">
+                            <ig:XamGrid.Columns>
+                                <ig:TextColumn Key="Name" IsReadOnly="True" TextWrapping="Wrap" Width="200"  >
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="BLACKOUT NAME" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                    <ig:TextColumn.HeaderStyle>
+                                        <Style TargetType="ContentControl">
+                                            <Setter Property="Background" Value="#626262"></Setter>
+                                            <Setter Property="Foreground" Value="White"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </ig:TextColumn.HeaderStyle>
+                                </ig:TextColumn>
+                                <ig:TextColumn Key="DateRange"  IsReadOnly="True" FormatString="{}{0:d}" TextWrapping="Wrap" Width="300">
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="DESCRIPTION" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                    <ig:TextColumn.HeaderStyle>
+                                        <Style TargetType="ContentControl">
+                                            <Setter Property="Background" Value="#626262"></Setter>
+                                            <Setter Property="Foreground" Value="White"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </ig:TextColumn.HeaderStyle>
+                                </ig:TextColumn>
+                            </ig:XamGrid.Columns>
+                            <ig:XamGrid.FilteringSettings>
+                                <ig:FilteringSettings AllowFiltering="FilterMenu"/>
+                            </ig:XamGrid.FilteringSettings>
+                             <ig:XamGrid.SortingSettings>
+                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                            </ig:XamGrid.SortingSettings>
+                            
+                          </ig:XamGrid>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

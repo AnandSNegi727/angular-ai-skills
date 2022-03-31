@@ -1,0 +1,391 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.Configuration;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.IO;
+using System.Text;
+using System.Xml;
+using System.Xml.Serialization;
+using System.Management;
+using System.Net;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.BUSINESS;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Utitlity;
+using BUSINESS.Utitlity;
+namespace HA.HALo.WebApp
+{
+    public partial class SelectPrintCardNumber_Popup : System.Web.UI.Page
+    {
+        /// <summary>
+        /// The butto n1
+        /// </summary>
+        private const string BUTTON1 = "Btn1";
+        /// <summary>
+        /// The butto n2
+        /// </summary>
+        private const string BUTTON2 = "Btn2";
+        /// <summary>
+        /// The butto n3
+        /// </summary>
+        private const string BUTTON3 = "Btn3";
+        /// <summary>
+        /// The butto n4
+        /// </summary>
+        private const string BUTTON4 = "Btn4";
+        /// <summary>
+        /// The player identifier
+        /// </summary>
+        private const string PLAYER_ID = "PlayerId";
+        /// <summary>
+        /// The card encode trac k1
+        /// </summary>
+        private const string CARD_ENCODE_TRACK1 = "CARD_ENCODE_SDS_TRACK1";
+        /// <summary>
+        /// The configvalu e1
+        /// </summary>
+        private const string CONFIGVALUE1 = "ConfigValue1";
+        /// <summary>
+        /// The true
+        /// </summary>
+        private const string TRUE = "TRUE";
+        /// <summary>
+        /// The default property
+        /// </summary>
+        private const string DEFAULT_PROP = "DefaultProp";
+        /// <summary>
+        /// The action
+        /// </summary>
+        private const string ACTION = "Action";
+        /// <summary>
+        /// The reissuecard
+        /// </summary>
+        private const string REISSUECARD = "ReissueCard";
+        /// <summary>
+        /// The display message
+        /// </summary>
+        private const string DISPLAY_MESSAGE = "DisplayMessage";
+        /// <summary>
+        /// The displayajax
+        /// </summary>
+        private const string DISPLAYAJAX = "DisplayAjax();";
+        /// <summary>
+        /// The select print card number
+        /// </summary>
+        private const string SELECT_PRINT_CARD_NUM = "SelectPrintCardNumber";
+        /// <summary>
+        /// The print message
+        /// </summary>
+        private const string PRINT_MESSAGE = "PrintMessage();";
+        /// <summary>
+        /// The btnofcard
+        /// </summary>
+        private const string BTNOFCARD = "BtnNoOfCard_Click";
+        /// <summary>
+        /// The selectprintcardpopup
+        /// </summary>
+        private const string SELECTPRINTCARDPOPUP = "SelectPrintCardNumber_Popup";
+        /// <summary>
+        /// The parent reissue card
+        /// </summary>
+        private const string PARENT_REISSUE_CARD = "parent.reissuecard(";
+        /// <summary>
+        /// The semicolon
+        /// </summary>
+        private const string SEMICOLON = ");";
+        /// <summary>
+        /// The parent printcard
+        /// </summary>
+        private const string PARENT_PRINTCARD = "parent.printcard(";
+        /// <summary>
+        /// The comma
+        /// </summary>
+        private const string COMMA = ",";
+        /// <summary>
+        /// The usersessiondata
+        /// </summary>
+        private const string USERSESSIONDATA = "UserSessionData";
+        /// <summary>
+        /// The playerdash
+        /// </summary>
+        private const string PLAYERDASH = "PlayerDash";
+        /// <summary>
+        /// The logouttomain
+        /// </summary>
+        private const string LOGOUTTOMAIN = "LogoutToMain();";
+        /// <summary>
+        /// The loginproperties
+        /// </summary>
+        private const string LOGINPROPERTIES = "LoginProperties";
+        /// <summary>
+        /// The playercardprinting
+        /// </summary>
+        private const string PLAYERCARDPRINTING = "PlayerCardPrinting";
+        /// <summary>
+        /// The universalplayerid
+        /// </summary>
+        private const string UNIVERSALPLAYERID = "str_UniversalPlayerID";
+        /// <summary>
+        /// The images
+        /// </summary>
+        private const string IMAGES = "~/images/";
+        /// <summary>
+        /// The PNG
+        /// </summary>
+        private const string PNG = ".png";
+        /// <summary>
+        /// The defaultimage
+        /// </summary>
+        private const string DEFAULTIMAGE = "~/Images/Default.png";
+        /// <summary>
+        /// The displaynoofcards
+        /// </summary>
+        private const string DISPLAYNOOFCARDS = "DisplayNoOfCards();";
+        /// <summary>
+        /// The printlimitexceeded
+        /// </summary>
+        private const string PRINTLIMITEXCEEDED = "Print Limit has exceeded for this day";
+        /// <summary>
+        /// The displaystatus
+        /// </summary>
+        private const string DISPLAYSTATUS = "DisplayStatus(";
+        /// <summary>
+        /// The usernotauthorized
+        /// </summary>
+        private const string USERNOTAUTHORIZED = "User Not Authorized Due to Player Property Relationship.";
+        /// <summary>
+        /// The pageload
+        /// </summary>
+        private const string PAGELOAD = "Page_Load";
+        /// <summary>
+        /// The object print card manager
+        /// </summary>
+        PrintCardManager objPrintCardManager = new PrintCardManager();
+        /// <summary>
+        /// The created by
+        /// </summary>
+        string CreatedBy = string.Empty;
+        /// <summary>
+        /// The ln property identifier
+        /// </summary>
+        static long lnPropertyId = 0, playerID = 0,lnTierId = 0;
+        /// <summary>
+        /// The exp date
+        /// </summary>
+        static DateTime ExpDate = DateTime.MinValue;
+        /// <summary>
+        /// The count
+        /// </summary>
+        static int Count = 0;
+        /// <summary>
+        /// The string universal player identifier
+        /// </summary>
+        static string  str_UniversalPlayerID = "";
+        /// <summary>
+        /// The tier information manager
+        /// </summary>
+        TierInfoManager _tierInfoManager;
+
+
+        /// <summary>
+        /// Handles the Load event of the Page control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                if (Session[USERSESSIONDATA] == null)
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, LOGOUTTOMAIN, true);
+                }
+                else
+                {
+                    PropertyPlayManager ObjMgr = new PropertyPlayManager();
+                    try
+                    {
+                        StringBuilder sbPropPlay = (StringBuilder)Session[LOGINPROPERTIES];
+                        playerID = Convert.ToInt64(Session[PLAYER_ID]);
+                        SessionInfo objSessionInfo = (SessionInfo)Session[USERSESSIONDATA];
+                        bool IsReIssue = (Request.QueryString.AllKeys.Contains(ACTION) && Request.QueryString[ACTION] == REISSUECARD) ? true : false;
+                        if (ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, PLAYERCARDPRINTING))
+                        {
+                            lnPropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                            PrintCardManager objPritMngr = new PrintCardManager();
+                            int AvailableNoOfCards = objPritMngr.CheckPlayerDailyPrintLimit(playerID, lnPropertyId, IsReIssue);
+                            if (AvailableNoOfCards > 0)
+                            {
+                                if (AvailableNoOfCards < 4)
+                                {
+                                    switch (AvailableNoOfCards)
+                                    {
+                                        case 1:
+                                            Btn4.Visible = false;
+                                            Btn3.Visible = false;
+                                            Btn2.Visible = false;
+                                            break;
+                                        case 2:
+                                            Btn4.Visible = false;
+                                            Btn3.Visible = false;
+                                            break;
+                                        case 3:
+                                            Btn4.Visible = false;
+                                            break;
+
+                                    }
+                                }
+                                str_UniversalPlayerID = Convert.ToString(Session[UNIVERSALPLAYERID]);
+                                PlayerDAL ObjPlayerInfo = new PlayerDAL();
+                                List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
+                                lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID);
+                                if (lstPlayerTierInfo.Count > 0)
+                                {
+                                    imgTier.ImageUrl = IMAGES + lstPlayerTierInfo[0].TITLE + PNG;
+                                    lnTierId = lstPlayerTierInfo[0].TierId;
+                                    LoadTierImageData(imgTier, lnTierId);
+                                }
+                                else
+                                    imgTier.ImageUrl = DEFAULTIMAGE;
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                    DISPLAYNOOFCARDS, true);
+                            }
+                            else
+                            {
+                                ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
+                                string Str_Message = objPritMngr.GetSystemMessages(objConfigInfo.PRINTCARDLIMITEXCEED);
+                                if (Str_Message != string.Empty)
+                                    lblStatus.Text = Str_Message;
+                                else
+                                    lblStatus.Text = PRINTLIMITEXCEEDED;
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                    DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) +
+                                    SEMICOLON, true);
+                                return;
+                            }
+                        }
+                        else
+                        {
+                            lblStatus.Text = USERNOTAUTHORIZED;
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH,
+                                DISPLAYSTATUS + Convert.ToString(StaticGlobalInfo.objConfigInfo.MSGEXPPERIOD) + SEMICOLON,
+                                true);
+                            return;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog(PAGELOAD, SELECTPRINTCARDPOPUP, ex.Message);
+                    }
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// Loads the tier image data.
+        /// </summary>
+        /// <param name="control">The control.</param>
+        /// <param name="TierID">The tier identifier.</param>
+        private void LoadTierImageData(Image control, long TierID)
+        {
+            try
+            {
+                _tierInfoManager = new TierInfoManager();
+                TierImageInfo tierImageInfo = _tierInfoManager.GetTierImageInfoByTierID(TierID);
+
+                if (tierImageInfo == null) return;
+                if (tierImageInfo.BigImage == null) return;
+                //Create Base64String from MemoryStream
+                //Remember to add data:image/jpeg;base64
+                string base64String = string.Format("data:image/jpeg;base64,{0}", Convert.ToBase64String(tierImageInfo.SmallImage));
+                //Add attribute "src" to asp:image control and assign base64String as its value
+                control.Attributes.Add("src", base64String);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("LoadTierImageData", SELECTPRINTCARDPOPUP, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the BtnNoOfCard control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
+        protected void BtnNoOfCard_Click(object sender, ImageClickEventArgs e)
+        {
+            try
+            {
+                ImageButton img = (ImageButton)sender;
+                switch (img.ID)
+                {
+                    case BUTTON1:
+                        Count = 1;
+                        break;
+                    case BUTTON2:
+                        Count = 2;
+                        break;
+                    case BUTTON3:
+                        Count = 3;
+                        break;
+                    case BUTTON4:
+                        Count = 4;
+                        break;
+                }
+
+                PrintCardManager objMngr = new PrintCardManager();
+                int CardPrinted = objMngr.PrintCardCount(Convert.ToInt64(Session[PLAYER_ID]));
+                string ConfigVal = "";
+                DataSet ds = ConfigDetailsDAL.GetConfigInfoByCode(CARD_ENCODE_TRACK1);
+                if (ds != null)
+                {
+                    if (ds.Tables[0].Rows.Count > 0)
+                    {
+                        ConfigVal = Convert.ToString(ds.Tables[0].Rows[0][CONFIGVALUE1].ToString());
+                    }
+                }
+
+                if (CardPrinted > 0 || ConfigVal.ToUpper() == TRUE)
+                {
+                    string script = string.Empty;
+                    lnPropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
+                    if (Request.QueryString.AllKeys.Contains(ACTION) && Request.QueryString[ACTION] == REISSUECARD)
+                        script = PARENT_REISSUE_CARD + Count + COMMA + lnPropertyId+ SEMICOLON;
+                    else
+                        script = PARENT_PRINTCARD + Count + SEMICOLON;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), DISPLAY_MESSAGE, DISPLAYAJAX, true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), SELECT_PRINT_CARD_NUM, script, true);
+                }
+                else
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), DISPLAY_MESSAGE, PRINT_MESSAGE, true);
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(BTNOFCARD, SELECTPRINTCARDPOPUP, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the btnStatusOk control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnStatusOk_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), PLAYERDASH, "Cancel();", true);
+        }
+
+    }
+}

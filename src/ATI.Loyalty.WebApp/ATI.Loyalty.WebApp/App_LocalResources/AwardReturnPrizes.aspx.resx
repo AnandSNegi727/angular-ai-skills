@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ALERT" xml:space="preserve">
+    <value>ALERT</value>
+  </data>
+  <data name="BUCKET_VIEW_NAME" xml:space="preserve">
+    <value>Bucket View </value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CLOSE" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="COMMENT" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="COST" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="ENTER_COMMENT" xml:space="preserve">
+    <value>Enter Comment</value>
+  </data>
+  <data name="ENTER_PASSWORD" xml:space="preserve">
+    <value>Enter Password</value>
+  </data>
+  <data name="ENTER_PIN" xml:space="preserve">
+    <value>Enter Player PIN</value>
+  </data>
+  <data name="ENTER_PLAYER_PIN" xml:space="preserve">
+    <value>Enter Player Pin</value>
+  </data>
+  <data name="ERROR" xml:space="preserve">
+    <value>ERROR</value>
+  </data>
+  <data name="ERROR_LOG_DETAILS" xml:space="preserve">
+    <value>error log details, Please see the log details.</value>
+  </data>
+  <data name="EVENT_NAME" xml:space="preserve">
+    <value>Event Name</value>
+  </data>
+  <data name="FILFILLMENT_TYPE" xml:space="preserve">
+    <value>Fulfillment Type</value>
+  </data>
+  <data name="FIND_PLAYER" xml:space="preserve">
+    <value>Find Player</value>
+  </data>
+  <data name="FULFILLMENT_STATUS" xml:space="preserve">
+    <value>Fulfillment Status</value>
+  </data>
+  <data name="FUNC_NOT_ALLOWED" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
+  <data name="INVALID_PASSWORD" xml:space="preserve">
+    <value>Invalid Password</value>
+  </data>
+  <data name="INVALID_PIN" xml:space="preserve">
+    <value>Invalid PIN</value>
+  </data>
+  <data name="LOADING" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="MANAGE_REDEEMED_PRIZES" xml:space="preserve">
+    <value>Manage Redeemed Prizes</value>
+  </data>
+  <data name="NO_PERMISSION" xml:space="preserve">
+    <value>User does not have permissions to use this function</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="PASSWORD" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PLAYER_NAME" xml:space="preserve">
+    <value>Player Name</value>
+  </data>
+  <data name="PLAYER_NAME_COLON" xml:space="preserve">
+    <value>Player Name :</value>
+  </data>
+  <data name="PLAYER_NOT_FOUND" xml:space="preserve">
+    <value>Player Not Found</value>
+  </data>
+  <data name="PLAYER_PIN" xml:space="preserve">
+    <value>Player Pin</value>
+  </data>
+  <data name="PRINT_EVENT_PRIZE_LIST" xml:space="preserve">
+    <value>Print Event Prize List</value>
+  </data>
+  <data name="PRINT_PDF" xml:space="preserve">
+    <value>Print PDF</value>
+  </data>
+  <data name="PRINT_REDEEMED_PRIZES" xml:space="preserve">
+    <value>Print Redeemed Prizes</value>
+  </data>
+  <data name="PRIZE" xml:space="preserve">
+    <value>Prize</value>
+  </data>
+  <data name="PRIZES_NOT_EXISTS" xml:space="preserve">
+    <value>No redeemed prizes exists for this </value>
+  </data>
+  <data name="PRIZE_RETURNED_SUCCESS" xml:space="preserve">
+    <value>Prize Returned Successfully.</value>
+  </data>
+  <data name="QUANTITY" xml:space="preserve">
+    <value>Qty.</value>
+  </data>
+  <data name="REASON" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="REDEEMED_PRIZES_CANCELED" xml:space="preserve">
+    <value>Manage Redeemed Prizes Canceled</value>
+  </data>
+  <data name="REQUIRED" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="RETURN_SELECTED_ITEMS" xml:space="preserve">
+    <value>Return Selected Item/s</value>
+  </data>
+  <data name="SELECT_DDL" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="SELECT_REASON" xml:space="preserve">
+    <value>Select Reason</value>
+  </data>
+  <data name="SWIPE_ENTER_PLAYER_ID" xml:space="preserve">
+    <value>Swipe and Enter Player Id</value>
+  </data>
+  <data name="TIER_COLON" xml:space="preserve">
+    <value>Tier :</value>
+  </data>
+  <data name="UNIVERSAL_ID" xml:space="preserve">
+    <value>Universal ID</value>
+  </data>
+  <data name="UPDATE_DROP_SHIP" xml:space="preserve">
+    <value>Update to Drop Ship</value>
+  </data>
+  <data name="UPDATE_FULFILLED" xml:space="preserve">
+    <value>Update to Fulfilled</value>
+  </data>
+  <data name="UPDATE_PICKUP" xml:space="preserve">
+    <value>Update to Pick Up</value>
+  </data>
+  <data name="UPDATE_SUCCESS" xml:space="preserve">
+    <value>Updated successfully</value>
+  </data>
+  <data name="UPDATE_UNFULFILLED" xml:space="preserve">
+    <value>Update to Unfulfilled</value>
+  </data>
+  <data name="VIEW_PLAYER_BAL" xml:space="preserve">
+    <value>View Player Balance</value>
+  </data>
+</root>

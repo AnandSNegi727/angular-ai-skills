@@ -1,0 +1,148 @@
+﻿using HA.Common.Authentication;
+using HA.Common.Container;
+using HA.Common.Shared.Interfaces;
+using HA.HALo.Common.Shared;
+using OasisLoyalty.UniMergeService.Shared;
+using OasisLoyalty.UniMergeService.Shared.Entities;
+using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OasisLoyalty.UniMergeService.Business.Transactions
+{
+    public class UniverseUnmergeTransaction : ITransaction
+    {
+        #region Private Constants
+        private const string UNIMERGE_SERVICE = "Unimerge Service";
+        private const string SUCCESS = "Unmerge Success";
+        private const string FAILED = "Unmerge Failed";
+        #endregion
+
+        #region Private Variables
+        private MergeTransactionDetail _data;
+        private ITransactionStatusUpdater _transactionUpdater;
+        private ILogger _logger;
+        private IUniMergeServiceDAL _unimergeServiceDAL = null;
+        #endregion
+
+        #region Constructor
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MergeInquiryTransaction" /> class.
+        /// </summary>
+        /// <param name="data">The data.</param>
+        public UniverseUnmergeTransaction(MergeTransactionDetail data)
+        {
+            _data = data;
+            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
+            _logger = Unity.Resolve<ILogger>();
+            _unimergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+        }
+        #endregion
+
+        #region Properties
+        /// <summary>
+        /// Gets the identifier.
+        /// </summary>
+        /// <value>
+        /// The identifier.
+        /// </value>
+        public long Id
+        {
+            get
+            {
+                if (_data != null)
+                {
+                    return _data.MergeActionId;
+                }
+
+                return 0;
+            }
+        }
+        #endregion
+
+        #region Public Methods
+        /// <summary>
+        /// Processes this instance.
+        /// </summary>
+        /// <returns></returns>
+        public bool Process()
+        {
+            bool success, resultUnMergePersonalInfo, resultUnMergePlayerEBBuckets, resultUnMergeTierPointsSurvivor, resultUnMergeTierPointsVictim
+                , resultRebuildTripsSurvivor, resultRebuildTripsVictim = false;
+
+            try
+            {
+                long mergeActionID = 0,
+                    propertyId = (ApplicationVariables.UserDefaultProperty > 0) ? ApplicationVariables.UserDefaultProperty : _data.PropertyId;
+
+                //Get MergeAction for universalMerge because for unmerge transactions we send merge action id for universe merge
+                IDataReader dataReader = _unimergeServiceDAL.GetAllActiveTransactions(1, null, 'U', _data.MergeEnquirySessionId, null, "Success");
+                if (dataReader != null)
+                {
+                    while (dataReader.Read())
+                    {
+                        mergeActionID = DataParser.GetSafeLong(dataReader, "MergeActionID", 0);                  
+                    }
+                    dataReader.Close();
+                }
+                resultUnMergePersonalInfo = _unimergeServiceDAL.UnMergePersonalInfo(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, 0);
+                resultUnMergePlayerEBBuckets=  _unimergeServiceDAL.UnMergePlayerEBBuckets(mergeActionID, _data.MergeActionId, _data.SurvivorPlayerId, _data.VictimPlayerId, propertyId, 0, UNIMERGE_SERVICE, 0);
+                resultUnMergeTierPointsVictim = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.VictimPlayerId, propertyId, 0);
+                resultUnMergeTierPointsSurvivor = _unimergeServiceDAL.MergeTierPoints(_data.MergeActionId, _data.SurvivorPlayerId, propertyId, 0,true);
+                resultRebuildTripsSurvivor = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.SurvivorPlayerId, 0, GlobalConstants.UniMerge);
+                resultRebuildTripsVictim = _unimergeServiceDAL.RebuildTrips(_data.MergeActionId, _data.MergeDetailID, _data.VictimPlayerId, 0, GlobalConstants.UniMerge);
+
+                success = resultUnMergePersonalInfo && resultUnMergePlayerEBBuckets && resultUnMergeTierPointsVictim && resultUnMergeTierPointsSurvivor
+                    && resultRebuildTripsSurvivor && resultRebuildTripsVictim;
+
+                _unimergeServiceDAL.InsertMergeSessionValues((success) ? SUCCESS : FAILED,
+                                                                _data.VictimPlayerId,
+                                                                _data.SurvivorPlayerId,
+                                                                _data.CreatedBy,
+                                                                _data.PropertyId,
+                                                                DateTimeOffset.Now,
+                                                                _data.MassMergeId,
+                                                                (int)CoreCommonEnums.ApplicationType.UniMerge,
+                                                                _data.MergeEnquirySessionId);
+                _unimergeServiceDAL.MergeErrorFlag_Mrg(_data.VictimPlayerId, success, _data.CreatedBy);
+                _unimergeServiceDAL.MergeErrorFlag_Mrg(_data.SurvivorPlayerId, success, _data.CreatedBy);
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                _logger.Log(ex.ToString());
+            }
+
+            return success;
+        }
+
+        /// <summary>
+        /// Sets the completed.
+        /// </summary>
+        public void SetCompleted()
+        {
+            _transactionUpdater.SetCompleted(_data.MergeActionId);
+        }
+
+        /// <summary>
+        /// Sets the error.
+        /// </summary>
+        public void SetError()
+        {
+            _transactionUpdater.SetError(_data.MergeActionId);
+        }
+
+        /// <summary>
+        /// Sets the in process.
+        /// </summary>
+        public void SetInProcess()
+        {
+            _transactionUpdater.SetInProcess(_data.MergeActionId);
+        }
+        #endregion
+    }
+}

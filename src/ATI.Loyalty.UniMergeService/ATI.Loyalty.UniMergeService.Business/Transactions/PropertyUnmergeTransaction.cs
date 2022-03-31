@@ -1,0 +1,224 @@
+﻿using Aristocrat.OasisLoyalty.Common.Prometheus;
+using HA.Common.Container;
+using HA.Common.Shared.Interfaces;
+using HA.HALo.Common.Business.System.Configuration.UniMerge;
+using HA.HALo.Common.Business.Utilities;
+using HA.HALo.Common.Data;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.BusinessObjects.S2S;
+using HA.HALo.Common.Shared.BusinessObjects.Transaction;
+using HA.HALo.Common.Shared.Utilities;
+using OasisLoyalty.Common.Bus.Publisher;
+using OasisLoyalty.UniMergeService.Shared;
+using OasisLoyalty.UniMergeService.Shared.Entities;
+using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+
+namespace OasisLoyalty.UniMergeService.Business.Transactions
+{
+    public class PropertyUnmergeTransaction: ITransaction
+    {
+        #region Private constants 
+        private const char TXT_U = 'U';
+        private readonly IOutboundMessagePublisher _publisher;
+        private int _pushEngineTotalPlayerMOD;
+        private int _pushEngineTotalPropertyMOD;
+        private readonly IPennUnivDBDB _objPennUnivDBDB;
+        private const string REQUEST = "request";
+        private const string IN_PROGRESS = "In Progress";
+
+        private MergeTransactionDetail _data;
+        private ITransactionStatusUpdater _transactionUpdater;
+        private IUniMergeServiceDAL _uniMergeServiceDAL = null;
+        private ILogger _logger = null;
+        int playerModValue;
+        long outBoundTransactionID = 0;
+        long messageID = 0;
+        string outBoundMessage = string.Empty;
+        #endregion
+
+        #region Constructor
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PropertyMergeTransaction"/> class.
+        /// </summary>
+        /// <param name="data">The data.</param>
+        public PropertyUnmergeTransaction(MergeTransactionDetail data)
+        {
+            _data = data;
+            _transactionUpdater = Unity.Resolve<ITransactionStatusUpdater>();
+            _uniMergeServiceDAL = Unity.Resolve<IUniMergeServiceDAL>();
+            _logger = Unity.Resolve<ILogger>();
+            this._objPennUnivDBDB = new PennUnivDBDB();
+            _publisher = new OutboundMessagePublisher();
+        }
+        #endregion
+
+        #region Properties
+        /// <summary>
+        /// Gets the identifier.
+        /// </summary>
+        /// <value>
+        /// The identifier.
+        /// </value>
+        public long Id
+        {
+            get
+            {
+                if (_data != null)
+                {
+                    return _data.MergeActionId;
+                }
+
+                return 0;
+            }
+        }
+        #endregion
+
+        #region Public Methods
+        /// <summary>
+        /// Processes this instance.
+        /// </summary>
+        /// <returns></returns>
+        public bool Process()
+        {
+            //start timer here to get execution time. 
+            Stopwatch timer = new Stopwatch();
+            timer.Start();
+
+            bool result = true;
+            if (_data != null && _data.MergeEnquirySessionId != 0)
+            {
+                try
+                {
+                    UC_X_Config pushEnginePlayerModConfig = ApplicationVariables.PushEnginePlayerModConfig;
+                    UC_X_Config pushEnginePropertyModConfig = ApplicationVariables.PushEnginePropertyModConfig;
+
+                    if (pushEnginePlayerModConfig != null && pushEnginePropertyModConfig != null)
+                    {
+                        _pushEngineTotalPlayerMOD = SafeDataUtil.SafeInt(pushEnginePlayerModConfig.ConfigValue1);
+                        _pushEngineTotalPropertyMOD = SafeDataUtil.SafeInt(pushEnginePropertyModConfig.ConfigValue1);
+                        playerModValue = SafeDataUtil.SafeInt(_data.VictimPlayerId % _pushEngineTotalPlayerMOD);
+
+                        //collect incoming Counter
+                        if (PrometheusStats.Instance.Incoming != null)
+                            PrometheusStats.Instance.Incoming.Labels(labelValues: new[] { _data.Action }).Inc();
+
+                        var s2smessage151PlayerUnMergeInquiryRequest = ToUnMergePlayerS2SMessage151
+                            (_uniMergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId).Trim(), _uniMergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId).Trim(), out messageID, _data.PropertyId);
+                        string outBoundMessagePlayerUnMergeInquiry = SerializeUtils.SerializeObjectToXmlString<BallyPlayerMergeInquiryRequest.s2sMessage>(s2smessage151PlayerUnMergeInquiryRequest, S2SVersion.S2S151);
+
+                        _logger.Info($"PropertyMerge : Message to be sent to Delivery Service : {outBoundMessagePlayerUnMergeInquiry}");
+
+                        outBoundTransactionID = _publisher.PublishMessage(messageID, _data.PropertyId, _data.SurvivorPlayerId, playerModValue, TransactionType.PlayerMerge.ToInteger(), DateTime.Now, outBoundMessagePlayerUnMergeInquiry, string.Empty, null, DateTime.Now, "UniMerge Service", null, null, "N", PUSHPropertyMODValue(_data.PropertyId));
+                        _data.OutboundTransactionId = outBoundTransactionID;
+                        _uniMergeServiceDAL.InsertUpdateMergeAction(_data, _data.PropertyId);
+                        //stop timer
+                        timer.Stop();
+
+                        //collect Histogram
+                        if (PrometheusStats.Instance.Hist != null)
+                            PrometheusStats.Instance.Hist.Labels(labelValues: new[] { _data.Action }).Observe(timer.Elapsed.Milliseconds);
+                    }
+                }
+
+                catch (Exception ex)
+                {
+                    //log faliure...
+                    if (PrometheusStats.Instance.Failures != null)
+                        PrometheusStats.Instance.Failures.Labels(labelValues: new[] { _data.Action }).Inc();
+
+                    _logger.Error(ex.ToString());
+                    result = false;
+                }
+                finally
+                {
+                    //stop timer if running 
+                    if (timer.IsRunning)
+                        timer.Stop();
+                }
+            }
+            else
+            {
+                _logger.Error("Property unmerge Transaction is not valid.");
+                result = false;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Sets the completed.
+        /// </summary>
+        public void SetCompleted()
+        {
+
+        }
+
+        /// <summary>
+        /// Sets the error.
+        /// </summary>
+        public void SetError()
+        {
+            _transactionUpdater.SetError(_data.MergeActionId);
+        }
+
+        /// <summary>
+        /// Sets the in process.
+        /// </summary>
+        public void SetInProcess()
+        {
+            _transactionUpdater.SetInProcess(_data.MergeActionId);
+            _data.Status = IN_PROGRESS;
+        }
+        #endregion
+
+        #region private methods
+        
+
+        private BallyPlayerMergeInquiryRequest.s2sMessage ToUnMergePlayerS2SMessage151(string survivorId, string victimPlayerId, out long messageID, long propId)
+        {
+            BallyPlayerMergeInquiryRequest.s2sMessage result = new BallyPlayerMergeInquiryRequest.s2sMessage();
+            result.s2sBody = new BallyPlayerMergeInquiryRequest.s2sMessageS2sBody();
+            result.s2sHeader = new BallyPlayerMergeInquiryRequest.s2sMessageS2sHeader();
+
+            string propcode = PropertyUtils.PropertyCodeFromId(propId);
+            // Setting header info          
+            result.s2sHeader.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(propId));
+            result.s2sHeader.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(propId));// get to System 
+            result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objPennUnivDBDB.usp_UC_X_GetNewSequenceNumber());
+            result.s2sHeader.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(propId.ToString());
+            messageID = result.s2sHeader.messageId;
+
+            // Setting S2S body
+            result.s2sBody.playerInfo = new BallyPlayerMergeInquiryRequest.playerInfo();
+            result.s2sBody.playerInfo.transAction = "update";
+            result.s2sBody.playerInfo.transDateTime = DateTime.Now;
+            result.s2sBody.playerInfo.timeToLive = 65000;
+            result.s2sBody.playerInfo.sessionType = REQUEST;
+            result.s2sBody.playerInfo.sessionRetry = 0;
+            result.s2sBody.playerInfo.propertyId = propcode;
+            result.s2sBody.playerInfo.gameDate = DateTime.UtcNow;
+            result.s2sBody.playerInfo.commandId = messageID;
+            result.s2sBody.playerInfo.commandIdSpecified = true;
+            result.s2sBody.playerInfo.clientType = GlobalConstants.S2S_SYSTEM;
+            result.s2sBody.playerInfo.clientId = GlobalConstants.UNIVERSE;
+
+
+            // Player merge setting 
+            result.s2sBody.playerInfo.mergePlayer = new BallyPlayerMergeInquiryRequest.playerInfoMergePlayer();
+            result.s2sBody.playerInfo.mergePlayer.playerMergeReason = GlobalConstants.UNMERGE;
+            result.s2sBody.playerInfo.mergePlayer.playerMergeAction = TXT_U.ToString();
+            result.s2sBody.playerInfo.mergePlayer.playerIdVictim = victimPlayerId;
+            result.s2sBody.playerInfo.mergePlayer.playerId = survivorId;
+            return result;
+        }
+
+        private int PUSHPropertyMODValue(long propertyID)
+        {
+            return (int)propertyID % _pushEngineTotalPropertyMOD;
+        }
+        #endregion
+    }
+}

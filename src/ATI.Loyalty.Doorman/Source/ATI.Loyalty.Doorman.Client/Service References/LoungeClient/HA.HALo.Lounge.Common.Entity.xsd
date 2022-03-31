@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HA.HALo.Lounge.Common.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Utility.Utilities" />
+  <xs:complexType name="ApplicationData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ADDomains" nillable="true" type="tns:ArrayOfDomain" />
+          <xs:element minOccurs="0" name="ApplicationVersion" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Locations" nillable="true" type="tns:ArrayOfLoungeLocation" />
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/HA.HALo.Common.Utility.Utilities" minOccurs="0" name="NumberFormat" nillable="true" type="q1:NumberFormatterFormatObject" />
+          <xs:element minOccurs="0" name="ReasonCodes" nillable="true" type="tns:ArrayOfLoungeReasonCode" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ApplicationData" nillable="true" type="tns:ApplicationData" />
+  <xs:complexType name="BaseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BaseResponse" nillable="true" type="tns:BaseResponse" />
+  <xs:complexType name="ArrayOfDomain">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Domain" nillable="true" type="tns:Domain" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDomain" nillable="true" type="tns:ArrayOfDomain" />
+  <xs:complexType name="Domain">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ADDomainID" type="xs:long" />
+      <xs:element minOccurs="0" name="ADDomainName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Domain" nillable="true" type="tns:Domain" />
+  <xs:complexType name="ArrayOfLoungeLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoungeLocation" nillable="true" type="tns:LoungeLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoungeLocation" nillable="true" type="tns:ArrayOfLoungeLocation" />
+  <xs:complexType name="LoungeLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:long" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NonGamingCompPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="RevenueCenter" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoungeLocation" nillable="true" type="tns:LoungeLocation" />
+  <xs:complexType name="ArrayOfLoungeReasonCode">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoungeReasonCode" nillable="true" type="tns:LoungeReasonCode" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoungeReasonCode" nillable="true" type="tns:ArrayOfLoungeReasonCode" />
+  <xs:complexType name="LoungeReasonCode">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountID" type="xs:long" />
+      <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Active" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" nillable="true" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoungeReasonCode" nillable="true" type="tns:LoungeReasonCode" />
+  <xs:complexType name="LoginResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ACSCID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EmployeeNumber" type="xs:int" />
+          <xs:element minOccurs="0" name="EntryPrice" type="xs:long" />
+          <xs:element minOccurs="0" name="IsOverridePermission" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LoginResponse" nillable="true" type="tns:LoginResponse" />
+  <xs:complexType name="PlayerInfoResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ChoiceCreditBalance" type="xs:long" />
+          <xs:element minOccurs="0" name="EntriesPerDay" type="xs:int" />
+          <xs:element minOccurs="0" name="EntriesRedeemed" type="xs:int" />
+          <xs:element minOccurs="0" name="EntryPrice" type="xs:long" />
+          <xs:element minOccurs="0" name="ExclusionDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FreeEntry" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsExcluded" type="xs:boolean" />
+          <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PlayerID" type="xs:long" />
+          <xs:element minOccurs="0" name="PlayerTierID" type="xs:long" />
+          <xs:element minOccurs="0" name="PlayerTierName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UniversalPlayerID" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PlayerInfoResponse" nillable="true" type="tns:PlayerInfoResponse" />
+  <xs:complexType name="RedeemRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ACSCID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChargedGuest" type="xs:int" />
+      <xs:element minOccurs="0" name="ClientHostName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompedGuest" type="xs:int" />
+      <xs:element minOccurs="0" name="CompororID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EntryAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="GamingComped" type="xs:int" />
+      <xs:element minOccurs="0" name="IsFreeEntry" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsNonGamingComped" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsUnCardedPlayer" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LoungeId" type="xs:long" />
+      <xs:element minOccurs="0" name="LoungeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NonGamingComped" type="xs:int" />
+      <xs:element minOccurs="0" name="PlayerID" type="xs:long" />
+      <xs:element minOccurs="0" name="PrimaryGuestName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReasonCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReasonCodeId" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="UniversalPlayerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RedeemRequest" nillable="true" type="tns:RedeemRequest" />
+  <xs:complexType name="RedeemResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RedeemResponse" nillable="true" type="tns:RedeemResponse" />
+</xs:schema>

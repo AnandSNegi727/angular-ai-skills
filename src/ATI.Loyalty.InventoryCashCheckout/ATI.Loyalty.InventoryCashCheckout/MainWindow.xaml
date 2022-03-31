@@ -1,0 +1,32 @@
+﻿<Window x:Class="GiftPointsRedemptionClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GiftPointsRedemptionClient.Controls"
+        WindowStartupLocation="CenterScreen" Title="Inventory Cash Checkout"
+        WindowStyle="None" ResizeMode="NoResize" SnapsToDevicePixels="True" WindowState="Maximized" Width="1024" Height="768" Loaded="MainWindow_OnLoaded" Icon="logo.ico">
+    <Grid Name="ParentGrid" Background="{StaticResource WindowBackground}">
+        <Grid.Effect>
+            <DropShadowEffect BlurRadius="12" Color="#dcdcdc" Direction="290" Opacity="0.8"/>
+        </Grid.Effect>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackground}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="250"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Label Content="{Binding HeaderMessage}" Style="{StaticResource lblHeader}" Grid.Column="0" Width="700"></Label>
+            <Button Style="{StaticResource ButtonW220}" HorizontalAlignment="Right"  Grid.Column="1" Content="LOG OUT" Visibility="Collapsed" Name="btnLogOut" Click="BtnLogOut_OnClick">                
+            </Button>
+        </Grid>
+        <Grid Grid.Row="1" VerticalAlignment="Center" Name="GrdContentPanel" HorizontalAlignment="Center" >
+            <controls:UctlHome x:Name="Home" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid>
+        <StackPanel HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackground}" Grid.Row="2" Name="StackPanelFooter" >
+        </StackPanel>
+    </Grid>
+</Window>

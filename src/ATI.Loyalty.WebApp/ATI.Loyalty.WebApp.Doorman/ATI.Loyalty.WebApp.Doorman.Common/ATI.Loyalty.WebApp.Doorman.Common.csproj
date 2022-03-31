@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C9410C32-0B01-467C-9E0D-BB0A4464B461}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ATI.Loyalty.WebApp.Doorman.Common</RootNamespace>
+    <AssemblyName>ATI.Loyalty.WebApp.Doorman.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics35.Web.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.Web.Design.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.Web.jQuery.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.Web.jQuery.Design.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.Web.jQuery.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.Web.jQuery.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.Web.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Shared.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Shared.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.Misc.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.Misc.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDataSource.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinDock.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinEditors.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGauge.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinGrid.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinListView.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinMaskedEdit.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinStatusBar.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTabControl.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinToolbars.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.UltraWinTree.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Design.Win.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Design.Win.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Documents.Core.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Core.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Documents.Excel.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Excel.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Documents.IO.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.IO.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Documents.Reports.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Reports.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Documents.Word.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Documents.Word.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Misc.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Misc.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Misc.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.Misc.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.Shared.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.Shared.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraChart.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraChart.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraGauge.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraGauge.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebCalcManager.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.UltraWebCalcManager.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebChart.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.UltraWebGauge.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.UltraWebGauge.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebDataInput.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebDataInput.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebDataInput.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebHtmlEditor.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebHtmlEditor.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebHtmlEditor.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebResizingExtender.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebResizingExtender.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebSchedule.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebSchedule.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebSchedule.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebScheduleDataProvider.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Infragistics35.WebUI.WebSpellChecker.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics35.WebUI.WebSpellChecker.v11.2.Design, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Infragistics.Web.11.2.0\lib\Bin\Design\Infragistics35.WebUI.WebSpellChecker.v11.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common.cs" />
+    <Compile Include="Interfaces\IDbConnect.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sql\SqlDbConnect.cs" />
+    <Compile Include="Sql\SqlDbConnectFactory.cs" />
+    <Compile Include="Utility.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

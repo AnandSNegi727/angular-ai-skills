@@ -1,0 +1,61 @@
+﻿.igdw_HeaderCaption {
+    text-transform: capitalize !important;
+}
+
+.scanPopup {
+    position: fixed;
+    top: 50%;
+    margin-top: -220px;
+    left: 50%;
+    margin-left: -300px;
+}
+
+.CrLtMsg {
+    margin-left: 55px;
+    font-weight: bold;
+    color: red;
+}
+
+.hidePrint {
+    background-color: silver !important;
+}
+
+.W250 {
+    width: 250px !important;
+    display: inline !important;
+}
+
+.displayNone {
+    display: none;
+}
+
+#ctl00_ContentPlaceHolder1_pnlIDScan {
+    margin-top: 5px;
+}
+
+.igdw_HeaderContent {
+    background-color: #17a2b8;
+}
+
+
+
+.igdw_HeaderCornerLeft {
+    background-position: top left;
+    background-color: #17a2b8;
+    width: 9px;
+}
+
+
+
+.igdw_HeaderCornerRight {
+    background-position: top right;
+    background-color: #17a2b8;
+    width: 9px;
+}
+
+
+
+.igdw_BodyContent {
+    overflow: hidden !important;
+    /*height: 225px !important;*/
+}

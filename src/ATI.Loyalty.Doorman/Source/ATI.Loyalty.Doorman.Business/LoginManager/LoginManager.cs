@@ -1,0 +1,230 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using HA.HALo.Lounge.Common.Entity;
+using HA.HALo.Lounge.Common.Interfaces;
+using HA.Common.Container;
+using HA.Common.Authentication.Factory;
+using HA.HALo.Lounge.Data;
+using HA.Common.Authentication;
+using HA.Common.Authentication.Interfaces;
+
+namespace HA.HALo.Lounge.Business.LoginManager
+{
+    public abstract class LoginManager
+    {
+        /// <summary>
+        /// The logger
+        /// </summary>
+        protected ILogger _logger = null;
+        /// <summary>
+        /// The configuration
+        /// </summary>
+        protected IConfig _config = null;
+        /// <summary>
+        /// The database
+        /// </summary>
+        protected HALoLoungeDBDB db = new HALoLoungeDBDB();
+        /// <summary>
+        /// The lounge loginpermission
+        /// </summary>
+        static String LOUNGE_LOGINPERMISSION = "LOUNGELOGIN";
+        /// <summary>
+        /// The lounge entry override
+        /// </summary>
+        static String LOUNGE_ENTRY_OVERRIDE = "LOUNGE_ENTRY_OVERRIDE";
+        /// <summary>
+        /// The lounge voidnonplaytrip
+        /// </summary>
+        static String LOUNGE_VOIDNONPLAYTRIP = "LOUNGE_VOIDNONPLAYTRIP";
+
+        /// <summary>
+        /// The user login attempt
+        /// </summary>
+        private const string USER_LOGIN_ATTEMPT = "User Login Attempt";
+        /// <summary>
+        /// The corp property
+        /// </summary>
+        private const string CORP_PROP = "CorpProp";
+        /// <summary>
+        /// The unable to parse
+        /// </summary>
+        private const string UNABLE_TO_PARSE = "Unable to parse employee number from AD to an integer";
+        /// <summary>
+        /// The doorman
+        /// </summary>
+        private const string DOORMAN = "Doorman";
+        /// <summary>
+        /// The failed
+        /// </summary>
+        private const string FAILED = "Failed";
+        /// <summary>
+        /// The user login completed
+        /// </summary>
+        private const string USER_LOGIN_COMPLETED = "User Login Completed.  Success: {0}";
+        /// <summary>
+        /// The successfull
+        /// </summary>
+        private const string SUCCESSFULL = "Successful";
+        /// <summary>
+        /// The incorrect domain
+        /// </summary>
+        private const string INCORRECT_DOMAIN = "Login failed: INCORRECT DOMAIN";
+        /// <summary>
+        /// The login failed
+        /// </summary>
+        private const string LOGIN_FAILED = "Login failed: ";
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LoginManager"/> class.
+        /// </summary>
+        public LoginManager()
+        {
+            _logger = Unity.Resolve<ILogger>();
+            _config = Unity.Resolve<IConfig>();
+        }
+
+        /// <summary>
+        /// Logins the specified user name.
+        /// </summary>
+        /// <param name="UserName">Name of the user.</param>
+        /// <param name="Password">The password.</param>
+        /// <param name="Domain">The domain.</param>
+        /// <param name="LocationID">The location identifier.</param>
+        /// <returns></returns>
+        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID,string IpAddress = null);
+
+        /// <summary>
+        /// Logins the user.
+        /// </summary>
+        /// <param name="UserName">Name of the user.</param>
+        /// <param name="Password">The password.</param>
+        /// <param name="Domain">The domain.</param>
+        /// <param name="LocationID">The location identifier.</param>
+        /// <param name="IpAddress">The ip address.</param>
+        /// <returns></returns>
+        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string IpAddress = null)
+        {
+            _logger.LogMessage(LogLevel.Info, USER_LOGIN_ATTEMPT);
+            LoginResponse loginResponse = new LoginResponse();
+            bool loginSuccess = false;
+            int employeeNumber = 0;
+            bool hasOverridePermission = false;
+
+            //Get the property
+            Config objConfig = new Config();
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(System.Configuration.ConfigurationManager.AppSettings["CorpProp"]);
+            if (objProperty == null)
+                objProperty = new UC_X_Property { PropertyID = 0 };
+
+            ADSHelperFactory factory = new ADSHelperFactory(db.Provider.ConnectionString);
+            var helper = factory.Create(Domain);
+
+            try
+            {
+                var groups = helper.GetADUserGroup(UserName, Password);
+
+                if (groups.Count > 0)
+                {
+                    loginSuccess = ValidatePermission(groups);
+                    hasOverridePermission = ValidateOverridePermission(groups);
+                    if (!GetEmployeeNumber(helper, out employeeNumber))
+                    {
+                        _logger.LogMessage(LogLevel.Info,UNABLE_TO_PARSE);
+                        _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+                        loginSuccess = false;
+                    }
+                }
+
+
+                loginResponse.EntryPrice = db.usp_UC_X_GetLoungeEntryPrice(LocationID);
+                loginResponse.IsOverridePermission = true;  // default to true for now
+                loginResponse.Success = loginSuccess;
+                loginResponse.EmployeeNumber = employeeNumber;
+                loginResponse.HasOverridePermission = hasOverridePermission;
+                _logger.LogUserLogin(UserName, DOORMAN, SUCCESSFULL, objProperty.PropertyID, IpAddress);
+                _logger.LogMessage(LogLevel.Info, String.Format(USER_LOGIN_COMPLETED, loginSuccess), 0, LocationID);
+            }
+            catch (Exception ex)
+            {
+                loginResponse.Success = false;
+                _logger.LogMessage(LogLevel.Error,LOGIN_FAILED + ex.Message, 0, LocationID);
+                _logger.LogUserLogin(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
+            }
+
+            return loginResponse;
+        }
+
+        /// <summary>
+        /// Validates the permission.
+        /// </summary>
+        /// <param name="groups">The groups.</param>
+        /// <returns></returns>
+        protected virtual bool ValidatePermission(List<ActiveDirectoryGroupInfo> groups)
+        {
+            bool success = false;
+            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            var permissions = permissionFact.GetPermissions(groups);
+
+            if (permissions != null)
+            {
+                // Does the list contain a login permission for lounge?
+                success = permissions.Contains(LOUNGE_LOGINPERMISSION);
+            }
+
+            return success;
+        }
+
+        /// <summary>
+        /// Validates the override permission.
+        /// </summary>
+        /// <param name="groups">The groups.</param>
+        /// <returns></returns>
+        protected virtual bool ValidateOverridePermission(List<ActiveDirectoryGroupInfo> groups)
+        {
+            bool overridePermission = false;
+            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            var permissions = permissionFact.GetPermissions(groups);
+
+            if (permissions != null)
+            {
+                // Does the list contain an override permission for lounge?
+                overridePermission = permissions.Contains(LOUNGE_ENTRY_OVERRIDE);
+            }
+
+            return overridePermission;
+        }
+
+        /// <summary>
+        /// Validates the void non play trip permission.
+        /// </summary>
+        /// <param name="groups">The groups.</param>
+        /// <returns></returns>
+        protected virtual bool ValidateVoidNonPlayTripPermission(List<ActiveDirectoryGroupInfo> groups)
+        {
+            bool overridePermission = false;
+            PermissionListFactory permissionFact = new PermissionListFactory(db.Provider.ConnectionString);
+            var permissions = permissionFact.GetPermissions(groups);
+
+            if (permissions != null)
+            {
+                // Does the list contain an override permission for lounge?
+                overridePermission = permissions.Contains(LOUNGE_VOIDNONPLAYTRIP);
+            }
+
+            return overridePermission;
+        }
+
+        /// <summary>
+        /// Gets the employee number.
+        /// </summary>
+        /// <param name="helper">The helper.</param>
+        /// <param name="employeeNumber">The employee number.</param>
+        /// <returns></returns>
+        protected virtual bool GetEmployeeNumber(IADSHelper helper, out int employeeNumber)
+        {
+            employeeNumber = 0;
+            return true;
+        }
+    }
+}

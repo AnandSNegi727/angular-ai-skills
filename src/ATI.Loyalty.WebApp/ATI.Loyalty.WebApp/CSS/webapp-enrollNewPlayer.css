@@ -1,0 +1,21 @@
+﻿.igdw_HeaderCaption {
+    text-transform: capitalize !important;
+}
+
+.scanPopup {
+    position: fixed;
+    top: 50%;
+    margin-top: -220px;
+    left: 50%;
+    margin-left: -300px;
+}
+
+.CrLtMsg {
+    margin-left: 55px;
+    font-weight: bold;
+    color: red;
+}
+
+.hidePrint {
+    background-color: silver !important;
+}

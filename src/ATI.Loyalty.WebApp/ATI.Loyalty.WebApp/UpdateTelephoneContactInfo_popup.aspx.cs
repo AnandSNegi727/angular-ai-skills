@@ -1,0 +1,556 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using BUSINESS.Manager;
+using BUSINESS.SyncPlayer;
+using Entity;
+using ATI.Loyalty.Common.Shared;
+using HA.HALo.WebApp.App_Constants;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Utitlity;
+
+namespace HA.HALo.WebApp
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <seealso cref="System.Web.UI.Page" />
+    public partial class UpdateTelephoneContactInfo_popup : System.Web.UI.Page
+    {
+
+        #region Private constants
+        /// <summary>
+        /// The phone number too short
+        /// </summary>
+        private const string PHONE_NUMBER_TOO_SHORT = "Phone number is too short";
+        /// <summary>
+        /// The phone number too long
+        /// </summary>
+        private const string PHONE_NUMBER_TOO_LONG = "Phone number is too long";
+        /// <summary>
+        /// The phone type duplicate
+        /// </summary>
+        private const string PHONE_TYPE_DUPLICATE = "Phone Type cannot be duplicate.";
+        /// <summary>
+        /// The save changes
+        /// </summary>
+        private const string SAVE_CHANGES = "Are you sure you want to save these changes?";
+        /// <summary>
+        /// The update telephone con
+        /// </summary>
+        private const string UPDATE_TELEPHONE_CON = "UpdateTelphoneCon";
+        /// <summary>
+        /// The PNL save
+        /// </summary>
+        private const string PNL_SAVE = "pnlSave";
+        /// <summary>
+        /// The player phone type
+        /// </summary>
+        private const string PLAYER_PHONE_TYPE = "Player Phone Type";
+        /// <summary>
+        /// The number
+        /// </summary>
+        private const string NUMBER = "Number";
+        /// <summary>
+        /// The one
+        /// </summary>
+        private const string ONE = "1";
+        /// <summary>
+        /// The four
+        /// </summary>
+        private const string FOUR = "4";
+        /// <summary>
+        /// The playerid
+        /// </summary>
+        private const string PLAYERID = "PlayerId";
+        #endregion
+
+        /// <summary>
+        /// The object session information
+        /// </summary>
+        private SessionInfo _objSessionInfo;
+        /// <summary>
+        /// The LST player phone
+        /// </summary>
+        PlayerPhone lstPlayerPhone = null;
+        /// <summary>
+        /// The other criterias
+        /// </summary>
+        OtherCriteria OtherCriterias = null;
+        /// <summary>
+        /// The manager
+        /// </summary>
+        EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
+
+        /// <summary>
+        /// Handles the Load event of the Page control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            _objSessionInfo = new SessionInfo();
+
+            if (Session["UserSessionData"] != null)
+            {
+                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+            }
+
+            if (!Page.IsPostBack)
+            {
+                OtherCriterias = manager.GetOtherCriteria();
+                Session["lstPlayerPhone"] = null;
+                string id = Request.QueryString["id"];
+                hdnPlayerPhoneID.Value = id;
+                if (Convert.ToInt64(id) > 0)
+                {
+                    BindPhoneStatus();
+                    GetTelephoneContactInfo(Convert.ToInt64(id));
+                }
+                else
+                {
+                    GetPhoneType(Convert.ToInt64(Session["DefaultProp"]), null);
+                    BindPhoneStatus();
+                    ResetAll();
+                }
+            }
+            lblPlayerPhoneMessage.Text = "";
+        }
+
+        /// <summary>
+        /// Resets all.
+        /// </summary>
+        protected void ResetAll()
+        {
+            txtTelephoneNumber.Text = string.Empty;
+            //drpTelephoneStatus.SelectedValue = "1";
+            chkPreference.Checked = false;
+            chkPrefered.Checked = false;
+            ChkOptin.Checked = OtherCriterias.DefaultOptIn;
+            foreach (ListItem item in drpTelephoneStatus.Items)
+            {
+                if (item.Text == "None Provided")
+                {
+                    drpTelephoneStatus.SelectedValue = item.Value;
+                    break;
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Handles the OnClick event of the btnSavePhone control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnSavePhone_OnClick(object sender, EventArgs e)
+        {
+            if (FormValidator.IsDropdownSelected(drpPlayerPhoneType, lblPlayerPhoneMessage, PLAYER_PHONE_TYPE))
+            {
+                return;
+            }
+            if (!(drpTelephoneStatus.SelectedValue == ONE || drpTelephoneStatus.SelectedValue == FOUR))
+            {
+                if (FormValidator.IsRequired(txtTelephoneNumber, lblPlayerPhoneMessage, NUMBER))
+                    return;
+            }
+            if (txtTelephoneNumber.Text.Length > 0 && txtTelephoneNumber.Text.Length < 7)
+            {
+                lblPlayerPhoneMessage.Text = PHONE_NUMBER_TOO_SHORT;
+                return;
+            }
+            if (txtTelephoneNumber.Text.Length > 13)
+            {
+                lblPlayerPhoneMessage.Text = PHONE_NUMBER_TOO_LONG;
+                return;
+            }
+            Regex rx = new Regex(AppConstants.MatchPhonePattern);
+            if (!rx.IsMatch(txtTelephoneNumber.Text))
+            {
+                lblPlayerPhoneMessage.Text = "Telephone Number is not in valid format e.g. (xxx)xxx-xxxx";
+                return;
+            }
+           
+            bool result = ValidateType(Convert.ToInt64(Session[PLAYERID]), Convert.ToInt64(hdnPlayerPhoneID.Value), drpPlayerPhoneType.SelectedItem.Text);
+            if (!result)
+            {
+                lblPlayerPhoneMessage.Text = PHONE_TYPE_DUPLICATE;
+                return;
+            }
+
+            if (IsPreferredRequired(Convert.ToInt64(Request.QueryString["id"])))
+            {
+                if (!chkPrefered.Checked)
+                {
+                    lblPlayerPhoneMessage.Text = GlobalConstants.PlayerPreferredRequired;
+                    return;
+                }
+                else if (!ChkOptin.Checked)
+                {
+                    lblPlayerPhoneMessage.Text = GlobalConstants.PlayerOptInRequired;
+                    return;
+                }
+            }
+
+            lblconfirmText.Text = SAVE_CHANGES;
+            Session[UPDATE_TELEPHONE_CON] = PNL_SAVE;
+            wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+
+            lblconfirmText.Text = SAVE_CHANGES;
+            Session[UPDATE_TELEPHONE_CON] = PNL_SAVE;
+            wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+
+        }
+
+        /// <summary>
+        /// Handles the OnClick event of the btnCancelPhone control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnCancelPhone_OnClick(object sender, EventArgs e)
+        {
+            PlayerPhone playerPhone = GetPlayerPhoneData();
+            lstPlayerPhone = (PlayerPhone)Session["lstPlayerPhone"];
+            if (((Convert.ToInt64(hdnPlayerPhoneID.Value) > 0) && (lstPlayerPhone.PhoneNumber != playerPhone.PhoneNumber
+                || lstPlayerPhone.PhoneTypeID != playerPhone.PhoneTypeID
+                || lstPlayerPhone.Active != playerPhone.Active
+                || lstPlayerPhone.Primary != playerPhone.Primary
+                || lstPlayerPhone.GlobalPrefrence != playerPhone.GlobalPrefrence
+                || lstPlayerPhone.OptIn != playerPhone.OptIn
+                || lstPlayerPhone.BadPhone != playerPhone.BadPhone))
+                || ((Convert.ToInt64(hdnPlayerPhoneID.Value) <= 0) &&
+                (playerPhone.PhoneNumber != ""
+                || playerPhone.Active != true
+                || playerPhone.PhoneTypeID != -1
+                || playerPhone.Primary != false
+                || playerPhone.GlobalPrefrence != false
+                || playerPhone.OptIn != false
+                || playerPhone.BadPhone != false
+                )))
+            {
+                lblconfirmText.Text = "Are you sure you want to discard your changes?";
+                Session["UpdateTelphoneCon"] = "pnlCancel";
+                wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+            }
+            else
+            {
+                wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+                if (Request.QueryString["Tag"] == "ContactInfo")
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
+                }
+                else
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
+                }
+
+            }
+        }
+
+        /// <summary>
+        /// Handles the OnClick event of the btnConfirm control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnConfirm_OnClick(object sender, EventArgs e)
+        {
+            long PlayerID = 0;
+            string strMsg;
+            wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+            if ((string)Session["UpdateTelphoneCon"] == "pnlSave")
+            {
+                PlayerPhone playerPhone = GetPlayerPhoneData();
+
+                if (Convert.ToInt64(hdnPlayerPhoneID.Value) > 0)
+                {
+                    strMsg = "updated.";
+                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerPhone.userId = _objSessionInfo.LoginName;
+                    playerPhone.authorizerID = null;
+                    PlayerID = UpdateContactInformationDAL.UpdatePlayerPhone(playerPhone);
+                }
+                else
+                {
+                    strMsg = "inserted.";
+                    playerPhone.sourcePropertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
+                    playerPhone.userId = _objSessionInfo.LoginName;
+                    playerPhone.authorizerID = null;
+                    PlayerID = UpdateContactInformationDAL.InsertPlayerPhone(playerPhone);
+                }
+                if (PlayerID > 0)
+                {
+                    string UniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                    try
+                    {
+                        long loginUserId;
+                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                        long.TryParse(loginId, out loginUserId);
+                        new Thread(() =>
+                        {
+                            try
+                            {
+                                SyncPlayerData syncPlayer = new SyncPlayerData(Convert.ToInt64(Session["PlayerId"]), UniversalPlayerId, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
+                                syncPlayer.SyncPlayer(loginUserId);
+                            }
+                            catch (Exception ex)
+                            {
+                                ErrorLoggerDAL.ErrorLog("SyncPlayer", "UpdateContactInformation_PopUP", ex.Message);
+                            }
+                        }
+                        ).Start();
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLoggerDAL.ErrorLog("ForceUpdate", "EnrollNewPlayer", ex.Message);
+                    }
+                    lblupdateStatus.Text = "The Contact Information has been " + strMsg;
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                    System.Web.UI.ScriptManager.RegisterStartupScript(Page, this.GetType(), "Refresh", "RefreshDashBoard();", true);
+                }
+                else
+                {
+                    lblupdateStatus.Text = "Something went wrong.";
+                    wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Normal;
+                }
+            }
+            else if ((string)Session["UpdateTelphoneCon"] == "pnlCancel")
+            {
+                lblconfirmText.Text = string.Empty;
+                Session["UpdateTelphoneCon"] = string.Empty;
+                if (Request.QueryString["Tag"] == "ContactInfo")
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
+                }
+                else
+                {
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
+                }
+            }
+
+            lblconfirmText.Text = string.Empty;
+            Session["UpdateTelphoneCon"] = string.Empty;
+        }
+
+        /// <summary>
+        /// Handles the OnClick event of the btnNo control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnNo_OnClick(object sender, EventArgs e)
+        {
+            wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+            if ((string)Session["UpdateTelphoneCon"] == "pnlSave")
+            {
+                lblconfirmText.Text = string.Empty;
+                Session["UpdateTelphoneCon"] = string.Empty;
+            }
+            else if ((string)Session["UpdateTelphoneCon"] == "pnlCancel")
+            {
+                lblconfirmText.Text = string.Empty;
+                Session["UpdateTelphoneCon"] = string.Empty;
+            }
+
+            lblconfirmText.Text = string.Empty;
+            Session["UpdateTelphoneCon"] = string.Empty;
+        }
+
+        /// <summary>
+        /// Handles the OnClick event of the btnYes control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        protected void btnYes_OnClick(object sender, EventArgs e)
+        {
+            wdgConfiramationPopup.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+            wdgUpdateStatus.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
+            if (Request.QueryString["Tag"] == "ContactInfo")
+            {
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopupContact", "CancelPopupContact();", true);
+            }
+            else
+            {
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CancelPopup", "CancelPopup();", true);
+            }
+        }
+
+        #region Binding Methods
+        /// <summary>
+        /// Binds the drop down.
+        /// </summary>
+        /// <param name="drpObject">The DRP object.</param>
+        /// <param name="dataBinder">The data binder.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="text">The text.</param>
+        /// <param name="customSelectText">The custom select text.</param>
+        private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
+        {
+            try
+            {
+                drpObject.DataSource = dataBinder;
+                drpObject.DataTextField = text;
+                drpObject.DataValueField = value;
+                drpObject.DataBind();
+                var li = new ListItem { Text = customSelectText, Value = "-1" };
+                drpObject.Items.Insert(0, li);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("BindDropDown", "Update Telephone Contact Info Page", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Binds the phone status.
+        /// </summary>
+        private void BindPhoneStatus()
+        {
+            try
+            {
+                DataSet ds = EnrollmentDAL.GetContactTypeStatus();
+                drpTelephoneStatus.DataSource = ds.Tables[0];
+                drpTelephoneStatus.DataTextField = "Description";
+                drpTelephoneStatus.DataValueField = "ID";
+                drpTelephoneStatus.DataBind();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPhoneStatus", "UpdateTelephoneContactInfo_popup", ex.Message);
+            }
+        }
+        /// <summary>
+        /// Gets the type of the phone.
+        /// </summary>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <param name="PhoneTypeId">The phone type identifier.</param>
+        private void GetPhoneType(long? propertyId = null, long? PhoneTypeId = null)
+        {
+            try
+            {
+                DataSet ds = UpdateContactInformationDAL.GetPhoneTypeList(propertyId, PhoneTypeId);
+                if (ds != null && ds.Tables[0] != null)
+                {
+                    BindDropDown(drpPlayerPhoneType, ds.Tables[0], "PhoneTypeID", "PhoneTypeDesc");
+                }
+                else
+                {
+                    var li = new ListItem { Text = "-- Select --", Value = "0" };
+                    drpPlayerPhoneType.Items.Insert(0, li);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPhoneType", "Update Telephone Contact Info", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Gets the telephone contact information.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        protected void GetTelephoneContactInfo(long id)
+        {
+            lstPlayerPhone = UpdateContactInformationDAL.GetPhoneById(id);
+            if (lstPlayerPhone != null)
+            {
+                GetPhoneType(null, lstPlayerPhone.PhoneTypeID);
+                drpPlayerPhoneType.SelectedValue = Convert.ToString(lstPlayerPhone.PhoneTypeID);
+                txtTelephoneNumber.Text = lstPlayerPhone.FormattedPhoneNumber;
+                if (lstPlayerPhone.Preferred != null) chkPrefered.Checked = (bool)lstPlayerPhone.Preferred;
+                chkPreference.Checked = Convert.ToBoolean(lstPlayerPhone.GlobalPrefrence);
+                ChkOptin.Checked = lstPlayerPhone.OptIn;
+                Session["lstPlayerPhone"] = lstPlayerPhone;
+                drpTelephoneStatus.SelectedValue = lstPlayerPhone.ContactStatusTypeID.ToString();
+            }
+        }
+
+        /// <summary>
+        /// Gets the player phone data.
+        /// </summary>
+        /// <returns></returns>
+        public PlayerPhone GetPlayerPhoneData()
+        {
+            string phoneNo;
+            var playerPhone = new PlayerPhone();
+            playerPhone.PlayerId = Convert.ToInt64(Session["PlayerId"]);
+            playerPhone.ID = Convert.ToInt64(hdnPlayerPhoneID.Value);
+            playerPhone.ContactStatusTypeID = Convert.ToInt64(drpTelephoneStatus.SelectedValue);
+            playerPhone.Active = true;
+            playerPhone.GlobalPrefrence = chkPreference.Checked;
+            playerPhone.PhoneTypeID = Convert.ToInt64(drpPlayerPhoneType.SelectedValue);
+            var v = txtTelephoneNumber.Text;
+            phoneNo = new string(v.Where(char.IsDigit).ToArray());
+            if (phoneNo.Length == 11 && phoneNo.Substring(0, 1) == "1") phoneNo = phoneNo.Substring(1);
+            playerPhone.PhoneNumber = phoneNo;
+            playerPhone.UpdatedDate = DateTime.Now;
+            playerPhone.UpdatedBy = _objSessionInfo.LoginName;
+            playerPhone.CreatedDate = DateTime.Now;
+            playerPhone.CreatedBy = _objSessionInfo.LoginName;
+            playerPhone.OptIn = ChkOptin.Checked;
+            playerPhone.Preferred = chkPrefered.Checked;
+            playerPhone.GlobalPrefrence = chkPreference.Checked;
+            return playerPhone;
+        }
+        #endregion
+
+        /// <summary>
+        /// Validates the type.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="playerPhoneID">The player phone identifier.</param>
+        /// <param name="phoneType">Type of the phone.</param>
+        /// <returns></returns>
+        private bool ValidateType(long playerID, long playerPhoneID, string phoneType)
+        {
+            bool result = false;
+
+            List<PlayerPhone> lstPlayerAddressCI = (List<PlayerPhone>)Session["CIPhoneList"];
+            if (playerPhoneID == 0)
+            {
+                result = lstPlayerAddressCI.Where(x => x.PhoneTypeDesc == phoneType).Count() < 1;
+            }
+            else
+            {
+                bool IsSame = false;
+                IsSame = lstPlayerAddressCI.Where(x => x.ID == playerPhoneID && x.PhoneTypeDesc == phoneType).Count() > 0;
+                if (IsSame)
+                {
+                    result = lstPlayerAddressCI.Where(x => x.PhoneTypeDesc == phoneType).Count() <= 1;
+
+                }
+                else
+                {
+                    result = lstPlayerAddressCI.Where(x => x.PhoneTypeDesc == phoneType).Count() < 1;
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Check whether preferred required
+        /// </summary>
+        /// <param name="playerPhoneId"></param>
+        /// <returns></returns>
+        private bool IsPreferredRequired(long playerPhoneId)
+        {
+            bool result = true;
+            var lstPlayerPhone = (List<PlayerPhone>)Session["CIPhoneList"];
+            if (lstPlayerPhone != null && lstPlayerPhone.Count > 0)
+            {
+                lstPlayerPhone = lstPlayerPhone.Where(x => x.Preferred == true).ToList();
+                if (lstPlayerPhone.Count > 0 && (playerPhoneId == 0 || lstPlayerPhone[0].ID != playerPhoneId))
+                {
+                    result = false;
+                }
+            }
+            return result;
+        }
+    }
+}

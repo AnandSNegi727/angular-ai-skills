@@ -1,0 +1,182 @@
+﻿<UserControl x:Class="QuickMerge.Controls.UnMerge.uctlUmergeDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+              xmlns:filterEnum="clr-namespace:QuickMerge.Entities"
+             xmlns:converter="clr-namespace:QuickMerge.ValueConverters"
+             xmlns:local="clr-namespace:QuickMerge.ViewModel"
+             mc:Ignorable="d"
+             Width="760" Height="550"
+             d:DesignHeight="600" d:DesignWidth="800"
+             Background="WhiteSmoke">
+    <UserControl.DataContext>
+        <local:UnMergeDetailVM></local:UnMergeDetailVM>
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="FindCriteria" ObjectType="{x:Type local:UnMergeDetailVM}" />
+        <converter:RadioButtonCheckedConverter x:Key="RadioButtonCheckedConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="33*"/>
+            <RowDefinition Height="62*"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="6*"/>
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Header="Search Filters" BorderThickness="2" Margin="6,0,6,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" VerticalAlignment="Center" FontSize="15" Margin="20, 0, 0, 0">Start Date :</Label>
+                        <DatePicker Margin="25, 0, 10, 0" VerticalAlignment="Center" Width="150" SelectedDate="{Binding StartDateFilter}">
+                            <DatePicker.Resources>
+                                <Style TargetType="DatePickerTextBox">
+                                    <Setter Property="Control.Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <TextBox x:Name="StartDate_TextBox" Text="{Binding Path=SelectedStartDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}"/>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DatePicker.Resources>
+                        </DatePicker>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" VerticalAlignment="Center" FontSize="15" Margin="20, 0, 8, 0">End Date :</Label>
+                        <DatePicker Margin="25, 0, 10, 0"  VerticalAlignment="Center" Width="150" SelectedDate="{Binding EndDateFilter}">
+                            <DatePicker.Resources>
+                                <Style TargetType="DatePickerTextBox">
+                                    <Setter Property="Control.Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <TextBox x:Name="EndDate_TextBox" Text="{Binding Path=SelectedEndDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}"/>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DatePicker.Resources>
+                        </DatePicker>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <Label  Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" FontSize="15">Unmerge Status</Label>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton FontSize="15" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Margin="5,0,5,0" GroupName="MergeStatus" 
+                                         IsChecked="{Binding MergeStatusFilter, Converter={StaticResource RadioButtonCheckedConverter}, ConverterParameter={x:Static filterEnum:MergeStatus.All}}"
+                                         >All</RadioButton>
+                        <RadioButton FontSize="15" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Margin="100, 0, 5, 0" GroupName="MergeStatus"                                 
+                                         IsChecked="{Binding MergeStatusFilter, Converter={StaticResource RadioButtonCheckedConverter}, ConverterParameter={x:Static filterEnum:MergeStatus.UnmergePending}}"
+                                         >Pending</RadioButton>
+                    </StackPanel>
+                    <StackPanel  Orientation="Horizontal">
+                        <RadioButton FontSize="15" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Margin="5,0,5,0" GroupName="MergeStatus"
+                                         IsChecked="{Binding MergeStatusFilter, Converter={StaticResource RadioButtonCheckedConverter}, ConverterParameter={x:Static filterEnum:MergeStatus.UnmergeSuccess}}"
+                                         >Success</RadioButton>
+                        <RadioButton FontSize="15" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Margin="66, 0, 5, 0" GroupName="MergeStatus"
+                                         IsChecked="{Binding MergeStatusFilter, Converter={StaticResource RadioButtonCheckedConverter}, ConverterParameter={x:Static filterEnum:MergeStatus.UnmergeFailed}}"
+                                         >Failed</RadioButton>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1">
+                    <StackPanel Visibility="{Binding IsUserPanelVisible}">
+                        <Label Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" FontSize="15">Users</Label>
+                        <ComboBox
+                        Margin="8, 0, 0, 0"
+                        IsEditable="True"
+                        ItemsSource="{Binding Users}"
+                        Text="{Binding UserText, Mode=TwoWay}"
+                        Width="250"
+                        HorizontalAlignment="Left"
+                        IsDropDownOpen="{Binding IsDropDownOpen, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate
+                                DataType="{x:Type local:CheckedListVM}">
+                                    <CheckBox
+                                    Content="{Binding ItemName}"
+                                    IsChecked="{Binding IsChecked}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel>
+                        <Button Style="{StaticResource FlatButton}" Command="{Binding SearchCommand, Mode = OneWay}" Margin="0, 0, 20, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Center">Search
+                            <Button.Background>
+                                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                            </Button.Background>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        <DataGrid IsReadOnly="True" Grid.Row="1" Margin="8" SelectionMode="Single" SelectionUnit="FullRow" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" AutoGenerateColumns="False" ItemsSource="{Binding Path = MergeHistoryRecords}">
+            <DataGrid.Columns >
+                <DataGridTextColumn Header="UnMerge Operation ID" Width="120" Binding="{Binding Path = MergeEnquirySessionId}"/>
+                <DataGridTextColumn Header="Transaction Datetime" Width="150" Binding="{Binding Path = FormattedActualTransactionDateTime, StringFormat = {}{0:g}}"/>
+                <DataGridTextColumn Header="Status" Width="120" Binding="{Binding Path = Status}"/>
+                <DataGridTextColumn Header="Victim Player ID" Width="110" Binding="{Binding Path = VictimPlayerUniversalId}"/>
+                <DataGridTextColumn Header="Survivor Player ID" Width="110" Binding="{Binding Path = SurvivorPlayerUniversalId}"/>
+                <DataGridTextColumn Header="User Name" Width="*" Binding="{Binding Path = UserName}"/>
+            </DataGrid.Columns>
+            <DataGrid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding Path=RowSelectionCommand, Mode=OneWay}" CommandParameter="{Binding Path=SelectedItem ,RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}" />
+            </DataGrid.InputBindings>
+        </DataGrid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,1,350,4" Grid.Row="2">
+            <Button Height="23" HorizontalAlignment="Left"  
+                Name="btnFirst" VerticalAlignment="Bottom" 
+                Width="40" Content="&lt;&lt;" 
+                Command="{Binding FirstCommand}" Opacity="0.75" Margin="3,0,3,0"/>
+            <Button Height="23"  VerticalAlignment="Bottom"
+                Name="btnPrev" Width="40" Command="{Binding PreviousCommand}" 
+                Opacity="0.75" Content="&lt;"/>
+            <StackPanel
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock Margin="3,0,0,0"
+                    Text="{Binding Start}"/>
+                <TextBlock
+                    Text=" to "/>
+                <TextBlock 
+                    Text="{Binding End}"/>
+                <TextBlock Margin="3,0,3,0"
+                    Text=" of "/>
+                <TextBlock Margin="0,0,3,0"
+                    Text="{Binding TotalItems}"/>
+            </StackPanel>
+            <Button Height="23" HorizontalAlignment="Right" 
+                Name="btnNext" VerticalAlignment="Bottom" 
+                Width="40" Content="&gt;" 
+                Command="{Binding NextCommand}" Opacity="0.75" Margin="0,0,3,0"/>
+            <Button Height="23" HorizontalAlignment="Right"  
+                VerticalAlignment="Bottom" Width="40" 
+                Name="btnLast" Command="{Binding LastCommand}" 
+                Opacity="0.75" Content="&gt;&gt;"/>
+            <ComboBox Name="cbNumberOfRecords" 
+                HorizontalAlignment="Left" Margin="3,0,3,0"
+                Width="60" Height="23" SelectedIndex="0"
+                ItemsSource="{Binding PageItems}"
+                SelectedItem="{Binding PageItem, Mode=TwoWay}">
+            </ComboBox>
+        </StackPanel>
+        <Button Style="{StaticResource FlatButton}" Command="{Binding ExportCommand, Mode = OneWay}" Margin="0, 0, 120, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">Export
+            <Button.Background>
+                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+            </Button.Background>
+        </Button>
+        <Button Style="{StaticResource FlatButton}" Command="{Binding CloseCommand, Mode = OneWay}" Margin="0, 0, 20, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">Close
+            <Button.Background>
+                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+            </Button.Background>
+        </Button>
+    </Grid>
+</UserControl>

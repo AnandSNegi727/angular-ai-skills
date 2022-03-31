@@ -1,0 +1,1079 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlGiftPointEarningRatingDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             mc:Ignorable="d" Width="800" Background="GhostWhite" Unloaded="UserControl_Unloaded">
+    <Grid>
+        <Grid.Resources>
+            <Style x:Key="ColumnColor" TargetType="ContentControl">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+        </Grid.Resources>
+        <Border Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <Grid Background="{DynamicResource TitleBackGroundColor}">
+                        <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Bottom" Foreground="White" Margin="5,0,0,5" FontWeight="Bold" >INVENTORY CASH RATINGS</TextBlock>
+                        <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"></Button>
+                    </Grid>
+                </StackPanel>
+                <Grid Grid.Row="1">
+                    <StackPanel Orientation="Vertical">
+                        <Grid x:Name="RatingPanel" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"></RowDefinition>
+                                <RowDefinition Height="Auto"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0" Margin="0,10,0,0">
+                                <ig:XamGrid  Background="GhostWhite" x:Name="CompRatingEarningxamGrid"  Height="165" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" DataContext="{Binding}" Margin="0,-9,0,0">
+
+                                    <ig:XamGrid.Columns>
+
+                                        <ig:TextColumn Key="TransactionDate" HeaderText="Date/Time" FormatString="{}{0:MM/dd/yyyy hh:mm:ss tt}" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="TransactionTypeDesc" HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn x:Name="grdColCompPoint" Key="Earned" HeaderText="Gift Point" FormatString="{}{0:#,0}"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+
+                                    </ig:XamGrid.Columns>
+                                    <ig:XamGrid.EditingSettings>
+                                        <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                                    </ig:XamGrid.EditingSettings>
+                                    <ig:XamGrid.FilteringSettings>
+                                        <ig:FilteringSettings AllowFiltering="FilterMenu" >
+
+                                        </ig:FilteringSettings>
+                                    </ig:XamGrid.FilteringSettings>
+                                    <ig:XamGrid.PagerSettings>
+                                        <ig:PagerSettings AllowPaging="Bottom" PageSize="13" />
+                                    </ig:XamGrid.PagerSettings>
+                                    <ig:XamGrid.SortingSettings>
+                                        <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                                    </ig:XamGrid.SortingSettings>
+                                </ig:XamGrid>
+                                <Label Name="NoTierPointHistory" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                            </Grid>
+
+                            <Grid  Grid.Row="1" Margin="0,20,0,10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="10,0,0,0" Background="#FDFEFE" Name="StRatingTableDetail" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="10,0,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblPlayerId" FontWeight="Bold" Text="PlayerId" Grid.Column="0" Width="120" />
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtPlayerId" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblPropertyName" FontWeight="Bold" Text="PropertyName" Grid.Column="0" Width="120"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtPropertyName" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRatingType" FontWeight="Bold" Text="Rating Type" Grid.Column="0" Width="120"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRatingType" Width="165"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblGameDate" FontWeight="Bold" Text="GameDate" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtGameDate" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblLocationID" FontWeight="Bold" Text="LocationID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtLocationID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblGameID" FontWeight="Bold" Text="GameID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtGameID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="6" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblDeptID" FontWeight="Bold" Text="DeptID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtDeptID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="7" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblAreaID" FontWeight="Bold" Text="AreaID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtAreaID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="8" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTimePlayed" FontWeight="Bold" Text="TimePlayed" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTimePlayed" Width="165" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal" Grid.Row="9" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblMarkerBuyIn" FontWeight="Bold" Text="MarkerBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtMarkerBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="10" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblCpvBuyIn" FontWeight="Bold" Text="CpvBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtCpvBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="11" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblOtherBuyIn" FontWeight="Bold" Text="OtherBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtOtherBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="12" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTotalBuyIn" FontWeight="Bold" Text="TotalBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTotalBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="13" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblCashBuyIn" FontWeight="Bold" Text="CashBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtCashBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="14" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblMoneyBuyIn" FontWeight="Bold" Text="MoneyBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtMoneyBuyIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="15" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblChipIn" FontWeight="Bold" Text="ChipIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtChipIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="16" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblChipOut" FontWeight="Bold"  Text="ChipOut" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtChipOut" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="17" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRedeemCash" FontWeight="Bold" Text="RedeemCash" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRedeemCash" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="18" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRedeemChip" FontWeight="Bold" Text="RedeemChip" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRedeemChip" Width="165" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal" Grid.Row="19" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRatedBy" FontWeight="Bold" Text="RatedBy" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRatedBy" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="20" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblCalcTheoPct" FontWeight="Bold" Text="CalcTheoPct" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtCalcTheoPct" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="21" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTableAveBet" FontWeight="Bold" Text="TableAveBet" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTableAveBet" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="22" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTableActualwin" FontWeight="Bold" Text="TableActualwin" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTableActualwin" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="23" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTableTheoWin" FontWeight="Bold" Text="TableTheoWin" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTableTheoWin" Width="165" />
+                                            </StackPanel>
+
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <StackPanel  Margin="10,0,0,0" Background="#FDFEFE" Name="StRatingSlotDetail" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Grid  Margin="10,0,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblPlayerIdSlot" FontWeight="Bold" Text="PlayerId" Grid.Column="0" Width="120" />
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtPlayerIdSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblPropertyNameSlot" FontWeight="Bold" Text="PropertyName" Grid.Column="0" Width="120"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtPropertyNameSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="2" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRatingTypeSlot" FontWeight="Bold" Text="Rating Type" Grid.Column="0" Width="120"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRatingTypeSlot" Width="165"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblGameDateSlot" FontWeight="Bold" Text="GameDate" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtGameDateSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="4" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblMachineID" FontWeight="Bold" Text="MachineID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtMachineID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="5" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblGameIDSlot" FontWeight="Bold" Text="GameID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtGameIDSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="6" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblDenomId" FontWeight="Bold" Text="DenomId" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtDenomId" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="7" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTimePlayedSlot" FontWeight="Bold" Text="TimePlayed" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTimePlayedSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="8" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblEftIn" FontWeight="Bold" Text="EftIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtEftIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="9" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblWatIn" FontWeight="Bold" Text="WatIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtWatIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="10" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblPromoIn" FontWeight="Bold" Text="PromoIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtPromoIn" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="11" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTotalBuyInSlot" FontWeight="Bold" Text="TotalBuyIn" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTotalBuyInSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="12" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblJackpotsWon" FontWeight="Bold" Text="JackpotsWon" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtJackpotsWon" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="13" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblCalcTheoPctSlot" FontWeight="Bold" Text="CalcTheoPct" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtCalcTheoPctSlot" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="14" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblSlotAvgBet" FontWeight="Bold" Text="SlotAvgBet" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtSlotAvgBet" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="15" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblSlotActualwin" FontWeight="Bold" Text="SlotActualwin" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtSlotActualwin" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="16" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblSlotTheoWin" FontWeight="Bold"  Text="SlotTheoWin" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtSlotTheoWin" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="17" Height="20">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblThemeID" FontWeight="Bold" Text="ThemeID" Width="120" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtThemeID" Width="165" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <StackPanel Margin="10,0,0,0" Background="#FDFEFE" Name="StRatingDetail" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="10,0,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblCheckNumber" FontWeight="Bold" Text="CheckNumber" Grid.Column="0" Width="140" />
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtCheckNumber" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRetailOutletID" FontWeight="Bold" Text="RetailOutletID" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRetailOutletID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblIssueEmployee" FontWeight="Bold" Text="IssueEmployee" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtIssueEmployee" Width="165"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblStoreDescription" FontWeight="Bold" Text="StoreDescription" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtStoreDescription" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRoomAmount" FontWeight="Bold" Text="RoomAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRoomAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblFoodAmount" FontWeight="Bold" Text="FoodAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtFoodAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="6" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblBeverageAmount" FontWeight="Bold" Text="BeverageAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtBeverageAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="7" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTransportationAmount" FontWeight="Bold" Text="TransportationAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTransportationAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="8" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblSpaAmount" FontWeight="Bold" Text="SpaAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtSpaAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="9" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblRetailAmount" FontWeight="Bold" Text="RetailAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtRetailAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="10" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblMiscAmount" FontWeight="Bold" Text="MiscAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtMiscAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="11" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTax" FontWeight="Bold" Text="Tax" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTax" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="12" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblTip" FontWeight="Bold" Text="Tip" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtTip" Width="165" />
+                                            </StackPanel>
+
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <StackPanel Margin="10,0,0,0" Background="#FDFEFE" Name="HotelRatingDetail" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="10,0,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelPlayerId" FontWeight="Bold" Text="Player ID" Grid.Column="0" Width="140" />
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelPlayerId" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelPropertyName" FontWeight="Bold" Text="Property Name" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelPropertyName" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelRatingType" FontWeight="Bold" Text="Rating Type" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelRatingType" Width="165"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelGameDate" FontWeight="Bold" Text="Gaming Date" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelGameDate" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelReservationID" FontWeight="Bold" Text="ReservationID" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelReservationID" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelEntertainmentAmount" FontWeight="Bold" Text="Entertainment Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelEntertainmentAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="6" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelTotalAmount" FontWeight="Bold" Text="Total Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelTotalAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="7" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Text="Beverage Amount" FontWeight="Bold" Name="lblHotelBeverageAmount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelBeverageAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="8" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelFoodAmount" FontWeight="Bold" Text="Food Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelFoodAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="9" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelMiscAmount" FontWeight="Bold" Text="Misc Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelMiscAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="10" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelRetailAmount" FontWeight="Bold" Text="Retail Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelRetailAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="11" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelRoomAmount" FontWeight="Bold" Text="Room Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelRoomAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="12" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelTransportationAmount" FontWeight="Bold" Text="Transportation Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelTransportationAmount" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="13" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblHotelSpaAmount" FontWeight="Bold" Text="Spa Amount" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtHotelSpaAmount" Width="165" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+                                <StackPanel Margin="10,0,0,0" Background="#FDFEFE" Name="ParimutuelRatingDetail" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="10,0,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelPlayerId" FontWeight="Bold" Text="Player ID" Grid.Column="0" Width="140" />
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelPlayerId" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelPropertyName" FontWeight="Bold" Text="Property Name" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelPropertyName" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelRatingType" FontWeight="Bold" Text="Rating Type" Grid.Column="0" Width="140"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelRatingType" Width="165"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelActualWin" FontWeight="Bold" Text="ParimutuelActualWin" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelActualWin" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelHandle" FontWeight="Bold" Text="ParimutuelHandle" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelHandle" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelTheoWin" FontWeight="Bold" Text="ParimutuelTheoWin" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelTheoWin" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="6" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Name="lblParimutuelGames" FontWeight="Bold" Text="ParimutuelGames" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelGames" Width="165" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="7" Height="30">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Height="20" Text="RFactor" FontWeight="Bold" Name="lblParimutuelRFactor" Width="140" Grid.Column="0"/>
+                                                </Grid>
+                                                <TextBlock Height="23" Name="txtParimutuelRFactor" Width="165" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+
+                                <StackPanel  Margin="10,0,10,0" Name="StRatingUpComingDetail" Background="#FDFEFE" Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="1" Visibility="Hidden">
+                                    <ScrollViewer Height="239"  Grid.Row="0"  Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                                        <Grid  Margin="10,0,10,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="60">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                </Grid>
+                                                <TextBlock Name="txtFlexRuleName" TextWrapping="Wrap" Width="336" Margin="0,4" />
+                                            </StackPanel>
+
+                                        </Grid>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                        <Grid  x:Name="PrizePanel" Visibility="Collapsed">
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="0,0,0,2"/>
+                                </Style>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="TextAlignment" Value="Left"/>
+                                    <Setter Property="VerticalAlignment" Value="Top"/>
+                                    <Setter Property="MinHeight" Value="20"/>
+                                    <Setter Property="IsReadOnly" Value="True"/>
+                                    <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
+                                    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10"/>
+
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="5"/>
+                                <!--Gap-->
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="5"/>
+                                <!--Gap-->
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="50"/>
+                                <RowDefinition Height="5"/>
+                                <!--Gap-->
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="5"/>
+                                <!--Gap-->
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="30"/>
+                                <RowDefinition Height="5"/>
+                                <!--Gap-->
+                            </Grid.RowDefinitions>
+                            <TextBlock Name="lblTransactionType"  Text="Transaction Type:" Grid.Column="1" Grid.Row="1" />
+                            <TextBlock Name="lblTransactionDate"  Text="Transaction Date:" Grid.Column="3" Grid.Row="1" />
+                            <TextBlock Name="lblInventoryCash"  Text="Inventory Cash:" Grid.Column="1" Grid.Row="4" />
+                            <TextBlock Name="lblIssuer"  Text="Issuer:" Grid.Column="3" Grid.Row="4" />
+                            <TextBlock Name="lblReason"  Text="Reason:" Grid.Column="1" Grid.Row="7" />
+                            <TextBlock Name="lblComments"  Text="Comments:" Grid.Column="3" Grid.Row="7" />
+                            <TextBlock Name="lblPrizeName"  Text="Prize Name:" Grid.Column="1" Grid.Row="10" />
+                            <TextBlock Name="lblPrizeActualCost"  Text="Prize-Actual Cost:" Grid.Column="3" Grid.Row="10" />
+                            <TextBlock Name="lblPrizeValue"  Text="Prize Value" Grid.Column="1" Grid.Row="13" />
+
+                            <TextBox Name="txtBoxTransactionType"   Grid.Column="1" Grid.Row="2" />
+                            <TextBox Name="txtBoxTransactionDate"  Grid.Column="3" Grid.Row="2" />
+                            <TextBox Name="txtBoxInventoryCash"   Grid.Column="1" Grid.Row="5" />
+                            <TextBox Name="txtBoxIssuer"   Grid.Column="3" Grid.Row="5" />
+                            <TextBox Name="txtBoxReason"   Grid.Column="1" Grid.Row="8" />
+                            <TextBox Name="txtBoxComments"   Grid.Column="3" Grid.Row="8" />
+                            <TextBox Name="txtBoxPrizeName"   Grid.Column="1" Grid.Row="11" />
+                            <TextBox Name="txtBoxPrizeActualCost"   Grid.Column="3" Grid.Row="11" />
+                            <TextBox Name="txtBoxPrizeValue"   Grid.Column="1" Grid.Row="14" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+                <Button Content="Cancel" Height="28" HorizontalAlignment="Right" Grid.Row="3" Margin="10" Name="btnCancel" VerticalAlignment="Top" Width="105" Click="btnCancel_Click" />
+            </Grid>
+        </Border>
+
+        <!--<Border Name="DialogRatingDetails" Height="auto" Width="auto" VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="2">
+
+        </Border>-->
+
+    </Grid>
+</UserControl>
+
+
+
+    

@@ -1,0 +1,398 @@
+﻿
+.MessageBox
+{
+    width: 94.8%;
+    background: #fff;
+    padding: 10px;
+}
+
+.MessageBox table
+{
+    padding: 0;
+}
+.MessageBox table tr td
+{
+    padding: 0 0 10px 0;
+}
+
+.MessageBox table td h1
+{
+    font: bold 13px Arial;
+    margin: 0 0 3px 0;
+}
+
+.MessageBox table td h1 span
+{
+    text-transform: uppercase;
+}
+
+.MessageBox table td p
+{
+    padding: 0;
+    margin: 0;
+}
+
+.MessageTypeBox
+{
+    height: 50px;
+    margin: 5px 0 25px 0;
+    float: left;
+}
+
+.MessageTypeBox textarea
+{
+    width: 475px;
+    height: 42px;
+    border: none;
+    padding: 8px;
+    float: left;
+}
+
+.MessageTypeBox button, input[type="submit"]
+{
+    float: left;
+    margin: 15px 0 0 15px;
+    border: none;
+    line-height: 12px;
+    cursor: pointer;
+}
+
+.btn-add
+{
+    min-width: 60px;
+    min-height: 30px;
+    background: transparent url("../img/addNewIcon.png") no-repeat right 2px;
+    border: none;
+    padding: 0 20px 0 0;
+    font: normal 12px Arial;
+}
+
+.btn-add:active
+{    
+    background: transparent url("../img/addNewIconActive.png") no-repeat right 2px;
+}
+
+.MessageForm
+{
+    width: 100%;
+    float: left;
+}
+
+.MessageForm table
+{
+    padding: 0;
+    margin: 0;
+    font: bold 12px Arial;
+}
+
+.MessageForm table select
+{
+    width: 150px;
+}
+
+.popup-footer
+{
+    float: left;
+    padding: 3px;
+    width: 100%;
+    margin: 20px 0 0 0;
+}
+
+.btn-primary
+{
+    min-width: 80px;
+    min-height: 30px;
+    background: #444;
+    color: #fff;
+    margin: 0 10px 0 0;
+    border: none;
+    cursor: pointer;
+}
+
+
+.heading-buttons
+{
+    width: auto;
+}
+
+.pull-right
+{
+    float: right;
+}
+
+.borderBox
+{
+    border: 1px solid #000;
+    padding: 0;
+    float: left;
+}
+
+/*Large Window Popup*/
+/********** MODAL WINDOW ************/
+.window-lg
+{
+    position: fixed;
+    margin-top: 100px;
+    height: 450px;
+    display: none;
+    z-index: 9999;
+    padding: 0px;
+    border: 1px solid #e6e6e6;
+    color: #000000;
+    background-color: #e6e6e6;
+    width: 860px;
+}
+.window-lg .popup-header
+{
+    padding: 8px 5px;
+    font-weight: bold;
+}
+.window-lg .popup-button
+{
+    clear: both;
+    text-align: right;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.window-lg .close-link
+{
+    background: url(../images/imgWhiteX.png) 50px 0px no-repeat;
+    display: block;
+    text-decoration: none;
+    width: 74px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    float: right;
+    height: 25px;
+    line-height: 25px;
+    margin-top: -3px;
+}
+.window-lg .close-link:hover
+{
+    text-decoration: underline;
+}
+
+.infoBox
+{
+    margin: 10px 15px;
+}
+
+.infoBox table .comment
+{
+    font: bold 12px Arial;
+}
+
+.infoBox table .reply
+{
+    padding-left: 25px;
+}
+
+.infoBox p
+{
+    margin: 5px 0 2px 0;
+}
+
+.infoBox ul
+{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+.infoBox ul li
+{
+    margin: 0 0 0 15px;
+    line-height: 18px;
+}
+
+.popup-left
+{
+    width: 247px;
+    float: left;
+    padding: 0;
+    height: 395px;
+    background: #fff;
+    border-right: 1px solid #000;
+}
+
+.popup-right
+{
+    width: 600px;
+    float: right;
+    height: 358px;
+}
+
+/*Message Box Large*/
+.MessageBox-lg
+{
+    width: 94.8%;
+    min-height: 289px;
+    padding: 0 10px;
+    background: #fff;
+}
+
+.MessageBox-lg table
+{
+    padding: 0;
+    }
+.MessageBox-lg table tr td
+{
+    padding: 5px 0 10px 0;
+}
+
+.MessageBox-lg table td h1
+{
+    font: bold 13px Arial;
+    margin: 0 0 3px 0;
+}
+
+.MessageBox-lg table td h1 span
+{
+    text-transform: uppercase;
+}
+
+.MessageBox-lg table td p
+{
+    padding: 0;
+    margin: 0;
+}
+
+.MessageForm-lg-bg
+{
+    background: #b3b8b6;
+    border-top: 1px solid #000;
+    height: 154px;
+}
+
+.MessageForm
+{
+    width: 100%;
+    float: left;
+}
+
+.MessageForm-lg table
+{
+    padding: 0;
+    margin: 10px 0 0 0;
+    font: bold 12px Arial;
+}
+
+.MessageForm-lg table td
+{
+    padding: 2px 6px;
+}
+
+.MessageForm-lg table select
+{
+    width: 150px;
+}
+
+.popup-footer-lg
+{
+    width: 100%;
+    background: #000;
+    opacity: 0.8;
+    position: absolute;
+    height: 30px;
+    left:0;
+    display:block;
+    bottom: 3px;
+    color: #fff;
+    line-height: 30px;
+}
+
+ul.popup-footer-nav-left
+{
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0; 
+    float:left;
+    width:248px;
+}
+
+ul.popup-footer-nav-left li
+{
+    display: inline;
+    list-style: none;
+    padding: 0;
+    color: #fff;
+}
+
+ul.popup-footer-nav-left li a
+{
+    color: #fff;
+    margin: 0 22px;
+    text-decoration: underline;
+}
+
+ul.popup-footer-nav-left li a:hover
+{
+    color: #fff;
+    text-decoration: none;
+}
+
+ul.popup-footer-nav-right
+{
+    display: block;
+    list-style: none;
+    margin: 0 0 0 70px;
+    padding: 0;
+    float:left;
+    width:520px;
+}
+
+ul.popup-footer-nav-right li
+{
+    display: inline;
+    list-style: none;
+    padding: 0;
+    color: #fff;
+}
+
+ul.popup-footer-nav-right li a
+{
+    color: #fff;
+    margin: 0 22px;
+    text-decoration: none;
+}
+
+ul.popup-footer-nav-right1
+{
+    display: block;
+    list-style: none;
+    margin: 0 0 0 70px;
+    padding: 0;
+    float:left;
+    width:520px;
+}
+
+ul.popup-footer-nav-right1 li
+{
+    display: inline;
+    list-style: none;
+    padding: 0;
+    color: #fff;
+}
+
+ul.popup-footer-nav-right1 li a
+{
+    color: #fff;
+    margin: 0 22px;
+    text-decoration: none;
+}
+
+
+ul.popup-footer-nav-right li a:hover
+{
+    color: #fff;
+    text-decoration: underline;
+}
+
+
+
+

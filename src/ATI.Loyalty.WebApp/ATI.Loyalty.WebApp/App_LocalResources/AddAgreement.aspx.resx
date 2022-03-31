@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="btnAddTxt" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="btnCancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btnNoClickedTxt" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="btnSaveTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="btnYesClickedTxt" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="chkBucketAwardTxt" xml:space="preserve">
+    <value>Bucket Award</value>
+  </data>
+  <data name="chkCompTxt" xml:space="preserve">
+    <value>Comp</value>
+  </data>
+  <data name="CHkDay1" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="CHkDay2" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="CHkDay3" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="CHkDay4" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="CHkDay5" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="CHkDay6" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="CHkDay7" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="chkOfferrTxt" xml:space="preserve">
+    <value>Offer</value>
+  </data>
+  <data name="chkPromoAmountTxt" xml:space="preserve">
+    <value>Promo</value>
+  </data>
+  <data name="ddlDaysYearlyTxt" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="ddlDestinationValue1" xml:space="preserve">
+    <value>Select One</value>
+  </data>
+  <data name="ddlDestinationValue2" xml:space="preserve">
+    <value>Select Two</value>
+  </data>
+  <data name="ddlExpiryTxt1" xml:space="preserve">
+    <value>Day(s)</value>
+  </data>
+  <data name="ddlExpiryTxt2" xml:space="preserve">
+    <value>Hour(s)</value>
+  </data>
+  <data name="DdlMonth1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="DdlMonth10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="DdlMonth11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="DdlMonth12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="DdlMonth2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="DdlMonth3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="DdlMonth4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="DdlMonth5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="DdlMonth6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="DdlMonth7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="DdlMonth8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="DdlMonth9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Expiration</value>
+  </data>
+  <data name="InitialisedScriptFun" xml:space="preserve">
+    <value>InitialisedScript();</value>
+  </data>
+  <data name="InitialisedScriptkey" xml:space="preserve">
+    <value>InitialisedScript</value>
+  </data>
+  <data name="InitialisedScriptProgressFun" xml:space="preserve">
+    <value>hideProgressBar();</value>
+  </data>
+  <data name="InitialisedScriptProgresskey" xml:space="preserve">
+    <value>hideProgressBar</value>
+  </data>
+  <data name="InsuranceExpErrMsg" xml:space="preserve">
+    <value>The insurance for {0} has expired. Do you wish to continue ?</value>
+  </data>
+  <data name="lblAdCoOpTxt" xml:space="preserve">
+    <value>Ad Co-op</value>
+  </data>
+  <data name="lblArrivalTimeTxt" xml:space="preserve">
+    <value>Arrival Time</value>
+  </data>
+  <data name="lblBenefitDescriptionTxt" xml:space="preserve">
+    <value>Benefits Description</value>
+  </data>
+  <data name="lblCarrierTxt" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="lblCityofOriginTxt" xml:space="preserve">
+    <value>City of Origin</value>
+  </data>
+  <data name="lblCommisionStrategyTxT" xml:space="preserve">
+    <value>Commission Strategy</value>
+  </data>
+  <data name="lblDepatrTimeTxt" xml:space="preserve">
+    <value>Depart Time</value>
+  </data>
+  <data name="lblDescriptionTxt" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="lblDestinationTxt" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="lblEndDateTxt" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="lblErrScheduleMsg" xml:space="preserve">
+    <value>Agreement cannot be made active since all of schedules have already expired.</value>
+  </data>
+  <data name="lblExpiryTxt" xml:space="preserve">
+    <value>Expiration</value>
+  </data>
+  <data name="lblInvoiceTxt" xml:space="preserve">
+    <value>Invoice To</value>
+  </data>
+  <data name="lblLetterTemplateTxt" xml:space="preserve">
+    <value>Letter Template</value>
+  </data>
+  <data name="lblMaxPassengersTxt" xml:space="preserve">
+    <value>Max Passengers</value>
+  </data>
+  <data name="lblMealsMeals" xml:space="preserve">
+    <value>Meals</value>
+  </data>
+  <data name="lblNameTxt" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="lblNoCommissionTxt" xml:space="preserve">
+    <value>No Commission</value>
+  </data>
+  <data name="lblNoOfChartersTxt" xml:space="preserve">
+    <value>No. of Charters</value>
+  </data>
+  <data name="lblNoOfNightTxt" xml:space="preserve">
+    <value>##</value>
+  </data>
+  <data name="lblOfferTxt" xml:space="preserve">
+    <value>Benefits</value>
+  </data>
+  <data name="lblOperatorTxt" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="lblOtherDbtTxt" xml:space="preserve">
+    <value>Other Debt</value>
+  </data>
+  <data name="lblPerCustomerTxt" xml:space="preserve">
+    <value>Per Customer</value>
+  </data>
+  <data name="lblrdPerBusTxt" xml:space="preserve">
+    <value>Per Charter</value>
+  </data>
+  <data name="lblRecurrenceRangeTxt" xml:space="preserve">
+    <value>Recurrence Range</value>
+  </data>
+  <data name="lblRecurrenceStartDateTxt" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="lblScheduleDetailTxt" xml:space="preserve">
+    <value>Schedule Detail</value>
+  </data>
+  <data name="lblScheduleNameTxt" xml:space="preserve">
+    <value>Schedule Name</value>
+  </data>
+  <data name="lblStartDateTxt" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="lblStatusTxt" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="lblTieredStrategyTxt" xml:space="preserve">
+    <value>Tiered Strategy</value>
+  </data>
+  <data name="lblTourArrivalTime1Txt" xml:space="preserve">
+    <value>Arrival Time</value>
+  </data>
+  <data name="lblTourDepartTime1Txt" xml:space="preserve">
+    <value>Depart Time</value>
+  </data>
+  <data name="lblTourTimeTxt" xml:space="preserve">
+    <value>Tour Time</value>
+  </data>
+  <data name="lblYourCostTxt" xml:space="preserve">
+    <value>Tour Cost</value>
+  </data>
+  <data name="NoDataFoundMsg" xml:space="preserve">
+    <value>No Data Found</value>
+  </data>
+  <data name="pnlMonthlyTxt" xml:space="preserve">
+    <value>Day of Month</value>
+  </data>
+  <data name="rdEndByTxt" xml:space="preserve">
+    <value>End By:</value>
+  </data>
+  <data name="RdInvoiceValue1" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="RdInvoiceValue2" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="rdMonthlyTxt" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="rdNoEndDateTxt" xml:space="preserve">
+    <value>No End Date</value>
+  </data>
+  <data name="rdOccueencesTxt" xml:space="preserve">
+    <value>Occurences:</value>
+  </data>
+  <data name="rdSpecificDateTxt" xml:space="preserve">
+    <value>Specific Date</value>
+  </data>
+  <data name="rdWeeklyTxt" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="rdYearlyTxt" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="reqCustomerSpendTxt" xml:space="preserve">
+    <value>Customer Spend</value>
+  </data>
+  <data name="SelectOneTxt" xml:space="preserve">
+    <value>Select One</value>
+  </data>
+  <data name="SelectTxt" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="timeFormat" xml:space="preserve">
+    <value>hh:mm tt</value>
+  </data>
+  <data name="TourNigjtTxt" xml:space="preserve">
+    <value># of Nights</value>
+  </data>
+  <data name="ViewTourTxt" xml:space="preserve">
+    <value>View Tour</value>
+  </data>
+  <data name="WebDataGridColumnHeaderArrivalTime" xml:space="preserve">
+    <value>Arrival Time</value>
+  </data>
+  <data name="WebDataGridColumnHeaderDepartDate" xml:space="preserve">
+    <value>Depart Date</value>
+  </data>
+  <data name="WebDataGridColumnHeaderEndBy" xml:space="preserve">
+    <value>End By</value>
+  </data>
+  <data name="WebDataGridColumnHeaderEndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="WebDataGridColumnHeaderNight" xml:space="preserve">
+    <value># Night</value>
+  </data>
+  <data name="WebDataGridColumnHeaderOccurs" xml:space="preserve">
+    <value>Occurs</value>
+  </data>
+  <data name="WebDataGridColumnHeaderRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="WebDataGridColumnHeaderStartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="WebDataGridColumnHeaderType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+</root>

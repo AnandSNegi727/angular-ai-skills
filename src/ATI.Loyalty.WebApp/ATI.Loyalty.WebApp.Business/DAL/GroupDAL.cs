@@ -1,0 +1,548 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Transactions;
+using System.Web.Configuration;
+using BUSINESS.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Utitlity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+
+namespace HA.HALo.WebApp.Business
+{
+    public class GroupDAL : IGroupDal
+    {
+        public List<GroupDetail> GetGroups(GroupDetail objEntity)
+        {
+            var objReturn = new List<GroupDetail>();
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
+            if (objEntity.Id > 0)
+                db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
+
+            if (!string.IsNullOrEmpty(objEntity.Name))
+                db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
+
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        var result = new GroupDetail
+                        {
+                            Id = DataParser.GetSafeLong(dataReader, "ID", 0),
+                            GroupDescription = DataParser.GetSafeString(dataReader, "GroupDescription", string.Empty),
+                            Name = DataParser.GetSafeString(dataReader, "NAME", string.Empty),
+                            FromDate = DataParser.GetSafeDateTime(dataReader, "FromDate", DateTime.MinValue),
+                            ToDate = DataParser.GetSafeDateTime(dataReader, "ToDate", DateTime.MinValue),
+                            Active = DataParser.GetSafeBool(dataReader, "Active", false),
+                            PropertyIds = DataParser.GetSafeString(dataReader, "PropertyIds", string.Empty),
+                            CreatedDate = DataParser.GetSafeDateTime(dataReader, "CreatedDate", DateTime.MinValue),
+                            CreatedBy = DataParser.GetSafeString(dataReader, "CreatedBy", string.Empty),
+                            UpdatedDate = DataParser.GetSafeDateTime(dataReader, "UpdatedDate", DateTime.MinValue),
+                            UpdatedBy = DataParser.GetSafeString(dataReader, "UpdatedBy", string.Empty),
+                        };
+                        objReturn.Add(result);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetGroups", "PlayerGroupDAL", ex.Message);
+            }
+            return objReturn;
+        }
+
+        /// <summary>
+        /// Get Player Group 
+        /// </summary>
+        /// <param name="objEntity"></param>
+        /// <returns></returns>
+        public static DataSet GetGroupDetails(GroupDetail objEntity)
+        {
+            DataSet ds = new DataSet();
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
+            if (objEntity.Id > 0)
+                db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
+
+            if (!string.IsNullOrEmpty(objEntity.Name))
+                db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
+
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetGroups", "PlayerGroupDAL", ex.Message);
+            }
+            return ds;
+        }
+
+        /// <summary>
+        /// Insert Player Group
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public long InsertGroup(GroupDetail objEntity)
+        {
+            long saved = 0;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Insert");
+            db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
+            db.AddInParameter(dbCommand, "@GroupDescription", DbType.String, objEntity.GroupDescription);
+            db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, objEntity.FromDate);
+            db.AddInParameter(dbCommand, "@ToDate", DbType.DateTime, objEntity.ToDate);
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            db.AddInParameter(dbCommand, "@PropertyIds", DbType.AnsiString, objEntity.PropertyIds);
+            if (objEntity.GroupMultiplier != null)
+            {
+                db.AddInParameter(dbCommand, "@MultiplierName", DbType.AnsiString, objEntity.GroupMultiplier.Name);
+                db.AddInParameter(dbCommand, "@MultiplierDescription", DbType.AnsiString,
+                    objEntity.GroupMultiplier.Description);
+                db.AddInParameter(dbCommand, "@Basis", DbType.Decimal, objEntity.GroupMultiplier.Basis);
+                db.AddInParameter(dbCommand, "@factor", DbType.Decimal, objEntity.GroupMultiplier.Factor);
+            }
+            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, objEntity.CreatedBy);
+            try
+            {
+                var obj = db.ExecuteScalar(dbCommand);
+
+                if (obj != null)
+                {
+                    saved = Convert.ToInt64(obj);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("InsertGroup", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Update Player Group
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public long UpdateGroup(GroupDetail objEntity)
+        {
+            long saved = 0;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Update");
+            db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
+            db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
+            db.AddInParameter(dbCommand, "@GroupDescription", DbType.String, objEntity.GroupDescription);
+            db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, objEntity.FromDate);
+            db.AddInParameter(dbCommand, "@ToDate", DbType.DateTime, objEntity.ToDate);
+            db.AddInParameter(dbCommand, "@PropertyIds", DbType.AnsiString, objEntity.PropertyIds);
+            if (objEntity.GroupMultiplier != null)
+            {
+                db.AddInParameter(dbCommand, "@MultiplierName", DbType.AnsiString, objEntity.GroupMultiplier.Name);
+                db.AddInParameter(dbCommand, "@MultiplierDescription", DbType.AnsiString,
+                    objEntity.GroupMultiplier.Description);
+                db.AddInParameter(dbCommand, "@Basis", DbType.Decimal, objEntity.GroupMultiplier.Basis);
+                db.AddInParameter(dbCommand, "@factor", DbType.Decimal, objEntity.GroupMultiplier.Factor);
+            }
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, objEntity.UpdatedBy);
+            db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, objEntity.UpdatedDate);
+            try
+            {
+                var obj = db.ExecuteScalar(dbCommand);
+
+                if (obj != null)
+                {
+                    saved = Convert.ToInt64(obj);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdateGroup", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Determines whether [is group already exists] [the specified name].
+        /// </summary>
+        /// <param name="Name">The name.</param>
+        /// <param name="ID">The identifier.</param>
+        /// <returns></returns>
+        public DataSet IsGroupAlreadyExists(string Name, long ID)
+        {
+            DataSet ds = new DataSet();
+            Database db = DatabaseFactory.CreateDatabase();
+            try
+            {
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Group_IsExistsGroup");
+                db.AddInParameter(dbCommand, "@GroupName", DbType.String, Name);
+                db.AddInParameter(dbCommand, "@ID", DbType.String, ID);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdateGroup", "PlayerGroupDAL", ex.Message);
+            }
+            return ds;
+
+        }
+
+        /// <summary>
+        /// Update Player Group Multiplier
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public long UpdateGroupMultiplier(GroupMultiplier objEntity)
+        {
+            long saved = 0;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Multiplier_Update");
+            db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.ID);
+            db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
+            db.AddInParameter(dbCommand, "@Description", DbType.String, objEntity.Description);
+            db.AddInParameter(dbCommand, "@Basis", DbType.Decimal, objEntity.Basis);
+            db.AddInParameter(dbCommand, "@Factor", DbType.Decimal, objEntity.Factor);
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, objEntity.UpdatesBy);
+            db.AddInParameter(dbCommand, "@UpdatedDate", DbType.DateTime, objEntity.UpdatedDate);
+            try
+            {
+                var obj = db.ExecuteScalar(dbCommand);
+
+                if (obj != null)
+                {
+                    saved = Convert.ToInt64(obj);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdateOfferDisclaimer", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Update Player Group Multiplier
+        /// </summary>
+        /// <param name="groupID">The group identifier.</param>
+        /// <returns></returns>
+        public static GroupMultiplier GetGroupMultiplierDetail(long groupID)
+        {
+            GroupMultiplier result = null;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_Multiplier_Get]");
+            db.AddInParameter(dbCommand, "@GroupID", DbType.Int64, groupID);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        result = new GroupMultiplier
+                        {
+                            Name = DataParser.GetSafeString(dataReader, "Name", string.Empty),
+                            Description = DataParser.GetSafeString(dataReader, "Description", string.Empty),
+                            Active = DataParser.GetSafeBool(dataReader, "Active", false),
+                            Factor = DataParser.GetSafeDecimal(dataReader, "Factor", 0),
+                            Basis = DataParser.GetSafeDecimal(dataReader, "Basis", 0),
+                        };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdateOfferDisclaimer", "PlayerGroupDAL", ex.Message);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Get Player ID From UniversalPlayerId
+        /// </summary>
+        /// <param name="universalPlayerId">The universal player identifier.</param>
+        /// <returns></returns>
+        public long GetPlayerId(string universalPlayerId)
+        {
+            long playerId = 0;
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase();
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_GetPlayerByUniversalID");
+                db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerId);
+                playerId = (long)db.ExecuteScalar(dbCommand);
+                return playerId;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerId", "PlayerGroupDAL", ex.Message);
+                return playerId;
+            }
+        }
+
+        /// <summary>
+        /// Inserts the group player.
+        /// </summary>
+        /// <param name="lstPlayer">The LST player.</param>
+        /// <param name="userID">The user identifier.</param>
+        /// <returns></returns>
+        public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
+        {
+            long saved;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            using (var objSqlCon = new SqlConnection(strConnectionString))
+            {
+                try
+                {
+                    using (TransactionScope scope = new TransactionScope())
+                    {
+                        using (var bulkCopy = new SqlBulkCopy(strConnectionString, SqlBulkCopyOptions.FireTriggers))
+                        {
+                            bulkCopy.BatchSize = lstPlayer.Count;
+                            bulkCopy.DestinationTableName = "UC_PL_GROUP";
+
+                            var table = new DataTable();
+                            var props =
+                                typeof(PlayerGroupUpload).GetProperties().Where(x => x.Name != "ID").ToList();
+
+                            foreach (var playerInfo in props)
+                            {
+                                bulkCopy.ColumnMappings.Add(playerInfo.Name, playerInfo.Name);
+                                table.Columns.Add(playerInfo.Name, Nullable.GetUnderlyingType(playerInfo.PropertyType) ?? playerInfo.PropertyType);
+                            }
+
+                            var values = new object[props.Count];
+                            foreach (var item in lstPlayer)
+                            {
+                                for (var i = 0; i < values.Length; i++)
+                                {
+                                    values[i] = props[i].GetValue(item.Value, null);
+                                }
+
+                                table.Rows.Add(values);
+                            }
+
+                            bulkCopy.WriteToServer(table);
+                            saved = 1;
+                        }
+
+                        InsertUserTransactionData(objSqlCon, lstPlayer, userID);
+                        scope.Complete();
+                    }
+                   
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog("InsertPlayerGroup", "PlayerGroupDAL", ex.Message);
+                    return 0;
+                }
+                finally
+                {
+                    objSqlCon.Close();
+                }
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Gets the table valued data.
+        /// </summary>
+        /// <param name="objSqlCon">The object SQL con.</param>
+        /// <param name="lstPlayer">The LST player.</param>
+        /// <param name="userID">The user identifier.</param>
+        private static void InsertUserTransactionData(SqlConnection objSqlCon, Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
+        {
+            DataTable tvpDatatable = new DataTable();
+            tvpDatatable.Columns.Add("PlayerID", typeof(long));
+            tvpDatatable.Columns.Add("GroupID", typeof(long));
+            foreach (var playerGroupData in lstPlayer)
+            {
+                tvpDatatable.Rows.Add(playerGroupData.Value.PlayerID, playerGroupData.Value.GroupID);
+            }
+
+            SqlCommand sqlCommand = new SqlCommand("dbo.usp_UC_PL_TransactionLogPlayerGroupMapping_ins", objSqlCon);
+            sqlCommand.CommandType = CommandType.StoredProcedure;
+            SqlParameter tvpParam = sqlCommand.Parameters.AddWithValue("@PL_PlayerGroupMapping", tvpDatatable);
+            tvpParam.SqlDbType = SqlDbType.Structured;
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@UserId";
+            param1.Value = userID;
+
+            SqlParameter param2 = new SqlParameter();
+            param2.ParameterName = "@Source";
+            param2.Value = "Oasis Loyalty Webapp";
+
+            sqlCommand.Parameters.Add(param1);
+            sqlCommand.Parameters.Add(param2);
+
+            if (objSqlCon.State != ConnectionState.Open)
+                objSqlCon.Open();
+            sqlCommand.ExecuteNonQuery();
+        }
+
+        public static long InsertGroupPlayer(long playerId, long groupId, string createdBy)
+        {
+            long saved = 0;
+
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_PromoGroup_Insert");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, "@GroupID", DbType.Int64, groupId);
+            db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
+
+            try
+            {
+                db.ExecuteScalar(dbCommand);
+                saved = 1;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("InsertGroupPlayer", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Gets the player count.
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public static long GetPlayerCount(GroupDetail objEntity)
+        {
+            int playerCounts = 0;
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase();
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_GetCount");
+                db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
+                playerCounts = (Int32)db.ExecuteScalar(dbCommand);
+                return playerCounts;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerCount", "PlayerGroupDAL", ex.Message);
+                return playerCounts;
+            }
+        }
+
+        /// <summary>
+        /// Determines whether [is player exists] [the specified object entity].
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns>
+        ///   <c>true</c> if [is player exists] [the specified object entity]; otherwise, <c>false</c>.
+        /// </returns>
+        public static bool IsPlayerExists(PlayerGroup objEntity)
+        {
+            bool isExists = false;
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase();
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_GetCount");
+                db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.GroupId);
+                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, objEntity.PlayerId);
+                var playerCounts = (Int32)db.ExecuteScalar(dbCommand);
+                if (playerCounts > 0)
+                    isExists = true;
+                return isExists;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("IsPlayerExists", "PlayerGroupDAL", ex.Message);
+                return isExists;
+            }
+        }
+
+        /// <summary>
+        /// Gets the player list status.
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public static PlayerGroup GetPlayerListStatus(PlayerGroup objEntity)
+        {
+            var objReturn = new PlayerGroup();
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_PlayerListStatus");
+            if (objEntity.GroupId > 0)
+                db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.GroupId);
+
+            if (objEntity.PlayerId > 0)
+                db.AddInParameter(dbCommand, "@PlayerId", DbType.String, objEntity.PlayerId);
+
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        objReturn = new PlayerGroup
+                        {
+                            PlayerName = DataParser.GetSafeString(dataReader, "FullName", string.Empty),
+                            UniversalPlayerId = DataParser.GetSafeString(dataReader, "UniversalPlayerId", string.Empty),
+                        };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerListStatus", "PlayerGroupDAL", ex.Message);
+            }
+            return objReturn;
+        }
+
+        /// <summary>
+        /// Clears the list.
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public static long ClearList(GroupDetail objEntity)
+        {
+            long saved = 0;
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase();
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_Delete");
+                db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
+                var obj = db.ExecuteNonQuery(dbCommand);
+                saved = Convert.ToInt64(obj);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ClearList", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
+
+        /// <summary>
+        /// Gets the player list by group.
+        /// </summary>
+        /// <param name="GroupID">The group identifier.</param>
+        /// <returns></returns>
+        public static DataSet GetPlayerListByGroup(long GroupID)
+        {
+            var ds = new DataSet();
+            Database db = DatabaseFactory.CreateDatabase();
+            try
+            {
+                DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_GROUP_GetPlayerListbyGroup]");
+                db.AddInParameter(dbCommand, "@ID ", DbType.Int64, GroupID);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerListByGroup", "PlayerGroupDAL", ex.Message);
+            }
+            return ds;
+        }
+    }
+}

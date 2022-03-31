@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace BatchEnrollCardPrint.Enum
+{
+    public enum EncoderType
+    {
+        DataCard = 0,
+        Evolis = 1,
+        XPSCard = 2
+    }
+}

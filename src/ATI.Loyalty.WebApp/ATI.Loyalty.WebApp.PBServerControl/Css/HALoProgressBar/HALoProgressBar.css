@@ -1,0 +1,65 @@
+﻿.w-hidden
+{
+    position: absolute;
+    visibility: hidden;
+    top: -10000px;
+    left: -10000px;
+}
+
+.w-progress-wrap
+{
+    border-bottom: #fcfcfc 1px solid;
+    border-left: #fcfcfc 1px solid;
+    overflow: hidden;
+    border-top: #fcfcfc 1px solid;
+    border-right: #fcfcfc 1px solid;
+    font-family: helvetica,tahoma,verdana,sans-serif;
+}
+.w-progress-inner
+{
+    position: relative;
+    background: #fcfcfc repeat-x;
+    height: 18px;
+}
+.w-progress-bar
+{
+    width: 0px;
+    background: #fcfcfc repeat-x left center;
+    float: left;
+    height: 18px; 
+}
+.w-progress-text
+{
+    position: absolute;
+    text-align: center;
+    padding-bottom: 1px;
+    padding-left: 5px;
+    padding-right: 5px;
+    color: #fff;
+    font-size: 11px;
+    overflow: hidden;
+    font-weight: bold;
+    padding-top: 1px;
+    left: 0px;
+}
+.w-progress-text-back
+{
+    line-height: 16px;
+    color: #396095;
+}
+.ext-ie .w-progress-text-back
+{
+    line-height: 15px;
+}
+.left-align .w-progress-text
+{
+    text-align: left;
+}
+.center-align .w-progress-text
+{
+    text-align: left;
+}
+.right-align .w-progress-text
+{
+    text-align: left;
+}

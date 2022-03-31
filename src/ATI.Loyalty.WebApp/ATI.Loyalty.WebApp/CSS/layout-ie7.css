@@ -1,0 +1,95 @@
+.container2 {
+	clear: left;
+	float: left;
+	width: 100%;
+	overflow: hidden;
+}
+.container1 {
+	float: left;
+	width: 100%;
+	position: relative;
+	background:url(../images/cards-left.png) #e6e6e6 no-repeat;
+}
+.left-content {
+	float: left;
+	position: relative;
+	overflow: hidden;
+	min-height:500px;
+	display:inherit !important;
+}
+.main-nav {
+	display:block;
+	background:url(../images/icon-expand.png) #b2b2b2 no-repeat 200px 18px;
+	text-decoration:none;
+	border-top:5px solid #999999;
+	font-size:16px;
+	color:#000;
+	padding:15px 10px 10px 10px;
+	border-bottom:1px solid #999999;
+}
+.right-content {
+	float: left;
+	width: 755px;
+	position: relative;
+	overflow: hidden;
+	float:left;
+	background:#f0f0f0;
+	min-height:550px;
+}
+
+/* ~~~~~~~~~ tabs ~~~~~~~~~~ */
+.tabs {
+	width:100%;
+	background:#fff;
+	padding:0px 0px 0px 0px;
+	position:relative;
+}
+.tabs ul {
+	margin:0px;
+	padding:0px;
+	list-style:none;
+	padding-left:10px;
+	position:relative;
+	padding-top:10px;
+}
+.tabs ul li {
+	margin:0px 5px;
+	padding:0px;
+	list-style:none;
+	float:left;
+}
+.tabs ul li a {
+	display:block;
+	background:#e6e6e6;
+	text-decoration:none;
+	font-size:14px;
+	color:#000;
+	padding:10px 10px 10px 10px;
+	border:1px solid #999999;
+	border-top:5px solid #999999;
+	border-bottom:0px;
+}
+.tabs ul li a:hover {
+	background:#ccc;
+}
+.tabs ul li a.selected {
+	position:relative;
+	z-index:100;
+}
+.tabs ul li a.selected:hover {
+	background:#e6e6e6;
+}
+.tabs-content {
+	border-top:1px solid #999999;
+	position:relative;
+	margin-top:-1px;
+	padding:10px;
+	z-index:2;
+}
+
+.search-panel ul li {
+	list-style:none;
+	margin:0px 7px 0px 0px;
+	padding:0px;
+	float:left;
+}

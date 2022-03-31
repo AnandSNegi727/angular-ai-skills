@@ -1,0 +1,177 @@
+﻿using System;
+using System.Configuration;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.ServiceProcess;
+using Aristocrat.OasisLoyalty.Common.Prometheus;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
+using HA.Common.Container;
+using HA.Common.Engine;
+using HA.Common.Shared.Interfaces;
+using HA.HALo.Common.Data;
+using HA.HALo.Common.Data.Interface;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Constants.Configuration;
+using OasisLoyalty.Common.Bus.Core;
+using OasisLoyalty.Common.Bus.Interface;
+using OasisLoyalty.UniMergeService.Business.ConfigProvider;
+using OasisLoyalty.UniMergeService.Business.Logger;
+using OasisLoyalty.UniMergeService.Business.Threads;
+using OasisLoyalty.UniMergeService.Business.TransactionFactory;
+using OasisLoyalty.UniMergeService.Business.TransactionSource;
+using OasisLoyalty.UniMergeService.Business.TransactionStausUpdater;
+using OasisLoyalty.UniMergeService.DAL;
+using OasisLoyalty.UniMergeService.Shared;
+using OasisLoyalty.UniMergeService.Shared.Entities;
+using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using Prometheus;
+
+namespace OasisLoyalty.UniMergeService.ServiceHost
+{
+	/// <summary>
+	/// UniMerge Service.
+	/// </summary>
+	/// <seealso cref="System.ServiceProcess.ServiceBase" />
+	public partial class UniMergeWinService : ServiceBase
+    {
+        #region Private Variables
+        private IServiceEngine _engine = null;
+        private System.ServiceModel.ServiceHost _host = null;
+        #endregion
+
+        /// <summary>
+        /// The performancemonitoringenable
+        /// </summary>
+        private const string PERFORMANCEMONITORINGENABLE = "PerformanceMonitoringEnable";       
+
+        /// <summary>
+        /// The port
+        /// </summary>
+        private const string PORT = "Port";
+
+        #region Constructor
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UniMergeWinService"/> class.
+        /// </summary>
+        /// <param name="serviceName">Name of the service.</param>
+        public UniMergeWinService(string serviceName = null)
+        {
+            InitializeComponent();
+            
+            InitializeDependencies();
+            
+            ServiceName = string.IsNullOrWhiteSpace(serviceName) ? this.ServiceName : serviceName;
+            _engine = new StandardEngine(this.ServiceName);
+            _host = new System.ServiceModel.ServiceHost(typeof(UniMergeWebService));
+            InitializeCache();
+        }
+        #endregion
+
+        #region Protected Methods
+        /// <summary>
+        /// When implemented in a derived class, executes when a Start command is sent to the service by the Service Control Manager (SCM) or when the operating system starts (for a service that starts automatically). Specifies actions to take when the service starts.
+        /// </summary>
+        /// <param name="args">Data passed by the start command.</param>
+        protected override void OnStart(string[] args)
+        {
+            //Call StandardEngine to start the threads.
+            _engine.Start();
+
+            _host.Open();
+
+            //start Prometheus Stats here..
+            EnablePerformanceMonitoring();
+        }
+
+        /// <summary>
+        /// When implemented in a derived class, executes when a Stop command is sent to the service by the Service Control Manager (SCM). Specifies actions to take when a service stops running.
+        /// </summary>
+        protected override void OnStop()
+        {
+            _engine.Stop();
+
+            if (_host != null)
+            {
+                _host.Close();
+                _host = null;
+            }
+        }
+        static MetricServer metricServer = null;
+        /// <summary>
+        /// Enables the performance monitoring.
+        /// </summary>
+        public static void EnablePerformanceMonitoring()
+        {
+            bool IsPerformanceMonitoringEnable = false;
+            if (ConfigurationManager.AppSettings[PERFORMANCEMONITORINGENABLE] != null
+                && bool.TryParse(ConfigurationManager.AppSettings[PERFORMANCEMONITORINGENABLE].ToString(), out IsPerformanceMonitoringEnable)
+                && IsPerformanceMonitoringEnable)
+            {
+                //create Histogram
+                PrometheusStats.Instance.Hist = Metrics.CreateHistogram("unimergeservice_messages_avg_time", "Duration of messages.", labelNames: new[] { "type" });
+
+                //create CreateCounter
+                PrometheusStats.Instance.Incoming = Metrics.CreateCounter("unimergeservice_messages_count", "Number of Incoming Messages.", new[] { "type" });
+
+                //create CreateCounter
+                PrometheusStats.Instance.Failures = Metrics.CreateCounter("unimergeservice_failed_messages_count", "Number of Failed Incoming Messages.", new[] { "type" });
+
+                //start server -- check if 3020 port already in use..  if used then do not host MetricServer service again..
+                if (!PortInUse(Convert.ToUInt16(ConfigurationManager.AppSettings[PORT].ToString())))
+                {
+                    metricServer = new MetricServer(Convert.ToUInt16(ConfigurationManager.AppSettings[PORT].ToString()));
+                    metricServer.Start();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Ports the in use.
+        /// </summary>
+        /// <param name="servicePort">The service port.</param>
+        /// <returns></returns>
+        public static bool PortInUse(ushort servicePort)
+        {
+            IPGlobalProperties ipProperties = IPGlobalProperties.GetIPGlobalProperties();
+            IPEndPoint[] ipEndPoints = ipProperties.GetActiveTcpListeners();
+
+            return ipEndPoints.Any(endpoint => endpoint.Port == servicePort);
+        }
+        #endregion
+
+        /// <summary>
+        /// Initializes the dependencies.
+        /// </summary>
+        private void InitializeDependencies()
+        {
+            string connectionString = ConfigurationManager.ConnectionStrings["LoyaltyDB"].ConnectionString;
+            if (!Unity.IsRegistered<IBusServiceCollection>())
+                Unity.RegisterInstance<IBusServiceCollection>(new BusServiceCollection());
+            if (!Unity.IsRegistered<ISystemSettingsDal>())
+                Unity.RegisterInstance<ISystemSettingsDal>(new SystemSettingsDal(connectionString));
+            if (!Unity.IsRegistered<IBusConfigurator>())
+                Unity.RegisterType<IBusConfigurator, BusConfigurator>();
+
+            if (!Unity.IsRegistered<IBusFactory>())
+                Unity.RegisterType<IBusFactory, BusFactory>();
+            Unity.CheckRegistered<IUniMergeServiceDAL>(new UniMergeServiceDAL());
+            Unity.CheckRegistered<IProcessThreadFactory>(new ThreadFactory());
+            Unity.CheckRegistered<ITransactionStatusUpdater>(new MergeTransactionStatusUpdater());
+            Unity.CheckRegistered<IGenericTransactionFactory<MergeTransactionDetail>>(new TransactionFactory());
+            Unity.CheckRegistered<ILogger>(new UniMergeServiceLogger());
+            Unity.CheckRegistered<IServiceConfigProvider>(new ServiceConfigProvider());
+            Unity.CheckRegistered<ITransactionSource>(new MergeTransactionSource());
+            Unity.CheckRegistered<IPennUnivDBDB>(new PennUnivDBDB());
+            Unity.CheckRegistered<IBalanceDAL>(new BalanceDAL(GlobalConstants.LOYALTY_DB));
+            Unity.CheckRegistered<IExclusionManager>(new ExclusionManager(GlobalConstants.LOYALTY_DB, GlobalConstants.MERGEDAPACCOUNT_PERMISSION));
+        }
+        private void InitializeCache()
+        {
+            IUniMergeServiceDAL uniMergeServiceDAL = new UniMergeServiceDAL();
+            ApplicationVariables.PushEnginePlayerModConfig = uniMergeServiceDAL.LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PLAYERMOD);
+            ApplicationVariables.PushEnginePropertyModConfig = uniMergeServiceDAL.LoadConfigurationByName(ConfigSectionNames.PUSH_ENGINE_TOTAL_PROPERTYMOD);
+        }
+    }
+}

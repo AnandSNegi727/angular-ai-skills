@@ -1,0 +1,674 @@
+.igg_Office2007SilverControl
+{
+	/*background-repeat:repeat-x;     font-size:12px;     font-family:Locator Bold;     border:solid 1px #ACAFB7; 	padding:5px;*/
+	border: 1px solid #878787;
+	border-collapse: collapse;
+}
+
+
+.igg_Office2007SilverHeader
+{
+	/* background-color:#DFDFDF;*/ /* background-repeat:repeat-x;*/
+	background: url(../Images/grid-header.png) repeat-x !important; /*background-image: url(images/igg_header.gif);*/
+	border-right: solid 0px #909192;
+	padding: 5px 10px;
+	height: 25px; /*color:#27415C;*/
+}
+
+
+.igg_Office2007SilverHeaderCaption
+{
+	/*border-right:solid 1px #909192;     border-bottom:solid 1px #909192;    padding-left:8px;*/
+	overflow: hidden;
+	text-align: left;
+	vertical-align: middle;
+	padding: 5px 10px;
+	color: #fff;
+	font: 12px Arial, Helvetica, sans-serif;
+	font-weight: normal;
+}
+
+
+.igg_Office2007SilverFooter
+{
+	background: url(../Images/grid-bg.png) repeat-x !important;
+	border-top: solid 1px #15428B;
+	height: 22px;
+}
+
+
+.igg_Office2007SilverFooterCaption
+{
+	font-weight: normal;
+	font-size: 10px;
+	padding-left: 8px;
+	overflow: hidden;
+	text-align: left;
+}
+
+
+tbody.igg_Office2007SilverItemIE6 tr td
+{
+	background-color: White;
+	border-right: solid 1px #D0D7E5;
+	border-bottom: solid 1px #D0D7E5;
+	padding: 5px 8px 5px 8px;
+	height: 0px;
+	overflow: hidden;
+	text-align: left;
+	vertical-align: middle;
+}
+
+/*********	grid row *****************/
+tbody.igg_Office2007SilverItem > tr > td
+{
+	background: #fff; /*border-right:solid 1px #878787;*/ /*border-bottom:solid 0px #D0D7E5;*/ /* padding:5px 8px 5px 8px;*/
+	height: 0px;
+	overflow: hidden;
+	text-align: left;
+	vertical-align: middle;
+	font: 12px Arial, Helvetica, sans-serif;
+}
+
+
+.igg_Office2007SilverScrollbarIntersection
+{
+}
+
+
+.igg_Office2007SilverRowSelector
+{
+	background-color: #EDEDED;
+	border-right: solid 1px #B6B6B6;
+	border-left: solid 1px #B6B6B6;
+	border-bottom: solid 1px #B6B6B6;
+	width: 35px;
+	color: #27415C;
+	text-align: center;
+	vertical-align: middle;
+}
+
+
+.igg_Office2007SilverPager
+{
+	/*background-color:#C7C9CE;     background-repeat:repeat-x;     /*background-image: url(images/igg_PagerBg.gif);*/
+	padding-top: 5px;
+	padding-bottom: 5px;
+	text-align: right;
+	font: 10px Arial, Helvetica, sans-serif;
+	background: url(../Images/grid-bg.png) repeat-x !important;
+}
+
+
+.igg_Office2007SilverPageLink
+{
+	margin-right: 10px;
+	cursor: hand;
+	color: #4C535C;
+	cursor: pointer;
+}
+
+
+.igg_Office2007SilverFilterRuleDropDown
+{
+	background-color: White;
+	background-repeat: repeat-x;
+	border: solid 1px #ACAFB7;
+	width: 150px;
+	overflow: auto;
+	max-height: 150px;
+	height: auto !important;
+	height: 150px;
+}
+
+
+.igg_Office2007SilverFilterButton
+{
+	background-color: Transparent;
+	border-style: solid;
+	border-width: 0px;
+	height: 18px;
+}
+
+
+.igg_Office2007SilverResizeIndicator
+{
+	background-color: #909192;
+	width: 2px;
+}
+
+
+tbody tr.igg_Office2007SilverAltIE6 td
+{
+	padding: 5px 8px 5px 8px;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #EBF6FF;
+}
+
+/*********	grid alternate-row *****************/
+tbody > tr.igg_Office2007SilverAlt > td
+{
+	/*padding:0px 0px 0px 0px;*/
+	text-align: left;
+	vertical-align: middle;
+	background: #e6e6e6 !important;
+	height: 0px; /*border-right:solid 1px #D0D7E5;*/
+	border-bottom: solid 1px #D0D7E5;
+	font: 12px Arial, Helvetica, sans-serif;
+}
+
+
+.igg_Office2007SilverHeaderRowSelector
+{
+	background-color: #6c5e59;
+	border-top: solid 0px #909192;
+	border-right: solid 1px #909192;
+	border-bottom: solid 1px #909192;
+	border-left: solid 0px #909192;
+}
+
+
+.igg_Office2007SilverFooterRowSelector
+{
+	background-color: red;
+	border: solid 0px #D0D7E5;
+}
+
+
+.igg_Office2007SilverSelectedHeader
+{
+}
+
+tbody.igg_Office2007SilverFixedColumnCellCssClass > tr > td
+{
+}
+
+.igg_Office2007SilverFixedColumnFooterCssClass
+{
+	font-weight: bold;
+}
+
+.igg_Office2007SilverPageCurrent
+{
+	font-weight: bold;
+	margin-right: 10px;
+	color: DimGray;
+}
+
+
+tr.igg_Office2007SilverAddNewRowIE6 td
+{
+	background-color: #E8EAEC;
+	font-size: 10px;
+	font-family: Verdana;
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: solid 1px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+	padding-left: 7px;
+	height: 22px;
+	overflow: hidden;
+}
+
+
+tr.igg_Office2007SilverAddNewRow > td
+{
+	background-color: #E8EAEC;
+	font-size: 10px;
+	font-family: Verdana;
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: none;
+	border-left: solid 0px #B6B6B6;
+	padding-left: 7px;
+	height: 23px;
+	overflow: hidden;
+}
+
+
+TR.igg_Office2007SilverAddNewRowTopIE6 TD
+{
+}
+
+
+TR.igg_Office2007SilverAddNewRowTop > TD
+{
+}
+
+
+TR.igg_Office2007SilverAddNewRowBottomIE6 TD
+{
+}
+
+
+TR.igg_Office2007SilverAddNewRowBottom > TD
+{
+}
+
+
+.igg_Office2007SilverAddNewRowSelectorImageCssClass
+{
+	background-color: Transparent;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-image: url(images/addnewrow_image.gif);
+}
+
+
+.igg_Office2007SilverAddNewRowSelectorCssClass
+{
+	background-color: #E8EAEC;
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: none;
+	border-left: solid 0px #B6B6B6;
+}
+
+
+.igg_Office2007SilverFilterRow
+{
+	background-color: White;
+	font-size: 12px;
+	font-family: Locator Bold;
+	border-top: solid 0px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: solid 1px #B6B6B6;
+	border-left: solid 1px #B6B6B6;
+	height: 0px;
+}
+
+
+.igg_Office2007SilverFilterRuleDropDownItem
+{
+	font-size: 11px;
+	font-family: Verdana;
+	padding: 1px 3px 1px 3px;
+}
+
+
+.igg_Office2007SilverFilterRowSelectorImage
+{
+}
+
+
+.igg_Office2007SilverFilterRowSelectorCssClass
+{
+	background-color: White;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_filterrow.gif);
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: solid 0px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+}
+
+
+tr.igg_Office2007SilverFilterRowIE6 td
+{
+	background-color: White;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_filterrow.gif);
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: solid 0px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+	color: Black;
+}
+
+
+tr.igg_Office2007SilverFilterRow > td
+{
+	background-color: White;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_filterrow.gif);
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 1px #B6B6B6;
+	border-bottom: solid 0px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+	color: Black;
+}
+
+
+tr.igg_Office2007SilverFilterRowTopIE6 td
+{
+}
+
+
+tr.igg_Office2007SilverFilterRowTop > td
+{
+}
+
+
+tr.igg_Office2007SilverFilterRowBottomIE6 td
+{
+}
+
+
+tr.igg_Office2007SilverFilterRowBottom > td
+{
+}
+
+
+.igg_Office2007SilverHeaderScrollbarIntersection
+{
+}
+
+
+.igg_Office2007SilverFooterScrollbarIntersection
+{
+}
+
+
+.igg_Office2007SilverSelectedRowSelector
+{
+	background-color: #A7CDF0;
+	background-position: left center;
+	background-repeat: no-repeat;
+}
+
+
+.igg_Office2007SilverSelectedRowSelectorImage
+{
+}
+
+
+.igg_Office2007SilverFilterRuleDropDownSelectedItem
+{
+	background-repeat: repeat-x;
+	background-image: url(images/igg_selected.gif);
+	font-size: 11px;
+	font-family: Verdana;
+	padding: 1px 3px 1px 3px;
+	color: Black;
+}
+
+
+tbody tr td.igg_Office2007SilverSelectedCellIE6
+{
+	background-color: #FEC271;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_cellselected.gif);
+	border-bottom: solid 1px #FDAD11;
+	color: Black;
+}
+
+
+tbody > tr > td.igg_Office2007SilverSelectedCell
+{
+	background-color: #B3A69F; /*background-repeat:repeat-x;     background-image: url(images/igg_cellselected.gif);*/
+	border-bottom: solid 0px #FDAD11;
+	color: Black;
+}
+
+
+.igg_Office2007SilverAddNewRowScrollbarIntersection
+{
+	background-color: #E8EAEC;
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 0px #B6B6B6;
+	border-bottom: solid 0px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+}
+
+
+.igg_Office2007SilverFilterDisabled
+{
+}
+
+
+.igg_Office2007SilverFilterScrollbarIntersection
+{
+	background-color: #EEEEEE;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_filterrow.gif);
+	border-top: solid 1px #B6B6B6;
+	border-right: solid 0px #B6B6B6;
+	border-bottom: solid 0px #B6B6B6;
+	border-left: solid 0px #B6B6B6;
+}
+
+
+tbody tr td.igg_Office2007SilverActiveCellIE6
+{
+}
+
+
+tbody > tr > td.igg_Office2007SilverActiveCell
+{
+}
+
+
+.igg_Office2007SilverActiveRow
+{
+}
+
+
+.igg_Office2007SilverActiveColumn
+{
+}
+
+
+.igg_Office2007SilverActiveRowSelectorImage
+{
+}
+
+
+.igg_Office2007SilverActiveRowSelector
+{
+	background-position: left center;
+	background-image: url(images/arrow.png);
+	background-color: White;
+	background-repeat: no-repeat;
+}
+
+
+.igg_Office2007SilverFilterRuleDropDownHoverItem
+{
+	background-repeat: repeat-x;
+	background-image: url(images/igg_selected.gif);
+	font-size: 11px;
+	font-family: Verdana;
+	padding: 1px 3px 1px 3px;
+	color: Black;
+}
+
+
+.igg_Office2007SilverEditCell
+{
+	background: White !important;
+	border: solid 1px #AAAAAA !important;
+}
+
+.igg_Office2007SilverFixedColumnSeparatorCssClass
+{
+	width: 3px;
+	background-color: #909192;
+}
+
+.igg_Office2007SilverFixedColumnPinButtonCssClass
+{
+	padding: 0px 3px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.igg_Office2007SilverFixedColumnHeaderCSSClass
+{
+	background-color: #DFDFDF;
+	background-repeat: repeat-x;
+	background-image: url(images/igg_header.gif);
+	border-right: solid 0px #909192;
+	height: 25px;
+	color: #27415C;
+}
+
+.igg_Office2007SilverVirtualScrollTooltip
+{
+	background-image: url(images/igg_footer.gif);
+	font-size: 10px;
+	border: solid 1px #ACAFB7;
+	padding: 3px;
+	color: #000000;
+	text-align: center;
+}
+
+
+.igg_Office2007SilverFilterButton > td
+{
+	border-top: solid 0px Transparent;
+	border-right: solid 0px Transparent;
+	border-bottom: solid 0px Transparent;
+	border-left: solid 0px Transparent;
+}
+
+
+.igg_Office2007SilverTopDragIndicator
+{
+	background-image: url("images/igg_TopDragIndicator.png");
+	background-repeat: no-repeat;
+	width: 11px;
+	height: 6px;
+	margin-top: 2px;
+	z-index: 100;
+}
+
+.igg_Office2007SilverMiddleDragIndicator
+{
+	background-image: url("images/igg_MiddleDragIndicator.png");
+	background-repeat: repeat-y;
+	background-position: center;
+	width: 11px;
+}
+
+.igg_Office2007SilverBottomDragIndicator
+{
+	background-image: url("images/igg_BottomDragIndicator.png");
+	background-repeat: no-repeat;
+	width: 11px;
+	height: 6px;
+	position: absolute;
+	margin-top: -2px;
+	z-index: 100;
+}
+
+
+/*********************/
+/**  Summary styles **/
+/*********************/
+
+.igg_Office2007SilverFilterRuleDropDown
+{
+	font-family: verdana;
+	font-size: xx-small;
+	background: #fff url(images/igg_SummaryDropDownBG.png) repeat-x scroll;
+	border: 1px solid #83AFDF; /*Rounded corners*/
+	-webkit-border-bottom-right-radius: 5px;
+	-webkit-border-bottom-left-radius: 5px;
+	-moz-border-radius-bottomright: 5px;
+	-moz-border-radius-bottomleft: 5px; /*Shadow*/
+	-moz-box-shadow: 0 4px 8px 0 #5A5A5A;
+	-webkit-box-shadow: 0 4px 8px 0 #5A5A5A;
+	box-shadow: 0 4px 8px 0 #5A5A5A; /* For IE 8 */
+	-ms-filter: "progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135, Color='#5A5A5A')"; /* For IE 5.5 - 7 */
+	filter: progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135, Color='#5A5A5A');
+}
+
+.igg_Office2007SilverSummary
+{
+	border-bottom: 1px solid #CBCBCB;
+	color: #444444;
+	text-align: right;
+	overflow: hidden;
+	font-weight: bold;
+	font-size: 9px;
+	line-height: 20px;
+}
+
+/** Removed Property (Olga Kerchentseva mail 5/25/2010 )**/
+/*
+.igg_Office2007SilverFooterSummariesCaption
+{
+    color:#000;
+    background:#88C2E8 url(images/igg_FooterSummariesBG.png) repeat-x scroll;
+} */
+
+.igg_Office2007SilverSummaryDropDown
+{
+	font-family: verdana;
+	font-size: 11px;
+	background: #fff url(images/igg_SummaryDropDownBG.png) repeat-x scroll;
+	padding: 12px;
+	border: 1px solid #FFE395;
+	width: 146px; /* IE6 fixes */
+	_overflow: hidden !important; /*Rounded corners*/
+	-webkit-border-bottom-right-radius: 5px;
+	-webkit-border-bottom-left-radius: 5px;
+	-moz-border-radius-bottomright: 5px;
+	-moz-border-radius-bottomleft: 5px; /*Shadow*/
+	-moz-box-shadow: 0 4px 8px 0 #5A5A5A;
+	-webkit-box-shadow: 0 4px 8px 0 #5A5A5A;
+	box-shadow: 0 4px 8px 0 #5A5A5A; /* For IE 8 */
+	-ms-filter: "progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135, Color='#5A5A5A')"; /* For IE 5.5 - 7 */
+	filter: progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135, Color='#5A5A5A');
+}
+.igg_Office2007SilverSummaryDropDown input
+{
+	margin-top: 10px;
+	margin-right: 3px;
+	width: 70px;
+	border: 1px solid #C0A776;
+	background: #FFEBB0 url(images/igg_ButtonsBG.png) repeat-x scroll;
+	color: #7C7C7C;
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+}
+
+.igg_Office2007SilverSummaryDropDownItem
+{
+	cursor: default;
+	color: Black;
+	font-weight: normal;
+}
+
+.igg_Office2007SilverSummaryDropDownItem img
+{
+	margin-right: 5px;
+	cursor: pointer;
+}
+
+.igg_Office2007SilverSummaryButton
+{
+	background: none;
+	border: medium none;
+	cursor: pointer;
+	margin: 0;
+	padding: 0;
+}
+
+.igg_Office2007SilverFooter tr[mkr="columnHeaderRow"] th
+{
+	border-top: 1px solid #CCCCCC;
+	border-bottom: 1px solid #CCCCCC;
+	line-height: 20px;
+	background-color: #F7F7F7;
+}
+.igg_Office2007SilverSummaryRow
+{
+}
+.igg_Office2007SilverSummaryRow th
+{
+	border-bottom: 1px solid #CCCCCC;
+	background-color: #F7F7F7;
+}
+/******************/
+
+@media print
+{
+	.igg_Office2007SilverControl, .igg_Office2007SilverControl div
+	{
+		width: auto !important;
+		height: auto !important;
+		overflow: visible !important;
+	}
+}

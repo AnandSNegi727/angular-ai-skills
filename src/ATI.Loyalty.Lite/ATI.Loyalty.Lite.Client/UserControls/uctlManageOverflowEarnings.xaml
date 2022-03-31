@@ -1,0 +1,150 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlManageOverflowEarnings"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"    
+             mc:Ignorable="d" 
+            Height="597" Width="780" Background="GhostWhite" Loaded="UctlManageOverflowEarning_OnLoaded" Unloaded="UctlManageOverflowEarning_OnUnloaded">
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="99*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid  Grid.RowSpan="2">
+
+            <Grid.Resources>
+
+                <Style x:Key="ColumnColor" TargetType="ContentControl">
+                    <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Style>
+                <Style x:Key="GridColumnColor" TargetType="ContentControl">
+                    <Setter Property="Background"  Value="{DynamicResource GridColumnBackGroundColor}" />
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Style>
+                <Style x:Key="ButtonStyle" TargetType="ContentControl">
+                    <Setter Property="Background"  Value="{DynamicResource GridColumnBackGroundColor}" />
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="BorderThickness" Value="0"></Setter>
+                    <Setter Property="Height" Value="35"></Setter>
+                    <Setter Property="Width" Value="110"></Setter>
+                    <Setter Property="FontFamily" Value="Arial"></Setter>
+                    <Setter Property="BorderBrush" Value="Transparent"></Setter>
+                </Style>
+                <Style x:Key="GridColumnColorRed" TargetType="ContentControl">
+                    <Setter Property="Foreground" Value="{DynamicResource GridColumnBackGroundColorRed}" />
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Style>
+            </Grid.Resources>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="99*"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0*"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Border Name="DialogPanel" Height="597" Width="auto" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,1,0,0" Grid.ColumnSpan="2" Grid.RowSpan="2">
+                <StackPanel Margin="0,0,0,0">
+                <StackPanel>
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="6,4,0,5" FontWeight="Bold" ><Run Text="Manage Overflow Earnings"/></TextBlock>
+                            <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_OnClick" Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal" HorizontalAlignment="Left"  Grid.Row="1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Name="DialogLabelBucket" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"  FontWeight="Bold" Text="Buckets" ></TextBlock>
+                            <TextBlock Name="DialogLabelProperty" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="162,0,0,0"  FontWeight="Bold" Text="Select Property" ></TextBlock>
+                            <TextBlock Name="DialogLabelTransactionType" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="316,0,0,0"  FontWeight="Bold" Text="Select Transaction Type" ></TextBlock>
+
+                            <TextBlock Name="DialogLabelFromDate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="455,0,0,0"  FontWeight="Bold" Text="From Date" ></TextBlock>
+                            <TextBlock Name="DialogLabelToDate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="570,0,0,0"  FontWeight="Bold" Text="To Date" ></TextBlock>
+
+                            <ComboBox Grid.Row="1" Name="BucketsComboBox" Width="150" HorizontalAlignment="Left" Height="25" Margin="5,0,0,0" SelectionChanged="BucketsComboBox_SelectionChanged"></ComboBox>
+                            <ComboBox Grid.Row="1" Name="PropertyComboBox" HorizontalAlignment="Left" Width="150" Height="25" Margin="160,0,0,0"  SelectionChanged="PropertyComboBox_SelectionChanged"></ComboBox>
+
+                            <ComboBox Grid.Row="1" Name="cmbTransactionType" Width="135" Height="25" Margin="315 0 0 0" HorizontalAlignment="Left" />
+                            <DatePicker x:Name="txtFromDate" Grid.Row="1" Height="25" Width="110" Margin="455,0,0,0"  HorizontalAlignment="Left" Visibility="Visible" />
+                            <DatePicker x:Name="txtToDate"  Grid.Row="1" Height="25" Width="110" Margin="570,0,0,0"  HorizontalAlignment="Left" Visibility="Visible" />
+
+                            <Button Name="ButtonSearch" Grid.Row="1"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White"  ToolTip="Search" FontWeight="Bold" Margin="685,0,5,0" Width="80" Height="25" Content="Search" Click="ButtonSearch_Click" />
+
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Margin="1,1,1,1" Orientation="Horizontal" HorizontalAlignment="Center"  Grid.Row="1" Name="PnlErrorMessage" Visibility="Collapsed">
+                        <Label Name="ErrorMessage" HorizontalAlignment="Center" Foreground="Red" VerticalAlignment="Center" FontSize="14"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center">
+                       
+                        <ig:XamGrid Grid.Column="0" Background="GhostWhite" Grid.Row="3" RowExpansionChanged="ManageOverFlowEarningGrid_OnRowExpansionChanged"
+                            Margin="5,5,5,0" x:Name="ManageOverFlowEarningGrid"   CellClicked="ManageOverFlowEarningGrid_CellClicked" ColumnLayoutAssigned="ManageOverFlowEarningGrid_ColumnLayoutAssigned" 
+                            Height="420" VerticalAlignment="Top"  AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" Grid.ColumnSpan="2" >
+                            <ig:XamGrid.Columns>
+                                <ig:TextColumn Key="TransactionDate" HeaderText="Date" IsReadOnly="True" FormatString="{}{0:MM/dd/yyyy}" HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="OverflowEarning" HeaderText="Overflow Earnings" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                <ig:ColumnLayout Key="Transactions" AutoGenerateColumns="False" ColumnWidth="*">
+                                    <ig:ColumnLayout.Columns>
+                                        <ig:TextColumn Key="TransactionDateTime" HeaderText="Date/Time" IsReadOnly="True" FormatString="{}{0:MM/dd/yyyy hh:mm:ss tt}" CellStyle="{StaticResource GridColumnColorRed}"  HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="FormattedAmount" HeaderText="Earned" IsReadOnly="True" CellStyle="{StaticResource GridColumnColorRed}" HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="TransactionType" HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                        <ig:TextColumn Key="Action" HeaderText="Action" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}" Width="120"></ig:TextColumn>
+                                        <ig:TextColumn Key="Bucket" HeaderText="Bucket" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource GridColumnColor}" Width="100"></ig:TextColumn>
+                                        <ig:TextColumn Key="Property" HeaderText="Property" IsReadOnly="True"  HeaderStyle="{StaticResource GridColumnColor}"></ig:TextColumn>
+                                    </ig:ColumnLayout.Columns>
+                                </ig:ColumnLayout>
+                            </ig:XamGrid.Columns>
+                            <ig:XamGrid.EditingSettings>
+                                <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                            </ig:XamGrid.EditingSettings>
+                            <ig:XamGrid.FilteringSettings>
+                                <ig:FilteringSettings AllowFiltering="FilterMenu"/>
+                            </ig:XamGrid.FilteringSettings>
+                            <ig:XamGrid.PagerSettings>
+                                <ig:PagerSettings AllowPaging="Bottom" PageSize="8" />
+                            </ig:XamGrid.PagerSettings>
+                            <ig:XamGrid.SortingSettings>
+                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                            </ig:XamGrid.SortingSettings>
+                            <ig:XamGrid.SelectionSettings>
+                                <ig:SelectionSettings CellClickAction="SelectCell" RowSelection="None" CellSelection="None" ColumnSelection="None" />
+                            </ig:XamGrid.SelectionSettings>
+                        </ig:XamGrid>
+
+
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="5,5,457,0" Width="271" Height="46">
+                        <Button Name="ReinstateButton" Click="ReinstateButton_OnClick"   IsEnabled="False"  Background="Black" ToolTip="Reinstate"  Style="{StaticResource ButtonStyle}">
+                            Reinstate
+                        </Button>
+                        <Button Name="ReassignButton" Click="ReassignButton_OnClick"  Background="Black" ToolTip="Reassign" Margin="3,0,0,0" IsEnabled="False"  Style="{StaticResource ButtonStyle}">
+                            Reassign
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed" IsVisibleChanged="ConfirmBox_IsVisibleChanged" Grid.RowSpan="2"></acv:uctlConfirmationBox>
+        <acv:uctlAuthorizationBox x:Name="AuthorizationBox" AuthorizationConfirmed="AuthorizationBox_UserConfirmed" IsVisibleChanged="AuthorizationBox_IsVisibleChanged" Visibility="Hidden" Grid.RowSpan="2"></acv:uctlAuthorizationBox>
+    </Grid>
+</UserControl>

@@ -1,0 +1,1271 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="HA.HALo.WebApp.Master.cs"
+    Inherits="HA.HALo.WebApp.PUMA" %>
+
+<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+    Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
+<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+    Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
+<%@ Register TagPrefix="uc1" TagName="ucOverride" Src="~/ucOverride.ascx" %>
+<%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+
+<%@ Register Src="UserControls/uc_MainSidebar.ascx" TagName="ucSidebar" TagPrefix="ucs" %>
+<%@ Register Src="UserControls/uc_MainHeaderControl.ascx" TagName="ucHeader" TagPrefix="uch" %>
+<%@ Register Src="UserControls/uc_PlayerDashBoardTopMenu.ascx" TagName="UcTopMenuHeader" TagPrefix="uc" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OASIS LOYALTY</title>
+    <link rel="icon" type="image/png" href="Images/Logo/logo.ico"/>
+
+    <!--meta tags-->
+    <meta name="keywords" content="Oasis Loyalty" />
+    <meta name="description" content="Oasis Loyalty Web App" />
+
+    <!--stylesheets-->
+    <link href="Themes/google-font.css" rel="stylesheet" />
+    <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="Themes/ionicons.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/jqvmap/jqvmap.min.css" rel="stylesheet" />
+    <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/overlayScrollbars/css/OverlayScrollbars.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link href="Themes/plugins/summernote/summernote-bs4.min.css" rel="stylesheet" />
+
+    <link href="Themes/bootstrap-multiselect.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
+    <link href="CSS/CustomGridView.css" rel="stylesheet" />
+    <link href="Themes/custom.css" rel="stylesheet" />
+
+    <!-- jQuery -->
+    <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <!-- jQuery UI 1.11.4 -->
+
+    <style type="text/css">
+        .TenPerPadding {
+            padding-left: 10%;
+        }
+
+        .EventTicketsGridColumn {
+            width: 45%;
+            font-size: small;
+            padding-left: 2%;
+            padding-top: 1%;
+        }
+
+        .ButtonStyleTicketPickUp {
+            margin-left: 0px !important;
+            width: 81% !important;
+        }
+
+        iframe {
+            min-height: 250px;
+            border-bottom-left-radius: .25rem;
+            border-bottom-right-radius: .25rem;
+        }
+    </style>
+
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body onkeydown="checkkey(event);" onload="ValidateSearch1('PATRON MATCH');doTimer('ctl00_hidnTimeOutPeriod');"
+    onkeypress="doTimer('ctl00_hidnTimeOutPeriod');" onmouseup="doTimer('ctl00_hidnTimeOutPeriod');"
+    class="hold-transition sidebar-mini layout-fixed text-sm">
+    <script type="text/javascript">
+        var cntrlIsPressed = false;
+        var getCardSwipeCall = true;
+        var currentLocation = window.location.href;
+        var allowedLocation = "EVTManageEvents.aspx,EVTEventScheduleSummary.aspx,EVTEventType.aspx,EVTManageEventsEdit.aspx,EVTViewBlock.aspx";
+        var locations = ["EVTManageEvents.aspx", "EVTEventScheduleSummary.aspx", "EVTEventType.aspx", "EVTManageEventsEdit.aspx", "EVTViewBlock.aspx", "EVTManageOnetimeSchedule.aspx", "ViewPatronDetails.aspx", "EVTManageEventSchedule.aspx"];
+
+        $(document).keydown(function (event) {
+            if (!String.prototype.includes) {
+                String.prototype.includes = function (search, start) {
+                    'use strict';
+                    if (typeof start !== 'number') {
+                        start = 0;
+                    }
+
+                    if (start + search.length > this.length) {
+                        return false;
+                    } else {
+                        return this.indexOf(search, start) !== -1;
+                    }
+                };
+            }
+
+            if (event.which == "17") {
+                cntrlIsPressed = true;
+            }
+            else if (event.which == 81 && cntrlIsPressed) {
+                cntrlIsPressed = false;
+                document.getElementById("<%= IsPlayerSearch.ClientID %>").value = true;
+                removeCardSwipe();
+                getCardSwipeCall = true;
+                getCardSwipe();
+                document.getElementById('lblCardSwipeHeader').innerText = 'Player Search';
+                document.getElementById('lblCardSwipeInformation').innerText = 'Waiting for card swipe to load player details.';
+                document.getElementById('playerSearch').style.display = 'block';
+                document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
+                document.getElementById("<%= progressText.ClientID %>").focus();
+                return false;
+            }
+            else if (event.which == 69 && cntrlIsPressed) {
+                cntrlIsPressed = false;
+                var pickUpTickets = false;
+                for (var i = 0; i < locations.length; i++) {
+                    if (currentLocation.includes(locations[i])) {
+                        pickUpTickets = true;
+                    }
+                }
+                if (pickUpTickets) {
+                    document.getElementById("<%= IsPlayerSearch.ClientID %>").value = false;
+                    removeCardSwipe();
+                    getCardSwipeCall = true;
+                    getCardSwipe();
+
+                    document.getElementById('lblCardSwipeHeader').innerText = 'Event Management';
+                    document.getElementById('lblCardSwipeInformation').innerText = 'Swipe Player Card to pick up Event Tickets.';
+                    document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = '';
+                    document.getElementById('playerSearch').style.display = 'block';
+                    document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
+                    document.getElementById("<%= progressText.ClientID %>").focus();
+                    return false;
+                }
+            }
+            else if (event.which == 13 && document.getElementById('pickupTickets').style.display == 'block') {
+                document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = 'Pick Up event tickets in progress.';
+                document.getElementById("<%= PickTickets.ClientID %>").click();
+                return false;
+            }
+            else if (event.which == 27) {
+                closeCardSwipePopUp();
+                ClosePickUpTickets();
+            }
+            return true;
+        });
+
+
+        function getCardSwipe() {
+            var isPlayerSearch = document.getElementById("<%= IsPlayerSearch.ClientID %>").value;
+            if (isPlayerSearch == "true") {
+                document.getElementById('lblCardSwipeHeader').innerText = 'Player Search';
+                document.getElementById('lblCardSwipeInformation').innerText = 'Waiting for card swipe to load player details.';
+            } else {
+                document.getElementById('lblCardSwipeHeader').innerText = 'Event Management';
+                document.getElementById('lblCardSwipeInformation').innerText = 'Swipe Player Card to pick up Event Tickets.';
+            }
+
+            document.getElementById("<%= progressText.ClientID %>").focus();
+            var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
+            getCardSwipeCall = true;
+            $.ajax({
+                type: "GET",
+                url: serviceUrl + "/GetCardSwipe",
+                cache: false,
+                async: true,
+                crossDomain: true,
+                success: function (data) {
+                    if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
+                        var progressText = document.getElementById('<%=progressText.ClientID %>');
+                        if (progressText != null && progressText.onchange != null) {
+                            document.getElementById("<%= lblSwipeMessage.ClientID %>").innerText = "Redirecting to Player Dashboard.";
+                            progressText.value = data.childNodes[0].childNodes[0].data;
+                            removeCardSwipe();
+                            progressText.onchange();
+                        }
+                    } else {
+                        setTimeout(function () {
+                            if (getCardSwipeCall) {
+                                getCardSwipe();
+                            }
+                        }, 1000)
+                    }
+                },
+                error: function (data) {
+                    setTimeout(function () {
+                        getCardSwipe();
+                    }, 1000)
+                }
+            });
+        }
+
+        function removeCardSwipe() {
+            var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
+            getCardSwipeCall = false;
+            $.ajax({
+                type: "GET",
+                cache: false,
+                async: true,
+                crossDomain: true,
+                url: serviceUrl + "/RemoveCardSwipe",
+                success: function (data) {
+                },
+                error: function () {
+                }
+            });
+        }
+
+        function closeCardSwipePopUp() {
+            removeCardSwipe();
+            document.getElementById('playerSearch').style.display = 'none';
+            document.getElementById("<%= lblSwipeMessage.ClientID %>").innerHTML = "";
+        }
+
+        function focusCardSwipe() {
+            document.getElementById("<%= progressText.ClientID %>").focus();
+            return true;
+        }
+
+        function UpdateMessage() {
+            var isPlayerSearch = document.getElementById("<%= IsPlayerSearch.ClientID %>").value;
+            if (isPlayerSearch == "true") {
+                document.getElementById("<%= lblSwipeMessage.ClientID %>").innerText = "Redirecting to Player Dashboard.";
+            } else {
+                document.getElementById("<%= lblSwipeMessage.ClientID %>").innerText = "Redirecting to Event Tickets Pick Up.";
+            }
+        }
+
+        function OpenPickUpTickets() {
+            document.getElementById('pickupTickets').style.display = 'block';
+            document.getElementById("<%= TicketsToPick.ClientID %>").focus();
+        }
+
+        function ClosePickUpTickets() {
+            document.getElementById('pickupTickets').style.display = 'none';
+            document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = '';
+        }
+
+        function ShowAuthorization() {
+            document.getElementById('pickupTickets').style.display = 'none';
+            document.getElementById("<%= PickUpTicketsError.ClientID %>").innerText = '';
+            var dialogWindow = $find('<%=wdgOverrideAuth.ClientID%>');
+            dialogWindow.show();
+        }
+        function IsDecimal(txt, event) {
+            var charCode = (event.which) ? event.which : event.keyCode
+
+            if (charCode == '8') {
+                return true;
+            }
+            if (charCode == 46) {
+                if (txt.value.indexOf(".") < 0)
+                    return true;
+                else
+                    return false;
+            }
+
+            if (txt.value.indexOf(".") > 0) {
+                var txtlen = txt.value.length;
+                var dotpos = txt.value.indexOf(".");
+                if ((txtlen - dotpos) > 2)
+                    return false;
+            }
+
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+
+            return true;
+        }
+    </script>
+    <form id="form1" runat="server">
+        <input type="text" name="txtUserame" id="txtUserame" style="width: 0; height: 0; visibility: hidden; position: absolute; left: 0; top: 0" />
+        <asp:HiddenField ID="hdnReset" runat="server" Value="2" />
+        <asp:HiddenField ID="hidnWaitPeriod" runat="server" />
+        <asp:HiddenField ID="hidAssignWaitPeriod" runat="server" />
+        <asp:HiddenField ID="hidnTimeOutPeriod" runat="server" />
+        <asp:HiddenField ID="msg1" runat="server" />
+        <asp:HiddenField ID="title1" runat="server" />
+        <asp:HiddenField ID="hdnDateFormat" runat="server" />
+        <asp:HiddenField ID="hdnScalingLength" runat="server"/>
+
+        <asp:ScriptManager ID="ScriptManager2" runat="server" EnablePageMethods="true" AsyncPostBackTimeout="99999" EnablePartialRendering="true">
+            <Scripts>
+                <asp:ScriptReference Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+                    Name="Infragistics.Web.UI.SharedScripts.igDragDrop.js" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="wrapper">
+            <%-- main header --%>
+
+            <!-- Navbar -->
+            <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+                <!-- Left navbar links -->
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                    </li>
+
+                </ul>
+
+                <%-- player search  --%>
+                 <asp:Panel ID="pnlSearchPlayer" runat="server" DefaultButton="lnkSearchPlayer" CssClass="col-4 row">
+                    <div class="col">
+                        <asp:TextBox ID="txtPlayerId" CssClass="form-control form-control-sm" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
+                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" ToolTip="<%$Resources:Global, PlayerIdNameToolTip %>" placeholder="<%$Resources:Global, PlayerIdName %>" runat="server"></asp:TextBox>
+                    </div>
+
+                    <div class="col-2">
+                        <asp:HiddenField ID="hidAllowSearch" Value="1" runat="server" />
+                        <div class="btn-group btn-group-sm">
+                            <%-- <asp:Button ID="btnSearchPlayer" runat="server" CssClass="btn btn-info" Text="Search" OnClientClick="return ValidateSearch();" OnClick="ImgSearch_Click">
+                                    </asp:Button>--%>
+
+                            <asp:LinkButton runat="server" ID="lnkSearchPlayer" Text="Search" CssClass="btn btn-info" OnClientClick="return ValidateSearch();" OnClick="ImgSearch_Click"></asp:LinkButton>
+                            <button type="button" class="btn btn-secondary" onclick="toggleSearchPlayer()">
+                                <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </asp:Panel>
+                
+                <!-- Right navbar links -->
+                <ul class="navbar-nav ml-auto">
+
+                    <%-- Logged in user's property start  --%>
+                    <li class="nav-item dropdown user-menu">
+                        <a id="userProperty1" runat="server" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                            <span id="defaultPropertyBadge" runat="server" style="height:21px;">
+                                <i class="fas fa-bookmark" style="padding-top:2px;"></i>
+                                <asp:Label ID="lblDefaultPropName" runat="server" style="padding-top:2px;"/>
+                            </span>
+                        </a>
+                    </li>
+
+                    <%-- Logged in user start --%>
+                    <li class="nav-item dropdown user-menu">
+                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">
+                            <i class="fas fa-user"></i>
+                            <span id="loggedInUserName" runat="server"></span>
+                        </a>
+                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow" style="left: 0px; right: inherit;">
+                            <li>
+                                <a href="SessionOut.aspx" class="dropdown-item" id="ctl00_lnkLogout">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <%-- Logged in user end --%>
+                </ul>
+            </nav>
+            <!-- /.navbar -->
+
+            <nav id="divPlayerSearch1" style="display: none;" class="main-header navbar-expand navbar-white">
+               <div class="col-12 col-md-12" style="margin-top: 10px; ">
+                    <asp:UpdatePanel ID="updSearch" runat="server">
+                        <ContentTemplate>
+                            
+                            <asp:Panel ID="pnlAdvanceSearch" runat="server" DefaultButton="linkPlayerSearch">
+                           
+                            <asp:LinkButton runat="server" ID="linkPlayerSearch" Text="Search" CssClass="btn btn-info displayNone" OnClientClick="return ValidateSearch();" OnClick="ImgSearch_Click"></asp:LinkButton>
+
+                                <div class="form-group row" style="margin-left:37px;"  >
+                                    <div class="col">
+                                        <div class="input-group date datePickerBDay" id="reservationdate" data-target-input="nearest">
+                                            <asp:TextBox ID="txtdob" placeholder="Birthday" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#reservationdate"></asp:TextBox>
+                                            <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtcity" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
+                                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerCity %>" runat="server" />
+                                    </div>
+                                    <div class="col">
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtstate" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
+                                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerState %>" runat="server" />
+                                    </div>
+
+                                    <div class="col">
+                                        <asp:DropDownList CssClass="form-control form-control-sm searchable" ID="ddlProperty" runat="server">
+                                        </asp:DropDownList>
+                                    </div>
+
+                                   
+
+                                </div>
+
+                                <div class="form-group row" id="divPlayerSearch2" style="margin-left:37px;" >
+                                 <div class="col">
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtEmail" MaxLength="320" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
+                                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerEmail %>" runat="server"></asp:TextBox>
+                                    </div>
+                                    <div class="col">
+                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtPhone" MaxLength="13" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
+                                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" onkeypress="return IsDecimal(this,event);" placeholder="<%$Resources:Global, PlayerPhone %>" runat="server"></asp:TextBox>
+                                    </div>
+                                    <div class="col">
+                                        <asp:DropDownList CssClass="form-control form-control-sm" ID="ddlInHouse" runat="server">
+                                        </asp:DropDownList>
+                                    </div>
+
+
+                                    <div class="col" >
+                                        <asp:CheckBox ID="chkArchivedAccount" runat="server" />
+                                        <asp:Label ID="lblArchivedAccount" runat="server" Text="<%$Resources:Global, PlayerArchive %>"></asp:Label>
+                                    </div>
+                                </div>
+                             </asp:Panel>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                </div>
+                 
+            </nav>
+
+            <!-- Main Sidebar Container -->
+            <ucs:ucSidebar ID="UcSidebar" runat="server" />
+
+            <!-- Content Wrapper. Contains page content -->
+            <div class="content-wrapper">
+                <div class="form-group row" id="divPlayerSearch3" style="display: none;">
+                </div>
+                <div class="col-md-12" style="margin-top: 10px;" runat="server" id="dvPlayerInfo" visible="false">
+                    <div class="card card-outline card-info">
+                        <div class="card-header">
+                            <h3 class="card-title">PLAYER SEARCH
+                                <asp:Label ID="lblContent" runat="server"></asp:Label>
+                            </h3>
+                        </div>
+                        <!-- /.card-header -->
+                    </div>
+                </div>
+                <!-- /.col-->
+
+                <!-- Main content -->
+                <section class="content">
+                    <uc:UcTopMenuHeader ID="UcTopMenuHeader" runat="server" />
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+                </section>
+            </div>
+
+            <footer class="main-footer">
+                <div class="float-right d-none d-sm-inline-block">
+                     <strong>Copyright © 2020 OASIS LOYALTY
+                         <asp:Label ID="lblAppVersion" runat="server" class="version" style="vertical-align: super;font-size:x-small"></asp:Label>
+                     </strong>
+                </div>
+          </footer>
+        </div>
+
+        <div style="display: none;">
+
+            <asp:LinkButton ID="lnkResetSessions" CssClass="Display1" runat="server" OnClick="lnkResetSessions_OnClick"></asp:LinkButton>
+            <div class="container">
+                <div class="header">
+                    <div class="details" style="color: Black; font-weight: bold;">
+                        Oasis Loyalty
+					<asp:Label runat="server" ID="lblVersion" Font-Bold="true" Text="PUMA 11.1"></asp:Label>
+                        <br />
+                        <asp:Label runat="server" ID="lblLogged" Font-Bold="false"></asp:Label>
+
+                    </div>
+                    <div style="float: right; padding-top: 3px">
+                    </div>
+                    <div class="clear">
+                    </div>
+                </div>
+                <div class="container2" style="display: none;">
+                    <div class="container1">
+                        <div class="left-content">
+                            <div class="navigation" id="idmain" runat="server">
+                            </div>
+                        </div>
+                        <div class="right-content1" style="height: auto; float: right">
+                            <div style="height: 6px;">
+                            </div>
+                            <div class="contentheader bg-color">
+                                <table cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td style="font-weight: bold; color: White; border: 0px; padding-top: 2px; padding-left: 5px; width: 110px;">PLAYER SEARCH
+                                        </td>
+                                        <td style="font-weight: bold; color: White; border: 0px; padding-top: 2px; padding-left: 5px; width: 620px;">
+                                            <asp:Label ID="lblContent1" ForeColor="White" runat="server"></asp:Label>
+                                        </td>
+                                        <td align="right" style="padding-top: 2px;">
+                                            <a href="javascript:toggle();" id="t-icon" title="Expand Search">&nbsp;</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <asp:Panel ID="pnlSearch" runat="server">
+                                <div class="search-panel">
+
+
+                                    <div class="toggle-icon" id="toggle-icon">
+                                    </div>
+                                    <div class="clear">
+                                        <asp:HiddenField ID="hdnprevid" Value="0" runat="server" />
+                                        <asp:HiddenField ID="hdnEarningRuleProgress" Value="0" runat="server" />
+                                        <asp:HiddenField ID="hdnsubid" runat="server" />
+                                        <asp:HiddenField ID="hdnsearch" Value="0" runat="server" />
+                                        <asp:HiddenField ID="hdnValidateDate" Value="0" runat="server" />
+                                        <asp:UpdatePanel ID="updhdnButton" runat="server">
+                                            <ContentTemplate>
+                                                <asp:LinkButton ID="hdnButton" runat="server" CssClass="displayNone" OnClick="hdnButton_Click"></asp:LinkButton>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
+                                    </div>
+                                </div>
+                            </asp:Panel>
+                            <div class="main-content">
+                            </div>
+                            <div class="clear">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="dvpopup" class="modal border-warning" role="dialog">
+            <div class="modal-dialog modal-dialog-centered">
+                <!-- Modal content-->
+                <div class="modal-content" style="max-width: 380px!important;">
+                    <div class="modal-header alert-warning">
+                        <h4 class="modal-title font-weight-bold text-dark"></h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+
+                    <div class="modal-body" id="dvpopupmsg">
+                        <mark>Error!</mark>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <input type="button" class="btn btn-secondary h-auto" data-dismiss="modal" value="Ok" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="popup" id="dvERAlert" style="display: none;">
+            <div class="popup-header bg-color" id="dvERAlertHeader">
+            </div>
+            <div class="popup-content">
+                <div class="popup-img">
+                    <img src="images/icon_exclamation.png" />
+                </div>
+                <div class="popup-text" id="dvERAlertMsg">
+                </div>
+                <div class="clear">
+                </div>
+            </div>
+            <div class="popup-button">
+                <input type="button" value="Ok" onclick="ExitConfirmed();" />&nbsp;
+			<input type="button" value="Cancel" onclick="ExitNotConfirmed();" />
+            </div>
+        </div>
+        <div class="popup" id="dvERDelete" style="display: none;">
+            <div class="popup-header bg-color" id="dvERDelHeader">
+            </div>
+            <div class="popup-content">
+                <div class="popup-img">
+                    <img src="images/icon_exclamation.png" />
+                </div>
+                <div class="popup-text" id="dvERDeleteMsg">
+                </div>
+                <div class="clear">
+                </div>
+            </div>
+            <div class="popup-button">
+                <input type="button" value="Ok" onclick="ExitERConfirmed();" style="width: 70px;" />&nbsp;
+			<input type="button" value="Cancel" onclick="ExitERNotConfirmed();" style="width: 70px;" />
+            </div>
+        </div>
+        <div id="mask">
+        </div>
+        <a id="IdRedirect" cssclass="displayNone" onclick="Redirect();"></a><a id="IdUpdate"
+            cssclass="displayNone" onclick="Update();"></a>
+        <asp:LinkButton ID="hdnLnkredirect" runat="server" CssClass="displayNone" OnClick="hdnLnkredirect_Click"></asp:LinkButton>
+        <div id="dialog1" class="window" style="display: none;">
+            <div id="popupheader" class="popup-header bg-color">
+            </div>
+            <div class="popup-content-page">
+                <iframe id="FramePopUp1" runat="server" name="FramePopUp1" scrolling="no" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+        <div id="dialogBox" class="dialog" style="display: none;">
+            <div id="dialogHeader" class="popup-header bg-color">
+            </div>
+            <div id="dialogFooter" class="dialog-content-page">
+                <iframe id="dlgIFrame" runat="server" name="FramePopUp1" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+        <div id="dialog2" class="window1 max-zindex" style="width: 300px; height: 220px; border: 1px solid black; display: none;">
+            <div id="popupheader2" class="popup-header bg-color">
+            </div>
+            <div class="popup-content">
+                <div class="popup-img">
+                    <img src="images/icon_exclamation.png" />
+                </div>
+                <div class="popup-text" id="dvpopupmsg1">
+                </div>
+                <div class="clear">
+                </div>
+                <div class="popup-button" style="margin-right: 100px;">
+                    <input type="button" style="width: 80px;" value="OK" onclick="PopUpCancel();" />
+                </div>
+            </div>
+        </div>
+        <div id="dialog3" class="window3" style="display: none;">
+            <div id="popupheader3" class="popup-header bg-color">
+            </div>
+            <div class="popup-content-page" style="height: 407px !important;">
+                <iframe id="FramePopUp3" runat="server" name="FramePopUp3" scrolling="no" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+        <!-- Success Modal -->
+        <div class="bootstrap-iso">
+            <!-- Error Modal -->
+            <div id="ErrorModalMaster" class="modal border-danger" role="dialog">
+                <div class="modal-dialog modal-dialog-centered">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header alert-danger">
+                            <h4 class="modal-title font-weight-bold text-dark"></h4>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <mark>Error!</mark>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <button type="button" class="btn btn-secondary h-auto" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="SuccessModalMaster" class="modal fade border-success" role="dialog">
+                <div class="modal-dialog modal-dialog-centered">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header alert-success">
+                            <h4 class="modal-title font-weight-bold text-dark"></h4>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <mark>Error!</mark>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <button type="button" class="btn btn-success h-auto" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Modal -->
+            <div id="WarningModalMaster" class="modal border-warning" role="dialog">
+                <div class="modal-dialog modal-dialog-centered">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header alert-warning">
+                            <h4 class="modal-title font-weight-bold text-dark"></h4>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <mark>Warning!</mark>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <button type="button" class="btn btn-secondary h-auto" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="MasterPopUp">
+                <div class="modal-dialog">
+                    <div class="modal-content" style="width: 700px;">
+                        <div class="modal-header bg-info">
+                            <h4 class="modal-title"></h4>
+                            <button id="btnClosePopup" type="button" class="close" data-dismiss="modal" onclick="UnLoadUrl();">&times;</button>
+                        </div>
+                        <div class="modal-body padding-zero">
+                            <div class="row justify-content-center">
+                                <div class="col-1 align-self-center">
+                                    <div class="spinner-border text-info" id="MasterPopUpSpinner" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <iframe id="MasterModal" name="MasterModal" runat="server" scrolling="no" width="100%" height="100%" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Modal Popup -->
+        </div>
+        <div id="dialogHosts" class="windowHostDialog" style="display: none;">
+
+            <div id="popupheader4" class="popup-header bg-color">
+            </div>
+            <div class="popup-content-page" style="height: 422px !important;">
+                <iframe id="ifrmHostsDetails" frameborder="0" scrolling="no" style="width: 100%; height: 100%;"></iframe>
+            </div>
+        </div>
+        <!--Timer modal popup starts here-->
+        <div id="Timermodaldialog" class="modal border-danger" role="dialog">
+            <div id="Timerdg" class="modal-dialog modal-dialog-centered">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header alert-danger">
+                        <h4 class="modal-title font-weight-bold text-dark">SESSION TIMEOUT</h4>
+                        <%--<button type="button" class="close" data-dismiss="modal">&times;</button>--%>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row form-group">
+                            <div class="col-12 col-md-12 text-center">
+                                <span id="messageareaTimeOut">Your Session will expire in 15 seconds! Do you wish to continue?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="buttonArea" class="modal-footer">
+                        <div class="row pt-2">
+                            <div class="col-12">
+                                <input type="button" id="Button1" value="Yes" class="btn btn-sm btn-info" onclick="doTimer('ctl00_hidnTimeOutPeriod');" />
+                                <asp:Button ID="btnNo" runat="server" CssClass="btn btn-sm btn-secondary" OnClick="btnNo_Click" Text="No" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="playerSearch" style="display: none; position: absolute; border-style: solid; border-color: #999999; border-width: 2px; display: none; top: 30%; left: 40%; background-color: #e6e6e6; height: 26%; width: 29%; z-index: 999999;">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title">
+                    <label id="lblCardSwipeHeader"></label>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" onclick="javascript:closeCardSwipePopUp(); return false;" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <asp:UpdatePanel ID="pnlPlayerSearch1" runat="server">
+                <ContentTemplate>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col col-md">
+                                <label id="lblCardSwipeInformation"></label>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-12 col-md-12 text-center">
+                                <div class="progressContainer">
+                                    <div class="progress2 progress-moved">
+                                        <div class="progress-bar2">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-12 col-md-12 text-center">
+                                <asp:TextBox ID="progressText" runat="server" AutoPostBack="true" CssClass="form-control progressText" onblur="javascript:focusCardSwipe();" onchange="UpdateMessage();" OnTextChanged="progressText_OnTextChanged"></asp:TextBox>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-md-12 text-center">
+                                <asp:Label runat="server" ID="lblSwipeMessage" ForeColor="Red" Font-Size="Large"></asp:Label>
+                                <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
+                                <asp:HiddenField ID="IsPlayerSearch" Value="true" runat="server" />
+                            </div>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+
+        <div id="pickupTickets" class="modal border-danger" style="display: none;" role="dialog">
+            <div class="modal-dialog modal-dialog-centered">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header bg-info">
+                        <h4 class="modal-title font-weight-bold text-dark">Event Management</h4>
+                        <button type="button" class="close" onclick="javascript:ClosePickUpTickets(); return false;">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row form-group">
+                            <div class="col-6 col-md-6">
+                                <label>Name</label>
+                                <asp:TextBox Text="" ID="lblCardSwipeName" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                            </div>
+                            <div class="col-6 col-md-6">
+                                <label>Universal PlayerId</label>
+                                <asp:TextBox Text="" ID="lblCardSwipeUid" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-6 col-md-6">
+                                <label>Event Name</label>
+                                <asp:DropDownList runat="server" ID="ddlEvents" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlEvents_SelectedIndexChanged">
+                                </asp:DropDownList>
+
+                            </div>
+                            <div class="col-6 col-md-6">
+                                <label>Event Block Name</label>
+                                <asp:DropDownList runat="server" ID="ddlBlocks" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlBlocks_SelectedIndexChanged">
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-6 col-md-6">
+                                <label>Start Date</label>
+                                <asp:TextBox Text="" ID="ReservationStartDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                            </div>
+                            <div class="col-6 col-md-6">
+                                <label>End Date</label>
+                                <asp:TextBox Text="" ID="ReservationEndDate" CssClass="form-control form-control-sm" runat="server" Enabled="false" ReadOnly="true"></asp:TextBox>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-8 col-md-6">
+                                <label>Tickets</label>
+                                <asp:TextBox Text="1" CssClass="form-control form-control-sm" ID="TicketsToPick" runat="server"></asp:TextBox>
+                                <asp:RegularExpressionValidator ID="RegularExpressionValidator"
+                                    ControlToValidate="TicketsToPick" runat="server"
+                                    ErrorMessage="Enter a Valid number."
+                                    ValidationExpression="^([1-9][0-9]*)$">
+                                </asp:RegularExpressionValidator>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-12 col-md-12 text-center">
+                                <asp:Label runat="server" ForeColor="Red" ID="PickUpTicketsError"></asp:Label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="row pt-2">
+                            <div class="col-12">
+                                <asp:Button runat="server" CssClass="btn btn-sm btn-info" Text="Pick Up Tickets" ID="PickTickets" OnClick="PickTickets_Click" />
+                            </div>
+                        </div>
+                    </div>
+                    <asp:HiddenField ID="PlayerIdentity" Value="0" runat="server" />
+                    <asp:HiddenField ID="EventScheduleBlockID" Value="0" runat="server" />
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <ig:WebDialogWindow ID="wdgOverrideAuth" runat="server" Top="190px" Height="500px" Modal="True" Width="520px"
+                WindowState="Hidden" InitialLocation="Centered">
+                <ContentPane>
+                    <Template>
+                        <div style="clear: both;">
+                            <uc1:ucOverride ID="OverrideAuth" runat="server" OnOnCancel="OverrideAuth_OnCancel"
+                                OnOnOK="OverrideAuth_OnOK" />
+                        </div>
+                    </Template>
+                </ContentPane>
+                <Header CaptionText="Validation" CssClass="popup-header bg-color backgr">
+                    <CloseBox Visible="True"></CloseBox>
+                </Header>
+            </ig:WebDialogWindow>
+        </div>
+
+        <div>
+            <asp:UpdatePanel runat="server">
+                <ContentTemplate>
+                    <ig:WebDialogWindow ID="wdgWindowSuccess" Top="190px" runat="server" Height="200px" Modal="True"
+                        Width="300px" WindowState="Hidden" InitialLocation="Centered">
+                        <ContentPane>
+                            <Template>
+                                <div style="clear: both; height: 10px;">
+                                </div>
+                                <div style="clear: both; text-align: center; height: 20%; margin-top: 10%">
+                                    <b>Ticket(s) Picked Up Successfully.</b>
+                                </div>
+                                <div style="margin-left: 50%; margin-top: 10%">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <asp:Button CssClass="GoRight btn small" ID="btnSuccesOk" Text="OK" runat="server"
+                                                    OnClick="btnTicketPickUpSuccesOk_OnClick" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </Template>
+                        </ContentPane>
+                        <Header CaptionText="Success" CssClass="popup-header bg-color backgr">
+                            <CloseBox Visible="True"></CloseBox>
+                        </Header>
+                        <AutoPostBackFlags WindowStateChange="On" />
+                    </ig:WebDialogWindow>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+    </form>
+
+
+    <%-- common modal popup  --%>
+    <div class="modal fade" id="lgCommonModalPopup">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title" id="modelTitle1">Tier History</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div id="dvModalContent" class="modalcontent"></div>
+                <%--<div class="modal-body">
+                </div>--%>
+            </div>
+        </div>
+    </div>
+
+    <%-- warn modal popup --%>
+    <div class="modal fade" id="warn-modal-default">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title" id="modelTitle3">Alert</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="lgCommonModalPopup1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title" id="modelTitle2">Tier History</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div id="dvModalContent1" class="modalcontent">
+                    <iframe id="ifModalContent" name="ifModalContent" runat="server" scrolling="no" width="100%" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="progress-modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="spinner-border text-info">
+                        <span class="sr-only">Please wait...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <%-- Authorization modal popup  --%>
+    <div class="modal fade" id="authorizationModalPopup">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title" id="modelTitle"> <asp:label runat="server" Text="<%$Resources:Global, Authorization%>" /> </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div id="authorizationModalContent" class="modalcontent">
+                    <iframe id="ifAuthModalContent" name="ifAuthModalContent" runat="server" scrolling="no" width="100%" height="400px" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- Bootstrap 4 -->
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- ChartJS -->
+    <script type="text/javascript" src="Themes/plugins/chart.js/Chart.min.js"></script>
+    <!-- Sparkline -->
+    <%--<script type="text/javascript" src="Themes/plugins/sparklines/sparkline.js"></script>--%>
+    <!-- JQVMap -->
+    <script type="text/javascript" src="Themes/plugins/jqvmap/jquery.vmap.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+    <!-- jQuery Knob Chart -->
+    <%--<script type="text/javascript" src="Themes/plugins/jquery-knob/jquery.knob.min.js"></script>--%>
+    <!-- daterangepicker -->
+    <script type="text/javascript" src="Themes/plugins/moment/moment.min.js"></script>
+    <script type="text/javascript" src="Themes/plugins/daterangepicker/daterangepicker.js"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script type="text/javascript" src="Themes/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <!-- Summernote -->
+    <%--<script type="text/javascript" src="Themes/plugins/summernote/summernote-bs4.min.js"></script>--%>
+    <!-- overlayScrollbars -->
+    <script type="text/javascript" src="Themes/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <!-- AdminLTE App -->
+    <script type="text/javascript" src="Themes/dist/js/adminlte.js"></script>
+
+    <%--<script type="text/javascript" src="Themes/dist/js/pages/dashboard.js"></script>--%>
+    <script type="text/javascript" src="Themes/plugins/select2/js/select2.full.min.js"></script>
+    <script type="text/javascript" src="Scripts/webapp-master.js"></script>
+    <script type="text/javascript" src="js/utility.js"></script>
+    <script type="text/javascript" src="Themes/plugins/bootstrap-multiselect/bootstrap-multiselect.js"></script>
+
+    <asp:ContentPlaceHolder ID="cpScripts" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            Sys.Application.add_load(function () {
+                $('.select2').select2();
+
+                $('.datePicker').datetimepicker({
+                    format: getLocaleDateString(),
+                    useCurrent: false
+                });
+
+                $("#reservationdate").datetimepicker({
+                    format: getLocaleDateString(),
+                    useCurrent: false,
+                    keepInvalid: true
+                });
+
+            });
+
+        });
+
+        $(document).ready(function () {
+            $('.select2').select2();
+        });
+
+        function showProgressModal() {
+            $("#progress-modal").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function hideProgressModal() {
+            $("#progress-modal").modal('hide');
+        }
+
+        function showModelPopup(title, url, type, msg, popupModalSize, popupHeight) {          
+            //showProgressModal();
+            if (type == '') {
+                if (popupModalSize == 'lg') {
+                    $('#lgCommonModalPopup1 div').first().addClass("modal-lg");
+                }
+                else {
+                    $('#lgCommonModalPopup1 div').first().removeClass("modal-lg");
+                }
+                loadPopupbody(url, title, popupHeight);
+            }
+            else if (type == 'warn') {
+             
+                if (title != '') {
+                    $("#warn-modal-default .modal-title").html(title);
+                }
+                $("#warn-modal-default .modal-body").html(msg);
+                $("#warn-modal-default").modal({ backdrop: 'static', keyboard: false });
+
+                var zIndex = 1050 + (10 * $('.modal:visible').length);
+                $("#warn-modal-default").css('z-index', zIndex);            
+            }
+            //hideProgressModal();
+        }
+        function ShowbalanceExpModalPopup() {
+            $("#divbalanceExpModalPopup .modal-title").html();
+            $("#divbalanceExpModalPopup").modal({ backdrop: 'static', keyboard: false });
+            $("#divRemoveException").modal('hide');
+        }
+
+        function SecondaryAuthMessage(message) {
+            LoadMessage(message);
+        }
+
+        function ShowSecondaryAuthorization(overridetypeid, showpassword, showreason, showcomment, requirepassword, requirereason, requirecomment, requireUsername) {
+            showSecAuthorizeModalPopup(overridetypeid, showpassword, showreason, showcomment, requirepassword, requirereason, requirecomment, requireUsername);
+        }
+
+        function RemoveExceptionConfirmation() {
+            $("#divRemoveException .modal-title").html();
+            $("#divRemoveException").modal({ backdrop: 'static', keyboard: false });
+        }
+        function showAuthorizationPopup(overrideTypeId) {
+            parent.hideModalPopup('lgCommonModalPopup1');
+
+            url = "Authorization_Popup.aspx?oTypeId=" + overrideTypeId;
+            document.getElementById('hdnOverrideTypeID').value = overrideTypeId;
+
+            //showProgressModal();
+
+            $('#ctl00_ifAuthModalContent')[0].src = url;
+            $("#authorizationModalPopup").modal({ backdrop: 'static', keyboard: false });
+
+            //hideProgressModal();
+        }
+
+        function hideAuthorizationPopup() {
+            $("#authorizationModalPopup").modal('hide');
+        }
+
+        function ShowAlertModalPopup(type, title, msg) {
+            $("#dvSuccessCommonModalPopup .modal-title").html(title);
+            $("#dvSuccessCommonModalPopup .modal-body").html(msg);
+            $("#dvSuccessCommonModalPopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function ShowNoPlayerFoundPopUp(title, msg) {
+            $("#dvpopup .modal-title").html(title);
+            $("#dvpopup .modal-body").html(msg);
+            $("#dvpopup").modal({ backdrop: 'static', keyboard: false });
+        }
+
+
+        $('#txtMenuSearch').keyup(function () {
+            searchMenus();
+        });
+
+        $('#txtMenuSearch').on('input', function (e) {
+            searchMenus();
+        });
+
+        function searchMenus() {
+            var textValue = $.trim($('#txtMenuSearch').val().toLowerCase());
+            $('#sideMenus > li').each(function () {
+                if (textValue != '') {
+                    $(this).find('.nav-treeview').css('display', 'block');
+                    $(this).find('.nav-treeview').parent('li').addClass("menu-open")
+                }
+                else {
+                    $(this).find('.nav-treeview').css('display', 'none');
+                    $(this).find('.nav-treeview').parent('li').removeClass("menu-open")
+                }
+            });
+
+            $('#sideMenus .nav-item > a').each(function () {
+                var atext = $(this).prop('title').toLowerCase();
+                $(this).css('background-color', '');
+                $(this).css('display', 'block');
+                if (textValue != '' && atext != '') {
+                    if ($(this).prop('title').toLowerCase().indexOf(textValue) < 0) {
+                        if ($(this).attr('menuType') == undefined || $(this).attr('menuType') == '') {
+                            $(this).css('display', 'none');
+                        }
+                    }
+                    else {
+                        $(this).css('background-color', 'rgb(23 162 184)');
+                        if ($(this).parents().closest('.nav-item .menu-open')[0] != null
+                            && $(this).parents().closest('.nav-item .menu-open')[0].childNodes != null) {
+                            var parentFirstChild = $(this).parents().closest('.nav-item .menu-open')[0].childNodes[0];
+                            if (parentFirstChild != null || parentFirstChild != '') {
+                                $(parentFirstChild).css('display', 'block');
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        //todo :need to review below code
+        function loadTabs(url) {
+            $("#divContent").load(url, function (responseTxt, statusTxt, xhr) {
+                if (statusTxt == "success") {
+                    $('.aspNetHidden', this).remove();
+                    //alert("External content loaded successfully!");
+                }
+                if (statusTxt == "error") {
+                    alert("Error: " + xhr.status + ": " + xhr.statusText);
+                }
+            });
+        }
+
+        function loadPopupbody(url, title, popupHeight) {
+            $('#ctl00_ifModalContent')[0].src = url;
+            $("#lgCommonModalPopup1 .modal-title").html(title);
+            $("#lgCommonModalPopup1").modal({ backdrop: 'static', keyboard: false });
+            var iframe = document.getElementById("ctl00_ifModalContent");
+            // iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+            iframe.style.height = popupHeight;
+
+            //todo:
+            //refreshPopupIframe();
+        }    
+
+        $('.datePicker').datetimepicker({
+            format: getLocaleDateString(),
+            useCurrent: false
+        });
+
+        $("#reservationdate").datetimepicker({
+            format: getLocaleDateString(),
+            useCurrent: false,
+            keepInvalid: true
+        });
+
+        $('.timePicker').datetimepicker({
+            format: 'LT',
+            useCurrent: false
+        });
+
+        $(function () {
+            $('.searchable').select2({});
+        });
+
+        $('.modal-dialog').draggable({
+            handle: ".modal-header"
+        });
+
+
+
+        // Getting called after page postback
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+        function EndRequestHandler(sender, args) {
+            
+            $('.searchable').select2({});
+
+            $('.datePicker').datetimepicker({
+                format: getLocaleDateString(),
+                useCurrent: false
+            });
+
+            $("#reservationdate").datetimepicker({
+                format: getLocaleDateString(),
+                useCurrent: false,
+                keepInvalid: true
+            });
+
+            $('.timePicker').datetimepicker({
+                format: 'LT',
+                useCurrent: false
+            });
+
+        }
+
+    </script>
+</body>
+</html>

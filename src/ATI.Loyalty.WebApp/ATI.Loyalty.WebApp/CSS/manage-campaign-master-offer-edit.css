@@ -1,0 +1,137 @@
+﻿
+#chklst .form-check label {
+    width: 15%;
+}
+
+#chkBCO label {
+    width: 15%;
+}
+
+tr td label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+tr td {
+    padding: 5px;
+}
+
+    tr td label {
+        margin-bottom: 5px;
+    }
+
+tr td {
+    padding: 5px;
+}
+
+.td30 {
+    width: 30%;
+}
+
+.td50 {
+    width: 50%;
+}
+
+.table100 {
+    width: 100%;
+}
+
+.darkbg i {
+    color: #fff !important;
+}
+
+.darkbg i {
+    color: #000000 !important;
+}
+
+.required:after {
+    color: red;
+    content: ' *';
+}
+
+.displayNone {
+    display: none;
+}
+
+.wdgEditFunctionCheck {
+    width: 20px;
+}
+
+.wdgEditFunctionHide {
+    display: none;
+}
+
+.permisson-grid div[mkr="container"] {
+    overflow: auto !important;
+    overflow-y: hidden !important
+}
+
+.permisson-grid .wdgEditFunctionDesc {
+    padding-right: 10px !important;
+}
+
+.igdw_HeaderCaption {
+    text-transform: capitalize !important;
+}
+
+.igdw_BodyEdgeRight, .igdw_BodyEdgeBottom, .igdw_BodyCornerBottomLeft, .igdw_BodyCornerBottomRight, .igdw_BodyEdgeLeft {
+    display: none !important;
+}
+
+
+.ig-dialog .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 600px !important;
+    height: 500px !important;
+    overflow: hidden;
+}
+
+.ig-dialogUpdate .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 810px !important;
+    height: 500px !important;
+    overflow: hidden;
+}
+
+.ig-dialogRemovePlayer .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 510px !important;
+    height: 300px !important;
+    overflow: hidden;
+}
+
+.ig-dialog.noHeight .igdw_Control {
+    background: #f4f4f4;
+    border: 1px solid #e6e6e6;
+    width: 600px !important;
+    overflow: hidden;
+    height: 600px !important;
+}
+
+.ig-dialog.noHeight .igdw_BodyContent {
+    height: 550px !important;
+}
+
+.minHgt430 {
+    min-height: 430px;
+}
+
+.wd28 {
+    width: 28px;
+}
+
+.wd95 {
+    width: 95px;
+}
+
+.wd82 {
+    width: 82px;
+}
+
+
+#ctl00_ContentPlaceHolder1_chkLstDistChannel tr td {
+    width: 25%;
+}

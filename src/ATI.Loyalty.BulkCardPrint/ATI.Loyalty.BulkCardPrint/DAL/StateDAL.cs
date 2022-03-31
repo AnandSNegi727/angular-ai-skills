@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
+using System.Data.Common;
+using HA.Common.Authentication;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using BatchEnrollCardPrint.Common;
+using BatchEnrollCardPrint.Entities;
+
+namespace BatchEnrollCardPrint.DAL
+{
+    public static class StateDAL
+    {
+        public static List<States> Get()
+        {
+            var result = new List<States>();
+            long countryCodeMasterId = 0;
+            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CountryCodeMaster_GetAll");
+
+            db.AddInParameter(dbCommand, "@CountryCode", DbType.String, "USA");
+            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
+
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        countryCodeMasterId = DataParser.GetSafeLong(dataReader, "CountryCodeMasterId", 0);
+                    }
+                }
+                
+                dbCommand = db.GetStoredProcCommand("usp_UC_X_StateCode_GetAll");
+
+                db.AddInParameter(dbCommand, "@CountryCodeMasterID", DbType.Int64, countryCodeMasterId);
+                db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
+
+
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    while (dataReader.Read())
+                    {
+                        var objListItem = new States
+                        {
+                            StateCodeId = DataParser.GetSafeLong(dataReader, "StateCodeId", 0),
+                            StateCode = DataParser.GetSafeString(dataReader, "StateCode", string.Empty)
+                        };
+                        result.Add(objListItem);
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("Get", "BatchEnrollCardPrint.StateDAL", ex.Message);
+                return null;
+            }
+            return result;
+        }
+    }
+}

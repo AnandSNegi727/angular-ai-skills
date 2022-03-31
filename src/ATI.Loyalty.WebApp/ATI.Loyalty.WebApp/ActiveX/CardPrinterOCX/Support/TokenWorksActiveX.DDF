@@ -1,0 +1,23 @@
+.OPTION EXPLICIT
+.Set Cabinet=on
+.Set Compress=on
+.Set MaxDiskSize=CDROM
+.Set ReservePerCabinetSize=6144
+.Set DiskDirectoryTemplate=".."
+.Set CompressionType=MSZIP
+.Set CompressionLevel=7
+.Set CompressionMemory=21
+.Set CabinetNameTemplate="TokenWorksActiveX.CAB"
+"TokenWorksActiveX.INF"
+"TokenWorksActiveX.ocx"
+"msvbvm60.dll"
+"oleaut32.dll"
+"olepro32.dll"
+"asycfilt.dll"
+"stdole2.tlb"
+"COMCAT.DLL"
+"MSWINSCK.OCX"
+"wmp.dll"
+"MSSTKPRP.DLL"
+"CRSWPP.DLL"
+"CardPrinterOCX.tlb"

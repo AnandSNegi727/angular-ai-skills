@@ -1,0 +1,192 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlRunningBalances"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:igPrimBase="http://schemas.infragistics.com/xaml/primitives"
+             xmlns:igPrim="http://schemas.infragistics.com/xaml/primitives"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:commonConverters="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+             mc:Ignorable="d" 
+             Height="600" Width="820" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
+    <Grid>
+        <Grid.Resources>
+            <commonConverters:NegativeNumberSignToBoolConvertor x:Key="negativeToBoolConvertor"/>
+            <converter:TransactionTypeToBoolConverter x:Key="transactionTypeToBoolConverter"></converter:TransactionTypeToBoolConverter>
+            <Style x:Key="TransactionDateCellStyle" TargetType="ContentControl">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=TransactionTypeName,Converter={StaticResource transactionTypeToBoolConverter}}" Value="True">
+                        <Setter Property="Foreground" Value="Blue" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ColumnColor" TargetType="ContentControl">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+            <DataTemplate x:Key="header">
+                <TextBlock Text="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=igPrim:HeaderCellControl, AncestorLevel=1}, Path=Column.HeaderText}"
+                               TextWrapping="Wrap"/>
+            </DataTemplate>
+        </Grid.Resources>
+        <Border Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+                <StackPanel>
+                    <StackPanel Grid.Row="0">
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >RUNNING BALANCES</TextBlock>
+                            <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5" Grid.Row="1" >
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <TextBlock Name="DialogLabelBucket" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"  FontWeight="Bold" Text="Buckets" ></TextBlock>
+                        <TextBlock Name="DialogLabelStartDate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="220,0,0,0"  FontWeight="Bold" Text="Start Date" ></TextBlock>
+                        <TextBlock Name="DialogLabelEndDate" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="345,0,0,0"  FontWeight="Bold" Text="End Date" ></TextBlock>
+
+                        <ComboBox Name="BucketsComboBox" Grid.Row="1" Width="200" Height="25" SelectionChanged="BucketTypeComboBox_SelectionChanged"  Margin="5,0,0,0" HorizontalAlignment="Left" />
+                        <DatePicker x:Name="txtFromDate" Grid.Row="1" Height="25" Width="110" Margin="220,0,0,0"  HorizontalAlignment="Left" Visibility="Visible" />
+                        <DatePicker x:Name="txtToDate" Grid.Row="1" Height="25" Width="110" Margin="345,0,0,0"  HorizontalAlignment="Left" Visibility="Visible" />
+                        <Button Name="ButtonSearch" Grid.Row="1"  Background="{DynamicResource TitleBackGroundColor}" Foreground="White"  ToolTip="Search" FontWeight="Bold" Margin="470,0,0,0" Width="80" Height="25" Content="Search" Click="ButtonSearch_Click"  />
+                    </Grid>
+                    </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5" Grid.Row="1" HorizontalAlignment="Center" Visibility="Collapsed" Name="PnlErrorMessage">
+                    <Label Name="ErrorMessage" HorizontalAlignment="Center" Foreground="Red" VerticalAlignment="Center" FontSize="14"/>
+                </StackPanel>
+                    <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+                        <ig:XamGrid  Background="GhostWhite" ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                            Margin="0,0,0,0" x:Name="RunningBalancesxamGrid" CellClicked="RunningBalancesxamGrid_CellClicked" 
+                            Height="545" VerticalAlignment="Top"   AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" ColumnLayoutAssigned="RunningBalancesxamGrid_ColumnLayoutAssigned">
+                            <ig:XamGrid.Columns>
+                                <ig:TextColumn Key="GamingDate" HeaderTemplate="{StaticResource header}"  HeaderText="Date" FormatString="{}{0:MM/dd/yyyy}" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                            <ig:TextColumn Key="FormattedTierPointNetChange" HeaderTemplate="{StaticResource header}"  HeaderText="Tier Points Net Change"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.CellStyle>
+                                    <Style>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding FormattedTierPointNetChange, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:TextColumn.CellStyle>
+                            </ig:TextColumn>
+                            <ig:TextColumn Key="FormattedTierPointBalance" HeaderTemplate="{StaticResource header}"  HeaderText="Tier Points Balance"   IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.CellStyle>
+                                    <Style>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding FormattedTierPointBalance, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:TextColumn.CellStyle>
+                            </ig:TextColumn>
+                            <ig:TextColumn Key="FormattedBucketNetChange" HeaderTemplate="{StaticResource header}"  HeaderText="Bucket Net Change"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.CellStyle>
+                                    <Style>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding FormattedBucketNetChange, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:TextColumn.CellStyle>
+                            </ig:TextColumn>
+                            <ig:TextColumn Key="FormattedBucketBalance" HeaderTemplate="{StaticResource header}"  HeaderText="Bucket Balance"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}">
+                                <ig:TextColumn.CellStyle>
+                                    <Style>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding FormattedBucketBalance, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ig:TextColumn.CellStyle>
+                            </ig:TextColumn>
+                            <ig:ColumnLayout Key="RunningBalanceDetails"  HeaderTemplate="{StaticResource header}"  AutoGenerateColumns="False" ColumnWidth="*">
+                                    <ig:ColumnLayout.Columns>
+                                    <ig:TextColumn Key="GamingDate"  HeaderTemplate="{StaticResource header}"  HeaderText="Gaming Date" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Visibility="Collapsed"></ig:TextColumn>
+                                    <ig:TextColumn Key="TransactionId"  HeaderTemplate="{StaticResource header}"  HeaderText="Transaction ID" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Visibility="Collapsed"></ig:TextColumn>
+                                    <ig:TextColumn Key="TransactionDateTime" CellStyle="{StaticResource TransactionDateCellStyle}" TextWrapping="Wrap"  HeaderTemplate="{StaticResource header}" FormatString="{}{0:MM/dd/yyyy hh:mm:ss tt}"  HeaderText="Date/Time" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="125"></ig:TextColumn>
+                                    <ig:TextColumn Key="TransactionInitiator"  HeaderTemplate="{StaticResource header}"  HeaderText="Transaction Type" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="100"></ig:TextColumn>
+                                    <ig:TextColumn Key="Originator"  HeaderTemplate="{StaticResource header}"  HeaderText="Originator" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="95"></ig:TextColumn>
+                                    <ig:TextColumn Key="FormattedTierPointAmount" HeaderTemplate="{StaticResource header}"  HeaderText="Tier Points"   IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="80">
+                                        <ig:TextColumn.CellStyle>
+                                            <Style>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding FormattedTierPointAmount, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                        <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ig:TextColumn.CellStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="FormattedTierPointRunningTotal" HeaderTemplate="{StaticResource header}"  HeaderText="Tier Points Balance"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="90">
+                                        <ig:TextColumn.CellStyle>
+                                            <Style>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding FormattedTierPointRunningTotal, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                        <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ig:TextColumn.CellStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="BucketName" HeaderTemplate="{StaticResource header}" HeaderText="Bucket" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="75" ></ig:TextColumn>
+                                    <ig:TextColumn Key="FormattedBucketAmount" HeaderTemplate="{StaticResource header}"  HeaderText="Bucket Name"   IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="80">
+                                        <ig:TextColumn.CellStyle>
+                                            <Style>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding FormattedBucketAmount, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                        <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ig:TextColumn.CellStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="FormattedBucketRunningTotal" HeaderTemplate="{StaticResource header}"  HeaderText="Balance"   IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="80">
+                                        <ig:TextColumn.CellStyle>
+                                            <Style>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding FormattedBucketRunningTotal, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                                        <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ig:TextColumn.CellStyle>
+                                    </ig:TextColumn>
+                                    <ig:TextColumn Key="TransactionType"  HeaderTemplate="{StaticResource header}"  HeaderText="Action"   IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}" Width="90"></ig:TextColumn>
+                                </ig:ColumnLayout.Columns>
+                                </ig:ColumnLayout>
+                            </ig:XamGrid.Columns>
+                            <ig:XamGrid.EditingSettings>
+                                <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />
+                            </ig:XamGrid.EditingSettings>
+                            <ig:XamGrid.FilteringSettings>
+                                <ig:FilteringSettings AllowFiltering="FilterMenu">
+                                </ig:FilteringSettings>
+                            </ig:XamGrid.FilteringSettings>
+                            <ig:XamGrid.PagerSettings>
+                                <ig:PagerSettings AllowPaging="Bottom" PageSize="5" />
+                            </ig:XamGrid.PagerSettings>
+                            <ig:XamGrid.SortingSettings>
+                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                            </ig:XamGrid.SortingSettings>
+                        </ig:XamGrid>
+
+                        <TextBlock Name="NoRunningBalances" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Text="No Running Balance Available" Visibility="Collapsed" />
+
+                    </Grid>
+                </StackPanel>
+            </Border>
+    </Grid>
+</UserControl>

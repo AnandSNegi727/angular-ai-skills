@@ -1,0 +1,492 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessRuleSaveMsg" xml:space="preserve">
+    <value>Access Rule Saved!</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="BlacklistedCellTxt" xml:space="preserve">
+    <value>BlackListed</value>
+  </data>
+  <data name="BlackListedTxt" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="BlackListTxt" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="btnAddList" xml:space="preserve">
+    <value>Add List</value>
+  </data>
+  <data name="btnAddPlayer" xml:space="preserve">
+    <value>Add Player</value>
+  </data>
+  <data name="btnClearList" xml:space="preserve">
+    <value>Clear List</value>
+  </data>
+  <data name="btnFindPlayer" xml:space="preserve">
+    <value>Find Player</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>BUCKET</value>
+  </data>
+  <data name="CancelTxt" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="chkAddPlayerBlacklistTxt" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="chkFreeEntryTxt" xml:space="preserve">
+    <value>Allow Tier Free Doorman Entry</value>
+  </data>
+  <data name="chkListBasedAccessTxt" xml:space="preserve">
+    <value>Restrict Access Based on List Membership</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CompanionGuestsperDayErrMsg" xml:space="preserve">
+    <value>Companion Guests per Day</value>
+  </data>
+  <data name="CompanionGuestsperVisitTxt" xml:space="preserve">
+    <value>Companion Guests per Visit</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="CssClassNavLnk" xml:space="preserve">
+    <value>nav-link</value>
+  </data>
+  <data name="CssClassNavLnkActive" xml:space="preserve">
+    <value>nav-link active</value>
+  </data>
+  <data name="DisplayPointsTripsErrMsg" xml:space="preserve">
+    <value>Display Points For Trips</value>
+  </data>
+  <data name="DoormanAccessTxt" xml:space="preserve">
+    <value>Doorman Access</value>
+  </data>
+  <data name="DoormanAccessUpdateMsg" xml:space="preserve">
+    <value>Doorman Access Updated</value>
+  </data>
+  <data name="DoormanDesc" xml:space="preserve">
+    <value>Doorman Description</value>
+  </data>
+  <data name="DoormanDetail" xml:space="preserve">
+    <value>Doorman Detail</value>
+  </data>
+  <data name="DoormanListTxt" xml:space="preserve">
+    <value>Doorman List</value>
+  </data>
+  <data name="DoormanNameTxt" xml:space="preserve">
+    <value>Doorman Name</value>
+  </data>
+  <data name="EarnedPointsErrMsg" xml:space="preserve">
+    <value>Earned Points</value>
+  </data>
+  <data name="EarnTxt" xml:space="preserve">
+    <value>EARN</value>
+  </data>
+  <data name="EventNameTxt" xml:space="preserve">
+    <value>Event Name</value>
+  </data>
+  <data name="F" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="ForTierTxt" xml:space="preserve">
+    <value>FOR TIER</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="GuestPerVisitErrMsg" xml:space="preserve">
+    <value>Guest Per Visit</value>
+  </data>
+  <data name="GuestsperDayErrMsg" xml:space="preserve">
+    <value>Guests per Day</value>
+  </data>
+  <data name="GuestsperVisitTxt" xml:space="preserve">
+    <value>Guests per Visit</value>
+  </data>
+  <data name="hdDetail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="hdValueLounge" xml:space="preserve">
+    <value>Lounge</value>
+  </data>
+  <data name="hdValueLoungeList" xml:space="preserve">
+    <value>LoungeList</value>
+  </data>
+  <data name="hdValueOveride" xml:space="preserve">
+    <value>Override</value>
+  </data>
+  <data name="hdValueSchedule" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="hdValueTier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Manage Lounge Calendar</value>
+  </data>
+  <data name="InSingleTripTxt" xml:space="preserve">
+    <value>In a Single Trip in the last N Days</value>
+  </data>
+  <data name="InvalidNonGamingCompPriceErrMSg" xml:space="preserve">
+    <value>Invalid Non Gaming Comp Price</value>
+  </data>
+  <data name="InvalidOfPeakPriceErrMsg" xml:space="preserve">
+    <value>Invalid Off Peak Price</value>
+  </data>
+  <data name="InvalidOverridCostErrMSg" xml:space="preserve">
+    <value>Invalid Override Cost</value>
+  </data>
+  <data name="InvalidPeakPriceErrMsg" xml:space="preserve">
+    <value>Invalid Peak Price</value>
+  </data>
+  <data name="Label1Txt" xml:space="preserve">
+    <value>Access Logic</value>
+  </data>
+  <data name="Label25Txt" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="Label27Txt" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="Label33Txt" xml:space="preserve">
+    <value>Included list</value>
+  </data>
+  <data name="Label34Txt" xml:space="preserve">
+    <value>Excluded list</value>
+  </data>
+  <data name="Label35" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="Label36Txt" xml:space="preserve">
+    <value>Included list</value>
+  </data>
+  <data name="Label6Txt" xml:space="preserve">
+    <value>Browse:</value>
+  </data>
+  <data name="Label7Txt" xml:space="preserve">
+    <value>Manage List:</value>
+  </data>
+  <data name="Label9Txt" xml:space="preserve">
+    <value>Are you sure you want to clear the invitation list?</value>
+  </data>
+  <data name="LblBucketsTxt" xml:space="preserve">
+    <value>Buckets</value>
+  </data>
+  <data name="LblLocationTxt" xml:space="preserve">
+    <value>Select Location</value>
+  </data>
+  <data name="LblNonPeakTxt" xml:space="preserve">
+    <value>Non-Peak Bucket Cost</value>
+  </data>
+  <data name="LblOverRideDelMsg" xml:space="preserve">
+    <value>Override Rule Deleted</value>
+  </data>
+  <data name="LblOverRideEventDelMsg" xml:space="preserve">
+    <value>Override Event Deleted</value>
+  </data>
+  <data name="LblPeakTxt" xml:space="preserve">
+    <value>Peak Bucket Cost by Day of Week</value>
+  </data>
+  <data name="LblSelectLoungeTxt" xml:space="preserve">
+    <value>Select Doorman</value>
+  </data>
+  <data name="lblSubHeader" xml:space="preserve">
+    <value>Calendar Control - Override Cost</value>
+  </data>
+  <data name="LoseDollarErrMsg" xml:space="preserve">
+    <value>Lose N Dollar</value>
+  </data>
+  <data name="LoseDollarsTxt" xml:space="preserve">
+    <value>Lose N Dollars</value>
+  </data>
+  <data name="LoungeDeletedMsg" xml:space="preserve">
+    <value>Lounge Deleted!</value>
+  </data>
+  <data name="LoungeNameReqErrMsg" xml:space="preserve">
+    <value>Lounge Name is required</value>
+  </data>
+  <data name="M" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NonGamingCompPriceTxt" xml:space="preserve">
+    <value>Non Gaming Comp Price</value>
+  </data>
+  <data name="OrTxt" xml:space="preserve">
+    <value>OR</value>
+  </data>
+  <data name="OutletTxt" xml:space="preserve">
+    <value>Outlet</value>
+  </data>
+  <data name="OverLastTripsTxt" xml:space="preserve">
+    <value>Over the last N Trips</value>
+  </data>
+  <data name="OverrideEventSaveMsg" xml:space="preserve">
+    <value>Override Event Saved!</value>
+  </data>
+  <data name="OverrideEventTxt" xml:space="preserve">
+    <value>Override Event</value>
+  </data>
+  <data name="OverrideRuleSaveMsg" xml:space="preserve">
+    <value>Override Rule Saved!</value>
+  </data>
+  <data name="PeakNonPeakSaveErrMsg" xml:space="preserve">
+    <value>Peak and Non-Peak Cost cannot be Saved!</value>
+  </data>
+  <data name="PeakNonPeakSaveMsg" xml:space="preserve">
+    <value>Peak and Non-Peak Cost Saved!</value>
+  </data>
+  <data name="PlayerAddedMsg" xml:space="preserve">
+    <value>Player(s) Added Sucessfully.</value>
+  </data>
+  <data name="PlayerNotFoundErrMsg" xml:space="preserve">
+    <value>Player Not Found</value>
+  </data>
+  <data name="PnlManageLoungeHeading" xml:space="preserve">
+    <value>Doorman List</value>
+  </data>
+  <data name="PnlOverrideHeader" xml:space="preserve">
+    <value>Override Event List</value>
+  </data>
+  <data name="rblFreeEntryWithListAccessVal1" xml:space="preserve">
+    <value>Do not charge if on List,regardless of Tier</value>
+  </data>
+  <data name="rblFreeEntryWithListAccessVal2" xml:space="preserve">
+    <value>Charge normally based on Tier</value>
+  </data>
+  <data name="rbWhitelistVal1" xml:space="preserve">
+    <value>Add as Included List</value>
+  </data>
+  <data name="rbWhitelistVal2" xml:space="preserve">
+    <value>Add as Excluded List</value>
+  </data>
+  <data name="RevenueCenterTxt" xml:space="preserve">
+    <value>Revenue Center</value>
+  </data>
+  <data name="RunIDTxt" xml:space="preserve">
+    <value>RunID</value>
+  </data>
+  <data name="Sa" xml:space="preserve">
+    <value>Sa</value>
+  </data>
+  <data name="SaveTxt" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SingleTripDaysErrMsg" xml:space="preserve">
+    <value>Single Trip in Days</value>
+  </data>
+  <data name="Su" xml:space="preserve">
+    <value>Su</value>
+  </data>
+  <data name="T" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="Th" xml:space="preserve">
+    <value>Th</value>
+  </data>
+  <data name="Tier" xml:space="preserve">
+    <value>Tier</value>
+  </data>
+  <data name="TierDetail" xml:space="preserve">
+    <value>Tier Detail</value>
+  </data>
+  <data name="TierPointsEarnedTxt" xml:space="preserve">
+    <value>Display Tier Points Earned in the last N Trips</value>
+  </data>
+  <data name="TierRuleConflictErrMsg" xml:space="preserve">
+    <value>Override conflict with {0}</value>
+  </data>
+  <data name="TierRuleNameErrMsg" xml:space="preserve">
+    <value>Event Name is required</value>
+  </data>
+  <data name="TierRuleStDateErrMsg" xml:space="preserve">
+    <value>Invalid Start Date</value>
+  </data>
+  <data name="TierRuleStEndErrMsg" xml:space="preserve">
+    <value>Invalid End Date</value>
+  </data>
+  <data name="TierRuleStFrmTmErrMsg" xml:space="preserve">
+    <value>From Time cannot be after To Time</value>
+  </data>
+  <data name="TierruleTxt" xml:space="preserve">
+    <value>N Tier Points</value>
+  </data>
+  <data name="TierSaveErrMsg" xml:space="preserve">
+    <value>Tier Saving Error!</value>
+  </data>
+  <data name="TierSaveMsg" xml:space="preserve">
+    <value>Tier Saved!</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TripCountErrMsg" xml:space="preserve">
+    <value>Trips Count</value>
+  </data>
+  <data name="UniversalPlayerIDTxt" xml:space="preserve">
+    <value>UniversalPlayerID</value>
+  </data>
+  <data name="W" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wdgListHead1" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="wdgListHead2" xml:space="preserve">
+    <value>Run ID</value>
+  </data>
+  <data name="wdgListHead3" xml:space="preserve">
+    <value>Excluded list</value>
+  </data>
+  <data name="wdwAddPlayerHeading" xml:space="preserve">
+    <value>Add Players to Invitation List</value>
+  </data>
+  <data name="wdwBrowserListHeading" xml:space="preserve">
+    <value>Guest List</value>
+  </data>
+  <data name="wdwClearHeading" xml:space="preserve">
+    <value>Clear Invitation List</value>
+  </data>
+  <data name="wdwFindPlayerHeading" xml:space="preserve">
+    <value>Find Players in Invitation List</value>
+  </data>
+  <data name="wdwFindPlayerListHeading" xml:space="preserve">
+    <value>Browser List</value>
+  </data>
+  <data name="wdwUploadHeading" xml:space="preserve">
+    <value>Add Access List</value>
+  </data>
+  <data name="WhiteListTxt" xml:space="preserve">
+    <value>Included List</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+</root>

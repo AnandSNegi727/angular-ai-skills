@@ -1,0 +1,303 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BTN_CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BTN_IGNORE_RATING" xml:space="preserve">
+    <value>Ignore Rating</value>
+  </data>
+  <data name="BTN_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="BTN_PROCESS_RATING" xml:space="preserve">
+    <value>Process Rating</value>
+  </data>
+  <data name="BTN_VIEW" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="COLLAPSE_FILTER" xml:space="preserve">
+    <value>Collapse Filter</value>
+  </data>
+  <data name="CONFIRMATION" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="CONFIRM_IGNORE_RATING" xml:space="preserve">
+    <value>Are you sure you want to Ignore Rating ?</value>
+  </data>
+  <data name="CONFIRM_PROCESS_RATING" xml:space="preserve">
+    <value>Are you sure you want to Process Rating ?</value>
+  </data>
+  <data name="CREATED_BY_COLON" xml:space="preserve">
+    <value>Created By:</value>
+  </data>
+  <data name="CREATED_DATE_COLON" xml:space="preserve">
+    <value>Created Date:</value>
+  </data>
+  <data name="CREDITS_WAGERED" xml:space="preserve">
+    <value>Credits Wagered</value>
+  </data>
+  <data name="CREDITS_WAGERED_COLON" xml:space="preserve">
+    <value>Credits Wagered:</value>
+  </data>
+  <data name="CREDITS_WON" xml:space="preserve">
+    <value>Credits Won</value>
+  </data>
+  <data name="CREDITS_WON_COLON" xml:space="preserve">
+    <value>Credits Won:</value>
+  </data>
+  <data name="DENOM" xml:space="preserve">
+    <value>Denom</value>
+  </data>
+  <data name="DENOM_ID" xml:space="preserve">
+    <value>Denom Id</value>
+  </data>
+  <data name="DENOM_ID_COLON" xml:space="preserve">
+    <value>Denom Id:</value>
+  </data>
+  <data name="END_DATE" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="END_DATE_COLON" xml:space="preserve">
+    <value>End Date/Time:</value>
+  </data>
+  <data name="EXPAND_FILTER" xml:space="preserve">
+    <value>Expand Filter</value>
+  </data>
+  <data name="GAME_ID_COLON" xml:space="preserve">
+    <value>Game Id:</value>
+  </data>
+  <data name="GAME_TYPE_COLON" xml:space="preserve">
+    <value>Game Type:</value>
+  </data>
+  <data name="GET_RESULTS" xml:space="preserve">
+    <value>Get Results</value>
+  </data>
+  <data name="IGNORED_BY_COLON" xml:space="preserve">
+    <value>Ignored By:</value>
+  </data>
+  <data name="IGNORED_DATE_COLON" xml:space="preserve">
+    <value>Ignored Date:</value>
+  </data>
+  <data name="IGNORED_RATING" xml:space="preserve">
+    <value>Ignored Ratings</value>
+  </data>
+  <data name="JACKPOTS_WON_COLON" xml:space="preserve">
+    <value>Jackpots Won:</value>
+  </data>
+  <data name="MACHINE_ID" xml:space="preserve">
+    <value>Machine Id</value>
+  </data>
+  <data name="MACHINE_ID_COLON" xml:space="preserve">
+    <value>Machine ID:</value>
+  </data>
+  <data name="MSG_CHANGE_CONFIRM" xml:space="preserve">
+    <value>Are you sure you want to make changes?</value>
+  </data>
+  <data name="MSG_CONFIRM_CHANGE" xml:space="preserve">
+    <value>Are you sure you want to make changes?</value>
+  </data>
+  <data name="NO_RATING_AVAILABLE" xml:space="preserve">
+    <value>No Rating Available.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="OLD_NEW_RATING_ID_COLON" xml:space="preserve">
+    <value>Old Rating ID/New Rating ID:</value>
+  </data>
+  <data name="PLAYER_ID" xml:space="preserve">
+    <value>Player Id</value>
+  </data>
+  <data name="PROCESSED_RATING" xml:space="preserve">
+    <value>Processed Ratings</value>
+  </data>
+  <data name="PROCESS_BY" xml:space="preserve">
+    <value>Process By:</value>
+  </data>
+  <data name="PROCESS_DATE_COLON" xml:space="preserve">
+    <value>Process Date:</value>
+  </data>
+  <data name="PROPERTY_NAME" xml:space="preserve">
+    <value>Property Name</value>
+  </data>
+  <data name="PROPERTY_NAME_COLON" xml:space="preserve">
+    <value>Property Name:</value>
+  </data>
+  <data name="RATING_DETAILS" xml:space="preserve">
+    <value>Rating Details</value>
+  </data>
+  <data name="RATING_EXCEPTION" xml:space="preserve">
+    <value>Rating Exceptions</value>
+  </data>
+  <data name="RATING_EXCEPTIONS" xml:space="preserve">
+    <value>Rating Exceptions</value>
+  </data>
+  <data name="RATING_ID" xml:space="preserve">
+    <value>Rating Id</value>
+  </data>
+  <data name="RATING_ID_COLON" xml:space="preserve">
+    <value>Rating Id:</value>
+  </data>
+  <data name="SELECT_ALL" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="SELECT_CHECK_IGNORE" xml:space="preserve">
+    <value>Please select a checkbox to Ignore rating.</value>
+  </data>
+  <data name="SELECT_CHECK_PROECESS" xml:space="preserve">
+    <value>Please select a checkbox to Process rating.</value>
+  </data>
+  <data name="SELECT_PROP" xml:space="preserve">
+    <value>Select Property</value>
+  </data>
+  <data name="SELECT_ROW" xml:space="preserve">
+    <value>Please select row to view details.</value>
+  </data>
+  <data name="SLOT_ACTUAL_WIN_COLON" xml:space="preserve">
+    <value>Slot Actual Win:</value>
+  </data>
+  <data name="SLOT_THEO_WIN_COLON" xml:space="preserve">
+    <value>Slot Theo Win:</value>
+  </data>
+  <data name="START_DATE" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="START_DATE_COLON" xml:space="preserve">
+    <value>Start Date/Time:</value>
+  </data>
+  <data name="STATUS_COLON" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="TIME_PLAYED" xml:space="preserve">
+    <value>Time Played</value>
+  </data>
+  <data name="TIME_PLAYED_COLON" xml:space="preserve">
+    <value>Time Played:</value>
+  </data>
+  <data name="UNIVERSAL_ID" xml:space="preserve">
+    <value>Universal Id</value>
+  </data>
+  <data name="UNIVERSAL_ID_COLON" xml:space="preserve">
+    <value>Universal Player Id:</value>
+  </data>
+  <data name="VIEW_RATING_PERMISSION_ERROR" xml:space="preserve">
+    <value>User does not have permissions to use this function.</value>
+  </data>
+</root>

@@ -1,0 +1,483 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ADD" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ADD_ACCESS_LIST" xml:space="preserve">
+    <value>Add Access List</value>
+  </data>
+  <data name="ADD_AS_BLACKLIST" xml:space="preserve">
+    <value>Add as Excluded List</value>
+  </data>
+  <data name="ADD_AS_WHITELIST" xml:space="preserve">
+    <value>Add as Included List</value>
+  </data>
+  <data name="ADD_CRITERIA" xml:space="preserve">
+    <value>Add Criteria</value>
+  </data>
+  <data name="ADD_EVENT" xml:space="preserve">
+    <value>Add Event</value>
+  </data>
+  <data name="ADD_EVENT_PRIZE" xml:space="preserve">
+    <value>Add Event Prize</value>
+  </data>
+  <data name="ADD_EVENT_SCHEDULE" xml:space="preserve">
+    <value>Add Event Schedule.</value>
+  </data>
+  <data name="ADD_PLAYER_LIST" xml:space="preserve">
+    <value>Add Player To Invitation List</value>
+  </data>
+  <data name="APPLY_FILTER" xml:space="preserve">
+    <value>Apply Filter</value>
+  </data>
+  <data name="ARCHIVE_NOT_ALLOW" xml:space="preserve">
+    <value>Operation not allowed as the player is Archived.</value>
+  </data>
+  <data name="ASSOCIATE_PRIZE_LIST" xml:space="preserve">
+    <value>Associate List with Prize</value>
+  </data>
+  <data name="AWARD_EVENT_DETAIL" xml:space="preserve">
+    <value>Award Event Detail</value>
+  </data>
+  <data name="BLACKLIST" xml:space="preserve">
+    <value>Excluded List</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CLEARPLAYERLIST" xml:space="preserve">
+    <value>Clear Player List</value>
+  </data>
+  <data name="CLEARPLAYERLISTTOOlTIP" xml:space="preserve">
+    <value>Clear Player's List</value>
+  </data>
+  <data name="CLEAR_INVITATION_LIST" xml:space="preserve">
+    <value>Clear Invitation List.</value>
+  </data>
+  <data name="CLOSE" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="COFIRM_CLEAR_INVITAION_LIST" xml:space="preserve">
+    <value>Are you sure you want to clear the invitation list?</value>
+  </data>
+  <data name="CONFIGURE_PRIZE_CRITERIA" xml:space="preserve">
+    <value>Configure Prize Criteria</value>
+  </data>
+  <data name="CRITERIA_TYPE" xml:space="preserve">
+    <value>Criteria Type</value>
+  </data>
+  <data name="DDL_SELECT_PRIZE" xml:space="preserve">
+    <value>Select Prize</value>
+  </data>
+  <data name="DEFINITION" xml:space="preserve">
+    <value>Definition</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DEL_EVENT_DETAIL" xml:space="preserve">
+    <value>Delete Event Detail</value>
+  </data>
+  <data name="DEL_FAILED_MSG" xml:space="preserve">
+    <value>Deletion Failed. Please Re-try Later.</value>
+  </data>
+  <data name="DESC_CHAR_LIMIT" xml:space="preserve">
+    <value>Enter Up to 1024 character</value>
+  </data>
+  <data name="DOWNLOAD_SAMPLE" xml:space="preserve">
+    <value>Download Sample (xlsx)</value>
+  </data>
+  <data name="DUPLICATE_EVENT_NAME" xml:space="preserve">
+    <value>Event name already exists</value>
+  </data>
+  <data name="DUPLICATE_PRIZE_NAME" xml:space="preserve">
+    <value>Prize name already exist please select other prize</value>
+  </data>
+  <data name="EARNING_PERIOD" xml:space="preserve">
+    <value>Earning Period</value>
+  </data>
+  <data name="ENTER_PLAYER_ID" xml:space="preserve">
+    <value>Please enter player Ids.</value>
+  </data>
+  <data name="EVENT" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="EVENT_DELETED" xml:space="preserve">
+    <value>Event Schedule Deleted.</value>
+  </data>
+  <data name="EVENT_DES" xml:space="preserve">
+    <value>Event Description</value>
+  </data>
+  <data name="EVENT_DESC_CHAR_MSG" xml:space="preserve">
+    <value>Event description not more than 1024 character</value>
+  </data>
+  <data name="EVENT_DETAIL" xml:space="preserve">
+    <value>Event Detail</value>
+  </data>
+  <data name="EVENT_NAME" xml:space="preserve">
+    <value>Event Name</value>
+  </data>
+  <data name="EVENT_NAME_CHAR_MSG" xml:space="preserve">
+    <value>Event name not more than 255 character</value>
+  </data>
+  <data name="EVENT_NOT_SAVE_MSG" xml:space="preserve">
+    <value>Event Definition Not Saved. Please Try Again.</value>
+  </data>
+  <data name="EVENT_NOT_UPDATED" xml:space="preserve">
+    <value>Event Details not updated. Please try again.</value>
+  </data>
+  <data name="EVENT_PRIZE_CRITERIA_SAVE" xml:space="preserve">
+    <value>Event Prize Criteria Saved</value>
+  </data>
+  <data name="EVENT_PRIZE_CRITERIA_UPDATE" xml:space="preserve">
+    <value>Event Prize Criteria Updated</value>
+  </data>
+  <data name="EVENT_PRIZE_DELETED" xml:space="preserve">
+    <value>Event Prize Deleted</value>
+  </data>
+  <data name="EVENT_SAVE_MSG" xml:space="preserve">
+    <value>Event Definition Saved.</value>
+  </data>
+  <data name="EVENT_SCHEDULE_NOT_UPDATE" xml:space="preserve">
+    <value>Event Schedule Not Updated. Please Try Again.</value>
+  </data>
+  <data name="EVENT_SCHEDULE_SAVE" xml:space="preserve">
+    <value>Event Schedule Saved</value>
+  </data>
+  <data name="EVENT_SCHEDULE_UPDATE" xml:space="preserve">
+    <value>Event Schedule Updated.</value>
+  </data>
+  <data name="EVENT_UPDATE_SUCCESS_MSG" xml:space="preserve">
+    <value>Event Definition Updated.</value>
+  </data>
+  <data name="FIND_PLAYER_INVITATION_LIST" xml:space="preserve">
+    <value>Find Player In Invitation List</value>
+  </data>
+  <data name="FROM" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="FROM_DATE" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="FROM_LESSTHAN_TO" xml:space="preserve">
+    <value>From can't be greater than To</value>
+  </data>
+  <data name="FROM_NOT_GREATER_THAN_TO" xml:space="preserve">
+    <value>From Field Cannot Be Greater Than To Field</value>
+  </data>
+  <data name="FROM_TIER_NOT_GREATER_TO_TIER" xml:space="preserve">
+    <value>Tier From Should Not Be Greater Than Tier To</value>
+  </data>
+  <data name="FROM_TIME" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="FUN_NOT_ALLOW" xml:space="preserve">
+    <value>Function not allowed due to account status.</value>
+  </data>
+  <data name="INVALID_UPLOADED_FILE" xml:space="preserve">
+    <value>Invalid uploaded file.</value>
+  </data>
+  <data name="INVALID_USER_PERMISSION" xml:space="preserve">
+    <value>User does not have permissions to use this function</value>
+  </data>
+  <data name="IS_INVALID" xml:space="preserve">
+    <value>is Invalid</value>
+  </data>
+  <data name="LIST" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="LIST_CLEARED" xml:space="preserve">
+    <value>List Cleared</value>
+  </data>
+  <data name="LIST_COLON" xml:space="preserve">
+    <value>List:</value>
+  </data>
+  <data name="NAME_CHAR_LIMIT" xml:space="preserve">
+    <value>Enter Up to 255 character</value>
+  </data>
+  <data name="NO" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NOT_CORRECT_VALUE" xml:space="preserve">
+    <value>value is not correct</value>
+  </data>
+  <data name="NOT_PRIOR_TO" xml:space="preserve">
+    <value>can't be prior to</value>
+  </data>
+  <data name="NOT_SAVED" xml:space="preserve">
+    <value>Not Saved</value>
+  </data>
+  <data name="NO_CRITERIA_EXIST" xml:space="preserve">
+    <value>No Criteria Exist.</value>
+  </data>
+  <data name="NO_DATA_INTO_LIST" xml:space="preserve">
+    <value>No Data Present In List</value>
+  </data>
+  <data name="NO_PERMISSION_PAGE" xml:space="preserve">
+    <value>You don't have access to Page.</value>
+  </data>
+  <data name="NO_PLAYER_INTO_LIST" xml:space="preserve">
+    <value>No Players In The List</value>
+  </data>
+  <data name="NO_SCHEDULE_EXIST" xml:space="preserve">
+    <value>No Event Schedule Exists</value>
+  </data>
+  <data name="NUMBER_OF_COLUMNS_ARE_INVALID" xml:space="preserve">
+    <value>Number of columns are invalid.</value>
+  </data>
+  <data name="ON_HAND_INVENTORY" xml:space="preserve">
+    <value>On Hand Inventory</value>
+  </data>
+  <data name="PLAYERS_COLON" xml:space="preserve">
+    <value>Players:</value>
+  </data>
+  <data name="PLAYER_ADDED_FAILED" xml:space="preserve">
+    <value>Player Added Failed.</value>
+  </data>
+  <data name="PLAYER_ADDED_SUCCESS" xml:space="preserve">
+    <value>Player Added Successfully.</value>
+  </data>
+  <data name="PLAYER_ALREADY_EXIST" xml:space="preserve">
+    <value>Player is already in the list.</value>
+  </data>
+  <data name="PLAYER_DOES_NOT_EXIST" xml:space="preserve">
+    <value>Player does not exist.</value>
+  </data>
+  <data name="PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="PLAYER_ID_MISSED" xml:space="preserve">
+    <value>Player Id is missing. </value>
+  </data>
+  <data name="PLAYER_ID_REQUIRED" xml:space="preserve">
+    <value>Player ID is Required.</value>
+  </data>
+  <data name="PLEASE_SELECT_FROM_OPTION" xml:space="preserve">
+    <value>Please Select An Option In From Field</value>
+  </data>
+  <data name="PLEASE_SELECT_TO_OPTION" xml:space="preserve">
+    <value>Please Select An Option In To Field</value>
+  </data>
+  <data name="PRINT_PDF" xml:space="preserve">
+    <value>Print PDF</value>
+  </data>
+  <data name="PRINT_TEMPLATE" xml:space="preserve">
+    <value>Print Template</value>
+  </data>
+  <data name="PRIZE_AND_CRITERIA" xml:space="preserve">
+    <value>Prize and Criteria</value>
+  </data>
+  <data name="PRIZE_DESC" xml:space="preserve">
+    <value>Prize Description</value>
+  </data>
+  <data name="PRIZE_NAME" xml:space="preserve">
+    <value>Prize Name</value>
+  </data>
+  <data name="RECORDS_COLON" xml:space="preserve">
+    <value>Records:</value>
+  </data>
+  <data name="REDEMPTION_EARNING_PERIOD_SAME" xml:space="preserve">
+    <value>Redemption Period Same as Earning Period</value>
+  </data>
+  <data name="REDEMPTION_PERIOD" xml:space="preserve">
+    <value>Redemption Period</value>
+  </data>
+  <data name="REDEMTION_PERIOD" xml:space="preserve">
+    <value>Redemption Period</value>
+  </data>
+  <data name="REQUIRED" xml:space="preserve">
+    <value>is Required</value>
+  </data>
+  <data name="SAVE" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SCHEDULE" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="SELECT_ACCESS_TYPE" xml:space="preserve">
+    <value>Please Select An Access Type.</value>
+  </data>
+  <data name="SELECT_CRITERIA" xml:space="preserve">
+    <value>Select Criteria</value>
+  </data>
+  <data name="SELECT_CRITERIA_TYPE" xml:space="preserve">
+    <value>Please Select Criteria Type</value>
+  </data>
+  <data name="SELECT_CSV_XLSX_FILE" xml:space="preserve">
+    <value>Please select a csv/xlsx File.</value>
+  </data>
+  <data name="SELECT_DIFF_CRITERIA" xml:space="preserve">
+    <value>Please Select Different Criterias In All Rows</value>
+  </data>
+  <data name="SELECT_EVENT_FIRST" xml:space="preserve">
+    <value>Please Select An Event First.</value>
+  </data>
+  <data name="SELECT_EVENT_FOR_DEL" xml:space="preserve">
+    <value>Please Select An Event To Delete.</value>
+  </data>
+  <data name="SELECT_EVENT_TO_DEL" xml:space="preserve">
+    <value>Please Select An Event To Delete</value>
+  </data>
+  <data name="SELECT_FILE" xml:space="preserve">
+    <value>Please select xlsx/csv file.</value>
+  </data>
+  <data name="SELECT_PRIZE" xml:space="preserve">
+    <value>Please select prize.</value>
+  </data>
+  <data name="SINGLE_VOUCHER" xml:space="preserve">
+    <value>Single Voucher</value>
+  </data>
+  <data name="SOMETHING_WRONG" xml:space="preserve">
+    <value>Something went wrong. Please try again later.</value>
+  </data>
+  <data name="TO" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TO_DATE" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="TO_TIME" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TRY_AGAIN" xml:space="preserve">
+    <value>Something went wrong. Please try again later</value>
+  </data>
+  <data name="TYPE" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="UNSUPPORTED_FILE_TYPE" xml:space="preserve">
+    <value>Unsupported File Type</value>
+  </data>
+  <data name="UPLOAD_ERROR" xml:space="preserve">
+    <value>Player data uploaded with errors.</value>
+  </data>
+  <data name="UPLOAD_SUCCESS_MSG" xml:space="preserve">
+    <value>Player Uploaded Successfully</value>
+  </data>
+  <data name="VALUE_IN" xml:space="preserve">
+    <value>Value in</value>
+  </data>
+  <data name="WHITELIST" xml:space="preserve">
+    <value>Included List</value>
+  </data>
+  <data name="YES" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+</root>

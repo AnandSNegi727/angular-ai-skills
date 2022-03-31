@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="GiftPointsRedemptionClient.Controls.UctlCartAction"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" Name="CartActionControl" Loaded="UctlCartAction_OnLoaded">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+       <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>           
+        </Grid.RowDefinitions>
+        <StackPanel FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="0" Margin="5 5 5 5" HorizontalAlignment="Center">
+            <Label Name="lblMessage" Style="{StaticResource lblMessage}" Content="{Binding Message}"></Label>
+        </StackPanel>
+       
+        <StackPanel FlowDirection="LeftToRight" Orientation="Horizontal" Grid.Row="1" Margin="5 5 5 5" HorizontalAlignment="Center">
+            <Button Name="btn1" Style="{StaticResource ButtonW220}" Visibility="Collapsed" VerticalContentAlignment="Center">
+                <TextBlock Name="btn1TextBlock" TextAlignment="Center"></TextBlock>
+            </Button>
+            <Button Name="btn2" Style="{StaticResource ButtonW220}" Visibility="Collapsed" VerticalContentAlignment="Center">
+                <TextBlock Name="btn2TextBlock" TextAlignment="Center"></TextBlock>
+            </Button>
+            <Button Name="btn3" Style="{StaticResource ButtonW220}"  Visibility="Collapsed" VerticalContentAlignment="Center">
+                <TextBlock Name="btn3TextBlock" TextAlignment="Center"></TextBlock>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>
