@@ -1,0 +1,336 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllPropertySelected" xml:space="preserve">
+    <value>All Properties</value>
+  </data>
+  <data name="AllStatusSelected" xml:space="preserve">
+    <value>All Statuses</value>
+  </data>
+  <data name="BTN_CLEAR_TEXT" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BTN_SEARCH_TEXT" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="CANCEL" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="COMMENT_COLON" xml:space="preserve">
+    <value>Comment:</value>
+  </data>
+  <data name="COMP_REDEEM_MSG" xml:space="preserve">
+    <value>Comp {0} has been redeemed for {1} for Player Id {2}</value>
+  </data>
+  <data name="DCOMP_REDEEM_MSG" xml:space="preserve">
+    <value>DComp {0} has been redeemed for {1} for Player Id {2}</value>
+  </data>
+  <data name="GRD_BUCKET" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="GRD_COMP" xml:space="preserve">
+    <value>Comp</value>
+  </data>
+  <data name="GRD_ISSUED_AMOUNT" xml:space="preserve">
+    <value>Issued Amount</value>
+  </data>
+  <data name="GRD_ISSUED_BY" xml:space="preserve">
+    <value>Issued By</value>
+  </data>
+  <data name="GRD_ISSUE_DATE" xml:space="preserve">
+    <value>Issued Date</value>
+  </data>
+  <data name="GRD_OUTLET" xml:space="preserve">
+    <value>Outlet</value>
+  </data>
+  <data name="GRD_PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="GRD_PLAYER_NAME" xml:space="preserve">
+    <value>Player Name</value>
+  </data>
+  <data name="GRD_PROPERTY" xml:space="preserve">
+    <value>Property</value>
+  </data>
+  <data name="GRD_REDEEMED_AMOUNT" xml:space="preserve">
+    <value>Redeemed Amount</value>
+  </data>
+  <data name="GRD_REDEEMED_DATE" xml:space="preserve">
+    <value>Redeemed Date</value>
+  </data>
+  <data name="GRD_STATUS" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="GRD_TRANSACTION_DATE" xml:space="preserve">
+    <value>Transaction Date</value>
+  </data>
+  <data name="LBL_AMOUNT_TO_REDEEM" xml:space="preserve">
+    <value>Amount to Redeem</value>
+  </data>
+  <data name="LBL_BUCKET" xml:space="preserve">
+    <value>Bucket:</value>
+  </data>
+  <data name="LBL_COMP" xml:space="preserve">
+    <value>Comp:</value>
+  </data>
+  <data name="LBL_COST_TO_PLAYER" xml:space="preserve">
+    <value>Cost To Player</value>
+  </data>
+  <data name="LBL_ISSUED_AMOUNT" xml:space="preserve">
+    <value>Issued Amount:</value>
+  </data>
+  <data name="LBL_ISSUED_BY" xml:space="preserve">
+    <value>Issued By:</value>
+  </data>
+  <data name="LBL_ISSUED_DATE" xml:space="preserve">
+    <value>Issued Date:</value>
+  </data>
+  <data name="LBL_OUTLET" xml:space="preserve">
+    <value>Outlet:</value>
+  </data>
+  <data name="LBL_PASSWORD_COLON" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="LBL_PLAYER_FIRST_NAME" xml:space="preserve">
+    <value>Player First Name:</value>
+  </data>
+  <data name="LBL_PLAYER_ID" xml:space="preserve">
+    <value>Player ID:</value>
+  </data>
+  <data name="LBL_PLAYER_LAST_NAME" xml:space="preserve">
+    <value>Player Last Name:</value>
+  </data>
+  <data name="LBL_PROPERTY" xml:space="preserve">
+    <value>Property:</value>
+  </data>
+  <data name="LBL_REDEEMED_AMOUNT" xml:space="preserve">
+    <value>Redeemed Amount:</value>
+  </data>
+  <data name="LBL_REDEEMED_DATE" xml:space="preserve">
+    <value>Redeemed Date:</value>
+  </data>
+  <data name="LBL_REDEEM_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="LBL_STATUS" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="LBL_TRANSACTION_DATE" xml:space="preserve">
+    <value>Transaction Date:</value>
+  </data>
+  <data name="MSG_COMP_VOID_SUCCESS" xml:space="preserve">
+    <value>Comp voided.</value>
+  </data>
+  <data name="MSG_DCOMP_VOID_SUCCESS" xml:space="preserve">
+    <value>DComp voided.</value>
+  </data>
+  <data name="MSG_FUNCTION_ACCOUNT_STATUS" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
+  <data name="MSG_FUNCTION_COMMENT" xml:space="preserve">
+    <value>Enter your comment</value>
+  </data>
+  <data name="MSG_FUNCTION_PASSWORD" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="MSG_FUNCTION_REASON" xml:space="preserve">
+    <value>Select a reason</value>
+  </data>
+  <data name="MSG_INVALID_FIRST_NAME" xml:space="preserve">
+    <value>First Name should not be more than 50 characters</value>
+  </data>
+  <data name="MSG_INVALID_ISSUED_BY" xml:space="preserve">
+    <value>Issued By should not be more than 50 characters</value>
+  </data>
+  <data name="MSG_INVALID_LAST_NAME" xml:space="preserve">
+    <value>Last Name should not be more than 50 characters</value>
+  </data>
+  <data name="MSG_INVALID_PLAYER" xml:space="preserve">
+    <value>Player Id not valid</value>
+  </data>
+  <data name="MSG_PLAYER_NOT_VALID" xml:space="preserve">
+    <value>Player not valid</value>
+  </data>
+  <data name="MSG_REDEEM_DESCRIPTION" xml:space="preserve">
+    <value>Do you want to Redeem {0} for Player Id {1}?</value>
+  </data>
+  <data name="MSG_REDEEM_ERROR" xml:space="preserve">
+    <value>Unable to redeem comp</value>
+  </data>
+  <data name="MSG_VOID_DESCRIPTION" xml:space="preserve">
+    <value>Do you want to Void {0} for {1} at the {2} on the {3}?</value>
+  </data>
+  <data name="NoneSelectedProperty" xml:space="preserve">
+    <value>----Select Property----</value>
+  </data>
+  <data name="NoneSelectedStatus" xml:space="preserve">
+    <value>----Select Status----</value>
+  </data>
+  <data name="NO_TRANS_AVAILABLE" xml:space="preserve">
+    <value>No Transactions Available</value>
+  </data>
+  <data name="PLACE_ISSUED_AMOUNT" xml:space="preserve">
+    <value>Issued Amount</value>
+  </data>
+  <data name="PLACE_ISSUED_BY" xml:space="preserve">
+    <value>Issued By</value>
+  </data>
+  <data name="PLACE_ISSUED_DATE" xml:space="preserve">
+    <value>Issued Date</value>
+  </data>
+  <data name="PLACE_PLAYER_FIRST_NAME" xml:space="preserve">
+    <value>Player First Name</value>
+  </data>
+  <data name="PLACE_PLAYER_ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="PLACE_PLAYER_LAST_NAME" xml:space="preserve">
+    <value>Player Last Name</value>
+  </data>
+  <data name="PLACE_REDEEMED_AMOUNT" xml:space="preserve">
+    <value>Redeemed Amount</value>
+  </data>
+  <data name="PLACE_REDEEMED_DATE" xml:space="preserve">
+    <value>Redeemed Date</value>
+  </data>
+  <data name="PLACE_TRANSACTION_DATE" xml:space="preserve">
+    <value>Transaction Date</value>
+  </data>
+  <data name="REASON_COLON" xml:space="preserve">
+    <value>Reason:</value>
+  </data>
+  <data name="REDEEM" xml:space="preserve">
+    <value>Redeem</value>
+  </data>
+  <data name="REDEEM_COMP_HEADER" xml:space="preserve">
+    <value>REDEEM COMP</value>
+  </data>
+  <data name="REDEEM_DCOMP_HEADER" xml:space="preserve">
+    <value>REDEEM DISCRETIONARY COMP</value>
+  </data>
+  <data name="VOID" xml:space="preserve">
+    <value>Void</value>
+  </data>
+  <data name="VOID_COMP_HEADER" xml:space="preserve">
+    <value>VOID COMP</value>
+  </data>
+  <data name="VOID_DCOMP_HEADER" xml:space="preserve">
+    <value>VOID DISCRETIONARY COMP</value>
+  </data>
+</root>

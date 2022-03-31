@@ -1,0 +1,117 @@
+﻿<UserControl x:Class="BatchEnrollCardPrint.Controls.uctlHistoryDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"               
+            mc:Ignorable="d" Height="460" Width="915"
+             d:DesignHeight="560" d:DesignWidth="915">
+    <Grid Name="StkPanel">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="180"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="70"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"></RowDefinition>
+                <RowDefinition Height="35"></RowDefinition>
+                <RowDefinition Height="35"></RowDefinition>
+                <RowDefinition Height="35"></RowDefinition>
+                <RowDefinition Height="35"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380"></ColumnDefinition>
+                <ColumnDefinition Width="520"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtBatchNameBlock" Text="Batch Name :" Style="{StaticResource FormLabelXl}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtBatchName" Text="" Style="{StaticResource FormLabelXxl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtBatchIdBlock" Text="Batch # :" Style="{StaticResource FormLabelXl}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtBatchId" Text="" Style="{StaticResource FormLabelXxl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtPropertyIdBlock" Text="Property :" Style="{StaticResource FormLabelXl}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtPropertyId" Text="" Style="{StaticResource FormLabelXxl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtNoOfCardBlock" Text="# of Temp Cards :" Style="{StaticResource FormLabelXl}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtNoOfCard" Text="" Style="{StaticResource FormLabelXxl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtNameOnCardBlock" Text="Name :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtNameOnCard" Text="" Style="{StaticResource FormLabelXl}"></TextBlock>
+                <TextBlock Name="TxtName1OnCard" Text="" Style="{StaticResource FormLabelXl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtAddressBlock" Text="Address :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtAddress" Text="" Style="{StaticResource FormLabelXl}"></TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtCityBlock" Text="City :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtCity" Text="" Style="{StaticResource FormLabelXl}"></TextBlock>
+
+                <TextBlock Text="State :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtState" Text="" Style="{StaticResource FormLabelSm}"></TextBlock>
+
+                <TextBlock  Text="Zip Code :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtZipCode" Text="" Style="{StaticResource FormLabelSm}"></TextBlock>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="TxtDobBlock" Text="DOB :" Style="{StaticResource FormLabelSm}" TextAlignment="Right"></TextBlock>
+                <TextBlock Name="TxtDob" Text="" Style="{StaticResource FormLabelXxl}"></TextBlock>
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                <TextBlock Name="PrintInfoTextBlock" Text="Print Information" Style="{StaticResource FormLabelXl}" HorizontalAlignment="Center"></TextBlock>
+                <TextBlock Name="PrinterNameTextBlock" Text="Printer Name" Style="{StaticResource FormLabelSm}"></TextBlock>
+                <TextBox Name="PrinterNameTextBox" Width="150" Style="{StaticResource FormTextBox}"></TextBox>
+                <TextBlock Name="EncoderTypeTextBlock" Text="Encoder Type" Style="{StaticResource FormLabelSm}"></TextBlock>
+                <ComboBox Name="EnocoderTypeComboBox" Width="150" Style="{StaticResource FormComboBox}"></ComboBox>
+                <TextBlock Name="PrintIntervalTextBlock" Text="Print Interval" Style="{StaticResource FormLabelSm}"></TextBlock>
+                <TextBox Name="PrintIntervalTextBox"  Width="70" Style="{StaticResource FormTextBox}"></TextBox>
+                <TextBlock Name="secTextBlock" Text=" (Sec.)" Height="25" ></TextBlock>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10 0 10 0">
+            <ig:XamGrid  Background="GhostWhite" x:Name="HistoryxamGrid" Margin="0,0,0,0" HorizontalAlignment="Right" 
+                                         VerticalAlignment="Top" AutoGenerateColumns="False" ColumnWidth="*" RowHeight="40" Width="895" >
+                <ig:XamGrid.Columns>
+                    <ig:TextColumn Key="CreatedDate" HeaderText="Date/Time Issued" IsReadOnly="True" Width="140"></ig:TextColumn>
+                    <ig:TextColumn Key="IssuedUniversalPlayerId" HeaderText="Universal ID #" IsReadOnly="True" Width="100"></ig:TextColumn>
+                    <ig:TextColumn Key="CardBatchRunId" HeaderText="Batch #" IsReadOnly="True" Width="75"></ig:TextColumn>
+                    <ig:TextColumn Key="BatchName" HeaderText="Batch Name" IsReadOnly="True" Width="180"></ig:TextColumn>
+                    <ig:TextColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" ></ig:TextColumn>
+                    <ig:TextColumn Key="CreatedBy" HeaderText="Issued By" IsReadOnly="True"  Width="75"></ig:TextColumn>
+                    <ig:TemplateColumn Key="IsSelected" Width="80">
+                        <ig:TemplateColumn.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="chkIsSelected" />
+                            </DataTemplate>
+                        </ig:TemplateColumn.ItemTemplate>
+                        <ig:TemplateColumn.HeaderTemplate>
+                            <DataTemplate>
+
+                            </DataTemplate>
+                        </ig:TemplateColumn.HeaderTemplate>
+                    </ig:TemplateColumn>
+                </ig:XamGrid.Columns>
+                <ig:XamGrid.SortingSettings>
+                    <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                </ig:XamGrid.SortingSettings>
+            </ig:XamGrid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button VerticalAlignment="Center" Margin="0 0 10 0" Content="Close" Name="Closebutton" Style="{StaticResource ButtonStyle}" Click="Closebutton_OnClick"></Button>
+            <Button VerticalAlignment="Center" Margin="0 0 10 0" Content="Reprint" Name="RePrintButton" Style="{StaticResource ButtonStyle}" Click="RePrintButton_Click"></Button>
+        </StackPanel>
+        <Border Grid.Row="2" Height="1" BorderBrush="Gray" BorderThickness="1" VerticalAlignment="Top" ></Border>
+    </Grid>
+</UserControl>
+ 

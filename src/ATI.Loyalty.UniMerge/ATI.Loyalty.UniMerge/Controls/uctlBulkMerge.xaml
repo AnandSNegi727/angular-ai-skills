@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="QuickMerge.Controls.uctlBulkMerge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuickMerge.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <UserControl.DataContext>
+        <local:BulkMergeVM></local:BulkMergeVM>
+    </UserControl.DataContext>
+    <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">
+        <Grid  Background="{StaticResource WindowBackground}" Name="grdBulkMerge">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="40" />
+                <RowDefinition Height="360"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="750"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <Label Content="{Binding UploadLabel, Mode=OneWay}" HorizontalAlignment="Left"  Name="lblCSV" VerticalAlignment="Center"  FontSize="14" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold"/>
+                <TextBox HorizontalAlignment="Left" Text="{Binding Path=FileName,Mode=TwoWay}" Background="{StaticResource WhiteBackground}" IsReadOnly="True" Name="txtCSVPath"  FontSize="18" VerticalAlignment="Center" Height="30" Width="400" Margin="20,5,5,5"></TextBox >
+                <Button Content="Upload" HorizontalAlignment="Left" Command="{Binding Path=BrowseCommand}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="SignInButton" Width="90" Height="30" Style="{StaticResource FlatButton}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+            <Grid Grid.Row="1" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="375"></ColumnDefinition>
+                    <ColumnDefinition Width="355"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Label Content="Failed Records" FontSize="14" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="30,0" VerticalAlignment="Bottom"></Label>
+                <Label Content="Records To Be Merged" FontSize="14" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left"  Margin="20,0" VerticalAlignment="Bottom"></Label>
+            </Grid>
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Top">
+                <DataGrid Name="dgFailedRecords" ColumnWidth="Auto" IsReadOnly="True" Margin="30,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Height="350" Width="320" ItemsSource="{Binding Path=FailedRecords,Mode=OneWay}">
+                </DataGrid>
+                <DataGrid Name="dgRecords" ColumnWidth="150" Margin="20,0" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Height="350" Width="320" ItemsSource="{Binding Path=RecordsToProcess,Mode=OneWay}">
+                </DataGrid>
+            </StackPanel>
+            <Grid Grid.Row="3" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="375"></ColumnDefinition>
+                    <ColumnDefinition Width="355"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Content="Download Failed Records As CSV" Command="{Binding Path=DownloadReport}" Margin="30,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="Download" Width="200" Height="30" Style="{StaticResource FlatButton}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                    </Button.Background>
+                </Button>
+                <Button Content="Initiate Merge For Valid Records" Margin="25,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Visibility="{Binding CanInitiateMerge}" Command="{Binding Path=InitiateMerge}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="InitiateMerge" Width="200" Height="30" Style="{StaticResource FlatButton}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                    </Button.Background>
+                </Button>
+            </Grid>
+            <Grid Grid.Row="4" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="375"></ColumnDefinition>
+                    <ColumnDefinition Width="355"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="View Past Merges" Command="{Binding Path=ViewPastMerges}" Margin="25,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="ViewMerges" Width="140" Height="30" Style="{StaticResource FlatButton}" >
+                        <Button.Background>
+                            <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                        </Button.Background>
+                    </Button>
+                    <Button Content="Cancel Upload" Margin="10,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Command="{Binding Path=CancelUpload}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="CancelUpload" Width="140" Height="30" Style="{StaticResource FlatButton}" >
+                        <Button.Background>
+                            <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                        </Button.Background>
+                    </Button>
+                </StackPanel>
+
+            </Grid>
+
+            <TextBlock Text="{Binding ErrorMessage,Mode=OneWay}" Foreground="{StaticResource ErrorMessage}" HorizontalAlignment="Left"  Name="lblError" VerticalAlignment="Center"  FontSize="14" FontWeight="Bold" Grid.Row="5" Grid.Column="1" ToolTip="{Binding ErrorMessage, Mode=OneWay}" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+    </Border>
+</UserControl>

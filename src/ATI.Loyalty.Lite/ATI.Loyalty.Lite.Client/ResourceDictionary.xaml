@@ -1,0 +1,213 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Brush x:Key="TitleBackGroundColor">#91191D</Brush>
+   
+    <Brush x:Key="GridColumnBackGroundColor">#FF424242</Brush>
+  
+    <Brush x:Key="GridColumnBackGroundColorRed">#A0522D</Brush>
+    <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">        
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="21" Width="21" Source="/HALo.SideCar.Client;component/Images/iconX.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Close"/>
+    </Style>
+    <Style x:Key="VoidableButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="21" Width="21" Source="/HALo.SideCar.Client;component/Images/btnclose.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Close"/>
+    </Style>
+    <Style x:Key="OKButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonOK.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style x:Key="CancelButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonCancel.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Cancel"/>
+    </Style>
+    <Style x:Key="RedeemButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonRedeem.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Redeem"/>
+    </Style>
+    <Style x:Key="StopButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonStop.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Stop"/>
+    </Style>
+    <Style x:Key="ClosingButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonClose.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Close"/>
+    </Style>
+    <Style x:Key="SubmitButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonSubmit.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Submit"/>
+    </Style>
+    <Style x:Key="LogoutButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="17" Width="17" Source="/HALo.SideCar.Client;component/Images/iconLogout.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Logout"/>
+    </Style>
+    <Style x:Key="LinkAccountStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/linkAccount.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="LinkAccount"/>
+    </Style>
+    <Style x:Key="ConfirmButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/confirm.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Cancel"/>
+    </Style>
+    <Style x:Key="OverrideButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/override.png" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="ToolTip" Value="Cancel"/>
+    </Style>
+    <Style x:Key="ArchiveButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Button Height="30" Width="95" Background="DarkGray" Foreground="Black">Archive Player</Button> <!--<Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonSubmit.png" />-->
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style x:Key="DoNotArchiveButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Button Height="30" Width="135" Background="DarkGray" Foreground="Black">Do Not Archive Player</Button>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+
+    <Style x:Key="RemoveDoNotArchiveButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Button Height="30" Width="135" Background="DarkGray" Foreground="Black">Remove Do Not Archive</Button>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    
+    <Style x:Key="RecoverButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
+                        <Button Height="30" Width="95" Background="DarkGray" Foreground="Black">Recover</Button>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+</ResourceDictionary>

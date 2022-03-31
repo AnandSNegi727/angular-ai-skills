@@ -1,0 +1,405 @@
+using ATI.Loyalty.Common.Data.TVPs;
+using BUSINESS.Interfaces;
+using Entity;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Linq;
+using System.Reflection;
+using System.Transactions;
+
+namespace HA.HALo.WebApp.Business
+{
+    public class DashBoardBucketAwardDAL : IDashboardBucketAwardDAL
+    {
+        #region GetBucketAwardByPlayerID
+        /// <summary>
+        /// Gets the bucket award reason.
+        /// </summary>
+        /// <returns></returns>
+        public DataSet GetBucketAwardReason()
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_BucketAwardReason_Get");
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetBucketAwardReason", "DashBoardBucketAwardDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+
+        /// <summary>
+        /// Gets the bucket award.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="Status">The status.</param>
+        /// <param name="DAPOverRidePermission">if set to <c>true</c> [dap over ride permission].</param>
+        /// <param name="recordCount">Row count</param>
+        /// <param name="recordSkip">Skip count</param>
+        /// <returns>List of bucket wards</returns>
+        public List<BucketAward> GetBucketAward(long PlayerID, string Status, bool DAPOverRidePermission, int recordSkip, int recordCount, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        {
+            List<BucketAward> bucketAwards = new List<BucketAward>();
+
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_Get_ActiveByPlayer");
+                if (PlayerID != 0)
+                    db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, "iRecordSeed", DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, "iRecordCount", DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, "StatusList", DbType.AnsiString, Status);
+                db.AddInParameter(dbCommand, "DAPOverRidePermission", DbType.Boolean, DAPOverRidePermission);
+                db.AddInParameter(dbCommand, "iSortDesc", DbType.Boolean, 0);
+
+                if (!string.IsNullOrWhiteSpace(bucketAwardName))
+                    db.AddInParameter(dbCommand, "BucketAwardName", DbType.AnsiString, bucketAwardName);
+
+                if (bucketViewId != null && bucketViewId.Count > 0)
+                {
+                    var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    dataPointStatusTvp.AddRange(itemsToPass);
+                    dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
+                }
+
+                if (propertyIds != null && propertyIds.Count > 0)
+                {
+                    var itemsToPassProp = propertyIds.Select(b => new PropertyIdDetail() { PropertyId = b });
+                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId("tProperties");
+                    dataPointStatusTvpProp.AddRange(itemsToPassProp);
+                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
+                }
+
+                var reader = db.ExecuteReader(dbCommand);
+                while (reader.Read())
+                {
+                    BucketAward award = new BucketAward();
+                    award.ID = Convert.ToInt64(reader["ID"]);
+                    award.Name = reader["NAME"].ToString();
+                    award.StartDate = Convert.ToDateTime(reader["StartDate"]);
+                    award.EndDate = Convert.ToDateTime(reader["EndDate"]);
+                    award.Status = reader["Status"].ToString();
+                    award.Amount = Convert.ToDecimal(reader["Amount"]);
+                    award.Remaining = Convert.ToDecimal(reader["Remaining"]);
+                    award.PropertyName = reader["PropertyName"].ToString();
+                    award.BlackOut = Convert.ToInt32(reader["BlackOut"]);
+                    award.BucketAwardTypeId = Convert.ToInt64(reader["BucketAwardTypeId"]);
+                    award.BucketView = reader["BucketView"].ToString();
+                    award.SourceTransactionId = reader["SourceTransactionID"] == DBNull.Value ? 0 : Convert.ToInt64(reader["SourceTransactionID"]);
+                    if (Convert.ToBoolean(reader["IsKiosk"]) == true)
+                    {
+                        award.IsKiosk = "Y";
+                    }
+                    else
+                    {
+                        award.IsKiosk = string.Empty;
+                    }
+                    bucketAwards.Add(award);                    
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetBucketAward", "DashBoardBucketAwardDAL", ex.Message);
+            }
+
+            return bucketAwards;
+
+        }
+
+        /// <summary>
+        /// Gets the not assigned bucket award.
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="status">The status.</param>
+        /// <returns>List of bucket wards</returns>
+        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        {
+            List<BucketAward> bucketAwards = new List<BucketAward>();
+
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_Get_NotAssignedByPlayer");
+                if (PlayerID != 0)
+                    db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, "StatusList", DbType.String, status);
+                db.AddInParameter(dbCommand, "iRecordSeed", DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, "iRecordCount", DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, "iSortDesc", DbType.Boolean, 0);
+
+                if (!string.IsNullOrWhiteSpace(bucketAwardName))
+                    db.AddInParameter(dbCommand, "BucketAwardName", DbType.AnsiString, bucketAwardName);
+
+                if (bucketViewId != null && bucketViewId.Count > 0)
+                {
+                    var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
+                    TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
+                    dataPointStatusTvp.AddRange(itemsToPass);
+                    dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
+                }
+
+                if (propertyIds != null && propertyIds.Count > 0)
+                {
+                    var itemsToPassProp = propertyIds.Select(b => new PropertyIdDetail() { PropertyId = b });
+                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId("tProperties");
+                    dataPointStatusTvpProp.AddRange(itemsToPassProp);
+                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
+                }
+
+                var reader = db.ExecuteReader(dbCommand);
+                while (reader.Read())
+                {
+                    BucketAward award = new BucketAward();
+                    award.ID = Convert.ToInt64(reader["ID"]);
+                    award.Name = reader["NAME"].ToString();
+                    award.StartDate = Convert.ToDateTime(reader["StartDate"]);
+                    award.EndDate = Convert.ToDateTime(reader["EndDate"]);
+                    award.Amount = Convert.ToDecimal(reader["Amount"]);
+                    award.PropertyName = reader["PropertyName"].ToString();
+                    award.BucketView = reader["BucketView"].ToString();
+                    if (Convert.ToBoolean(reader["IsKiosk"]) == true)
+                    {
+                        award.IsKiosk = "Y";
+                    }
+                    else
+                    {
+                        award.IsKiosk = string.Empty;
+                    }
+
+                    award.BucketViewId = Convert.ToInt32(reader["BucketViewID"]);
+                    bucketAwards.Add(award);                    
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
+            return bucketAwards;
+
+        }
+
+        /// <summary>
+        /// Gets the bucket award transaction.
+        /// </summary>
+        /// <param name="bucketAwardId">The bucket award identifier.</param>
+        /// <returns></returns>
+        public DataSet GetBucketAwardTransaction(long bucketAwardId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAwardTransaction_Get");
+                if (bucketAwardId != 0)
+                    db.AddInParameter(dbCommand, "BucketAwardID", DbType.Int64, bucketAwardId);
+                ds = db.ExecuteDataSet(dbCommand);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
+                {
+                    ds.Tables[0].DefaultView.Sort = "TransactionDateTime asc";
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetBucketAwardTransaction", "DashBoardBucketAwardDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+        #endregion
+
+        /// <summary>
+        /// Usps the uc pl bucket award insert.
+        /// </summary>
+        /// <param name="bucketAwardTypeId">The bucket award type identifier.</param>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="createdBy">The created by.</param>
+        /// <param name="defaultProperty">The default property.</param>
+        /// <param name="startDate">Award Start Date</param>
+        /// <param name="endDate">Award End Date</param>
+        /// <returns></returns>
+        public long usp_UC_PL_BucketAward_Insert(long bucketAwardTypeId, long playerId, int createdBy, long defaultProperty, DateTime startDate, DateTime endDate)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_BucketAward_Insert");
+            try
+            {
+                db.AddInParameter(dbCommand, "@BucketAwardTypeID ", DbType.Int64, bucketAwardTypeId);
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                db.AddInParameter(dbCommand, "@CreatedBy", DbType.Int32, createdBy);
+                db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultProperty);
+                db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, startDate);
+                db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, endDate);
+
+                return Convert.ToInt64(db.ExecuteScalar(dbCommand));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("usp_UC_PL_BucketAward_Insert", "DashBoardBucketAwardDAL", ex.Message);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// Usps the uc pl bucket award get by bucket award identifier.
+        /// </summary>
+        /// <param name="BucketAwardId">The bucket award identifier.</param>
+        /// <param name="bucketTransId">The bucket trans identifier.</param>
+        /// <returns></returns>
+        public DataSet USP_UC_PL_BucketAward_GetByBucketAwardID(long? BucketAwardId, long? bucketTransId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_GetByBucketAwardID");
+                if (BucketAwardId != null)
+                    db.AddInParameter(dbCommand, "@BucketAwardId", DbType.Int64, BucketAwardId);
+                if (bucketTransId != null)
+                    db.AddInParameter(dbCommand, "@BucketAwardTransactionID", DbType.Int64, bucketTransId);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("USP_UC_PL_BucketAward_GetByBucketAwardID", "DashBoardBucketAwardDAL", ex.Message);
+            }
+            return ds;
+        }
+
+        /// <summary>
+        /// Usps the uc x property current datetime.
+        /// </summary>
+        /// <param name="propertyID">The property identifier.</param>
+        /// <returns></returns>
+        public DateTime usp_UC_X_Property_CurrentDatetime(long propertyID)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Property_CurrentDatetime");
+            try
+            {
+                db.AddInParameter(dbCommand, "@propertyID", DbType.Int64, propertyID);
+                DateTime iret = Convert.ToDateTime(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("usp_UC_X_Property_CurrentDatetime", "DashBoardBucketAwardDAL", ex.Message);
+                return DateTime.Now;
+            }
+        }
+
+        /// <summary>
+        /// Gets the void uploaded award batch.
+        /// </summary>
+        /// <param name="BatchId">The batch identifier.</param>
+        /// <returns></returns>
+        public DataSet GetVoidUploadedAwardBatch(long? BatchId, int Skip = 0, int Top = 50)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerAward_Batch_Active");
+                db.AddInParameter(dbCommand, "@BatchId", DbType.Int64, BatchId);
+                db.AddInParameter(dbCommand, "@Top", DbType.Int32, Top);
+                db.AddInParameter(dbCommand, "@Skip", DbType.Int64, Skip);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetVoidUploadedAwardBatch", "DashBoardBucketAwardDAL", ex.Message);
+            }
+            return ds;
+
+        }
+
+        /// <summary>
+        /// Buckets the award void.
+        /// </summary>
+        /// <param name="batchId">The batch id.</param>
+        /// <param name="updatedby">The updatedby.</param>
+        /// <param name="bucketAwardID">the bucket award id</param>
+        /// <param name="userPropertyId">the user property  id</param>
+        /// <param name="isDapOverrideGranted">is dap override granted</param>
+        /// <returns></returns>
+        public long VoidUploadedAwardBatch(long? batchId, long? bucketAwardID, long UpdatedBy, long userPropertyId, bool isDapOverrideGranted)
+        {
+            long processedCount = 0;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_PlayerAward_Void"))
+                    {
+                        if (batchId.HasValue)
+                            db.AddInParameter(dbCommand, "@BatchID", DbType.Int64, batchId);
+                        db.AddInParameter(dbCommand, "@UpdatedBy", DbType.Int32, UpdatedBy);
+                        if (bucketAwardID.HasValue)
+                            db.AddInParameter(dbCommand, "@BucketAwardID", DbType.Int64, bucketAwardID);
+                        db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, userPropertyId);
+                        db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, isDapOverrideGranted);
+                        db.AddOutParameter(dbCommand, "@ProcessedPlayerCount ", DbType.Int64, 0);
+
+                        db.ExecuteScalar(dbCommand);
+                        //processedCount = Convert.ToInt64(db.GetParameterValue(dbCommand, "@ProcessedPlayerCount"));
+                        //TODO: Above statement is returning an error "An SqlParameter with ParameterName '@ProcessedPlayerCount' is not contained by this SqlParameterCollection.". That is why fetching output value like next line code. 
+                        processedCount = Convert.ToInt64(dbCommand.Parameters[dbCommand.Parameters.Count - 1].Value);
+                        scope.Complete();
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("BucketAward_VoidBatch", "DashBoardBucketAwardDAL", ex.ToString());
+            }
+            return processedCount;
+        }
+
+        /// <summary>
+        /// Gets the bucket award exculsion.
+        /// </summary>
+        /// <param name="BucketAwardTypeID">The bucket award type identifier.</param>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns></returns>
+        public DataSet GetBucketAwardExculsion(long BucketAwardTypeID, long playerId)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_X_BucketAwardExclusion_GetByBucketAwardTypeId");
+                db.AddInParameter(dbCommand, "BucketAwardTypeID", DbType.Int64, BucketAwardTypeID);
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("BucketAwardExculsion", "DashBoardBucketAwardDAL", ex.Message);
+            }
+
+            return ds;
+
+        }
+    }
+}

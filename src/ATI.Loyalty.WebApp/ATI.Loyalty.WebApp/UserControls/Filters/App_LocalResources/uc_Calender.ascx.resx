@@ -1,0 +1,585 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="FromDate" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="FromDateParameter" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="ToDate" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="ToDateParameter" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="ToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TransactionFrom" xml:space="preserve">
+    <value>Transaction From</value>
+  </data>
+  <data name="TransactionFromGamingDate" xml:space="preserve">
+    <value>Transaction From Gaming Date</value>
+  </data>
+  <data name="EnrollmentFrom" xml:space="preserve">
+    <value>Enrollment From Date</value>
+  </data>
+  <data name="EnrollmentFromTime" xml:space="preserve">
+    <value>Enrollment From Time</value>
+  </data>
+  <data name="EnrollmentTo" xml:space="preserve">
+    <value>Enrollment To Date</value>
+  </data>
+  <data name="EnrollmentToTime" xml:space="preserve">
+    <value>Enrollment To Time</value>
+  </data>
+  <data name="ActionFrom" xml:space="preserve">
+    <value>Action From Date</value>
+  </data>
+  <data name="ActionFromTime" xml:space="preserve">
+    <value>Action From Time</value>
+  </data>
+  <data name="ActionTo" xml:space="preserve">
+    <value>Action To Date</value>
+  </data>
+  <data name="ActionToTime" xml:space="preserve">
+    <value>Action To Time</value>
+  </data>
+  <data name="ConfigurationFrom" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="ConfigurationFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="ConfigurationTo" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="ConfigurationToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="CreatedFromDate" xml:space="preserve">
+    <value>Created From Date</value>
+  </data>
+  <data name="CreatedFromTime" xml:space="preserve">
+    <value>Created From Time</value>
+  </data>
+  <data name="CreatedToDate" xml:space="preserve">
+    <value>Created To Date</value>
+  </data>
+  <data name="CreatedToTime" xml:space="preserve">
+    <value>Created To Time</value>
+  </data>
+  <data name="PatronFrom" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="PatronFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="PatronTo" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="PatronToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="AccountFromDate" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="AccountFromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="AccountToDate" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="AccountToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="ADUseraccessFrom" xml:space="preserve">
+    <value>Last Login From Date</value>
+  </data>
+  <data name="ADUseraccessFromTime" xml:space="preserve">
+    <value>Last Login From Time</value>
+  </data>
+  <data name="ADUseraccessTo" xml:space="preserve">
+    <value>Last Login To Date</value>
+  </data>
+  <data name="ADUseraccessToTime" xml:space="preserve">
+    <value>Last Login To Time</value>
+  </data>
+  <data name="EgmFromDate" xml:space="preserve">
+    <value>Transaction From</value>
+  </data>
+  <data name="EgmFromTime" xml:space="preserve">
+    <value>Transaction From Time</value>
+  </data>
+  <data name="EgmToDate" xml:space="preserve">
+    <value>Transaction To</value>
+  </data>
+  <data name="EgmToTime" xml:space="preserve">
+    <value>Transaction To Time</value>
+  </data>
+  <data name="FrozenFromDate" xml:space="preserve">
+    <value>Frozen From Date</value>
+  </data>
+  <data name="FrozenFromTime" xml:space="preserve">
+    <value>Frozen From Time</value>
+  </data>
+  <data name="FrozenToDate" xml:space="preserve">
+    <value>Frozen To Date</value>
+  </data>
+  <data name="FrozenToTime" xml:space="preserve">
+    <value>Frozen To Time</value>
+  </data>
+  <data name="Account Status" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CompVoidFromDate" xml:space="preserve">
+    <value>From Gaming Date</value>
+  </data>
+  <data name="CompVoidToDate" xml:space="preserve">
+    <value>To Gaming Date</value>
+  </data>
+  <data name="FromGamingDate" xml:space="preserve">
+    <value>From Gaming Date</value>
+  </data>
+  <data name="ToGamingDate" xml:space="preserve">
+    <value>To Gaming Date</value>
+  </data>
+  <data name="ErrorFrom" xml:space="preserve">
+    <value>Error From Date</value>
+  </data>
+  <data name="ErrorFromTime" xml:space="preserve">
+    <value>Error From Time</value>
+  </data>
+  <data name="ErrorTo" xml:space="preserve">
+    <value>Error To Date</value>
+  </data>
+  <data name="ErrorToTime" xml:space="preserve">
+    <value>Error To Time</value>
+  </data>
+  <data name="PINChangeFromDate" xml:space="preserve">
+    <value>PIN Change From Date</value>
+  </data>
+  <data name="PINChangeFromTime" xml:space="preserve">
+    <value>PIN Change From Time</value>
+  </data>
+  <data name="PINChangeToDate" xml:space="preserve">
+    <value>PIN Change To Date</value>
+  </data>
+  <data name="PINChangeToTime" xml:space="preserve">
+    <value>PIN Change To Time</value>
+  </data>
+  <data name="LoginFromDate" xml:space="preserve">
+    <value>Login From Date</value>
+  </data>
+  <data name="LoginFromTime" xml:space="preserve">
+    <value>Login From Time</value>
+  </data>
+  <data name="LoginToDate" xml:space="preserve">
+    <value>Login To Date</value>
+  </data>
+  <data name="LoginToTime" xml:space="preserve">
+    <value>Login To Time</value>
+  </data>
+  <data name="ActionFromGamingDate" xml:space="preserve">
+    <value>Action From Gaming Date</value>
+  </data>
+  <data name="ActionToGamingDate" xml:space="preserve">
+    <value>Action To Gaming Date</value>
+  </data>
+  <data name="lblFromDate" xml:space="preserve">
+    <value>FromDate=</value>
+  </data>
+  <data name="lblToDate" xml:space="preserve">
+    <value>ToDate=</value>
+  </data>
+  <data name="StatusChangeFromDate" xml:space="preserve">
+    <value>Status Change From Date</value>
+  </data>
+  <data name="StatusChangeFromTime" xml:space="preserve">
+    <value>Status Change From Time</value>
+  </data>
+  <data name="StatusChangeToDate" xml:space="preserve">
+    <value>Status Change To Date</value>
+  </data>
+  <data name="StatusChangeToTime" xml:space="preserve">
+    <value>Status Change To Time</value>
+  </data>
+  <data name="TransactionToGamingDate" xml:space="preserve">
+    <value>Transaction To Gaming Date</value>
+  </data>
+  <data name="TransactionFromDate" xml:space="preserve">
+    <value>Transaction From Date</value>
+  </data>
+  <data name="TransactionFromTime" xml:space="preserve">
+    <value>Transaction From Time</value>
+  </data>
+  <data name="TransactionToDate" xml:space="preserve">
+    <value>Transaction To Date</value>
+  </data>
+  <data name="TransactionToTime" xml:space="preserve">
+    <value>Transaction To Time</value>
+  </data>
+  <data name="ExpirationFromDate" xml:space="preserve">
+    <value>Expiration From date</value>
+  </data>
+  <data name="ExpirationFromTime" xml:space="preserve">
+    <value>Expiration From Time</value>
+  </data>
+  <data name="ExpirationToDate" xml:space="preserve">
+    <value>Expiration To Date</value>
+  </data>
+  <data name="ExpirationToTime" xml:space="preserve">
+    <value>Expiration To Time</value>
+  </data>
+  <data name="LinkFromDate" xml:space="preserve">
+    <value>Link From Date</value>
+  </data>
+  <data name="LinkFromTime" xml:space="preserve">
+    <value>Link From Time</value>
+  </data>
+  <data name="LinkToDate" xml:space="preserve">
+    <value>Link To date</value>
+  </data>
+  <data name="LinkToTime" xml:space="preserve">
+    <value>Link To Time</value>
+  </data>
+  <data name="GiftedTierFromDate" xml:space="preserve">
+    <value>Gifted Tier From Date</value>
+  </data>
+  <data name="GiftedTierFromTime" xml:space="preserve">
+    <value>Gifted Tier From Time</value>
+  </data>
+  <data name="GiftedTierToDate" xml:space="preserve">
+    <value>Gifted Tier To Date</value>
+  </data>
+  <data name="GiftedTierToTime" xml:space="preserve">
+    <value>Gifted Tier To Time</value>
+  </data>
+  <data name="RedemptionFromGamingDate" xml:space="preserve">
+    <value>Redemption From Gaming Date</value>
+  </data>
+  <data name="RedemptionToGamingDate" xml:space="preserve">
+    <value>Redemption To Gaming Date</value>
+  </data>
+  <data name="ActionFromDate" xml:space="preserve">
+    <value>Action From Date</value>
+  </data>
+  <data name="ActionToDate" xml:space="preserve">
+    <value>Action To Date</value>
+  </data>
+  <data name="IssuedFromDate" xml:space="preserve">
+    <value>Issued From Date</value>
+  </data>
+  <data name="IssuedFromTime" xml:space="preserve">
+    <value>Issued From Time</value>
+  </data>
+  <data name="IssuedToDate" xml:space="preserve">
+    <value>Issued To Date</value>
+  </data>
+  <data name="IssuedToTime" xml:space="preserve">
+    <value>Issued To Time</value>
+  </data>
+  <data name="RedeemedToDate" xml:space="preserve">
+    <value>Redeemed To Date</value>
+  </data>
+  <data name="RedeemedFromDate" xml:space="preserve">
+    <value>Redeemed From Date</value>
+  </data>
+  <data name="RedeemedFromTime" xml:space="preserve">
+    <value>Redeemed From Time</value>
+  </data>
+  <data name="RedeemedToTime" xml:space="preserve">
+    <value>Redeemed To Time</value>
+  </data>
+  <data name="Deceased/InactiveFlagFromDate" xml:space="preserve">
+    <value>Deceased/Inactive Flag From Date</value>
+  </data>
+  <data name="Deceased/InactiveFlagFromTime" xml:space="preserve">
+    <value>Deceased/Inactive Flag From Time</value>
+  </data>
+  <data name="Deceased/InactiveFlagToDate" xml:space="preserve">
+    <value>Deceased/Inactive Flag To Date</value>
+  </data>
+  <data name="Deceased/InactiveFlagToTime" xml:space="preserve">
+    <value>Deceased/Inactive Flag To Time</value>
+  </data>
+  <data name="EntryFromDate" xml:space="preserve">
+    <value>Entry From Date</value>
+  </data>
+  <data name="EntryFromTime" xml:space="preserve">
+    <value>Entry From Time</value>
+  </data>
+  <data name="EntryToDate" xml:space="preserve">
+    <value>Entry To Date</value>
+  </data>
+  <data name="EntryToTime" xml:space="preserve">
+    <value>Entry To Time</value>
+  </data>
+  <data name="DeceasedFlagFromDate" xml:space="preserve">
+    <value>Deceased Flag Added From Date</value>
+  </data>
+  <data name="DeceasedFlagFromTime" xml:space="preserve">
+    <value>Deceased Flag Added From Time</value>
+  </data>
+  <data name="DeceasedFlagToDate" xml:space="preserve">
+    <value>Deceased Flag Added To Date</value>
+  </data>
+  <data name="DeceasedFlagToTime" xml:space="preserve">
+    <value>Deceased Flag Added To Time</value>
+  </data>
+  <data name="CampaignStartFromDate" xml:space="preserve">
+    <value>Campaign Start From Date</value>
+  </data>
+  <data name="CampaignStartFromTime" xml:space="preserve">
+    <value>Campaign Start From Time</value>
+  </data>
+  <data name="CampaignStartToDate" xml:space="preserve">
+    <value>Campaign Start To Date</value>
+  </data>
+  <data name="CampaignStartToTime" xml:space="preserve">
+    <value>Campaign Start To Time</value>
+  </data>
+  <data name="ChangeFromDate" xml:space="preserve">
+    <value>Change From Date</value>
+  </data>
+  <data name="ChangeFromTime" xml:space="preserve">
+    <value>Change From Time</value>
+  </data>
+  <data name="ChangeToDate" xml:space="preserve">
+    <value>Change To Date</value>
+  </data>
+  <data name="ChangeToTime" xml:space="preserve">
+    <value>Change To Time</value>
+  </data>
+  <data name="VoidFromDate" xml:space="preserve">
+    <value>Void From Date</value>
+  </data>
+  <data name="VoidFromTime" xml:space="preserve">
+    <value>Void From Time</value>
+  </data>
+  <data name="VoidToDate" xml:space="preserve">
+    <value>Void To Date</value>
+  </data>
+  <data name="VoidToTime" xml:space="preserve">
+    <value>Void To Time</value>
+  </data>
+  <data name="DateFrom" xml:space="preserve">
+    <value>Visit From Date</value>
+  </data>
+  <data name="DateFromTime" xml:space="preserve">
+    <value>Visit From Time</value>
+  </data>
+  <data name="DateToTime" xml:space="preserve">
+    <value>Visit To Date</value>
+  </data>
+  <data name="VisitFromDate" xml:space="preserve">
+    <value>Visit From Date</value>
+  </data>
+  <data name="VisitFromTime" xml:space="preserve">
+    <value>Visit From Time</value>
+  </data>
+  <data name="VisitToDate" xml:space="preserve">
+    <value>Visit To Date</value>
+  </data>
+  <data name="VisitToTime" xml:space="preserve">
+    <value>Visit To Time</value>
+  </data>
+  <data name="lblDateFrom" xml:space="preserve">
+    <value>DateFrom=</value>
+  </data>
+  <data name="lblDateTo" xml:space="preserve">
+    <value>DateTo=</value>
+  </data>
+  <data name="OfferReservedFromDate" xml:space="preserve">
+    <value>Offer Reserved From Date</value>
+  </data>
+  <data name="OfferReservedFromTime" xml:space="preserve">
+    <value>Offer Reserved From Time</value>
+  </data>
+  <data name="OfferReservedToDate" xml:space="preserve">
+    <value>Offer Reserved To Date</value>
+  </data>
+  <data name="OfferReservedToTime" xml:space="preserve">
+    <value>Offer Reserved To Time</value>
+  </data>
+  <data name="ExemptionFromDate" xml:space="preserve">
+    <value>Exemption From Date</value>
+  </data>
+  <data name="ExemptionFromTime" xml:space="preserve">
+    <value>Exemption From Time</value>
+  </data>
+  <data name="ExemptionToDate" xml:space="preserve">
+    <value>Exemption To Date</value>
+  </data>
+  <data name="ExemptionToTime" xml:space="preserve">
+    <value>Exemption To Time</value>
+  </data>
+  <data name="OperationFromDate" xml:space="preserve">
+    <value>Operation From Date</value>
+  </data>
+  <data name="OperationFromTime" xml:space="preserve">
+    <value>Operation From Time</value>
+  </data>
+  <data name="OperationToDate" xml:space="preserve">
+    <value>Operation To Date</value>
+  </data>
+  <data name="OperationToTime" xml:space="preserve">
+    <value>Operation To Time</value>
+  </data>
+  <data name="VoidedFromDate" xml:space="preserve">
+    <value>Voided From Date</value>
+  </data>
+  <data name="VoidedFromTime" xml:space="preserve">
+    <value>Voided From Time</value>
+  </data>
+  <data name="VoidedToDate" xml:space="preserve">
+    <value>Voided To Date</value>
+  </data>
+  <data name="VoidedToTime" xml:space="preserve">
+    <value>Voided To Time</value>
+  </data>
+  <data name="EnterValidFromDate" xml:space="preserve">
+    <value>Enter valid From Date.</value>
+  </data>
+  <data name="EnterValidFromTime" xml:space="preserve">
+    <value>Enter valid From Time.</value>
+  </data>
+  <data name="EnterValidToDate" xml:space="preserve">
+    <value>Enter valid To Date.</value>
+  </data>
+  <data name="EnterValidToTime" xml:space="preserve">
+    <value>Enter valid To Time.</value>
+  </data>
+  <data name="ToDateCanNotBeLessThanFromDate" xml:space="preserve">
+    <value>To Date cannot be less than From Date.</value>
+  </data>
+  <data name="InvalidFromDateFormat" xml:space="preserve">
+    <value>Invalid From Date format. Expected format M/d/yyyy or MM/dd/yyyy.</value>
+  </data>
+  <data name="InvalidToDateFormat" xml:space="preserve">
+    <value>Invalid To Date format. Expected format M/d/yyyy or MM/dd/yyyy.</value>
+  </data>
+  <data name="ToDateCanNotBeDisabledFutureDate" xml:space="preserve">
+    <value>To Date cannot be greater or equal to disabled Date.</value>
+  </data>
+</root>

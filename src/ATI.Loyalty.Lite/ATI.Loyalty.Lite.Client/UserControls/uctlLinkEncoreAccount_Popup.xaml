@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlLinkEncoreAccount_Popup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
+             Loaded="UserControl_Loaded" Name="LinkEncoreAccountCtrl"
+             mc:Ignorable="d" 
+             d:DesignHeight="350" d:DesignWidth="400" MouseDown="UserControl_MouseDown">
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Border Name="DialogPanel" Width="400" Height="350" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="1" Margin="0,0,50,0">
+
+                <StackPanel>
+                    <Grid  Width="400" Height="350" >
+                        <StackPanel Name="NotificationPanel" Visibility="Visible">
+                            <StackPanel>
+                                <Grid Background="{DynamicResource TitleBackGroundColor}">
+                                    <TextBlock Name="DialogTitleLabel" Margin="5,0,0,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"  >Link Encore Account</TextBlock>
+                                    <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Margin="0,5" Width="300" Height="auto">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition></RowDefinition>
+                                        <RowDefinition></RowDefinition>
+                                        <RowDefinition></RowDefinition>
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Name="sktpnlSwipe" Grid.Row="0" Margin="0,15,0,0"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Label Name="SwipeCardLabel" FontWeight="Bold" Padding="0,0,0,0" Content="Swipe Encore Card" HorizontalAlignment="Center" VerticalAlignment="Center"></Label>
+                                        <TextBlock Name="SwipeCardMessage" Padding="0,0,0,0" HorizontalAlignment="Center" Foreground="Red" VerticalAlignment="Center" TextWrapping="Wrap"></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Name="sktpnlCard" Grid.Row="1" Margin="0,5,0,0"  HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical">
+                                        <TextBox Name="txtCardSwipeInput" Visibility="Visible" Margin="0,0,0,10" BorderThickness="0" Focusable="True"
+                                               Foreground="#FFD0D0D0"  Background="#FFD0D0D0"></TextBox>
+                                        <Image Source="/HALo.SideCar.Client;component/Images/DefaultTier.png" VerticalAlignment="Top" Stretch="None"></Image>
+                                    </StackPanel>
+                                    <StackPanel Name="sktpnlCancel" Grid.Row="2" Margin="0,30,0,0"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Name="btnCancel" Padding="0,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Style="{StaticResource CancelButtonStyle}" Click="btnCancel_Click"></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.Services;
+using System.Web.Script.Services;
+using Entity;
+using BUSINESS.Manager;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Player_Enrollment_Configuration;
+
+namespace HA.HALo.WebApp
+{
+    public partial class PlayerEnrollmentConfiguration : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                divEnrollmentTypeControl.Visible = true;
+                divIdentificationControl.Visible = false;
+                divDuplicate.Visible = false;
+                divOther.Visible = false;
+                btnEnrollmentType.AddCssClass("active");
+                btnIdentification.RemoveCssClass("active");
+                btnDuplicate.RemoveCssClass("active");
+                btnOther.RemoveCssClass("active");
+            }
+        }
+
+
+        protected void imgBtn_OnClick(object sender, EventArgs e)
+        {
+            var imgBtn = (LinkButton)sender;
+            switch (imgBtn.ID)
+            {
+                case "btnEnrollmentType":
+                    divEnrollmentTypeControl.Visible = true;
+                    divIdentificationControl.Visible = false;
+                    divDuplicate.Visible = false;
+                    divOther.Visible = false;
+                    divEnrollmentDefaults.Visible = false;
+                    btnEnrollmentType.AddCssClass("active");
+                    btnIdentification.RemoveCssClass("active");
+                    btnDuplicate.RemoveCssClass("active");
+                    btnOther.RemoveCssClass("active");
+                    btnEnrollmentDefaults.RemoveCssClass("active");
+                    // ((ListBox)ucEnrollmentType.FindControl("lstEnrollmentType")).SelectedIndex = -1;
+                    ucEnrollmentType.ResetEnrollementType(true);
+                    ucEnrollmentType.FindControl("btnSave").Visible = false;
+                    ucEnrollmentType.SetColorInListBox();
+                    break;
+                case "btnIdentification":
+                    divEnrollmentTypeControl.Visible = false;
+                    divIdentificationControl.Visible = true;
+                    divDuplicate.Visible = false;
+                    divOther.Visible = false;
+                    divEnrollmentDefaults.Visible = false;
+                    btnEnrollmentType.RemoveCssClass("active");
+                    btnIdentification.AddCssClass("active");
+                    btnDuplicate.RemoveCssClass("active");
+                    btnOther.RemoveCssClass("active");
+                    btnEnrollmentDefaults.RemoveCssClass("active");
+                    break;
+                case "btnDuplicate":
+                    divEnrollmentTypeControl.Visible = false;
+                    divIdentificationControl.Visible = false;
+                    divDuplicate.Visible = true;
+                    divOther.Visible = false;
+                    divEnrollmentDefaults.Visible = false;
+                    btnEnrollmentType.RemoveCssClass("active");
+                    btnIdentification.RemoveCssClass("active");
+                    btnDuplicate.AddCssClass("active");
+                    btnOther.RemoveCssClass("active");
+                    btnEnrollmentDefaults.RemoveCssClass("active");
+                    break;
+                case "btnOther":
+                    divEnrollmentTypeControl.Visible = false;
+                    divIdentificationControl.Visible = false;
+                    divDuplicate.Visible = false;
+                    divOther.Visible = true;
+                    divEnrollmentDefaults.Visible = false;
+                    btnEnrollmentType.RemoveCssClass("active");
+                    btnIdentification.RemoveCssClass("active");
+                    btnDuplicate.RemoveCssClass("active");
+                    btnOther.AddCssClass("active");
+                    btnEnrollmentDefaults.RemoveCssClass("active");
+                    break;
+                case "btnEnrollmentDefaults":
+                    divEnrollmentTypeControl.Visible = false;
+                    divIdentificationControl.Visible = false;
+                    divDuplicate.Visible = false;
+                    divOther.Visible = false;
+                    divEnrollmentDefaults.Visible = true;
+                    btnEnrollmentType.RemoveCssClass("active");
+                    btnIdentification.RemoveCssClass("active");
+                    btnDuplicate.RemoveCssClass("active");
+                    btnOther.RemoveCssClass("active");
+                    btnEnrollmentDefaults.AddCssClass("active");
+                    break;
+            }
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public static List<ExceptionProperty> GetExceptionProperty()
+        {
+            List<ExceptionProperty> lstExceptionPropertyt = new List<ExceptionProperty>();
+            try
+            {
+                EnrollmentConfigurationManager objEnrollmentConfManager = new EnrollmentConfigurationManager();
+                lstExceptionPropertyt = objEnrollmentConfManager.GetAllProperties();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetExceptionProperty", "ucOther.ascx.cs", ex.Message);
+            }
+            return lstExceptionPropertyt;
+        }
+
+        [WebMethod]
+        public static long InsertException(List<EnrollmentException> lstEnrollmentException)
+        {
+            long record = 0;
+            EnrollmentConfigurationManager objEnrollmentConfManager = new EnrollmentConfigurationManager();
+            SessionInfo objSessionInfo = new SessionInfo();
+            objSessionInfo = (SessionInfo)HttpContext.Current.Session["UserSessionData"];
+            string strUserName = Convert.ToString(objSessionInfo.LoginName);
+            record = objEnrollmentConfManager.InsertException(lstEnrollmentException, strUserName);
+            return record;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public static List<EnrollmentException> GetExceptionList()
+        {
+            List<EnrollmentException> lstEnrollmentException = new List<EnrollmentException>();
+            EnrollmentConfigurationManager objEnrollmentConfManager = new EnrollmentConfigurationManager();
+            lstEnrollmentException = objEnrollmentConfManager.GetEnrollmentException();
+            return lstEnrollmentException;
+        }
+    }
+}

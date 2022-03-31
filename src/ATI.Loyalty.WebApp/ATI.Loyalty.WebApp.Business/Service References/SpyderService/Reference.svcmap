@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0bc88baf-9be7-442f-9166-4404a7a4f821" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:59234/SpyderHaloService.svc/mex" Protocol="mex" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="12.wsdl" MetadataType="Wsdl" ID="34cb03c3-73ba-40e8-b4d3-64fb7f824583" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="37b6fb25-d375-4c85-ac18-46fb33a16db8" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="12.xsd" MetadataType="Schema" ID="5dfa1177-ef52-4928-a187-8979b0c664ee" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="baea8796-1015-41a7-9503-69084012c8b6" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="121.xsd" MetadataType="Schema" ID="12c388fa-15b8-45c5-9977-98733742a696" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.TierChangeUpdate1.xsd" MetadataType="Schema" ID="10855f4a-c960-478c-9515-5018b28fcc24" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PhoneUpdate1.xsd" MetadataType="Schema" ID="643d111c-94d7-4441-8032-cb879632f495" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Data.Halo.Phone1.xsd" MetadataType="Schema" ID="28bbd597-85ad-4c29-bc0e-1193dfb04595" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PointAdjustment.xsd" MetadataType="Schema" ID="31731cb7-8bdd-4624-aa1e-e0de70dab584" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.CustomerEnroll.xsd" MetadataType="Schema" ID="5144e3af-4dd2-4968-834d-5347736ad1bf" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PinUpdate1.xsd" MetadataType="Schema" ID="f2fafde4-8187-49d1-842a-f5be5ac7dc37" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.EmailUpdate1.xsd" MetadataType="Schema" ID="4d4a2e9f-6805-420e-b81a-e810b2b0de97" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Data.Halo.Email1.xsd" MetadataType="Schema" ID="77fa2dee-be2a-43d3-af3f-c276c235b485" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.AddressUpdate1.xsd" MetadataType="Schema" ID="e541cfd7-d290-46a6-ba61-8ecdf0318b3c" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.IdentificationUpdate1.xsd" MetadataType="Schema" ID="4d87c9a8-d92e-40c1-9e4b-53ecc4a96f1b" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Data.Halo.Identification1.xsd" MetadataType="Schema" ID="85657cbc-1d56-4c9f-8c65-2be4a6a42342" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.StopCodeUpdate1.xsd" MetadataType="Schema" ID="6345002f-ef2e-4b1e-bec5-b718d81b108b" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.StatusUpdate1.xsd" MetadataType="Schema" ID="c63c024f-cf47-4080-b295-783dbcf0503c" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PointVoid.xsd" MetadataType="Schema" ID="041c4a93-5813-48b8-894e-6d85f0bbc0b9" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PointBalance.xsd" MetadataType="Schema" ID="4d1a7da7-9b08-4f3e-bb21-c6fb9e7a65be" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Boyd.Spyder.Service.Halo.PointsBalance.xsd" MetadataType="Schema" ID="033f51ac-024d-4558-9f7d-53c6dd45364e" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="8586dc60-081b-49b1-88aa-0c4a327bf3a2" SourceId="1" SourceUrl="http://localhost:59234/SpyderHaloService.svc/mex" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

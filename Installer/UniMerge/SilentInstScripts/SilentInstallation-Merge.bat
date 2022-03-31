@@ -1,0 +1,8 @@
+set SetupEXE=QuickMerge-1.0.1000.4
+set HALO_DB_SERVER=172.28.70.23
+set HALO_DB_NAME=HALOCOREDB
+set HALO_DB_USER=sa
+set HALO_DB_PASSWORD=Password1
+
+"%SetupEXE%" /s /v" /qf /lv installlog_Coordinator.txt" /v"EDIT_DB_SERVER=%HALO_DB_SERVER%" /v"EDIT_DB_NAME=%HALO_DB_NAME%" /v"EDIT_DB_USER=%HALO_DB_USER%" /v"EDIT_DB_PASSWORD=%HALO_DB_PASSWORD%" /debuglog
+

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" elementFormDefault="qualified" targetNamespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="uniqueID">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="source" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="TimeSpan">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="Start" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" name="End" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfUniqueID">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UniqueID" type="tns:uniqueID" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Text">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="language" type="xs:language" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="Amount">
+    <xs:simpleContent>
+      <xs:extension base="xs:double">
+        <xs:attribute name="currencyCode" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="PersonName">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NameTitle" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="FirstName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MiddleName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="LastName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NameSuffix" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="familiarName" type="xs:string" />
+    <xs:attribute name="nameOrdered" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="Address">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AddressLine" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CityName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="StateProv" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CountryCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="PostalCode" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="otherAddressType" type="xs:string" />
+    <xs:attribute name="addressType" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="Phone">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="PhoneData">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="CountryAccessCode" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="AreaCode" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="Extension" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="phoneRole" type="xs:string" />
+    <xs:attribute name="phoneType" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="Membership">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="MembershipType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MembershipNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MembershipLevel" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MemberName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="EffectiveDate" type="xs:date" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ExpirationDate" type="xs:date" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CurrentPoints" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ResultStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Text" type="tns:ArrayOfText" />
+      <xs:element minOccurs="0" maxOccurs="1" name="IDs" type="tns:ArrayOfUniqueID" />
+    </xs:sequence>
+    <xs:attribute name="code" type="xs:string" />
+    <xs:attribute name="resultStatusFlag" type="tns:ResultStatusFlag" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfText">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TextElement" type="tns:Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ResultStatusFlag">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FAIL" />
+      <xs:enumeration value="SUCCESS" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Media">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="MediaID" type="tns:ArrayOfUniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MediaFormat" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MediaURI" type="xs:anyURI" />
+      <xs:element minOccurs="0" maxOccurs="1" name="MediaData" type="xs:base64Binary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CreditCard">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="CardCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CardHolderName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CardNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="SeriesCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="EffectiveDate" type="xs:date" />
+      <xs:element minOccurs="1" maxOccurs="1" name="ExpirationDate" type="xs:date" />
+    </xs:sequence>
+    <xs:attribute name="otherCardType" type="xs:string" />
+    <xs:attribute name="cardType" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="BookingIdentification">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="BookingIDs" type="tns:ArrayOfUniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Remark" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="History">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="VisitDate" type="tns:TimeSpan" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CheckNumber" type="tns:ArrayOfUniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Amount" type="tns:Amount" />
+      <xs:element minOccurs="0" maxOccurs="1" name="UserDefinedValues" type="tns:ArrayOfUserDefinedValue" />
+    </xs:sequence>
+    <xs:attribute name="valueName" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfUserDefinedValue">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserDefinedValue" type="tns:UserDefinedValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UserDefinedValue">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="CharacterValue" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DateValue" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" name="NumericValue" type="xs:float" />
+    </xs:sequence>
+    <xs:attribute name="valueName" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="Preference">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ResortCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Type" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="OtherType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Value" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Description" type="tns:DescriptiveText" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Preferred" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Mode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="IDs" type="tns:ArrayOfUniqueID" />
+    </xs:sequence>
+    <xs:attribute name="updateDate" type="xs:dateTime" />
+    <xs:attribute name="inactiveDate" type="xs:date" />
+    <xs:attribute name="updateUser" type="xs:string" />
+    <xs:attribute name="insertUser" type="xs:string" />
+    <xs:attribute name="insertDate" type="xs:dateTime" />
+  </xs:complexType>
+  <xs:complexType name="DescriptiveText">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Text" type="tns:ArrayOfText" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Image" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Url" type="xs:anyURI" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GovernmentID">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="DocumentType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DocumentNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="EffectiveDate" type="xs:date" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ExpirationDate" type="xs:date" />
+      <xs:element minOccurs="0" maxOccurs="1" name="PlaceOfIssue" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="CountryOfIssue" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Resource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Resource" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="category" type="xs:string" />
+  </xs:complexType>
+</xs:schema>

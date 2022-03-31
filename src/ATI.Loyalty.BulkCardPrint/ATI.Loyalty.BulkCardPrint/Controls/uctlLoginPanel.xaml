@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="BatchEnrollCardPrint.Controls.uctlLoginPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"             
+             mc:Ignorable="d"  Width="920" Height="500"
+             d:DesignHeight="320" d:DesignWidth="920">
+    <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">
+        <Grid Background="{StaticResource WindowBackground}">
+            <Border  HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid Margin="0,0,0,0" Width="auto" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"></RowDefinition>
+                        <RowDefinition Height="50"></RowDefinition>
+                        <RowDefinition Height="70"></RowDefinition>                       
+                        <RowDefinition Height="*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <TextBlock Text="User Name"></TextBlock>
+                        <TextBox Name="txtUserName" Style="{StaticResource FormTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Vertical">
+                        <TextBlock Text="Password"></TextBlock>
+                        <PasswordBox Name="txtPassword" Style="{StaticResource FormPasswordBox}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Vertical">
+                        <TextBlock Text="Domain"></TextBlock>
+                        <ComboBox Name="lstDomain" Style="{StaticResource FormComboBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="3">
+                        <Button BorderBrush="Transparent" BorderThickness="0" Margin="0,15,0,0" Name="SignInButton" Width="190" Height="35" Style="{StaticResource FlatButton}" Click="SignInButton_Click">
+                            <Button.Background>
+                                <ImageBrush ImageSource="/BulkEnrollCardPrint;component/Images/signin.png" Stretch="UniformToFill"></ImageBrush>
+                            </Button.Background>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Image Source="/BulkEnrollCardPrint;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="30376180-c04c-4d09-a2d8-6e92bb3f16ac" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:2394/HALoSideCarService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="HALoSideCarService1.disco" MetadataType="Disco" ID="e075a04d-65a3-47e6-9b99-68bf085c8851" SourceId="1" SourceUrl="http://localhost:2394/HALoSideCarService.svc?disco" />
+    <MetadataFile FileName="HALoSideCarService3.xsd" MetadataType="Schema" ID="b430d80d-7b39-4bb7-9edc-3171b347aee9" SourceId="1" SourceUrl="http://localhost:2394/HALoSideCarService.svc?xsd=xsd0" />
+    <MetadataFile FileName="HALoSideCarService1.wsdl" MetadataType="Wsdl" ID="65137cc8-f230-4e6a-a1a2-5754b8126b84" SourceId="1" SourceUrl="http://localhost:2394/HALoSideCarService.svc?wsdl" />
+    <MetadataFile FileName="HALoSideCarService31.xsd" MetadataType="Schema" ID="943f6af8-3a7a-4a75-a46f-dffa7bb1e76a" SourceId="1" SourceUrl="http://localhost:2394/HALoSideCarService.svc?xsd=xsd1" />
+    <MetadataFile FileName="HALoSideCarService32.xsd" MetadataType="Schema" ID="6c69d77b-c285-4b8c-b03f-b86196301b4d" SourceId="1" SourceUrl="http://localhost:2394/HALoSideCarService.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

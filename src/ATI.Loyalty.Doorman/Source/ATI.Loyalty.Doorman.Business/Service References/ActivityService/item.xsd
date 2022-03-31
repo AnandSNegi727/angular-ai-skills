@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" elementFormDefault="qualified" targetNamespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Activity/Types" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd2" namespace="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" />
+  <xs:import schemaLocation="http://localhost:8381/activities/2.0.0/?xsd=xsd0" namespace="http://services.business.mohegansun.com/v2.0.0/sgi" />
+  <xs:element name="ActivityRequest" type="tns:ActivityRequest" />
+  <xs:complexType name="ActivityRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ResortId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ReservationHeader" type="tns:ReservationHeader" />
+      <xs:element xmlns:q1="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="ProfileID" type="q1:uniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Activities" type="tns:ArrayOfActivityListActivity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ReservationHeader">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="ReservationID" type="q2:uniqueID" />
+      <xs:element xmlns:q3="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="TimeSpan" type="q3:TimeSpan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfActivityListActivity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Activity">
+        <xs:complexType>
+          <xs:complexContent mixed="false">
+            <xs:extension base="tns:ActivityClass" />
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ActivityClass">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="ActivityIDs" type="q4:ArrayOfUniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ActivityType" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Location" type="xs:string" />
+      <xs:element xmlns:q5="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Name" type="q5:Text" />
+      <xs:element minOccurs="0" maxOccurs="1" name="NumberOfPersons" type="xs:int" />
+      <xs:element xmlns:q6="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="TimeSpan" type="q6:TimeSpan" />
+      <xs:element xmlns:q7="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Duration" type="q7:TimeSpan" />
+      <xs:element xmlns:q8="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Description" type="q8:Text" />
+      <xs:element xmlns:q9="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Note" type="q9:Text" />
+      <xs:element minOccurs="0" maxOccurs="1" name="GroupCode" type="xs:string" />
+      <xs:element xmlns:q10="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Amount" type="q10:Amount" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DepositRequired">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension xmlns:q11="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" base="q11:Amount">
+              <xs:attribute name="collectedBy" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="InactiveDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Participants" type="tns:ArrayOfPersonName" />
+      <xs:element minOccurs="0" maxOccurs="1" name="URLLink" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Extensions" type="tns:ArrayOfAnyType" />
+      <xs:element xmlns:q12="http://services.business.mohegansun.com/v2.0.0/sgi" minOccurs="0" maxOccurs="unbounded" name="GroupResponses" type="q12:activityGroupResponse" />
+      <xs:element minOccurs="0" maxOccurs="1" name="totalTicketCount" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="reservedTicketCount" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="availableTicketCount" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="dateResponsesAllowed" type="xs:dateTime" />
+      <xs:element minOccurs="0" maxOccurs="1" name="gamingCompsAllowed" type="xs:boolean" />
+      <xs:element minOccurs="0" maxOccurs="1" name="functionHeader1" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="functionHeader2" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ticketValue" type="xs:double" />
+      <xs:element minOccurs="0" maxOccurs="1" name="playedDayOfEvent" type="xs:boolean" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compAuthorizerCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compAuthorizerName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compEnteredByCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compEnteredByName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compComment" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="compSlipNumber" type="xs:long" />
+      <xs:element minOccurs="0" maxOccurs="1" name="groupType" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="status" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfPersonName">
+    <xs:sequence>
+      <xs:element xmlns:q13="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="unbounded" name="Participant" type="q13:PersonName" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfAnyType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ActivitySpecific" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivityLookupRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="ActivityLookup" type="tns:ActivityLookup" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ActivityLookup">
+    <xs:sequence>
+      <xs:element xmlns:q14="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="ProfileID" type="q14:ArrayOfUniqueID" />
+      <xs:element xmlns:q15="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="PersonName" type="q15:PersonName" />
+      <xs:element xmlns:q16="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Address" type="q16:Address" />
+      <xs:element xmlns:q17="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Phone" type="q17:Phone" />
+      <xs:element xmlns:q18="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="TimeSpan" type="q18:TimeSpan" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Activities" type="tns:ArrayOfActivityListActivity" />
+      <xs:element xmlns:q19="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Membership" type="q19:Membership" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ResortId" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="externalSystemId" type="xs:string" />
+  </xs:complexType>
+  <xs:element name="ActivityLookupResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="Result" type="q20:ResultStatus" />
+        <xs:element minOccurs="0" maxOccurs="1" name="ActivityLookupList" type="tns:ArrayOfActivityLookup" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfActivityLookup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ActivityLookup" type="tns:ActivityLookup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FetchedActivities">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ReservationHeader" type="tns:ReservationHeader" />
+      <xs:element xmlns:q21="http://htng.org/PWS/2008B/SingleGuestItinerary/Common/Types" minOccurs="0" maxOccurs="1" name="ProfileID" type="q21:uniqueID" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Activities" type="tns:ArrayOfActivityListActivity" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

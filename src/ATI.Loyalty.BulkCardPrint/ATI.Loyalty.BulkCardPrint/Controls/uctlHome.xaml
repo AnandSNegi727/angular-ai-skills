@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="BatchEnrollCardPrint.Controls.uctlHome"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:BatchEnrollCardPrint.Controls"
+             mc:Ignorable="d" Width="920" Height="500" Name="HomeControl"
+             d:DesignHeight="600" d:DesignWidth="920" Loaded="HomeControl_Loaded">
+    <Border BorderBrush="{StaticResource DarkBorderColor}" BorderThickness="2 0 2 2">
+        <Grid Background="{StaticResource WindowBackground}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Button Name="btnPrintTab" Style="{StaticResource ButtonStyle}" Content="Print" Click="BtnTab_OnClick"></Button>
+                    <Button Name="btnHistoryTab" Style="{StaticResource ButtonStyle}" Content="History" Click="BtnTab_OnClick"></Button>
+                    <Button Name="btnconfigTab" Style="{StaticResource ButtonStyle}" Content="Config" Click="BtnTab_OnClick"></Button>
+                </StackPanel>
+                <Border BorderBrush="{StaticResource DarkBorderColor}" BorderThickness="1" Grid.Row="1" Margin="2 0 2 2">
+                    <Grid Name="GrdChildContentPanel" Background="White">
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,62 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace HA.HALo.WebApp.Entity
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class LetterTemplate
+    {
+        /// <summary>
+        /// Gets or sets the id.
+        /// </summary>
+        /// The id.
+        /// </value>
+        public long ID { get; set; }
+        /// <summary>
+        /// Gets or sets the name.
+        /// </summary>
+        /// The name.
+        /// </value>
+        public string Name { get; set; }
+        /// <summary>
+        /// Gets or sets the description.
+        /// </summary>
+        /// The description.
+        /// </value>
+        public string Letter { get; set; }
+        /// <summary>
+        /// Gets or sets the active.
+        /// </summary>
+        /// The active.
+        /// </value>
+        public bool? Active { get; set; }
+        /// <summary>
+        /// Gets or sets the createdby.
+        /// </summary>
+        /// The createdby.
+        /// </value>
+        public string CreatedBy { get; set; }
+        /// <summary>
+        /// Gets or sets the createddate.
+        /// </summary>
+        /// The createddate.
+        /// </value>
+        public DateTime CreatedDate { get; set; }
+        /// <summary>
+        /// Gets or sets the updatedby.
+        /// </summary>
+        /// The updatedby.
+        /// </value>
+        public string UpdatedBy { get; set; }
+        /// <summary>
+        /// Gets or sets the updateddate.
+        /// </summary>
+        /// The updateddate.
+        /// </value>
+        public DateTime UpdatedDate { get; set; }
+    }
+}

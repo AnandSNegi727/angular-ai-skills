@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="BalanceLookupWidget.UserConrols.uctlPlayerBalanceLookup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="420" d:DesignWidth="310">
+    <Grid Height="420" Width="300" Background="#CCCCCC">
+        <Grid Height="400" HorizontalAlignment="Left" Margin="0,0,0,0" Name="grid1" VerticalAlignment="Top" Width="300">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition Width="20" />
+            </Grid.ColumnDefinitions>
+            <Button Content="Reset" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" Name="btnReset" Style="{StaticResource TextButtons}" VerticalAlignment="Center" Click="btnReset_Click" />
+            <Button Content="&lt;&lt;" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" Name="btnBack" Style="{StaticResource TextButtons}" VerticalAlignment="Center" Click="btnBack_Click" />
+            <Button Content="Exit" Grid.Column="4" Grid.Row="2" HorizontalAlignment="Center" Name="btnExit" Style="{StaticResource TextButtons}" VerticalAlignment="Center" Click="btnExit_Click" />
+            <Button Content="7" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" Name="btn7" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn7_Click" />
+            <Button Content="8" Grid.Column="3" Grid.Row="3" HorizontalAlignment="Center" Name="btn8" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn8_Click" />
+            <Button Content="9" Grid.Column="4" Grid.Row="3" HorizontalAlignment="Center" Name="btn9" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn9_Click" />
+            <Button Content="4" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center" Name="btn4" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn4_Click" />
+            <Button Content="5" Grid.Column="3" Grid.Row="4" HorizontalAlignment="Center" Name="btn5" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn5_Click" />
+            <Button Content="6" Grid.Column="4" Grid.Row="4" HorizontalAlignment="Center" Name="btn6" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn6_Click" />
+            <Button Content="1" Grid.Column="2" Grid.Row="5" HorizontalAlignment="Center" Name="btn1" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn1_Click" />
+            <Button Content="2" Grid.Column="3" Grid.Row="5" HorizontalAlignment="Center" Name="btn2" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn2_Click" />
+            <Button Content="3" Grid.Column="4" Grid.Row="5" HorizontalAlignment="Center" Name="btn3" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn3_Click" />
+            <Button Content="0" Grid.Column="2" Grid.Row="6" HorizontalAlignment="Center" Name="btn0" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btn0_Click" />
+            <Button Content="A" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center" Name="btnA" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btnA_Click" />
+            <Button Content="B" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center" Name="btnB" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btnB_Click" />
+            <Button Content="C" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center" Name="btnC" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btnC_Click" />
+            <Button Content="D" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center" Name="btnD" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btnD_Click" />
+            <Button Content="E" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center" Name="btnE" Style="{StaticResource BalanceLookUpButtons}" VerticalAlignment="Center" Click="btnE_Click" />
+            <Button Content="Enter" Grid.Column="3" Grid.Row="6" HorizontalAlignment="Center" Name="btnEnter" Style="{StaticResource TextButtons}" VerticalAlignment="Center" Width="114" Grid.ColumnSpan="2" Click="btnEnter_Click" />
+            <TextBox Grid.Column="1" HorizontalAlignment="Stretch" Name="txtPlayerID" VerticalAlignment="Top" Grid.ColumnSpan="4" Grid.Row="1" HorizontalContentAlignment="Center" Height="34" FontSize="20" FontWeight="Bold" CharacterCasing="Upper" Margin="0,12,0,0" />
+            <Grid Grid.Row="0" Grid.ColumnSpan="6" HorizontalAlignment="Stretch" Background="{StaticResource HeaderBackground}" Margin="0,0,0,46.333" Grid.RowSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="20px"/>
+                    <RowDefinition Height="25px"/>
+                </Grid.RowDefinitions>
+                <Label Grid.Row="2" HorizontalAlignment="Center" Name="textBlock1" Style="{StaticResource lblHeader}" Content="Enter Card Number for Balance" VerticalContentAlignment="Center" VerticalAlignment="Center" HorizontalContentAlignment="Center" FontSize="12" FontWeight="Bold" Width="191" />
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="15px"/>
+                        <ColumnDefinition Width="45px"/>
+                        <ColumnDefinition Width="5px"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="5px"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="1" Text="Buckets" Foreground="White"/>
+                    <ComboBox Grid.Column="3" Name="ddBucket" FontWeight="Medium" Width="200px" ItemsSource="{Binding DropDownItems}" IsEditable="True" Text="{Binding DropDownText, Mode=TwoWay}" ToolTip="{Binding ToolTipText}" Visibility="{Binding DropDownVisibility}" IsEnabled="{Binding IsDropDownEnable, Mode=OneWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Width="{Binding Path=Width, ElementName=ddBucket}">
+                                    <TextBlock Text="{Binding ItemDisplay}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

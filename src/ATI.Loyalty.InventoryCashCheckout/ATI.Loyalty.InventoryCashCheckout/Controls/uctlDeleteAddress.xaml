@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="GiftPointsRedemptionClient.Controls.UctlDeleteAddress"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"  Name="DeleteAddress" Loaded="UctlDeleteAddress_OnLoaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <Label Name="LblShippingAddress" Content="ARE YOU SURE YOU WANT TO DELETE THIS ADDRESS?" Style="{StaticResource lblGlobal}" FontSize="36" Padding="0 0 0 25"></Label>
+        </StackPanel>
+        <Grid Grid.Row="1" Width="828" HorizontalAlignment="Left">
+            <Grid.RowDefinitions>              
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>                
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">              
+                <TextBox Name="TxtAddress" Style="{StaticResource txtGlobal}" Grid.Row="0" Text="{Binding Address1}" IsReadOnly="True"></TextBox>
+            </Grid>
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Label Name="LblCity" Content="CITY" Grid.Row="0" Style="{StaticResource lblGlobal}"></Label>
+                <TextBox Name="TxtCity" Style="{StaticResource txtGlobal}" Grid.Row="1" Text="{Binding City}" IsReadOnly="True"></TextBox>
+            </Grid>
+            <Grid Grid.Row="2" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition ></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Label Name="LblStae" Content="STATE" Grid.Column="0" Grid.Row="0" Style="{StaticResource lblGlobal}"></Label>
+                <Label Name="LblZip" Content="ZIP CODE"  Grid.Column="1" Grid.Row="0" Style="{StaticResource lblGlobal}"></Label>
+                <Label Name="LblCountry" Content="COUNTRY" Grid.Column="2" Grid.Row="0" Style="{StaticResource lblGlobal}"></Label>
+                <TextBox Name="TxtState" Style="{StaticResource txtGlobal}"  Grid.Column="0" Grid.Row="1"  Text="{Binding State}" IsReadOnly="True"/>
+                <TextBox Name="TxtZipCode" Style="{StaticResource txtGlobal}"  Grid.Column="1" Grid.Row="1" MaxLength="6" Text="{Binding PostalCode}" IsReadOnly="True"></TextBox>
+                <TextBox Name="TxtCountry" Style="{StaticResource txtGlobal}"  Grid.Column="2" Grid.Row="1" Text="{Binding Country}" IsReadOnly="True"></TextBox>
+            </Grid>
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition ></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition ></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Label Name="LblPhone" Content="PHONE NUMBER" Grid.Column="0" Grid.Row="0" Style="{StaticResource lblGlobal}"  ></Label>
+                <Label Name="LblEmail" Content="EMAIL"  Grid.Column="1" Grid.Row="0" Style="{StaticResource lblGlobal}" ></Label>
+                <TextBox Name="TxtPhoneNumber" Style="{StaticResource txtGlobal250}"  Grid.Row="1" Grid.Column="0"  MaxLength="12" HorizontalAlignment="Left" Text="{Binding PhoneNumber}" IsReadOnly="True"></TextBox>
+                <TextBox Name="TxtEmail" Style="{StaticResource txtGlobal}"   Grid.Row="1" Grid.Column="1" Text="{Binding Email}" IsReadOnly="True"/>
+            </Grid>           
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="btnCancel" Content="CANCEL" Style="{StaticResource ButtonH220}" Click="BtnCancel_OnClick" Grid.Column="0" HorizontalAlignment="Left"></Button>
+            <Button x:Name="btnDelete" Content="DELETE" Style="{StaticResource ButtonH220}" Click="BtnDelete_OnClick" Grid.Column="1" Background="{StaticResource ButtonProminentBackground}" HorizontalAlignment="Right"></Button>
+        </Grid>
+    </Grid>
+    
+   
+   
+</UserControl>

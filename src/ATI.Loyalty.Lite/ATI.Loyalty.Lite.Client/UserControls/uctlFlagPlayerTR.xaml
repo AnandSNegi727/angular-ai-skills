@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlFlagPlayerTR"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:userControls="clr-namespace:HALo.SideCar.Client.UserControls"             
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"  
+             mc:Ignorable="d" 
+              d:DesignHeight="500" d:DesignWidth="500" Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25*" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24*" />
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+
+        <Border x:Name="DialogPanel" Width="450" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,46" Grid.RowSpan="3" RenderTransformOrigin="0.5,0.5" >
+            <Border.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleY="-0.507"/>
+                    <RotateTransform/>
+                    <TranslateTransform Y="-1.991"/>
+                </TransformGroup>
+            </Border.RenderTransform>
+
+            <StackPanel>
+                <Grid  Height="400" >
+                    <StackPanel>
+                        <Grid Background="{DynamicResource TitleBackGroundColor}">
+                            <TextBlock x:Name="DialogTitleLabel" Margin="5,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="Transportation Group"/></TextBlock>
+                            <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Grid.Column="0">
+                        <Grid Height="400">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="480"></ColumnDefinition>
+                                <ColumnDefinition Width="120"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer  Grid.Column="0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="7,34,55,0">
+                                <StackPanel Name="stkpnlUniversalId" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Margin="10 20 0 10">
+
+                                </StackPanel>
+                            </ScrollViewer>
+
+                        </Grid>
+                    </StackPanel>
+
+                </Grid>
+
+
+            </StackPanel>
+
+
+
+        </Border>
+
+    </Grid>
+</UserControl>

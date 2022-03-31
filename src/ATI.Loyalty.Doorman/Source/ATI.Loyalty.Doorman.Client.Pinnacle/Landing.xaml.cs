@@ -1,0 +1,507 @@
+﻿using System;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using HA.Common.CardReader;
+using HA.Common.CardReader.Factory;
+using HA.Common.CardReader.Interface;
+using HA.Common.CardReader.Parser;
+using HA.Common.CardReader.Serial;
+using HA.HALo.Lounge.Client.Model;
+using HA.HALo.Lounge.Client.ViewModel;
+using HA.HALo.Lounge.Common.Constants;
+using HA.HALo.Lounge.Common.Entity;
+using HA.HALo.Lounge.Common.Enums;
+
+namespace HA.HALo.Lounge.Client
+{
+
+	/// <summary>
+	/// Interaction logic for Landing.xaml
+	/// </summary>
+	/// 
+	public partial class Landing : UserControl
+	{
+		private ICardReader icrReader;
+		private delegate void HandleCardSwipeDelegate(CardTrackParsedEventArgs cardId);
+		private HandleCardSwipeDelegate _handleCardSwipe;
+		private PlayerInfoResponse playerInfo = null;
+		private bool CloseLoungeAccess = false;
+		private const string DECEASED = "DECEASED";
+		private System.Windows.Threading.DispatcherTimer tmr = null;
+		public Landing()
+		{
+			InitializeComponent();
+			this.Loaded += new RoutedEventHandler(Landing_Loaded);
+			_handleCardSwipe = new HandleCardSwipeDelegate(HandleCardSwipe);
+			AddHandler(Keyboard.KeyDownEvent, (KeyEventHandler)HandleKeyDownEvent);
+			tmr = new System.Windows.Threading.DispatcherTimer();
+			tmr.Tick += new EventHandler(Tmr_Tick);
+			tmr.Interval = new TimeSpan(0, 0, 5);
+			tmr.Start();
+		}
+
+		~Landing()
+		{
+			tmr.Tick -= new EventHandler(Tmr_Tick);
+		}
+
+		private void Tmr_Tick(object sender, EventArgs e)
+		{
+			tmr.Stop();
+			LandingVM landingVM = this.DataContext as LandingVM;
+			landingVM.IsLastLoungEntryAllowed = false;
+		}
+
+		void Landing_Loaded(object sender, RoutedEventArgs e)
+		{
+			CardReaderFactory crFactory = new CardReaderFactory();
+
+			if (CardSwipeConfig.SwipeMode == 0)
+			{
+				SerialConnectionProperties serialConnectionProp = new SerialConnectionProperties();
+				serialConnectionProp.ComPort = CardSwipeConfig.ComPort;
+				icrReader = crFactory.Create(serialConnectionProp);
+			}
+			else if (CardSwipeConfig.SwipeMode == 1)
+			{
+				txtCardSwipeInput.IsEnabled = true;
+				txtCardSwipeInput.Visibility = Visibility.Visible;
+				icrReader = crFactory.Create(txtCardSwipeInput);
+			}
+
+			icrReader.CardSwiped += new CardSwipedHandler(this.CardSwipedDelegate);
+
+			LandingVM landingVM = this.DataContext as LandingVM;
+			if (landingVM.HasVoidNonPlayTripPermission)
+				TglBtnVoidLounge.Visibility = Visibility.Visible;
+			else
+				TglBtnVoidLounge.Visibility = Visibility.Collapsed;
+
+			try
+			{
+				if (icrReader != null)
+				{
+					icrReader.Connect();
+					icrReader.Enabled = true;
+				}
+			}
+			catch
+			{
+				icrReader = null;
+				dBox.Message = Constants.CARD_INITIALIZATION_ERROR;
+				dBox.Visibility = System.Windows.Visibility.Visible;
+			}
+		}
+
+		private void CardSwipedDelegate(object sender, CardTrackParsedEventArgs e)
+		{
+			this.Dispatcher.Invoke(_handleCardSwipe, e);
+		}
+
+		private void HandleCardSwipe(CardTrackParsedEventArgs e)
+		{
+			if (CardSwipeConfig.TrackNumber == 1)
+			{
+				if (e.CardTrack == CardTrack.TrackOne)
+				{
+					ACSCCardParser cardParser = new ACSCCardParser();
+					string universalID = cardParser.Parse(e.TrackData);
+					if (!string.IsNullOrEmpty(universalID))
+					{
+						LoadPlayer(universalID);
+					}
+					else
+					{
+						txtPlayerID.Text = string.Empty;
+						dBox.Message = Constants.SWIPE_ERROR;
+						dBox.Visibility = System.Windows.Visibility.Visible;
+					}
+				}
+			}
+			else if (CardSwipeConfig.TrackNumber == 2)
+			{
+				if (e.CardTrack == CardTrack.TrackTwo)
+				{
+					ATICardParser atiCardParser = new ATICardParser();
+
+					string universalID = atiCardParser.Parse(e.TrackData);
+					if (string.IsNullOrEmpty(universalID) && CardSwipeConfig.UseLegacyCard == 1)
+					{
+						ATILegacyCardParser atiLegacyCardParser = new ATILegacyCardParser();
+						universalID = atiLegacyCardParser.Parse(e.TrackData);
+					}
+
+					if (!string.IsNullOrEmpty(universalID))
+					{
+						LoadPlayer(universalID);
+					}
+					else
+					{
+						txtPlayerID.Text = string.Empty;
+						dBox.Message = Constants.SWIPE_ERROR;
+						dBox.Visibility = System.Windows.Visibility.Visible;
+					}
+				}
+			}
+		}
+
+		void DisplayMessage(string strMsg, bool isSuccess)
+		{
+			dBox.Message = strMsg;
+			if (isSuccess)
+			{
+				CloseLoungeAccess = true;
+				playerInfo = null;
+			}
+			dBox.Visibility = System.Windows.Visibility.Visible;
+		}
+
+		void dBox_OnDialogClose()
+		{
+			if (CloseLoungeAccess)
+			{
+				bdrAdmitGuest.Visibility = System.Windows.Visibility.Collapsed;
+				CloseLoungeAccess = false;
+				brdCard.Visibility = System.Windows.Visibility.Visible;
+
+				if (icrReader != null)
+				{
+					icrReader.Enabled = true;
+				}
+
+			}
+			popCardedUser.Visibility = Visibility.Collapsed;
+			if (icrReader != null) icrReader.Enabled = true;
+			txtCardSwipeInput.Focus();
+		}
+
+		private void btnLogout_Click(object sender, RoutedEventArgs e)
+		{
+			Utility.Utility.NavigateTo(new Login());
+		}
+
+		void panel_OnShowHome(bool isTrue)
+		{
+			txtPlayerID.Text = string.Empty;
+			brdCard.Visibility = Visibility.Visible;
+			if (icrReader != null) { icrReader.Enabled = true; }
+		}
+
+		private void btnCard_Click(object sender, RoutedEventArgs e)
+		{
+			txtPlayerID.Text = string.Empty;
+			if (popCardedUser.Visibility == Visibility.Visible)
+			{
+				popCardedUser.Visibility = Visibility.Collapsed;
+				if (icrReader != null) icrReader.Enabled = true;
+				txtCardSwipeInput.Focus();
+			}
+			else
+			{
+				popCardedUser.Visibility = Visibility.Visible;
+				if (icrReader != null) icrReader.Enabled = false;
+				txtPlayerID.Focus();
+			}
+		}
+
+		private void btnClose_Click(object sender, RoutedEventArgs e)
+		{
+			popCardedUser.Visibility = Visibility.Collapsed;
+			if (icrReader != null) icrReader.Enabled = true;
+		}
+
+		private void btnCardedPlayer_Click(object sender, RoutedEventArgs e)
+		{
+			string UnivID = txtPlayerID.Text.Trim();
+			if (!string.IsNullOrWhiteSpace(UnivID))
+			{
+				LoadPlayer(UnivID);
+			}
+		}
+
+		private void LoadPlayer(string universalID)
+		{
+			LandingVM landingVM = this.DataContext as LandingVM;
+
+			if (landingVM != null)
+			{
+				popCardedUser.Visibility = Visibility.Collapsed;
+				ctrlProcessing.Message = "Loading Player...";
+				ctrlProcessing.Visibility = System.Windows.Visibility.Visible;
+
+				Dispatcher.BeginInvoke(DispatcherPriority.Background, new ThreadStart(() =>
+				{
+					try
+					{
+						//string UnivID = Utility.StringModifier.AdjustUniversalPlayerIdLength(universalID);
+						playerInfo = LoungeModel.GetPlayerInfo(universalID, landingVM.LocationID, landingVM.UserID);
+
+						if (playerInfo == null || string.IsNullOrEmpty(universalID))
+						{
+							txtPlayerID.Text = string.Empty;
+							dBox.Message = "Player Not Found.";
+							dBox.Visibility = System.Windows.Visibility.Visible;
+						}						
+						else if (!playerInfo.Success)
+						{
+							if (!string.IsNullOrEmpty(universalID) && CardSwipeConfig.UseLegacyCard == 1)
+							{
+								universalID = LoungeModel.GetUniversalIdFromLegacy(universalID);
+								LoadPlayer(universalID);
+								return;
+							}
+							txtPlayerID.Text = string.Empty;
+							dBox.Message = "Player Not Found.";
+							dBox.Visibility = System.Windows.Visibility.Visible;
+						}
+						else
+						{
+							if (TglBtnVoidLounge.IsChecked == true)
+							{
+								LoungeAccess loungeAccessOnject = GetLoungeAccessVM(playerInfo);
+								CtrlVoidLounge.Show(playerInfo, loungeAccessOnject, landingVM.UserID, landingVM.Domain);
+								txtPlayerID.Text = string.Empty;
+							}
+							else
+							{
+								#region Proceed to LoungeAccessPanel Screen
+								LoungeAccess loungeAccessOnject = GetLoungeAccessVM(playerInfo);
+
+								if (playerInfo != null && playerInfo.IsPlayerArchive)
+								{
+									txtPlayerID.Text = string.Empty;
+									dBox.Visibility = System.Windows.Visibility.Visible;
+									ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
+									dBox.Message = "Entry not allowed as the player is Archived.";
+									return;
+								}
+
+
+								if (playerInfo != null && playerInfo.IsExcluded)
+								{
+									if (playerInfo.IsAllowOverride)
+									{
+										if (landingVM.HasOverridePermission)
+										{
+											if (icrReader != null)
+											{
+												icrReader.Connect();
+												icrReader.Enabled = false;
+											}
+
+											if (loungeAccessOnject.DenialReasonCode == DenialReasonCode.DNQ)
+
+												CtrlOverride.Show(playerInfo.ExclusionDescription, landingVM.UserID,
+													landingVM.Domain, loungeAccessOnject, landingVM.LocationID, LoungeConstants.LoungeDNQOverrideTypeID);
+											else
+												CtrlOverride.Show(playerInfo.ExclusionDescription, landingVM.UserID,
+													landingVM.Domain, loungeAccessOnject, landingVM.LocationID, LoungeConstants.LoungeExcludedOverrideTypeID);
+										}
+										else
+										{
+											txtPlayerID.Text = string.Empty;
+											dBox.ShowTripInfo(loungeAccessOnject, playerInfo.ExclusionDescription);
+											dBox.Visibility = System.Windows.Visibility.Visible;
+										}
+									}
+									else
+									{
+										if (playerInfo.ExclusionDescription.Equals(DECEASED))
+                                        {
+											txtPlayerID.Text = string.Empty;
+											dBox.Message = $"Player is {DECEASED}.";
+											dBox.Visibility = System.Windows.Visibility.Visible;
+                                        }
+                                        else
+                                        {
+											txtPlayerID.Text = string.Empty;
+											dBox.Message = playerInfo.ExclusionDescription;
+											dBox.Visibility = System.Windows.Visibility.Visible;
+										}
+									}
+								}
+								else // all tests pass, player is valid
+								{
+									AdmitGuest(playerInfo, false);
+								}
+
+								#endregion
+							}
+						}
+						ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
+					}
+					catch
+					{
+						txtPlayerID.Text = string.Empty;
+						dBox.Message = "Player Not Found.";
+						dBox.Visibility = System.Windows.Visibility.Visible;
+						ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
+					}
+				}));
+			}
+		}
+
+		private LoungeAccess GetLoungeAccessVM(PlayerInfoResponse info)
+		{
+			if (playerInfo != null)
+			{
+				LandingVM landingVM = this.DataContext as LandingVM;
+
+				LoungeConfiguration config = LoungeConfiguration.Instance();
+
+				decimal amount = Convert.ToDecimal(info.BucketBalance);
+				amount = decimal.Round(amount, 2);
+
+				info.BucketBalance = Convert.ToInt64(amount);
+
+				var loungeData = new LoungeAccess
+				{
+					PlayerFullName = info.PlayerFullName,
+					PlayerID = info.PlayerID,
+					UniversalPlayerID = info.UniversalPlayerID,
+					IsFreeEntry = info.FreeEntry,
+					TodaysTierPoint = info.TodaysPoints,
+					PlayerTierName = info.PlayerTierName,
+					EntriesPerDay = info.EntriesPerDay,
+					EntriesRedeemed = info.EntriesRedeemed,
+					IsAllowOverride = info.IsAllowOverride,
+					NTrips = info.NTrips,
+					PointsEarnedInLastNTrips = info.PointsEarnedInLastNTrips,
+					LastTripDate = info.LastTripDate,
+					TotalTripsWithoutPlay = info.TotalTripsWithoutPlay,
+					UserInfo = landingVM,
+					TierDisplayText = config.ConfigData.TierDisplayText,
+					BirthDate = info.BirthDate.ToString("MM/dd/yyyy"),
+					Trips = info.Trips,
+					NonPlayTrips = info.NonPlayTrips,
+					EarnMessage = info.EarnMessage,
+					LossMessage = info.LossMessage,
+					DenialReason = info.DenialReason,
+					WarningMessage = info.WarningMessage,
+					DenialReasonCode = info.DenialReasonCode,
+					EntryPrice = info.EntryPrice,
+					BucketId = info.BucketId,
+					BucketViewId = info.BucketViewId,
+					BucketName = info.BucketViewDisplayName
+				};
+				loungeData.SetDefaults();
+
+				return loungeData;
+			}
+
+			return null;
+		}
+
+		private void AdmitGuest(PlayerInfoResponse info, bool addOverrideLog = false)
+		{
+			LoungeAccess loungeData = GetLoungeAccessVM(info);
+
+			if (loungeData != null)
+			{
+				bdrAdmitGuest.Visibility = System.Windows.Visibility.Visible;
+
+				if (icrReader != null) { icrReader.Enabled = false; }
+
+				if (addOverrideLog)
+				{
+					Int64 reasonId = Convert.ToInt64(((LoungeReasonCode)CtrlOverride.cboReasonCode.SelectedItem).ID);
+					LandingVM landingVM = this.DataContext as LandingVM;
+
+					long overrideTypeId = LoungeConstants.LoungeExcludedOverrideTypeID;
+					if (info.DenialReasonCode == DenialReasonCode.DNQ)
+						overrideTypeId = LoungeConstants.LoungeDNQOverrideTypeID;
+
+					if (landingVM != null)
+					{
+						var overrideLogInfo = new OverrideLogInfo
+						{
+							IpAddress = string.Empty,
+							Comments = CtrlOverride.txtComment.Text,
+							SupervisorLogin = landingVM.UserID,
+							LoginUserName = landingVM.UserID,
+							NewValue = string.Empty,
+							OriginalValue = string.Empty,
+							PlayerId = info.PlayerID,
+							PropertyId = 0,
+							CreatedBy = "LOUNGEAPP",
+							TransactionId = 0,
+							ReasonId = reasonId,
+							PasswordUsed = 1,
+							OverrideTypeId = overrideTypeId
+						};
+						loungeData.OverrideLogInfos.Add(overrideLogInfo);
+						txtPlayerID.Text = string.Empty;
+					}
+				}
+
+				LoungeAccessPanel panel = new LoungeAccessPanel();
+				panel.OnProcesing += new Processing(panel_OnProcesing);
+				panel.OnShowMessage += DisplayMessage;
+				panel.OnShowHome += new ShowHome(panel_OnShowHome);
+				panel.DataContext = loungeData;
+				brdCard.Visibility = Visibility.Collapsed;
+				bdrAdmitGuest.Child = panel;
+			}
+		}
+
+		void panel_OnProcesing(bool isTrue)
+		{
+			if (isTrue)
+			{
+				ctrlProcessing.Message = "Admit Guest...";
+				ctrlProcessing.Visibility = System.Windows.Visibility.Visible;
+			}
+			else
+			{
+				ctrlProcessing.Visibility = System.Windows.Visibility.Collapsed;
+			}
+		}
+
+		private void CtrlOverride_OnOverride()
+		{
+			AdmitGuest(playerInfo, true);
+			TglBtnVoidLounge.IsChecked = false;
+			txtPlayerID.Text = string.Empty;
+		}
+
+		private void CtrlOverride_OnClose()
+		{
+			popCardedUser.Visibility = Visibility.Collapsed;
+			if (icrReader != null) icrReader.Enabled = true;
+			TglBtnVoidLounge.IsChecked = false;
+			txtPlayerID.Text = string.Empty;
+		}
+
+		private void CtrlVoidLounge_OnClose()
+		{
+			popCardedUser.Visibility = Visibility.Collapsed;
+			if (icrReader != null) icrReader.Enabled = true;
+			TglBtnVoidLounge.IsChecked = false;
+			txtPlayerID.Text = string.Empty;
+		}
+
+		private void HandleKeyDownEvent(object sender, KeyEventArgs e)
+		{
+			TextBox source = e.OriginalSource as TextBox;
+			if (e.Key == Key.Enter && (source != null && source.Name == "txtCardSwipeInput" && source.Text.Length > 11))
+			{
+				e.Handled = false;
+			}
+			else
+			{
+				if (e.Key == Key.F12)
+				{
+					tmr.Stop();
+					btnCard_Click(sender, new RoutedEventArgs());
+				}
+				else if (e.Key == Key.Enter && txtPlayerID.Text == string.Empty)
+				{
+					btnCard_Click(sender, new RoutedEventArgs());
+				}
+			}
+		}
+	}
+}

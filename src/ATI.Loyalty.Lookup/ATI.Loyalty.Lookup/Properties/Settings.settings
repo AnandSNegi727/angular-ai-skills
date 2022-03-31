@@ -1,0 +1,26 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="BalanceLookupWidget.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="CorpCode" Type="System.Collections.Specialized.StringCollection" Scope="User">
+      <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;string&gt;A&lt;/string&gt;
+  &lt;string&gt;P&lt;/string&gt;
+  &lt;string&gt;I&lt;/string&gt;
+&lt;/ArrayOfString&gt;</Value>
+    </Setting>
+    <Setting Name="MsgPlayerNotFount" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Player not found</Value>
+    </Setting>
+    <Setting Name="MsgInvalidPlayerID" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Invalid PlayerID</Value>
+    </Setting>
+    <Setting Name="MsgGatewayError" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Unable to retrieve Player Information</Value>
+    </Setting>
+    <Setting Name="MsgDatabaseError" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Unable to connect to Database</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

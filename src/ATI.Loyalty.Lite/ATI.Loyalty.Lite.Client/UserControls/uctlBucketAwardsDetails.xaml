@@ -1,0 +1,225 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlBucketAwardsDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
+             xmlns:igDP="http://infragistics.com/DataPresenter"
+             mc:Ignorable="d" 
+             Height="Auto" Width="750" Background="Transparent" Unloaded="UserControl_Unloaded" IsVisibleChanged="UserControl_IsVisibleChanged" d:DesignHeight="309">
+    <Grid>
+        <Grid.Resources></Grid.Resources>
+        <Border Grid.Column="1" Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,100,0,20">
+            <StackPanel Width="750">
+                <StackPanel Grid.Row="1" >
+                    <Grid Background="{DynamicResource TitleBackGroundColor}">
+                        <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" >PLAYER OFFERS</TextBlock>
+                        <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right" Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                        </Button>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Margin="20,0,20,0">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblAwardName" Text="Bucket Award Name" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtAwardName" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblStartDate" Text="Start Date" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtStartDate" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblIssueAmount" Text="Issued Amount" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtIssueAmount" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblRedeemedAmount" Text="Redeemed Amount" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtRedeemedAmount" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblRedeemedProperty" Text="Redeemed Property" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtRedeemedProperty" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblAvailableAmount" Text="Available Amount" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtAvailableAmount" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+
+
+
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="0" Grid.Column="1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal" Grid.Row="0" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblStatus" Text="Status" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtStatus" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="1" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblEndDate" Text="End Date" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtEndDate" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="2" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblUserID" Text="User ID" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtUserID" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="3" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblRedeemedDate" Text="Redeemed Date" Width="120" Grid.Column="0"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtRedeemedDate" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="4" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblLocation" Text="Redeemed Location" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtLocation" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Grid.Row="5" Height="30">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Height="20" Name="lblVoidedDate" Text="Voided Date" Grid.Column="0" Width="120"/>
+                                    </Grid>
+                                    <TextBox Height="23" Name="txtVoidedDate" Width="165" IsReadOnly="True" />
+                                </StackPanel>
+
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True"  Grid.Row="1" Grid.Column="0"  Grid.ColumnSpan="2" Height="80">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Height="20" Name="lblProperties" Text="Property" Width="120" Margin="0,1,255,54" />
+                                <ListBox Height="75" Name="lstProperties" HorizontalAlignment="Left" Margin="120,0,0,0" Grid.ColumnSpan="2"  Width="507"    />
+                            </Grid>
+                            
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Height="80">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Height="20" Name="lblMemo" Text="Memo" Width="120" Margin="0,1,255,54" />
+                                <TextBox Height="75" HorizontalAlignment="Left" Margin="120,0,0,0" Name="txtMemo" TextWrapping="Wrap" AcceptsReturn="True" VerticalAlignment="Top" Width="507" Grid.ColumnSpan="2" IsReadOnly="True" />
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Grid.IsSharedSizeScope="True" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Height="80">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Height="20" Name="lblDisclaimer" Text="Disclaimer" Width="120" Margin="0,1,255,54" />
+                                <TextBox Height="75" HorizontalAlignment="Left" Margin="120,0,0,0" Name="txtDisclaimer" TextWrapping="Wrap" AcceptsReturn="True" VerticalAlignment="Top" Width="507" Grid.ColumnSpan="2" IsReadOnly="True" />
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
+

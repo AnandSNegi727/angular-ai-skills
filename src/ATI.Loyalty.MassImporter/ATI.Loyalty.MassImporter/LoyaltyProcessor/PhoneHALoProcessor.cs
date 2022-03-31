@@ -1,0 +1,69 @@
+﻿using HA.HALo.Common.Shared;
+using HA.HALo.Common.Utiliy.Utilities;
+using HALo.BulkUpdateUtility.API_Helper;
+using HALo.BulkUpdateUtility.DAL;
+using HALo.BulkUpdateUtility.Interfaces;
+using OasisLoyalty.Common.Bus;
+using System;
+using System.Data;
+
+namespace HALo.BulkUpdateUtility.HALoProcessor
+{
+    public class PhoneHALoProcessor : BaseHALoProcessor
+    {
+        protected override bool UpdateRecord(long recordId)
+        {
+            DataSet ds = BulkUpdateDAL.ProcessMassPhoneUpdate(recordId, this.RunID);
+            UC_ST_Transaction transactionObject = new UC_ST_Transaction();
+            if(ds != null && ds.Tables.Count > 0)
+            {
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    transactionObject.TransactionID = IdGenerator.Next();
+                    transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
+                    transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
+                    transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    transactionObject.GameDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["GameDateTime"]);
+                    transactionObject.MessageVersion = ds.Tables[0].Rows[i]["MessageVersion"].ToString();
+                    transactionObject.TransactionType = ds.Tables[0].Rows[i]["TransactionType"].ToString();
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
+                    transactionObject.UniversalPlayerID = ds.Tables[0].Rows[i]["UniversalPlayerID"].ToString();
+                    transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
+                    transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
+                    if (!string.IsNullOrEmpty(transactionObject.TransactionXML))
+                    {
+                        ApiHelper objApiHelper = new ApiHelper(App.UserIdForApi);
+                        objApiHelper.PostMassUpdateMessageMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+
+                    }
+
+                }
+            }           
+            return true;
+        }
+
+        protected override bool PollProgress(out ProgressEventArgs progress)
+        {
+            progress = new ProgressEventArgs();
+            int openCount, processedCount, errorCount, totalCount, skipped, errorInProperty, transmitted, validated; 
+
+            bool result = BulkUpdateDAL.GetPlayerPhoneBatchProgress(RunID, out openCount, out processedCount, out errorCount, out totalCount, out skipped, out  errorInProperty, out  transmitted, out  validated);
+
+            if (result)
+            {
+                progress.OpenCount = openCount;
+                progress.ProcessedCount = processedCount;
+                progress.ErrorCount = errorCount;
+                progress.TotalCount = totalCount;
+                progress.SkippedCount = skipped;
+                progress.ErrorInPropertyCount = errorInProperty;
+                progress.TransmittedCount = transmitted;
+                progress.ValidatedCount = validated;
+            }
+
+            return result;
+        }
+    }
+}

@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Text;
+using Infragistics.Web.UI.EditorControls;
+using System.Web.UI.WebControls;
+
+namespace HA.HALo.WebApp
+{
+    public class UIUtility
+    {
+        public static string generate_selectionchanged_script(TextBox txt, WebMonthCalendar monthcal)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendFormat("function PopCalendar{0}() ", txt.ClientID);
+            sb.AppendLine(" {");
+            sb.AppendFormat("    if (document.getElementById('{0}').style.display == 'block')", monthcal.ClientID);
+            sb.AppendLine(" {");
+            sb.AppendFormat("        document.getElementById('{0}').style.display = 'none';", monthcal.ClientID);
+            sb.AppendLine();
+            sb.AppendLine("    }");
+            sb.AppendLine("    else {");
+            sb.AppendFormat("        document.getElementById('{0}').style.display = 'block';", monthcal.ClientID);
+            sb.AppendLine();
+            sb.AppendLine("    }");
+            sb.AppendLine("}");
+            sb.AppendFormat("function SetDate{0}(sender, args) ", txt.ClientID);
+            sb.AppendLine(" {");
+            sb.AppendLine("    var vardate = new String(args.get_dates()[0]);");
+            sb.AppendFormat("    var Dt = args.get_dates()[0];");
+            sb.AppendLine();
+            sb.AppendFormat("    document.getElementById('{0}').focus();", txt.ClientID);
+            sb.AppendLine();
+            sb.AppendFormat("    document.getElementById('{0}').value = Dt.format('MM/dd/yyyy');", txt.ClientID);
+            sb.AppendLine();
+            sb.AppendFormat("    document.getElementById('{0}').style.display = 'none';", monthcal.ClientID);
+            sb.AppendLine();
+            sb.AppendLine("}");
+            return sb.ToString();
+        }
+
+        public static string addcalendar(TextBox txt)
+        {
+            ImageButton two = new ImageButton();
+            two.ID = "Img" + txt.ClientID;
+            two.CssClass = "GoLeft";
+            two.ImageUrl = "~/Images/calendar_icon.png";
+            two.OnClientClick = string.Format("javascript:PopCalendar{0}(); return false;", txt.ClientID);
+            txt.Parent.Controls.AddAt(txt.Parent.Controls.IndexOf(txt) + 1, two);
+
+            Panel pnl = new Panel();
+            pnl.Style.Add("z-index","999");
+            pnl.Style.Add("posistion","relative");
+            pnl.Style.Add("float", "clear");
+
+            WebMonthCalendar one = new WebMonthCalendar();
+            one.ID = "Cal" + txt.ClientID;
+            one.CssClass = "calendar GoLeft";
+            one.EnableMonthDropDown = true;
+            one.EnableWeekNumbers = true;
+            one.EnableYearDropDown = true;
+            one.StyleSetName = "Default";
+            one.Width = Unit.Pixel(150);
+
+            pnl.Controls.Add(one);
+            txt.Parent.Controls.AddAt(txt.Parent.Controls.IndexOf(txt), pnl);
+            one.ClientEvents.SelectionChanged = string.Format("SetDate{0}", txt.ClientID);
+
+            return generate_selectionchanged_script(txt, one);
+        }
+
+    }
+}

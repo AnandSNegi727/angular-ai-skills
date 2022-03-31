@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://schemas.boydgaming.com/spyder/halo/2012/12" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="HaloSpyderWCFService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://schemas.boydgaming.com/spyder/halo/2012/12" location="" />
+  <wsdl:types />
+  <wsdl:binding name="BasicHttpBinding_SpyderHaloService" type="i0:SpyderHaloService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BalanceAdjustment">
+      <soap:operation soapAction="BalanceAdjustment" style="document" />
+      <wsdl:input name="PointAdjustmentRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="PointAdjustmentResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="HaloSpyderException">
+        <soap:fault use="literal" name="HaloSpyderException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="BalanceAdjustmentVoid">
+      <soap:operation soapAction="BalanceAdjustmentVoid" style="document" />
+      <wsdl:input name="PointVoidRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="PointVoidResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="HaloSpyderException">
+        <soap:fault use="literal" name="HaloSpyderException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerCurrentPoints">
+      <soap:operation soapAction="GetCustomerCurrentPoints" style="document" />
+      <wsdl:input name="PointBalanceRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="PointBalanceResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="HaloSpyderException">
+        <soap:fault use="literal" name="HaloSpyderException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerEnroll">
+      <soap:operation soapAction="CustomerEnroll" style="document" />
+      <wsdl:input name="CustomerEnrollRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CustomerEnrollResponse">
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="HaloSpyderException">
+        <soap:fault use="literal" name="HaloSpyderException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="HaloSpyderWCFService">
+    <wsdl:port name="BasicHttpBinding_SpyderHaloService" binding="tns:BasicHttpBinding_SpyderHaloService">
+      <soap:address location="http://localhost:2700/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

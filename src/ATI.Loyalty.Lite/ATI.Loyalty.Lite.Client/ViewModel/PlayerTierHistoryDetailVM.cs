@@ -1,0 +1,130 @@
+using System;
+using System.Windows.Input;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using HALo.SideCar.Client.Interfaces;
+using HALo.SideCar.Client.Manager;
+using HALo.SideCar.Entity;
+using Prism.Commands;
+using Prism.Mvvm;
+
+namespace HALo.SideCar.Client.ViewModel
+{
+    public class PlayerTierHistoryDetailVM : BindableBase
+    {
+        #region Private Variables
+        private bool _viewVisible;
+        private StatusHistoryInfo _transactionDetailData;
+        private DelegateCommand _unloadViewCommand;
+        private DelegateCommand _closeViewCommand;
+        private IPlayerTierHistoryDetailView myView;
+        private Action<LogLevel, string, string, string, int> _logAction;
+
+        #endregion
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PointTransactionDetailVM"/> class.
+        /// </summary>
+        /// <param name="view">The view.</param>
+        /// <param name="unloadCommand">The unload command.</param>
+        /// <param name="closeViewCommand">The close view command.</param>
+        /// <param name="logAction">The log action.</param>
+        public PlayerTierHistoryDetailVM(IPlayerTierHistoryDetailView view, ICommand unloadCommand, ICommand closeViewCommand, Action<LogLevel, string, string, string, int> logAction)
+        {
+            this.UnloadViewCommand = unloadCommand as DelegateCommand ?? new DelegateCommand(this.ActOnUnloadView);
+            this.CloseViewCommand = closeViewCommand as DelegateCommand ?? new DelegateCommand(this.ActOnCloseView);
+            this.MyView = view;
+            this.MyView.DataContext = this;
+            _logAction = logAction;
+        }
+
+        /// <summary>
+        /// Acts the on close view.
+        /// </summary>
+        private void ActOnCloseView()
+        {
+            this.ViewVisible = false;
+        }
+
+        /// <summary>
+        /// Acts the on unload view.
+        /// </summary>
+        private void ActOnUnloadView()
+        {
+            try
+            {
+                TraceInfo traceInfo = LoggingManager.GetTraceInfo(0);
+                _logAction(LogLevel.INFO, "uctlPlayerTierHistDetail.xaml unloaded.", traceInfo.MethodInfo.Name, traceInfo.FileFullName, traceInfo.FileLineNumber);
+            }
+            catch (Exception ex)
+            {
+                TraceInfo traceInfo = LoggingManager.GetTraceInfo(0);
+                _logAction(LogLevel.ERROR, $"Error in  uctlPlayerTierHistDetail UserControl_Unloaded --> \n{ex.ToString()}", traceInfo.MethodInfo.Name, traceInfo.FileFullName, traceInfo.FileLineNumber);
+            }
+        }
+
+
+        #region Public Properties
+        /// <summary>
+        /// Gets the close view command.
+        /// </summary>
+        /// <value>
+        /// The close view command.
+        /// </value>
+        public DelegateCommand CloseViewCommand
+        {
+            get { return this._closeViewCommand; }
+            private set { this.SetProperty<DelegateCommand>(ref this._closeViewCommand, value); }
+        }
+
+        /// <summary>
+        /// Gets the unload view command.
+        /// </summary>
+        /// <value>
+        /// The unload view command.
+        /// </value>
+        public DelegateCommand UnloadViewCommand
+        {
+            get { return this._unloadViewCommand; }
+            private set { this.SetProperty<DelegateCommand>(ref this._unloadViewCommand, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the transaction detail data.
+        /// </summary>
+        /// <value>
+        /// The transaction detail data.
+        /// </value>
+        public StatusHistoryInfo TransactionDetailData
+        {
+            get { return this._transactionDetailData; }
+            set { this.SetProperty<StatusHistoryInfo>(ref this._transactionDetailData, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether [view visible].
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if [view visible]; otherwise, <c>false</c>.
+        /// </value>
+        public bool ViewVisible
+        {
+            get { return this._viewVisible; }
+            set { this.SetProperty<bool>(ref this._viewVisible, value); }
+        }
+
+        /// <summary>
+        /// Gets my view.
+        /// </summary>
+        /// <value>
+        /// My view.
+        /// </value>
+        public IPlayerTierHistoryDetailView MyView
+        {
+            get { return this.myView; }
+            private set { this.SetProperty<IPlayerTierHistoryDetailView>(ref this.myView, value); }
+        }
+        #endregion
+
+    }
+}

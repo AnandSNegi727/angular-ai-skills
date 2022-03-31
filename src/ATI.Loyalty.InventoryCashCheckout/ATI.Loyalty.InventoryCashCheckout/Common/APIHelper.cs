@@ -1,0 +1,219 @@
+﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.Transactions;
+using GiftPointsRedemptionClient.Enum;
+using HA.HALo.Common.Data.BucketsApiHelper;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+
+namespace GiftPointsRedemptionClient.Common
+{
+    public class APIHelper
+    {
+        private const string DbConnectionString = "HALoCoreDB";      
+        public string ConnectionString { get; } =
+            ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;
+
+        
+
+
+        private BucketApiAccessLayer BucketApiAccessLayer => new BucketApiAccessLayer(ConnectionString, 1);
+
+        #region Bind Player Bucket Balance  
+        public List<BucketViewPropertyBucketBalance> BindBucketBalance(long playerId)
+        {
+            long PropertyID = 1;
+            List<BucketViewPropertyBucketBalance> bucketViewPropertyBucketBalances = new List<BucketViewPropertyBucketBalance>();
+            // getting bucket balance by property
+            if (playerId > 0)
+            {
+                bucketViewPropertyBucketBalances = BucketApiHandler.ApiAccess.GetAllBucketViewBalanceByProperty(playerId, PropertyID);
+            }
+
+            return bucketViewPropertyBucketBalances;
+        }
+        #endregion
+
+        #region " Get Bucket View With Condition"
+
+        public List<BucketViewInfo> ValidateBucketViewsWithActiveBucketsOnly()
+        {
+            var bucketViewsList = BucketApiAccessLayer.GetAllBucketViews()?.Where(b => b.IsActive).ToList();
+            var buckets = BucketApiAccessLayer.GetAllExtendedBuckets();
+            var extendedBucketViewList = bucketViewsList;
+
+            var dictBucketViewBucketMapping = new Dictionary<int, List<int>>();
+            var dictBucketStatus = new Dictionary<int, bool>();
+
+            buckets.ForEach(bkt =>
+            {
+                if (!dictBucketStatus.ContainsKey(bkt.ID))
+                {
+                    dictBucketStatus.Add(bkt.ID, IsBucketValid(bkt));
+                }
+            });
+
+            var bucketViewsWithActiveBuckets = (extendedBucketViewList ?? new List<EBBucketViewInfo>()).Where(x => x.BucketInfo.Any(bkt => dictBucketStatus[bkt.Id])).ToList();
+            var consolidatedBucketViews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsConsolidatedBucketView).ToList();
+
+            consolidatedBucketViews.ForEach(x =>
+            {
+                x.BucketInfo.ToList().ForEach(y =>
+                {
+                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
+                    {
+                        var lst = new List<int>() { x.Id };
+                        dictBucketViewBucketMapping.Add(y.Id, lst);
+                    }
+                    else
+                    {
+                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
+                    }
+                });
+            });
+
+            var defaultBucketViews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsDefaultBucketView).ToList();
+            defaultBucketViews = defaultBucketViews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
+            defaultBucketViews.AddRange(consolidatedBucketViews);
+            return defaultBucketViews.OrderBy(x => x.DisplayName).ToList();
+        }
+
+        public List<EBBucketViewInfo> ValidateBucketViews()
+        {
+            var bucketViewsList = BucketApiAccessLayer.GetAllBucketViews()?.Where(b => b.IsActive).ToList();
+            var extendedBucketViewList = bucketViewsList;
+            extendedBucketViewList = (extendedBucketViewList ?? new List<EBBucketViewInfo>())
+                .Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)).ToList();
+            var dictBucketViewBucketMapping = new Dictionary<int, List<int>>();
+            var consolidatedBucketViews = extendedBucketViewList.Where(x => x.IsActive && x.IsConsolidatedBucketView).ToList();
+
+            consolidatedBucketViews.ForEach(x =>
+            {
+                x.BucketInfo.ToList().ForEach(y =>
+                {
+                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
+                    {
+                        var lst = new List<int>() { x.Id };
+                        dictBucketViewBucketMapping.Add(y.Id, lst);
+                    }
+                    else
+                    {
+                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
+                    }
+                });
+            });
+
+            var defaultbucketviews = extendedBucketViewList.Where(x => x.IsActive && x.IsDefaultBucketView).ToList();
+
+            defaultbucketviews = defaultbucketviews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
+
+            defaultbucketviews.AddRange(consolidatedBucketViews);
+            return defaultbucketviews.OrderBy(x => x.DisplayName).ToList();
+        }
+
+        private bool IsBucketValid(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, bool IsStarted = false)
+        {
+            var bucketStatuses = !IsStarted ? new[] { BucketStatus.Active } : new[] { BucketStatus.Started };
+            (bool status, _) = BucketInfoHelper.GetMatchedBucketStatus(bucketInfo, bucketStatuses);
+            return status;
+        }
+
+        /// <summary>
+        /// Gets the type of all bucket.
+        /// </summary>
+        public (List<EBBucketViewInfo>, Dictionary<long, bool>) BucketAdjustmentBucketViews()
+        {
+            (List<EBBucketViewInfo>, Dictionary<long, bool>) lstValidBucketViews
+                = (new List<EBBucketViewInfo>(), new Dictionary<long, bool>());
+            List<BucketInfo> BucketInfoCollection = BucketApiAccessLayer.GetAllExtendedBuckets();
+            List<EBBucketViewInfo> extendedBucketViewList = BucketApiAccessLayer.GetAllBucketViews();
+
+            if (extendedBucketViewList != null)
+            {
+                extendedBucketViewList = extendedBucketViewList.Where(x =>
+                    x.IsActive && (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)).ToList();
+                lstValidBucketViews = ValidateBucketViews(extendedBucketViewList, BucketInfoCollection);
+            }
+            return lstValidBucketViews;
+        }
+        private (List<EBBucketViewInfo>, Dictionary<long, bool>) ValidateBucketViews(List<EBBucketViewInfo> bucketViewsList, List<BucketInfo> BucketInfoCollection)
+        {
+            // Get all active consolidatedbucketviews whoses ny one of the bucket is active/notstarted
+            // Get active Defaultbucketviews who not part of consolidated bucket view and their bucket is on active/notstarted state
+
+            List<EBBucketViewInfo> extendedBucketViewList = bucketViewsList;
+
+            Dictionary<int, List<int>> dictBucketViewBucketMapping = new Dictionary<int, List<int>>(); // bucketid, list<bucketViewid>
+            Dictionary<int, bool> dictBucketStatus = new Dictionary<int, bool>(); // bucket and bucektstatus
+            Dictionary<long, bool> dictFreePlay = new Dictionary<long, bool>();
+            BucketInfoCollection.ForEach(bkt =>
+            {
+                if (!dictBucketStatus.ContainsKey(bkt.ID))
+                {
+                    dictBucketStatus.Add(bkt.ID, IsBucketValid(bkt));
+                }
+            });
+            var bucketViewsWithActiveBuckets = extendedBucketViewList.Where(x => x.BucketInfo.Any(bkt => dictBucketStatus[bkt.Id])).ToList();
+            var consolidatedBucketViews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsConsolidatedBucketView).ToList();
+
+            consolidatedBucketViews.ForEach(x =>
+            {
+                x.BucketInfo.ToList().ForEach(y =>
+                {
+                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
+                    {
+                        var lst = new List<int>() { x.Id };
+                        dictBucketViewBucketMapping.Add(y.Id, lst);
+                    }
+                    else
+                    {
+                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
+                    }
+                });
+            });
+
+            var defaultbucketviews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsDefaultBucketView).ToList();
+            defaultbucketviews = defaultbucketviews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
+            defaultbucketviews.AddRange(consolidatedBucketViews);
+            defaultbucketviews.ForEach(x =>
+            {
+                int id = x.BucketInfo.FirstOrDefault().Id;
+                var info = BucketInfoCollection?.FirstOrDefault(y => y.ID == id);
+                if (!dictFreePlay.ContainsKey(x.Id))
+                {
+                    bool isFreeplay = info != null && info.IsFreeplay;
+                    dictFreePlay.Add(x.Id, isFreeplay);
+                }
+            });
+            return (defaultbucketviews.OrderBy(x => x.DisplayName).ToList(), dictFreePlay);
+        }
+        #endregion        
+
+        #region Redeem Prizes
+
+        public long PostPublisherMessage(long playerId, long propertyId, long redemptionId, int user, DateTime propertyDateTime, string interfaceName)
+        {
+            long result = 1;
+            try
+            {
+                BucketApiAccessLayer.PrizeRedemptionAdjustment(playerId, propertyId, redemptionId, user, propertyDateTime, interfaceName);
+            }
+            catch (Exception)
+            {
+                result = -1;
+            }
+            return result;
+        }
+
+        #endregion
+
+      
+
+
+    }
+}

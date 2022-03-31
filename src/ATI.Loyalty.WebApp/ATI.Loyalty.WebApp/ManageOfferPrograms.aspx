@@ -1,0 +1,194 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOfferPrograms.aspx.cs" Inherits="HA.HALo.WebApp.ManageOfferPrograms" %>
+
+<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+    Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
+<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
+    Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
+<%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
+
+<asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
+
+</asp:Content>
+
+<asp:Content ID="contentBody" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+
+    <div class="row">
+        <div class="col-12 col-sm-12">
+            <div class="card card-outline card-info">
+                <div class="card-header">
+                    <h3 class="card-title">Program Types</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-3 col-md-3">
+                            <asp:Panel ID="pnlTypes" runat="server" DefaultButton="btnApplyFilter">
+
+                                <asp:DropDownList ID="ddlStatus" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdlStatus_SelectedIndexChanged">
+                                    <asp:ListItem Text="All" Value="All" />
+                                    <asp:ListItem Text="Active" Value="Active" />
+                                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                                </asp:DropDownList>
+
+                                <asp:TextBox ID="txtFilter" runat="server" CssClass="form-control form-control-sm mt-1" placeholder="Search"></asp:TextBox>
+                                <asp:ImageButton ID="btnApplyFilter" runat="server" AlternateText="Apply Filter" OnClick="btnApplyFilter_Click"
+                                    ToolTip="Apply Filter" ImageUrl="~/Images/icon-filter.png" Style="display: none;" />
+
+                                <asp:ListBox ID="lstType" runat="server" CssClass="form-control form-control-sm border-top-0" AutoPostBack="True" OnSelectedIndexChanged="lstType_SelectedIndexChanged" Style="height: 323px;"></asp:ListBox>
+
+                                <asp:HiddenField ID="hidActiveFilter" runat="server" />
+                                <asp:HiddenField ID="hdnProgramTypeId" runat="server" />
+                            </asp:Panel>
+
+                        </div>
+                        <div class="col-9 col-md-9 text-left">
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Program Type Details</h3>
+                                    <div class="card-tools">
+                                        <asp:LinkButton ID="btnAddType" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Offer Type" OnClick="btnAddType_Click">
+                                            <i class="fa fa-plus"></i>     
+                                        </asp:LinkButton>
+                                    </div>
+                                </div>
+
+                                <asp:Panel ID="pnlInnerTypeDetail" runat="server" CssClass="card-body">
+                                    <div class="row form-group">
+                                        <div class="col-4 col-md-4">
+                                            <asp:Label ID="lblName" runat="server" Text="Name:"></asp:Label>
+                                            <asp:TextBox ID="txtName" runat="server" CssClass="form-control form-control-sm" Enabled="false"></asp:TextBox>
+
+                                        </div>
+                                        <div class="col-2 col-md-2">
+                                            <div class="form-check mt-3">
+                                                <asp:CheckBox ID="chkActive" runat="server" Text="Active" Enabled="false" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="subtypediv" class="row">
+                                        <div class="col-6 col-md-6 text-left">
+                                            <asp:Label ID="lblsubtype" runat="server" Text="Subtypes" Style="width: 100px; font-weight: bold"></asp:Label>
+                                        </div>
+                                        <div class="col-6 col-md-6 text-right">
+                                            <asp:Button ID="btnAddSubtype" runat="server" Text="Add Subtype" OnClick="btnAddSubtype_Click"
+                                                CssClass="btn btn-sm btn-info" />
+                                        </div>
+                                    </div>
+                                    <asp:Panel ID="grid" runat="server" CssClass="row form-group mt-1">
+                                        <div class="col col-md">
+                                            <ig:WebDataGrid ID="wdgProgramSubTypes" runat="server" Width="100%" Height="220px" InitialDataBindDepth="-1" EnableDataViewState="True" AutoGenerateBands="False" AutoGenerateColumns="False" Border="0" CellPadding="0" DataKeyFields="ProgramSubTypeId,ProgramTypeId" key="ProgramSubTypeId" StyleSetName="Default" CssClass="GoRight">
+                                                <Columns>
+                                                    <ig:BoundDataField DataFieldName="ProgramSubTypeId" Key="ProgramSubTypeId" Hidden="true">
+                                                        <Header Text=""></Header>
+                                                    </ig:BoundDataField>
+                                                    <ig:BoundDataField DataFieldName="ProgramSubTypeName" Key="ProgramSubTypeName">
+                                                        <Header Text="Subtype Name"></Header>
+                                                    </ig:BoundDataField>
+                                                    <ig:TemplateDataField Width="60" Key="ProgramTypeId">
+                                                        <ItemTemplate>
+                                                            <asp:ImageButton ID="btnDeleteSubType" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png" OnClick="btnDeleteSubType_OnClick" CssClass="hand" />
+                                                        </ItemTemplate>
+                                                    </ig:TemplateDataField>
+                                                </Columns>
+                                                <Behaviors>
+                                                    <ig:Filtering EnableInheritance="True">
+                                                        <ColumnFilters>
+                                                        </ColumnFilters>
+                                                    </ig:Filtering>
+                                                    <ig:Selection CellClickAction="Row" Enabled="True" RowSelectType="Single">
+                                                    </ig:Selection>
+                                                    <ig:ColumnResizing Enabled="true">
+                                                        <ColumnSettings>
+                                                            <ig:ColumnResizeSetting EnableResize="true" />
+                                                        </ColumnSettings>
+                                                    </ig:ColumnResizing>
+                                                </Behaviors>
+                                            </ig:WebDataGrid>
+                                        </div>
+                                    </asp:Panel>
+                                    <div class="row">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="lblErrorMsg" runat="server" CssClass="error"></asp:Label>
+                                        </div>
+                                    </div>
+                                </asp:Panel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <asp:Panel ID="pnlCommand" runat="server" CssClass="card-footer text-right">
+                    <asp:Button ID="btnCancel" runat="server" Text="Cancel" OnClick="btnCancel_Click"
+                        CssClass="btn btn-sm btn-secondary" />
+                    <asp:Button ID="btnSave" runat="server" Visible="true" Text="Save" OnClick="btnSave_Click"
+                        CssClass="btn btn-sm btn-info" />
+                </asp:Panel>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="subTypeModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title" id="modelTitle">ADD SUBTYPE</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <asp:Panel ID="pnlPopupAddSubtype" runat="server">
+                        <div class="row form-group">
+                            <div class="col col-md">
+                                <asp:Label ID="lblProgramSubtype" runat="server" Text="Subtype:"></asp:Label>
+                                <asp:TextBox ID="txtSubtype" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-md text-center">
+                                <asp:Label runat="server" ID="lblSubTypeErrorMsg" CssClass="error"></asp:Label>
+                            </div>
+                        </div>
+                    </asp:Panel>
+                </div>
+                <div class="modal-footer text-right">
+                    <asp:Button ID="btnPopCancel" runat="server" Visible="true" Text="Cancel" OnClick="btnPopCancel_Click"
+                        CssClass="btn btn-sm btn-secondary" />
+                    <asp:Button ID="btnPopSave" runat="server" Text="Save" OnClick="btnPopSave_Click"
+                        CssClass="btn btn-sm btn-info" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <asp:HiddenField ID="msg1" runat="server" />
+    <asp:HiddenField ID="title1" runat="server" />
+
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.ig-dialog .ig_Header').addClass('bg-color');
+            var msg = $('#ctl00_ContentPlaceHolder1_msg1').val();
+            if (msg != '') {
+                parent.showModelPopup('Alert', '', 'warn', msg, '', '');
+            }
+        });
+
+        function showSubTypeModelPopup() {
+            $("#subTypeModal").modal({ backdrop: 'static', keyboard: false });
+
+        }
+
+        function hideSubTypeModelPopup() {
+            $("#subTypeModal").modal('hide');
+        }
+
+    </script>
+</asp:Content>

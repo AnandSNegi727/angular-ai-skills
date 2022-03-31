@@ -1,0 +1,162 @@
+﻿using HA.Common.Authentication.Factory;
+using HA.HALo.Common.Business.System.Common;
+using HA.HALo.Common.Shared;
+using HA.HALo.Common.Shared.Helpers;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System;
+using System.Configuration;
+using System.Data;
+using System.Data.Common;
+using System.Text;
+
+namespace HALo.BulkUpdateUtility.DAL
+{
+    public class AuthenticationDAL
+    {
+        #region Private Constants
+        private const string DB_CONNECTION_NAME = "HALoCoreDB";
+        private const string COMMA = ",";
+        private const string BULK_UPDATE = "BULKUPDATE";
+        private const string ROW_FILTER = "DefaultFlag = 1";
+        #endregion
+
+        /// <summary>
+        /// Authorizes the user.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="password">The password.</param>
+        /// <param name="domain">The domain.</param>
+        /// <returns></returns>
+        public static bool AuthorizeUser(string userId, string password, string domain)
+        {
+            bool authorized = false;
+
+            try
+            {
+                string connString = ConfigurationManager.ConnectionStrings[DB_CONNECTION_NAME].ConnectionString;
+
+                ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connString);
+                PermissionListFactory permissionsFactory = new PermissionListFactory(connString);
+
+                var adsHelper = adsHelperFactory.Create(domain);
+
+                var groups = adsHelper.GetADUserGroup(userId, password);
+
+                if (groups.Count > 0)
+                {
+                    var permissions = permissionsFactory.GetPermissions(groups, App.IsRestrictTransaction);
+
+                    if (permissions != null)
+                    {
+                        //Does the user have mass upload permission.
+                        authorized = permissions.Contains(BULK_UPDATE);
+                    }
+                }
+            }
+            catch
+            {
+                authorized = false;
+            }
+
+            return authorized;
+        }
+
+        /// <summary>
+        /// Authorizes the user.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="password">The password.</param>
+        /// <param name="domain">The domain.</param>
+        /// <param name="groupList">The group list.</param>
+        /// <returns></returns>
+        public static bool AuthorizeUser(string userId, string password, string domain, out string groupList, out long defaultPropertyId, out bool isRestrictedTransaction)
+        {
+            bool authorized = false;
+            StringBuilder adsgroup = new StringBuilder();
+            groupList = string.Empty;
+            defaultPropertyId = 0;
+            isRestrictedTransaction = false;
+
+            try
+            {
+                string connString = ConfigurationManager.ConnectionStrings[DB_CONNECTION_NAME].ConnectionString;
+
+                ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connString);
+                PermissionListFactory permissionsFactory = new PermissionListFactory(connString);
+
+                // Get adGroup detail.
+                var adsHelper = adsHelperFactory.Create(domain);
+
+                var groups = adsHelper.GetADUserGroup(userId, password);
+
+                if (groups.Count > 0)
+                {
+                    for (int i = 0; i < groups.Count; i++)
+                    {
+                        adsgroup.Append(groups[i].GroupName);
+                        adsgroup.Append(COMMA);
+                    }
+
+                    groupList = adsgroup.ToString();
+
+                    // Get Default Property detail.
+                    defaultPropertyId = AuthenticationDAL.GetDefaultPropertytID(groupList, out isRestrictedTransaction);
+                    
+                    // Get Permissions.
+                    var permissions = permissionsFactory.GetPermissions(groups, isRestrictedTransaction);
+
+                    if (permissions != null)
+                    {
+                        authorized = permissions.Contains(BULK_UPDATE);
+                        App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
+                        App.IsPrivateAwardUpload = permissions.Contains(GlobalConstants.PRIVATEAWARDUPLOAD);
+                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.VIEWASSIGNPRIVATEAWARD);
+                    }
+                }
+            }
+            catch
+            {
+                authorized = false;
+            }
+
+            
+            return authorized;
+        }
+
+        /// <summary>
+        /// Gets the default propertyt identifier.
+        /// </summary>
+        /// <param name="userGroupList">The user group list.</param>
+        /// <param name="isRestrictedTransaction">if set to <c>true</c> [is restricted transaction].</param>
+        /// <returns></returns>
+        public static long GetDefaultPropertytID(string userGroupList,out bool isRestrictedTransaction)
+        {
+            DataSet dsProperty = AuthenticationDAL.ADGroupUserPropertyAccess(userGroupList);
+            DataView dv = dsProperty.Tables[0].DefaultView;
+            dv.RowFilter = ROW_FILTER;
+            long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
+            NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(DB_CONNECTION_NAME);
+            string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
+            return networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictedTransaction, ipAddress);
+        }
+
+        /// <summary>
+        /// Ads the group user property access.
+        /// </summary>
+        /// <param name="groupList">The group list.</param>
+        /// <returns></returns>
+        public static DataSet ADGroupUserPropertyAccess(string groupList)
+        {
+            DataSet dsProperrty = new DataSet();
+
+            Database db = DatabaseFactory.CreateDatabase(DB_CONNECTION_NAME);
+            using (DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS"))
+            { 
+                db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, groupList);
+                dsProperrty = db.ExecuteDataSet(dbCommand);
+            }
+
+            return dsProperrty;
+        }
+    }
+}

@@ -1,0 +1,62 @@
+﻿<Window x:Class="QuickMerge.HistorySideBar"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HistorySideBar" Height="240" Width="300"  
+        AllowsTransparency="True" Name="HistorySidebarWindow" Background="Transparent"
+        WindowStyle="None" ResizeMode="NoResize" >
+    <Border BorderThickness="1" BorderBrush="#dcdcdc">
+    <Grid>
+        <Grid.Effect>
+            <DropShadowEffect BlurRadius="12" Color="#dcdcdc" Direction="290" Opacity="0.8"/>
+        </Grid.Effect>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Column="0" Grid.Row="0" Background="{StaticResource FooterBackground}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="History Sidebar" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="15,0,0,0"></TextBlock>
+            <Button Grid.Row="0" Grid.Column="1" Margin="0,0,10,0"  VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource ButtonStyle}" Content="Close" Height="20" Width="50" Click="ButtonBase_OnClick">
+            </Button>
+        </Grid>
+
+        <ListBox Name="LbMergeHistory" Grid.Row="1" IsHitTestVisible="True" Width="300"
+                             BorderBrush="Transparent" BorderThickness="0" Background="{StaticResource SideBarBackground}"
+                 x:FieldModifier="private">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource FooterBackground}">
+                        <Grid Margin="15,2,0,2">
+                            <Grid.RowDefinitions>
+                                    <RowDefinition Height="10"></RowDefinition>
+                                    <RowDefinition Height="30"></RowDefinition>
+                                <RowDefinition Height="20"></RowDefinition>
+                                <RowDefinition Height="20"></RowDefinition>
+                                <RowDefinition Height="10"></RowDefinition>
+                                </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="260"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Row="1" Text="{Binding JobLabel}" FontSize="16" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="2" Text="{Binding FormattedTransactionDate}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource SideBarTransactionDate}"/>
+                            <TextBlock Grid.Row="3" Text="{Binding MergeInformation}" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource SideBarMessage}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Column="0" Grid.Row="2" Background="{StaticResource FooterBackground}">
+            <Button VerticalAlignment="Center" HorizontalAlignment="Left" Style="{StaticResource ButtonStyle}" 
+                    Margin="15,0,0,0"
+                    Content="Select" Height="20" Width="60">
+            </Button>
+        </Grid>
+    </Grid>
+    </Border>
+</Window>

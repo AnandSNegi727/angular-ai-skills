@@ -1,0 +1,2132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="OpenGatewayMessage" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" />
+      <xs:element name="OpenSession">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="clientId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="authorizationKey" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OpenSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="OpenSessionResult" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="error" type="xs:boolean" />
+            <xs:element minOccurs="0" name="errorMessage" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CloseSession">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CloseSessionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="CloseSessionResult" type="xs:boolean" />
+            <xs:element minOccurs="0" name="error" type="xs:boolean" />
+            <xs:element minOccurs="0" name="errorMessage" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ServiceCheck">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ServiceCheckResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="ServiceCheckResult" type="xs:boolean" />
+            <xs:element minOccurs="0" name="errorMessage" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q1:GetPlayerInfoRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetPlayerInfoResult" nillable="true" type="q2:GetPlayerInfoResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerInfoExt">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q3:GetPlayerInfoExtRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerInfoExtResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetPlayerInfoExtResult" nillable="true" type="q4:GetPlayerInfoExtResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerBalance">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q5:PlayerBalanceRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerBalanceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetPlayerBalanceResult" nillable="true" type="q6:PlayerBalanceResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerTrips">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q7:GetPlayerTripsRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerTripsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetPlayerTripsResult" nillable="true" type="q8:PlayerTripHistoryList" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryPlayerInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q9:QueryPlayerInfoRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryPlayerInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="QueryPlayerInfoResult" nillable="true" type="q10:QueryPlayerInfoResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUniverseConfig">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q11:GetUniversalConfigRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUniverseConfigResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetUniverseConfigResult" nillable="true" type="q12:GetUniversalConfigResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PushForeignPlayer">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q13:PushForeignPlayerRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PushForeignPlayerResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PushForeignPlayerResult" nillable="true" type="q14:PushForeignPlayerResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostS2SMessageInteractive">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="S2SBody" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostS2SMessageInteractiveResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="PostS2SMessageInteractiveResult" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="error" type="xs:boolean" />
+            <xs:element minOccurs="0" name="errorMessage" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostS2SMessageBatch">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="S2SBody" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostS2SMessageBatchResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="PostS2SMessageBatchResult" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="error" type="xs:boolean" />
+            <xs:element minOccurs="0" name="errorMessage" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePlayerPin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q15:UpdatePlayerPinRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePlayerPinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="UpdatePlayerPinResult" nillable="true" type="q16:UpdatePlayerPinResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompIssuance">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q17:PlayerCompIssuanceRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompIssuanceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PlayerCompIssuanceResult" nillable="true" type="q18:PlayerCompIssuanceResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompSettlement">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q19:PlayerCompSettlementRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompSettlementResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PlayerCompSettlementResult" nillable="true" type="q20:PlayerCompSettlementResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompVoid">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q21:PlayerCompVoidRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerCompVoidResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PlayerCompVoidResult" nillable="true" type="q22:PlayerCompVoidResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RatingInfoSlots">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q23:RatingInfoSlotsRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RatingInfoSlotsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="RatingInfoSlotsResult" nillable="true" type="q24:RatingInfoSlotsResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RatingInfoTables">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q25:RatingInfoTablesRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RatingInfoTablesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="RatingInfoTablesResult" nillable="true" type="q26:RatingInfoTablesResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePlayerInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q27:UpdatePlayerInfoRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePlayerInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="UpdatePlayerInfoResult" nillable="true" type="q28:UpdatePlayerInfoResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerBalanceTransfer">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q29:PlayerBalanceTransferRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerBalanceTransferResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PlayerBalanceTransferResult" nillable="true" type="q30:PlayerBalanceTransferResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerBalanceUpdate">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q31:PlayerBalanceUpdateRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PlayerBalanceUpdateResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="PlayerBalanceUpdateResult" nillable="true" type="q32:PlayerBalanceUpdateResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BalanceRequestByProperty">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q33:BalanceRequestByPropertyRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BalanceRequestByPropertyResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="BalanceRequestByPropertyResult" nillable="true" type="q34:BalanceRequestByPropertyResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="KeepAlive">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q35:KeepAliveRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="KeepAliveResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="KeepAliveResult" nillable="true" type="q36:KeepAliveResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetMFBalances">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q37:GetMFBalancesRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetMFBalancesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetMFBalancesResult" nillable="true" type="q38:GetMFBalancesResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidatePin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q39:ValidatePINRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidatePinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="ValidatePinResult" nillable="true" type="q40:ValidatePINResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GamingActivity">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q41:GamingActivityRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GamingActivityResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GamingActivityResult" nillable="true" type="q42:GamingActivityResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerHostList">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="sessionID" nillable="true" type="xs:string" />
+            <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="request" nillable="true" type="q43:HostLookupRequest" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlayerHostListResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" minOccurs="0" name="GetPlayerHostListResult" nillable="true" type="q44:HostLookupResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="anyType" nillable="true" type="xs:anyType" />
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI" />
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary" />
+      <xs:element name="boolean" nillable="true" type="xs:boolean" />
+      <xs:element name="byte" nillable="true" type="xs:byte" />
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="decimal" nillable="true" type="xs:decimal" />
+      <xs:element name="double" nillable="true" type="xs:double" />
+      <xs:element name="float" nillable="true" type="xs:float" />
+      <xs:element name="int" nillable="true" type="xs:int" />
+      <xs:element name="long" nillable="true" type="xs:long" />
+      <xs:element name="QName" nillable="true" type="xs:QName" />
+      <xs:element name="short" nillable="true" type="xs:short" />
+      <xs:element name="string" nillable="true" type="xs:string" />
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte" />
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt" />
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong" />
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort" />
+      <xs:element name="char" nillable="true" type="tns:char" />
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int" />
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration" />
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?" />
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S" />
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid" />
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName" />
+      <xs:attribute name="Id" type="xs:ID" />
+      <xs:attribute name="Ref" type="xs:IDREF" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HA.HALo.Open.Business.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:complexType name="GetPlayerInfoRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="includeAddresses" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeAddressesSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeClubs" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeClubsSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeEmails" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeEmailsSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeIdents" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeIdentsSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includePhones" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includePhonesSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeProfile" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeProfileSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeStops" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeStopsSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetPlayerInfoRequest" nillable="true" type="tns:GetPlayerInfoRequest" />
+      <xs:complexType name="RequestBase">
+        <xs:sequence />
+      </xs:complexType>
+      <xs:element name="RequestBase" nillable="true" type="tns:RequestBase" />
+      <xs:complexType name="GetPlayerInfoResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerAddressList" nillable="true" type="tns:ArrayOfPlayerAddress" />
+              <xs:element minOccurs="0" name="playerCaliber" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerClub" nillable="true" type="tns:PlayerClub" />
+              <xs:element minOccurs="0" name="playerEmailList" nillable="true" type="tns:ArrayOfPlayerEmail" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerIdentList" nillable="true" type="tns:ArrayOfPlayerIdent" />
+              <xs:element minOccurs="0" name="playerPhoneList" nillable="true" type="tns:ArrayOfPlayerPhone" />
+              <xs:element minOccurs="0" name="playerProfile" nillable="true" type="tns:PlayerProfile" />
+              <xs:element minOccurs="0" name="playerProperty" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerStopList" nillable="true" type="tns:ArrayOfPlayerStop" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetPlayerInfoResponse" nillable="true" type="tns:GetPlayerInfoResponse" />
+      <xs:complexType name="ResponseBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="errorCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="errorText" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ResponseBase" nillable="true" type="tns:ResponseBase" />
+      <xs:complexType name="ArrayOfPlayerAddress">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerAddress" nillable="true" type="tns:PlayerAddress" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerAddress" nillable="true" type="tns:ArrayOfPlayerAddress" />
+      <xs:complexType name="PlayerAddress">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="addressCity" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="addressId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="addressLine1" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="addressLine2" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="addressLine3" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="addressType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="countryCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="excludeAddress" type="xs:boolean" />
+          <xs:element minOccurs="0" name="excludeAddressSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="mailtoAddress" type="xs:boolean" />
+          <xs:element minOccurs="0" name="mailtoAddressSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="postCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="primaryAddress" type="xs:boolean" />
+          <xs:element minOccurs="0" name="primaryAddressSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="returnedMail" type="xs:boolean" />
+          <xs:element minOccurs="0" name="returnedMailSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stateProvCode" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerAddress" nillable="true" type="tns:PlayerAddress" />
+      <xs:complexType name="PlayerClub">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="accountBalance" type="xs:decimal" />
+          <xs:element minOccurs="0" name="accountBalanceSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="cardSuffix" type="xs:int" />
+          <xs:element minOccurs="0" name="cardSuffixSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="clubId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="clubName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="clubNotify" type="xs:boolean" />
+          <xs:element minOccurs="0" name="clubNotifySpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerClubActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerClubActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerClubEffDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="playerClubEffDateSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerClubExpDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="playerClubExpDateSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerPointToNextTier" type="xs:int" />
+          <xs:element minOccurs="0" name="playerPointToNextTierSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerClub" nillable="true" type="tns:PlayerClub" />
+      <xs:complexType name="ArrayOfPlayerEmail">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerEmail" nillable="true" type="tns:PlayerEmail" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerEmail" nillable="true" type="tns:ArrayOfPlayerEmail" />
+      <xs:complexType name="PlayerEmail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="emailAddress" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="emailId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="excludeEmail" type="xs:boolean" />
+          <xs:element minOccurs="0" name="excludeEmailSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerEmail" nillable="true" type="tns:PlayerEmail" />
+      <xs:complexType name="ArrayOfPlayerIdent">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerIdent" nillable="true" type="tns:PlayerIdent" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerIdent" nillable="true" type="tns:ArrayOfPlayerIdent" />
+      <xs:complexType name="PlayerIdent">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="countryCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="identActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="identActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="identExpiry" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="identExpirySpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="identId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="identNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="identType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="identVerified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="identVerifiedSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stateProvCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="verifiedDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="verifiedDateTimeSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerIdent" nillable="true" type="tns:PlayerIdent" />
+      <xs:complexType name="ArrayOfPlayerPhone">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerPhone" nillable="true" type="tns:PlayerPhone" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerPhone" nillable="true" type="tns:ArrayOfPlayerPhone" />
+      <xs:complexType name="PlayerPhone">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="calltoPhone" type="xs:boolean" />
+          <xs:element minOccurs="0" name="calltoPhoneSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="excludePhone" type="xs:boolean" />
+          <xs:element minOccurs="0" name="excludePhoneSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="phoneAreaCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="phoneCountry" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="phoneId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="phoneNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="phoneType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="primaryPhone" type="xs:boolean" />
+          <xs:element minOccurs="0" name="primaryPhoneSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerPhone" nillable="true" type="tns:PlayerPhone" />
+      <xs:complexType name="PlayerProfile">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="birthDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ctrComplete" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ctrCompleteSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="eyeColor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="firstName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="fullName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="genderType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="hairColor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="lastName1" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="middleName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="pinActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="pinActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="pinNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="playerActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerHeight" type="xs:long" />
+          <xs:element minOccurs="0" name="playerHeightSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerProperty" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="playerVIP" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerVIPSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerWeight" type="xs:long" />
+          <xs:element minOccurs="0" name="playerWeightSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="preferredName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="registeredDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="registeredDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="registeredProperty" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="suffix" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="title" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerProfile" nillable="true" type="tns:PlayerProfile" />
+      <xs:complexType name="ArrayOfPlayerStop">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerStop" nillable="true" type="tns:PlayerStop" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerStop" nillable="true" type="tns:ArrayOfPlayerStop" />
+      <xs:complexType name="PlayerStop">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="stopActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stopActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stopEffectiveDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="stopEffectiveDateSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stopLocal" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stopLocalSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="stopType" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerStop" nillable="true" type="tns:PlayerStop" />
+      <xs:complexType name="GetPlayerInfoExtRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetPlayerInfoExtRequest" nillable="true" type="tns:GetPlayerInfoExtRequest" />
+      <xs:complexType name="GetPlayerInfoExtResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:GetPlayerInfoResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerPropPlayList" nillable="true" type="tns:ArrayOfPlayerPropPlay" />
+              <xs:element minOccurs="0" name="playerTierHistoryList" nillable="true" type="tns:ArrayOfPlayerTierHistory" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetPlayerInfoExtResponse" nillable="true" type="tns:GetPlayerInfoExtResponse" />
+      <xs:complexType name="ArrayOfPlayerPropPlay">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerPropPlay" nillable="true" type="tns:PlayerPropPlay" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerPropPlay" nillable="true" type="tns:ArrayOfPlayerPropPlay" />
+      <xs:complexType name="PlayerPropPlay">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="propDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="propDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="propId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerPropPlay" nillable="true" type="tns:PlayerPropPlay" />
+      <xs:complexType name="ArrayOfPlayerTierHistory">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerTierHistory" nillable="true" type="tns:PlayerTierHistory" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerTierHistory" nillable="true" type="tns:ArrayOfPlayerTierHistory" />
+      <xs:complexType name="PlayerTierHistory">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="tierDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="tierDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tierGift" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="tierGiftExpDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="tierGiftExpDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tierGiftPoints" type="xs:int" />
+          <xs:element minOccurs="0" name="tierGiftPointsSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tierLevelFrom" type="xs:int" />
+          <xs:element minOccurs="0" name="tierLevelFromSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tierLevelTo" type="xs:int" />
+          <xs:element minOccurs="0" name="tierLevelToSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerTierHistory" nillable="true" type="tns:PlayerTierHistory" />
+      <xs:complexType name="PlayerBalanceRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="includeAll" type="xs:boolean" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="requestSource" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceRequest" nillable="true" type="tns:PlayerBalanceRequest" />
+      <xs:complexType name="PlayerBalanceResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerBalanceList" nillable="true" type="tns:ArrayOfPlayerBalance" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceResponse" nillable="true" type="tns:PlayerBalanceResponse" />
+      <xs:complexType name="ArrayOfPlayerBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerBalance" nillable="true" type="tns:PlayerBalance" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerBalance" nillable="true" type="tns:ArrayOfPlayerBalance" />
+      <xs:complexType name="PlayerBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="accountAvailability" type="xs:long" />
+          <xs:element minOccurs="0" name="accountBalance" type="xs:long" />
+          <xs:element minOccurs="0" name="accountFrozen" type="xs:boolean" />
+          <xs:element minOccurs="0" name="accountId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerBalance" nillable="true" type="tns:PlayerBalance" />
+      <xs:complexType name="GetPlayerTripsRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetPlayerTripsRequest" nillable="true" type="tns:GetPlayerTripsRequest" />
+      <xs:complexType name="PlayerTripHistoryList">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerTripHistoryList" nillable="true" type="tns:ArrayOfPlayerTripHistory" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerTripHistoryList" nillable="true" type="tns:PlayerTripHistoryList" />
+      <xs:complexType name="ArrayOfPlayerTripHistory">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerTripHistory" nillable="true" type="tns:PlayerTripHistory" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerTripHistory" nillable="true" type="tns:ArrayOfPlayerTripHistory" />
+      <xs:complexType name="PlayerTripHistory">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="tripActualWin" type="xs:long" />
+          <xs:element minOccurs="0" name="tripAvgBet" type="xs:long" />
+          <xs:element minOccurs="0" name="tripBuyInCash" type="xs:long" />
+          <xs:element minOccurs="0" name="tripBuyInCredit" type="xs:long" />
+          <xs:element minOccurs="0" name="tripBuyInTotal" type="xs:long" />
+          <xs:element minOccurs="0" name="tripCoinIn" type="xs:long" />
+          <xs:element minOccurs="0" name="tripCoinOut" type="xs:long" />
+          <xs:element minOccurs="0" name="tripCompsEarned" type="xs:long" />
+          <xs:element minOccurs="0" name="tripCompsRedeemed" type="xs:long" />
+          <xs:element minOccurs="0" name="tripDaysPlayed" type="xs:int" />
+          <xs:element minOccurs="0" name="tripDownLoadCredits" type="xs:long" />
+          <xs:element minOccurs="0" name="tripEndDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="tripJackpots" type="xs:long" />
+          <xs:element minOccurs="0" name="tripPropId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="tripStartDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="tripTheoWin" type="xs:long" />
+          <xs:element minOccurs="0" name="tripTierPointsEarned" type="xs:long" />
+          <xs:element minOccurs="0" name="tripTierPointsManAdjust" type="xs:long" />
+          <xs:element minOccurs="0" name="tripTimePlayed" type="xs:int" />
+          <xs:element minOccurs="0" name="tripTripNumber" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerTripHistory" nillable="true" type="tns:PlayerTripHistory" />
+      <xs:complexType name="QueryPlayerInfoRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AddressCity" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="DateOfBirth" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="DomProp" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PostCode" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="StateProvCode" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Tier" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="includeActive" type="xs:boolean" />
+              <xs:element minOccurs="0" name="includeActiveSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="lastPlayerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="lastQueryId" type="xs:unsignedByte" />
+              <xs:element minOccurs="0" name="lastQueryIdSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="maxQueryResults" type="xs:unsignedByte" />
+              <xs:element minOccurs="0" name="maxQueryResultsSpecified" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="QueryPlayerInfoRequest" nillable="true" type="tns:QueryPlayerInfoRequest" />
+      <xs:complexType name="QueryPlayerInfoResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="currentResults" type="xs:int" />
+              <xs:element minOccurs="0" name="playerResultList" nillable="true" type="tns:ArrayOfPlayerResult" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="QueryPlayerInfoResponse" nillable="true" type="tns:QueryPlayerInfoResponse" />
+      <xs:complexType name="ArrayOfPlayerResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerResult" nillable="true" type="tns:PlayerResult" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerResult" nillable="true" type="tns:ArrayOfPlayerResult" />
+      <xs:complexType name="PlayerResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="addressCity" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="birthdate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="birthdateSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="clubId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="emailAddress" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="firstName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="fullName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="lastName1" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="playerActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="playerProperty" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="postCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="stateProvCode" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerResult" nillable="true" type="tns:PlayerResult" />
+      <xs:complexType name="GetUniversalConfigRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence />
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetUniversalConfigRequest" nillable="true" type="tns:GetUniversalConfigRequest" />
+      <xs:complexType name="GetUniversalConfigResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="universalConfigList" nillable="true" type="tns:ArrayOfGetUniversalConfigResponse.UniversalConfig" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetUniversalConfigResponse" nillable="true" type="tns:GetUniversalConfigResponse" />
+      <xs:complexType name="ArrayOfGetUniversalConfigResponse.UniversalConfig">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="GetUniversalConfigResponse.UniversalConfig" nillable="true" type="tns:GetUniversalConfigResponse.UniversalConfig" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfGetUniversalConfigResponse.UniversalConfig" nillable="true" type="tns:ArrayOfGetUniversalConfigResponse.UniversalConfig" />
+      <xs:complexType name="GetUniversalConfigResponse.UniversalConfig">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="UniversalConfigurationId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="configDetailItem" nillable="true" type="tns:ArrayOfGetUniversalConfigResponse.ConfigDetailItem" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="GetUniversalConfigResponse.UniversalConfig" nillable="true" type="tns:GetUniversalConfigResponse.UniversalConfig" />
+      <xs:complexType name="ArrayOfGetUniversalConfigResponse.ConfigDetailItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="GetUniversalConfigResponse.ConfigDetailItem" nillable="true" type="tns:GetUniversalConfigResponse.ConfigDetailItem" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfGetUniversalConfigResponse.ConfigDetailItem" nillable="true" type="tns:ArrayOfGetUniversalConfigResponse.ConfigDetailItem" />
+      <xs:complexType name="GetUniversalConfigResponse.ConfigDetailItem">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ConfigurationID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ConfigurationValue" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="GetUniversalConfigResponse.ConfigDetailItem" nillable="true" type="tns:GetUniversalConfigResponse.ConfigDetailItem" />
+      <xs:complexType name="PushForeignPlayerRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="enrollSource" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PushForeignPlayerRequest" nillable="true" type="tns:PushForeignPlayerRequest" />
+      <xs:complexType name="PushForeignPlayerResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PushForeignPlayerResponse" nillable="true" type="tns:PushForeignPlayerResponse" />
+      <xs:complexType name="UpdatePlayerPinRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="pinActive" type="xs:boolean" />
+              <xs:element minOccurs="0" name="pinNumber" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UpdatePlayerPinRequest" nillable="true" type="tns:UpdatePlayerPinRequest" />
+      <xs:complexType name="UpdatePlayerPinResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerPinAction" nillable="true" type="tns:PlayerPinAction" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UpdatePlayerPinResponse" nillable="true" type="tns:UpdatePlayerPinResponse" />
+      <xs:complexType name="PlayerPinAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerPinAction" nillable="true" type="tns:PlayerPinAction" />
+      <xs:complexType name="PlayerCompIssuanceRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="accountBalance" type="xs:long" />
+              <xs:element minOccurs="0" name="accountId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="actualDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="compAmount" type="xs:long" />
+              <xs:element minOccurs="0" name="compAutoRedeem" type="xs:boolean" />
+              <xs:element minOccurs="0" name="compDesc" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compExpDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="compGross" type="xs:long" />
+              <xs:element minOccurs="0" name="compLocId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compMemo" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compQuantity" type="xs:long" />
+              <xs:element minOccurs="0" name="compStatus" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="employeeId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="gamingDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="playerCompId" type="xs:long" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="requestSource" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompIssuanceRequest" nillable="true" type="tns:PlayerCompIssuanceRequest" />
+      <xs:complexType name="PlayerCompIssuanceResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerCompId" type="xs:long" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompIssuanceResponse" nillable="true" type="tns:PlayerCompIssuanceResponse" />
+      <xs:complexType name="PlayerCompSettlementRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="accountBalance" type="xs:long" />
+              <xs:element minOccurs="0" name="accountId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="actualDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="compAmount" type="xs:long" />
+              <xs:element minOccurs="0" name="compAutoRedeem" type="xs:boolean" />
+              <xs:element minOccurs="0" name="compDesc" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compExpDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="compGross" type="xs:long" />
+              <xs:element minOccurs="0" name="compLocId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compMemo" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="compQuantity" type="xs:int" />
+              <xs:element minOccurs="0" name="compStatus" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="employeeId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="gamingDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="playerCompId" type="xs:long" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="requestSource" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompSettlementRequest" nillable="true" type="tns:PlayerCompSettlementRequest" />
+      <xs:complexType name="PlayerCompSettlementResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerCompId" type="xs:long" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompSettlementResponse" nillable="true" type="tns:PlayerCompSettlementResponse" />
+      <xs:complexType name="PlayerCompVoidRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerCompId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompVoidRequest" nillable="true" type="tns:PlayerCompVoidRequest" />
+      <xs:complexType name="PlayerCompVoidResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerCompId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerCompVoidResponse" nillable="true" type="tns:PlayerCompVoidResponse" />
+      <xs:complexType name="RatingInfoSlotsRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="plyrSessType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ratingSourceId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ratingStatus" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ratingTransData" nillable="true" type="tns:RatingTransData" />
+              <xs:element minOccurs="0" name="ratingType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="slotAction" nillable="true" type="tns:SlotAction" />
+              <xs:element minOccurs="0" name="slotSession" nillable="true" type="tns:SlotSession" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="RatingInfoSlotsRequest" nillable="true" type="tns:RatingInfoSlotsRequest" />
+      <xs:complexType name="RatingTransData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="approvedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="postedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="transAction" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="transDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="transStation" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="RatingTransData" nillable="true" type="tns:RatingTransData" />
+      <xs:complexType name="SlotAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="creditsWagered" type="xs:long" />
+          <xs:element minOccurs="0" name="creditsWon" type="xs:long" />
+          <xs:element minOccurs="0" name="endDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="jackpotsWon" type="xs:long" />
+          <xs:element minOccurs="0" name="jackpotsWonSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ratingFinal" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratingFinalSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratingType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="slotActualWin" type="xs:long" />
+          <xs:element minOccurs="0" name="slotAveBet" type="xs:long" />
+          <xs:element minOccurs="0" name="slotTheoWin" type="xs:long" />
+          <xs:element minOccurs="0" name="timePlayed" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="SlotAction" nillable="true" type="tns:SlotAction" />
+      <xs:complexType name="SlotSession">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="areaId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="denomId" type="xs:unsignedByte" />
+          <xs:element minOccurs="0" name="gameDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="gameId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="machineId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="machineLoc" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="startDateTime" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="SlotSession" nillable="true" type="tns:SlotSession" />
+      <xs:complexType name="RatingInfoSlotsResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="RatingInfoSlotsResponse" nillable="true" type="tns:RatingInfoSlotsResponse" />
+      <xs:complexType name="RatingInfoTablesRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerSessionId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerSessionType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ratingSourceId" type="xs:long" />
+              <xs:element minOccurs="0" name="ratingStatus" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ratingTransData" nillable="true" type="tns:RatingTransData" />
+              <xs:element minOccurs="0" name="tableAction" nillable="true" type="tns:TableAction" />
+              <xs:element minOccurs="0" name="tableSession" nillable="true" type="tns:TableSession" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="RatingInfoTablesRequest" nillable="true" type="tns:RatingInfoTablesRequest" />
+      <xs:complexType name="TableAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="cashBuyIn" type="xs:long" />
+          <xs:element minOccurs="0" name="cashBuyInSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="chipIn" type="xs:long" />
+          <xs:element minOccurs="0" name="chipInSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="chipOut" type="xs:long" />
+          <xs:element minOccurs="0" name="chipOutSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="endDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="endDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="markerBuyIn" type="xs:long" />
+          <xs:element minOccurs="0" name="markerBuyInSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ratingFinal" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratingFinalSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ratingType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="tableActualWin" type="xs:long" />
+          <xs:element minOccurs="0" name="tableActualWinSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tableAveBet" type="xs:long" />
+          <xs:element minOccurs="0" name="tableAveBetSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tableTheoWin" type="xs:long" />
+          <xs:element minOccurs="0" name="tableTheoWinSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="totalBuyIn" type="xs:long" />
+          <xs:element minOccurs="0" name="totalBuyInSpecified" type="xs:boolean" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="TableAction" nillable="true" type="tns:TableAction" />
+      <xs:complexType name="TableSession">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="gameDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="gameId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="locationId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="shiftId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="startDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="startDateTimeSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tableSeat" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="TableSession" nillable="true" type="tns:TableSession" />
+      <xs:complexType name="RatingInfoTablesResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="RatingInfoTablesResponse" nillable="true" type="tns:RatingInfoTablesResponse" />
+      <xs:complexType name="UpdatePlayerInfoRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerAddressList" nillable="true" type="tns:ArrayOfPlayerAddress" />
+              <xs:element minOccurs="0" name="playerCaliber" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerEmailList" nillable="true" type="tns:ArrayOfPlayerEmail" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerIdentList" nillable="true" type="tns:ArrayOfPlayerIdent" />
+              <xs:element minOccurs="0" name="playerPhoneList" nillable="true" type="tns:ArrayOfPlayerPhone" />
+              <xs:element minOccurs="0" name="playerProfile" nillable="true" type="tns:PlayerProfile" />
+              <xs:element minOccurs="0" name="playerProperty" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="playerStopList" nillable="true" type="tns:ArrayOfPlayerStop" />
+              <xs:element minOccurs="0" name="playerTagList" nillable="true" type="tns:ArrayOfPlayerTag" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UpdatePlayerInfoRequest" nillable="true" type="tns:UpdatePlayerInfoRequest" />
+      <xs:complexType name="ArrayOfPlayerTag">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerTag" nillable="true" type="tns:PlayerTag" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPlayerTag" nillable="true" type="tns:ArrayOfPlayerTag" />
+      <xs:complexType name="PlayerTag">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="tagActive" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tagActiveSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="tagId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="tagName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PlayerTag" nillable="true" type="tns:PlayerTag" />
+      <xs:complexType name="UpdatePlayerInfoResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UpdatePlayerInfoResponse" nillable="true" type="tns:UpdatePlayerInfoResponse" />
+      <xs:complexType name="PlayerBalanceTransferRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AccountId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="CreditType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignOpt1" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignOpt2" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignProp" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignRate" type="xs:long" />
+              <xs:element minOccurs="0" name="ForeignWatAmount" type="xs:long" />
+              <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PostedBy" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="RequestSource" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="TransStation" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="TransactionId" nillable="true" type="xs:unsignedInt" />
+              <xs:element minOccurs="0" name="TransferAction" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="WatAmount" type="xs:long" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceTransferRequest" nillable="true" type="tns:PlayerBalanceTransferRequest" />
+      <xs:complexType name="PlayerBalanceTransferResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="authorizeTransfer" nillable="true" type="tns:AuthorizeTransfer" />
+              <xs:element minOccurs="0" name="clientId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="clientType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="commandId" type="xs:long" />
+              <xs:element minOccurs="0" name="commandIdSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="dateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="gameDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="gameDateSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="propertyId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="retryCount" type="xs:int" />
+              <xs:element minOccurs="0" name="retryCountSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionId" type="xs:long" />
+              <xs:element minOccurs="0" name="sessionIdSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionRetry" type="xs:int" />
+              <xs:element minOccurs="0" name="sessionRetrySpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="timeToLive" type="xs:int" />
+              <xs:element minOccurs="0" name="timeToLiveSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="transAction" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="transDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="transDateTimeSpecified" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceTransferResponse" nillable="true" type="tns:PlayerBalanceTransferResponse" />
+      <xs:complexType name="AuthorizeTransfer">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="accountId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="creditType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="transferAction" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="watAmount" type="xs:long" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="AuthorizeTransfer" nillable="true" type="tns:AuthorizeTransfer" />
+      <xs:complexType name="PlayerBalanceUpdateRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AccountId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="CreditType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignOpt1" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignOpt2" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignProp" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ForeignRate" type="xs:long" />
+              <xs:element minOccurs="0" name="ForeignWatAmount" type="xs:long" />
+              <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="RequestSource" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="TransferAction" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="WatAmount" type="xs:long" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceUpdateRequest" nillable="true" type="tns:PlayerBalanceUpdateRequest" />
+      <xs:complexType name="PlayerBalanceUpdateResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="authorizeTransfer" nillable="true" type="tns:AuthorizeTransfer" />
+              <xs:element minOccurs="0" name="clientId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="clientType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="commandId" type="xs:long" />
+              <xs:element minOccurs="0" name="commandIdSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="dateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="gameDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="gameDateSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="propertyId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="retryCount" type="xs:int" />
+              <xs:element minOccurs="0" name="retryCountSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionId" type="xs:long" />
+              <xs:element minOccurs="0" name="sessionIdSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionRetry" type="xs:int" />
+              <xs:element minOccurs="0" name="sessionRetrySpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="sessionType" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="timeToLive" type="xs:int" />
+              <xs:element minOccurs="0" name="timeToLiveSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="transAction" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="transDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="transDateTimeSpecified" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PlayerBalanceUpdateResponse" nillable="true" type="tns:PlayerBalanceUpdateResponse" />
+      <xs:complexType name="BalanceRequestByPropertyRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="IncludeAll" type="xs:boolean" />
+              <xs:element minOccurs="0" name="IncludeAllSpecified" type="xs:boolean" />
+              <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BalanceRequestByPropertyRequest" nillable="true" type="tns:BalanceRequestByPropertyRequest" />
+      <xs:complexType name="BalanceRequestByPropertyResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerBalanceList" nillable="true" type="tns:ArrayOfPropertyPlayerBalance" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BalanceRequestByPropertyResponse" nillable="true" type="tns:BalanceRequestByPropertyResponse" />
+      <xs:complexType name="ArrayOfPropertyPlayerBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PropertyPlayerBalance" nillable="true" type="tns:PropertyPlayerBalance" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPropertyPlayerBalance" nillable="true" type="tns:ArrayOfPropertyPlayerBalance" />
+      <xs:complexType name="PropertyPlayerBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="accountAvailability" type="xs:long" />
+          <xs:element minOccurs="0" name="accountAvailabilitySpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="accountBalance" type="xs:long" />
+          <xs:element minOccurs="0" name="accountBalanceSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="accountFrozen" type="xs:boolean" />
+          <xs:element minOccurs="0" name="accountFrozenSpecified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="accountId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="propertyId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PropertyPlayerBalance" nillable="true" type="tns:PropertyPlayerBalance" />
+      <xs:complexType name="KeepAliveRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="KeepAliveID" type="xs:long" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="KeepAliveRequest" nillable="true" type="tns:KeepAliveRequest" />
+      <xs:complexType name="KeepAliveResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="DatabaseConnected" type="xs:boolean" />
+              <xs:element minOccurs="0" name="Healthy" type="xs:boolean" />
+              <xs:element minOccurs="0" name="HostConnected" type="xs:boolean" />
+              <xs:element minOccurs="0" name="KeepAliveID" type="xs:long" />
+              <xs:element minOccurs="0" name="ProcessTimestamp" type="xs:dateTime" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="KeepAliveResponse" nillable="true" type="tns:KeepAliveResponse" />
+      <xs:complexType name="GetMFBalancesRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="includeAll" type="xs:boolean" />
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="requestSource" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetMFBalancesRequest" nillable="true" type="tns:GetMFBalancesRequest" />
+      <xs:complexType name="GetMFBalancesResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="StartDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="StopDateTime" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="ConversionRateDollars" type="xs:long" />
+              <xs:element minOccurs="0" name="ConversionRatePoints" type="xs:long" />
+              <xs:element minOccurs="0" name="MFBalanceList" nillable="true" type="tns:ArrayOfMFBalance" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GetMFBalancesResponse" nillable="true" type="tns:GetMFBalancesResponse" />
+      <xs:complexType name="ArrayOfMFBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="MFBalance" nillable="true" type="tns:MFBalance" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfMFBalance" nillable="true" type="tns:ArrayOfMFBalance" />
+      <xs:complexType name="MFBalance">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountAvailability" type="xs:long" />
+          <xs:element minOccurs="0" name="AccountBalance" type="xs:long" />
+          <xs:element minOccurs="0" name="AccountFrozen" type="xs:boolean" />
+          <xs:element minOccurs="0" name="AccountId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="MFBalance" nillable="true" type="tns:MFBalance" />
+      <xs:complexType name="ValidatePINRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="pinNumber" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ValidatePINRequest" nillable="true" type="tns:ValidatePINRequest" />
+      <xs:complexType name="ValidatePINResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="pinValidated" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ValidatePINResponse" nillable="true" type="tns:ValidatePINResponse" />
+      <xs:complexType name="GamingActivityRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="DataFormat" type="tns:GamingActivityDataFormat" />
+              <xs:element minOccurs="0" name="FromDate" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="PlayerID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PropertyID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ToDate" type="xs:dateTime" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GamingActivityRequest" nillable="true" type="tns:GamingActivityRequest" />
+      <xs:simpleType name="GamingActivityDataFormat">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ByRange" />
+          <xs:enumeration value="ByDay" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="GamingActivityDataFormat" nillable="true" type="tns:GamingActivityDataFormat" />
+      <xs:complexType name="GamingActivityResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="PlayerID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="PointsToNextLevel" type="xs:long" />
+              <xs:element minOccurs="0" name="GamingActivity" nillable="true" type="tns:ArrayOfGamingActivityData" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="GamingActivityResponse" nillable="true" type="tns:GamingActivityResponse" />
+      <xs:complexType name="ArrayOfGamingActivityData">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="GamingActivityData" nillable="true" type="tns:GamingActivityData" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfGamingActivityData" nillable="true" type="tns:ArrayOfGamingActivityData" />
+      <xs:complexType name="GamingActivityData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Date" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="PropertyID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SlotCoinIn" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotCoinOut" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotJackpots" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotActualWin" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotTheoWin" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotPointsEarned" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotCompEarned" type="xs:decimal" />
+          <xs:element minOccurs="0" name="SlotDays" type="xs:long" />
+          <xs:element minOccurs="0" name="SlotTimePlayed" type="xs:long" />
+          <xs:element minOccurs="0" name="PitIn" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitOut" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitJP" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitWin" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitTheoWin" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitCompEarn" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitPointsEarn" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitDays" type="xs:long" />
+          <xs:element minOccurs="0" name="PitAverageWager" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PitTimePlayed" type="xs:long" />
+          <xs:element minOccurs="0" name="TotalDays" type="xs:long" />
+          <xs:element minOccurs="0" name="TotalCompRedeemed" type="xs:decimal" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="GamingActivityData" nillable="true" type="tns:GamingActivityData" />
+      <xs:complexType name="HostLookupRequest">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:RequestBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CorpProp" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="IncludeActive" type="xs:boolean" />
+              <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="UniversalPlayerID" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="HostLookupRequest" nillable="true" type="tns:HostLookupRequest" />
+      <xs:complexType name="HostLookupResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ResponseBase">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="hostInfoList" nillable="true" type="tns:ArrayOfHostInfo" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="HostLookupResponse" nillable="true" type="tns:HostLookupResponse" />
+      <xs:complexType name="ArrayOfHostInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="HostInfo" nillable="true" type="tns:HostInfo" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfHostInfo" nillable="true" type="tns:ArrayOfHostInfo" />
+      <xs:complexType name="HostInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="BusinessPhone" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CellPhone" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="HostType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MiddleName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="HostInfo" nillable="true" type="tns:HostInfo" />
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="IOpenGatewayMessage_OpenSession_InputMessage">
+    <wsdl:part name="parameters" element="tns:OpenSession" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_OpenSession_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OpenSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_CloseSession_InputMessage">
+    <wsdl:part name="parameters" element="tns:CloseSession" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_CloseSession_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloseSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_ServiceCheck_InputMessage">
+    <wsdl:part name="parameters" element="tns:ServiceCheck" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_ServiceCheck_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ServiceCheckResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfo" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerInfoExt_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfoExt" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerInfoExt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfoExtResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerBalance" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerTrips_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerTrips" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerTrips_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerTripsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_QueryPlayerInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:QueryPlayerInfo" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_QueryPlayerInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:QueryPlayerInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetUniverseConfig_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUniverseConfig" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetUniverseConfig_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUniverseConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PushForeignPlayer_InputMessage">
+    <wsdl:part name="parameters" element="tns:PushForeignPlayer" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PushForeignPlayer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PushForeignPlayerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PostS2SMessageInteractive_InputMessage">
+    <wsdl:part name="parameters" element="tns:PostS2SMessageInteractive" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PostS2SMessageInteractive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PostS2SMessageInteractiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PostS2SMessageBatch_InputMessage">
+    <wsdl:part name="parameters" element="tns:PostS2SMessageBatch" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PostS2SMessageBatch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PostS2SMessageBatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_UpdatePlayerPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePlayerPin" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_UpdatePlayerPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePlayerPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompIssuance_InputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompIssuance" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompIssuance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompIssuanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompSettlement_InputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompSettlement" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompSettlement_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompSettlementResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompVoid_InputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompVoid" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerCompVoid_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerCompVoidResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_RatingInfoSlots_InputMessage">
+    <wsdl:part name="parameters" element="tns:RatingInfoSlots" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_RatingInfoSlots_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RatingInfoSlotsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_RatingInfoTables_InputMessage">
+    <wsdl:part name="parameters" element="tns:RatingInfoTables" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_RatingInfoTables_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RatingInfoTablesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_UpdatePlayerInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePlayerInfo" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_UpdatePlayerInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePlayerInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerBalanceTransfer_InputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerBalanceTransfer" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerBalanceTransfer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerBalanceTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerBalanceUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerBalanceUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_PlayerBalanceUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PlayerBalanceUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_BalanceRequestByProperty_InputMessage">
+    <wsdl:part name="parameters" element="tns:BalanceRequestByProperty" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_BalanceRequestByProperty_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BalanceRequestByPropertyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_KeepAlive_InputMessage">
+    <wsdl:part name="parameters" element="tns:KeepAlive" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_KeepAlive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:KeepAliveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetMFBalances_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMFBalances" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetMFBalances_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMFBalancesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_ValidatePin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidatePin" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_ValidatePin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidatePinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GamingActivity_InputMessage">
+    <wsdl:part name="parameters" element="tns:GamingActivity" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GamingActivity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GamingActivityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerHostList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerHostList" />
+  </wsdl:message>
+  <wsdl:message name="IOpenGatewayMessage_GetPlayerHostList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerHostListResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IOpenGatewayMessage">
+    <wsdl:operation name="OpenSession">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/OpenSession" message="tns:IOpenGatewayMessage_OpenSession_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/OpenSessionResponse" message="tns:IOpenGatewayMessage_OpenSession_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CloseSession">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/CloseSession" message="tns:IOpenGatewayMessage_CloseSession_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/CloseSessionResponse" message="tns:IOpenGatewayMessage_CloseSession_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ServiceCheck">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/ServiceCheck" message="tns:IOpenGatewayMessage_ServiceCheck_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/ServiceCheckResponse" message="tns:IOpenGatewayMessage_ServiceCheck_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfo" message="tns:IOpenGatewayMessage_GetPlayerInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoResponse" message="tns:IOpenGatewayMessage_GetPlayerInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfoExt">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoExt" message="tns:IOpenGatewayMessage_GetPlayerInfoExt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoExtResponse" message="tns:IOpenGatewayMessage_GetPlayerInfoExt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerBalance" message="tns:IOpenGatewayMessage_GetPlayerBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerBalanceResponse" message="tns:IOpenGatewayMessage_GetPlayerBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerTrips">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerTrips" message="tns:IOpenGatewayMessage_GetPlayerTrips_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerTripsResponse" message="tns:IOpenGatewayMessage_GetPlayerTrips_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPlayerInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/QueryPlayerInfo" message="tns:IOpenGatewayMessage_QueryPlayerInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/QueryPlayerInfoResponse" message="tns:IOpenGatewayMessage_QueryPlayerInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUniverseConfig">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetUniverseConfig" message="tns:IOpenGatewayMessage_GetUniverseConfig_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetUniverseConfigResponse" message="tns:IOpenGatewayMessage_GetUniverseConfig_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PushForeignPlayer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PushForeignPlayer" message="tns:IOpenGatewayMessage_PushForeignPlayer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PushForeignPlayerResponse" message="tns:IOpenGatewayMessage_PushForeignPlayer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PostS2SMessageInteractive">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageInteractive" message="tns:IOpenGatewayMessage_PostS2SMessageInteractive_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageInteractiveResponse" message="tns:IOpenGatewayMessage_PostS2SMessageInteractive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PostS2SMessageBatch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageBatch" message="tns:IOpenGatewayMessage_PostS2SMessageBatch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageBatchResponse" message="tns:IOpenGatewayMessage_PostS2SMessageBatch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlayerPin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerPin" message="tns:IOpenGatewayMessage_UpdatePlayerPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerPinResponse" message="tns:IOpenGatewayMessage_UpdatePlayerPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompIssuance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompIssuance" message="tns:IOpenGatewayMessage_PlayerCompIssuance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompIssuanceResponse" message="tns:IOpenGatewayMessage_PlayerCompIssuance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompSettlement">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompSettlement" message="tns:IOpenGatewayMessage_PlayerCompSettlement_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompSettlementResponse" message="tns:IOpenGatewayMessage_PlayerCompSettlement_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompVoid">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompVoid" message="tns:IOpenGatewayMessage_PlayerCompVoid_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerCompVoidResponse" message="tns:IOpenGatewayMessage_PlayerCompVoid_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RatingInfoSlots">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoSlots" message="tns:IOpenGatewayMessage_RatingInfoSlots_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoSlotsResponse" message="tns:IOpenGatewayMessage_RatingInfoSlots_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RatingInfoTables">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoTables" message="tns:IOpenGatewayMessage_RatingInfoTables_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/RatingInfoTablesResponse" message="tns:IOpenGatewayMessage_RatingInfoTables_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlayerInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerInfo" message="tns:IOpenGatewayMessage_UpdatePlayerInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerInfoResponse" message="tns:IOpenGatewayMessage_UpdatePlayerInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PlayerBalanceTransfer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceTransfer" message="tns:IOpenGatewayMessage_PlayerBalanceTransfer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceTransferResponse" message="tns:IOpenGatewayMessage_PlayerBalanceTransfer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PlayerBalanceUpdate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceUpdate" message="tns:IOpenGatewayMessage_PlayerBalanceUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceUpdateResponse" message="tns:IOpenGatewayMessage_PlayerBalanceUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BalanceRequestByProperty">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/BalanceRequestByProperty" message="tns:IOpenGatewayMessage_BalanceRequestByProperty_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/BalanceRequestByPropertyResponse" message="tns:IOpenGatewayMessage_BalanceRequestByProperty_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="KeepAlive">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/KeepAlive" message="tns:IOpenGatewayMessage_KeepAlive_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/KeepAliveResponse" message="tns:IOpenGatewayMessage_KeepAlive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMFBalances">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetMFBalances" message="tns:IOpenGatewayMessage_GetMFBalances_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetMFBalancesResponse" message="tns:IOpenGatewayMessage_GetMFBalances_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidatePin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/ValidatePin" message="tns:IOpenGatewayMessage_ValidatePin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/ValidatePinResponse" message="tns:IOpenGatewayMessage_ValidatePin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GamingActivity">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GamingActivity" message="tns:IOpenGatewayMessage_GamingActivity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GamingActivityResponse" message="tns:IOpenGatewayMessage_GamingActivity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerHostList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerHostList" message="tns:IOpenGatewayMessage_GetPlayerHostList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IOpenGatewayMessage/GetPlayerHostListResponse" message="tns:IOpenGatewayMessage_GetPlayerHostList_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IOpenGatewayMessage" type="tns:IOpenGatewayMessage">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="OpenSession">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/OpenSession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseSession">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/CloseSession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServiceCheck">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/ServiceCheck" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfo">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfoExt">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerInfoExt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerBalance">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerTrips">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerTrips" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPlayerInfo">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/QueryPlayerInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUniverseConfig">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetUniverseConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PushForeignPlayer">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PushForeignPlayer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostS2SMessageInteractive">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageInteractive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PostS2SMessageBatch">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PostS2SMessageBatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlayerPin">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompIssuance">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompIssuance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompSettlement">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompSettlement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlayerCompVoid">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PlayerCompVoid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RatingInfoSlots">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/RatingInfoSlots" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RatingInfoTables">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/RatingInfoTables" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlayerInfo">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/UpdatePlayerInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlayerBalanceTransfer">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PlayerBalanceUpdate">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/PlayerBalanceUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BalanceRequestByProperty">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/BalanceRequestByProperty" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KeepAlive">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/KeepAlive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMFBalances">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetMFBalances" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidatePin">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/ValidatePin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GamingActivity">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GamingActivity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerHostList">
+      <soap:operation soapAction="http://tempuri.org/IOpenGatewayMessage/GetPlayerHostList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="OpenGatewayMessage">
+    <wsdl:port name="BasicHttpBinding_IOpenGatewayMessage" binding="tns:BasicHttpBinding_IOpenGatewayMessage">
+      <soap:address location="http://localhost:5285/OpenGateway" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

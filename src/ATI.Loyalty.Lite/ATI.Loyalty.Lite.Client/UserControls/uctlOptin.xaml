@@ -1,0 +1,65 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlOptin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls"             
+             mc:Ignorable="d" 
+             Height="600" Width="800" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+
+            <Border Name="DialogPanel" Width="400" Height="320" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="1" Background="#FFD0D0D0" Grid.Column="1" Margin="25,62,25,12">
+
+                <StackPanel>
+                    <Grid  Width="400" Height="320" >
+                        <StackPanel>
+                            <Grid Background="{DynamicResource TitleBackGroundColor}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="290*" />
+                                    <ColumnDefinition Width="110*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Name="DialogTitleLabel" Margin="5,0,0,0" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"  >Opt In
+                                </TextBlock>
+                                <Button Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}">
+
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,30" Width="240">
+                            <ListBox Height="180" Width="240" ItemsSource="{Binding Optins}" ScrollViewer.VerticalScrollBarVisibility="Auto" BorderThickness="0" Background="{x:Null}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsEnabled}" Content="{Binding Path=Item.OptinType}" Width="220" Height="30" Padding="20,0,0,0" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="0,0,0,25">
+                            <Button Name="YesButton" Click="YesButton_Click" Foreground="Black" ToolTip="Yes" Style="{StaticResource OKButtonStyle}">
+                                OK
+                            </Button>
+                            <Button Name="CancelButton" Click="CancelButton_Click" Foreground="Black" ToolTip="Cancel" Margin="10,0,0,0" Style="{StaticResource CancelButtonStyle}">
+                                Cancel
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

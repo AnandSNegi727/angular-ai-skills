@@ -1,0 +1,293 @@
+﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlProfitability"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
+        xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
+        xmlns:cnvtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
+        xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
+        xmlns:igDP="http://infragistics.com/DataPresenter"
+        mc:Ignorable="d" Width="750" Background="Transparent" Height="1000" Margin="0, 20 ,0, 90">
+    <UserControl.DataContext>
+        <vm:ProfitabilityViewModel></vm:ProfitabilityViewModel>
+    </UserControl.DataContext>
+    <Grid>
+        <Grid.Resources>
+            <cnvtr:NegativeNumberSignToBoolConvertor x:Key="negativeToBoolConvertor"/>
+            <Style x:Key="AmountCellStyle" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=TruncatedFormattedAmount, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                        <Setter Property="TextBlock.Foreground" Value="Red"></Setter>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style TargetType="ContentControl" x:Key="ColumnHeaderStyle">
+                <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+            <Style x:Key="buttonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background" Value="{DynamicResource TitleBackGroundColor}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="Black"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="True">
+                        <Setter Property="Foreground" Value="White"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Resources>
+        <Border Height="auto" Width="auto"  VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30px"/>
+                    <RowDefinition Height="30*"/>
+                    <RowDefinition Height="20*"/>
+                    <RowDefinition Height="10*"/>
+                    <RowDefinition Height="40*"/>
+                    <RowDefinition Height="100px"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Background="{DynamicResource TitleBackGroundColor}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40px"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" HorizontalAlignment="Stretch" TextAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" >PROFITABILITY</TextBlock>
+                    <Button Grid.Column="1" HorizontalAlignment="Center"  Style="{StaticResource CloseButtonStyle}" Command="{Binding Path=CloseCommand}"/>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="30px"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Property" Grid.Row="1" Grid.Column="1"/>
+                    <ComboBox Grid.Row="1" Grid.Column="3" IsEditable="True" ItemsSource="{Binding Properties}" StaysOpenOnEdit="True" Text="{Binding UserText, Mode=TwoWay}" IsDropDownOpen="{Binding IsDropDownOpen, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate
+                                DataType="{x:Type vm:CheckedListVM}">
+                                <CheckBox
+                                    Content="{Binding ItemName}"
+                                    IsChecked="{Binding IsChecked}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Timeframe" Grid.Row="1" Grid.Column="5"/>
+                    <ComboBox Grid.Row="1" Grid.Column="7" ItemsSource="{Binding TimeFrame}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedItem="{Binding SelectedTimeFrame, Mode=TwoWay}"/>
+                    <Grid Grid.Row="3" Grid.ColumnSpan="9" Visibility="{Binding CutomDateInputVisibility}" Height="25px">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="175px"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="175px"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="1" Text="From Date" VerticalAlignment="Center"/>
+                        <DatePicker Grid.Column="3" HorizontalAlignment="Left"  SelectedDate="{Binding StartDateTime, Mode=TwoWay, StringFormat='dd-MM-yyyy'}" DisplayDateEnd="{Binding MaxDate, StringFormat='dd-MM-yyyy'}" MinWidth="175px"/>
+                        <TextBlock Grid.Column="5" Text="To Date" VerticalAlignment="Center"/>
+                        <DatePicker Grid.Column="7" HorizontalAlignment="Left" SelectedDate="{Binding EndDateTime, Mode=TwoWay, StringFormat='dd-MM-yyyy'}" DisplayDateEnd="{Binding MaxDate, StringFormat='dd-MM-yyyy'}" MinWidth="175px"/>
+                    </Grid>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="Revenue"/>
+                    <TextBox Grid.Row="5" Grid.Column="3" IsReadOnly="True" Text="{Binding Path=RevenueToolTip}">
+                        <TextBox.Style>
+                            <Style>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=Revenue, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                        <Setter Property="TextBox.Foreground" Value="Red"></Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+                    <TextBlock Grid.Row="5" Grid.Column="5" Text="Expense"/>
+                    <TextBox Grid.Row="5" Grid.Column="7" IsReadOnly="True" Text="{Binding ExpenseToolTip}">
+                        <TextBox.Style>
+                            <Style>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=Expense, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                        <Setter Property="TextBox.Foreground" Value="Red"></Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="Player Profitability"/>
+                    <TextBox Grid.Row="7" Grid.Column="3" IsReadOnly="True" Text="{Binding ProfitabilityToolTip}">
+                        <TextBox.Style>
+                            <Style>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=Profitability, Converter={StaticResource negativeToBoolConvertor}}" Value="True">
+                                        <Setter Property="TextBox.Foreground" Value="Red"></Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+                    <TextBlock Grid.Row="7" Grid.Column="5" Text="Linked Player"/>
+                    <CheckBox Grid.Row="7" Grid.Column="7" HorizontalAlignment="Left" IsChecked="{Binding IsLinkedPlayerDetail, Mode=TwoWay}" />
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="4*"/>
+                        <RowDefinition Height="20px"/>
+                        <RowDefinition Height="3*"/>
+                        <RowDefinition Height="7px"/>
+                        <RowDefinition Height="3*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="36*"/>
+                        <ColumnDefinition Width="26*"/>
+                        <ColumnDefinition Width="36*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Row="0" Grid.Column="1" Content="Get Result"  Command="{Binding Path=GetCommand}" HorizontalAlignment="Center" MinWidth="120px" Style="{StaticResource buttonStyle}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="Profitability Detail" FontWeight="Bold" FontStyle="Normal" TextDecorations="Underline" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding TripDetailText}" FontWeight="Bold" FontStyle="Normal" HorizontalAlignment="Center"/>
+                </Grid>
+                <Grid Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="3*"/>
+                        <RowDefinition Height="2*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*"/>
+                        <ColumnDefinition Width="35*"/>
+                        <ColumnDefinition Width="10*"/>
+                        <ColumnDefinition Width="35*"/>
+                        <ColumnDefinition Width="10*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Revenues" TextDecorations="Underline" FontWeight="Bold" HorizontalAlignment="Center"></TextBlock>
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="Expenses" TextDecorations="Underline" FontWeight="Bold" HorizontalAlignment="Center"></TextBlock>
+                </Grid>
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*"/>
+                        <ColumnDefinition Width="43*"/>
+                        <ColumnDefinition Width="7*"/>
+                        <ColumnDefinition Width="43*"/>
+                        <ColumnDefinition Width="4*"/>
+                    </Grid.ColumnDefinitions>
+                    <ig:XamGrid Grid.Column="1" Background="GhostWhite" IsAlternateRowsEnabled="False" AutoGenerateColumns="False" ItemsSource="{Binding RevenueList}">
+                        <ig:XamGrid.Columns>
+                            <ig:TemplateColumn Key="Name" HeaderText="Revenue" IsReadOnly="True"  Width="3.2*" HeaderStyle="{StaticResource ColumnHeaderStyle}">
+                                <ig:TemplateColumn.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TruncatedName}">
+                                            <TextBlock.ToolTip>
+                                                <TextBlock Text="{Binding Name}"/>
+                                            </TextBlock.ToolTip>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ig:TemplateColumn.ItemTemplate>
+                            </ig:TemplateColumn>
+                            <ig:TemplateColumn Key="TruncatedFormattedAmount" HeaderText="Amount" IsReadOnly="True" Width="2*" HeaderStyle="{StaticResource ColumnHeaderStyle}">
+                                <ig:TemplateColumn.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource AmountCellStyle}" Text="{Binding FormattedAmount}"/>
+                                    </DataTemplate>
+                                </ig:TemplateColumn.ItemTemplate>
+                            </ig:TemplateColumn>
+                        </ig:XamGrid.Columns>
+                        <ig:XamGrid.FilteringSettings>
+                            <ig:FilteringSettings AllowFiltering="FilterMenu"/>
+                        </ig:XamGrid.FilteringSettings>
+                        <ig:XamGrid.PagerSettings>
+                            <ig:PagerSettings AllowPaging="Bottom" PageSize="10" />
+                        </ig:XamGrid.PagerSettings>
+                        <ig:XamGrid.SortingSettings>
+                            <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                        </ig:XamGrid.SortingSettings>
+                        <ig:XamGrid.SelectionSettings>
+                            <ig:SelectionSettings CellClickAction="SelectCell" RowSelection="None" CellSelection="None" ColumnSelection="None"/>
+                        </ig:XamGrid.SelectionSettings>
+                    </ig:XamGrid>
+
+                    <ig:XamGrid Grid.Column="3" Background="GhostWhite" IsAlternateRowsEnabled="False" AutoGenerateColumns="False" ItemsSource="{Binding ExpenseList}">
+                        <ig:XamGrid.Columns>
+                            <ig:TemplateColumn Key="Name" HeaderText="Expense" IsReadOnly="True"  Width="3.2*" HeaderStyle="{StaticResource ColumnHeaderStyle}">
+                                <ig:TemplateColumn.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TruncatedName}">
+                                            <TextBlock.ToolTip>
+                                                <TextBlock Text="{Binding Name}"/>
+                                            </TextBlock.ToolTip>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ig:TemplateColumn.ItemTemplate>
+                            </ig:TemplateColumn>
+                            <ig:TemplateColumn Key="TruncatedFormattedAmount" HeaderText="Amount" IsReadOnly="True" Width="2*" HeaderStyle="{StaticResource ColumnHeaderStyle}">
+                                <ig:TemplateColumn.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource AmountCellStyle}" Text="{Binding FormattedAmount}"/>
+                                    </DataTemplate>
+                                </ig:TemplateColumn.ItemTemplate>
+                            </ig:TemplateColumn>
+                        </ig:XamGrid.Columns>
+                        <ig:XamGrid.FilteringSettings>
+                            <ig:FilteringSettings AllowFiltering="FilterMenu"/>
+                        </ig:XamGrid.FilteringSettings>
+                        <ig:XamGrid.PagerSettings>
+                            <ig:PagerSettings AllowPaging="Bottom" PageSize="10" />
+                        </ig:XamGrid.PagerSettings>
+                        <ig:XamGrid.SortingSettings>
+                            <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                        </ig:XamGrid.SortingSettings>
+                        <ig:XamGrid.SelectionSettings>
+                            <ig:SelectionSettings CellClickAction="SelectCell" RowSelection="None" CellSelection="None" ColumnSelection="None"/>
+                        </ig:XamGrid.SelectionSettings>
+                    </ig:XamGrid>
+                </Grid>
+                <Grid Grid.Row="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="15*"/>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="20*"/>
+                        <RowDefinition Height="10*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="23*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="1" HorizontalAlignment="Stretch" Text="{Binding ErrorMessage}" Foreground="Red" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86*"/>
+                            <ColumnDefinition Width="15*"/>
+                            <ColumnDefinition Width="4*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="1" Foreground="White" Background="{DynamicResource TitleBackGroundColor}" Content="Close" Command="{Binding Path=CloseCommand}" Style="{StaticResource buttonStyle}"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

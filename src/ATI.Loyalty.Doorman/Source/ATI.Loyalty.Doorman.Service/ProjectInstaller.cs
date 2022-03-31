@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration.Install;
+using System.Linq;
+using System.Configuration;
+using System.ServiceProcess;
+
+
+namespace HA.HALo.Lounge.Service
+{
+    [RunInstaller(true)]
+    public partial class ProjectInstaller : System.Configuration.Install.Installer
+    {
+        private const string server_Key = "DBSERVER";
+        private const string database_Key = "DBNAME";
+        private const string username_Key = "DBUSERNAME";
+        private const string password_Key = "DBPASSWORD";
+        private const string TargetDir_Dep_Key = "targetDir";
+        private const string corpProp_Key = "CORPPROP";
+
+        public ProjectInstaller()
+        {
+            InitializeComponent();
+        }
+
+        public override void Install(System.Collections.IDictionary stateSaver)
+        {
+            base.Install(stateSaver);
+            string server = this.Context.Parameters[server_Key];
+            string database = this.Context.Parameters[database_Key];
+            string userName = this.Context.Parameters[username_Key];
+            string password = this.Context.Parameters[password_Key];
+            string targetdir = this.Context.Parameters[TargetDir_Dep_Key];
+            string corpProp = this.Context.Parameters[corpProp_Key];
+
+            if (string.IsNullOrEmpty(server))
+            {
+                throw new Exception("Cannot Proceed with Installation. Server should be defined.");
+            }
+
+            if (string.IsNullOrEmpty(database))
+            {
+                throw new Exception("Cannot Proceed with Installation. Database should be defined.");
+            }
+
+            if (string.IsNullOrEmpty(userName))
+            {
+                throw new Exception("Cannot Proceed with Installation. User name should be defined.");
+            }
+
+            if (string.IsNullOrEmpty(password))
+            {
+                throw new Exception("Cannot Proceed with Installation. Password should be defined.");
+            }
+
+            if (string.IsNullOrEmpty(corpProp))
+            {
+                throw new Exception("Cannot Proceed with Installation. Corp Prop should be defined.");
+            }
+
+            try
+            {
+                string path = targetdir + "HA.HALo.Lounge.Service.exe";
+                Configuration config = ConfigurationManager.OpenExeConfiguration(path);
+
+                string connectionString = "data source=" + server + ";initial catalog=" + database + ";user id=" + userName + ";password=" + password + ";";
+
+                string connectionsection = config.ConnectionStrings.ConnectionStrings["MoheganLoungeDB"].ConnectionString;
+                //Removing Existing Connection string if available Adding new one
+                ConnectionStringSettings connectionSetting = null;
+                if (connectionsection != null)
+                {
+                    config.ConnectionStrings.ConnectionStrings.Remove("MoheganLoungeDB");
+                }
+                connectionSetting = new ConnectionStringSettings("MoheganLoungeDB", connectionString, "System.Data.SqlClient");
+                config.ConnectionStrings.ConnectionStrings.Add(connectionSetting);
+
+                //Updating CorpProp
+                config.AppSettings.Settings["CorpProp"].Value = corpProp;
+
+
+                config.Save(ConfigurationSaveMode.Modified, true);
+                ConfigurationManager.RefreshSection("connectionStrings");
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Unable to set configuration settings.", ex);
+            }
+        }
+
+        private void LoungeServiceInstaller_Committed(object sender, InstallEventArgs e)
+        {
+            ServiceController sc = new ServiceController(LoungeServiceInstaller.ServiceName);
+            if (sc.Status == ServiceControllerStatus.Stopped)
+            {
+                sc.Start();
+            }
+        }
+
+        public override void Uninstall(System.Collections.IDictionary savedState)
+        {
+            try
+            {
+                ServiceController cs = new ServiceController(LoungeServiceInstaller.ServiceName);
+
+                if (cs.Status == ServiceControllerStatus.Running | cs.Status == ServiceControllerStatus.Paused)
+                {
+                    cs.Stop();
+                    cs.WaitForStatus(ServiceControllerStatus.Stopped, new TimeSpan(0, 0, 0, 30));
+                    cs.Close();
+                }
+            }
+            catch { }
+            finally
+            {
+                base.Uninstall(savedState);
+            }
+        }
+       
+    }
+}
