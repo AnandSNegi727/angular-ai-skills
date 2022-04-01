@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -15,9 +15,9 @@ using System.Windows;
 using Ati.BulkUpdateUtility.Entities;
 using ATI.BulkUpdateUtility.Entities;
 using ATI.BulkUpdateUtility.Logger;
-using HA.Common.Utilities;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.BulkUpdateUtility.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Resources;

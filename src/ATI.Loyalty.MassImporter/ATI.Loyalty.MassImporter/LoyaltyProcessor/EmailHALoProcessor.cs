@@ -1,9 +1,9 @@
-﻿using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.Common.Utiliy.Utilities;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Interfaces;
-using OasisLoyalty.Common.Bus;
+using ATI.Loyalty.Common.Bus;
 using System;
 using System.Data;
 

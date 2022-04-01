@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.DAL;
 using Resources;
 

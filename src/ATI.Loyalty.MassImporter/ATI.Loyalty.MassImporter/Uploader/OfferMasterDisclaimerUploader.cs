@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 
 namespace HALo.BulkUpdateUtility.Uploader

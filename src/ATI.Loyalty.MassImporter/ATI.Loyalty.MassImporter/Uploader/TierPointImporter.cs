@@ -1,4 +1,4 @@
-﻿using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 using System;
 
