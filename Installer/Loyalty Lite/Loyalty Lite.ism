@@ -345,8 +345,8 @@
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
 		<row><td>AllAutoUpdaterDlls</td><td>{CC4133EC-E916-47E4-92BF-11250C9DC614}</td><td>AUTOUPDATER1</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{A48B03E0-B939-4308-B950-BF87B2135BA3}</td><td>CLIENT1</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>{564E0BDD-7A61-47A6-8750-DC1067602E47}</td><td>AUTOUPDATER1</td><td>264</td><td/><td>halo.sidecar.client.autoupda</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>HALo.SideCar.Client.exe</td><td>{BFCABB72-ED91-4250-9554-2B596046B11D}</td><td>CLIENT1</td><td>264</td><td/><td>halo.sidecar.client.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>LoyaltyLiteClient.exe</td><td>{41AEFC1D-B713-431E-B938-0DEA4ED87EA5}</td><td>CLIENT1</td><td>264</td><td/><td>ati.loyalty.lite.client.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>LoyaltyLiteClientAutoUpdater.exe</td><td>{6470AC09-4507-4EBA-B9A3-3BF0EBED0C4B}</td><td>AUTOUPDATER1</td><td>264</td><td/><td>ati.loyalty.lite.client.auto</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1052,7 +1052,9 @@
 		<col key="yes" def="s72">Directory_</col>
 		<col key="yes" def="s72">Component_</col>
 		<row><td>AUTOUPDATER1</td><td>AllAutoUpdaterDlls</td></row>
+		<row><td>AUTOUPDATER1</td><td>LoyaltyLiteClientAutoUpdater.exe</td></row>
 		<row><td>CLIENT1</td><td>AllDlls</td></row>
+		<row><td>CLIENT1</td><td>LoyaltyLiteClient.exe</td></row>
 	</table>
 
 	<table name="CustomAction">
@@ -1076,7 +1078,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "HALo.SideCar.Client"
+AppName = "ATI.Loyalty.Lite.Client"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
@@ -1927,8 +1929,8 @@ if Protocol="https" then
 		<col key="yes" def="s72">Component_</col>
 		<row><td>LoyaltyLite</td><td>AllAutoUpdaterDlls</td></row>
 		<row><td>LoyaltyLite</td><td>AllDlls</td></row>
-		<row><td>LoyaltyLite</td><td>HALo.SideCar.Client.AutoUpdater.exe</td></row>
-		<row><td>LoyaltyLite</td><td>HALo.SideCar.Client.exe</td></row>
+		<row><td>LoyaltyLite</td><td>LoyaltyLiteClient.exe</td></row>
+		<row><td>LoyaltyLite</td><td>LoyaltyLiteClientAutoUpdater.exe</td></row>
 	</table>
 
 	<table name="File">
@@ -1943,10 +1945,10 @@ if Protocol="https" then
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>halo.sidecar.client.autoupda</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>HALOSI~1.EXE|HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td><td/><td/><td>0</td><td>1</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>1</td><td/></row>
-		<row><td>halo.sidecar.client.autoupda1</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>HALo.SideCar.Client.AutoUpdater.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe.config</td><td>1</td><td/></row>
-		<row><td>halo.sidecar.client.exe</td><td>HALo.SideCar.Client.exe</td><td>HALOSI~1.EXE|HALo.SideCar.Client.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\HALo.SideCar.Client.exe</td><td>1</td><td/></row>
-		<row><td>halo.sidecar.client.exe.conf</td><td>HALo.SideCar.Client.exe</td><td>HALo.SideCar.Client.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\HALo.SideCar.Client.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lite.client.auto</td><td>LoyaltyLiteClientAutoUpdater.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;\ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lite.client.auto1</td><td>LoyaltyLiteClientAutoUpdater.exe</td><td>ATILOY~1.CON|ATI.Loyalty.Lite.Client.AutoUpdater.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;\ATI.Loyalty.Lite.Client.AutoUpdater.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lite.client.exe</td><td>LoyaltyLiteClient.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.Lite.Client.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.Lite.Client.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lite.client.exe.</td><td>LoyaltyLiteClient.exe</td><td>ATILOY~1.CON|ATI.Loyalty.Lite.Client.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.Lite.Client.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2096,8 +2098,8 @@ if Protocol="https" then
 		<col def="S0">Miscellaneous</col>
 		<row><td>AllAutoUpdaterDlls</td><td/><td/><td>_293121CE_1F0C_448C_80ED_9154BEAEC1C2_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_DA42429C_77F7_4A21_B1F1_30A820D443F0_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>HALo.SideCar.Client.AutoUpdater.exe</td><td/><td/><td>_6C68CF20_AF29_4393_9759_3FB3BFBC9D4C_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>HALo.SideCar.Client.exe</td><td/><td/><td>_AA5DA0CF_90F1_430E_8591_7F05BFE6C597_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>LoyaltyLiteClient.exe</td><td/><td/><td>_F6D751CA_A970_48D4_81E0_01B102CADA3E_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>LoyaltyLiteClientAutoUpdater.exe</td><td/><td/><td>_AF9A3420_2943_4AD5_8677_1C92A5237F79_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2310,7 +2312,6 @@ if Protocol="https" then
 		<col def="I4">Attributes</col>
 		<row><td>AUTOUPDATER1</td><td>CreateFolder</td><td></td><td>Users</td><td>1880031743</td><td>0</td></row>
 		<row><td>CLIENT1</td><td>CreateFolder</td><td></td><td>Users</td><td>1880031743</td><td>0</td></row>
-		<row><td>halo.sidecar.client.autoupda</td><td>File</td><td></td><td>Users</td><td>1880031679</td><td>0</td></row>
 	</table>
 
 	<table name="ISLogicalDisk">
@@ -2439,8 +2440,8 @@ if Protocol="https" then
 		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\Aristocrat.OASIS.PatronService.Host\bin\release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES2</td><td>&lt;ISProjectFolder&gt;\..\..\UI\QuickMerge\QuickMerge\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES3</td><td>&lt;ISProjectFolder&gt;\..\..\..\..\HALo eOffers ATI\HALo.SideCar\HALo.SideCar\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES5</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar.Client.AutoUpdater\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.Client\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES5</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.Client.AutoUpdater\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Gateway\Open\Source\Penn.SeeSide.WinService\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
@@ -2741,8 +2742,8 @@ if Protocol="https" then
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>AutoUpdater</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>AUTOUPDATER</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
-		<row><td>LiteClient</td><td>HALo.SideCar.Client.exe</td><td>CLIENT</td><td>*.config</td><td/><td>22</td><td>2</td><td>0</td></row>
+		<row><td>AutoUpdater</td><td>LoyaltyLiteClientAutoUpdater.exe</td><td>AUTOUPDATER</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>LiteClient</td><td>LoyaltyLiteClient.exe</td><td>CLIENT</td><td>*.config</td><td/><td>22</td><td>2</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -7016,10 +7017,10 @@ if Protocol="https" then
 		<col def="I2">ISIconIndex</col>
 		<row><td>ARPPRODUCTICON.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\..\..\logo.ico</td><td>0</td></row>
 		<row><td>NewShortcut11_3CE650EA63634FC1A22AC0F3E2E61D65.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\HALo.SideCar.Client.exe</td><td>0</td></row>
-		<row><td>NewShortcut11_8A1FEA21CE574D118138B4C4010267D0.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td></row>
-		<row><td>NewShortcut1_1299EF241B7748CE852E8C96B9B58DE3.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td></row>
+		<row><td>NewShortcut11_D894C2C3345346F89F75CE46369962E9.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_81216B44807C4DFCAEC2C044A4836D22.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_8EAA4EBE0170467DAEB9BCAF6BC7EF9C.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\HALo.SideCar.Client.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_ACBF65BE2BD2477CA4619FB61973D8D1.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_F70F6050C7F1423696E9C17C9484DE99.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 	</table>
 
@@ -7666,7 +7667,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="L255">FileName</col>
 		<col def="s72">DirProperty</col>
 		<col def="i2">InstallMode</col>
-		<row><td>NewShortcut1</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td/><td>newfolder1</td><td>2</td></row>
 	</table>
 
 	<table name="RemoveIniFile">
@@ -7752,8 +7752,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1650##</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>[INSTALLDIR]AutoUpdater\HALo.SideCar.Client.AutoUpdater.exe</td><td/><td/><td/><td>NewShortcut1_1299EF241B7748CE852E8C96B9B58DE3.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut11</td><td>DesktopFolder</td><td>##ID_STRING1651##</td><td>HALo.SideCar.Client.AutoUpdater.exe</td><td>[INSTALLDIR]AutoUpdater\HALo.SideCar.Client.AutoUpdater.exe</td><td/><td/><td/><td>NewShortcut11_8A1FEA21CE574D118138B4C4010267D0.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1650##</td><td>LoyaltyLiteClientAutoUpdater.exe</td><td>[INSTALLDIR]AutoUpdater\ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td/><td/><td/><td>NewShortcut1_ACBF65BE2BD2477CA4619FB61973D8D1.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut11</td><td>DesktopFolder</td><td>##ID_STRING1651##</td><td>LoyaltyLiteClientAutoUpdater.exe</td><td>[INSTALLDIR]AutoUpdater\ATI.Loyalty.Lite.Client.AutoUpdater.exe</td><td/><td/><td/><td>NewShortcut11_D894C2C3345346F89F75CE46369962E9.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">
