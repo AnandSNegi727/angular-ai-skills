@@ -62,7 +62,7 @@ namespace HALo.BulkUpdateUtility
             {
                 string connString = ConfigurationManager.ConnectionStrings[DB_CONNECTION_STRING].ConnectionString;
 
-                HA.Common.Authentication.Factory.DomainListFactory domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                ATI.Loyalty.Common.Authentication.Factory.DomainListFactory domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
                 var domainList = domainFactory.Get();
 
