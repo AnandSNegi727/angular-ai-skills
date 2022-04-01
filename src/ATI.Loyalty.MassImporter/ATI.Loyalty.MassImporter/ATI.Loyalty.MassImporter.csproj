@@ -11,8 +11,7 @@
     <RootNamespace>ATI.Loyalty.MassImporter</RootNamespace>
     <AssemblyName>ATI.Loyalty.MassImporter</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -117,12 +116,6 @@
     </Reference>
     <Reference Include="Excel, Version=2.1.2.3, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Excel.2.1.2.3\lib\Excel.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common">
-      <HintPath>..\..\Common\Internal\HA.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Authentication">
-      <HintPath>..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
@@ -581,26 +574,6 @@
     <Resource Include="logo.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Products\Common\OasisLoyalty.Common.MessageBroker\OasisLoyalty.Common.Bus.csproj">
-      <Project>{80F58AE3-673F-4EEF-BCB2-088A6D31A029}</Project>
-      <Name>OasisLoyalty.Common.Bus</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
-      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
-      <Name>HA.HALo.Common.Utility</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
-      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
-      <Name>HA.HALo.Common.Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
-      <Project>{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}</Project>
-      <Name>HA.HALo.Common.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.MassImporter.Resources\ATI.Loyalty.MassImporter.Resources.csproj">
       <Project>{ba478480-0c6a-42aa-8838-9092053537ba}</Project>
       <Name>ATI.Loyalty.MassImporter.Resources</Name>
