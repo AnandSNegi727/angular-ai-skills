@@ -4,10 +4,11 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using HA.Flex.DAL;
 using System;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class BadProfile_PopUp : System.Web.UI.Page
+    public partial class BadProfile_PopUp : BasePage
     {
         #region Constants
         private const string PLAYER_ID = "PlayerId";

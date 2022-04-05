@@ -1842,7 +1842,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnDe_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Deceased/Inactive Player";
+            string popupHeaderTitle = "Deceased Player";
             string pageName = "BadProfile_PopUp";
             string popupHeight = "300px";
 
