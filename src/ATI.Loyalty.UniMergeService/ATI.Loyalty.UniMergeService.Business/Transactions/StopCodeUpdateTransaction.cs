@@ -1,18 +1,18 @@
-﻿using Aristocrat.OasisLoyalty.Common.Prometheus;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Business.System.Configuration.UniMerge;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.S2S;
-using HA.HALo.Common.Shared.BusinessObjects.Transaction;
-using HA.HALo.Common.Shared.Utilities;
-using OasisLoyalty.Common.Bus.Publisher;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Prometheus;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Bus.Publisher;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -118,7 +118,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
                     _logger.Info($"Preparing PatronStop message for playerId:{_data.VictimPlayerId}");
                     var updatePatronStop = ToUpdatePatronStopS2SMessage126(_data, out messageID);
-                    string outBoundMessagePatronStop = SerializeUtils.SerializeObjectToXmlString<ATIUpdatePatronSTOPRequest.s2sMessage>(updatePatronStop, S2SVersion.S2S126);
+                    string outBoundMessagePatronStop = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessage>(updatePatronStop, S2SVersion.S2S126);
 
                     _logger.Info($"Sending PatronStop message to Service Bus for propertyId:{_data.PropertyId}");
                     outBoundTransactionID = _publisher.PublishMessage(messageID, _data.PropertyId, _data.VictimPlayerId, playerModValue,
@@ -195,11 +195,11 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             _transactionUpdater.SetInProcess(_data.MergeActionId);
             _logger.Info($"StopCodeUpdateTransaction with MergeActionId {_data.MergeActionId} updated to In Progress for playerId:{_data.VictimPlayerId} and propertyId {_data.PropertyId}");
         }
-        private ATIUpdatePatronSTOPRequest.s2sMessage ToUpdatePatronStopS2SMessage126(MergeTransactionDetail mergeTransactionDetail, out long messageID)
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessage ToUpdatePatronStopS2SMessage126(MergeTransactionDetail mergeTransactionDetail, out long messageID)
         {
-            ATIUpdatePatronSTOPRequest.s2sMessage result = new ATIUpdatePatronSTOPRequest.s2sMessage();
-            result.s2sHeader = new ATIUpdatePatronSTOPRequest.s2sMessageS2sHeader();
-            result.s2sBody = new ATIUpdatePatronSTOPRequest.s2sMessageS2sBody();
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessage();
+            result.s2sHeader = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sHeader();
+            result.s2sBody = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sBody();
 
             string propcode = PropertyUtils.PropertyCodeFromId(mergeTransactionDetail.PropertyId);
 
@@ -207,19 +207,19 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
             result.s2sHeader.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(mergeTransactionDetail.PropertyId));            
             result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objPennUnivDBDB.usp_UC_X_GetNewSequenceNumber());
             messageID = result.s2sHeader.messageId;                                                                                                                                     //Matching DateTime format with Push Service    
-            result.s2sHeader.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(mergeTransactionDetail.PropertyId.ToString()).ToString("yyyy-MM-ddTHH:mm:ss.fffffffzzz");
+            result.s2sHeader.dateTimeSent = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(mergeTransactionDetail.PropertyId.ToString()).ToString("yyyy-MM-ddTHH:mm:ss.fffffffzzz");
 
-            result.s2sBody.patron = new ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatron();
+            result.s2sBody.patron = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatron();
             result.s2sBody.patron.propertyId = propcode;
             result.s2sBody.patron.dateTime = result.s2sHeader.dateTimeSent;
             result.s2sBody.patron.commandId = messageID;
             result.s2sBody.patron.timeToLive = TTL;
             result.s2sBody.patron.gameDate = result.s2sHeader.dateTimeSent;
 
-            result.s2sBody.patron.updatePatron = new ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatron();
-            result.s2sBody.patron.updatePatron.patronInfo = new ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatronPatronInfo();
+            result.s2sBody.patron.updatePatron = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatron();
+            result.s2sBody.patron.updatePatron.patronInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatronPatronInfo();
             result.s2sBody.patron.updatePatron.patronInfo.patronId = _uniMergeServiceDAL.GetUniversalPlayerID(mergeTransactionDetail.VictimPlayerId).Trim();
-            result.s2sBody.patron.updatePatron.patronInfo.patronStop = new ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatronPatronInfoPatronStop();
+            result.s2sBody.patron.updatePatron.patronInfo.patronStop = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIUpdatePatronSTOPRequest.s2sMessageS2sBodyPatronUpdatePatronPatronInfoPatronStop();
             result.s2sBody.patron.updatePatron.patronInfo.patronStop.stopId =STOP_ID;
             result.s2sBody.patron.updatePatron.patronInfo.patronStop.stopAction = STOP_ACTION;
             result.s2sBody.patron.updatePatron.patronInfo.patronStop.stopActive =STOP_ACTIVE;                  

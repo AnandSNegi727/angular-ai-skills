@@ -1,6 +1,6 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Entities;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.Shared.Interfaces;
 using System;
 using System.Threading;
 using System.Threading.Tasks;

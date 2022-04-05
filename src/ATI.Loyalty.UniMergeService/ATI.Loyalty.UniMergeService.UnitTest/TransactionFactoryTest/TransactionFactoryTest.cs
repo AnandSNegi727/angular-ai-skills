@@ -1,11 +1,11 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Data;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.TransactionFactory;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionFactoryTest
 {

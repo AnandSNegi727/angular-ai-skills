@@ -5,10 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using HA.Common.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using HA.Common.Container;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 using OasisLoyalty.UniMergeService.Business.TransactionSource;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionSourceTest
