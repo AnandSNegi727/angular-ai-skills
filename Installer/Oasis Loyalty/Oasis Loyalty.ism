@@ -4031,7 +4031,7 @@ end function</td><td/><td/></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
 		<row><td>PATH_TO_BIN_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\UniversalGateway\Source\HA.HALo.Gateway.S2SMessageServiceBinding\bin</td><td/><td>2</td></row>
 		<row><td>PATH_TO_DESKTOP_FILES</td><td>C:\Users\dayamaa\Desktop</td><td/><td>2</td></row>
-		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\UI\WebApp\Publish</td><td/><td>2</td></row>
+		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\src\ATI.Loyalty.WebApp\ATI.Loyalty.WebApp</td><td/><td>2</td></row>
 		<row><td>PATH_TO_PUMA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\WebApp\PUMA</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
