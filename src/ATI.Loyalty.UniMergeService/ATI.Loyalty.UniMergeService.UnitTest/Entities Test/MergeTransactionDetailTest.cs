@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

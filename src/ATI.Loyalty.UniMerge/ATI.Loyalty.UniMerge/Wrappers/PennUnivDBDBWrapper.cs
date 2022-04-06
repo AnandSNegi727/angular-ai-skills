@@ -1,9 +1,9 @@
-﻿using HA.HALo.Common.Data;
+﻿using ATI.Loyalty.Common.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace QuickMerge.Wrappers
 {

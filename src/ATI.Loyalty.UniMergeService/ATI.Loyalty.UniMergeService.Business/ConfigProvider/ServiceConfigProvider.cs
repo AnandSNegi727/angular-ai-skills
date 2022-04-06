@@ -1,8 +1,8 @@
-﻿using HA.Common.Shared.Interfaces;
-using HA.Common.Shared.Entities;
+﻿using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Shared.Entities;
 using System;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using HA.Common.Container;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Container;
 
 namespace OasisLoyalty.UniMergeService.Business.ConfigProvider
 {

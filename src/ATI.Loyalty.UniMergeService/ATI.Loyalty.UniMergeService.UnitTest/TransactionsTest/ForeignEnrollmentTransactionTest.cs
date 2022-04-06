@@ -1,14 +1,14 @@
 ﻿using Moq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OasisLoyalty.UniMergeService.Business.Transactions;
-using HA.Common.Shared.Interfaces;
-using HA.Common.Container;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Foreign_Enrollment;
-using HA.HALo.Common.Data;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Foreign_Enrollment;
+using ATI.Loyalty.Common.Data;
 using System;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using System.Collections.Generic;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest

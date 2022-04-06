@@ -5,7 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using QuickMerge.Entities;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 
 namespace QuickMerge
 {
