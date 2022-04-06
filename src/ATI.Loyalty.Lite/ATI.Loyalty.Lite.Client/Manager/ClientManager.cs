@@ -1431,6 +1431,8 @@ namespace HALo.SideCar.Client.Manager
             RemoveConfigExclusion = 60061,
             AdjustBucketBalance = 61000,
             VoidBucketBalance = 61001,
+            ManualPlayerArchive = 80001,
+            ManualPlayerRecovery = 80002
         }
         #endregion
 

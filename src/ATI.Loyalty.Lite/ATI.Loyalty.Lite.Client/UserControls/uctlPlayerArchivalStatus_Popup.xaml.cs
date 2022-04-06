@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -20,43 +21,44 @@ namespace HALo.SideCar.Client.UserControls
     public partial class PlayerArchivalStatus_Popup : UserControl
     {
         #region const string
-        private const string Error_Msg = "Player Archival Failed.";
-        private const string InProgress_Msg = "This operation is not allowed as the player has a pending Archived request.";
-        private const string Sucess_Msg = "Player Archival Successful.";
-        private const string ErrorUniverse_Msg = "Error while archiving the player in the Universe.It will be retried later.";
+        private const string ArchiveGenericError = "Player Archival Failed.";
+        private const string PendingArchiveMessage = "This operation is not allowed as the player has a pending Archived request.";
+        private const string PendingUnArchiveMessage = "This operation is not allowed as the player has a pending Unarchive request.";
+        private const string ArchiveSuccessMessage = "Player Archival Successful.";
+        private const string ArchiveErrorMessage = "Error while archiving the player in the Universe.It will be retried later.";
+        private const string UnArchiveErrorMessage = "Player account not recovered.";
         private const string SC_ARCHIVEPLAYER = "SC_ARCHIVEPLAYER";
         private const string SC_DONOTARCHIVE = "SC_DONOTARCHIVE";
-        private const string Remove_DoNotArchive = "Remove Do Not Archive";
+        private const string SC_RECOVERARCHIVEDPLAYER = "SC_RECOVERARCHIVEDPLAYER";
         private const string Add_DoNotArchive = "Do Not Archive";
         private const string SuccessMessage = "Player Successfully marked for Non Archival.";
         private const string RemoveDoNotArchiveMessage = "Player Successfully removed from Non Archival.";
         private const string ErrorMessage = "Player Not marked for Non Archival.";
         private const string RemoveDoNotFailure = "Player Not removed from Non Archival.";
-        private const string CloseButtonClickError = "Error in  PlayerArchivalStatus_Popup CloseButton_Click -->";
-        private const string ArchiveButtonClickError = "Error in  uctlPlayerArchivalStatus_Popup ArchiveButton_Click -->";
-        private const string NotArchiveButtonClickError = "Error in  uctlPlayerArchivalStatus_Popup btnNotArchivePlayer_Click -->";
-        private const string PopupLoadError = "Error in  uctlPlayerArchivalStatus_Popup UserControl_Loaded -->";
-        private const string UserControlLoadError = "Error in  uctlPlayerArchivalStatus_Popup UserControl_Unloaded -->";
         private const string PopupLogEventMsg = "uctlPlayerArchivalStatus_Popup.xaml loaded.";
         private const string UserControlUnloadLogEventMsg = "uctlPlayerArchivalStatus_Popup.xaml unloaded.";
         private const string PlayerLastUpdatedDate = "PlayerLastUpdatedDate";
         private const string Archived = "Archived";
         private const string DoNotArchived = "DoNotArchived";
-        private const string OperationType = "OperationType"; 
+        private const string OperationType = "OperationType";
+        private const string ReasonDescriptionKey = "ReasonDesc";
+        private const string Archive = "Archive";
+        private const string UnArchive = "UnArchive";
+        /// <summary>
+        /// The reasoncode identifier
+        /// </summary>
+        private const string ReasonCodeKey = "ReasoncodeID";
         #endregion
 
-        PlayerInfo Player = new PlayerInfo();
-        List<PlayerSearch> PlayerSearchList = new List<PlayerSearch>();
-        PlayerSearch objPlayerSearch = new PlayerSearch();
         ClientManager clientManager = new ClientManager();
         PlayerArchivalStatusVM _playerArchivalStatusVM = new PlayerArchivalStatusVM();
-        List<ADGroupFunctions> objFunctions = new List<ADGroupFunctions>();
         DataTable dtPlayerArchivalStatus = new DataTable();
-      
+
         public PlayerArchivalStatus_Popup()
         {
             InitializeComponent();
         }
+
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -65,86 +67,95 @@ namespace HALo.SideCar.Client.UserControls
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, CloseButtonClickError + ex.ToString());
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
         }
-        
+
         protected void ArchiveButton_Click(object sender, RoutedEventArgs e)
-        {            
-            string operationType = "Archive";            
-            int userID = 0;           
+        {
+            string operationType = ArchiveButton.Visibility == Visibility.Visible && ArchiveButton.IsEnabled ? Archive : UnArchive;
             int value = 1;
-            string source = ((CoreCommonEnums.ApplicationType)value).ToString();           
-            string authorizerID = App.UserName; 
+            string source = ((CoreCommonEnums.ApplicationType)value).ToString();
+            string authorizerID = App.UserName;
             string stopCodeStatus = "P";
             string fromStopCodeStatus = "O";
-            int isUniverse = 1;           
-            int archiveFlag = 1;
+            int isUniverse = 1;
+            int archiveFlag = ArchiveButton.Visibility == Visibility.Visible && ArchiveButton.IsEnabled ? 1 : 0;
             PlayerAchiveData playerArchive = new PlayerAchiveData();
-            bool result = false;
             List<PlayerAchiveData> lstPlayerArchive = new List<PlayerAchiveData>();
-            DataTable playerArchiveData = new DataTable();           
-            bool archived = false;
+            DataTable playerArchiveData = new DataTable();
+            bool operationSuccess = false;
+            bool archiveStatus = false;
             try
-            {               
-                UserLoginDataStore objLogin = _playerArchivalStatusVM.GetLoginDetails(App.DomainName, ClientManager.LogedInUser);
-                userID = objLogin.UserId;
-                dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                bool flagArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "Archive" ? true : false;
-                bool flagUnArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "UnArchive" ? true : false;
-                playerArchive.UniversalPlayerID = ClientManager.objPlayerSearch.UniversalPlayerId;
-                lstPlayerArchive.Add(playerArchive);
-                playerArchiveData = DBUtil.ListToDataTable(lstPlayerArchive);
-                if (flagArchive)
+            {
+                if (CheckAuthorization())
                 {
-                    lbl_Message.Content = InProgress_Msg;
-                    lbl_Message.Visibility = Visibility.Visible;
-                    lbl_Message.Foreground = Brushes.Red;
-                }
-                else
-                {
-                    result = _playerArchivalStatusVM.SetPlayerArchive(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, ClientManager.PropertyID);
-                    if (result)
+                    dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
+                    bool flagArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "Archive" ? true : false;
+                    bool flagUnArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "UnArchive" ? true : false;
+                    playerArchive.UniversalPlayerID = ClientManager.objPlayerSearch.UniversalPlayerId;
+                    lstPlayerArchive.Add(playerArchive);
+                    playerArchiveData = DBUtil.ListToDataTable(lstPlayerArchive);
+                    if (flagArchive)
                     {
-                        _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                        dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                        if (dtPlayerArchivalStatus.Rows.Count > 0)
-                        {
-                            archived = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
-                        }
-                        if (archived)
-                        {
-                            ArchiveButton.Visibility = Visibility.Hidden;
-                            RecoverButton.IsEnabled = true;
-                            RecoverButton.Visibility = Visibility.Visible;
-                            DoNotArchiveButton.IsEnabled = false;
-                            lbl_Message.Content = Sucess_Msg;
-                            lbl_Message.Visibility = Visibility.Visible;
-                            lbl_Message.Foreground = Brushes.Green;
-                        }
-                        else
-                        {
-                            lbl_Message.Content = ErrorUniverse_Msg;
-                            lbl_Message.Visibility = Visibility.Visible;
-                            lbl_Message.Foreground = Brushes.Red;
-                        }
+                        lblMessage.Content = PendingArchiveMessage;
+                        lblMessage.Visibility = Visibility.Visible;
+                        lblMessage.Foreground = Brushes.Red;
+                    }
+                    else if (flagUnArchive)
+                    {
+                        lblMessage.Content = PendingUnArchiveMessage;
+                        lblMessage.Visibility = Visibility.Visible;
+                        lblMessage.Foreground = Brushes.Red;
                     }
                     else
                     {
-                        lbl_Message.Content = Error_Msg;
-                        lbl_Message.Visibility = Visibility.Visible;
-                        lbl_Message.Foreground = Brushes.Red;
+                        operationSuccess = _playerArchivalStatusVM.SetPlayerArchive(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, ClientManager.PropertyID);
+                        if (operationSuccess)
+                        {
+                            dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
+                            if (dtPlayerArchivalStatus.Rows.Count > 0)
+                            {
+                                archiveStatus = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
+                            }
+                            if (archiveStatus && operationType == Archive)
+                            {
+                                lblMessage.Content = ArchiveSuccessMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Green;
+                                UserControl_Loaded(sender, e);
+                            }
+                            else if (!archiveStatus && operationType == UnArchive)
+                            {
+                                //Show Address Verification Pop Up, New UI to be created.
+                            }
+                            else
+                            {
+                                lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Red;
+                            }
+                        }
+                        else
+                        {
+                            lblMessage.Content = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
+                            lblMessage.Visibility = Visibility.Visible;
+                            lblMessage.Foreground = Brushes.Red;
+                        }
                     }
+                }
+                else
+                {
+                    lblMessage.Visibility = Visibility.Visible;
                 }
             }
             catch (Exception ex)
             {
-                lbl_Message.Content = Error_Msg;
-                lbl_Message.Visibility = Visibility.Visible;
-                lbl_Message.Foreground = Brushes.Red;
-                ClientManager.logEvent(LogLevel.ERROR, ArchiveButtonClickError + ex.ToString());
+                lblMessage.Content = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
+                lblMessage.Visibility = Visibility.Visible;
+                lblMessage.Foreground = Brushes.Red;
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
-                       
         }
 
         protected void btnNotArchivePlayer_Click(object sender, EventArgs e)
@@ -180,9 +191,9 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (flagDoNotArchive)
                 {
-                    lbl_Message.Content = InProgress_Msg;
-                    lbl_Message.Visibility = Visibility.Visible;
-                    lbl_Message.Foreground = Brushes.Red;
+                    lblMessage.Content = PendingArchiveMessage;
+                    lblMessage.Visibility = Visibility.Visible;
+                    lblMessage.Foreground = Brushes.Red;
                 }
                 else
                 {
@@ -200,113 +211,243 @@ namespace HALo.SideCar.Client.UserControls
                             RemoveDoNotArchiveButton.Visibility = Visibility.Visible;
                             RemoveDoNotArchiveButton.IsEnabled = true;
                             ArchiveButton.IsEnabled = false;
-                            lbl_Message.Content = SuccessMessage;
-                            lbl_Message.Visibility = Visibility.Visible;
-                            lbl_Message.Foreground = Brushes.Green;
+                            lblMessage.Content = SuccessMessage;
+                            lblMessage.Visibility = Visibility.Visible;
+                            lblMessage.Foreground = Brushes.Green;
                         }
                         else
                         {
 
-                            if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)                          
+                            if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)
                             {
-                                    lbl_Message.Content = ErrorMessage;
-                                    lbl_Message.Visibility = Visibility.Visible;
-                                    lbl_Message.Foreground = Brushes.Red;
+                                lblMessage.Content = ErrorMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Red;
                             }
                             else
                             {
-                                    lbl_Message.Content = RemoveDoNotArchiveMessage;
-                                    lbl_Message.Visibility = Visibility.Visible;
-                                    lbl_Message.Foreground = Brushes.Green;
-                                    RemoveDoNotArchiveButton.Visibility = Visibility.Hidden;
-                                    DoNotArchiveButton.Visibility = Visibility.Visible;
-                                    DoNotArchiveButton.IsEnabled = true;
+                                lblMessage.Content = RemoveDoNotArchiveMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Green;
+                                RemoveDoNotArchiveButton.Visibility = Visibility.Hidden;
+                                DoNotArchiveButton.Visibility = Visibility.Visible;
+                                DoNotArchiveButton.IsEnabled = true;
                             }
                         }
                     }
                     else
                     {
-                        if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)                       
+                        if (RemoveDoNotArchiveButton.Visibility == Visibility.Hidden)
                         {
-                                lbl_Message.Content = ErrorMessage;
-                                lbl_Message.Visibility = Visibility.Visible;
-                                lbl_Message.Foreground = Brushes.Red;
-                        
+                            lblMessage.Content = ErrorMessage;
+                            lblMessage.Visibility = Visibility.Visible;
+                            lblMessage.Foreground = Brushes.Red;
+
                         }
-                         else
-                         {
-                            lbl_Message.Content = RemoveDoNotFailure;
-                            lbl_Message.Visibility = Visibility.Visible;
-                            lbl_Message.Foreground = Brushes.Red;                           
+                        else
+                        {
+                            lblMessage.Content = RemoveDoNotFailure;
+                            lblMessage.Visibility = Visibility.Visible;
+                            lblMessage.Foreground = Brushes.Red;
                         }
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {
-                lbl_Message.Content = ErrorMessage;
-                lbl_Message.Visibility = Visibility.Visible;
-                lbl_Message.Foreground = Brushes.Red;
-                ClientManager.logEvent(LogLevel.ERROR, NotArchiveButtonClickError + ex.ToString());
+                lblMessage.Content = ErrorMessage;
+                lblMessage.Visibility = Visibility.Visible;
+                lblMessage.Foreground = Brushes.Red;
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            bool archived = false;
+            bool doNotArchive = false;
+            DataTable dtArchive = new DataTable();
+            lblMessage.Content = string.Empty;
+            PlayerActivityTextBox.Text = string.Empty;
             try
             {
                 long defaultPropertyId = Convert.ToInt64(ClientManager.PropertyID);
-                lbl_Message.Content = "";
-                DataTable dt = new DataTable();
-                dt = _playerArchivalStatusVM.GetArchivalLastActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), defaultPropertyId);
-                if (Convert.ToString(dt.Rows[0][PlayerLastUpdatedDate]) == "")
-                {
-                    PlayerActivityTextBox.Text = "";
-                }
-                else
-                {
-                    var datePlayer = Convert.ToString(dt.Rows[0][PlayerLastUpdatedDate]);
-                    DateTime dTime = DateTime.Parse(datePlayer, System.Globalization.CultureInfo.InvariantCulture);
-                    PlayerActivityTextBox.Text = dTime.ToString("MM/dd/yyyy");
-                }                            
-                bool archived = false;
-                bool notArchived = false;
-                archived = dt.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dt.Rows[0][Archived]) : false;
-                notArchived = Convert.ToBoolean(dt.Rows[0][DoNotArchived]);
-                ArchiveButton.IsEnabled = archived == true ? false : true;
-                DoNotArchiveButton.IsEnabled = notArchived == true ? false : true;
-                if (archived)
-                {
-                    ArchiveButton.Visibility = Visibility.Hidden;
-                    RecoverButton.Visibility = Visibility.Visible;
-                    DoNotArchiveButton.IsEnabled = false;
-                }
-                else if(notArchived)
-                {
-                    ArchiveButton.IsEnabled = false;                   
-                    DoNotArchiveButton.Visibility = Visibility.Hidden;
-                    RemoveDoNotArchiveButton.Visibility = Visibility.Visible;
-                    RemoveDoNotArchiveButton.IsEnabled = true;
-                }
-                else if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.objPlayerSearch.IsPlayerMerged)
-                {
-                    DoNotArchiveButton.IsEnabled = false;
-                }
-                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ARCHIVEPLAYER);
-                ArchiveButton.IsEnabled = function != null ? (notArchived ? false: true) : false;
+                dtArchive = _playerArchivalStatusVM.GetArchivalLastActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), defaultPropertyId);
 
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_DONOTARCHIVE);              
-                DoNotArchiveButton.IsEnabled = function != null ? (archived || ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) ||
-                    ClientManager.objPlayerSearch.IsPlayerMerged ? false : true) : false;
+                if (dtArchive != null && dtArchive.Rows.Count > 0)
+                {
+                    if (dtArchive.Rows[0][Archived] != DBNull.Value && dtArchive.Rows[0][Archived].ToString() != string.Empty)
+                        bool.TryParse(dtArchive.Rows[0][Archived].ToString(), out archived);
+
+                    if (dtArchive.Rows[0][DoNotArchived] != DBNull.Value && dtArchive.Rows[0][DoNotArchived].ToString() != string.Empty)
+                        bool.TryParse(dtArchive.Rows[0][DoNotArchived].ToString(), out doNotArchive);
+
+                    if (dtArchive.Rows[0][PlayerLastUpdatedDate] != DBNull.Value && dtArchive.Rows[0][PlayerLastUpdatedDate].ToString() != string.Empty)
+                    {
+                        var datePlayer = Convert.ToString(dtArchive.Rows[0][PlayerLastUpdatedDate]);
+                        DateTime dTime = DateTime.Parse(datePlayer, System.Globalization.CultureInfo.InvariantCulture);
+                        PlayerActivityTextBox.Text = dTime.ToString("MM/dd/yyyy");
+                    }
+                }
+
+                ArchiveButton.Visibility = archived ? Visibility.Hidden : Visibility.Visible;
+                ArchiveButton.IsEnabled = archived || doNotArchive ? false : true;
+
+                RecoverButton.Visibility = archived ? Visibility.Visible : Visibility.Hidden;
+
+                DoNotArchiveButton.IsEnabled = doNotArchive ? false : archived ? false : true;
+                DoNotArchiveButton.Visibility = doNotArchive ? Visibility.Hidden : Visibility.Visible;
+
+                RemoveDoNotArchiveButton.Visibility = doNotArchive ? Visibility.Visible : Visibility.Hidden;
+                RemoveDoNotArchiveButton.IsEnabled = doNotArchive && !(ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.objPlayerSearch.IsPlayerMerged);
+
+                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_ARCHIVEPLAYER);
+                if (function == null)
+                    ArchiveButton.IsEnabled = false;
+
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_DONOTARCHIVE);
+                if (function == null)
+                    DoNotArchiveButton.IsEnabled = false;
+
+                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_RECOVERARCHIVEDPLAYER);
+                if (function == null)
+                    RecoverButton.IsEnabled = false;
+
+                ResetAuthorizationBox();
+
+                if ((RecoverButton.IsEnabled && RecoverButton.Visibility == Visibility.Visible) || (ArchiveButton.IsEnabled && ArchiveButton.Visibility == Visibility.Visible))
+                    LoadAuthorizationBox(archived);
+
                 ClientManager.logEvent(LogLevel.INFO, PopupLogEventMsg);
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, PopupLoadError + ex.ToString());
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
         }
 
+        private void ResetAuthorizationBox()
+        {
+            lblPassword.Visibility =
+                            PasswordTextBox.Visibility =
+                            PasswordRequiredTextBlock.Visibility =
+                            lblReason.Visibility =
+                            AuthReasonCodeComboBox.Visibility =
+                            AuthReasonCodeRequiredTextBlock.Visibility =
+                            lblComment.Visibility =
+                            CommentTextBox.Visibility =
+                            CommentRequiredTextBlock.Visibility = Visibility.Collapsed;
+        }
+
+        private void LoadAuthorizationBox(bool archived)
+        {
+            OverrideTypeInfo auth;
+            try
+            {
+                ClientManager.OverrideType = archived ? ClientManager.OverRideType.ManualPlayerRecovery : ClientManager.OverRideType.ManualPlayerArchive;
+
+                var overrideTypes = clientManager.getOverrideTypes();
+                App.OverrideTypeInfoList = (overrideTypes != null && overrideTypes.Count > 0) ? overrideTypes : App.OverrideTypeInfoList;
+                auth = App.OverrideTypeInfoList.FirstOrDefault(t => t.OverrideTypeId == Convert.ToInt64(ClientManager.OverrideType));
+
+                if (auth.ShowComment || auth.ShowPassword || auth.ShowReason)
+                {
+                    AuthReasonCodeComboBox.ItemsSource = archived ? App.ReasonCodePlayerRecover : App.ReasonCodePlayerArchive;
+                    AuthReasonCodeComboBox.DisplayMemberPath = ReasonDescriptionKey;
+                    AuthReasonCodeComboBox.SelectedValuePath = ReasonCodeKey;
+
+                    lblPassword.Visibility = auth.ShowPassword ? Visibility.Visible : Visibility.Collapsed;
+                    PasswordTextBox.Visibility = auth.ShowPassword ? Visibility.Visible : Visibility.Collapsed;
+                    PasswordRequiredTextBlock.Visibility = auth.RequirePassword ? Visibility.Visible : Visibility.Collapsed;
+
+                    lblReason.Visibility = auth.ShowReason ? Visibility.Visible : Visibility.Collapsed;
+                    AuthReasonCodeComboBox.Visibility = auth.ShowReason ? Visibility.Visible : Visibility.Collapsed;
+                    AuthReasonCodeRequiredTextBlock.Visibility = auth.RequireReason ? Visibility.Visible : Visibility.Collapsed;
+
+                    lblComment.Visibility = auth.ShowComment ? Visibility.Visible : Visibility.Collapsed;
+                    CommentTextBox.Visibility = auth.ShowComment ? Visibility.Visible : Visibility.Collapsed;
+                    CommentRequiredTextBlock.Visibility = auth.RequireComment ? Visibility.Visible : Visibility.Collapsed;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+            }
+        }
+
+        private bool CheckAuthorization()
+        {
+            bool success = true;
+            bool validated = false;
+            try
+            {
+                // password required but nothing entered
+                if (PasswordRequiredTextBlock.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() == string.Empty)
+                {
+                    lblMessage.Content = "Password required.";
+                    success = false;
+                }
+                // reason required but nothing chosen
+                else if (AuthReasonCodeRequiredTextBlock.Visibility == Visibility.Visible && AuthReasonCodeComboBox.SelectedIndex == -1)
+                {
+                    lblMessage.Content = "Reason required.";
+                    success = false;
+                }
+                else if (CommentRequiredTextBlock.Visibility == Visibility.Visible && CommentTextBox.Text.Trim() == string.Empty)
+                {
+                    lblMessage.Content = "Comment required.";
+                    success = false;
+                }
+
+                ClientManager.ConfirmReasonCode = string.Empty;
+                ClientManager.ConfirmReasonCodeId = null;
+                if (success && AuthReasonCodeComboBox.Visibility == Visibility.Visible)
+                {
+                    if (AuthReasonCodeComboBox.SelectedIndex != -1)
+                    {
+                        ClientManager.ConfirmReasonCode = AuthReasonCodeComboBox.Text;
+                        ClientManager.ConfirmReasonCodeId = Convert.ToInt64(AuthReasonCodeComboBox.SelectedValue);
+                    }
+                }
+
+                ClientManager.ValidateComments = null;
+                if (CommentTextBox.Visibility == Visibility.Visible)
+                {
+                    ClientManager.ValidateComments = CommentTextBox.Text;
+                }
+
+                if (success && (PasswordRequiredTextBlock.Visibility == Visibility.Visible || (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
+                {
+                    validated = clientManager.validateUser(App.UserName, PasswordTextBox.Password.Trim(), App.DomainName);
+                    if (!validated)
+                    {
+                        lblMessage.Content = "Invalid password.";
+                        success = false;
+                    }
+                    else
+                    {
+                        ClientManager.ValidatePasswordEntered = true;
+                    }
+                }
+                // password visible not required nothing entered (no need to validate)
+                else if (PasswordTextBox.Visibility == Visibility.Visible)
+                {
+                    ClientManager.ValidatePasswordEntered = false;
+                }
+                // password not visible
+                else
+                {
+                    ClientManager.ValidatePasswordEntered = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+            }
+            return success;
+        }
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
@@ -316,7 +457,7 @@ namespace HALo.SideCar.Client.UserControls
             }
             catch (Exception ex)
             {
-                ClientManager.logEvent(LogLevel.ERROR, UserControlLoadError + ex.Message);
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
         }
 
