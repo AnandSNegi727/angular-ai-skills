@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 
 namespace OfferUploadUtility.Controls
 {

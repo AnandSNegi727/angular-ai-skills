@@ -12,7 +12,7 @@ using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 namespace OfferUploadUtility.Controls
 {
     /// <summary>
