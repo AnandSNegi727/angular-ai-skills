@@ -376,7 +376,7 @@
     <value>From Date should not be greater than To Date.</value>
   </data>
     <data name="IS_PRIVATE" xml:space="preserve">
-    <value>Is Private</value>
+    <value>Private</value>
   </data>
     <data name="All" xml:space="preserve">
     <value>Select All</value>

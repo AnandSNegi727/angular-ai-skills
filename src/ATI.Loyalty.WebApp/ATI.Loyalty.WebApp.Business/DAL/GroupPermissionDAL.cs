@@ -1713,6 +1713,8 @@ namespace HA.HALo.WebApp.BUSINESS
 
             objGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = false;
 
+            // Permission for Private Offer
+            objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
 
         }
         #endregion
