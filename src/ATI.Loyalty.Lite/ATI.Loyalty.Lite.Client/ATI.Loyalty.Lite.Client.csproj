@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.Lite.Client</RootNamespace>
     <AssemblyName>ATI.Loyalty.Lite.Client</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -422,6 +423,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucPlayerVerification_Popup.xaml.cs">
+      <DependentUpon>ucPlayerVerification_Popup.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uctlBucketsBalancesDetailView.xaml.cs">
       <DependentUpon>uctlBucketsBalancesDetailView.xaml</DependentUpon>
@@ -838,6 +842,10 @@
     <Page Include="Themes\Generic.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\ucPlayerVerification_Popup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\uctlBucketsBalancesDetailView.xaml">
       <SubType>Designer</SubType>

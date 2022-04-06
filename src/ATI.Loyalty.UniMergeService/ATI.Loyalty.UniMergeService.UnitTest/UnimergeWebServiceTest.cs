@@ -1,19 +1,19 @@
-﻿using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using HA.Common.Authentication;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
+﻿using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.ServiceHost;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace OasisLoyalty.UniMergeService.UnitTest
 {

@@ -219,4 +219,7 @@
   <data name="PrizeName" xml:space="preserve">
     <value>Prize Name</value>
   </data>
+  <data name="Private" xml:space="preserve">
+    <value>Private</value>
+  </data>
 </root>

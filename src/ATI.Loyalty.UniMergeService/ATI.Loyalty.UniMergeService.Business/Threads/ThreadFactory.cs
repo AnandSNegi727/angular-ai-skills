@@ -1,5 +1,5 @@
-﻿using HA.Common.Shared.Entities;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.Shared.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.Business.Threads
 {

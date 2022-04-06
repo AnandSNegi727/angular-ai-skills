@@ -36,6 +36,7 @@ namespace HALo.SideCar.Entity
         public bool IsSelfExclusion { get; set; }        
 
         public string Status { get; set; } = string.Empty;
+        public bool HasDapPlan { get; set; }
 
     }
 }

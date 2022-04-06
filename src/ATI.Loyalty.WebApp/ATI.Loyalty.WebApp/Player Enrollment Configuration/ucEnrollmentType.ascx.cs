@@ -60,7 +60,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// <summary>
         /// Account Type Master String
         /// </summary>
-        private const string ACCOUNT_TYPE_MASTER = "AccountTypeMaster";        
+        private const string ACCOUNT_TYPE_MASTER = "AccountTypeMaster";
         #endregion
         #region Variables, Properties & Objects
 
@@ -75,7 +75,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// <summary>
         /// 
         /// </summary>
-        enum ActiveFilter { Active, Inactive, All }       
+        enum ActiveFilter { Active, Inactive, All }
 
         #endregion Variables, Properties & Objects
 
@@ -109,31 +109,42 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         #region Get / Display
 
         /// <summary>
+        /// Binds the drop down.
+        /// </summary>
+        /// <param name="drpObject">The DRP object.</param>
+        /// <param name="dataBinder">The data binder.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="text">The text.</param>
+        /// <param name="customSelectText">The custom select text.</param>
+        private void BindDropDown(DropDownList drpObject, object dataBinder, string text, string value, bool AddSelectOption = true, string customSelectText = "-- Select --")
+        {
+            try
+            {
+                drpObject.DataSource = dataBinder;
+                drpObject.DataTextField = text;
+                drpObject.DataValueField = value;
+                drpObject.DataBind();
+                if (AddSelectOption && !string.IsNullOrWhiteSpace(customSelectText))
+                {
+                    var li = new ListItem { Text = customSelectText, Value = GlobalConstants.NEGONE };
+                    drpObject.Items.Insert(0, li);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        /// <summary>
         /// Binds the active properties.
         /// </summary>
         private void BindActiveProperties()
         {
-            DataSet dsAllActiveProperty;
-            dsAllActiveProperty = objEnrollmentConfManager.GetAllActiveProperties();
-
-            SessionInfo objSessionInfo = new SessionInfo();
-            objSessionInfo = (SessionInfo)Session["UserSessionData"];            
-            List<int> assignedSites = Convert.ToString(objSessionInfo.ADGroupSites).Split(',').Select(int.Parse).ToList();
-            foreach (DataRow row in dsAllActiveProperty.Tables[0].Rows)
+            DataSet dsAllActiveProperty = objEnrollmentConfManager.GetAllActiveProperties();
+            if (dsAllActiveProperty.HasData())
             {
-                var obj = assignedSites.FirstOrDefault(o => o.Equals(Convert.ToInt32(row["PropertyID"])));
-                if (Convert.ToInt32(obj) == 0)
-                    row.Delete();
-            }
-            dsAllActiveProperty.AcceptChanges();
-
-            if (dsAllActiveProperty.Tables.Count > 0 && dsAllActiveProperty.Tables[0].Rows.Count > 0)
-            {               
-                ddlProperty.DataSource = dsAllActiveProperty;
-                ddlProperty.DataTextField = "PropertyName";
-                ddlProperty.DataValueField = "PropertyID";
-                ddlProperty.DataBind();
-                ddlProperty.Items.Insert(0, new ListItem("Select one", "0"));
+                BindDropDown(ddlProperty, dsAllActiveProperty, GlobalConstants.PROPERTY_NAME, GlobalConstants.PROPERTY_ID);
             }
         }
 
@@ -142,17 +153,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// </summary>
         private void BindAccountTypeMaster()
         {
-            DataSet dsAccountTypeMaster;
-            dsAccountTypeMaster = objEnrollmentConfManager.GetAccountTypeMaster(null);
-
-            if (dsAccountTypeMaster.Tables.Count > 0 && dsAccountTypeMaster.Tables[0].Rows.Count > 0)
+            DataSet dsAccountTypeMaster = objEnrollmentConfManager.GetAccountTypeMaster(null);
+            if (dsAccountTypeMaster.HasData())
             {
                 ViewState[ACCOUNT_TYPE_MASTER] = dsAccountTypeMaster;
-                ddlAccountType.DataSource = dsAccountTypeMaster;
-                ddlAccountType.DataTextField = "Name";
-                ddlAccountType.DataValueField = "ID";
-                ddlAccountType.DataBind();
-                ddlAccountType.Items.Insert(0, new ListItem("Select one", "0"));
+                BindDropDown(ddlAccountType, dsAccountTypeMaster, GlobalConstants.NAME, GlobalConstants.ID);
             }
         }
 
@@ -242,15 +247,14 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet dsEnrollmentType;
                 using (dsEnrollmentType = new DataSet())
                 {
-                    long? propertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                    dsEnrollmentType = objEnrollmentConfManager.GetEnrollmentType(null, txtFilter.Text != "" ? txtFilter.Text.ToLower() : null, pageFilterVar, propertyID);
+                    dsEnrollmentType = objEnrollmentConfManager.GetEnrollmentType(null, txtFilter.Text != "" ? txtFilter.Text.ToLower() : null, pageFilterVar, null);
 
-                    if (dsEnrollmentType.Tables.Count > 0 && dsEnrollmentType.Tables[0].Rows.Count > 0)
+                    if (dsEnrollmentType.HasData())
                     {
                         dsEnrollmentType = AddCustomTextDisplayOnAccountTypeListBox(dsEnrollmentType);
                         lstAccountType.DataSource = dsEnrollmentType;
                         lstAccountType.DataTextField = CUSTOM_TEXT;
-                        lstAccountType.DataValueField = "ID";
+                        lstAccountType.DataValueField = GlobalConstants.ID;
                         lstAccountType.DataBind();
                         ViewState[ACCOUNT_TYPE] = dsEnrollmentType;
                         SetColorInListBox();
@@ -264,11 +268,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindEnrollmentType", "ucEnrollmentType", ex.Message);
+                LoggingManager.WriteError(ex);
             }
 
             btnSave.Visible = false;
-        }        
+        }
 
         /// <summary>
         /// Displays the enrollment type criteria.
@@ -280,7 +284,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             EnrollmentTypeCriteria EnrollmentTypeCriteria = objEnrollmentConfManager.GetEnrollmentTypeCriteria(AccountTypeID);
 
             if (EnrollmentTypeCriteria.AccountTypeData != null)
-            {                
+            {
                 txtEnrollmentName.Text = EnrollmentTypeCriteria.AccountTypeData.Name;
                 ddlProperty.SelectedValue = Convert.ToString(EnrollmentTypeCriteria.AccountTypeData.PropertyID);
                 ddlAccountType.SelectedValue = Convert.ToString(EnrollmentTypeCriteria.AccountTypeData.AccountTypeMasterData.ID);
@@ -473,7 +477,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 {
                     string MessageToDisplay = string.Empty;
                     if (chkDefault.Checked && checkPopupOpenRequired(out MessageToDisplay))
-                    {                        
+                    {
                         this.InvokeMessagePopup(ucMessage, true, true, Globalize(GlobalResourceKeys.NO_KEY), Globalize(GlobalResourceKeys.YES_KEY),
                             MessageToDisplay, Globalize(GlobalResourceKeys.CONFIRM_POPUP_HEADER_KEY), ModalType.Warning, isOnMasterPage: false);
                     }
@@ -486,8 +490,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-            }            
-        }        
+            }
+        }
 
         private void Save()
         {
@@ -539,7 +543,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
                 BindEnrollmentType();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
             }
@@ -982,7 +986,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     dsEnrollmentType.Tables[0].Columns[CUSTOM_TEXT].DefaultValue = string.Empty;
                     dsEnrollmentType.Tables[0].AcceptChanges();
 
-                    DataSet dsAccountTypeMaster = (DataSet)ViewState[ACCOUNT_TYPE_MASTER];                    
+                    DataSet dsAccountTypeMaster = (DataSet)ViewState[ACCOUNT_TYPE_MASTER];
 
                     foreach (DataRow row in dsEnrollmentType.Tables[0].Rows)
                     {
@@ -1044,8 +1048,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     {
                         IsAlertPopupRequired = true;
                         AlreadyEnabledDefaultEnrollmentTypeName = dBUtil.Parse<string>(SelectedValue.ItemArray[1]);
-                        PropertyName = ddlProperty.SelectedItem.Text;                                            
-                    }                    
+                        PropertyName = ddlProperty.SelectedItem.Text;
+                    }
                 }
             }
             catch (Exception ex)

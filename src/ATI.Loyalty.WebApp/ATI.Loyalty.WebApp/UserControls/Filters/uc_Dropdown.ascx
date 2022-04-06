@@ -29,9 +29,9 @@
 <script type="text/javascript">  
     $(document).ready(function () {
         var allSelected = <%= IsAllOptionSelected.ToString().ToLower() %>;
-        <% if (FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.IsDropdown) == false)
+        <% if (FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.IsDropdown) == false)
     {
-        if (FilterInfo.Attributes.ContainsKey(HA.HALo.Common.Shared.ReportAttribute.IsMandatory) == false)
+        if (FilterInfo.Attributes.ContainsKey(ATI.Loyalty.Common.Shared.ReportAttribute.IsMandatory) == false)
         {%>
 
         $('#<%= lstTransactionType.ClientID %>').multiselect({
@@ -57,7 +57,7 @@
         <%}
     else
     {
-        if (Convert.ToBoolean(FilterInfo.Attributes[HA.HALo.Common.Shared.ReportAttribute.IsMandatory]))
+        if (Convert.ToBoolean(FilterInfo.Attributes[ATI.Loyalty.Common.Shared.ReportAttribute.IsMandatory]))
         {
         %> 
         $('#<%= lstTransactionType.ClientID %>').multiselect({

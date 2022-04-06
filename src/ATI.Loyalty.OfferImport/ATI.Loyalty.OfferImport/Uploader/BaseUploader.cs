@@ -6,7 +6,7 @@ using System.Threading;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Interfaces;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 
 namespace OfferUploadUtility.Uploader
 {

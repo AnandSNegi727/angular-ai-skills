@@ -7,10 +7,10 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using QuickMerge.Common;
 using QuickMerge.DAL;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace QuickMerge.Controls.SingleMerge
 {

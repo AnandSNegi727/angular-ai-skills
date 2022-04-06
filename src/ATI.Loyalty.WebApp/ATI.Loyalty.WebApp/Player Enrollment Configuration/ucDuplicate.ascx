@@ -89,6 +89,14 @@
                                                 <asp:CheckBox ID="chkArchived" runat="server" />
                                             </td>
                                         </tr>
+                                         <tr>
+                                            <td>
+                                                <asp:Label ID="lblIdentity" runat="server" Text="Identification"></asp:Label>
+                                            </td>
+                                            <td>
+                                                <asp:CheckBox ID="chkIdentification" runat="server" />
+                                            </td>
+                                        </tr>
                                     </table>
                                 </div>
                             </div>

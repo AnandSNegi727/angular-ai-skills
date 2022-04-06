@@ -1,5 +1,5 @@
-﻿using System;
-using HA.Common.Utilities;
+using System;
+using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 using System.Globalization;
 

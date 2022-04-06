@@ -354,7 +354,7 @@ namespace HA.HALo.WebApp.Entity
             get;
             set;
         }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtierexpirationrules.
         /// </summary>
@@ -1558,7 +1558,7 @@ namespace HA.HALo.WebApp.Entity
         /// <value>
         ///   <c>true</c> if PLAYERBULKARCHIVE; otherwise, <c>false</c>.
         /// </value>
-        public bool PLAYERBULKARCHIVE { get; set; }       
+        public bool PLAYERBULKARCHIVE { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is ARCHIVEPLAYER.
@@ -1581,7 +1581,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if RECOVERARCHIVEDPLAYER; otherwise, <c>false</c>.
         /// </value>
         public bool RECOVERARCHIVEDPLAYER { get; set; }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is PLAYERARCHIVELINKTYPE.
         /// </summary>
@@ -1676,7 +1676,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewtierhistorytab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWTIERHISTORYTAB { get; set; }
-      
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtierpointearningstab.
         /// </summary>
@@ -1691,7 +1691,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewofferstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWOFFERSTAB { get; set; }
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewcompearningstab.
         /// </summary>
@@ -3369,7 +3369,7 @@ namespace HA.HALo.WebApp.Entity
         ///   <c>true</c> if viewpromotransactionstab; otherwise, <c>false</c>.
         /// </value>
         public bool VIEWPROMOTRANSACTIONSTAB { get; set; }
-       
+
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editadjexpiration.
         /// </summary>
@@ -3602,10 +3602,10 @@ namespace HA.HALo.WebApp.Entity
         public bool SC_PINRESET { get; set; }
         public bool CONFIGUREPROFITABILITY { get; set; }
         public bool VIEWPROFITABILITYTAB { get; set; }
-        public bool SC_VIEWPROFITABILITYTAB {get;set;}
+        public bool SC_VIEWPROFITABILITYTAB { get; set; }
         public bool CONFIGURABLEEXCLUSIONVIEW { get; set; }
         public bool CONFIGURABLEEXCLUSIONADDEDIT { get; set; }
-        public bool VIEWTIERCONFIG { get; set; }       
+        public bool VIEWTIERCONFIG { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewconfiguredexclusionplayer.
@@ -3707,5 +3707,11 @@ namespace HA.HALo.WebApp.Entity
         public bool SC_CALCTHEOPCT { get; set; }
         public bool MANAGEPRIVATEOFFER { get; set; }
         public bool SEARCHADDPLAYERPRIVATEOFFER { get; set; }
+
+        /// <summary>
+        /// ALLOWS A USER TO UPLOAD A LIST OF ARCHIVED ACOUNTS TO BE RESTORED
+        /// </summary>
+        public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
+        public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
     }
 }

@@ -32,7 +32,7 @@ namespace BUSINESS.Interfaces
         /// <param name="PropertyIDs">The property i ds.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, bool DAPOVERRIDE, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidDateTo);
+        DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidDateTo);
 
         /// <summary>
         /// Gets the active offer master.
@@ -46,7 +46,7 @@ namespace BUSINESS.Interfaces
         /// <param name="PropertyIDs">The property i ds.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null);
+        List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int top, int skip, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null);
         /// <summary>
         /// Gets the offer detail.
         /// </summary>

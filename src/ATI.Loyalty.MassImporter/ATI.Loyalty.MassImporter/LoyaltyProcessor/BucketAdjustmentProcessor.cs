@@ -1,4 +1,4 @@
-﻿using Ati.Buckets.Models.Messages.Request.BulkUploads;
+using Ati.Buckets.Models.Messages.Request.BulkUploads;
 using HALo.BulkUpdateUtility;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;

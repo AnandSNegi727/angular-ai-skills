@@ -1,18 +1,18 @@
-﻿using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using HA.Common.Authentication;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
-using HA.HALo.Common.Utiliy.Data;
+﻿using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
+using ATI.Loyalty.Utility;
 using Newtonsoft.Json;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -20,7 +20,7 @@ using System.IO;
 using System.Text;
 using System.Xml;
 using System.Xml.Serialization;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -1653,7 +1653,7 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             List<PlayerPromoAccount> players = new List<PlayerPromoAccount>();
             players.Add(new PlayerPromoAccount() { PlayerId = survivorPlayerID, UniversalPlayerId = survivorUniversalPID });
             players.Add(new PlayerPromoAccount() { PlayerId = victimPlayerID, UniversalPlayerId = victimUniversalPID });
-            players = _balanceDAL.FreezePlayerPromoAccount(players, propertyID, userID, HA.HALo.Common.Shared.CoreCommonEnums.BucketType.Promo, false,ApplicationVariables.UserId);
+            players = _balanceDAL.FreezePlayerPromoAccount(players, propertyID, userID, ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType.Promo, false,ApplicationVariables.UserId);
 
             foreach (PlayerPromoAccount player in players)
             {

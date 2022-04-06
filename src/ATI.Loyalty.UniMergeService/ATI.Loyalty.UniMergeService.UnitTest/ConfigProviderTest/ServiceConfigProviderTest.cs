@@ -1,10 +1,10 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Entities;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using OasisLoyalty.UniMergeService.Business.ConfigProvider;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 namespace OasisLoyalty.UniMergeService.UnitTest.ConfigProviderTest
 {

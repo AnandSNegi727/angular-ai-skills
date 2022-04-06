@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Globalization;
 using HALo.BulkUpdateUtility.Entities;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Common.Configuration.Manageability.Configuration;
 using ATI.BulkUpdateUtility.Logger;

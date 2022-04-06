@@ -1,4 +1,4 @@
-﻿namespace HALo.BulkUpdateUtility
+namespace HALo.BulkUpdateUtility
 {
     partial class BulkUpdateUtilityInstaller
     {

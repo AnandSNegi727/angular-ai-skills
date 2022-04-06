@@ -1,4 +1,4 @@
-﻿using HALo.BulkUpdateUtility.DAL;
+using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Interfaces;
 
 namespace HALo.BulkUpdateUtility.HALoProcessor
