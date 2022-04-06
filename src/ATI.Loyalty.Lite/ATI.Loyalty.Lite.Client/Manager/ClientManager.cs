@@ -6477,20 +6477,19 @@ namespace HALo.SideCar.Client.Manager
             return dsSMSType;
         }
         /// <summary>
-        /// Gets the player status flags list.
+        /// GetPlayerStatusFlagsList
         /// </summary>
-        /// <param name="playerid">The playerid.</param>
-        /// <returns>
-        /// List&lt;HALo.SideCar.Entity.FlagType&gt;.
-        /// </returns>
-        public List<HALo.SideCar.Entity.FlagType> GetPlayerStatusFlagsList(long playerid)
+        /// <param name="playerid"></param>
+        /// <param name="getAllFlag"></param>
+        /// <returns></returns>
+        public List<HALo.SideCar.Entity.FlagType> GetPlayerStatusFlagsList(long playerid, bool getAllFlag = false)
         {
             List<HALo.SideCar.Entity.FlagType> dsPhoneType = new List<HALo.SideCar.Entity.FlagType>();
             try
             {
                 dsPhoneType = HAloService.GetPlayerStatusFlagsList(playerid);
 
-                if (!dsPhoneType.IsNullOrEmpty())
+                if (!dsPhoneType.IsNullOrEmpty() && !getAllFlag)
                 {
                     dsPhoneType = dsPhoneType.Where(dp => !dp.FlagTypeName.Trim().Equals("Do Not Archive") && !dp.FlagTypeName.Trim().Equals("Merge Error")).ToList();
                 }

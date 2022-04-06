@@ -1,15 +1,16 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -26,6 +27,7 @@ namespace HALo.SideCar.Client.UserControls
         private const string SC_ARCHIVEPLAYER = "SC_ARCHIVEPLAYER";
         private const string SC_DONOTARCHIVE = "SC_DONOTARCHIVE";
         private const string Remove_DoNotArchive = "Remove Do Not Archive";
+        private const string Add_DoNotArchive = "Do Not Archive";
         private const string SuccessMessage = "Player Successfully marked for Non Archival.";
         private const string RemoveDoNotArchiveMessage = "Player Successfully removed from Non Archival.";
         private const string ErrorMessage = "Player Not marked for Non Archival.";
@@ -155,8 +157,12 @@ namespace HALo.SideCar.Client.UserControls
             {
                 dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
                 bool flagDoNotArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "Archive" ? true : false;
-                unarchiveObj.PlayerID = (Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId)); 
-                unarchiveObj.FlagTypeId = 3;
+                unarchiveObj.PlayerID = (Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
+                List<FlagType> dsFlagTypeStatus = clientManager.GetPlayerStatusFlagsList(unarchiveObj.PlayerID, true);
+                if (dsFlagTypeStatus.Count > 0)
+                {
+                    unarchiveObj.FlagTypeId = dsFlagTypeStatus.AsEnumerable().FirstOrDefault(x => x.FlagTypeName == Add_DoNotArchive).FlagTypeID;
+                }
                 if (RemoveDoNotArchiveButton.Visibility == Visibility.Visible)
                 {
                     unarchiveObj.Active = 0;
