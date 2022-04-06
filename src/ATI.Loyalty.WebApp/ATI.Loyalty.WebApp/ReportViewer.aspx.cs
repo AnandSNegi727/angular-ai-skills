@@ -763,9 +763,9 @@ namespace HA.HALo.WebApp
                     parameters[i] = new ReportParameter("ComporID", ComporID, true);
                     i += 1;
                 }
-                if (!string.IsNullOrEmpty(Private) && rptParameterInfo["Private"] != null)
+                if (!string.IsNullOrEmpty(Private) && rptParameterInfo["IsPrivate"] != null)
                 {
-                    parameters[i] = new ReportParameter("Private", Private, true);
+                    parameters[i] = new ReportParameter("IsPrivate", Private, true);
                     i += 1;
                 }
                 try
