@@ -4032,7 +4032,7 @@ end function</td><td/><td/></row>
 		<row><td>PATH_TO_HALO.SIDECAR.SE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.ServiceHost</td><td/><td>2</td></row>
 		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\b\Ati.Buckets.Gateway\Publish</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.Client\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_SIDECAR_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar</td><td/><td>2</td></row>
+		<row><td>PATH_TO_SIDECAR_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
