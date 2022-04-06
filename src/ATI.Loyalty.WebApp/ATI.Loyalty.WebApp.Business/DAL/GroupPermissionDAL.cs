@@ -1299,9 +1299,9 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SC_GAMEPARPERCENTAGE") { ObjGroupPermissionInfo.SC_GAMEPARPERCENTAGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SC_CALCTHEOPCT") { ObjGroupPermissionInfo.SC_CALCTHEOPCT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MANAGEPRIVATEOFFER") { ObjGroupPermissionInfo.MANAGEPRIVATEOFFER = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
-
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MASSRECOVERARCHIVEDACCOUNTS") { ObjGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = true; }
                     }
                 }
             }

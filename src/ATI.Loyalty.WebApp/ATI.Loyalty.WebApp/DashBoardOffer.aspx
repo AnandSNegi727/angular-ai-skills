@@ -32,15 +32,15 @@
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
             RenderMultiSelectDropDown();
-             $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
              $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
-             var prm = Sys.WebForms.PageRequestManager.getInstance();
-             prm.add_endRequest(function () {
-                 RenderMultiSelectDropDown();
-             });
-         });
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDown();
+            });
+        });
         function RenderMultiSelectDropDown() {
             $('#<%=lstProperty.ClientID%>').multiselect({
                 buttonClass: 'form-control form-control-sm text-left',
@@ -54,14 +54,14 @@
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             }),
-            $('#<%=lstPropertySearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+                $('#<%=lstPropertySearch.ClientID%>').multiselect({
+                    buttonClass: 'form-control form-control-sm text-left',
+                    buttonWidth: '100%',
+                    maxHeight: 300,
+                    numberDisplayed: 1,
+                    includeSelectAllOption: true,
+                    selectAllNumber: false,
+                    nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
@@ -149,17 +149,14 @@
             if (IsCollapse == "true") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("1")
             }
-            else if (IsCollapse == "false")
-            {
+            else if (IsCollapse == "false") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("0")
             }
 
             var hdnFields = $("#dvPlayerOffers").find("input[id*='hdnExpandCollapse']");
             $.each(hdnFields, function (i, val) {
-                if ($(this).attr("type") == "hidden")
-                {
-                    if ($(this).val() == "1")
-                    {
+                if ($(this).attr("type") == "hidden") {
+                    if ($(this).val() == "1") {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -169,8 +166,7 @@
                             div.show();
                         }
                     }
-                    else
-                    {                        
+                    else {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -235,7 +231,7 @@
                                         <div class="spinner-border text-info" style="display: none;" id="spinner-offer" role="status">
                                             <span class="sr-only">Loading...</span>
                                         </div>
-                                    </div>
+                                    </div> 
                                     <div class="col text-right">
                                         <asp:Button ID="btnAddActiveOffer" runat="server" OnClientClick="ShowProgress();" Text="<%$Resources:ADD_ACTIVE_OFFER %>" CssClass="btn btn-sm btn-info" OnClick="btnAdd_Click" />
                                     </div>
@@ -458,6 +454,21 @@
 
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
+                                                  <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             Text='<%# Eval("IsPrivate").ToString() == "0"? Localize("N") : Localize("Y")%>'>
+                                    <%# Eval("IsPrivate").ToString() == "0"? Localize("N") : Localize("Y")%>                                                            
+                                                        </asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
                                                 <asp:TemplateField>
                                                     <HeaderTemplate>
                                                         <div class="row">
@@ -471,7 +482,7 @@
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.BlackOut")==1 %>' />
                                                         <asp:HiddenField ID="hdnIsBlackOut" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.BlackOut") %>' />
-
+                                                        <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>' />
                                                         <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
@@ -531,7 +542,7 @@
                                                                             </div>
                                                                         </HeaderTemplate>
                                                                         <ItemTemplate>
-                                                                            <asp:Label ID="lblPropertyName" runat="server" Text='<%# Eval("PropertyName").ToString()%>'>
+                                                                            <asp:Label ID="Label1" runat="server" Text='<%# Eval("PropertyName").ToString()%>'>
                                                                         <%# Eval("PropertyName").ToString()%>
                                                                             </asp:Label>
                                                                         </ItemTemplate>
@@ -624,9 +635,19 @@
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
                                             </div>
-                                    </div>                               
+                                    </div>
+                                      <div class="col-1 text-center" runat="server" id="dvFilterLabel"> 
+                                          <label style="margin:1px" ><%= Localize("IS_PRIVATE") %></label>                                          
+                                      </div>
+                                    <div class="col-2" runat="server" id="dvPrivateFilter" visible="false">                                        
+                                            <asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
+                                            <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
+                                             <asp:ListItem Value="1" Text="<%$Resources:Yes %>"></asp:ListItem>
+                                             <asp:ListItem Value="0" Text="<%$Resources:No %>"></asp:ListItem>
+                                        </asp:DropDownList>                                          
+                                        </div>
                                     
-                                    <div class="col-2">
+                                    <div class="col-1">
                                        <asp:Button ID="btnGetResult" runat="server" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnSearch_Click" Text="<%$Resources:SEARCH %>"></asp:Button>
                                     </div>
                                 </div>
@@ -660,7 +681,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblOfferName" Font-Size="Small" runat="server" Text='<%# DataBinder.Eval(Container.DataItem, "OfferName").ToString()%>'
+                                                        <asp:Label ID="Label2" Font-Size="Small" runat="server" Text='<%# DataBinder.Eval(Container.DataItem, "OfferName").ToString()%>'
                                                             ToolTip='<%# Eval("OfferName")%>'>                                    
                                                         </asp:Label>
                                                     </ItemTemplate>
@@ -674,7 +695,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblOfferCode" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label3" runat="server" Font-Size="Small"
                                                             Text='<%# DataBinder.Eval(Container.DataItem, "OfferCode").ToString()%>'>
                                     <%# DataBinder.Eval(Container.DataItem, "OfferCode").ToString()%>
                                                         </asp:Label>
@@ -690,7 +711,7 @@
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
 
-                                                        <asp:Label ID="lblOfferTypeName" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label4" runat="server" Font-Size="Small"
                                                             Text='<%# DataBinder.Eval(Container.DataItem, "OfferTypeName").ToString()%>'>
                                     <%# DataBinder.Eval(Container.DataItem, "OfferTypeName").ToString()%>
                                                         </asp:Label>
@@ -709,7 +730,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblAvailableStartDate" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label5" runat="server" Font-Size="Small"
                                                             Text='<%# string.Format("{0:MM/dd/yyyy}", Eval("AvailableStartDate")) %>'>
                                    <%# string.Format("{0:MM/dd/yyyy}", Eval("AvailableStartDate")) %>
                                                         </asp:Label>
@@ -725,7 +746,7 @@
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
 
-                                                        <asp:Label ID="lblAvailableEndDate" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label6" runat="server" Font-Size="Small"
                                                             Text='<%# string.Format("{0:MM/dd/yyyy}", Eval("AvailableEndDate")) %>'>
                                     <%# string.Format("{0:MM/dd/yyyy}", Eval("AvailableEndDate")) %>
                                                         </asp:Label>
@@ -740,7 +761,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblAmount" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label7" runat="server" Font-Size="Small"
                                                             Text='<%#  Eval("AmountStr") %>'>
                                    '<%#  Eval("AmountStr") %>'>
                                                         </asp:Label>
@@ -756,9 +777,26 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblPropertyName" runat="server" Font-Size="Small"
+                                                        <asp:Label ID="Label8" runat="server" Font-Size="Small"
                                                             Text='<%# DataBinder.Eval(Container.DataItem, "PropertyName").ToString()%>'>
                                     <%# DataBinder.Eval(Container.DataItem, "PropertyName").ToString()%>
+                                                        </asp:Label>
+
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                                <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                         <asp:Label ID="Label9" runat="server" Font-Size="Small"
+                                                             Text='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
                                                         </asp:Label>
 
                                                     </ItemTemplate>
@@ -774,14 +812,14 @@
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
 
-                                                        <asp:ImageButton ID="btnR" runat="server" ImageUrl="~/Images/R.gif" CommandName="RCommand" OnClientClick="ShowProgress();"
+                                                        <asp:ImageButton ID="ImageButton1" runat="server" ImageUrl="~/Images/R.gif" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.BlackOut")==1 %>' />
-                                                        <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
+                                                        <asp:ImageButton ID="ImageButton2" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="This offer is restricted." CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
-
-                                                        <asp:HiddenField ID="hdnOfferMasterId" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>' />
+                                                        <asp:HiddenField ID="HiddenField1" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>'/>
+                                                        <asp:HiddenField ID="HiddenField2" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                             </Columns>
@@ -830,66 +868,66 @@
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label2" Text="Offer Name" runat="server"></asp:Label>
+                                            <asp:Label ID="Label10" Text="Offer Name" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[0] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label3" Text="<%$Resources:STATUS %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label11" Text="<%$Resources:STATUS %>" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[9] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label4" Text="<%$Resources:OFFER_START_DATE %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label12" Text="<%$Resources:OFFER_START_DATE %>" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[3] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label5" Text="<%$Resources:EXPIRATION %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label13" Text="<%$Resources:EXPIRATION %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtExpirationDate" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label6" Text="<%$Resources:ISSUED_AMOUNT %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label14" Text="<%$Resources:ISSUED_AMOUNT %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtIssuedAmout" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label7" Text="<%$Resources:USER_ID %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label15" Text="<%$Resources:USER_ID %>" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[10] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label10" Text=" <%$Resources:REDEEMED_AMOUNT %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label16" Text=" <%$Resources:REDEEMED_AMOUNT %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtRedeemedAmout" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label9" Text="<%$Resources:REDEEMED_DATE %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label17" Text="<%$Resources:REDEEMED_DATE %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtRedeemedDate" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label15" Text="<%$Resources:REDEEMED_PROPERTY %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label18" Text="<%$Resources:REDEEMED_PROPERTY %>" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[23] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label16" Text="<%$Resources:REDEEMED_LOCATION %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label19" Text="<%$Resources:REDEEMED_LOCATION %>" runat="server"></asp:Label>
                                             <input type="text" value="<% =drPlayerOffer[22] %>" class="form-control form-control-sm" readonly="readonly" />
                                         </div>
                                     </div>
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label12" Text="<%$Resources:AVAILABLE_AMOUNT %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label20" Text="<%$Resources:AVAILABLE_AMOUNT %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtAvailableAmount" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label11" Text="<%$Resources:VOIDED_DATE %>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label21" Text="<%$Resources:VOIDED_DATE %>" runat="server"></asp:Label>
                                             <asp:TextBox ID="txtVoidedDate" ReadOnly="true" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                         </div>
                                     </div>
@@ -902,13 +940,13 @@
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label8" Text="<%$Resources:DESCLAIMER %>" runat="server"></asp:Label></td>
+                                            <asp:Label ID="Label22" Text="<%$Resources:DESCLAIMER %>" runat="server"></asp:Label></td>
                                             <textarea cols="51" title="<% =drPlayerOffer[21] %>" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[21] %></textarea>
                                         </div>
                                     </div>
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label13" Text="<%$Resources:MEMO %>" runat="server"></asp:Label></td>
+                                            <asp:Label ID="Label23" Text="<%$Resources:MEMO %>" runat="server"></asp:Label></td>
                                             <textarea cols="51" rows="3" class="form-control form-control-sm" readonly="readonly"><% =drPlayerOffer[13] %></textarea></td>
                                         </div>
                                     </div>
@@ -934,11 +972,11 @@
                                 <div class="modal-body p-2">
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="lblOfferName" Text="Offer Name" runat="server"></asp:Label>
+                                            <asp:Label ID="Label24" Text="Offer Name" runat="server"></asp:Label>
                                             <input type="text" class="form-control form-control-sm" value="<% =drMasterOffer[0] %>" readonly="readonly" />
                                         </div>
                                         <div class="col col-md">
-                                            <asp:Label ID="Label14" Text="<%$Resources:STATUS%>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label25" Text="<%$Resources:STATUS%>" runat="server"></asp:Label>
                                             <input type="text" class="form-control form-control-sm" value="<% =drMasterOffer[9] %>" readonly="readonly" />
                                         </div>
                                     </div>
@@ -967,7 +1005,7 @@
 
                                     <div class="row form-group">
                                         <div class="col col-md">
-                                            <asp:Label ID="Label17" Text="<%$Resources:PROPERTY%>" runat="server"></asp:Label>
+                                            <asp:Label ID="Label26" Text="<%$Resources:PROPERTY%>" runat="server"></asp:Label>
                                             <textarea cols="51" rows="4" class="form-control form-control-sm" readonly="readonly"><% =drMasterOffer[18] %></textarea>
                                         </div>
                                     </div>
@@ -1170,6 +1208,7 @@
                 </div>
             </div>
             <asp:HiddenField runat="server" ID="hdnAction" Value="0" />
+
         </ContentTemplate>
     </asp:UpdatePanel>
 </asp:Content>

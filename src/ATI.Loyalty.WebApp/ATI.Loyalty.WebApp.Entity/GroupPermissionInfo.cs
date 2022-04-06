@@ -3712,5 +3712,6 @@ namespace HA.HALo.WebApp.Entity
         /// ALLOWS A USER TO UPLOAD A LIST OF ARCHIVED ACOUNTS TO BE RESTORED
         /// </summary>
         public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
+        public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
     }
 }

@@ -74,9 +74,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <param name="DAPOVERRIDE">if set to <c>true</c> [dapoverride].</param>
         /// <returns></returns>
-        public DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, bool DAPOVERRIDE, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidToDate)
+        public DataSet GetOffer(long PlayerID, string Status, string PropertyIDs, long DefaultPropertyID, int skip, int top, string offerName, DateTime? ValidDateFrom, DateTime? ValidToDate)
         {
-            return _dashboardOfferDAL.GetOffer(PlayerID, Status, PropertyIDs, DefaultPropertyID, DAPOVERRIDE, skip, top, offerName, ValidDateFrom, ValidToDate);
+            return _dashboardOfferDAL.GetOffer(PlayerID, Status, PropertyIDs, DefaultPropertyID, skip, top, offerName, ValidDateFrom, ValidToDate);
         }
 
         /// <summary>
@@ -115,9 +115,9 @@ namespace HA.HALo.WebApp.Business
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
+        public List<MasterOffer> GetNotAssignedOffer(long playerID, string propertyIDs, long defaultPropertyID, bool? isPrivate, int skip = 0, int top = 54, string offerName = null, DateTime? validFrom = null, DateTime? validTo = null)
         {
-            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, skip, top, offerName: offerName,  validFrom: validFrom, validTo: validTo);
+            List<MasterOffer> offers = _dashboardOfferDAL.GetNotAssignedOffer(playerID, propertyIDs, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
             if (offers != null && offers.Count > 0)
             {
                 offers = offers.Where(x => x.OfferTypeName != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
