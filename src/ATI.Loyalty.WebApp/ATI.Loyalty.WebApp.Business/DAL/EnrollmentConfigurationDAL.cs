@@ -1,24 +1,18 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.Common;
-using System.Data.SqlClient;
-using System.IO;
-using System.Linq;
-using System.Web.Configuration;
-using Entity;
+using System.Transactions;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.DAL.Interface;
+using Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Common.Shared;
-using System.Transactions;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Data.TVPs;
-using BUSINESS.DAL.Interface;
 
 namespace BUSINESS.DAL
 {
@@ -368,6 +362,7 @@ namespace BUSINESS.DAL
                         duplicateCriteria.IsState = DataParser.GetSafeBool(reader, "State", false);
                         duplicateCriteria.IsAddress = DataParser.GetSafeBool(reader, "Address", false);
                         duplicateCriteria.IsArchived = DataParser.GetSafeBool(reader, "Archived", false);
+                        duplicateCriteria.IsIdentification = DataParser.GetSafeBool(reader, "Identification", false);
                     }
                 }
             }
@@ -398,6 +393,7 @@ namespace BUSINESS.DAL
                         db.AddInParameter(dbComd, "@State", DbType.Boolean, duplicateCriteria.IsState);
                         db.AddInParameter(dbComd, "@Address", DbType.Boolean, duplicateCriteria.IsAddress);
                         db.AddInParameter(dbComd, "@Archived", DbType.Boolean, duplicateCriteria.IsArchived);
+                        db.AddInParameter(dbComd, "@Identification", DbType.Boolean, duplicateCriteria.IsIdentification);
                         db.AddInParameter(dbComd, "@MenuID", DbType.Int64, duplicateCriteria.MenuId);
                         db.AddInParameter(dbComd, "@UserID", DbType.Int64, duplicateCriteria.UserId);
                         db.AddInParameter(dbComd, "@CreatedBy", DbType.AnsiString, duplicateCriteria.CreatedBy);
