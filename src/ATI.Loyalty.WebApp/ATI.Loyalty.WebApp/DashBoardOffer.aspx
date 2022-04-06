@@ -54,14 +54,14 @@
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             }),
-                $('#<%=lstPropertySearch.ClientID%>').multiselect({
-                    buttonClass: 'form-control form-control-sm text-left',
-                    buttonWidth: '100%',
-                    maxHeight: 300,
-                    numberDisplayed: 1,
-                    includeSelectAllOption: true,
-                    selectAllNumber: false,
-                    nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+            $('#<%=lstPropertySearch.ClientID%>').multiselect({
+                buttonClass: 'form-control form-control-sm text-left',
+                buttonWidth: '100%',
+                maxHeight: 300,
+                numberDisplayed: 1,
+                includeSelectAllOption: true,
+                selectAllNumber: false,
+                nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
@@ -636,8 +636,8 @@
                                                 </div>
                                             </div>
                                     </div>
-                                      <div class="col-1 text-center" runat="server" id="dvFilterLabel"> 
-                                          <label style="margin:1px" ><%= Localize("IS_PRIVATE") %></label>                                          
+                                      <div class="col-1 text-right" runat="server" id="dvFilterLabel">
+                                          <asp:Label ID="lblPrivate" runat="server" Font-Bold="true"><%= Localize("IS_PRIVATE") %></asp:Label>                                                                                   
                                       </div>
                                     <div class="col-2" runat="server" id="dvPrivateFilter" visible="false">                                        
                                             <asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
