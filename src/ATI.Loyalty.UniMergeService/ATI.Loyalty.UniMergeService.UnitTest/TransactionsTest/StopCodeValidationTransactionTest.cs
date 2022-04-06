@@ -1,10 +1,10 @@
 ﻿using Moq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OasisLoyalty.UniMergeService.Business.Transactions;
-using HA.Common.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
-using HA.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Container;
 using System;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.TransactionsTest

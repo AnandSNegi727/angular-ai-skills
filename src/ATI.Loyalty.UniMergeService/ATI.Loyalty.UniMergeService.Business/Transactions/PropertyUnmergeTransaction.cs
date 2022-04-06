@@ -1,17 +1,17 @@
-﻿using Aristocrat.OasisLoyalty.Common.Prometheus;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Business.System.Configuration.UniMerge;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.S2S;
-using HA.HALo.Common.Shared.BusinessObjects.Transaction;
-using HA.HALo.Common.Shared.Utilities;
-using OasisLoyalty.Common.Bus.Publisher;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Prometheus;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Business.System.Configuration.UniMerge;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Bus.Publisher;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -108,7 +108,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
                         var s2smessage151PlayerUnMergeInquiryRequest = ToUnMergePlayerS2SMessage151
                             (_uniMergeServiceDAL.GetUniversalPlayerID(_data.SurvivorPlayerId).Trim(), _uniMergeServiceDAL.GetUniversalPlayerID(_data.VictimPlayerId).Trim(), out messageID, _data.PropertyId);
-                        string outBoundMessagePlayerUnMergeInquiry = SerializeUtils.SerializeObjectToXmlString<BallyPlayerMergeInquiryRequest.s2sMessage>(s2smessage151PlayerUnMergeInquiryRequest, S2SVersion.S2S151);
+                        string outBoundMessagePlayerUnMergeInquiry = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage>(s2smessage151PlayerUnMergeInquiryRequest, S2SVersion.S2S151);
 
                         _logger.Info($"PropertyMerge : Message to be sent to Delivery Service : {outBoundMessagePlayerUnMergeInquiry}");
 
@@ -177,22 +177,22 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
         #region private methods
         
 
-        private BallyPlayerMergeInquiryRequest.s2sMessage ToUnMergePlayerS2SMessage151(string survivorId, string victimPlayerId, out long messageID, long propId)
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage ToUnMergePlayerS2SMessage151(string survivorId, string victimPlayerId, out long messageID, long propId)
         {
-            BallyPlayerMergeInquiryRequest.s2sMessage result = new BallyPlayerMergeInquiryRequest.s2sMessage();
-            result.s2sBody = new BallyPlayerMergeInquiryRequest.s2sMessageS2sBody();
-            result.s2sHeader = new BallyPlayerMergeInquiryRequest.s2sMessageS2sHeader();
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessage();
+            result.s2sBody = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessageS2sBody();
+            result.s2sHeader = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.s2sMessageS2sHeader();
 
             string propcode = PropertyUtils.PropertyCodeFromId(propId);
             // Setting header info          
             result.s2sHeader.fromSystem = SafeDataUtil.SafeString(PropertyUtils.UniversalPropertyOutboundHost(propId));
             result.s2sHeader.toSystem = SafeDataUtil.SafeString(PropertyUtils.PropertyInboundHost(propId));// get to System 
             result.s2sHeader.messageId = SafeDataUtil.SafeLong(_objPennUnivDBDB.usp_UC_X_GetNewSequenceNumber());
-            result.s2sHeader.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(propId.ToString());
+            result.s2sHeader.dateTimeSent = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(propId.ToString());
             messageID = result.s2sHeader.messageId;
 
             // Setting S2S body
-            result.s2sBody.playerInfo = new BallyPlayerMergeInquiryRequest.playerInfo();
+            result.s2sBody.playerInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.playerInfo();
             result.s2sBody.playerInfo.transAction = "update";
             result.s2sBody.playerInfo.transDateTime = DateTime.Now;
             result.s2sBody.playerInfo.timeToLive = 65000;
@@ -207,7 +207,7 @@ namespace OasisLoyalty.UniMergeService.Business.Transactions
 
 
             // Player merge setting 
-            result.s2sBody.playerInfo.mergePlayer = new BallyPlayerMergeInquiryRequest.playerInfoMergePlayer();
+            result.s2sBody.playerInfo.mergePlayer = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPlayerMergeInquiryRequest.playerInfoMergePlayer();
             result.s2sBody.playerInfo.mergePlayer.playerMergeReason = GlobalConstants.UNMERGE;
             result.s2sBody.playerInfo.mergePlayer.playerMergeAction = TXT_U.ToString();
             result.s2sBody.playerInfo.mergePlayer.playerIdVictim = victimPlayerId;

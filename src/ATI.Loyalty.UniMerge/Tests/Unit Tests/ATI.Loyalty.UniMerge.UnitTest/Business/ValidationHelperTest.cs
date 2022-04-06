@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Business;
 using QuickMerge.Common;
 
@@ -298,7 +298,7 @@ namespace QuickMerge.UnitTest.Business
                     Frozen = true
                 }
             };
-            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<HA.HALo.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Returns(playerPromoAccounts);
+            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Returns(playerPromoAccounts);
             SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
             {
                 CurrentStep = 1,
@@ -331,7 +331,7 @@ namespace QuickMerge.UnitTest.Business
                     Frozen = false
                 }
             };
-            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<HA.HALo.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Returns(playerPromoAccounts);
+            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Returns(playerPromoAccounts);
             SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
             {
                 CurrentStep = 1,
@@ -356,7 +356,7 @@ namespace QuickMerge.UnitTest.Business
         public void Execute_IsPlayerAccountFrozen_WhenNoFrozenAccount_TrueWithProperError()
         {
             // Arrange
-            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<HA.HALo.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>()));
+            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>()));
             SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
             {
                 CurrentStep = 1,
@@ -383,7 +383,7 @@ namespace QuickMerge.UnitTest.Business
         public void Execute_IsPlayerAccountFrozen_WhenException_Exception()
         {
             // Arrange
-            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<HA.HALo.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Throws(new InvalidOperationException());
+            _uniMergeWebService.Setup(x => x.FreezePlayerPromoAccount(It.IsAny<List<PlayerPromoAccount>>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType>(), It.IsAny<bool>())).Throws(new InvalidOperationException());
             SingleMergeDetail singleMergeDetail = new SingleMergeDetail()
             {
                 CurrentStep = 1,

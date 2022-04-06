@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using HA.HALo.Common.Business.System.Configuration.Laws;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 
 namespace QuickMerge.Business
 {
@@ -528,16 +529,16 @@ namespace QuickMerge.Business
         /// </summary>
         /// <param name="gender">The gender.</param>
         /// <returns></returns>
-        public ATIOutboundAllMessages.patronProfileGenderType DBGenderTypeToATIGenderType(string gender)
+        public ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfileGenderType DBGenderTypeToATIGenderType(string gender)
         {
             if (gender == null)
-                return ATIOutboundAllMessages.patronProfileGenderType.Unknown;
+                return ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfileGenderType.Unknown;
             if (gender.ToUpper() == "M" || gender.ToUpper() == "MALE" || gender.ToUpper() == "S2S_MALE")
-                return ATIOutboundAllMessages.patronProfileGenderType.Male;
+                return ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfileGenderType.Male;
             else if (gender.ToUpper() == "F" || gender.ToUpper() == "FEMALE" || gender.ToUpper() == "S2S_FEMALE")
-                return ATIOutboundAllMessages.patronProfileGenderType.Female;
+                return ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfileGenderType.Female;
             else
-                return ATIOutboundAllMessages.patronProfileGenderType.Unknown;
+                return ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfileGenderType.Unknown;
         }
 
         /// <summary>
