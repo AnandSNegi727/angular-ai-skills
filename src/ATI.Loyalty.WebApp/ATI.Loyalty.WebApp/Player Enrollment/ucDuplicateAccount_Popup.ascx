@@ -82,7 +82,7 @@
                          Width="70">
                         <Header Text="<%$Resources:Global, TierName %>" CssClass="grid-header header"></Header>
                     </ig:BoundDataField>    
-                    <ig:BoundDataField DataFieldName="IsDAP" Key="IsDAP" Hidden="true" HtmlEncode="false">                      
+                    <ig:BoundDataField DataFieldName="HasDapPlan" Key="HasDapPlan" Hidden="true" HtmlEncode="false">                                          
                     </ig:BoundDataField>
                     <ig:BoundDataField DataFieldName="Match" Key="Match" Header-Text="Match" Width="80">
                         <Header Text="<%$Resources:Global, MatchPercent %>" CssClass="grid-header header"></Header>
