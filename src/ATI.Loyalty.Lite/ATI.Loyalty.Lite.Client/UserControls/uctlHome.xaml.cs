@@ -2947,7 +2947,7 @@ namespace HALo.SideCar.Client.UserControls
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Visible;
 
                             DashboardTierRetainPointsLabel.Text = $"{TIERPOINTRETAIN_COLUMN}:";
-                            DashboardTierRetainPointsValue.Content = (!string.IsNullOrEmpty(Convert.ToDateTime(objAccountDetailsInfo.ExpirationDate).ToString("d")) && objAccountDetailsInfo.ExpirationDate != DateTime.MinValue && objAccountDetailsInfo.ExpirationDate != DateTime.MaxValue) ? $"{objAccountDetailsInfo.PointsToRetainTier} by {objAccountDetailsInfo.ExpirationDate.ToShortDateString()}" : $"{objAccountDetailsInfo.PointsToRetainTier}";
+                            DashboardTierRetainPointsValue.Text = (!string.IsNullOrEmpty(Convert.ToDateTime(objAccountDetailsInfo.ExpirationDate).ToString("d")) && objAccountDetailsInfo.ExpirationDate != DateTime.MinValue && objAccountDetailsInfo.ExpirationDate != DateTime.MaxValue) ? $"{objAccountDetailsInfo.PointsToRetainTier} by {objAccountDetailsInfo.ExpirationDate.ToShortDateString()}" : $"{objAccountDetailsInfo.PointsToRetainTier}";
                             DashboardTierRetainPoints.Visibility = Visibility.Visible;
                         }
 
