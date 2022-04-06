@@ -54,14 +54,14 @@
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             }),
-            $('#<%=lstPropertySearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+                $('#<%=lstPropertySearch.ClientID%>').multiselect({
+                    buttonClass: 'form-control form-control-sm text-left',
+                    buttonWidth: '100%',
+                    maxHeight: 300,
+                    numberDisplayed: 1,
+                    includeSelectAllOption: true,
+                    selectAllNumber: false,
+                    nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
@@ -447,7 +447,7 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
+                                                       <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
                                                             Text='<%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>'>
                                     <%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>
                                                         </asp:Label>
@@ -462,10 +462,10 @@
                                                             </div>
                                                         </div>
                                                     </HeaderTemplate>
-                                                    <ItemTemplate>
-                                                        <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
-                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "0"? Localize("N") : Localize("Y")%>'>
-                                    <%# Eval("IsPrivate").ToString() == "0"? Localize("N") : Localize("Y")%>                                                            
+                                                    <ItemTemplate>                                                       
+                                                       <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
                                                         </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
