@@ -1,4 +1,4 @@
-﻿using HA.HALo.Common.Shared;
+﻿using ATI.Loyalty.Common.Shared;
 using System;
 
 namespace QuickMerge.Wrappers

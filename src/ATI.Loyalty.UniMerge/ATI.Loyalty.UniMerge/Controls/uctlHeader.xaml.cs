@@ -4,7 +4,7 @@ using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 
 namespace QuickMerge.Controls

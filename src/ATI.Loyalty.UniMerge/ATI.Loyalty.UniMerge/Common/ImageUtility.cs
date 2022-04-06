@@ -2,7 +2,7 @@
 using System.IO;
 using System.Windows.Media.Imaging;
 using QuickMerge.DAL;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 
 namespace QuickMerge.Common

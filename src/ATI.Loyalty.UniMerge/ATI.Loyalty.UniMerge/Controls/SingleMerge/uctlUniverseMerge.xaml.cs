@@ -1,6 +1,6 @@
-﻿using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using LoggingManager = HA.HALo.Common.Shared.LoggingManager;
+using LoggingManager = ATI.Loyalty.Common.Shared.LoggingManager;
 
 namespace QuickMerge.Controls.SingleMerge
 {
