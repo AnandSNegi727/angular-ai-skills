@@ -1,4 +1,4 @@
-﻿/*=================================================================================    
+/*=================================================================================    
 * Author        : Unknown 
 * Created On    : Unknown   
 * Description   : Database Operation for Bulk Uploading
@@ -16,7 +16,7 @@ using System.Windows.Threading;
 using Ati.Buckets.Models.Messages.Request;
 using Ati.BulkUpdateUtility.HALoProcessor;
 using Ati.BulkUpdateUtility.Uploader;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Entities;

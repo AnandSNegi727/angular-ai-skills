@@ -1,4 +1,4 @@
-﻿using HALo.BulkUpdateUtility.DAL;
+using HALo.BulkUpdateUtility.DAL;
 
 namespace HALo.BulkUpdateUtility.Rollback
 {

@@ -4,7 +4,7 @@ using OfferUploadUtility.Entities;
 using System;
 using System.Data;
 using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 
 namespace OfferUploadUtility.Uploader
 {

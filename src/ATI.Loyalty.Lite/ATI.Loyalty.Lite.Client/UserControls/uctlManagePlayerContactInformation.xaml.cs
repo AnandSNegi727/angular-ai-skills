@@ -25,10 +25,7 @@ namespace HALo.SideCar.Client.UserControls
         /// The deceased flag
         /// </summary>
         private const string DECEASED_FLAG = "deceased";
-        /// <summary>
-        /// The new flagtypename
-        /// </summary>
-        private const string DECEASEDINACTIVE_FLAG = "Deceased/Inactive";
+
         /// <summary>
         /// The dap player deny
         /// </summary>
@@ -79,7 +76,7 @@ namespace HALo.SideCar.Client.UserControls
             this.addPlayerAuthPopUp.AuthorizationConfirmed += new uctlAuthorizationBox.authorizationconfirmed(addPlayerAuthPopUp_AuthorizationConfirmed);
             _Victim = ClientManager.objPlayerSearch.IsPlayerMerged;
             _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
-            _Archived= ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+            _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
         }
 
         private void SetDefaultPermissions()
@@ -340,12 +337,7 @@ namespace HALo.SideCar.Client.UserControls
             List<FlagType> flagTypes = clientmanager.GetPlayerStatusFlagsList(ClientManager.AccountDetails.PlayerId);
             foreach (FlagType type in flagTypes)
             {
-                if (type.FlagTypeName.ToLower() == DECEASED_FLAG)
-                {
-                    type.FlagTypeName = DECEASEDINACTIVE_FLAG;
-                    if (type.Active)
-                        IsDeceased = true;
-                }
+                IsDeceased = type.FlagTypeName.ToLower() == DECEASED_FLAG && type.Active;
                 Flags.Add(new CheckedListItem<FlagType>(type, type.Active));
             }
             lstPlayerFlag.ItemsSource = Flags;
@@ -474,7 +466,7 @@ namespace HALo.SideCar.Client.UserControls
                 lblMessage.Content = string.Empty;
                 foreach (CheckedListItem<FlagType> type in Flags)
                 {
-                    if (type.Item.FlagTypeName == DECEASEDINACTIVE_FLAG && !type.IsChecked)
+                    if (type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && !type.IsChecked)
                     {
                         isUnDeceased = true;
 
@@ -507,7 +499,7 @@ namespace HALo.SideCar.Client.UserControls
                         playerFlag.AuthorizerID = null;
                         clientmanager.UpdatePlayerStatusFlags(playerFlag);
 
-                        if(!IsDeceased && type.Item.FlagTypeName == DECEASEDINACTIVE_FLAG && type.IsChecked)
+                        if (!IsDeceased && type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && type.IsChecked)
                         {
                             clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
                         }
@@ -911,7 +903,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
             _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
-            if (_Victim || _Deceased|| _Archived)
+            if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
                 ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
@@ -1148,7 +1140,7 @@ namespace HALo.SideCar.Client.UserControls
                 foreach (CheckedListItem<FlagType> type in Flags)
                 {
                     bool isDeceasedRemoval = false;
-                    isDeceasedRemoval = (IsDeceased && type.Item.FlagTypeName == DECEASEDINACTIVE_FLAG && !type.IsChecked) ? true : false;
+                    isDeceasedRemoval = (IsDeceased && type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && !type.IsChecked) ? true : false;
                     playerFlag = new PlayerStatusFlags();
                     playerFlag.FlagTypeID = Convert.ToInt64(type.Item.FlagTypeID);
                     playerFlag.Active = Convert.ToBoolean(type.IsChecked);
@@ -1158,7 +1150,7 @@ namespace HALo.SideCar.Client.UserControls
                     playerFlag.UserID = ClientManager.LogedInUser;
                     playerFlag.Source = ClientManager.Source;
                     playerFlag.TransactionDate = DateTime.Now;
-                    playerFlag.AuthorizerID = isDeceasedRemoval? ClientManager.SecondaryAuthUser : null;
+                    playerFlag.AuthorizerID = isDeceasedRemoval ? ClientManager.SecondaryAuthUser : null;
                     clientmanager.UpdatePlayerStatusFlags(playerFlag);
                     if (isDeceasedRemoval)
                     {

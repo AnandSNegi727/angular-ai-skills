@@ -159,7 +159,7 @@
                                 </div>
                                 <div class="row form-group">
                                     <div class="col-12 col-md-12">
-                                        <asp:CheckBox runat="server" Visible="False" ID="chkDeceased" Text="Deceased/Inactive Player" AutoPostBack="True" Checked="True" OnCheckedChanged="OnCheckedChanged" />
+                                        <asp:CheckBox runat="server" Visible="False" ID="chkDeceased" Text="<%$Resources:DeceasedPlayerText %>" AutoPostBack="True" Checked="True" OnCheckedChanged="OnCheckedChanged" />
                                     </div>
                                 </div>
                                 <div class="gapNew">

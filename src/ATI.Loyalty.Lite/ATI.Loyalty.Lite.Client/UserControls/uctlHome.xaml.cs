@@ -449,6 +449,10 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         private const string SC_RESETPIN = "SC_PINRESET";
         private const string Merge_Error_Flag_Message = "Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.";
+        /// <summary>
+        /// The tierpoint retain column
+        /// </summary>
+        private const string TIERPOINTRETAIN_COLUMN = "Need to Retain Tier";
         #endregion
 
 
@@ -2181,7 +2185,7 @@ namespace HALo.SideCar.Client.UserControls
                         Show_UserControl(UIHelper.DashboardProfitability);
                         break;
                     case "PLAYERARCHIVALSTATUS":
-                        if (IsDAPPlayer())
+                        if (IsDAPPlayer() || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
                         {
                             App.getMessage("DAPPlDeny");
                             UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
@@ -2929,6 +2933,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Collapsed;
+                            DashboardTierRetainPoints.Visibility = Visibility.Collapsed;
                         }
                         else
                         {
@@ -2940,6 +2945,14 @@ namespace HALo.SideCar.Client.UserControls
 
                             DashboardTierPoints.Visibility = Visibility.Visible;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Visible;
+
+                            string PointsToRetainTier = "0";
+                            var bucketPrecisionSymbol = GetBucketPrecisionWithSymbol();
+                            PointsToRetainTier = GetFormatedBalance(objAccountDetailsInfo.PointsToRetainTier, bucketPrecisionSymbol.Item1, bucketPrecisionSymbol.Item2);
+
+                            DashboardTierRetainPointsLabel.Text = $"{TIERPOINTRETAIN_COLUMN}:";
+                            DashboardTierRetainPointsValue.Text = (!string.IsNullOrEmpty(Convert.ToDateTime(objAccountDetailsInfo.ExpirationDate).ToString("d")) && objAccountDetailsInfo.ExpirationDate != DateTime.MinValue && objAccountDetailsInfo.ExpirationDate != DateTime.MaxValue) ? $"{PointsToRetainTier} by {objAccountDetailsInfo.ExpirationDate.ToShortDateString()}" : $"{PointsToRetainTier}";
+                            DashboardTierRetainPoints.Visibility = Visibility.Visible;
                         }
 
                         function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEW_PROMO_BALANCES);
@@ -3825,6 +3838,38 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.Title = GlobalConstants.MergeErrorFlag;
             ClientManager.Message = Merge_Error_Flag_Message;
             UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+        }
+
+        private Tuple<short, string> GetBucketPrecisionWithSymbol()
+        {
+            var bucketInfoCollection = ClientManager.BucketInfoCollection;
+            var bucketViewInfoCollection = ClientManager.AllBucketViews;
+            int primaryBucketId = 0;
+
+            if (bucketInfoCollection != null)
+            {
+                var pointBucketViewId = bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(GlobalConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+                var bucketViewIds = new List<int>();
+                if (pointBucketViewId != 0)
+                    bucketViewIds.Add(pointBucketViewId);
+
+                var tierPointBucketView = bucketViewInfoCollection.SingleOrDefault(b => b.Id.Equals(pointBucketViewId));
+
+                foreach (var bucket in tierPointBucketView.BucketInfo)
+                {
+                    if (bucket.IsPrimaryBucket)
+                        primaryBucketId = bucket.Id;
+                }
+
+                var bucketInfo = bucketInfoCollection.SingleOrDefault(b => b.ID == primaryBucketId);
+
+                if (bucketInfo != null)
+                {
+                    return new Tuple<short, string>(bucketInfo.DataPrecision, bucketInfo.CurrencySymbol);
+                }
+            }
+
+            return new Tuple<short, string>(0, null);
         }
     }
 }

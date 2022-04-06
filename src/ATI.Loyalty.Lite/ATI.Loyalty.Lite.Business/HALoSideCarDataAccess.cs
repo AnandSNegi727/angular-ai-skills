@@ -2312,6 +2312,7 @@ namespace HALo.SideCar.Business
                 objAcc.CurrentTier = objTierinfo.CurrentTier;
                 objAcc.NextTier = objTierinfo.NextTier;
                 objAcc.ExpirationDate = objTierinfo.ExpirationDate;
+                objAcc.PointsToRetainTier = objTierinfo.PointsToRetainTier;
                 objAcc.MissingInfo = objmiss.EndInvoke(tagMiss);
                 objAcc.Flag = objStat.EndInvoke(tagStat);
 
@@ -2618,6 +2619,7 @@ namespace HALo.SideCar.Business
                     objTier.PlayerId = item.PlayerID;
                     objTier.StatusPoints = item["TierPointBalance"] == DBNull.Value ? 0 : item.TierPointBalance;
                     objTier.ExpirationDate = item["Expirationdate"] == DBNull.Value ? DateTime.MinValue : item.Expirationdate;
+                    objTier.PointsToRetainTier = item["PointsToRetainTier"] == DBNull.Value ? 0 : item.PointsToRetainTier;
                 }
             }
             catch (Exception ex)
@@ -7158,7 +7160,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public static List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", bool? DapOverride = false, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public static List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> offersList = new List<Offer>();
             try
@@ -7170,7 +7172,6 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIds);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultPropertyID);
                 db.AddInParameter(dbCommand, "@StatusList", DbType.String, statusList);
-                db.AddInParameter(dbCommand, "@DapOverride", DbType.Boolean, DapOverride);
                 if(!string.IsNullOrEmpty(offerName))
                     db.AddInParameter(dbCommand, "@OfferName", DbType.String, offerName);
                 if(validFromDate != null)
@@ -7200,6 +7201,7 @@ namespace HALo.SideCar.Business
                         objPlayerOffer.Amount = DataParser.GetSafeDecimal(reader, "Amount", 0);
                         objPlayerOffer.PropertyName = DataParser.GetSafeString(reader, "PropertyName", string.Empty);
                         objPlayerOffer.Kiosk = DataParser.GetSafeInt(reader, "IsKiosk", 0) == 0 ? "N" : "Y";
+                        objPlayerOffer.PrivateOffer = DataParser.GetSafeBool(reader, "IsPrivate", false) == false ? "N" : "Y";
                         offersList.Add(objPlayerOffer);
                     }
                     reader.NextResult();
@@ -7248,7 +7250,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null,DateTime? fromDate = null, DateTime? toDate = null)
+        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> offersList = new List<Offer>();
             try
@@ -7267,7 +7269,9 @@ namespace HALo.SideCar.Business
                 if (fromDate.HasValue)
                     db.AddInParameter(dbCommand, "@ValidFromDate", DbType.DateTime, fromDate.Value);
                 if (toDate.HasValue)
-                    db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, toDate.Value);               
+                    db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, toDate.Value);
+                if (isPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, isPrivate.Value);
 
                 using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
@@ -7287,6 +7291,7 @@ namespace HALo.SideCar.Business
                             data.IsKiosk = SafeDataUtil.SafeBool(drow["IsKiosk"].ToString());
                             data.Restricted = SafeDataUtil.SafeInt(drow["BlackOut"]) > 0 ? "R" : string.Empty;
                             data.IsCurrentlyRestricted = SafeDataUtil.SafeInt(drow["BlackOut"]) == 1 && data.Restricted == "R" ? true : false;
+                            data.PrivateOffer = SafeDataUtil.SafeBool(drow["IsPrivate"].ToString()) ? "Y" : "N";
                             offersList.Add(data);
                         }
                     }
@@ -10569,7 +10574,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;CountryCode&gt;.
         /// </returns>
-        public static List<CountryCode> GetCountryCodeList(long? propertyId = null, long? CountryCodeId = null)
+        public static List<CountryCode> GetCountryCodeList(long? propertyId = null, long? CountryCodeId = null, string countryCode = "")
         {
             List<CountryCode> objList = new List<CountryCode>();
             Database db = DatabaseFactory.CreateDatabase();
@@ -10577,6 +10582,8 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, CountryCodeId);
+            if (!string.IsNullOrEmpty(countryCode))
+                db.AddInParameter(dbCommand, "@CountryCode", DbType.String, countryCode);
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
@@ -12494,13 +12501,15 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetStateCodeList(long? countryCodeId = null)
+        public static DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             var ds = new DataSet();
             var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_StateCode_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@CountryCodeId", DbType.Int64, countryCodeId);
+            if (!string.IsNullOrEmpty(stateCode))
+                db.AddInParameter(dbCommand, "@StateCode", DbType.String, stateCode);
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);

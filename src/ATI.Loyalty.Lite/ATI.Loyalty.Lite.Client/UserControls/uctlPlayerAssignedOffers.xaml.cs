@@ -87,11 +87,11 @@ namespace HALo.SideCar.Client.UserControls
         }
 
         private void ManagePanels()
-        {           
+        {
             AddActiveOfferStackPanel.Visibility = Visibility.Visible;
             if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWALLOFFERS") == null)
                 AddActiveOfferStackPanel.Visibility = Visibility.Collapsed;
-        }       
+        }
 
         /// <summary>
         /// Filters the offers.
@@ -143,7 +143,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                     statusList = statusList.Substring(1, statusList.Length - 1);
 
-                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID,propId,statusList, false, txtOfferName.Text,
+                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
 
                 BindOffers(playerAssignedOffers);
@@ -720,7 +720,7 @@ namespace HALo.SideCar.Client.UserControls
             if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                 statusList = statusList.Substring(1, statusList.Length - 1);
 
-            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, false, txtOfferName.Text,
+            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
             if (playerAssignedOffers == null || (playerAssignedOffers != null && playerAssignedOffers.Count == 0))
             {

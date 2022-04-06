@@ -96,5 +96,6 @@ namespace Entity
         public bool IsKiosk { get; set; }
 
         public string AmountStr { get; set; }
+        public bool IsPrivate { get; set; }
     }
 }
