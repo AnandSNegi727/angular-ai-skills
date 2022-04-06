@@ -162,17 +162,11 @@
     <data name="CASHABLE" xml:space="preserve">
     <value>Cashable</value>
   </data>
-    <data name="CASHABLE_FILTER" xml:space="preserve">
-    <value>Cashable</value>
-  </data>
     <data name="CHANGING_BV_RESULT" xml:space="preserve">
     <value>Changing the Primary Bucket view will result in 'View Value Multipliers' being reset to 1.0</value>
   </data>
     <data name="COMBINED_BUCKET_VIEW" xml:space="preserve">
     <value>Consolidated Bucket View</value>
-  </data>
-    <data name="COMPONOASIS_FILTER" xml:space="preserve">
-    <value>CompOnOasis</value>
   </data>
     <data name="COMP_ON_OASIS" xml:space="preserve">
     <value>Comp on Oasis</value>
@@ -195,16 +189,10 @@
     <data name="DISPLAY_NAME_EXISTS" xml:space="preserve">
     <value>Bucket View Display Name already exists.</value>
   </data>
-    <data name="DISPLAY_NAME_FILTER" xml:space="preserve">
-    <value>DisplayName</value>
-  </data>
     <data name="DISPLAY_NAME_REQUIRED" xml:space="preserve">
     <value>Display Name is required.</value>
   </data>
     <data name="DOWNLOADABLE" xml:space="preserve">
-    <value>Downloadable</value>
-  </data>
-    <data name="DOWNLOADABLE_FILTER" xml:space="preserve">
     <value>Downloadable</value>
   </data>
     <data name="GO_TO_BV_EXCEPTIONS" xml:space="preserve">
@@ -265,9 +253,6 @@
     <value>Select the 'Consolidated Bucket View' option to add more buckets.</value>
   </data>
     <data name="NAME" xml:space="preserve">
-    <value>Name</value>
-  </data>
-    <data name="NAME_FILTER" xml:space="preserve">
     <value>Name</value>
   </data>
     <data name="NEXT" xml:space="preserve">
@@ -332,9 +317,6 @@
   </data>
     <data name="XML_NAME_EXISTS" xml:space="preserve">
     <value>Bucket View XML Return Name already exists.</value>
-  </data>
-    <data name="XML_NAME_FILTER" xml:space="preserve">
-    <value>XmlName</value>
   </data>
     <data name="XML_NAME_REQUIRED" xml:space="preserve">
     <value>Xml Return Name is required.</value>

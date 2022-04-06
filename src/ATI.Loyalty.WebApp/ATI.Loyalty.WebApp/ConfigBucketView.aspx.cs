@@ -276,32 +276,32 @@ namespace HA.HALo.WebApp
                 extendedBucketViewList = extendedBucketViewList.FindAll(x => !x.IsActive);
             }
 
-            if (filterType.IsIn(Localize("NAME_FILTER")))
+            if (filterType.IsIn(Localize("NAME")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
                 lstBucketView.DataTextField = "Name";
             }
-            else if (filterType.IsIn(Localize("DISPLAY_NAME_FILTER")))
+            else if (filterType.IsIn(Localize("DISPLAY_NAME")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
                 lstBucketView.DataTextField = "DisplayName";
             }
-            else if (filterType.IsIn(Localize("XML_NAME_FILTER")))
+            else if (filterType.IsIn(Localize("XML_RETURN_NAME")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.XmlName);
                 lstBucketView.DataTextField = "XmlName";
             }
-            else if (filterType.IsIn(Localize("DOWNLOADABLE_FILTER")))
+            else if (filterType.IsIn(Localize("DOWNLOADABLE")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsDownloadable).OrderBy(x => x.IsDownloadable);
                 lstBucketView.DataTextField = "Name";
             }
-            else if (filterType.IsIn(Localize("CASHABLE_FILTER")))
+            else if (filterType.IsIn(Localize("CASHABLE")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsCashable).OrderBy(x => x.Name);
                 lstBucketView.DataTextField = "Name";
             }
-            else if (filterType.IsIn(Localize("COMPONOASIS_FILTER")))
+            else if (filterType.IsIn(Localize("COMP_ON_OASIS")))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsComp).OrderBy(x => x.Name);
                 lstBucketView.DataTextField = "Name";
@@ -2283,7 +2283,8 @@ namespace HA.HALo.WebApp
                     ddlExtStatus_SelectedIndexChanged(null, null);
                     lstBucketView.SelectedValue = newBucketId.ToString();
                     int.TryParse(newBucketId.ToString(), out int bucketId);
-                    DisplayExtendedBucketView(bucketId);
+                    if (!string.IsNullOrEmpty(lstBucketView.SelectedValue))
+                        DisplayExtendedBucketView(bucketId);
                     lblExtMessage.Text = Localize("BV_SAVE_SUCCESS");
                     lblExtMessage.ForeColor = System.Drawing.Color.Green;
                 }
