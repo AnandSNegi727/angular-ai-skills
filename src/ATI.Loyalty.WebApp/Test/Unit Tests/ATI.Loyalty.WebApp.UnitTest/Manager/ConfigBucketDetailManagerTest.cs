@@ -86,6 +86,19 @@ namespace WebApp.UnitTest.Manager
                 Assert.AreEqual(typeof(SqlException), ex.GetType());
             }
         }
+
+        [TestMethod]
+        public void Execute_GetAllBucket()
+        {
+            //Arrange
+            _dal.Setup(fake => fake.getBucket()).Returns(new DataSet());
+
+            //Act
+            DataSet result = _manager.GetBucket();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
         #endregion
     }
 }
