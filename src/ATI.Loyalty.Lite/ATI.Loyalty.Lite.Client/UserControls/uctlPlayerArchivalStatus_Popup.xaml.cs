@@ -50,13 +50,14 @@ namespace HALo.SideCar.Client.UserControls
         private const string ReasonCodeKey = "ReasoncodeID";
         #endregion
 
-        ClientManager clientManager = new ClientManager();
+        private readonly ClientManager _clientManager;
         PlayerArchivalStatusVM _playerArchivalStatusVM = new PlayerArchivalStatusVM();
         DataTable dtPlayerArchivalStatus = new DataTable();
 
         public PlayerArchivalStatus_Popup()
         {
             InitializeComponent();
+            _clientManager = new ClientManager();
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
@@ -90,6 +91,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (CheckAuthorization())
                 {
+
                     dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
                     bool flagArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "Archive" ? true : false;
                     bool flagUnArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "UnArchive" ? true : false;
@@ -110,7 +112,9 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        operationSuccess = _playerArchivalStatusVM.SetPlayerArchive(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, ClientManager.PropertyID);
+                        var properties = _clientManager.GetUniversePropCode(true);
+                        var universeProperty = properties.FirstOrDefault();
+                        operationSuccess = _playerArchivalStatusVM.SetPlayerArchive(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
                         if (operationSuccess)
                         {
                             dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
@@ -169,7 +173,7 @@ namespace HALo.SideCar.Client.UserControls
                 dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
                 bool flagDoNotArchive = dtPlayerArchivalStatus.Rows[0][OperationType].ToString() == "Archive" ? true : false;
                 unarchiveObj.PlayerID = (Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                List<FlagType> dsFlagTypeStatus = clientManager.GetPlayerStatusFlagsList(unarchiveObj.PlayerID, true);
+                List<FlagType> dsFlagTypeStatus = _clientManager.GetPlayerStatusFlagsList(unarchiveObj.PlayerID, true);
                 if (dsFlagTypeStatus.Count > 0)
                 {
                     unarchiveObj.FlagTypeId = dsFlagTypeStatus.AsEnumerable().FirstOrDefault(x => x.FlagTypeName == Add_DoNotArchive).FlagTypeID;
@@ -330,14 +334,15 @@ namespace HALo.SideCar.Client.UserControls
         private void ResetAuthorizationBox()
         {
             lblPassword.Visibility =
-                            PasswordTextBox.Visibility =
-                            PasswordRequiredTextBlock.Visibility =
-                            lblReason.Visibility =
-                            AuthReasonCodeComboBox.Visibility =
-                            AuthReasonCodeRequiredTextBlock.Visibility =
-                            lblComment.Visibility =
-                            CommentTextBox.Visibility =
-                            CommentRequiredTextBlock.Visibility = Visibility.Collapsed;
+            PasswordTextBox.Visibility =
+            PasswordRequiredTextBlock.Visibility =
+            lblReason.Visibility =
+            AuthReasonCodeComboBox.Visibility =
+            AuthReasonCodeRequiredTextBlock.Visibility =
+            lblComment.Visibility =
+            CommentTextBox.Visibility =
+            CommentRequiredTextBlock.Visibility = Visibility.Collapsed;
+
             PasswordTextBox.Password = string.Empty;
             CommentTextBox.Text = string.Empty;
         }
@@ -349,7 +354,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.OverrideType = archived ? ClientManager.OverRideType.ManualPlayerRecovery : ClientManager.OverRideType.ManualPlayerArchive;
 
-                var overrideTypes = clientManager.getOverrideTypes();
+                var overrideTypes = _clientManager.getOverrideTypes();
                 App.OverrideTypeInfoList = (overrideTypes != null && overrideTypes.Count > 0) ? overrideTypes : App.OverrideTypeInfoList;
                 auth = App.OverrideTypeInfoList.FirstOrDefault(t => t.OverrideTypeId == Convert.ToInt64(ClientManager.OverrideType));
 
@@ -421,7 +426,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (success && (PasswordRequiredTextBlock.Visibility == Visibility.Visible || (PasswordTextBox.Visibility == Visibility.Visible && PasswordTextBox.Password.Trim() != string.Empty)))
                 {
-                    validated = clientManager.validateUser(App.UserName, PasswordTextBox.Password.Trim(), App.DomainName);
+                    validated = _clientManager.validateUser(App.UserName, PasswordTextBox.Password.Trim(), App.DomainName);
                     if (!validated)
                     {
                         lblMessage.Content = "Invalid password.";
