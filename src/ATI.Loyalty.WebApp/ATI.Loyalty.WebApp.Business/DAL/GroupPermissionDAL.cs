@@ -39,7 +39,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// The sc unfreeze account
         /// </summary>
         private const string SC_UNFREEZEACCOUNT = "SC_UNFREEZEACCOUNT";
-      
+
         /// <summary>
         /// The configure promo expiration
         /// </summary>
@@ -189,7 +189,7 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "DELETEMENU")
                         {
                             ObjGroupPermissionInfo.DELETEMENU = true;
-                        }  
+                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITUNIVERSAL")
                         {
                             ObjGroupPermissionInfo.EDITUNIVERSAL = true;
@@ -329,7 +329,7 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ADJCHOICECREDIT")
                         {
                             ObjGroupPermissionInfo.ADJCHOICECREDIT = true;
-                        }                       
+                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "REDEEMCHOICECREDIT")
                         {
                             ObjGroupPermissionInfo.REDEEMCHOICECREDIT = true;
@@ -798,7 +798,7 @@ namespace HA.HALo.WebApp.BUSINESS
                             ObjGroupPermissionInfo.PLAYERARCHIVECONFIGURATION = true;
 
                         }
-                        else if(dataReader[FUNCTION_NAME].ToString().ToUpper() == "ARCHIVEPLAYER")
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "ARCHIVEPLAYER")
                         {
                             ObjGroupPermissionInfo.ARCHIVEPLAYER = true;
                         }
@@ -809,7 +809,7 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RECOVERARCHIVEDPLAYER")
                         {
                             ObjGroupPermissionInfo.RECOVERARCHIVEDPLAYER = true;
-                        }                        
+                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PLAYERBULKARCHIVE")
                         {
                             ObjGroupPermissionInfo.PLAYERBULKARCHIVE = true;
@@ -825,7 +825,7 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTODAYSCOMP")
                         {
                             ObjGroupPermissionInfo.VIEWTODAYSCOMP = true;
-                        }                       
+                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWHOTELRESERVATION")
                         {
                             ObjGroupPermissionInfo.VIEWHOTELRESERVATION = true;
@@ -907,7 +907,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWRUNNINGBALANCESTAB") { ObjGroupPermissionInfo.VIEWRUNNINGBALANCESTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCOMPEARNINGSTAB") { ObjGroupPermissionInfo.VIEWCOMPEARNINGSTAB = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERPOINTEARNINGSTAB") { ObjGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB = true; }                        
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERPOINTEARNINGSTAB") { ObjGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORYTAB") { ObjGroupPermissionInfo.VIEWTIERHISTORYTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTRIPSTAB") { ObjGroupPermissionInfo.VIEWTRIPSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPLOADPROPERTYIMAGE") { ObjGroupPermissionInfo.UPLOADPROPERTYIMAGE = true; }
@@ -1250,7 +1250,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
                         //Nine Digit External ID
                         else if (dataReader["FunctionName"].ToString().ToUpper().Trim() == "VIEWNINEDIGITEXTERNALID") { ObjGroupPermissionInfo.VIEWNINEDIGITEXTERNALID = true; }
-                        
+
                         //Managed Restricted Permission
                         else if (dataReader["FunctionName"].ToString().ToUpper().Trim() == "VIEWRESTRICTEDPERMISSIONS") { ObjGroupPermissionInfo.VIEWRESTRICTEDPERMISSIONS = true; }
                         else if (dataReader["FunctionName"].ToString().ToUpper().Trim() == "SAVERESTRICTEDPERMISSIONS") { ObjGroupPermissionInfo.SAVERESTRICTEDPERMISSIONS = true; }
@@ -1292,14 +1292,16 @@ namespace HA.HALo.WebApp.BUSINESS
 
                         //For viewing player earning tab
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWPLAYERBUCKETEARNING") { ObjGroupPermissionInfo.VIEWPLAYERBUCKETEARNING = true; }
-                        
+
                         //GameParPercent and CalTheoPct
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "GAMEPARPERCENTAGE") { ObjGroupPermissionInfo.GAMEPARPERCENTAGE = true; }                        
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "CALCTHEOPCT") { ObjGroupPermissionInfo.CALCTHEOPCT = true; }                        
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SC_GAMEPARPERCENTAGE") { ObjGroupPermissionInfo.SC_GAMEPARPERCENTAGE = true; }                        
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "GAMEPARPERCENTAGE") { ObjGroupPermissionInfo.GAMEPARPERCENTAGE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "CALCTHEOPCT") { ObjGroupPermissionInfo.CALCTHEOPCT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SC_GAMEPARPERCENTAGE") { ObjGroupPermissionInfo.SC_GAMEPARPERCENTAGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SC_CALCTHEOPCT") { ObjGroupPermissionInfo.SC_CALCTHEOPCT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MANAGEPRIVATEOFFER") { ObjGroupPermissionInfo.MANAGEPRIVATEOFFER = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }                       
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
+
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MASSRECOVERARCHIVEDACCOUNTS") { ObjGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = true; }
                     }
                 }
             }
@@ -1443,7 +1445,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
             objGroupPermissionInfo.VIEWPROMOTIONSTAB = false;
             objGroupPermissionInfo.VIEWRUNNINGBALANCESTAB = false;
-            objGroupPermissionInfo.VIEWCOMPEARNINGSTAB = false;            
+            objGroupPermissionInfo.VIEWCOMPEARNINGSTAB = false;
             objGroupPermissionInfo.VIEWOFFERSTAB = false;
             objGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB = false;
             objGroupPermissionInfo.VIEWTIERHISTORYTAB = false;
@@ -1458,7 +1460,7 @@ namespace HA.HALo.WebApp.BUSINESS
             objGroupPermissionInfo.PURGEEXCEPTIONDELETE = false;
             objGroupPermissionInfo.ARCHIVEPLAYER = false;
             objGroupPermissionInfo.DONOTARCHIVE = false;
-            objGroupPermissionInfo.RECOVERARCHIVEDPLAYER = false; 
+            objGroupPermissionInfo.RECOVERARCHIVEDPLAYER = false;
             objGroupPermissionInfo.FLEXRULELISTVIEW = false;
             objGroupPermissionInfo.FLEXRULELISTADD = false;
             objGroupPermissionInfo.FLEXRULELISTEDIT = false;
@@ -1645,7 +1647,7 @@ namespace HA.HALo.WebApp.BUSINESS
             //PBT Configuration
             objGroupPermissionInfo.REPORTPROMOTRANSAUDITLOG = false;
             objGroupPermissionInfo.VIEWPROMOBALANCES = false;
-            objGroupPermissionInfo.SC_VIEWPROMOBALANCES = false;            
+            objGroupPermissionInfo.SC_VIEWPROMOBALANCES = false;
             objGroupPermissionInfo.EDITADJEXPIRATION = false;
             objGroupPermissionInfo.PROMOADJLOCAL = false;
             objGroupPermissionInfo.UNFREEZEACCOUNT = false;
@@ -1708,6 +1710,8 @@ namespace HA.HALo.WebApp.BUSINESS
 
             //Permission for Player Earning Tab
             objGroupPermissionInfo.VIEWPLAYERBUCKETEARNING = false;
+
+            objGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = false;
 
 
         }
