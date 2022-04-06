@@ -599,12 +599,7 @@ namespace HA.HALo.WebApp
                 }
             }
 
-            if (lstPlayerOffers != null && lstPlayerOffers.Count > 0 && !objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER)
-            {
-                lstPlayerOffers.RemoveAll(x => x.IsPrivate == true);
-            }
-            this.grdPlayerOffers.Columns[11].Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
-
+            
             if (lstPlayerOffers != null)
             {
                 grdPlayerOffers.DataSource = lstPlayerOffers;
