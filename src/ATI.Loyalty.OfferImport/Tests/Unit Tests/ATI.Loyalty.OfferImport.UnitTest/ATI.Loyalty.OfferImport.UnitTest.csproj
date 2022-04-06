@@ -74,6 +74,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Uploader\OfferUploaderTest.cs" />
+    <Compile Include="Uploader\PlayerUploaderTest.cs" />
     <Compile Include="Uploader\SegmentToOfferUploadTest.cs" />
     <Compile Include="Uploader\SegmentUploaderTest.cs" />
   </ItemGroup>
