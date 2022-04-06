@@ -5176,12 +5176,12 @@ namespace HALo.SideCar.Service
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns>List&lt;CountryCode&gt;.</returns>
         [OperationBehavior]
-        public List<CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId)
+        public List<CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "")
         {
             List<CountryCode> dsCountryCode = new List<CountryCode>();
             try
             {
-                dsCountryCode = HALoSideCarDataAccess.GetCountryCodeList(propertyId, CountryCodeId);
+                dsCountryCode = HALoSideCarDataAccess.GetCountryCodeList(propertyId, CountryCodeId, countryCode);
             }
             catch (Exception ex)
             {
@@ -6162,12 +6162,12 @@ namespace HALo.SideCar.Service
         /// <param name="countryCodeId">The country code identifier.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetStateCodeList(long? countryCodeId = null)
+        public DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             DataSet ds = new DataSet();
             try
             {
-                ds = HALoSideCarDataAccess.GetStateCodeList(countryCodeId);
+                ds = HALoSideCarDataAccess.GetStateCodeList(countryCodeId, stateCode);
             }
             catch (Exception ex)
             {

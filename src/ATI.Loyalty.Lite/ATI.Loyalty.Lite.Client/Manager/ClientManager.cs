@@ -6385,12 +6385,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;HALo.SideCar.Entity.CountryCode&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId)
+        public List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "")
         {
             List<HALo.SideCar.Entity.CountryCode> dsCountryType = new List<HALo.SideCar.Entity.CountryCode>();
             try
             {
-                dsCountryType = HAloService.GetCountryCodeList(propertyId, CountryCodeId);
+                dsCountryType = HAloService.GetCountryCodeList(propertyId, CountryCodeId, countryCode);
             }
             catch (Exception ex)
             {
@@ -7082,13 +7082,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;StateCodeList&gt;.
         /// </returns>
-        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null)
+        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             DataSet ds = new DataSet();
             List<StateCodeList> stateCodeList = new List<StateCodeList>();
             try
             {
-                ds = HAloService.GetStateCodeList(countryCodeId);
+                ds = HAloService.GetStateCodeList(countryCodeId, stateCode);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     stateCodeList.Add(new StateCodeList

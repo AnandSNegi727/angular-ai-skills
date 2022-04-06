@@ -127,7 +127,7 @@ namespace HALo.SideCar.Client.UserControls
                             }
                             else if (!archiveStatus && operationType == UnArchive)
                             {
-                                //Show Address Verification Pop Up, New UI to be created.
+                                UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
                             }
                             else
                             {
@@ -268,7 +268,7 @@ namespace HALo.SideCar.Client.UserControls
             bool archived = false;
             bool doNotArchive = false;
             DataTable dtArchive = new DataTable();
-            lblMessage.Content = string.Empty;
+            lblMessage.Content = sender.GetType().Name == this.GetType().Name ? string.Empty : lblMessage.Content;
             PlayerActivityTextBox.Text = string.Empty;
             try
             {
@@ -338,6 +338,8 @@ namespace HALo.SideCar.Client.UserControls
                             lblComment.Visibility =
                             CommentTextBox.Visibility =
                             CommentRequiredTextBlock.Visibility = Visibility.Collapsed;
+            PasswordTextBox.Password = string.Empty;
+            CommentTextBox.Text = string.Empty;
         }
 
         private void LoadAuthorizationBox(bool archived)

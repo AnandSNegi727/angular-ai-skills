@@ -10574,7 +10574,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;CountryCode&gt;.
         /// </returns>
-        public static List<CountryCode> GetCountryCodeList(long? propertyId = null, long? CountryCodeId = null)
+        public static List<CountryCode> GetCountryCodeList(long? propertyId = null, long? CountryCodeId = null, string countryCode = "")
         {
             List<CountryCode> objList = new List<CountryCode>();
             Database db = DatabaseFactory.CreateDatabase();
@@ -10582,6 +10582,8 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, PROPERTYID_PARAM, DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, CountryCodeId);
+            if (!string.IsNullOrEmpty(countryCode))
+                db.AddInParameter(dbCommand, "@CountryCode", DbType.String, countryCode);
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
@@ -12499,13 +12501,15 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetStateCodeList(long? countryCodeId = null)
+        public static DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             var ds = new DataSet();
             var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_StateCode_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@CountryCodeId", DbType.Int64, countryCodeId);
+            if (!string.IsNullOrEmpty(stateCode))
+                db.AddInParameter(dbCommand, "@StateCode", DbType.String, stateCode);
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);

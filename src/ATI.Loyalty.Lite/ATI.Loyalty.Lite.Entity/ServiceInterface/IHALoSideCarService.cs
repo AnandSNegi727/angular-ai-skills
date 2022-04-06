@@ -1555,7 +1555,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId);
+        List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "");
 
         /// <summary>
         /// Gets the email type list.
@@ -1860,7 +1860,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="countryCodeId">The country code identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetStateCodeList(long? countryCodeId = null);
+        DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "");
 
         /// <summary>
         /// Gets the nationality list.

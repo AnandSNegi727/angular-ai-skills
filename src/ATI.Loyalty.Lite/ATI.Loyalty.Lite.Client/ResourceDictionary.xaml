@@ -210,4 +210,25 @@
         </Setter>
         <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
+    <Style x:Key="CustomButton" TargetType="Button">
+        <Setter Property="BorderBrush" Value="Black"/>
+        <Setter Property="Foreground" Value="White"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border>
+                        <Border.Background>
+                            <SolidColorBrush x:Name="CustomBackground"
+                                     Color="DarkGray"/>
+                        </Border.Background>
+
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Background="DarkGray" Foreground="Black"  Text="{TemplateBinding Content}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
