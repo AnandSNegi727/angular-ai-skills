@@ -12,6 +12,7 @@ using BUSINESS.Manager;
 using BUSINESS.Utility;
 using HA.Flex.DAL;
 using HA.Flex.Data;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
@@ -258,7 +259,7 @@ namespace HA.HALo.WebApp
             return dsTier.Tables[0].Select("TierID=" + TierID).Count() > 0 ? dsTier.Tables[0].Select("TierID=" + TierID)[0]["TierName"].ToString() : string.Empty;
         }
 
-        private void SearchBucketView(string status = ACTIVE, bool forceReload = false)
+        private void SearchBucketView(string status = ACTIVE, bool forceReload = false, string filterType = "")
         {
             List<BucketViewData> displayList = new List<BucketViewData>();
 
@@ -275,8 +276,42 @@ namespace HA.HALo.WebApp
                 extendedBucketViewList = extendedBucketViewList.FindAll(x => !x.IsActive);
             }
 
-            lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
-            lstBucketView.DataTextField = "Name";
+            if (filterType.IsIn(Localize("NAME_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
+                lstBucketView.DataTextField = "Name";
+            }
+            else if (filterType.IsIn(Localize("DISPLAY_NAME_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
+                lstBucketView.DataTextField = "DisplayName";
+            }
+            else if (filterType.IsIn(Localize("XML_NAME_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.XmlName);
+                lstBucketView.DataTextField = "XmlName";
+            }
+            else if (filterType.IsIn(Localize("DOWNLOADABLE_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsDownloadable).OrderBy(x => x.IsDownloadable);
+                lstBucketView.DataTextField = "Name";
+            }
+            else if (filterType.IsIn(Localize("CASHABLE_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsCashable).OrderBy(x => x.Name);
+                lstBucketView.DataTextField = "Name";
+            }
+            else if (filterType.IsIn(Localize("COMPONOASIS_FILTER")))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsComp).OrderBy(x => x.Name);
+                lstBucketView.DataTextField = "Name";
+            }
+            else
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
+                lstBucketView.DataTextField = "Name";
+            }
+
             lstBucketView.DataValueField = "Id";
             lstBucketView.DataBind();
 
@@ -863,7 +898,7 @@ namespace HA.HALo.WebApp
                 ResetExtendedBucketView();
                 ResetExtendedBucketViewTier();
                 HideAndDisplayBucketPanel("SAVE");
-                SearchBucketView(ddlExtStatus.SelectedItem.Text);
+                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Text);
                 AddExtendedBucketsListBox();
                 hidBucketViewID.Value = NEG_ONE;
                 btnExtSave.Visible = false;
@@ -1247,7 +1282,7 @@ namespace HA.HALo.WebApp
                         ResetExtendedBucketViewTier();
                         ddlExtStatus.SelectedValue = "All";
                         txtFilter.Text = string.Empty;
-                        SearchBucketView("All");
+                        SearchBucketView("All", false, ddlFilterType.SelectedItem.Text);
                         HideAndDisplayBucketPanel(EXTENDEDBUCKETVIEW);
                         DisplayExtendedBucketView(_eBucketViewInfo.Id);
                         AddExtendedBucketsListBox();
@@ -2272,5 +2307,29 @@ namespace HA.HALo.WebApp
 
         #endregion " Save and Update Bucket View"
 
+        protected void ddlFilterType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                lstBucketView.SelectedIndex = -1;
+                txtFilter.Text = string.Empty;
+                ResetExtendedBucketView();
+                ResetExtendedBucketViewTier();
+                HideAndDisplayBucketPanel("SAVE");
+
+                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Text);
+
+                AddExtendedBucketsListBox();
+                hidBucketViewID.Value = NEG_ONE;
+                btnExtSave.Visible = false;
+                pnlExtTier.Visible = false;
+                pnlExtSelectBuckt.Visible = true;
+                SetEBPermissions();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
     }
 }

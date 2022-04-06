@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
+    <!-- 
     Microsoft ResX Schema 
     
     Version 2.0
@@ -59,272 +59,290 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
-    <xsd:element name="root" msdata:IsDataSet="true">
-      <xsd:complexType>
-        <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
             <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" />
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string" />
-              <xsd:attribute name="type" type="xsd:string" />
-              <xsd:attribute name="mimetype" type="xsd:string" />
-              <xsd:attribute ref="xml:space" />
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
             </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string" />
-              <xsd:attribute name="name" type="xsd:string" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="data">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="resheader">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" />
-            </xsd:complexType>
-          </xsd:element>
-        </xsd:choice>
-      </xsd:complexType>
-    </xsd:element>
-  </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="ACTIVE" xml:space="preserve">
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ACTIVE" xml:space="preserve">
     <value>Active</value>
   </data>
-  <data name="ADD_BUCKET_VIEW" xml:space="preserve">
+    <data name="ADD_BUCKET_VIEW" xml:space="preserve">
     <value>Add BucketView</value>
   </data>
-  <data name="ALL" xml:space="preserve">
+    <data name="ALL" xml:space="preserve">
     <value>All</value>
   </data>
-  <data name="ALLOW_AWARDS" xml:space="preserve">
+    <data name="ALLOW_AWARDS" xml:space="preserve">
     <value>Allow Awards</value>
   </data>
-  <data name="ALLOW_CORPORATE_REWARDS" xml:space="preserve">
+    <data name="ALLOW_CORPORATE_REWARDS" xml:space="preserve">
     <value>Allow Corporate Rewards</value>
   </data>
-  <data name="ALLOW_EXCEPTION_VIEWS" xml:space="preserve">
+    <data name="ALLOW_EXCEPTION_VIEWS" xml:space="preserve">
     <value>Allow Exception Views</value>
   </data>
-  <data name="BUCKET_NAME" xml:space="preserve">
+    <data name="BUCKET_NAME" xml:space="preserve">
     <value>Bucket Name</value>
   </data>
-  <data name="BUCKET_VIEW" xml:space="preserve">
+    <data name="BUCKET_VIEW" xml:space="preserve">
     <value>Bucket View</value>
   </data>
-  <data name="BUCKET_VIEW_DETAIL" xml:space="preserve">
+    <data name="BUCKET_VIEW_DETAIL" xml:space="preserve">
     <value>Bucket View Detail</value>
   </data>
-  <data name="BUCKET_VIEW_NAME" xml:space="preserve">
+    <data name="BUCKET_VIEW_NAME" xml:space="preserve">
     <value>Bucket View Name</value>
   </data>
-  <data name="BV_EXISTS" xml:space="preserve">
+    <data name="BV_EXISTS" xml:space="preserve">
     <value>Bucket View Name already exists.</value>
   </data>
-  <data name="BV_SAVE_SUCCESS" xml:space="preserve">
+    <data name="BV_SAVE_SUCCESS" xml:space="preserve">
     <value>Bucket View saved successfully.</value>
   </data>
-  <data name="CANCEL" xml:space="preserve">
+    <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="CAN_NOT_UPDATE_BUCKETVIEW" xml:space="preserve">
+    <data name="CAN_NOT_UPDATE_BUCKETVIEW" xml:space="preserve">
     <value>Can not update primary bucketview multiplier.</value>
   </data>
-  <data name="CASHABLE" xml:space="preserve">
+    <data name="CASHABLE" xml:space="preserve">
     <value>Cashable</value>
   </data>
-  <data name="CHANGING_BV_RESULT" xml:space="preserve">
+    <data name="CASHABLE_FILTER" xml:space="preserve">
+    <value>Cashable</value>
+  </data>
+    <data name="CHANGING_BV_RESULT" xml:space="preserve">
     <value>Changing the Primary Bucket view will result in 'View Value Multipliers' being reset to 1.0</value>
   </data>
-  <data name="COMBINED_BUCKET_VIEW" xml:space="preserve">
+    <data name="COMBINED_BUCKET_VIEW" xml:space="preserve">
     <value>Consolidated Bucket View</value>
   </data>
-  <data name="COMP_ON_OASIS" xml:space="preserve">
+    <data name="COMPONOASIS_FILTER" xml:space="preserve">
+    <value>CompOnOasis</value>
+  </data>
+    <data name="COMP_ON_OASIS" xml:space="preserve">
     <value>Comp on Oasis</value>
   </data>
-  <data name="CONFIGURE_BUCKET_VIEW" xml:space="preserve">
+    <data name="CONFIGURE_BUCKET_VIEW" xml:space="preserve">
     <value>Configure Bucket View</value>
   </data>
-  <data name="DELETE_BUCKET_VIEW" xml:space="preserve">
+    <data name="DELETE_BUCKET_VIEW" xml:space="preserve">
     <value>Delete BucketView</value>
   </data>
-  <data name="DEL_BUCKET_VIEW" xml:space="preserve">
+    <data name="DEL_BUCKET_VIEW" xml:space="preserve">
     <value>Delete Bucket View</value>
   </data>
-  <data name="DEL_BV_NOT_ALLOWED" xml:space="preserve">
+    <data name="DEL_BV_NOT_ALLOWED" xml:space="preserve">
     <value>bucket is active. Deletion of this bucket view is not allowed.</value>
   </data>
-  <data name="DISPLAY_NAME" xml:space="preserve">
+    <data name="DISPLAY_NAME" xml:space="preserve">
     <value>Display Name</value>
   </data>
-  <data name="DISPLAY_NAME_EXISTS" xml:space="preserve">
+    <data name="DISPLAY_NAME_EXISTS" xml:space="preserve">
     <value>Bucket View Display Name already exists.</value>
   </data>
-  <data name="DISPLAY_NAME_REQUIRED" xml:space="preserve">
+    <data name="DISPLAY_NAME_FILTER" xml:space="preserve">
+    <value>DisplayName</value>
+  </data>
+    <data name="DISPLAY_NAME_REQUIRED" xml:space="preserve">
     <value>Display Name is required.</value>
   </data>
-  <data name="DOWNLOADABLE" xml:space="preserve">
+    <data name="DOWNLOADABLE" xml:space="preserve">
     <value>Downloadable</value>
   </data>
-  <data name="GO_TO_BV_EXCEPTIONS" xml:space="preserve">
+    <data name="DOWNLOADABLE_FILTER" xml:space="preserve">
+    <value>Downloadable</value>
+  </data>
+    <data name="GO_TO_BV_EXCEPTIONS" xml:space="preserve">
     <value>Go to Bucket View Exceptions</value>
   </data>
-  <data name="GO_TO_PRIMARY" xml:space="preserve">
+    <data name="GO_TO_PRIMARY" xml:space="preserve">
     <value>Go to Primary</value>
   </data>
-  <data name="ID" xml:space="preserve">
+    <data name="ID" xml:space="preserve">
     <value>ID</value>
   </data>
-  <data name="INACTIVE" xml:space="preserve">
+    <data name="INACTIVE" xml:space="preserve">
     <value>Inactive</value>
   </data>
-  <data name="INCORRECTMAXTRANSACTIONVALUE" xml:space="preserve">
+    <data name="INCORRECTMAXTRANSACTIONVALUE" xml:space="preserve">
     <value>Maximum redemption transaction value can't be greater than maximum daily redemption value.</value>
   </data>
-  <data name="INCORRECTTRANSACTIONVALUE" xml:space="preserve">
+    <data name="INCORRECTTRANSACTIONVALUE" xml:space="preserve">
     <value>Minimum redemption transaction value can't be greater than maximum redemption transaction value.</value>
   </data>
-  <data name="LOADING" xml:space="preserve">
+    <data name="LOADING" xml:space="preserve">
     <value>Loading ...</value>
   </data>
-  <data name="MAX_DAILY_REDEMPTION_VALUE" xml:space="preserve">
+    <data name="MAX_DAILY_REDEMPTION_VALUE" xml:space="preserve">
     <value>Maximum Daily Redemption Value</value>
   </data>
-  <data name="MAX_REDEMPTION_TRAN_VAL" xml:space="preserve">
+    <data name="MAX_REDEMPTION_TRAN_VAL" xml:space="preserve">
     <value>Maximum Redemption Transaction Value</value>
   </data>
-  <data name="MIN_REDEMPTION_TRAN_VAL" xml:space="preserve">
+    <data name="MIN_REDEMPTION_TRAN_VAL" xml:space="preserve">
     <value>Minimum Redemption Transaction Value</value>
   </data>
-  <data name="MOVE_DOWN" xml:space="preserve">
+    <data name="MOVE_DOWN" xml:space="preserve">
     <value>The upper bucket in the list will be consumed first.</value>
   </data>
-  <data name="MOVE_UP" xml:space="preserve">
+    <data name="MOVE_UP" xml:space="preserve">
     <value>The upper bucket in the list will be consumed first.</value>
   </data>
-  <data name="MSG_BV_CANT_DEL" xml:space="preserve">
+    <data name="MSG_BV_CANT_DEL" xml:space="preserve">
     <value>Bucket View can't be deleted as transaction is already placed for this Bucket View.</value>
   </data>
-  <data name="MSG_DEFAULT_BV_NOT_UPDATE" xml:space="preserve">
+    <data name="MSG_DEFAULT_BV_NOT_UPDATE" xml:space="preserve">
     <value>Can not update default bucketview multiplier.</value>
   </data>
-  <data name="MSG_DEL_BUCKETVIEW" xml:space="preserve">
+    <data name="MSG_DEL_BUCKETVIEW" xml:space="preserve">
     <value>Delete will make the bucket view inactive, do you wish to proceed?</value>
   </data>
-  <data name="MSG_DEL_SUCCESS" xml:space="preserve">
+    <data name="MSG_DEL_SUCCESS" xml:space="preserve">
     <value>Bucket View deleted successfully.</value>
   </data>
-  <data name="MSG_ERROR" xml:space="preserve">
+    <data name="MSG_ERROR" xml:space="preserve">
     <value>Error, see log for more details</value>
   </data>
-  <data name="MSG_NAME_REQUIRED" xml:space="preserve">
+    <data name="MSG_NAME_REQUIRED" xml:space="preserve">
     <value>Name is required.</value>
   </data>
-  <data name="MSG_SEL_COMBINED_BUCKET" xml:space="preserve">
+    <data name="MSG_SEL_COMBINED_BUCKET" xml:space="preserve">
     <value>Select the 'Consolidated Bucket View' option to add more buckets.</value>
   </data>
-  <data name="NAME" xml:space="preserve">
+    <data name="NAME" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="NEXT" xml:space="preserve">
+    <data name="NAME_FILTER" xml:space="preserve">
+    <value>Name</value>
+  </data>
+    <data name="NEXT" xml:space="preserve">
     <value>Next</value>
   </data>
-  <data name="NO" xml:space="preserve">
+    <data name="NO" xml:space="preserve">
     <value>NO</value>
   </data>
-  <data name="NO_DATA_EXISTS" xml:space="preserve">
+    <data name="NO_DATA_EXISTS" xml:space="preserve">
     <value>No Data Exist.</value>
   </data>
-  <data name="NO_DATA_RETURNED" xml:space="preserve">
+    <data name="NO_DATA_RETURNED" xml:space="preserve">
     <value>No data was returned.</value>
   </data>
-  <data name="OK" xml:space="preserve">
+    <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="PRIMARY" xml:space="preserve">
+    <data name="PRIMARY" xml:space="preserve">
     <value>Primary</value>
   </data>
-  <data name="PRIMARY_BUCKET" xml:space="preserve">
+    <data name="PRIMARY_BUCKET" xml:space="preserve">
     <value>Primary Bucket</value>
   </data>
-  <data name="PRIMARY_BV_CANT_CHANGED" xml:space="preserve">
+    <data name="PRIMARY_BV_CANT_CHANGED" xml:space="preserve">
     <value>Primary Bucket View can't be changed as transaction is already placed for this Bucket View.</value>
   </data>
-  <data name="PRIMSECONDARYNOTMATCHING" xml:space="preserve">
+    <data name="PRIMSECONDARYNOTMATCHING" xml:space="preserve">
     <value>Buckets are not matching buckets of primary bucketview</value>
   </data>
-  <data name="SAVE" xml:space="preserve">
+    <data name="SAVE" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="SAVE_CHANGES" xml:space="preserve">
+    <data name="SAVE_CHANGES" xml:space="preserve">
     <value>Click Next to save the changes...</value>
   </data>
-  <data name="SEARCH" xml:space="preserve">
+    <data name="SEARCH" xml:space="preserve">
     <value>Search</value>
   </data>
-  <data name="SEC_BUCKET_VIEWS" xml:space="preserve">
+    <data name="SEC_BUCKET_VIEWS" xml:space="preserve">
     <value>Secondary Bucket Views</value>
   </data>
-  <data name="SELECT_BUCKET" xml:space="preserve">
+    <data name="SELECT_BUCKET" xml:space="preserve">
     <value>Please select bucket.</value>
   </data>
-  <data name="SELECT_BUCKETS" xml:space="preserve">
+    <data name="SELECT_BUCKETS" xml:space="preserve">
     <value>Select Buckets</value>
   </data>
-  <data name="SEL_PRIMARY_BUCKET" xml:space="preserve">
+    <data name="SEL_PRIMARY_BUCKET" xml:space="preserve">
     <value>Select Primary Bucket View</value>
   </data>
-  <data name="TIER" xml:space="preserve">
+    <data name="TIER" xml:space="preserve">
     <value>Tier</value>
   </data>
-  <data name="VALUENOTZERO" xml:space="preserve">
+    <data name="VALUENOTZERO" xml:space="preserve">
     <value>Redemption value(s) can't be zero.</value>
   </data>
-  <data name="VIEW_RELATED_BUCKETVIEW" xml:space="preserve">
+    <data name="VIEW_RELATED_BUCKETVIEW" xml:space="preserve">
     <value>View Related BucketView</value>
   </data>
-  <data name="VIEW_VALUE_MULTIPLIER" xml:space="preserve">
+    <data name="VIEW_VALUE_MULTIPLIER" xml:space="preserve">
     <value>View Value Multiplier</value>
   </data>
-  <data name="XML_NAME_EXISTS" xml:space="preserve">
+    <data name="XML_NAME_EXISTS" xml:space="preserve">
     <value>Bucket View XML Return Name already exists.</value>
   </data>
-  <data name="XML_NAME_REQUIRED" xml:space="preserve">
+    <data name="XML_NAME_FILTER" xml:space="preserve">
+    <value>XmlName</value>
+  </data>
+    <data name="XML_NAME_REQUIRED" xml:space="preserve">
     <value>Xml Return Name is required.</value>
   </data>
-  <data name="XML_RETURN_NAME" xml:space="preserve">
+    <data name="XML_RETURN_NAME" xml:space="preserve">
     <value>XML Return Name</value>
   </data>
-  <data name="YES" xml:space="preserve">
+    <data name="YES" xml:space="preserve">
     <value>YES</value>
   </data>
 </root>

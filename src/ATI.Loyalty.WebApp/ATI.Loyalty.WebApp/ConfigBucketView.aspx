@@ -396,6 +396,14 @@
                                             <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
+                                        <asp:DropDownList ID="ddlFilterType" runat="server" CssClass="form-control form-control-sm mb-1" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterType_SelectedIndexChanged">
+                                            <asp:ListItem Text="<%$Resources:NAME_FILTER %>" Value="Name" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:DISPLAY_NAME_FILTER %>" Value="DisplayName"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:XML_NAME_FILTER %>" Value="XmlName"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:DOWNLOADABLE_FILTER %>" Value="Downloadable"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:CASHABLE_FILTER %>" Value="Cashable"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:COMPONOASIS_FILTER %>" Value="CompOnOasis"></asp:ListItem>
+                                        </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="BucketViewSearchList()" onsearch="BucketViewSearchList()" runat="server" placeholder="<%$Resources:SEARCH %>" CssClass="form-control form-control-sm"></asp:TextBox>
                                         <asp:ListBox ID="lstBucketView" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                             Style="height: 492px; border-top: none;" OnSelectedIndexChanged="lstBucketView_SelectedIndexChanged"></asp:ListBox>
