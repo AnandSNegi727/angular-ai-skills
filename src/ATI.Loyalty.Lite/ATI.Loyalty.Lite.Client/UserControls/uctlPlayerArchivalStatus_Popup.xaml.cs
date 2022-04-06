@@ -72,6 +72,33 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+
+            if (count < 1)
+                return null;
+
+            FrameworkElement fe;
+
+            for (int i = 0; i < count; i++)
+            {
+                fe = VisualTreeHelper.GetChild(parent, i) as FrameworkElement;
+                if (fe != null)
+                {
+                    if (fe.Name == name)
+                        return fe;
+
+                    fe = GetDescendantFromName(fe, name);
+                    if (fe != null)
+                        return fe;
+                }
+            }
+
+            return null;
+        }
+
+
         protected void ArchiveButton_Click(object sender, RoutedEventArgs e)
         {
             string operationType = ArchiveButton.Visibility == Visibility.Visible && ArchiveButton.IsEnabled ? Archive : UnArchive;
@@ -128,9 +155,13 @@ namespace HALo.SideCar.Client.UserControls
                                 lblMessage.Visibility = Visibility.Visible;
                                 lblMessage.Foreground = Brushes.Green;
                                 UserControl_Loaded(sender, e);
+                                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                home.DashBoardLoading(ClientManager.objPlayerSearch);
                             }
                             else if (!archiveStatus && operationType == UnArchive)
                             {
+                                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                home.DashBoardLoading(ClientManager.objPlayerSearch);
                                 UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
                             }
                             else
