@@ -2721,12 +2721,12 @@ namespace HALo.SideCar.Service
         /// <param name="statusList">The status list.</param>
         /// <param name="DapOverride">if set to <c>true</c> [dap override].</param>
         /// <returns>List&lt;Offer&gt;.</returns>
-        public List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", bool? DapOverride = false, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> playerOffersList = new List<Offer>();
             try
             {
-                playerOffersList = HALoSideCarDataAccess.GetPlayerOffers(playerId, propertyIds, defaultPropertyID, statusList, DapOverride, offerName, validFromDate,validToDate);
+                playerOffersList = HALoSideCarDataAccess.GetPlayerOffers(playerId, propertyIds, defaultPropertyID, statusList, offerName, validFromDate, validToDate);
             }
             catch (Exception ex)
             {
@@ -2749,13 +2749,13 @@ namespace HALo.SideCar.Service
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns>List&lt;Offer&gt;.</returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null,DateTime? fromDate = null, DateTime? toDate = null)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = HALoSideCarDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate);
+                allActiveOffers = HALoSideCarDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
                 if (allActiveOffers != null && allActiveOffers.Count > 0)
                 {
                     allActiveOffers = allActiveOffers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();

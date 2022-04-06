@@ -4186,12 +4186,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID,string propertyIds = null, string statusList = "1", bool? DapOverride = false,string offerName ="", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID, string propertyIds = null, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> playerOffersList = new List<Offer>();
             try
             {
-                playerOffersList = HAloService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, DapOverride,offerName,validFromDate,validToDate);
+                playerOffersList = HAloService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, offerName, validFromDate, validToDate);
                 if (!playerOffersList.IsNullOrEmpty())
                 {
                     playerOffersList.ForEach(ofr =>
@@ -4224,13 +4224,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = HAloService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate);
+                allActiveOffers = HAloService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
                 if (!allActiveOffers.IsNullOrEmpty())
                 {
                     allActiveOffers.ForEach(ofr =>

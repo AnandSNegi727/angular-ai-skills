@@ -818,7 +818,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="DapOverride">The dap override.</param>
         /// <returns></returns>
         [OperationContract]
-        List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList, bool? DapOverride = false,string offerName = "",DateTime? validFromDate = null, DateTime? validToDate = null);
+        List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null);
 
         /// <summary>
         /// Gets all active offers not associated to player.
@@ -828,7 +828,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null);
+        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false);
 
         /// <summary>
         /// Gets the offer details.

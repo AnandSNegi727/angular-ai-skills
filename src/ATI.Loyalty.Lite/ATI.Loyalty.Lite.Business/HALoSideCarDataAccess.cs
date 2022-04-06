@@ -7160,7 +7160,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public static List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", bool? DapOverride = false, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public static List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> offersList = new List<Offer>();
             try
@@ -7172,7 +7172,6 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIds);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultPropertyID);
                 db.AddInParameter(dbCommand, "@StatusList", DbType.String, statusList);
-                db.AddInParameter(dbCommand, "@DapOverride", DbType.Boolean, DapOverride);
                 if(!string.IsNullOrEmpty(offerName))
                     db.AddInParameter(dbCommand, "@OfferName", DbType.String, offerName);
                 if(validFromDate != null)
@@ -7202,6 +7201,7 @@ namespace HALo.SideCar.Business
                         objPlayerOffer.Amount = DataParser.GetSafeDecimal(reader, "Amount", 0);
                         objPlayerOffer.PropertyName = DataParser.GetSafeString(reader, "PropertyName", string.Empty);
                         objPlayerOffer.Kiosk = DataParser.GetSafeInt(reader, "IsKiosk", 0) == 0 ? "N" : "Y";
+                        objPlayerOffer.PrivateOffer = DataParser.GetSafeBool(reader, "IsPrivate", false) == false ? "N" : "Y";
                         offersList.Add(objPlayerOffer);
                     }
                     reader.NextResult();
@@ -7250,7 +7250,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null,DateTime? fromDate = null, DateTime? toDate = null)
+        public static List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> offersList = new List<Offer>();
             try
@@ -7269,7 +7269,9 @@ namespace HALo.SideCar.Business
                 if (fromDate.HasValue)
                     db.AddInParameter(dbCommand, "@ValidFromDate", DbType.DateTime, fromDate.Value);
                 if (toDate.HasValue)
-                    db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, toDate.Value);               
+                    db.AddInParameter(dbCommand, "@ValidToDate", DbType.DateTime, toDate.Value);
+                if (isPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, isPrivate.Value);
 
                 using (var dataSet = db.ExecuteDataSet(dbCommand))
                 {
@@ -7289,6 +7291,7 @@ namespace HALo.SideCar.Business
                             data.IsKiosk = SafeDataUtil.SafeBool(drow["IsKiosk"].ToString());
                             data.Restricted = SafeDataUtil.SafeInt(drow["BlackOut"]) > 0 ? "R" : string.Empty;
                             data.IsCurrentlyRestricted = SafeDataUtil.SafeInt(drow["BlackOut"]) == 1 && data.Restricted == "R" ? true : false;
+                            data.PrivateOffer = SafeDataUtil.SafeBool(drow["IsPrivate"].ToString()) ? "Y" : "N";
                             offersList.Add(data);
                         }
                     }
