@@ -449,6 +449,10 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         private const string SC_RESETPIN = "SC_PINRESET";
         private const string Merge_Error_Flag_Message = "Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.";
+        /// <summary>
+        /// The tierpoint retain column
+        /// </summary>
+        private const string TIERPOINTRETAIN_COLUMN = "Need to Retain Tier";
         #endregion
 
 
@@ -2181,7 +2185,7 @@ namespace HALo.SideCar.Client.UserControls
                         Show_UserControl(UIHelper.DashboardProfitability);
                         break;
                     case "PLAYERARCHIVALSTATUS":
-                        if (IsDAPPlayer())
+                        if (IsDAPPlayer() || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
                         {
                             App.getMessage("DAPPlDeny");
                             UIHelper.RemoveAndLoadComponent(ModalPopUpHolderInner, UIHelper.MESSAGEBOX);
@@ -2929,6 +2933,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             DashboardTierPoints.Visibility = Visibility.Collapsed;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Collapsed;
+                            DashboardTierRetainPoints.Visibility = Visibility.Collapsed;
                         }
                         else
                         {
@@ -2940,6 +2945,10 @@ namespace HALo.SideCar.Client.UserControls
 
                             DashboardTierPoints.Visibility = Visibility.Visible;
                             DashboardTierPointsEarnedToday.Visibility = Visibility.Visible;
+
+                            DashboardTierRetainPointsLabel.Text = $"{TIERPOINTRETAIN_COLUMN}:";
+                            DashboardTierRetainPointsValue.Content = (!string.IsNullOrEmpty(Convert.ToDateTime(objAccountDetailsInfo.ExpirationDate).ToString("d")) && objAccountDetailsInfo.ExpirationDate != DateTime.MinValue && objAccountDetailsInfo.ExpirationDate != DateTime.MaxValue) ? $"{objAccountDetailsInfo.PointsToRetainTier} by {objAccountDetailsInfo.ExpirationDate.ToShortDateString()}" : $"{objAccountDetailsInfo.PointsToRetainTier}";
+                            DashboardTierRetainPoints.Visibility = Visibility.Visible;
                         }
 
                         function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEW_PROMO_BALANCES);

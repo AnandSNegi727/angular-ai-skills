@@ -2312,6 +2312,7 @@ namespace HALo.SideCar.Business
                 objAcc.CurrentTier = objTierinfo.CurrentTier;
                 objAcc.NextTier = objTierinfo.NextTier;
                 objAcc.ExpirationDate = objTierinfo.ExpirationDate;
+                objAcc.PointsToRetainTier = objTierinfo.PointsToRetainTier;
                 objAcc.MissingInfo = objmiss.EndInvoke(tagMiss);
                 objAcc.Flag = objStat.EndInvoke(tagStat);
 
@@ -2618,6 +2619,7 @@ namespace HALo.SideCar.Business
                     objTier.PlayerId = item.PlayerID;
                     objTier.StatusPoints = item["TierPointBalance"] == DBNull.Value ? 0 : item.TierPointBalance;
                     objTier.ExpirationDate = item["Expirationdate"] == DBNull.Value ? DateTime.MinValue : item.Expirationdate;
+                    objTier.PointsToRetainTier = item["PointsToRetainTier"] == DBNull.Value ? 0 : item.PointsToRetainTier;
                 }
             }
             catch (Exception ex)
