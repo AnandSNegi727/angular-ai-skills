@@ -130,6 +130,7 @@ namespace OfferUploadUtility.DAL
                         authorized = permissions.Contains("OFFERBULKUPLOAD");
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateOfferGranted = permissions.Contains(GlobalConstants.PRIVATEOFFERUPLOAD);
+                        App.IsAssignBulkPrivateOfferGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEOFFER);
                     }
                 }
             }
