@@ -44,7 +44,7 @@
                             <TextBlock Name="DialogLabelProperty" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="180,0,0,0"  FontWeight="Bold" Text="Property" ></TextBlock>
                             <TextBlock Name="DialogLabelOutlet" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="345,0,0,0"  FontWeight="Bold" Text="From Date" ></TextBlock>
                             <TextBlock Name="DialogLabelDateRange" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="510,0,0,0"  FontWeight="Bold" Text="To Date" ></TextBlock>
-                            <TextBlock Name="DialogLabelPrivateOffer" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="677,0,0,0"  FontWeight="Bold" Text="Is Private" ></TextBlock>
+                            <TextBlock Name="DialogLabelPrivateOffer" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="677,0,0,0"  FontWeight="Bold" Text="Private" ></TextBlock>
                             <TextBox Grid.Row="1" Width="150" Name="txtOfferName" HorizontalAlignment="Left" Height="25" Margin="18,5,0,0"></TextBox>
                             <TextBox Visibility="Hidden" Grid.Row="1" Width="100" Name="txtOfferCode" HorizontalAlignment="Left" Height="25" Margin="120,5,0,0"></TextBox>
                             <ComboBox Grid.Row="1" HorizontalAlignment="Left" DataContext="{Binding PropertyViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" 
