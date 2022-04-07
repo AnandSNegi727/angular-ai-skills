@@ -4031,7 +4031,7 @@ end function</td><td/><td/></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
 		<row><td>PATH_TO_BIN_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\UniversalGateway\Source\HA.HALo.Gateway.S2SMessageServiceBinding\bin</td><td/><td>2</td></row>
 		<row><td>PATH_TO_DESKTOP_FILES</td><td>C:\Users\dayamaa\Desktop</td><td/><td>2</td></row>
-		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\UI\WebApp\Publish</td><td/><td>2</td></row>
+		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\src\ATI.Loyalty.WebApp\Publish</td><td/><td>2</td></row>
 		<row><td>PATH_TO_PUMA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\WebApp\PUMA</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
@@ -6408,7 +6408,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<col def="S0">Value</col>
 		<col def="s72">Component_</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>ExecutableName</td><td>OasisLoyalty.Common.Utility.dll</td><td>ISRegistryComponent</td><td>0</td></row>
+		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>ExecutableName</td><td>ATI.Loyalty.Common.Utility.dll</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry2</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>Path</td><td>[INSTALLDIR]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry3</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>WebApplicationName</td><td>[IIS_APPLICATION_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry4</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\OasisLoyalty</td><td>WebSiteName</td><td>[IIS_WEBSITE_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>
