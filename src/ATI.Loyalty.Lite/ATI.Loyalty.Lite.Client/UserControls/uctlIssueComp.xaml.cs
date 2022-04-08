@@ -874,7 +874,7 @@ namespace HALo.SideCar.Client.UserControls
             proc.StartInfo.UseShellExecute = false;
             string prntTemplate = ClientManager.AccountDetails.UniversalId.Trim() + "$" + transactionId + "$" + userName + "$" + autheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId; ;
 
-            proc.StartInfo.Arguments = "halaunch:PRN[" + clientManager.GetHALoConnectionString() + "] [" + prntTemplate + "] [C]";
+            proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetHALoConnectionString() + "] [" + prntTemplate + "] [C]";
             proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
             if (!File.Exists(proc.StartInfo.FileName))
             {
