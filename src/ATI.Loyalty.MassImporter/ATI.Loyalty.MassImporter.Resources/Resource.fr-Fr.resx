@@ -172,46 +172,46 @@
     <value>Fichier non téléchargeable</value>
   </data>
   <data name="IMAGEBEGINBULKUPDATE" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonBeginBulkUpdate.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/buttonBeginBulkUpdate.png</value>
   </data>
   <data name="IMAGEBEGINBULKUPDATEINACTIVE" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonBeginBulkUpdateInactive.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/buttonBeginBulkUpdateInactive.png</value>
   </data>
   <data name="IMAGEBUTTONSIGNIN" xml:space="preserve">
     <value>/BulkUpdateUtility/Images/fr-Fr/buttonSignIn.png</value>
   </data>
   <data name="IMAGEREPROCESS" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonReprocess.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/buttonReprocess.png</value>
   </data>
   <data name="IMAGERETRANSMMIT" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/buttonRetransmit.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/buttonRetransmit.png</value>
   </data>
   <data name="IMAGEROLLBAKCRED" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/rollback_red.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/rollback_red.png</value>
   </data>
   <data name="IMG1" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img1.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img1.png</value>
   </data>
   <data name="IMG2" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img2.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img2.png</value>
   </data>
   <data name="IMG3" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img3.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img3.png</value>
   </data>
   <data name="IMG4" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img4.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img4.png</value>
   </data>
   <data name="IMG5" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img5.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img5.png</value>
   </data>
   <data name="IMG6" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img6.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img6.png</value>
   </data>
   <data name="IMG7" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img7.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img7.png</value>
   </data>
   <data name="IMG8" xml:space="preserve">
-    <value>/BulkUpdateUtility;component/Images/fr-Fr/img8.png</value>
+    <value>/ATI.Loyalty.MassImporter;component/Images/fr-Fr/img8.png</value>
   </data>
   <data name="INTIALRECORDS" xml:space="preserve">
     <value>1000 / 1000</value>

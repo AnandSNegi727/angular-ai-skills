@@ -8,7 +8,7 @@ using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Common.Configuration.Manageability.Configuration;
 using ATI.BulkUpdateUtility.Logger;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility.Uploader
 {

@@ -42,10 +42,10 @@
     <script type="text/javascript" >
 
         function printAwardRedeemPrize(printTemplate) {
-            halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [A]");
+            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [A]");
         }
 
-        function halaunchinie(url) {
+        function ATILoyaltyAssistInie(url) {
             var myWindow, success = false;
             myWindow = window.open('', '', 'width=550,height=200');
             myWindow.document.write("<iframe width=10 height=10 style='visibility:hidden;display:none' src='" + url + "'></iframe>");

@@ -353,7 +353,7 @@ function ImagePopUpCancel() {
 }
 
 function patrondetail() {
-    window.location.href = "halaunch:[Patron Details] [" + document.getElementById('hidEnrollID').value + "]";
+    window.location.href = "ATI.Loyalty.Assist:[Patron Details] [" + document.getElementById('hidEnrollID').value + "]";
 }
 
 function set_str_date1(sender, args) {

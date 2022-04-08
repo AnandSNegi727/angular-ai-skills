@@ -111,15 +111,15 @@
 
         function addpatron() {
             startwaiting();
-            window.location.href = "halaunch:[Add / Update Patron - Add Patron]";
+            window.location.href = "ATI.Loyalty.Assist:[Add / Update Patron - Add Patron]";
         }
 
         function patrondetail() {
-            window.location.href = "halaunch:[Patron Details] [55555]";
+            window.location.href = "ATI.Loyalty.Assist:[Patron Details] [55555]";
         }
 
         function printcard() {
-            window.location.href = "halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "]";
+            window.location.href = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "]";
         }
 
 

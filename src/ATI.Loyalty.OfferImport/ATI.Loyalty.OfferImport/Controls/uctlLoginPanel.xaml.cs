@@ -81,9 +81,9 @@ namespace OfferUploadUtility.Controls
         {
             string packUri = string.Empty;
             if (App.LogoImage == "HALo")
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/HALo_Header.png";
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/HALo_Header.png";
             else
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/360_Header.png";
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/360_Header.png";
 
             imglogo.Source = new ImageSourceConverter().ConvertFromString(packUri) as ImageSource;
 

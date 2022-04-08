@@ -20,7 +20,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.BulkUpdateUtility.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility.DAL
 {
