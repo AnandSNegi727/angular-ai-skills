@@ -46,7 +46,7 @@
                                     <StackPanel Name="sktpnlCard" Grid.Row="1" Margin="0,5,0,0"  HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical">
                                         <TextBox Name="txtCardSwipeInput" Visibility="Visible" Margin="0,0,0,10" BorderThickness="0" Focusable="True"
                                                Foreground="#FFD0D0D0"  Background="#FFD0D0D0"></TextBox>
-                                        <Image Source="/HALo.SideCar.Client;component/Images/DefaultTier.png" VerticalAlignment="Top" Stretch="None"></Image>
+                                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/DefaultTier.png" VerticalAlignment="Top" Stretch="None"></Image>
                                     </StackPanel>
                                     <StackPanel Name="sktpnlCancel" Grid.Row="2" Margin="0,30,0,0"  HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <Button Name="btnCancel" Padding="0,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Style="{StaticResource CancelButtonStyle}" Click="btnCancel_Click"></Button>

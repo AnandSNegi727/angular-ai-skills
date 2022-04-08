@@ -58,17 +58,17 @@
                                         <StackPanel Orientation="Horizontal">
                                             <Button Width="15" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.ViewCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsViewButtonVisible,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/view-icon.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/view-icon.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                             <Button Width="15" Margin="0,0,3,0" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.EditCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsEditButtonVisible,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/edit-icon.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/edit-icon.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                             <Button Width="20" Command="{Binding RelativeSource={RelativeSource AncestorType={x:Type UserControl},Mode=FindAncestor},Path=DataContext.RemoveCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path = IsRemovable,Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Button.Background>
-                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/HALo.SideCar.Client;component/Images/btnclose.png"></ImageBrush>
+                                                    <ImageBrush Stretch="UniformToFill"  ImageSource="/ATI.Loyalty.Lite.Client;component/Images/btnclose.png"></ImageBrush>
                                                 </Button.Background>
                                             </Button>
                                         </StackPanel>

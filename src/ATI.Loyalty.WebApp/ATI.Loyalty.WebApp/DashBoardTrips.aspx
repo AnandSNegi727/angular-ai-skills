@@ -3,7 +3,7 @@
 <%@ Import Namespace="HA.HALo.WebApp.App_Constants" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
-<%@ Import Namespace="HA.HALo.Common.Utility.Utilities" %>
+<%@ Import Namespace="ATI.Loyalty.Common.Utility.Utilities" %>
 <%@ Import Namespace="HA.HALo.WebApp" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
@@ -429,7 +429,7 @@
                                                         <td class="nv-link">Days Played</td>
                                                         <td><%: _totalTripDetails.DaysPlayed %></td>
                                                     </tr>
-                                                    <% if (Regex.IsMatch(_totalTripDetails.TheoWin, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                    <% if (Regex.IsMatch(_totalTripDetails.TheoWin, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         {%>
                                                     <tr>
                                                         <td class="nv-link">Theo Win</td>
@@ -443,7 +443,7 @@
                                                         <td style="color: black"><%: _totalTripDetails.TheoWin %></td>
                                                     </tr>
                                                     <%  }
-                                                        if (Regex.IsMatch(_totalTripDetails.ActualWin, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                        if (Regex.IsMatch(_totalTripDetails.ActualWin, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         {%>
                                                     <tr>
                                                         <td class="nv-link">Actual Win</td>
@@ -512,7 +512,7 @@
 
 
                                                     <%-- Seeded Bucket Universal Promo --%>
-                                                    <%if (Regex.IsMatch(_totalTripDetails.PromoAdjusted, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                    <%if (Regex.IsMatch(_totalTripDetails.PromoAdjusted, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         {%>
 
                                                     <tr>
@@ -531,7 +531,7 @@
                                                     <%}
                                                     %>
 
-                                                    <% if (Regex.IsMatch(_totalTripDetails.PromoBalanceUsed, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                    <% if (Regex.IsMatch(_totalTripDetails.PromoBalanceUsed, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         { %>
 
                                                     <tr>
@@ -551,7 +551,7 @@
                                                     <% }%>
 
                                                    <%--Seeded Bucket Tier Point --%>
-                                                    <% if (Regex.IsMatch(_totalTripDetails.TierPoints, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                    <% if (Regex.IsMatch(_totalTripDetails.TierPoints, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         { %>
 
                                                     <tr>
@@ -582,7 +582,7 @@
 
                                                         if (!isProfitabilityInfoHidden)
                                                         {
-                                                            if (Regex.IsMatch(_totalTripDetails.Profitability, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                            if (Regex.IsMatch(_totalTripDetails.Profitability, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                             {%>
 
                                                     <tr>
@@ -704,7 +704,7 @@
                                                                     <span><%: item.TripType %></span>
                                                                 </div>
                                                             </div>
-                                                            <% if (Regex.IsMatch(item.TheoWin, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                            <% if (Regex.IsMatch(item.TheoWin, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                                 {%>
                                                             <div class="row">
                                                                 <div class="col-6 col-md-6">
@@ -727,7 +727,7 @@
                                                             </div>
                                                             <% } %>
 
-                                                            <% if (Regex.IsMatch(item.ActualWin, HA.HALo.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
+                                                            <% if (Regex.IsMatch(item.ActualWin, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                                 {%>
                                                             <div class="row">
                                                                 <div class="col-6 col-md-6">
