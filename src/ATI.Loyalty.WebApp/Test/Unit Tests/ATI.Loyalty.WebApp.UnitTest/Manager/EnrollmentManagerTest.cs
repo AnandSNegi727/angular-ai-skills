@@ -44,7 +44,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetDuplicateAccount_Validate()
         {
             //Act
-            DataSet ds = _enrollmentManager.GetDuplicateAccount("a", "a", new DateTime(), "M", "a", "a", "a");
+            DataSet ds = _enrollmentManager.GetDuplicateAccount("a", "a", new DateTime(), "M", "a", "a", "a","1","23");
             //Assert
             Assert.IsNotNull(ds);
             Assert.AreEqual(0, ds.Tables.Count);
