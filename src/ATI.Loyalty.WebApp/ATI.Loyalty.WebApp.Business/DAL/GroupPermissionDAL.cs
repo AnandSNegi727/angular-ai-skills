@@ -1302,7 +1302,6 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MASSRECOVERARCHIVEDACCOUNTS") { ObjGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPRIVATEOFFER") { ObjGroupPermissionInfo.VIEWASSIGNPRIVATEOFFER = true; }
                     }
                 }
             }
@@ -1716,9 +1715,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
             // Permission for Private Offer
             objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
-           
-            objGroupPermissionInfo.VIEWASSIGNPRIVATEOFFER = false;
-
+                   
         }
         #endregion
 

@@ -607,6 +607,8 @@ namespace BUSINESS.DAL
                         masterOffer.AvailableStartDate = SafeDataUtil.SafeDateTime(offer["AvailableStartDate"]);
                         masterOffer.AvailableEndDate = SafeDataUtil.SafeDateTime(offer["AvailableEndDate"]);
                         masterOffer.IsKiosk = SafeDataUtil.SafeBool(offer["IsKiosk"].ToString());
+                        masterOffer.IsPrivate = SafeDataUtil.SafeBool(offer["IsPrivate"].ToString());
+
                         offers.Add(masterOffer);
                     }
                 }

@@ -786,7 +786,7 @@ namespace HA.HALo.WebApp
                 //wddOffer.ValueField = "OfferMasterId";
                 //wddOffer.DataBind();
 
-                ddlOffers.DataSource = groupPermission.VIEWASSIGNPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
+                ddlOffers.DataSource = groupPermission.MANAGEPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
                 ddlOffers.DataTextField = "OfferName";
                 ddlOffers.DataValueField = "OfferMasterId";
                 ddlOffers.DataBind();

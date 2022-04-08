@@ -252,6 +252,9 @@ namespace HA.HALo.WebApp
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+            else
+                Response.Redirect("Login.aspx", true);
+
             _objSessionInfo = new SessionInfo();
 
             if (!string.IsNullOrEmpty(Convert.ToString(Session["TourId_View"])))
@@ -268,8 +271,9 @@ namespace HA.HALo.WebApp
                     btnEdit.Visible = groupPermission.TM_EDITTOUR;
                     btnExportExcel.Visible = groupPermission.TM_MANIFESTLISTREPORT;
                     btnExportPDF.Visible = groupPermission.TM_MANIFESTLISTREPORT;
+                    HasViewAssignPlayerPrivateOffer = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
                 }
-                HasViewAssignPlayerPrivateOffer = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
+           
                 InitializePage();
                 PopulateOffer();
                 PopulateBucketAward();
@@ -1735,7 +1739,7 @@ namespace HA.HALo.WebApp
             if (offers != null && offers.Count > 0)
             {
                 offers.Insert(0, new MasterOffer { OfferName = Localize("SelectTxt"), OfferMasterId = 0 });
-                wddOffer.DataSource = groupPermission.VIEWASSIGNPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
+                wddOffer.DataSource = groupPermission.MANAGEPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
                 wddOffer.TextField = "OfferName";
                 wddOffer.ValueField = "OfferMasterId";
                 wddOffer.DataBind();

@@ -3714,9 +3714,5 @@ namespace HA.HALo.WebApp.Entity
         public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
         public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
        
-        /// <summary>
-        /// ALLOWS A USER TO ADD A PRIVATE OFFER TO THE PLAYER
-        /// </summary>
-        public bool VIEWASSIGNPRIVATEOFFER { get; set; }
     }
 }
