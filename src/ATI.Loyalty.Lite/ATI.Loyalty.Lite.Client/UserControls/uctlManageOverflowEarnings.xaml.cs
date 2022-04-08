@@ -203,7 +203,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else
@@ -250,7 +250,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else

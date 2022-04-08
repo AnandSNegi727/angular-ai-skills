@@ -11,7 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared;
 
 namespace HALo.SideCar.Client.UserControls

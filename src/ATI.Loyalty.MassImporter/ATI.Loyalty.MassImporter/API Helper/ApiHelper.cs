@@ -1,19 +1,18 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
-using Ati.BulkUpdateUtility.API_Helper;
-using Ati.BulkUpdateUtility.Entities.Enums;
-using HA.HALo.Common.Data.BucketsApiHelper;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using Ati.Buckets.Models.Messages.Request.BulkUploads;
-using OasisLoyalty.Common.Bus;
 using System.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utiliy.Utilities;
-using System;
-using Ati.Buckets.Models.Messages.Request;
+using System.Linq;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.Messages.Request;
+using Ati.Buckets.Models.Messages.Request.BulkUploads;
+using Ati.BulkUpdateUtility.API_Helper;
+using Ati.BulkUpdateUtility.Entities.Enums;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
 namespace HALo.BulkUpdateUtility.API_Helper
 {

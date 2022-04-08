@@ -45,10 +45,10 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOffer_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new DataSet());
 
             //Act
-            var actual = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, true, 1, 1, string.Empty, null, null);
+            var actual = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, 1, 1, string.Empty, null, null);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -62,13 +62,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetOffer_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
             try
             {
-                ds = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, true, 1, 1, string.Empty, null, null);
+                ds = _dashBoardOfferManager.GetOffer(1, "test", "test", 1, 1, 1, string.Empty, null, null);
             }
             catch (Exception ex)
             {
@@ -209,10 +209,10 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetNotAssignedOffer_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() {OfferTypeName = OfferTypes.Bonusing.ToString() }, new MasterOffer() {OfferTypeName = "Food Offer" } });
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>())).Returns(new List<MasterOffer>() { new MasterOffer() { OfferTypeName = OfferTypes.Bonusing.ToString() }, new MasterOffer() { OfferTypeName = "Food Offer" } });
 
             //Act
-            var actual = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1);
+            var actual = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1, null);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -226,13 +226,13 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetNotAssignedOffer_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetNotAssignedOffer(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<bool?>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime>())).Throws(new Exception("SQL Exception"));
 
             //Act
             List<MasterOffer> masterOffers = null;
             try
             {
-                masterOffers = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1);
+                masterOffers = _dashBoardOfferManager.GetNotAssignedOffer(1, "test", 1, false);
             }
             catch (Exception ex)
             {

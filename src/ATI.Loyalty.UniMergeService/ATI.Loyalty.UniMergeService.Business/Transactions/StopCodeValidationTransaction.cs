@@ -1,9 +1,9 @@
-﻿using Aristocrat.OasisLoyalty.Common.Prometheus;
-using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Prometheus;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

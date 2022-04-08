@@ -8,28 +8,27 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.UI;
-using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
-using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using ATI.Loyalty.Common.Authentication;
 using HA.Flex.DAL;
 using HA.Flex.Data;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.BUSINESS;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
@@ -158,6 +157,11 @@ namespace HA.HALo.WebApp
         private const string CHILDPLATEROFFER = "dtChildPlayerOffer";
 
         public const string INSIDE_PARENTHESIS_REGEX = @"\(([^)]+)\)";
+
+        private const string ASSIGNED_PROPERTIES = "AssignedProperties";
+        private const string OFFER_HEADER = "OfferHeader";
+        private const string PROMO_CURRENCY_SYMBOL = "PromoCurrencySymbol";
+        private const string NON_PROMO_CURRENCY_SYMBOL = "NonPromoCurrencySymbol";
 
         /// <summary>
         /// The object offer
@@ -292,16 +296,17 @@ namespace HA.HALo.WebApp
         }
 
         private const string NON_PROMO_OFFER_CURRENCY = "NonPromoOfferCurrency";
+        private const string BUCKET_VIEWS = "BucketsViews";
 
         private UC_X_Config NonPromoOfferCurrencyConfig
         {
             get
             {
-                if (Application["NonPromoOfferCurrency"] == null)
+                if (Application[NON_PROMO_OFFER_CURRENCY] == null)
                 {
-                    Application["NonPromoOfferCurrency"] = configurationBll.LoadConfigurationByName(NON_PROMO_OFFER_CURRENCY);
+                    Application[NON_PROMO_OFFER_CURRENCY] = configurationBll.LoadConfigurationByName(NON_PROMO_OFFER_CURRENCY);
                 }
-                return (UC_X_Config)Application["NonPromoOfferCurrency"];
+                return (UC_X_Config)Application[NON_PROMO_OFFER_CURRENCY];
             }
         }
 
@@ -317,13 +322,13 @@ namespace HA.HALo.WebApp
         {
             get
             {
-                return (ViewState["BucketsViews"] != null)
-                    ? (List<EbBucketViewInfo>)ViewState["BucketsViews"]
+                return (ViewState[BUCKET_VIEWS] != null)
+                    ? (List<EbBucketViewInfo>)ViewState[BUCKET_VIEWS]
                     : null;
             }
             set
             {
-                ViewState["BucketsViews"] = value;
+                ViewState[BUCKET_VIEWS] = value;
             }
         }
 
@@ -348,25 +353,22 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                objGroupPermissionInfo = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                objGroupPermissionInfo = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
             if (Session[DEFAULT_PROP] != null)
             {
                 PropertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
-            if (Session["PlayerId"] != null)
+            if (Session[GlobalConstants.PLAYERID] != null)
             {
-                playerId = Convert.ToInt64(Session["PlayerId"].ToString());
-
+                playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                 _Deceased = false;
-                //long _intplayerID = Convert.ToInt32(Session["PlayerId"]);
 
-
-                if (Session["Archived"] != null)
+                if (Session[GlobalConstants.ARCHIVED] != null)
                 {
-                    Archived = (bool)Session["Archived"];
+                    Archived = (bool)Session[GlobalConstants.ARCHIVED];
                 }
                 else
                 {
@@ -374,7 +376,7 @@ namespace HA.HALo.WebApp
                     DataTable dtPlayerArchivalStatus = objPlayerArchivalStatus.FetchPlayerArchivalStatus(playerId);
                     if ((dtPlayerArchivalStatus?.Rows?.Count ?? 0) > 0)
                     {
-                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"].ToString());
+                        Archived = String.IsNullOrEmpty(dtPlayerArchivalStatus.Rows[0][GlobalConstants.ARCHIVED].ToString()) ? false : Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][GlobalConstants.ARCHIVED].ToString());
                     }
                 }
 
@@ -386,14 +388,15 @@ namespace HA.HALo.WebApp
                 _Temp = objPM.IsTempPlayer(playerId);
 
                 string strUniversalPlayerId = string.Empty;
-                if (Convert.ToString(Session["str_UniversalPlayerID"]) != string.Empty)
-                    strUniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+                if (Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]) != string.Empty)
+                    strUniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
 
                 List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(strUniversalPlayerId.Trim());
                 if (lstPlayerInfo.Count > AppConstants.min_count)
                 {
                     _Merge = lstPlayerInfo[0].IsPlayerMerged;
                 }
+                dvPrivateFilter.Visible = dvFilterLabel.Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
 
                 if (!Page.IsPostBack)
                 {
@@ -418,7 +421,7 @@ namespace HA.HALo.WebApp
                     SetButtonLocalizedText(btnRedeemOffer);
                     SetButtonLocalizedText(btnScanBarcode);
                     BindProperties(lstPropertySearch);
-                    BindOffer();
+                    BindOfferReason();
                     if (BucketInfoCollection == null)
                     {
                         BucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
@@ -506,8 +509,8 @@ namespace HA.HALo.WebApp
         private void DisplayPlayerInfo()
         {
             string strUniversalPlayerId = string.Empty;
-            if (Convert.ToString(Session["str_UniversalPlayerID"]) != string.Empty)
-                strUniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
+            if (Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]) != string.Empty)
+                strUniversalPlayerId = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
 
             List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(strUniversalPlayerId.Trim());
             if (lstPlayerInfo.Count > AppConstants.min_count)
@@ -521,7 +524,7 @@ namespace HA.HALo.WebApp
                 lblPlayerName.Text = string.Empty;
             }
 
-            ViewState["OfferHeader"] = "Offer Details";/*lblPlayerName.Text + " " + lblUniversalPlayerID.Text;*/
+            ViewState[OFFER_HEADER] = "Offer Details";/*lblPlayerName.Text + " " + lblUniversalPlayerID.Text;*/
         }
 
         #region BindGrid
@@ -556,7 +559,7 @@ namespace HA.HALo.WebApp
             if (!string.IsNullOrEmpty(txtStartDate.Text))
             {
                 if (!DateTime.TryParseExact(txtStartDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validFromDt))
-                {               
+                {
                     lblErrorMessage.Text = string.Format(Localize("VALIDFROM_ERROR_MESSAGE"), DATE_FORMAT);
                     InvalidSearchTask();
                     return;
@@ -568,7 +571,7 @@ namespace HA.HALo.WebApp
             {
                 if (!DateTime.TryParseExact(txtEndDate.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime validToDt))
                 {
-                
+
                     lblErrorMessage.Text = string.Format(Localize("VALIDTO_ERROR_MESSAGE"), DATE_FORMAT);
                     InvalidSearchTask();
                     return;
@@ -589,13 +592,14 @@ namespace HA.HALo.WebApp
             }
             if (!skipDataCall)
             {
-                DataSet dsOffer = BindPlayerOffers(playerId:playerId,skip:skip,validFrom:validFrom,validTo:validTo);
+                DataSet dsOffer = BindPlayerOffers(playerId: playerId, skip: skip, validFrom: validFrom, validTo: validTo);
                 if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[0] != null)
                 {
                     lstPlayerOffers = GetMapPlayerOffer(dsOffer.Tables[0]);
                 }
             }
 
+            
             if (lstPlayerOffers != null)
             {
                 grdPlayerOffers.DataSource = lstPlayerOffers;
@@ -654,10 +658,10 @@ namespace HA.HALo.WebApp
             }
 
 
-            var propIds = string.Join(",", propertyIds);            
+            var propIds = string.Join(",", propertyIds);
             try
             {
-                dsOffer = objOffer.GetOffer(playerId, ConcatenateCheckBoxItems(), propIds, defaultPropertyID, false, skip, top, txtOfferNameSearch.Text.Trim(), validFrom, validTo);
+                dsOffer = objOffer.GetOffer(playerId, ConcatenateCheckBoxItems(), propIds, defaultPropertyID, skip, top, txtOfferNameSearch.Text.Trim(), validFrom, validTo);
 
                 if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[1] != null)
                 {
@@ -754,15 +758,13 @@ namespace HA.HALo.WebApp
                         AvailableEndDate = Convert.ToDateTime(row["AvailableEndDate"]),
                         Blackout = Convert.ToInt32(row["blackout"]),
                         OfferStatus = row["Status"].ToString(),
-
                         Amount = Convert.ToDecimal(row["Amount"]),
-
-
                         AllowPartialRedemption = row["AllowPartialRedemption"].ToString(),
                         PropertyName = row["PropertyName"].ToString(),
                         IsReservable = Convert.ToBoolean(row["Reservable"].ToString()),
                         IsKiosk = Convert.ToInt32(row["IsKiosk"].ToString()),
-                        WebAppRedeemable = Convert.ToBoolean(row["WebAppRedeemable"])
+                        WebAppRedeemable = Convert.ToBoolean(row["WebAppRedeemable"]),
+                        IsPrivate = Convert.ToBoolean(row["IsPrivate"].ToString())
                     };
 
                     playerOffer.AmountStr = GetFormatedBalance(playerOffer.OfferTypeName, playerOffer.Amount);
@@ -775,7 +777,7 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// Binds the offer.
         /// </summary>
-        private void BindOffer()
+        private void BindOfferReason()
         {
             try
             {
@@ -803,13 +805,10 @@ namespace HA.HALo.WebApp
             {
                 lstMasterOffer = BindNotAssigned(playerId, skip, offerName: offerName, validFrom: validFrom, validTo: validTo, propertyIds: propertyIds);
             }
-
+            this.grdNewOffers.Columns[7].Visible = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
             grdNewOffers.DataSource = null;
             grdNewOffers.DataSource = lstMasterOffer;
             grdNewOffers.DataBind();
-
-
-
         }
 
         /// <summary>
@@ -823,10 +822,19 @@ namespace HA.HALo.WebApp
             try
             {
                 long defaultPropertyID = 1;
+                bool? isPrivate = null;
                 if (Session[DEFAULT_PROP] != null)
                     defaultPropertyID = Convert.ToInt64(Session[DEFAULT_PROP]);
 
-                lstMasterOffer = objOffer.GetNotAssignedOffer(playerId, string.IsNullOrEmpty(propertyIds) ? Session["AssignedProperties"].ToString() : propertyIds, defaultPropertyID, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
+                if (objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER)
+                    if (ddlIsPrivate.SelectedIndex == 0)
+                        isPrivate = null;
+                    else
+                        isPrivate = (ddlIsPrivate.SelectedValue.Equals("1")) ? true : false;
+                else
+                    isPrivate = false;
+
+                lstMasterOffer = objOffer.GetNotAssignedOffer(playerId, string.IsNullOrEmpty(propertyIds) ? Session[ASSIGNED_PROPERTIES].ToString() : propertyIds, defaultPropertyID, isPrivate, skip, top, offerName: offerName, validFrom: validFrom, validTo: validTo);
 
                 if (lstMasterOffer != null && lstMasterOffer.Count > 0)
                 {
@@ -838,7 +846,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindNotAssigned", "DashBoardOffer", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return lstMasterOffer;
@@ -911,10 +919,9 @@ namespace HA.HALo.WebApp
                 HiddenField hdnOfferMasterId = viewRow.FindControl("hdnOfferMasterId") as HiddenField;
                 lblDetail.Text = hdnOfferMasterId.Value.ToString();
 
-                string header = ViewState["OfferHeader"].ToString();
+                string header = ViewState[OFFER_HEADER].ToString();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "OfferDetailPopup", "ShowOfferDetailsModal1('" + header + "');", true);
                 upOfferDetail1.Update();
-
 
                 string propertyIDs = "";
                 long defaultPropertyID = 1;
@@ -922,10 +929,10 @@ namespace HA.HALo.WebApp
                 if (Session[DEFAULT_PROP] != null)
                     defaultPropertyID = Convert.ToInt64(Session[DEFAULT_PROP]);
 
-                if (Session["AssignedProperties"] != null)
-                    propertyIDs = Session["AssignedProperties"].ToString();
+                if (Session[ASSIGNED_PROPERTIES] != null)
+                    propertyIDs = Session[ASSIGNED_PROPERTIES].ToString();
 
-                DataSet dsOffer = objOffer.GetOffer(playerId, OfferStatus.ToString(), propertyIDs, defaultPropertyID, false, skip, top,"",null,null);
+                DataSet dsOffer = objOffer.GetOffer(playerId, OfferStatus.ToString(), propertyIDs, defaultPropertyID, skip, top, "", null, null);
 
                 drPlayerOffer = dsOffer.Tables[0].Rows[0];
             }
@@ -945,7 +952,7 @@ namespace HA.HALo.WebApp
             {
                 HiddenField hdnOfferMasterId = viewRow.FindControl("hdnOfferMasterId") as HiddenField;
                 lblDetail.Text = hdnOfferMasterId.Value.ToString();
-                string header = ViewState["OfferHeader"].ToString();
+                string header = ViewState[OFFER_HEADER].ToString();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "OfferDetailPopup", "ShowOfferDetailsModal2('" + header + "');", true);
                 upOfferDetail2.Update();
 
@@ -959,7 +966,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnViewPlayerOffer_Click(object sender, EventArgs e)
         {
-            string header = ViewState["OfferHeader"].ToString();
+            string header = ViewState[OFFER_HEADER].ToString();
             GridViewRow viewRow = grdPlayerOffers.SelectedRow;
 
             if (viewRow != null)
@@ -969,7 +976,7 @@ namespace HA.HALo.WebApp
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
                 long playerOfferId = Convert.ToInt64(lblPlayerOfferId.Value);
 
-                DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session["AssignedProperties"].ToString());
+                DataSet dsOfferDetail = objOffer.GetOfferDetail(playerOfferId, 0, Session[ASSIGNED_PROPERTIES].ToString());
                 string ExpireOn = "";
 
                 if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
@@ -1081,6 +1088,7 @@ namespace HA.HALo.WebApp
             {
                 one = dal.GetUC_X_OverrideTypeList(15)[0];
                 hdnAction.Value = "Add";
+                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
 
                 if (one.ShowPassword || one.ShowComment || one.ShowReason)
                 {
@@ -1165,11 +1173,11 @@ namespace HA.HALo.WebApp
                 HiddenField hdnOfferMasterId = viewRow.FindControl("hdnOfferMasterId") as HiddenField;
                 Label lblOfferName = viewRow.FindControl("lblOfferTypeName") as Label;
                 long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);
-                DataSet dsOfferDetail = objOffer.GetOfferDetail(0, Convert.ToInt64(OfferMasterId), Session["AssignedProperties"].ToString());
+                DataSet dsOfferDetail = objOffer.GetOfferDetail(0, Convert.ToInt64(OfferMasterId), Session[ASSIGNED_PROPERTIES].ToString());
                 drMasterOffer = dsOfferDetail.Tables[0].Rows[0];
                 txtIssuedAmoutnew.Text = GetFormatedBalance(lblOfferName.Text, Convert.ToDecimal(drMasterOffer[5]));
                 txtExpiration.Text = drMasterOffer[7].ToString();
-                string header = ViewState["OfferHeader"].ToString();
+                string header = ViewState[OFFER_HEADER].ToString();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "OfferDetailPopup", "ShowOfferDetailsModal2('" + header + "');", true);
                 upOfferDetail2.Update();
             }
@@ -1242,7 +1250,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetUsers", "PlayerDashBoard.aspx.cs", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
         /// <summary>
@@ -1334,10 +1342,10 @@ namespace HA.HALo.WebApp
                     ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "DashBoard", Localize("INVALID_PASSWORD"));
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 lblError.Text = Localize("INVALID_PASSWORD");
-                ErrorLoggerDAL.ErrorLog("btnSubmit_Click", "DashBoard", Localize("INVALID_PASSWORD"));
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             if (_loginSuccess)
             {
@@ -1396,6 +1404,7 @@ namespace HA.HALo.WebApp
                 Label lblAmount = viewRow.FindControl("lblAmount") as Label;
                 HiddenField hdnAmountVal = viewRow.FindControl("hdnAmountVal") as HiddenField;
                 long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);
+                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
 
                 patronOffer.OfferName = lblOfferName.Text.Trim();
                 string format = "MM/dd/yyyy";
@@ -1437,7 +1446,7 @@ namespace HA.HALo.WebApp
 
 
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
-                patronOffer.GamingDate = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+                patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
                 long ret = objOffer.AssignOfferToPlayer(patronOffer);
 
                 bool isServiceError = false;
@@ -1478,13 +1487,13 @@ namespace HA.HALo.WebApp
         {
             decimal formattedamount = 0;
             // if promoSymbol and non promo symbol is null create view state for currencies
-            if (ViewState["PromoCurrencySymbol"] == null || ViewState["NonPromoCurrencySymbol"] == null)
+            if (ViewState[PROMO_CURRENCY_SYMBOL] == null || ViewState[NON_PROMO_CURRENCY_SYMBOL] == null)
             {
                 GetFormatedBalance(typeName, formattedamount);
             }
 
-            string promoSymbol = ViewState["PromoCurrencySymbol"] != null ? ViewState["PromoCurrencySymbol"].ToString() : string.Empty;
-            string nonPromoSymbol = ViewState["NonPromoCurrencySymbol"] != null ? ViewState["NonPromoCurrencySymbol"].ToString() : string.Empty;
+            string promoSymbol = ViewState[PROMO_CURRENCY_SYMBOL] != null ? ViewState[PROMO_CURRENCY_SYMBOL].ToString() : string.Empty;
+            string nonPromoSymbol = ViewState[NON_PROMO_CURRENCY_SYMBOL] != null ? ViewState[NON_PROMO_CURRENCY_SYMBOL].ToString() : string.Empty;
 
             if (typeName.Equals(GlobalConstants.PROMO_OFFER_TYPE, StringComparison.InvariantCultureIgnoreCase))
             {
@@ -1743,9 +1752,9 @@ namespace HA.HALo.WebApp
                 {
                     formattedAmount.Replace('-', ' ');
                 }
-                if (ViewState["PromoCurrencySymbol"] == null)
+                if (ViewState[PROMO_CURRENCY_SYMBOL] == null)
                 {
-                    ViewState["PromoCurrencySymbol"] = currencySymbol;
+                    ViewState[PROMO_CURRENCY_SYMBOL] = currencySymbol;
                 }
             }
             else
@@ -1755,9 +1764,9 @@ namespace HA.HALo.WebApp
                 var amountStr = GetDecimalFormat(2, amount);
                 formattedAmount = string.Format("{0}{1}", currencySymbol?.ToString() ?? string.Empty, amountStr);
 
-                if (ViewState["NonPromoCurrencySymbol"] == null)
+                if (ViewState[NON_PROMO_CURRENCY_SYMBOL] == null)
                 {
-                    ViewState["NonPromoCurrencySymbol"] = currencySymbol;
+                    ViewState[NON_PROMO_CURRENCY_SYMBOL] = currencySymbol;
                 }
             }
 
@@ -1850,7 +1859,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnPopupOK_Click", "DashBoardOffer.aspx.cs", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1988,7 +1997,7 @@ namespace HA.HALo.WebApp
         {
 
             grdNewOffers.SelectedIndex = -1;
-            btnSearch_Click(null, null);            
+            btnSearch_Click(null, null);
         }
 
         protected void grdNewOffers_PageIndexChanging(object sender, GridViewPageEventArgs e)
@@ -2017,7 +2026,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnR_Command", "DashBoardOffer.aspx.cs", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -2034,7 +2043,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnR_Command", "DashBoardOffer.aspx.cs", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -2219,8 +2228,8 @@ namespace HA.HALo.WebApp
                 objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 if (Session[DEFAULT_PROP] != null)
                     _lnPropId = Convert.ToInt64(Session[DEFAULT_PROP]);
-                if (Session["AssignedProperties"] != null)
-                    propertyIDs = Session["AssignedProperties"].ToString();
+                if (Session[ASSIGNED_PROPERTIES] != null)
+                    propertyIDs = Session[ASSIGNED_PROPERTIES].ToString();
                 string UpdatedBy = Convert.ToString(objSessionInfo.LoginName);
                 if (txtBarcode.Text.Trim() == string.Empty)
                 {
@@ -2249,7 +2258,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnScanBarcode_OnClick", "DashBoardOffer.aspx.cs", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
         }
@@ -2499,7 +2508,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindProperties", "DashboardOffer", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -2507,7 +2516,7 @@ namespace HA.HALo.WebApp
         {
             txtOfferName.Text = validFromDate.Text = validToDate.Text = lblErrorString.Text = string.Empty;
             lstProperty.Items.Clear();
-        }       
+        }
 
     }
 }

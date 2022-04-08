@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HALo.BulkUpdateUtility.DAL;
 
 namespace HALo.BulkUpdateUtility.Uploader

@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Reflection;
 using System.Threading;
 using System.Timers;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Interfaces;
 

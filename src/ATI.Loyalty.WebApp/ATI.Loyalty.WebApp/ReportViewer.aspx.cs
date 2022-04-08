@@ -11,6 +11,7 @@ using System.Data;
 using System.Net;
 using ATI.Loyalty.Common.Authentication;
 using Infragistics.Documents.Reports.PDF;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp
 {
@@ -80,9 +81,9 @@ namespace HA.HALo.WebApp
         private string TierProximityPercentage = string.Empty;
         private string StatusName = string.Empty;
         private string BucketIDsExceptTierPointAndPromo = string.Empty;
-		private string BucketIDsExceptTierPointAndDcomp = string.Empty;
-		private string BucketIDsExceptPromoAndDcomp = string.Empty;
-		private string Outlet = string.Empty;
+        private string BucketIDsExceptTierPointAndDcomp = string.Empty;
+        private string BucketIDsExceptPromoAndDcomp = string.Empty;
+        private string Outlet = string.Empty;
         private string TransactionType = string.Empty;
         private string PlayerLinkType = string.Empty;
         private string BucketIDsExceptTierPoint = string.Empty;
@@ -104,8 +105,9 @@ namespace HA.HALo.WebApp
         private string PlanName = string.Empty;
         private string DCompNumber = string.Empty;
         private string BucketIDsExceptDcomp = string.Empty;
-		private string ModificationType = string.Empty;
+        private string ModificationType = string.Empty;
         private string ComporID = string.Empty;
+        private string Private = string.Empty;
         /// <summary>
         /// The web application version
         /// </summary>
@@ -204,15 +206,15 @@ namespace HA.HALo.WebApp
             {
                 BucketIDsExceptTierPointAndPromo = Request.QueryString["BucketIDsExceptTierPointAndPromo"];
             }
-			if (Request.QueryString["BucketIDsExceptTierPointAndDcomp"] != null)
-			{
-				BucketIDsExceptTierPointAndDcomp = Request.QueryString["BucketIDsExceptTierPointAndDcomp"];
-			}
+            if (Request.QueryString["BucketIDsExceptTierPointAndDcomp"] != null)
+            {
+                BucketIDsExceptTierPointAndDcomp = Request.QueryString["BucketIDsExceptTierPointAndDcomp"];
+            }
             if (Request.QueryString["BucketIDsExceptPromoAndDcomp"] != null)
-			{
+            {
                 BucketIDsExceptPromoAndDcomp = Request.QueryString["BucketIDsExceptPromoAndDcomp"];
-			}
-			if (Request.QueryString["WebAppVersion"] != null)
+            }
+            if (Request.QueryString["WebAppVersion"] != null)
             {
                 WebAppVersion = Request.QueryString["WebAppVersion"];
             }
@@ -361,13 +363,17 @@ namespace HA.HALo.WebApp
             {
                 BucketIDsExceptDcomp = Request.QueryString["BucketIDsExceptDcomp"];
             }
-			if (Request.QueryString["ModificationType"] != null)
-			{
-				ModificationType = Request.QueryString["ModificationType"];
-			}
+            if (Request.QueryString["ModificationType"] != null)
+            {
+                ModificationType = Request.QueryString["ModificationType"];
+            }
             if (Request.QueryString["ComporID"] != null)
             {
                 ComporID = Request.QueryString["ComporID"];
+            }
+            if (Request.QueryString["Private"] != null)
+            {
+                Private = Request.QueryString["Private"].ToString();
             }
             if (!IsPostBack)
             {
@@ -469,13 +475,13 @@ namespace HA.HALo.WebApp
                 }
                 if (FromDate != string.Empty && rptParameterInfo["TransactionFrom"] != null)
                 {
-                    ATI.Loyalty.Common.Shared.LoggingManager.WriteError("TransactionFrom:" + FromDate);
+                    LoggingManager.WriteError("TransactionFrom:" + FromDate);
                     parameters[i] = new ReportParameter("TransactionFrom", FromDate, true);
                     i += 1;
                 }
                 if (ToDate != string.Empty && rptParameterInfo["TransactionTo"] != null)
                 {
-                    ATI.Loyalty.Common.Shared.LoggingManager.WriteError("TransactionTo:" + ToDate);
+                    LoggingManager.WriteError("TransactionTo:" + ToDate);
                     parameters[i] = new ReportParameter("TransactionTo", ToDate, true);
                     i += 1;
                 }
@@ -597,17 +603,17 @@ namespace HA.HALo.WebApp
                     parameters[i] = new ReportParameter("BucketIDsExceptTierPointAndPromo", BucketIDsExceptTierPointAndPromo, true);
                     i += 1;
                 }
-				if (!string.IsNullOrEmpty(BucketIDsExceptTierPointAndDcomp) && rptParameterInfo["BucketIDsExceptTierPointAndDcomp"] != null)
-				{
-					parameters[i] = new ReportParameter("BucketIDsExceptTierPointAndDcomp", BucketIDsExceptTierPointAndDcomp, true);
-					i += 1;
-				}
+                if (!string.IsNullOrEmpty(BucketIDsExceptTierPointAndDcomp) && rptParameterInfo["BucketIDsExceptTierPointAndDcomp"] != null)
+                {
+                    parameters[i] = new ReportParameter("BucketIDsExceptTierPointAndDcomp", BucketIDsExceptTierPointAndDcomp, true);
+                    i += 1;
+                }
                 if (!string.IsNullOrEmpty(BucketIDsExceptPromoAndDcomp) && rptParameterInfo["BucketIDsExceptPromoAndDcomp"] != null)
-				{
-					parameters[i] = new ReportParameter("BucketIDsExceptPromoAndDcomp", BucketIDsExceptPromoAndDcomp, true);
-					i += 1;
-				}
-				if (!string.IsNullOrEmpty(HostName) && rptParameterInfo["HostName"] != null)
+                {
+                    parameters[i] = new ReportParameter("BucketIDsExceptPromoAndDcomp", BucketIDsExceptPromoAndDcomp, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(HostName) && rptParameterInfo["HostName"] != null)
                 {
                     parameters[i] = new ReportParameter("HostName", HostName, true);
                     i += 1;
@@ -747,14 +753,19 @@ namespace HA.HALo.WebApp
                     parameters[i] = new ReportParameter("BucketIDsExceptDcomp", BucketIDsExceptDcomp, true);
                     i += 1;
                 }
-				if (!string.IsNullOrEmpty(ModificationType) && rptParameterInfo["ModificationType"] != null)
-				{
-					parameters[i] = new ReportParameter("ModificationType", ModificationType, true);
-					i += 1;
-				}
+                if (!string.IsNullOrEmpty(ModificationType) && rptParameterInfo["ModificationType"] != null)
+                {
+                    parameters[i] = new ReportParameter("ModificationType", ModificationType, true);
+                    i += 1;
+                }
                 if (ComporID != string.Empty && rptParameterInfo["ComporID"] != null)
                 {
                     parameters[i] = new ReportParameter("ComporID", ComporID, true);
+                    i += 1;
+                }
+                if (!string.IsNullOrEmpty(Private) && rptParameterInfo["IsPrivate"] != null)
+                {
+                    parameters[i] = new ReportParameter("IsPrivate", Private, true);
                     i += 1;
                 }
                 try
@@ -763,10 +774,10 @@ namespace HA.HALo.WebApp
                     {
                         if (parameter != null)
                         {
-                            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo("ParametersToReportViewer:" + parameter.Name + "=" + parameter.Values[0]);
+                            LoggingManager.WriteInfo("ParametersToReportViewer:" + parameter.Name + "=" + parameter.Values[0]);
                         }
                     }
-                    
+
                     rptViewer.ServerReport.SetParameters(parameters.Where(x => x != null));
                     rptViewer.ShowParameterPrompts = (reportURL.ToUpper() == "SHOWPARAMETER");
                     rptViewer.ServerReport.Refresh();

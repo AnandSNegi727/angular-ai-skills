@@ -111,7 +111,7 @@ namespace HALo.SideCar.Client.UserControls
             if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.objPlayerSearch.IsPlayerMerged || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
             {
                 BindHostsByPlayerId(true, true);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
             }
             else if (UIHelper.ValidatePlayerRestriction(Restrictions.AssignPrimaryHost, this.Parent) || UIHelper.ValidatePlayerRestriction(Restrictions.AssignHost, this.Parent))

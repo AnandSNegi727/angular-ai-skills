@@ -3,7 +3,7 @@ using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
 using OfferUploadUtility.Entities;
 using OfferUploadUtility.Logging;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;

@@ -1,4 +1,4 @@
-﻿using Dapper.Plumbing;
+using Dapper.Plumbing;
 using System;
 
 namespace Ati.BulkUpdateUtility.Entities

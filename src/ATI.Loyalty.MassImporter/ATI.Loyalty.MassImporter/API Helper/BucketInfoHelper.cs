@@ -1,4 +1,4 @@
-﻿using Ati.BulkUpdateUtility.Entities.Enums;
+using Ati.BulkUpdateUtility.Entities.Enums;
 using System;
 using System.Linq;
 

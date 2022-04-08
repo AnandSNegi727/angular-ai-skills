@@ -6,9 +6,9 @@ using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.Common.Authentication;
-using HA.HALo.Common.Shared;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 
 namespace QuickMerge.Controls

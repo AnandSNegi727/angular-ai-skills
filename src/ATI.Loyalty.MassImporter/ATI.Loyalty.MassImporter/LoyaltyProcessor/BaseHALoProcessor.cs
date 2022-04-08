@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Timers;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.Interfaces;
 
 namespace HALo.BulkUpdateUtility.HALoProcessor

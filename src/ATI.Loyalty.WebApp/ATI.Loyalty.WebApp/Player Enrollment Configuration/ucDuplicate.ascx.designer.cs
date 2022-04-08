@@ -141,6 +141,24 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         protected global::System.Web.UI.WebControls.CheckBox chkState;
 
         /// <summary>
+        /// lblAddress control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblAddress;
+
+        /// <summary>
+        /// chkAddress control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkAddress;
+
+        /// <summary>
         /// Label1 control.
         /// </summary>
         /// <remarks>
@@ -157,6 +175,24 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkArchived;
+
+        /// <summary>
+        /// lblIdentity control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblIdentity;
+
+        /// <summary>
+        /// chkIdentification control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkIdentification;
 
         /// <summary>
         /// lblMessage control.

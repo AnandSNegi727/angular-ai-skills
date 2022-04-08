@@ -3075,14 +3075,24 @@ namespace HA.HALo.WebApp
             {
                 if (dBUtil.HasData(duplicateAccountDetails))
                 {
-                    duplicateAccountDetails.Tables.Add(new DataTable());
-                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string));
+                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.ACCOUNT_STATUS, typeof(string)); //Add Account Status Column
                     duplicateAccountDetails.Tables[0].Columns[GlobalConstants.ACCOUNT_STATUS].DefaultValue = string.Empty;
-                    duplicateAccountDetails.Tables[0].AcceptChanges();                   
+                    duplicateAccountDetails.Tables[0].Columns.Add(GlobalConstants.HAS_DAP_PLAN, typeof(int)); //Add HasDapPlan Column.
+                    duplicateAccountDetails.Tables[0].Columns[GlobalConstants.HAS_DAP_PLAN].DefaultValue = 0;
+                    duplicateAccountDetails.Tables[0].AcceptChanges();
 
                     foreach (DataRow row in duplicateAccountDetails.Tables[0].Rows)
                     {
-                        row[GlobalConstants.ACCOUNT_STATUS] = CommonMethods.GetAccountStatusString(row);                        
+                        row[GlobalConstants.ACCOUNT_STATUS] = CommonMethods.GetAccountStatusString(row);
+
+                        if (dBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || dBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION]))
+                        {
+                            row[GlobalConstants.HAS_DAP_PLAN] = 1;
+                        }
+                        else
+                        {
+                            row[GlobalConstants.HAS_DAP_PLAN] = 0;
+                        }
 
                         duplicateAccountDetails.Tables[0].AcceptChanges();
                     }

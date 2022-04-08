@@ -96,6 +96,8 @@ namespace HALo.SideCar.Entity
         public bool IsCredit { get; set; }
         [DataMember]
         public bool IsLimited { get; set; }
+        [DataMember]
+        public decimal PointsToRetainTier { get; set; }
     }
     [DataContract]
     public class PlayerPoints
@@ -127,6 +129,8 @@ namespace HALo.SideCar.Entity
         public Decimal StatusPoints { get; set; }
         [DataMember]
         public DateTime ExpirationDate { get; set; }
+        [DataMember]
+        public decimal PointsToRetainTier { get; set; }
     }
     [DataContract]
     public class propertyIdDet

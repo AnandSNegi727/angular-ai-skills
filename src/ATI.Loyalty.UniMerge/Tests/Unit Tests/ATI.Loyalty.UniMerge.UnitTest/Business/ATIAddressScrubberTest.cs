@@ -4,7 +4,7 @@ using Moq;
 using QuickMerge.Wrappers;
 using System.Collections.Generic;
 using QuickMerge.Business.SyncPlayer;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 
 namespace QuickMerge.UnitTest.Business
 {

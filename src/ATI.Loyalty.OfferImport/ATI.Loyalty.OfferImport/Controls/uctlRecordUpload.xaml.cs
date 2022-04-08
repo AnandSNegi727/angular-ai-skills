@@ -9,7 +9,7 @@ using OfferUploadUtility.Uploader;
 using System.Data;
 using OfferUploadUtility.Logging;
 using System.Threading;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 
 namespace OfferUploadUtility.Controls
 {

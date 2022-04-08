@@ -28,7 +28,7 @@ namespace HA.HALo.WebApp
         #region " Variable, Properties, Enum "
 
         private SessionInfo _objGetSessionInfo;
-        private GroupPermissionInfo _objGroupPermission;          
+        private GroupPermissionInfo _objGroupPermission;
         private readonly ConfigurationPlayerArchiveDAL _dal = new ConfigurationPlayerArchiveDAL(new LoggingManagerWrapper());
 
 
@@ -67,7 +67,7 @@ namespace HA.HALo.WebApp
         private const string Nav_Active = "active";
         private const string LnkConfigurationButtonText = "lnkConfiguration";
         private const string LnkScheduleText = "lnkSchedule";
-        private const string LnkBulkUploadText = "lnkBulkUpload";        
+        private const string LnkBulkUploadText = "lnkBulkUpload";
         private const string DtGlobal = "dtGlobal";
         private const string PurgeBalance = "PurgeBalance";
         private const string InActivityPeriod = "InactivityPeriod";
@@ -105,7 +105,7 @@ namespace HA.HALo.WebApp
         private const string UpdateConfigurationMsg = "UpdateConfigurationMsg";
         private const string UpLoadFilePath = "~/Uploads/";
         private const string FileExtension = "xlsx";
-                
+
         private const string ExcelFileOnly = "ExcelFileOnly";
         private const string InvalidUniversalID = "Invalid PlayerId or PlayerId does not exist in system";
         private const string ValidExcelFile = "ValidExcelFile";
@@ -113,14 +113,14 @@ namespace HA.HALo.WebApp
         private const string NumberOfColumnAreInvalid = "NumberOfColumnAreInvalid";
         private const string PlayerOfColumnMissed = "PlayerOfColumnMissed";
         private const string DuplicateRecords = "Duplicate Universal ID";
-        
+
         private const string PlayerId = "Universal IDs";
         private const string ErrorMsg = "Error Message";
         private const string ErrorMsg2 = "ErrorMessage";
         private const string UniversalPlayerID = "UniversalPlayerID";
 
 
-        
+
 
 
         private const string Error_ResultSet = "Error_ResultSet";
@@ -133,6 +133,7 @@ namespace HA.HALo.WebApp
         private const string Content_Disposition = "content-disposition";
         private const string Aarchive = "Archive";
         private const string DoNotArchive = "Do Not Archive";
+        private const string Recover = "UnArchive";
         private const string NoDataToDownLoad = "No Data to DownLoad";
         private const string PlayerArchiveSheetName = "PlayerArchiveSheetName";
         private const string PlayerArchiveSampleFile = "PlayerArchiveSampleFile";
@@ -161,11 +162,11 @@ namespace HA.HALo.WebApp
                     _objGroupPermission = (GroupPermissionInfo)Session[GroupPermission];
                 }
 
-               
+
                 hidFileUploadHeaderTitle.Value = Localize(PlayerUploadTitle);
                 hidFileUploadContent.Value = Localize(WarningHeaderFileUpload);
                 lblUpdateMessage.Text = "";
-                
+
                 if (!IsPostBack)
                 {
 
@@ -175,13 +176,15 @@ namespace HA.HALo.WebApp
                         btnDonotArchive.Enabled = false;
                         lnkBulkUpload.Visible = false;
                     }
+                    if (!_objGroupPermission.MASSRECOVERARCHIVEDACCOUNTS)
+                        btnRecover.Enabled = false;
 
                     SetAccessMenuID();
 
                     pnlBulkUpload.Visible = false;
                     pnlSchedule.Visible = false;
                     GetAllPlayerActivityRuleViews();
-                    
+
 
                 }
 
@@ -193,10 +196,10 @@ namespace HA.HALo.WebApp
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-        }        
+        }
         protected void lstLinkInvntry_SelectedIndexChanged(object sender, EventArgs e)
         {
-            lnkConfiguration.CssClass =Nav_Link_Active;
+            lnkConfiguration.CssClass = Nav_Link_Active;
             lnkSchedule.CssClass = Nav_link;
 
             pnlLinkTypeDetail.AddCssClass(Nav_Active);
@@ -214,7 +217,7 @@ namespace HA.HALo.WebApp
                     lnkBulkUpload.CssClass = Nav_link;
 
                     pnlLinkTypeDetail.Visible = true;
-                    
+
                     spnSelectact.Visible = true;
                     pnlSchedule.Visible = false;
                     pnlConfiguration.Visible = true;
@@ -227,22 +230,22 @@ namespace HA.HALo.WebApp
                     break;
 
                 case LnkScheduleText:
-                        GetScheduleData();
-                        lnkConfiguration.CssClass = Nav_link;
-                        lnkBulkUpload.CssClass = Nav_link;
-                        lnkSchedule.CssClass = Nav_Link_Active;
-                        spnSelectact.Visible = false;
-                       
-                        pnlSchedule.Visible = true;
-                        pnlConfiguration.Visible = false;
+                    GetScheduleData();
+                    lnkConfiguration.CssClass = Nav_link;
+                    lnkBulkUpload.CssClass = Nav_link;
+                    lnkSchedule.CssClass = Nav_Link_Active;
+                    spnSelectact.Visible = false;
+
+                    pnlSchedule.Visible = true;
+                    pnlConfiguration.Visible = false;
 
 
                     pnlBulkPlayerUpload.Visible = false;
                     pnlBulkUpload.Visible = false;
 
                     pnlScheduleTab.Visible = true;
-                        pnlLinkTypeDetail.Visible = false;
-                        lblUpdateMessage.Text = string.Empty;
+                    pnlLinkTypeDetail.Visible = false;
+                    lblUpdateMessage.Text = string.Empty;
                     break;
                 case LnkBulkUploadText:
 
@@ -421,7 +424,7 @@ namespace HA.HALo.WebApp
             string title = Localize(ConfigurationWarningHeader);
 
             if (string.IsNullOrEmpty(hidID.Value))
-            { 
+            {
                 int flgConfigure = 0;
                 if (lstConfigActivityTypeShared.Items.Count != 0 || chkPurgeBlnc.Checked || !string.IsNullOrEmpty(txtArchieveActivity.Text))
                 {
@@ -439,11 +442,11 @@ namespace HA.HALo.WebApp
             {
                 if (ComparisionWithOldValue())
                 {
-                     
+
                     if (!string.IsNullOrEmpty(hidSelectedListName.Value))
                     {
                         hidSelectedListName.Value = "";
-                        
+
                     }
                     else
                     {
@@ -454,14 +457,14 @@ namespace HA.HALo.WebApp
                 }
 
             }
-        }        
+        }
         protected void btnConfigurationCancelYes_Click(object sender, EventArgs e)
         {
 
             GetAllPlayerActivityRuleViews();
-          
+
         }
-       
+
         #endregion " Save/Cancel/CancelYes/CancelNo Configuration Tab "        
 
         #region "Save/Cancel/ Schedule Tab "
@@ -476,7 +479,7 @@ namespace HA.HALo.WebApp
                         ddlWeek.Attributes.Add("style", "display:none");
                         txtMonthDays2.Attributes.Add("style", "display:none");
                     }
-                    
+
                     SaveAndUpdateSchedule();
                 }
                 else
@@ -503,7 +506,7 @@ namespace HA.HALo.WebApp
                 int flag = 0;
                 if (rbOneTime.Checked == true)
                 {
-                    if(txtScheduleStartDate.Text!="" || txtClock1.Text != "")
+                    if (txtScheduleStartDate.Text != "" || txtClock1.Text != "")
                     {
                         flag = 1;
                     }
@@ -516,11 +519,11 @@ namespace HA.HALo.WebApp
                     {
                         flag = 1;
                     }
-                   
+
                 }
                 if (rbYearly.Checked == true)
                 {
-                    if(ddlMonth.SelectedValue != "0" || txtMonthDays.Text != "" || txtClock3.Text != "")
+                    if (ddlMonth.SelectedValue != "0" || txtMonthDays.Text != "" || txtClock3.Text != "")
                     {
                         flag = 1;
                     }
@@ -531,29 +534,29 @@ namespace HA.HALo.WebApp
                     pnlScheduleCancel.Visible = true;
                     ClientScript.RegisterStartupScript(this.GetType(), "Popup", "ShowPopup('" + title + "');", true);
                 }
-                
+
 
             }
             else
             {
                 if (ComparisionWithOldValueSchedule())
                 {
-                    
+
                     pnlScheduleCancel.Visible = true;
                     ClientScript.RegisterStartupScript(this.GetType(), "Popup", "ShowPopup('" + title + "');", true);
                 }
             }
 
         }
-        
+
         protected void btnScheduleDlgCancelYs_Click(object sender, EventArgs e)
         {
             ResetSchedule();
             GetAllPlayerActivityRuleViews();
 
-            
+
         }
-       
+
 
         #endregion " Save/Cancel/ Schedule Tab "
 
@@ -707,10 +710,10 @@ namespace HA.HALo.WebApp
                         }
                     }
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
 
-                  lblUpdateMessage.Text = (string)Localize(ErrorMsg1);
+                    lblUpdateMessage.Text = (string)Localize(ErrorMsg1);
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
                     ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 }
@@ -737,7 +740,7 @@ namespace HA.HALo.WebApp
             rbDaily.Checked = false;
             rbYearly.Checked = false;
             ddlDays.SelectedValue = "2";
-            
+
         }
 
         /// <summary>
@@ -795,7 +798,7 @@ namespace HA.HALo.WebApp
             chkPurgeBlnc.Checked = false;
             ddlDDMM.SelectedValue = "1";
             GetAllPlayerActivityRuleViews();
-            hidSelectedListName.Value="";
+            hidSelectedListName.Value = "";
         }
 
         /// <summary>
@@ -803,9 +806,9 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void GetAllPlayerActivityRuleViews()
         {
-           
+
             DataSet dsResultSet = _dal.GetAllPlayerArchivalRuleEvents();
-             
+
             try
             {
                 if (dsResultSet != null)
@@ -816,7 +819,7 @@ namespace HA.HALo.WebApp
                     DataTable dtPlayerArchivalRulEventSet = dsResultSet.Tables[0];
                     if (dtPlayerArchivalRulEventSet != null)
                     {
-                        
+
                         lstConfigActivityTypeNotShared.DataSource = _dal.GetAllPlayerArchivalRuleEvents().Tables[0];
                         lstConfigActivityTypeNotShared.DataTextField = PlayerArchivingEventName;
                         lstConfigActivityTypeNotShared.DataValueField = PlayerArchivingEventID;
@@ -856,7 +859,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                
+
                 lstConfigActivityTypeShared.DataSource = dtSelectActivity;
                 lstConfigActivityTypeShared.DataTextField = PlayerArchivingEventName;
                 lstConfigActivityTypeShared.DataValueField = PlayerArchivingEventID;
@@ -887,10 +890,10 @@ namespace HA.HALo.WebApp
                 {
                     chkPurgeBlnc.Checked = Convert.ToBoolean(dtSaveData.Rows[0][PurgeBalance]);
                     txtArchieveActivity.Text = Convert.ToString(dtSaveData.Rows[0][InActivityPeriod]);
-                    
+
                     ddlDDMM.SelectedValue = Convert.ToString(dtSaveData.Rows[0][TimePeriodID]);
                     hidID.Value = Convert.ToString(dtSaveData.Rows[0][PlayerArchivingRuleID]);
-                    
+
                     GetScheduleData();
 
                 }
@@ -910,8 +913,8 @@ namespace HA.HALo.WebApp
         {
             ResetSchedule();
             DataTable dt = new DataTable();
-           
-          
+
+
             if (!string.IsNullOrEmpty(hidID.Value))
             {
                 try
@@ -924,7 +927,7 @@ namespace HA.HALo.WebApp
                         {
                             if (dt.Rows.Count > 0)
                             {
-                                hidPlayerArchivingRuleID.Value = Convert.ToString(dt.Rows[0][PlayerArchivingRuleID]); 
+                                hidPlayerArchivingRuleID.Value = Convert.ToString(dt.Rows[0][PlayerArchivingRuleID]);
                                 hidScheduleID.Value = Convert.ToString(dt.Rows[0][PlayerArchivingScheduleID]);
                                 rdbFrequency = Convert.ToInt32(dt.Rows[0][ScheduleTypeID]);
                                 hidRdb.Value = Convert.ToString(dt.Rows[0][ScheduleTypeID]);
@@ -940,10 +943,10 @@ namespace HA.HALo.WebApp
                                     hidClock.Value = displayTime;
                                     //  DateTime dateTime = DateTime.ParseExact(val2), CultureInfo.InvariantCulture);
                                 }
-                                
+
                                 //hidClock.Value = Convert.ToString(dt.Rows[0][ScheduleTime]);
                                 object val = dt.Rows[0][ScheduleDate];
-                                if (val!=DBNull.Value)
+                                if (val != DBNull.Value)
                                 {
                                     hidCalendar.Value = Convert.ToDateTime(dt.Rows[0][ScheduleDate]).ToString("MM/dd/yyyy");
                                 }
@@ -963,7 +966,7 @@ namespace HA.HALo.WebApp
                                     rbDaily.Checked = true;
                                     txtRunDays.Text = Convert.ToString(dt.Rows[0][Frequencyy]);
                                     txtClock2.Text = Convert.ToString(dt.Rows[0][ScheduleTime]);
-                                    
+
                                     if (!string.IsNullOrEmpty(Convert.ToString(dt.Rows[0][Value])))
                                     {
                                         if (Convert.ToInt32(Convert.ToString(dt.Rows[0][Value])) > 4)
@@ -974,7 +977,7 @@ namespace HA.HALo.WebApp
                                         else
                                         {
                                             ddlDays.SelectedValue = Convert.ToString(dt.Rows[0][ScheduleTypeID]);
-                                            
+
                                         }
                                     }
                                     //to do
@@ -997,7 +1000,7 @@ namespace HA.HALo.WebApp
                                     {
                                         ddlDays.SelectedValue = Convert.ToString(rdbFrequency);
                                         ddlWeek.SelectedValue = Convert.ToString(dt.Rows[0][Value]);
-                                        
+
                                     }
 
                                 }
@@ -1019,7 +1022,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
 
                     lblMessage.Text = (string)Localize(ErrorMsg1);
@@ -1151,7 +1154,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    
+
                     lblUpdateMessage.Text = Localize(ScheduleUpdate);
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -1165,7 +1168,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-               lblUpdateMessage .Text = (string)Localize(ErrorMsg1);
+                lblUpdateMessage.Text = (string)Localize(ErrorMsg1);
                 lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 
@@ -1211,7 +1214,7 @@ namespace HA.HALo.WebApp
                 }
                 if (rbOneTime.Checked == false && rbDaily.Checked == false && rbYearly.Checked == false)
                 {
-                    
+
                     lblUpdateMessage.Text = Localize(SelectAtleastOneScheduleType);
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
@@ -1219,14 +1222,14 @@ namespace HA.HALo.WebApp
                 }
                 if (lstConfigActivityTypeShared.Items.Count == 0)
                 {
-                    
+
                     lblUpdateMessage.Text = Localize(NoConfigActivitySelectOnConfigTab);
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
                 if (Convert.ToInt32(txtArchieveActivity.Text) < 0)
                 {
-                    
+
                     lblUpdateMessage.Text = Localize(ActivityNotLessThenOneConfigTab);
                     lblUpdateMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
@@ -1378,7 +1381,7 @@ namespace HA.HALo.WebApp
                     lstArchive.Add(playerArchivingRuleViews);
                 }
                 dtSaveData = ConversionHelper.ToDataTable(lstArchive);
-                
+
                 playerArchivingRuleID = _dal.SaveAndUpdatePlayerArchiveConfiguration(dtSaveData, SessionUserId, playerArchivingRuleID, Convert.ToInt32(hidMenuID.Value), playerArchivingRuleName, inactivityPeriod, timePeriodID, purgeBalance, active);
                 if (playerArchivingRuleID == 1 && string.IsNullOrEmpty(hidID.Value))
                 {
@@ -1391,7 +1394,7 @@ namespace HA.HALo.WebApp
                     hidSelectedListName.Value = "1";
                     lblMessage.Text = Localize(UpdateConfigurationMsg);
                     lblMessage.ForeColor = System.Drawing.Color.Green;
-                    
+
                 }
             }
             catch (Exception ex)
@@ -1410,7 +1413,7 @@ namespace HA.HALo.WebApp
         private void PlayerUpload(string operationType)
         {
             ClearArchiveData();
-            
+
             try
             {
                 string source = AppConstants.APPLICATION_NAME;
@@ -1429,18 +1432,18 @@ namespace HA.HALo.WebApp
                         if (message.Length == 0)
                         {
                             var dsFileContent = response.Item2;
-                            DataTable dtPlayerIds = dsFileContent.Tables.Count > 0 ? dsFileContent.Tables[1].DefaultView.ToTable(true, PlayerId): null;
-                            bool maxlegnth=false;
+                            DataTable dtPlayerIds = dsFileContent.Tables.Count > 0 ? dsFileContent.Tables[1].DefaultView.ToTable(true, PlayerId) : null;
+                            bool maxlegnth = false;
                             if (dtPlayerIds != null && dtPlayerIds.Rows.Count > 0)
                             {
-                               
+
                                 foreach (DataRow row in dtPlayerIds.Rows)
                                 {
                                     string playerId = row.ItemArray[0].ToString();
                                     int legnth = playerId.Length;
                                     string[] resstr = playerId.Split('/');
                                     int strLegnth = playerId.Length;
-                                    if(strLegnth > 12)
+                                    if (strLegnth > 12)
                                     {
                                         maxlegnth = true;
                                     }
@@ -1454,13 +1457,13 @@ namespace HA.HALo.WebApp
                                     lblarchiveMessage.Text = InvalidUniversalID;
                                     lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
                                 }
-                                }
+                            }
                             else
                             {
                                 lblarchiveMessage.Text = BlankFile;
                                 lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
                             }
-                           
+
                         }
                         else
                         {
@@ -1483,7 +1486,7 @@ namespace HA.HALo.WebApp
                     lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 lblarchiveMessage.Text = (string)Localize(ErrorMsg1);
                 lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
@@ -1494,11 +1497,11 @@ namespace HA.HALo.WebApp
         }
 
         /// <summary>
-            /// Converts Excel To DataSet.
-            /// </summary>
-            /// <param name="fileName">Excel File Name</param>
-            /// <returns>DataSet</returns>
-         private DataSet ExcelAsDataSet(string fileName)
+        /// Converts Excel To DataSet.
+        /// </summary>
+        /// <param name="fileName">Excel File Name</param>
+        /// <returns>DataSet</returns>
+        private DataSet ExcelAsDataSet(string fileName)
         {
             Excel.IExcelDataReader excelReader = null;
             if (fileName.ToLower().EndsWith(".xlsx"))
@@ -1507,14 +1510,14 @@ namespace HA.HALo.WebApp
                 excelReader = Excel.ExcelReaderFactory.CreateOpenXmlReader(stream);
             }
             DataSet result = null;
-            DataTable dt = new DataTable();            
+            DataTable dt = new DataTable();
             dt.Columns.Add(PlayerId, typeof(string));
 
             if (excelReader != null)
             {
                 excelReader.IsFirstRowAsColumnNames = true;
                 result = excelReader.AsDataSet();
-                
+
             }
 
             if (result != null)
@@ -1533,7 +1536,7 @@ namespace HA.HALo.WebApp
                             {
                                 dt.Rows.Add(row.ItemArray[0].ToString().Trim());
                             }
-                            
+
                         }
                     }
                 }
@@ -1543,7 +1546,7 @@ namespace HA.HALo.WebApp
                     result.Tables[i].AcceptChanges();
                 }
             }
-            
+
             result.Tables.Add(dt);
             return result;
         }
@@ -1576,42 +1579,42 @@ namespace HA.HALo.WebApp
             {
                 message.Append((string)GetLocalResourceObject(PlayerOfColumnMissed));
             }
-            if (dsFileContent.Tables.Count==2)
+            if (dsFileContent.Tables.Count == 2)
             {
-                
-                    ArrayList arrContainer = new ArrayList();
-                    ArrayList arrDuplicate = new ArrayList();
 
-                    foreach (var item in dsFileContent.Tables[ErrorTable].AsEnumerable())
+                ArrayList arrContainer = new ArrayList();
+                ArrayList arrDuplicate = new ArrayList();
+
+                foreach (var item in dsFileContent.Tables[ErrorTable].AsEnumerable())
+                {
+                    if (arrContainer.Contains(Convert.ToString(item[0])))
                     {
-                        if (arrContainer.Contains(Convert.ToString(item[0])))
-                        {
-                            arrDuplicate.Add(Convert.ToString(item[0]));
-                        }
-                        else
-                        {
-                           arrContainer.Add(Convert.ToString(item[0]));
-                        }
+                        arrDuplicate.Add(Convert.ToString(item[0]));
                     }
-
-                    DataTable dtDuplicateRecords = new DataTable();
-
-                    dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
-                    dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
-
-                    DataRow dr = null;
-
-                    foreach (var item in arrDuplicate)
+                    else
                     {
-                    
-                        dr = dtDuplicateRecords.NewRow();
-                        dr[UniversalPlayerID] = Convert.ToString(item);
-                        dr[ErrorMsg2] = DuplicateRecords;
-                        dtDuplicateRecords.Rows.Add(dr);
+                        arrContainer.Add(Convert.ToString(item[0]));
                     }
-                    dsFileContent.Tables.Add(dtDuplicateRecords);
-
                 }
+
+                DataTable dtDuplicateRecords = new DataTable();
+
+                dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
+                dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
+
+                DataRow dr = null;
+
+                foreach (var item in arrDuplicate)
+                {
+
+                    dr = dtDuplicateRecords.NewRow();
+                    dr[UniversalPlayerID] = Convert.ToString(item);
+                    dr[ErrorMsg2] = DuplicateRecords;
+                    dtDuplicateRecords.Rows.Add(dr);
+                }
+                dsFileContent.Tables.Add(dtDuplicateRecords);
+
+            }
 
             return Tuple.Create(message, dsFileContent);
         }
@@ -1622,17 +1625,17 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="">excel file</param>
         /// <returns></returns>
-        public void ArchiveBulkUploadSave(DataTable dtPlayerData, string operationType,DataTable dtDistinctRecords, string authorizerId, string source)
-        {   
+        public void ArchiveBulkUploadSave(DataTable dtPlayerData, string operationType, DataTable dtDistinctRecords, string authorizerId, string source)
+        {
             DataSet ds = new DataSet();
             try
             {
-                
+
                 ds = _dal.SaveBulkPlayerArchive(dtPlayerData, SessionUserId, operationType, authorizerId, source);
 
                 if (ds != null)
                 {
-                    if ((ds.Tables.Count == 2 && ds.Tables[ErrorTable].Rows.Count > 0)|| dtDistinctRecords.Rows.Count>0)
+                    if ((ds.Tables.Count == 2 && ds.Tables[ErrorTable].Rows.Count > 0) || dtDistinctRecords.Rows.Count > 0)
                     {
                         DataTable dtErrrorLog = new DataTable();
 
@@ -1641,9 +1644,9 @@ namespace HA.HALo.WebApp
                         dtErrrorLog.AcceptChanges();
                         Session[Error_ResultSet] = dtErrrorLog;
                     }
-                    lblTotalRecords.Text = Convert.ToString(dtPlayerData.Rows.Count+ dtDistinctRecords.Rows.Count);
+                    lblTotalRecords.Text = Convert.ToString(dtPlayerData.Rows.Count + dtDistinctRecords.Rows.Count);
                     lblProcessedRecords.Text = Convert.ToString(ds.Tables[0].Rows[0][NoOfRecordsProcessed]);
-                    lblErrorRecords.Text = Convert.ToString(Convert.ToInt32(ds.Tables[0].Rows[0][NoOfErrorRecords])+ dtDistinctRecords.Rows.Count);
+                    lblErrorRecords.Text = Convert.ToString(Convert.ToInt32(ds.Tables[0].Rows[0][NoOfErrorRecords]) + dtDistinctRecords.Rows.Count);
                     int noOfError = Convert.ToInt32(ds.Tables[0].Rows[0][NoOfErrorRecords]) + dtDistinctRecords.Rows.Count;
                     if (noOfError > 0)
                     {
@@ -1686,24 +1689,24 @@ namespace HA.HALo.WebApp
         protected void lbDownloadSampleXls_Click(object sender, EventArgs e)
         {
             string sheetName = Localize(PlayerArchiveSheetName);
-            string playerArchiveSampleFiles= Localize(PlayerArchiveSampleFile);
+            string playerArchiveSampleFiles = Localize(PlayerArchiveSampleFile);
 
             DataTable dtDummyData = new DataTable(sheetName);
             dtDummyData.Columns.Add(PlayerId, typeof(string));
-           
-            
+
+
             DataRow dr = null;
 
             dr = dtDummyData.NewRow();
-            dr[PlayerId] ="";
+            dr[PlayerId] = "";
 
             dtDummyData.Rows.Add(dr);
-            
+
 
             using (XLWorkbook wb = new XLWorkbook())
             {
-                 
-               var sheet1 = wb.Worksheets.Add(dtDummyData);
+
+                var sheet1 = wb.Worksheets.Add(dtDummyData);
                 sheet1.Table(Table1).ShowAutoFilter = false;
                 sheet1.Table(Table1).Theme = XLTableTheme.None;
                 sheet1.Columns().AdjustToContents();
@@ -1713,7 +1716,7 @@ namespace HA.HALo.WebApp
                 Response.Buffer = true;
                 Response.Charset = "";
                 Response.ContentType = Content_Type;
-                Response.AddHeader(Content_Disposition, AttachmentFile+ playerArchiveSampleFiles);
+                Response.AddHeader(Content_Disposition, AttachmentFile + playerArchiveSampleFiles);
                 using (MemoryStream MyMemoryStream = new MemoryStream())
                 {
                     wb.SaveAs(MyMemoryStream);
@@ -1733,25 +1736,32 @@ namespace HA.HALo.WebApp
         {
             PlayerUpload(DoNotArchive);
         }
-
-
+        /// <summary>
+        /// Revover the archived players
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnRecover_Click(object sender, EventArgs e)
+        {
+            PlayerUpload(Recover);
+        }
         protected void lnkError_Click(object sender, EventArgs e)
         {
-            if(Session[Error_ResultSet]!=null)
+            if (Session[Error_ResultSet] != null)
             {
                 string errorListSheetNames = Localize(ErrorListSheetName);
                 string errorListFiles = Localize(ErrorListFile);
                 DataTable dt = new DataTable(errorListSheetNames);
                 dt = (DataTable)Session[Error_ResultSet];
 
-                if(dt.Rows.Count>0)
+                if (dt.Rows.Count > 0)
                 {
                     using (XLWorkbook wb = new XLWorkbook())
                     {
-                                                                                          
+
                         var sheet1 = wb.Worksheets.Add(dt, errorListSheetNames);
 
-                        
+
                         sheet1.Cell("A1").Value = PlayerId;
                         sheet1.Cell("B1").Value = ErrorMsg;
                         sheet1.Table(Table1).ShowAutoFilter = false;
@@ -1762,7 +1772,7 @@ namespace HA.HALo.WebApp
                         Response.Buffer = true;
                         Response.Charset = "";
                         Response.ContentType = Content_Type;
-                        Response.AddHeader(Content_Disposition, AttachmentFile  + errorListFiles);
+                        Response.AddHeader(Content_Disposition, AttachmentFile + errorListFiles);
                         using (MemoryStream MyMemoryStream = new MemoryStream())
                         {
                             wb.SaveAs(MyMemoryStream);
@@ -1774,7 +1784,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    lblarchiveMessage.Text =NoDataToDownLoad;
+                    lblarchiveMessage.Text = NoDataToDownLoad;
                     lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
                 }
 
@@ -1795,7 +1805,7 @@ namespace HA.HALo.WebApp
         }
         protected void btnArchiveDlgCanclNo_Click(object sender, EventArgs e)
         {
-            
+
 
         }
     }

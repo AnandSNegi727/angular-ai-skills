@@ -344,7 +344,7 @@
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
 		<row><td>DllComponent</td><td>{71CEF11E-45C5-4AE0-A4DA-580E89093304}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>ExcelTemplateFiles</td><td>{7F288798-FF07-4DD3-AA41-97A0963FD952}</td><td>SAMPLEFILES</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>ExecutableAndConfigComponent</td><td>{5CFB3598-0A2C-4282-A3F0-ED29C8D828C7}</td><td>INSTALLDIR</td><td>264</td><td/><td>offeruploadutility.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ExeAndConfigComponent</td><td>{E39F1A9A-D503-4CD1-8F75-5C4DC8E00DAE}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.offerimport.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1063,7 +1063,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "OfferUploadUtility"
+AppName = "ATI.Loyalty.OfferImport"
 
 Session.Property("ApplicationName") = AppName
  
@@ -1897,7 +1897,7 @@ Session.Property("ApplicationName") = AppName
 		<col key="yes" def="s72">Component_</col>
 		<row><td>OfferImport</td><td>DllComponent</td></row>
 		<row><td>OfferImport</td><td>ExcelTemplateFiles</td></row>
-		<row><td>OfferImport</td><td>ExecutableAndConfigComponent</td></row>
+		<row><td>OfferImport</td><td>ExeAndConfigComponent</td></row>
 	</table>
 
 	<table name="File">
@@ -1912,9 +1912,9 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
+		<row><td>ati.loyalty.offerimport.exe</td><td>ExeAndConfigComponent</td><td>ATILOY~1.EXE|ATI.Loyalty.OfferImport.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.OfferImport.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.offerimport.exe.</td><td>ExeAndConfigComponent</td><td>ATILOY~1.CON|ATI.Loyalty.OfferImport.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.OfferImport.exe.config</td><td>1</td><td/></row>
 		<row><td>offerupload.xlsx</td><td>ExcelTemplateFiles</td><td>OFFERU~1.XLS|OfferUpload.xlsx</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\SampleFiles\OfferUpload.xlsx</td><td>1</td><td/></row>
-		<row><td>offeruploadutility.exe</td><td>ExecutableAndConfigComponent</td><td>OFFERU~1.EXE|OfferUploadUtility.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe</td><td>1</td><td/></row>
-		<row><td>offeruploadutility.exe.confi</td><td>ExecutableAndConfigComponent</td><td>OFFERU~1.CON|OfferUploadUtility.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe.config</td><td>1</td><td/></row>
 		<row><td>playerupload.xlsx</td><td>ExcelTemplateFiles</td><td>PLAYER~1.XLS|PlayerUpload.xlsx</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES9&gt;\SampleFiles\PlayerUpload.xlsx</td><td>1</td><td/></row>
 	</table>
 
@@ -2065,7 +2065,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">Miscellaneous</col>
 		<row><td>DllComponent</td><td/><td/><td>_DDA236B9_2B17_4537_85C1_B092D3B868F6_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>ExcelTemplateFiles</td><td/><td/><td>_4353F8F7_BC8C_4C2C_8E4E_7C771FD01F0F_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>ExecutableAndConfigComponent</td><td/><td/><td>_7C1F4191_A8BC_4BD4_B79E_03ED78253322_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ExeAndConfigComponent</td><td/><td/><td>_CFFCB5EB_46D9_48B6_8EB8_3C2561DE618F_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2408,7 +2408,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Gateway\Open\Source\Penn.SeeSide.WinService\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES8</td><td>&lt;ISProjectFolder&gt;\..\..\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES9</td><td>&lt;ISProjectFolder&gt;\..\..\UI\OfferUploadUtility\OfferUploadUtility\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES9</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.OfferImport\ATI.Loyalty.OfferImport\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_SAMPLEFILES_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\OfferUploadUtility\OfferUploadUtility\bin\Release\SampleFiles</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
@@ -2697,7 +2697,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>ConnectionString</td><td>ExecutableAndConfigComponent</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>ConnectionString</td><td>ExeAndConfigComponent</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -9428,7 +9428,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ARPPRODUCTICON.exe</td><td/><td>&lt;ISProductFolder&gt;\redist\Language Independent\OS Independent\setupicon.ico</td><td>0</td></row>
 		<row><td>NewShortcut11_3CE650EA63634FC1A22AC0F3E2E61D65.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\HALo.SideCar.Client.exe</td><td>0</td></row>
 		<row><td>NewShortcut11_5EB0E0CF08AA443CBB78489EE2783BBA.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td></row>
-		<row><td>NewShortcut1_2E22EBFF83194603BEC317A723389E7B.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_23F2441DAADA4BEF907678D44744F0C5.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.OfferImport.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_3886D045BBE642948B6EA6EB1E4F7B1E.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_5019BFB2E0804F77810E0B24B3BA85A5.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_64407E3496D0418A84CC4A370069420A.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
@@ -9447,8 +9447,8 @@ Session.Property("ApplicationName") = AppName
 		<row><td>NewShortcut2_87566F2F1FE54C979AC5B88546D8021B.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_A9EBDFCC400D4508A73261628E65A414.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_C266CFA690D84094BA48F5DE6A8B53E6.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
+		<row><td>NewShortcut2_DFD29159191E4D01BC1D77658EB11D0F.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\ATI.Loyalty.OfferImport.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_E2E07C7C97A84EB9BED5F4A92F989740.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
-		<row><td>NewShortcut2_E670C320691E4D2B999C16CD2A7E750F.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES9&gt;\OfferUploadUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_F70F6050C7F1423696E9C17C9484DE99.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 	</table>
 
@@ -10087,7 +10087,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="L255">FileName</col>
 		<col def="s72">DirProperty</col>
 		<col def="i2">InstallMode</col>
-		<row><td>NewShortcut1</td><td>ExecutableAndConfigComponent</td><td/><td>newfolder1</td><td>2</td></row>
 	</table>
 
 	<table name="RemoveIniFile">
@@ -10173,8 +10172,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING3688##</td><td>ExecutableAndConfigComponent</td><td>[INSTALLDIR]OfferUploadUtility.exe</td><td/><td/><td/><td>NewShortcut1_2E22EBFF83194603BEC317A723389E7B.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING3689##</td><td>ExecutableAndConfigComponent</td><td>[INSTALLDIR]OfferUploadUtility.exe</td><td/><td/><td/><td>NewShortcut2_E670C320691E4D2B999C16CD2A7E750F.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING3688##</td><td>ExeAndConfigComponent</td><td>[INSTALLDIR]ATI.Loyalty.OfferImport.exe</td><td/><td/><td/><td>NewShortcut1_23F2441DAADA4BEF907678D44744F0C5.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING3689##</td><td>ExeAndConfigComponent</td><td>[INSTALLDIR]ATI.Loyalty.OfferImport.exe</td><td/><td/><td/><td>NewShortcut2_DFD29159191E4D01BC1D77658EB11D0F.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">

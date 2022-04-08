@@ -1,6 +1,6 @@
-﻿using HA.HALo.Common.Shared.BusinessObjects.Transaction;
+﻿using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

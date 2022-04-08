@@ -105,7 +105,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
 
         protected void wdgDuplicateAccount_InitializeRow(object sender, Infragistics.Web.UI.GridControls.RowEventArgs e)
         {
-            if(Convert.ToBoolean(e.Row.Items[wdgDuplicateAccount.Columns.FromKey(GlobalConstants.IS_DAP).Index].Value))                 
+            if (Convert.ToBoolean(e.Row.Items[wdgDuplicateAccount.Columns.FromKey(GlobalConstants.HAS_DAP_PLAN).Index].Value))
             {
                 e.Row.CssClass = "txtblink dapcolor";
             }

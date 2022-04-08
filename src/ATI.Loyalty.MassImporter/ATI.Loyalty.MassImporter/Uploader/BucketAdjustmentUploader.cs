@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using HALo.BulkUpdateUtility.DAL;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.Uploader;
 using HALo.BulkUpdateUtility;
 using Ati.BulkUpdateUtility.Entities;

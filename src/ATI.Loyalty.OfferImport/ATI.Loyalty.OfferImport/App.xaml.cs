@@ -244,5 +244,6 @@ namespace OfferUploadUtility
         /// </value>
         public static bool IsDAPOVERRIDEGranted { get; set; }
         public static bool IsPrivateOfferGranted { get; set; }
+        public static bool IsAssignBulkPrivateOfferGranted { get; set; }
     }
 }

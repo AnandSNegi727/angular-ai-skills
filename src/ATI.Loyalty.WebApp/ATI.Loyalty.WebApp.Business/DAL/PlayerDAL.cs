@@ -856,7 +856,7 @@ namespace HA.HALo.WebApp.Business
                     {
                         lstPlayerInfo.Add(new PlayerBucketBalanceInfo()
                         {
-                            BucketId = DataParser.GetSafeInt(dataReader, "BucketID", 0),
+                            BucketId = DataParser.GetSafeInt16(dataReader, "BucketID", 0),
                             BucketBalance = DataParser.GetSafeDecimal(dataReader, "BucketBalance", 0),
                             BucketAwardBalance = DataParser.GetSafeDecimal(dataReader, "BucketAwardBalance", 0),
                             BucketOfferBalance = DataParser.GetSafeDecimal(dataReader, "BucketOfferBalance", 0),

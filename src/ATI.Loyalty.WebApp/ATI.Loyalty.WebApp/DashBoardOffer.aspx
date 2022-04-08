@@ -32,15 +32,15 @@
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
             RenderMultiSelectDropDown();
-             $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
-             $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
-             $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
-             var prm = Sys.WebForms.PageRequestManager.getInstance();
-             prm.add_endRequest(function () {
-                 RenderMultiSelectDropDown();
-             });
-         });
+            $("#<%=lstProperty.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstProperty.ClientID%>").multiselect('updateButtonText');
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('selectAll', false);
+            $("#<%=lstPropertySearch.ClientID%>").multiselect('updateButtonText');
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDown();
+            });
+        });
         function RenderMultiSelectDropDown() {
             $('#<%=lstProperty.ClientID%>').multiselect({
                 buttonClass: 'form-control form-control-sm text-left',
@@ -54,14 +54,14 @@
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
             }),
-            $('#<%=lstPropertySearch.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
-                buttonWidth: '100%',
-                maxHeight: 300,
-                numberDisplayed: 1,
-                includeSelectAllOption: true,
-                selectAllNumber: false,
-                nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
+                $('#<%=lstPropertySearch.ClientID%>').multiselect({
+                    buttonClass: 'form-control form-control-sm text-left',
+                    buttonWidth: '100%',
+                    maxHeight: 300,
+                    numberDisplayed: 1,
+                    includeSelectAllOption: true,
+                    selectAllNumber: false,
+                    nonSelectedText: '<%=Localize("NoneSelectedProperty") %>',
                 nSelectedText: '<%= Globalize("Selected") %>',
                 allSelectedText: '<%= Localize("AllPropertySelected") %>',
                 selectAllText: '<%= Globalize("SelectAll") %>'
@@ -149,17 +149,14 @@
             if (IsCollapse == "true") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("1")
             }
-            else if (IsCollapse == "false")
-            {
+            else if (IsCollapse == "false") {
                 $("#iExpndCllpse" + id).closest('div').find('input[type=hidden]').val("0")
             }
 
             var hdnFields = $("#dvPlayerOffers").find("input[id*='hdnExpandCollapse']");
             $.each(hdnFields, function (i, val) {
-                if ($(this).attr("type") == "hidden")
-                {
-                    if ($(this).val() == "1")
-                    {
+                if ($(this).attr("type") == "hidden") {
+                    if ($(this).val() == "1") {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -169,8 +166,7 @@
                             div.show();
                         }
                     }
-                    else
-                    {                        
+                    else {
                         var expandCollapse = $(this).closest('div').find("i[id *= 'iExpndCllpse']");
                         if (expandCollapse.length > 0) {
                             var divId = expandCollapse[0].id.replace('iExpndCllpse', '');
@@ -235,7 +231,7 @@
                                         <div class="spinner-border text-info" style="display: none;" id="spinner-offer" role="status">
                                             <span class="sr-only">Loading...</span>
                                         </div>
-                                    </div>
+                                    </div> 
                                     <div class="col text-right">
                                         <asp:Button ID="btnAddActiveOffer" runat="server" OnClientClick="ShowProgress();" Text="<%$Resources:ADD_ACTIVE_OFFER %>" CssClass="btn btn-sm btn-info" OnClick="btnAdd_Click" />
                                     </div>
@@ -451,11 +447,26 @@
                                                         </div>
                                                     </HeaderTemplate>
                                                     <ItemTemplate>
-                                                        <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
+                                                       <asp:Label ID="lblIsKiosk" runat="server" Font-Size="Small"
                                                             Text='<%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>'>
                                     <%# Eval("IsKiosk").ToString() == "0"? "N" : "Y"%>
                                                         </asp:Label>
 
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                  <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>                                                       
+                                                       <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
+                                                        </asp:Label>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:TemplateField>
@@ -471,7 +482,7 @@
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.BlackOut")==1 %>' />
                                                         <asp:HiddenField ID="hdnIsBlackOut" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.BlackOut") %>' />
-
+                                                        <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>' />
                                                         <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="<%$Resources:OFFER_RESTRICTED_ALERT %>" CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
@@ -624,9 +635,19 @@
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
                                             </div>
-                                    </div>                               
+                                    </div>
+                                      <div class="col-1 text-right" runat="server" id="dvFilterLabel">
+                                          <asp:Label ID="lblPrivate" runat="server" Font-Bold="true"><%= Localize("IS_PRIVATE") %></asp:Label>                                                                                   
+                                      </div>
+                                    <div class="col-2" runat="server" id="dvPrivateFilter" visible="false">                                        
+                                            <asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
+                                            <asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
+                                             <asp:ListItem Value="1" Text="<%$Resources:Yes %>"></asp:ListItem>
+                                             <asp:ListItem Value="0" Text="<%$Resources:No %>"></asp:ListItem>
+                                        </asp:DropDownList>                                          
+                                        </div>
                                     
-                                    <div class="col-2">
+                                    <div class="col-1">
                                        <asp:Button ID="btnGetResult" runat="server" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnSearch_Click" Text="<%$Resources:SEARCH %>"></asp:Button>
                                     </div>
                                 </div>
@@ -768,6 +789,23 @@
                                                     <HeaderTemplate>
                                                         <div class="row">
                                                             <div class="col text-center">
+                                                                <%= Localize("IS_PRIVATE") %>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                                    <ItemTemplate>
+                                                         <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+                                                             ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Localize("Y") : Localize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Localize("Y") : Localize("N")%>                                                            
+                                                        </asp:Label>
+
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                                <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
                                                                 <%= Localize("RESTRICTED") %>
                                                             </div>
                                                         </div>
@@ -780,7 +818,7 @@
                                                         <asp:ImageButton ID="btnNotBR" runat="server" ImageUrl="~/Images/NBR.png" CommandName="RCommand" OnClientClick="ShowProgress();"
                                                             ToolTip="This offer is restricted." CommandArgument='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>'
                                                             Visible='<%# (int)DataBinder.Eval(Container, "DataItem.Blackout")==2 %>' />
-
+                                                        <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>'/>
                                                         <asp:HiddenField ID="hdnOfferMasterId" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.OfferMasterId") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
@@ -1170,6 +1208,7 @@
                 </div>
             </div>
             <asp:HiddenField runat="server" ID="hdnAction" Value="0" />
+
         </ContentTemplate>
     </asp:UpdatePanel>
 </asp:Content>

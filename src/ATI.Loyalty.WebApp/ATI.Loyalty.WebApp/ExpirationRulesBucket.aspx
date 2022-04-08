@@ -340,6 +340,13 @@
                                                     </div>
 
                                                 </div>
+                                                
+                                                <div class="row">
+                                                    <div class="form-group col-5 col-md-5">
+                                                        <asp:RadioButton ID="rbdNone" GroupName="SeedBucket" Text="<%$ Resources: None %>" runat="server" AutoPostBack="false" />
+                                                    </div>                                                    
+                                                </div>
+
                                             </asp:Panel>
 
                                             <div class="row">
