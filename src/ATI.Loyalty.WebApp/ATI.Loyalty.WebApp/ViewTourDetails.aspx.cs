@@ -420,7 +420,7 @@ namespace HA.HALo.WebApp
 
                         long tourId = Convert.ToInt64(lblConfirmationValue.Text);
                         bool isAnyException = false;
-                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER))
+                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission:  groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER))
                         {
                             InitializePage();
                             changeUIAfterSaveOrCancel();
@@ -2227,7 +2227,7 @@ namespace HA.HALo.WebApp
                                     int.TryParse(DdlBucket.SelectedValue, out int bucketViewId);
                                     long.TryParse(hdnCompItemId.Value, out long compItemId);
                                     string userIpAddress = Request.UserHostAddress;
-                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER);
+                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission: groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER);
                                 }
                                 if (isAnyException)
                                 {
