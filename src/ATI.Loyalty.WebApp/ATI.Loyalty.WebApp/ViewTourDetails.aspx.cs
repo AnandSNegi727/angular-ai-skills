@@ -186,7 +186,7 @@ namespace HA.HALo.WebApp
 
         private int ADUserGroupId => GetADGroupsId();
 
-        protected bool hasVIEWASSIGNPLAYERPRIVATEOFFER;
+        protected bool HasViewAssignPlayerPrivateOffer;
         #region Protected Methods/Events
         /// <summary>
         /// Handles the Click event of the btnPopupOK control.
@@ -269,7 +269,7 @@ namespace HA.HALo.WebApp
                     btnExportExcel.Visible = groupPermission.TM_MANIFESTLISTREPORT;
                     btnExportPDF.Visible = groupPermission.TM_MANIFESTLISTREPORT;
                 }
-                hasVIEWASSIGNPLAYERPRIVATEOFFER = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
+                HasViewAssignPlayerPrivateOffer = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
                 InitializePage();
                 PopulateOffer();
                 PopulateBucketAward();
