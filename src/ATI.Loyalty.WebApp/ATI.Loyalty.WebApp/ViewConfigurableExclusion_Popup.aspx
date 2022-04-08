@@ -386,13 +386,13 @@
             $("#ExclusionModal").modal({ backdrop: 'static', keyboard: false });
             $('#endDate').datepicker({
                 startDate: new Date(Date.now()),
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 todayHighlight: false,
                 autoclose: true
             });
             $('#startDate').datepicker({
                 endDate: "dateToday",
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 todayHighlight: false,
                 autoclose: true
             });
@@ -423,7 +423,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -448,7 +448,7 @@
             var IsDateEditPermission = $('#hdnDateEditPermission').val();
             if (IsDateEditPermission == 1) {
                 $("#endDate").datepicker({
-                    format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                    format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                     startDate: new Date(Date.now()),
                     todayHighlight: false,
                     autoclose: true

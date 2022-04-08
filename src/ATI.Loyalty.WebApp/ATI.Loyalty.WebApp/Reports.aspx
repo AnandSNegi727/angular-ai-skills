@@ -34,7 +34,7 @@
                 })
                     .parent("td").next("td").find("input")
                     .datepicker({                        
-                        dateFormat: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                        dateFormat: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                         changeMonth: true,
                         changeYear: true
                     });

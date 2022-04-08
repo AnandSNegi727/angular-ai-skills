@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
              mc:Ignorable="d" Name="PlayerVerification"
-             d:DesignHeight="400" d:DesignWidth="800" Width="550" Height="350"  Background="#FFD0D0D0" 
+             d:DesignHeight="400" d:DesignWidth="800" Width="400" Height="300"  Background="#FFD0D0D0" FontSize="10"
              BorderThickness="1" BorderBrush="Black" Loaded="PlayerVerification_Loaded" Unloaded="PlayerVerification_Unloaded">
     <UserControl.Resources>
         <Thickness  x:Key="CommonMargin" Left="10" Right="5" Top="10" Bottom="10" />
@@ -29,22 +29,22 @@
 
         <Grid Grid.ColumnSpan="3" Grid.Row="0" Background="{DynamicResource TitleBackGroundColor}">
             <Border BorderBrush="Black" BorderThickness="1"></Border>
-            <TextBlock Name="DialogTitleLabel"  Margin="{StaticResource CommonMargin}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Center" Foreground="White">ID ADDRESS VERIFICATION</TextBlock>
-            <Button Name="CloseButton" Cursor="Hand" Margin="10" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}"></Button>
+            <TextBlock Name="DialogTitleLabel"  Margin="{StaticResource CommonMargin}" FontWeight="Bold"  HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Center" Foreground="White">ID ADDRESS VERIFICATION</TextBlock>
+            <Button Name="CloseButton" Cursor="Hand" Margin="5" HorizontalAlignment="Right"  Click="CloseButton_Click" Grid.Column="1" Style="{StaticResource CloseButtonStyle}"></Button>
         </Grid>
 
-        <TextBlock Margin="20" VerticalAlignment="Center" FontSize="12" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="HeaderTextBlock" Text="Verify the Player Address and ID for account recovery:" HorizontalAlignment="Left"/>
+        <TextBlock Margin="20" VerticalAlignment="Center"  Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="HeaderTextBlock" Text="Verify the Player Address and ID for account recovery:" HorizontalAlignment="Left"/>
         
-        <TextBlock Margin="20" VerticalAlignment="Center" FontSize="12" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="AddressTextBlock" Text="Address:" HorizontalAlignment="Left"/>
-        <TextBox  Margin="10" Name="AddressTextBox" IsEnabled="False" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" FontSize="12" Visibility="Visible" IsReadOnly="True"/>
+        <TextBlock Margin="20" VerticalAlignment="Center"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="AddressTextBlock" Text="Address:" HorizontalAlignment="Left"/>
+        <TextBox  Margin="10" Name="AddressTextBox" IsEnabled="False" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"  Visibility="Visible" IsReadOnly="True"/>
         
-        <TextBlock Margin="20" VerticalAlignment="Center" FontSize="12" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="IdTextBlock" Text="ID:" HorizontalAlignment="Left"/>
-        <TextBox Margin="10" FontSize="12" Grid.Row="3" IsEnabled="False" Grid.Column="1" IsReadOnly="True"  Name="PlayerIdTextBox" Height="30" VerticalContentAlignment="Center"></TextBox>
+        <TextBlock Margin="20" VerticalAlignment="Center"  Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Black" TextWrapping="WrapWithOverflow" Name="IdTextBlock" Text="ID:" HorizontalAlignment="Left"/>
+        <TextBox Margin="10"  Grid.Row="3" IsEnabled="False" Grid.Column="1" IsReadOnly="True"  Name="PlayerIdTextBox" Height="30" VerticalContentAlignment="Center"></TextBox>
 
-        <StackPanel Grid.Column="1" Grid.Row="5" Orientation="Horizontal" Height="40" HorizontalAlignment="Right">
-            <Button Name="EditButton" Cursor="Hand" Margin="5" Content="Edit" Click="EditButton_Click" Width="100" Style="{StaticResource CustomButton}"></Button>
-            <Button Name="ConfirmButton" Cursor="Hand" Margin="5" Content="Confirm" Click="ConfirmButton_Click" Width="100" Grid.Column="1" Grid.Row="5" Style="{StaticResource CustomButton}"></Button>
-            <Button Name="SkipButton" Cursor="Hand" Margin="5" Content="Skip" Click="SkipButton_Click" Width="100" Grid.Column="1" Grid.Row="5" Style="{StaticResource CustomButton}"></Button>
+        <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="5" Orientation="Horizontal" Height="40" HorizontalAlignment="Center">
+            <Button Name="EditButton" Cursor="Hand" Margin="5" Content="Edit" Click="EditButton_Click" Width="80" Style="{StaticResource CustomButton}"></Button>
+            <Button Name="ConfirmButton" Cursor="Hand" Margin="5" Content="Confirm" Click="ConfirmButton_Click" Width="80" Grid.Column="1" Grid.Row="5" Style="{StaticResource CustomButton}"></Button>
+            <Button Name="SkipButton" Cursor="Hand" Margin="5" Content="Skip" Click="SkipButton_Click" Width="80" Grid.Column="1" Grid.Row="5" Style="{StaticResource CustomButton}"></Button>
         </StackPanel>
         
     </Grid>

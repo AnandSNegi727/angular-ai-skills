@@ -174,26 +174,26 @@
 
         var defaultFromDate = '<%=IsGamingDate? PropertyGamingDateTime:PropertyTransactionDateTime%>';
         $('#startDateCalender').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultFromDate)
         });
 
         $('#startDateCalender2').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
              useCurrent: false,
              maxDate: new Date(defaultFromDate)
          });
 
         var defaultToDate = '<%=IsGamingDate? PropertyGamingDateTime:PropertyTransactionDateTime%>';
         $('#endDateCalender').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultToDate)
         });
 
         $('#endDateCalender2').datetimepicker({
-            format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
+            format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.Replace('d','D') %>',
             useCurrent: false,
             maxDate: new Date(defaultToDate)
         });
