@@ -18,11 +18,11 @@
         <Image x:Key="pinImage"
        Width="14"
        Height="14" 
-       Source="/HALo.SideCar.Client;component/Images/PinIcon_Green.png" />
+       Source="/ATI.Loyalty.Lite.Client;component/Images/PinIcon_Green.png" />
         <Image x:Key="unPinImage"
        Width="14"
        Height="14"
-       Source="/HALo.SideCar.Client;component/Images/PinIcon_White.png" />
+       Source="/ATI.Loyalty.Lite.Client;component/Images/PinIcon_White.png" />
 
         <Style x:Key="pinButtonStyle"
        TargetType="{x:Type ToggleButton}">
@@ -86,7 +86,7 @@
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 HorizontalAlignment="Right" Height="20px" Width="auto" Margin="0,0,12,0"
                 Click="btnApplicationExit_Click">
-                                    <Image Source="/HALo.SideCar.Client;component/Images/buttonExit.png" />
+                                    <Image Source="/ATI.Loyalty.Lite.Client;component/Images/buttonExit.png" />
                                 </Button>
                             </DockPanel>
                             <!--</StackPanel>-->
@@ -96,7 +96,7 @@
                                 <StackPanel Name="LoginTitle"  Background="{DynamicResource TitleBackGroundColor}" Height="25" Orientation="Horizontal">
 
                                     <Label Content="LOG IN" Margin="144 0 0 0"  Foreground="White" FontWeight="Heavy"></Label>
-                                    <Image Margin="5,0,5,0" Width="22" Source="/HALo.SideCar.Client;component/Images/iconLogin.png"></Image>
+                                    <Image Margin="5,0,5,0" Width="22" Source="/ATI.Loyalty.Lite.Client;component/Images/iconLogin.png"></Image>
 
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" Margin="0,10,0,0" Width="auto">
@@ -158,7 +158,7 @@
                                     </StackPanel>
                                     <StackPanel Name="SearchPlayerStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="SearchPlayerStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="SearchPlayerTextBlock" FontWeight="Bold">Player Search</TextBlock>
-                                        <Image Margin="120,0,0,0"  Name="PlSearchImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed" HorizontalAlignment="Right" ></Image>
+                                        <Image Margin="120,0,0,0"  Name="PlSearchImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed" HorizontalAlignment="Right" ></Image>
                                     </StackPanel>
 
                                     <StackPanel Name="SearchPlayerSubStackPanel" Visibility="Collapsed" Background="#FFFFFF">
@@ -191,7 +191,7 @@
                                                     <Button.Template>
                                                         <ControlTemplate>
                                                             <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                                                <Image Source="/HALo.SideCar.Client;component/Images/search.png" Width="24" Height="24"/>
+                                                                <Image Source="/ATI.Loyalty.Lite.Client;component/Images/search.png" Width="24" Height="24"/>
                                                             </Border>
                                                         </ControlTemplate>
                                                     </Button.Template>
@@ -240,9 +240,9 @@
                                     <StackPanel Name="ViewPlayerDashboardStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="ViewPlayerDashboardStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="ViewPlayerDashboardTextBlock" FontWeight="Bold">Player Dashboard</TextBlock>
                                         <StackPanel Orientation="Horizontal" Width="Auto"  Margin="80,0,0,0" HorizontalAlignment="Right">
-                                            <Image Name="LockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/lock_icon.png" HorizontalAlignment="Right" ></Image>
-                                            <Image Name="UnlockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/unlock_icon.png" HorizontalAlignment="Right"   Visibility="Collapsed"></Image>
-                                            <Image Name="PlDashboardImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                            <Image Name="LockImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/lock_icon.png" HorizontalAlignment="Right" ></Image>
+                                            <Image Name="UnlockImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/unlock_icon.png" HorizontalAlignment="Right"   Visibility="Collapsed"></Image>
+                                            <Image Name="PlDashboardImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                         </StackPanel>
                                     </StackPanel>
 
@@ -268,7 +268,7 @@
                                                     <ColumnDefinition Width="auto"/>
                                                 </Grid.ColumnDefinitions>
                                                 <Image Grid.Column="0" Height="100" Name="PlayerImage" VerticalAlignment="Top" Margin="0 10"></Image>
-                                                <Image Grid.Column="0" Height="100" Name="DefaultImage" Margin="0 5" Source="/HALo.SideCar.Client;component/Images/iconPerson.PNG" VerticalAlignment="Top"></Image>
+                                                <Image Grid.Column="0" Height="100" Name="DefaultImage" Margin="0 5" Source="/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG" VerticalAlignment="Top"></Image>
                                                 <StackPanel Grid.Column="1" Orientation="Vertical">
                                                     <TextBlock TextWrapping="WrapWithOverflow" Name="NameLabel" Width="125" Padding="0,4,0,0" FontWeight="Bold" HorizontalAlignment="Left" Margin="5"></TextBlock>
                                                     <TextBlock Name="PlayerIdLabel" FontWeight="Bold" HorizontalAlignment="Left" Width="130" Margin="5 0" TextWrapping="Wrap"></TextBlock>
@@ -542,7 +542,7 @@
                                     </StackPanel>
                                     <StackPanel Name="PlayerActionsStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="PlayerActionsStackPanel_IsVisibleChanged" >
                                         <TextBlock Margin="7,5,0,0"  Name="PlayerActionsTextBlock" FontWeight="Bold">Player Actions</TextBlock>
-                                        <Image Margin="120,0,5,0" Name="PlActionsImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                        <Image Margin="120,0,5,0" Name="PlActionsImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                     </StackPanel>
 
                                     <StackPanel Name="PlActionsSubStackPanel" Visibility="Collapsed">
@@ -840,7 +840,7 @@
                                     </StackPanel>
                                     <StackPanel VerticalAlignment="Center" Height="25" Orientation="Horizontal" Name="PlayerHistoryStackPanel"  Background="#DAD9D9" IsVisibleChanged="PlayerHistoryStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="PlayerHistoryTextBlock" FontWeight="Bold">Player History</TextBlock>
-                                        <Image Margin="120,0,5,0" Name="PlHistoryImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                        <Image Margin="120,0,5,0" Name="PlHistoryImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                     </StackPanel>
                                     <StackPanel Name="PlHistorySubStackPanel" Visibility="Collapsed">
                                         <StackPanel>
