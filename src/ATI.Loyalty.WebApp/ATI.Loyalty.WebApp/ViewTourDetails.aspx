@@ -922,7 +922,7 @@
 					<div class="modal-body">
 						<div class="row">
 							<div class="form-group col-12 col-md-12 text-center">
-								<asp:Label ID="lblArrivedMessage" runat="server"><%=Localize("lblArrivedMessageTxt") %></asp:Label>
+								<asp:Label ID="lblArrivedMessage" runat="server"><%= hasVIEWASSIGNPLAYERPRIVATEOFFER? Localize("lblArrivedMessageTxt"): Localize("lblArrivedMessageTxt") + (Localize("PrivateOfferPermissionMsg")) %></asp:Label>
 							</div>
 						</div>
 					</div>

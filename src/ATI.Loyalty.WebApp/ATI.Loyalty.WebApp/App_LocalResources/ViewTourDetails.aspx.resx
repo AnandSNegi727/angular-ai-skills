@@ -901,4 +901,7 @@
   <data name="WdwArchivedPlayerCaption" xml:space="preserve">
     <value>Error - Archived Patron(s)</value>
   </data>
+  <data name="PrivateOfferPermissionMsg" xml:space="preserve">
+    <value>Private offers will not be assigned to the patrons.</value>
+  </data>
 </root>
