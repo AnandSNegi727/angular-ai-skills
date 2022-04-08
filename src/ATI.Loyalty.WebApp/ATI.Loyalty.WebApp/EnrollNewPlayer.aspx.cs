@@ -656,7 +656,8 @@ namespace HA.HALo.WebApp
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
                         string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
                         EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
-
+                        EnrollmentTypeList.Tables[0].DefaultView.Sort = GlobalConstants.NAME + " asc"; //Sort the rows based on
+                        
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
                             foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)

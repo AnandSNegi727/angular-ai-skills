@@ -78,13 +78,13 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         protected global::System.Web.UI.WebControls.Label lblProperty;
 
         /// <summary>
-        /// ddlProperty control.
+        /// lstProperty control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlProperty;
+        protected global::System.Web.UI.WebControls.ListBox lstProperty;
 
         /// <summary>
         /// lblPropertyName control.

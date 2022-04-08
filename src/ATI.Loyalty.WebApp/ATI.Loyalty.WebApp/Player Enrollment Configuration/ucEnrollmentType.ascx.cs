@@ -14,6 +14,7 @@ using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Enums;
 using HA.HALo.WebApp.UserControls;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
+using System.Text;
 
 namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 {
@@ -61,6 +62,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// Account Type Master String
         /// </summary>
         private const string ACCOUNT_TYPE_MASTER = "AccountTypeMaster";
+        /// <summary>
+        /// Menu Id
+        /// </summary>
+        private const string MenuName = "PlayerEnrollmentConfiguration";
         #endregion
         #region Variables, Properties & Objects
 
@@ -76,6 +81,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// 
         /// </summary>
         enum ActiveFilter { Active, Inactive, All }
+
+        long MenuID;
 
         #endregion Variables, Properties & Objects
 
@@ -93,6 +100,9 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
             if (!IsPostBack)
             {
+                List<MenuDetailsInfo> menuList = MenuDAL.getAccessMenu(Session["ADGroupList"] as string, false);
+                MenuID = Convert.ToInt64(menuList?.Find(x => x.MenuName.ToUpper() == MenuName)?.AccessMenuId.ToString());
+
                 lblErrorMsg.Text = "";
                 ResetEnrollementType();
                 hidActiveFilter.Value = ActiveFilter.Active.ToString();
@@ -106,46 +116,31 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
         #endregion Page Load
 
-        #region Get / Display
-
-        /// <summary>
-        /// Binds the drop down.
-        /// </summary>
-        /// <param name="drpObject">The DRP object.</param>
-        /// <param name="dataBinder">The data binder.</param>
-        /// <param name="value">The value.</param>
-        /// <param name="text">The text.</param>
-        /// <param name="customSelectText">The custom select text.</param>
-        private void BindDropDown(DropDownList drpObject, object dataBinder, string text, string value, bool AddSelectOption = true, string customSelectText = "-- Select --")
-        {
-            try
-            {
-                drpObject.DataSource = dataBinder;
-                drpObject.DataTextField = text;
-                drpObject.DataValueField = value;
-                drpObject.DataBind();
-                if (AddSelectOption && !string.IsNullOrWhiteSpace(customSelectText))
-                {
-                    var li = new ListItem { Text = customSelectText, Value = GlobalConstants.NEGONE };
-                    drpObject.Items.Insert(0, li);
-                }
-            }
-            catch (Exception ex)
-            {
-                LoggingManager.WriteError(ex);
-            }
-        }
+        #region Get / Display        
 
         /// <summary>
         /// Binds the active properties.
         /// </summary>
         private void BindActiveProperties()
         {
-            DataSet dsAllActiveProperty = objEnrollmentConfManager.GetAllActiveProperties();
-            if (dsAllActiveProperty.HasData())
+            try
             {
-                BindDropDown(ddlProperty, dsAllActiveProperty, GlobalConstants.PROPERTY_NAME, GlobalConstants.PROPERTY_ID);
+                //BindProperty
+                PropertyManager propertyManager = new PropertyManager();
+                var lstPropertyCollection = propertyManager.GetAllProperties(true);
+                if (lstPropertyCollection != null)
+                {
+                    lstPropertyCollection.OrderBy(x => x.PropertyName).ToList();
+                    lstProperty.DataSource = lstPropertyCollection;
+                    lstProperty.DataTextField = GlobalConstants.PROPERTY_NAME;
+                    lstProperty.DataValueField = GlobalConstants.PROPERTY_ID;
+                    lstProperty.DataBind();
+                }
             }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }                   
         }
 
         /// <summary>
@@ -157,7 +152,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             if (dsAccountTypeMaster.HasData())
             {
                 ViewState[ACCOUNT_TYPE_MASTER] = dsAccountTypeMaster;
-                BindDropDown(ddlAccountType, dsAccountTypeMaster, GlobalConstants.NAME, GlobalConstants.ID);
+                UIUtility.BindDropDown(ddlAccountType, dsAccountTypeMaster, GlobalConstants.NAME, GlobalConstants.ID, GlobalConstants.SELECT_ONE);
             }
         }
 
@@ -251,6 +246,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
                     if (dsEnrollmentType.HasData())
                     {
+                        dsEnrollmentType = RemoveDuplicateEnrollmentNames(dsEnrollmentType);
                         dsEnrollmentType = AddCustomTextDisplayOnAccountTypeListBox(dsEnrollmentType);
                         lstAccountType.DataSource = dsEnrollmentType;
                         lstAccountType.DataTextField = CUSTOM_TEXT;
@@ -285,12 +281,24 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
             if (EnrollmentTypeCriteria.AccountTypeData != null)
             {
-                txtEnrollmentName.Text = EnrollmentTypeCriteria.AccountTypeData.Name;
-                ddlProperty.SelectedValue = Convert.ToString(EnrollmentTypeCriteria.AccountTypeData.PropertyID);
-                ddlAccountType.SelectedValue = Convert.ToString(EnrollmentTypeCriteria.AccountTypeData.AccountTypeMasterData.ID);
-                chkDefault.Checked = Convert.ToBoolean(EnrollmentTypeCriteria.AccountTypeData.IsEnrollmentDefault);
-                SetColorInListBox();
-                DisplayEnrollemtTypeField(EnrollmentTypeCriteria.EnrollmentTypeFieldList);
+                var accountType = EnrollmentTypeCriteria.AccountTypeData.Where(p => p.ID == AccountTypeID).FirstOrDefault();
+                if (accountType != null)
+                {
+                    txtEnrollmentName.Text = accountType.Name;
+                    foreach (ListItem propItem in lstProperty.Items)
+                    {
+                        long propertyid = Convert.ToInt64(propItem.Value);
+                        var exist = EnrollmentTypeCriteria.AccountTypeData.Any(p => p.PropertyID == propertyid);
+                        if (exist)
+                        {
+                            propItem.Selected = true;
+                        }
+                    }
+                    ddlAccountType.SelectedValue = Convert.ToString(accountType.AccountTypeMasterData.ID);
+                    chkDefault.Checked = Convert.ToBoolean(accountType.IsEnrollmentDefault);
+                    SetColorInListBox();
+                    DisplayEnrollemtTypeField(EnrollmentTypeCriteria.EnrollmentTypeFieldList);
+                }
             }
         }
 
@@ -444,6 +452,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             lblErrorMsg.Text = "";
             lstAccountType.SelectedIndex = -1;
             ResetEnrollementType(true);
+            SetColorInListBox();
             btnSave.Visible = _objGroupPermission.EDITENROLLMENTTYPETAB;
 
         }
@@ -486,6 +495,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                         Save();
                     }
                 }
+                else
+                {
+                    SetColorInListBox();
+                }
             }
             catch (Exception ex)
             {
@@ -504,7 +517,12 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
                 AccountType accountType = new AccountType();
                 accountType.Name = txtEnrollmentName.Text.Trim();
-                accountType.PropertyID = Convert.ToInt64(ddlProperty.SelectedValue);
+                List<long> SelectedPropertyIds = new List<long>();
+                foreach (ListItem propItem in lstProperty.Items)
+                {
+                    if (propItem.Selected == true)
+                        SelectedPropertyIds.Add(Convert.ToInt64(propItem.Value));
+                }
                 accountType.AccountTypeMasterData = new AccountTypeMaster();
                 accountType.AccountTypeMasterData.ID = Convert.ToInt64(ddlAccountType.SelectedValue);
                 accountType.Active = true;
@@ -513,7 +531,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 accountType.UpdatedBy = objgetSessionInfo != null ? objgetSessionInfo.LoginName : string.Empty;
                 if (lstAccountType.SelectedIndex == -1)
                 {
-                    ID = objEnrollmentConfManager.InsertAccountType(accountType);
+                    ID = objEnrollmentConfManager.InsertAccountType(accountType, SelectedPropertyIds, MenuID);
                     if (ID > 0)
                     {
                         SaveUpdateEnrollmentCriteria(ID);
@@ -523,7 +541,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 else
                 {
                     accountType.ID = Convert.ToInt64(lstAccountType.SelectedValue);
-                    ID = objEnrollmentConfManager.UpdateAccountType(accountType);
+                    ID = objEnrollmentConfManager.UpdateAccountType(accountType, SelectedPropertyIds, MenuID);
                     if (ID > 0)
                     {
                         SaveUpdateEnrollmentCriteria(ID);
@@ -558,8 +576,9 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         {
             bool result = false;
             EnrollmentTypeCriteria enrollTypeCriteria = new EnrollmentTypeCriteria();
-            enrollTypeCriteria.AccountTypeData = new AccountType();
-            enrollTypeCriteria.AccountTypeData.ID = AccountTypeID;
+            AccountType accountType = new AccountType();
+            accountType.ID = AccountTypeID;
+            enrollTypeCriteria.AccountTypeData.Add(accountType);
             enrollTypeCriteria.EnrollmentTypeFieldList = new List<EnrollmentTypeField>()
                         {
                             new EnrollmentTypeField()
@@ -767,6 +786,46 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
 
         #region Validations
 
+        public bool CheckDuplicateEnrollmentTypeNames()
+        {
+            bool returnValue = false;
+            try
+            {
+                DataSet dsEnrollmentType = objEnrollmentConfManager.GetEnrollmentType(null, null, null, null);
+                if (dsEnrollmentType.HasData())
+                {
+                    dsEnrollmentType = RemoveDuplicateEnrollmentNames(dsEnrollmentType);
+                    if (dsEnrollmentType != null)
+                    {
+                        var rowCol = dsEnrollmentType.Tables[0].AsEnumerable();
+                        var SelectedValue = (from r in rowCol
+                                             where r.Field<System.String>(GlobalConstants.NAME) == txtEnrollmentName.Text.Trim()
+                                             select r).FirstOrDefault();
+                        if (SelectedValue != null)
+                        {
+                            if (lstAccountType.SelectedIndex == -1)
+                            {
+                                returnValue = true;
+                            }
+                            else
+                            {
+                                var AccountTypeID = Convert.ToInt64(SelectedValue[GlobalConstants.ID]);
+                                if (Convert.ToInt64(lstAccountType.SelectedValue) != AccountTypeID)
+                                {
+                                    returnValue = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+            return returnValue;
+        }
+
         /// <summary>
         /// Determines whether this instance is validate.
         /// </summary>
@@ -775,13 +834,14 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// </returns>
         private bool IsValidate()
         {
+            lblErrorMsg.ForeColor = System.Drawing.Color.Red;
             if (IsRequired(txtEnrollmentName, "Enrollment Name")) return false;
             if (ddlAccountType.SelectedValue == "0")
             {
                 lblErrorMsg.Text = "Account Type is required";
                 return false;
             }
-            if (ddlProperty.SelectedValue == "0")
+            if (string.IsNullOrEmpty(lstProperty.SelectedValue))
             {
                 lblErrorMsg.Text = "Property is required";
                 return false;
@@ -857,6 +917,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 lblErrorMsg.Text = "Please select an option for Occupation";
                 return false;
             }
+            if (CheckDuplicateEnrollmentTypeNames())
+            {
+                lblErrorMsg.Text = "Enrollment type name already exist.";
+                return false;
+            }
             return true;
         }
 
@@ -888,7 +953,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             txtEnrollmentName.Text = "";
             btnSave.Visible = flag;
             ddlAccountType.SelectedIndex = 0;
-            ddlProperty.SelectedIndex = 0;
+            foreach (ListItem property in lstProperty.Items)
+            {
+                property.Selected = false;
+            }
             chkDefault.Checked = false;
 
             rdoRequirePlayerIdentity1.Checked = false;
@@ -975,6 +1043,44 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             }
         }
 
+        public DataSet RemoveDuplicateEnrollmentNames(DataSet dSet)
+        {
+            try
+            {
+                Dictionary<string, List<long>> dicRecord = new Dictionary<string, List<long>>();
+                if (dSet.HasData())
+                {
+                    foreach (DataRow row in dSet.Tables[0].Rows)
+                    {
+                        string EnrollmentTypeName = Convert.ToString(row[GlobalConstants.NAME]);
+                        long AccountTypeMasterId = Convert.ToInt64(row[GlobalConstants.ACCOUNT_TYPE_MASTER_ID]);
+                        if (dicRecord.ContainsKey(EnrollmentTypeName))
+                        {
+                            var AccountTypeMaterIds = dicRecord[EnrollmentTypeName];
+                            if (!AccountTypeMaterIds.Contains(AccountTypeMasterId))
+                            {
+                                AccountTypeMaterIds.Add(AccountTypeMasterId);
+                            }
+                            else
+                            {
+                                row.Delete();
+                            }
+                        }
+                        else
+                        {
+                            dicRecord.Add(EnrollmentTypeName, new List<long>() { AccountTypeMasterId });
+                        }
+                    }
+                    dSet.AcceptChanges();
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+            return dSet;
+        }
+
         private DataSet AddCustomTextDisplayOnAccountTypeListBox(DataSet dsEnrollmentType)
         {
             try
@@ -1020,36 +1126,39 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             string PropertyName = string.Empty;
             try
             {
-                bool? pageFilterVar = null;
-                var filter = (ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text);
-                switch (filter)
-                {
-                    case ActiveFilter.Active:
-                        pageFilterVar = true;
-                        break;
-                    case ActiveFilter.Inactive:
-                        pageFilterVar = false;
-                        break;
-                    case ActiveFilter.All:
-                        break;
-                }
-                long? propertyID = Session["DefaultProp"] != null ? Convert.ToInt64(Session["DefaultProp"]) : (long?)null;
-                DataSet dsEnrollmentType = objEnrollmentConfManager.GetEnrollmentType(null, txtFilter.Text != "" ? txtFilter.Text.ToLower() : null, pageFilterVar, null);
-
+                DataSet dsEnrollmentType = objEnrollmentConfManager.GetEnrollmentType(null, null, null, null);
                 if (dsEnrollmentType.HasData())
                 {
                     var rowCol = dsEnrollmentType.Tables[0].AsEnumerable();
-                    var SelectedValue = (from r in rowCol
-                                         where r.Field<bool>(GlobalConstants.IS_ENROLLMENT_DEFAULT) && ddlAccountType.SelectedValue != null
-                                         && ddlProperty.SelectedValue != null && Convert.ToInt64(ddlProperty.SelectedValue) == r.Field<Int64>(GlobalConstants.PROPERTY_ID)
-                                         && r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == Convert.ToInt64(ddlAccountType.SelectedValue)
-                                         select r).FirstOrDefault();
-                    if (SelectedValue != null)
+
+                    StringBuilder propertyNames = new StringBuilder();
+                    StringBuilder EnrollmentTypeName = new StringBuilder();
+                    foreach (ListItem propItem in lstProperty.Items)
                     {
-                        IsAlertPopupRequired = true;
-                        AlreadyEnabledDefaultEnrollmentTypeName = dBUtil.Parse<string>(SelectedValue.ItemArray[1]);
-                        PropertyName = ddlProperty.SelectedItem.Text;
+                        if (propItem.Selected == true)
+                        {
+                            propertyNames.Append(", " + Convert.ToString(propItem.Text));
+                            var SelectedValue = (from r in rowCol
+                                                 where r.Field<bool>(GlobalConstants.IS_ENROLLMENT_DEFAULT) && ddlAccountType.SelectedValue != null
+                                                 && r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == Convert.ToInt64(ddlAccountType.SelectedValue)
+                                                 && r.Field<Int64>(GlobalConstants.PROPERTY_ID) == Convert.ToInt64(propItem.Value)
+                                                 select r).FirstOrDefault();
+                            if (SelectedValue != null)
+                            {
+                                IsAlertPopupRequired = true;
+                                EnrollmentTypeName.Append(", " + dBUtil.Parse<string>(SelectedValue.ItemArray[1]));
+                            }
+                        }
                     }
+
+                    if (EnrollmentTypeName.Length != 0)
+                        EnrollmentTypeName = EnrollmentTypeName.Remove(0, 2);
+
+                    if (propertyNames.Length != 0)
+                        propertyNames = propertyNames.Remove(0, 2);
+
+                    PropertyName = propertyNames.ToString();
+                    AlreadyEnabledDefaultEnrollmentTypeName = EnrollmentTypeName.ToString();
                 }
             }
             catch (Exception ex)
