@@ -3485,7 +3485,7 @@ end function</td><td/><td/></row>
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>halosidecarupdate.zip</td><td>WebServiceComponent</td><td>HALOSI~1.ZIP|HaloSideCarUpdate.zip</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\HaloSideCarUpdate.zip</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lite.update.zip1</td><td>WebServiceComponent</td><td>ATILOY~1.ZIP|ATI.Loyalty.Lite.Update.zip</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lite.Update.zip</td><td>1</td><td/></row>
 		<row><td>sidecarservice.svc</td><td>WebServiceComponent</td><td>SIDECA~1.SVC|SideCarService.svc</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_HALO.SIDECAR.SE_FILES&gt;\SideCarService.svc</td><td>1</td><td/></row>
 		<row><td>web.config</td><td>WebServiceComponent</td><td>WEB~1.CON|web.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_HALO.SIDECAR.SE_FILES&gt;\web.config</td><td>1</td><td/></row>
 	</table>
@@ -4029,10 +4029,10 @@ end function</td><td/><td/></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
 		<row><td>PATH_TO_BIN_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\UniversalGateway\Source\HA.HALo.Gateway.S2SMessageServiceBinding\bin</td><td/><td>2</td></row>
 		<row><td>PATH_TO_HA.HALO.GATEWAY_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\UniversalGateway\Source\HA.HALo.Gateway.S2SMessageServiceBinding</td><td/><td>2</td></row>
-		<row><td>PATH_TO_HALO.SIDECAR.SE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar.ServiceHost</td><td/><td>2</td></row>
+		<row><td>PATH_TO_HALO.SIDECAR.SE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.ServiceHost</td><td/><td>2</td></row>
 		<row><td>PATH_TO_PUBLISH_FOLDER</td><td>&lt;ISProjectFolder&gt;..\..\b\Ati.Buckets.Gateway\Publish</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_SIDECAR_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite\ATI.Loyalty.Lite.Client\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_SIDECAR_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lite</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -6411,7 +6411,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<col def="S0">Value</col>
 		<col def="s72">Component_</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\LoyaltyService</td><td>ExecutableName</td><td>HALo.SideCar.Service.dll</td><td>ISRegistryComponent</td><td>0</td></row>
+		<row><td>Registry1</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\LoyaltyService</td><td>ExecutableName</td><td>ATI.Loyalty.Lite.Service.dll</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry2</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\LoyaltyService</td><td>Path</td><td>[INSTALLDIR]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry3</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\LoyaltyService</td><td>WebApplicationName</td><td>[IIS_APPLICATION_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>
 		<row><td>Registry4</td><td>2</td><td>SOFTWARE\Aristocrat\Applications\LoyaltyService</td><td>WebSiteName</td><td>[IIS_WEBSITE_NAME]</td><td>ISRegistryComponent</td><td>0</td></row>

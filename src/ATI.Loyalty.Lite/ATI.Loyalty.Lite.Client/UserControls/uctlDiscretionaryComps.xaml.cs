@@ -193,7 +193,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 return;
             }
@@ -225,7 +225,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Victim || _Deceased || _Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 return;
             }
@@ -291,7 +291,7 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 else
                 {
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.VOID_DCOMP_DISABLED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.VOID_DCOMP_DISABLED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }

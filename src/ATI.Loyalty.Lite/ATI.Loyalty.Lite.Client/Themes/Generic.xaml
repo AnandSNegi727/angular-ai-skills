@@ -13,7 +13,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border Background="{TemplateBinding Background}">
-                        <Image Source="/HALo.SideCar.Client;component/Images/lock.png"></Image>
+                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/lock.png"></Image>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -25,7 +25,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border Background="{TemplateBinding Background}">
-                        <Image Source="/HALo.SideCar.Client;component/Images/unlock.png"></Image>
+                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/unlock.png"></Image>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -37,7 +37,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border Background="{TemplateBinding Background}">
-                        <Image Source="/HALo.SideCar.Client;component/Images/avatar.png"></Image>
+                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/avatar.png"></Image>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -49,7 +49,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Border Background="{TemplateBinding Background}">
-                        <Image Source="/HALo.SideCar.Client;component/Images/dragThumb.png"></Image>
+                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/dragThumb.png"></Image>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

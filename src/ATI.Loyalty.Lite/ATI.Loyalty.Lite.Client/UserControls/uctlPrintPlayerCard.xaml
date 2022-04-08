@@ -105,22 +105,22 @@
                                         </Grid.ColumnDefinitions>
                                         <Label Name="BtnOne" Grid.Column="0"  Width="50" Height="50" Grid.Row="0" MouseLeftButtonUp="BtnOne_OnMouseLeftButtonUp_Click" IsEnabled="True" Foreground="White">
                                             <Label.Background>
-                                                <ImageBrush ImageSource="/HALo.SideCar.Client;component/Images/1.png"/>
+                                                <ImageBrush ImageSource="/ATI.Loyalty.Lite.Client;component/Images/1.png"/>
                                             </Label.Background>
                                         </Label>
                                         <Label Name="BtnTwo"  Grid.Column="1"  Width="50" Height="50" MouseLeftButtonUp="BtnTwo_OnMouseLeftButtonUp_Click" IsEnabled="True" Foreground="White">
                                             <Label.Background>
-                                                <ImageBrush ImageSource="/HALo.SideCar.Client;component/Images/2.png"/>
+                                                <ImageBrush ImageSource="/ATI.Loyalty.Lite.Client;component/Images/2.png"/>
                                             </Label.Background>
                                         </Label>
                                         <Label Name="BtnThree" Grid.Column="2"  Width="50" Height="50" MouseLeftButtonUp="BtnThree_OnMouseLeftButtonUp__Click" IsEnabled="True" Foreground="White">
                                             <Label.Background>
-                                                <ImageBrush ImageSource="/HALo.SideCar.Client;component/Images/3.png"/>
+                                                <ImageBrush ImageSource="/ATI.Loyalty.Lite.Client;component/Images/3.png"/>
                                             </Label.Background>
                                         </Label>
                                         <Label Name="BtnFour" Grid.Column="3"  Width="50" Height="50" MouseLeftButtonUp="BtnFour_OnMouseLeftButtonUp__Click" IsEnabled="True" Foreground="White">
                                             <Label.Background>
-                                                <ImageBrush ImageSource="/HALo.SideCar.Client;component/Images/4.png"/>
+                                                <ImageBrush ImageSource="/ATI.Loyalty.Lite.Client;component/Images/4.png"/>
                                             </Label.Background>
                                         </Label>
                                     </Grid>

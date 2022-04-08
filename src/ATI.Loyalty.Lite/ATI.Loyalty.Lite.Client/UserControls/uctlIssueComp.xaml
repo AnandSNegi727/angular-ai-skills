@@ -62,7 +62,7 @@
                             <Button.Template>
                                 <ControlTemplate>
                                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                        <Image Source="/HALo.SideCar.Client;component/Images/search.png" Width="24" Height="20"/>
+                                        <Image Source="/ATI.Loyalty.Lite.Client;component/Images/search.png" Width="24" Height="20"/>
                                     </Border>
                                 </ControlTemplate>
                             </Button.Template>

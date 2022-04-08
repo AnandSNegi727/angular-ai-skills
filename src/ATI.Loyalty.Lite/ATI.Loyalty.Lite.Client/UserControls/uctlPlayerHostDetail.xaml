@@ -42,7 +42,7 @@
                             <DropShadowBitmapEffect Color="Black" />
                         </Image.BitmapEffect>
                     </Image>
-                    <Image Height="150" HorizontalAlignment="Left" Margin="354,82,0,306" Name="DefaultImage" Source="/HALo.SideCar.Client;component/Images/iconPerson.PNG"></Image>
+                    <Image Height="150" HorizontalAlignment="Left" Margin="354,82,0,306" Name="DefaultImage" Source="/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG"></Image>
                     <TextBlock FontFamily="Arial" FontWeight="Bold" Height="23" HorizontalAlignment="Left" Margin="357,239,0,0" Name="TbUrl" Text="Url" VerticalAlignment="Top" />
                     <TextBox Height="26" HorizontalAlignment="Left" Margin="356,263,0,0" Name="TxtUrl" VerticalAlignment="Top" Width="263" IsReadOnly="True"/>
                     <TextBlock FontFamily="Arial" FontWeight="Bold" Height="23" HorizontalAlignment="Left" Margin="358,301,0,0" Name="TbOfficeTelePhoneNumber" Text="Office TelePhone Number" VerticalAlignment="Top" />

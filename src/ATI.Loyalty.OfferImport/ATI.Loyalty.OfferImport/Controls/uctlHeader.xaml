@@ -21,7 +21,7 @@
                     <Image VerticalAlignment="Stretch" HorizontalAlignment="Right" Grid.Column="0" Name="UserVerificationBadge"/>
                     <Button VerticalAlignment="Center" Grid.Column="1" Style="{StaticResource CrossButton}" BorderBrush="Transparent" Focusable="False" BorderThickness="0" Name="CrossButton" Click="CrossButton_Click">
                         <Button.Background>
-                            <ImageBrush ImageSource="/ATI.Loyalty.OfferImport;component/Images/imgRedX.png" />
+                            <ImageBrush ImageSource="/OfferUploadUtility;component/Images/imgRedX.png" />
                         </Button.Background>
                     </Button>
                 </Grid>

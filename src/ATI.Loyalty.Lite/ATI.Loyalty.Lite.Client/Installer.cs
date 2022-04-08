@@ -84,7 +84,7 @@ namespace HALo.SideCar.Client
 
                 targetdir = Path.Combine(targetdir, "Client");
                 string productVersion = GetProductVersion(sourceDir + "HALo.SideCar.ClientSetUp.msi");
-                string path = Path.Combine(targetdir, "HALo.SideCar.Client.exe");
+                string path = Path.Combine(targetdir, "ATI.Loyalty.Lite.Client.exe");
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
                 config.AppSettings.Settings["ModeOfOperation"].Value = modeOfOperation;
                 config.AppSettings.Settings["SessionId"].Value = sesssionID;

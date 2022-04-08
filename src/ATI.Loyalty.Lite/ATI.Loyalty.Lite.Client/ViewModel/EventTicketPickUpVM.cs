@@ -440,7 +440,7 @@ namespace HALo.SideCar.Client.ViewModel
             _playerBusiness = new PlayerBusiness(new ClientManagerWrapper());
             _canExecute = new Predicate<object>((param) => { return true; });
 
-            CardSwipeHeader = Resources.Resource.EVENT_MANAGEMENT;
+            CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT;
             ErrorMessage = string.Empty;
             WindowVisibility = VISIBLE;
             TicketPickUpWindowVisibility = VISIBLE;
