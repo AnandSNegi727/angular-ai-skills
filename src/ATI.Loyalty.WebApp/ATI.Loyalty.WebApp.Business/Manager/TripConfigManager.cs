@@ -91,5 +91,25 @@ namespace BUSINESS.Manager
         {
             return _dbtcpDal.GetTripTypeList();
         }
+
+        public long InsertTripType(TripType triptype)
+        {
+            return _dbtcpDal.InsertTripType(triptype);
+        }
+
+        public long InsertTripPropertyGroup(TripPropertyGroup tripPropertyGroup)
+        {
+            return _dbtcpDal.InsertTripPropertyGroup(tripPropertyGroup);
+        }
+
+        public List<TripType> GetTripTypeById(long Id)
+        {
+            return _dbtcpDal.GetTripTypeById(Id);
+        }
+
+        public List<TripPropertyGroup> GetTripPropertyGroupById(long Id)
+        {
+            return _dbtcpDal.GetTripPropertyGroupById(Id);
+        }
     }
 }
