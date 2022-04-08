@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
-    
-    
-    public partial class RemoveConfiguredExclusion {
-        
+namespace HA.HALo.WebApp
+{
+
+
+    public partial class RemoveConfiguredExclusion
+    {
+
         /// <summary>
         /// lblConfigurableExclusion control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblConfigurableExclusion;
-        
+
         /// <summary>
         /// upRemoveExclusion control.
         /// </summary>
@@ -29,16 +31,16 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upRemoveExclusion;
-        
+
         /// <summary>
-        /// lblExclusionPlanName control.
+        /// lblExclusionPlanType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblExclusionPlanName;
-        
+        protected global::System.Web.UI.WebControls.Label lblExclusionPlanType;
+
         /// <summary>
         /// ddlExclusionPlans control.
         /// </summary>
@@ -47,7 +49,25 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlExclusionPlans;
-        
+
+        /// <summary>
+        /// lblExclusionPlanNames control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblExclusionPlanNames;
+
+        /// <summary>
+        /// lstExclusionPlanNames control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox lstExclusionPlanNames;
+
         /// <summary>
         /// lblProperty control.
         /// </summary>
@@ -56,7 +76,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProperty;
-        
+
         /// <summary>
         /// txtProperties control.
         /// </summary>
@@ -65,7 +85,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtProperties;
-        
+
         /// <summary>
         /// uploadPatronFile control.
         /// </summary>
@@ -74,7 +94,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload uploadPatronFile;
-        
+
         /// <summary>
         /// downloadSample control.
         /// </summary>
@@ -83,7 +103,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton downloadSample;
-        
+
         /// <summary>
         /// upAssignExclusion control.
         /// </summary>
@@ -92,7 +112,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upAssignExclusion;
-        
+
         /// <summary>
         /// btnSuccessProceed control.
         /// </summary>
@@ -101,7 +121,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSuccessProceed;
-        
+
         /// <summary>
         /// btnCloseSuccessModal control.
         /// </summary>
@@ -110,7 +130,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCloseSuccessModal;
-        
+
         /// <summary>
         /// btnError control.
         /// </summary>
@@ -119,7 +139,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnError;
-        
+
         /// <summary>
         /// successMessage control.
         /// </summary>
@@ -128,7 +148,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl successMessage;
-        
+
         /// <summary>
         /// lblSuccessMessage control.
         /// </summary>
@@ -137,7 +157,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSuccessMessage;
-        
+
         /// <summary>
         /// warningMessage control.
         /// </summary>
@@ -146,7 +166,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl warningMessage;
-        
+
         /// <summary>
         /// lblWarningMessage control.
         /// </summary>
@@ -155,7 +175,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblWarningMessage;
-        
+
         /// <summary>
         /// errorMessage control.
         /// </summary>
@@ -164,7 +184,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl errorMessage;
-        
+
         /// <summary>
         /// lblErrorMessage control.
         /// </summary>
@@ -173,7 +193,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessage;
-        
+
         /// <summary>
         /// upAuthorization control.
         /// </summary>
@@ -182,7 +202,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upAuthorization;
-        
+
         /// <summary>
         /// CloseAuthorization control.
         /// </summary>
@@ -191,7 +211,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button CloseAuthorization;
-        
+
         /// <summary>
         /// ucOverride control.
         /// </summary>
@@ -200,7 +220,7 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::HA.HALo.WebApp.ucOverride ucOverride;
-        
+
         /// <summary>
         /// ucMessage control.
         /// </summary>

@@ -16,8 +16,8 @@ var OverRideType = {
     "AddExclusion": 50056,
     "DeleteExclusion": 60056,
     "InactiveAccountAuthorization": 60002,
-    "RemoveConfigExclusion": 60061,
-    "AddConfigExclusion": 60062,
+    "RemoveConfigExclusion": 60059,
+    "AddConfigExclusion": 60060,
     "AdjustPromoDollars": 80000,
     "AdjustBucketBalance": 61000,
     "BucketActivation": 80003
