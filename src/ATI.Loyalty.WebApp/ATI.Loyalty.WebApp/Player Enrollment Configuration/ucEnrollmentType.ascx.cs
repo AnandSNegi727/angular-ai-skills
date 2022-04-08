@@ -1048,6 +1048,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             try
             {
                 Dictionary<string, List<long>> dicRecord = new Dictionary<string, List<long>>();
+                List<DataRow> toDelete = new List<DataRow>();
                 if (dSet.HasData())
                 {
                     foreach (DataRow row in dSet.Tables[0].Rows)
@@ -1063,13 +1064,19 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                             }
                             else
                             {
-                                row.Delete();
+                                toDelete.Add(row);                                
                             }
                         }
                         else
                         {
                             dicRecord.Add(EnrollmentTypeName, new List<long>() { AccountTypeMasterId });
                         }
+                    }
+                    dSet.AcceptChanges();
+
+                    foreach (DataRow dr in toDelete)
+                    {
+                        dSet.Tables[0].Rows.Remove(dr);
                     }
                     dSet.AcceptChanges();
                 }

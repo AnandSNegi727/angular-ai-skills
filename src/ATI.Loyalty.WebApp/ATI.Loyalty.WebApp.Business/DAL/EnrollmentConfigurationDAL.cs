@@ -126,6 +126,14 @@ namespace BUSINESS.DAL
             try
             {
                 dsEnrollment = db.ExecuteDataSet(dbCommand);
+                if(dsEnrollment.HasData())
+                {
+                    DataView dv = dsEnrollment.Tables[0].DefaultView;
+                    dv.Sort = GlobalConstants.NAME; //Sort the rows based on Name column.
+                    DataSet dataSetSorted = new DataSet();
+                    dataSetSorted.Tables.Add(dv.ToTable());
+                    dsEnrollment = dataSetSorted;
+                }
             }
             catch (Exception ex)
             {
