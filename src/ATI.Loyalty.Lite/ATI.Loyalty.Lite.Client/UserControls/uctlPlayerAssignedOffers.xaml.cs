@@ -15,7 +15,7 @@ using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -652,7 +652,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (ClientManager.objPlayerSearch.IsPlayerMerged || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
 

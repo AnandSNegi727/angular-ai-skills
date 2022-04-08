@@ -13,7 +13,7 @@ using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
 namespace HALo.SideCar.Client.UserControls
 {

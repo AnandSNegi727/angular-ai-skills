@@ -23,7 +23,7 @@ using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.MessageHelper;
-using HALo.SideCar.Client.Resource;
+using ATI.Loyalty.Lite.Client.Resource;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;

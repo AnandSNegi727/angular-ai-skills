@@ -7,7 +7,7 @@ using System.Windows.Media;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
 namespace HALo.SideCar.Client.UserControls
 {

@@ -24,7 +24,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using PropertyInfo = HALo.SideCar.Entity.PropertyInfo;
 
 namespace HALo.SideCar.Client.UserControls
