@@ -3199,6 +3199,32 @@ namespace HALo.SideCar.Client.Manager
             return data;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return HAloService.RecoverIdVerified(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            try
+            {
+                return HAloService.UpdateIdVerificationStatus(idVerified, playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return false;
+            }
+        }
+
         /// <summary>
         /// Gets the comment.
         /// </summary>
