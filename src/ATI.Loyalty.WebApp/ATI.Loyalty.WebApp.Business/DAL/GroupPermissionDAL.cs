@@ -1715,7 +1715,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
             // Permission for Private Offer
             objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
-
+                   
         }
         #endregion
 
