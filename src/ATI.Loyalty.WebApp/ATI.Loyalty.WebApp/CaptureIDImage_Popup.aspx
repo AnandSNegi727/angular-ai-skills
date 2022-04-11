@@ -21,7 +21,7 @@
     <script language="javascript" type="text/javascript">
 
         function patrondetail() {
-            window.location.href = "halaunch:[Patron Details] [" + document.getElementById('<%= hidEnrollID.ClientID%>').value + "]";
+            window.location.href = "ATI.Loyalty.Assist:[Patron Details] [" + document.getElementById('<%= hidEnrollID.ClientID%>').value + "]";
         }
 
         function ValidateUploader() {

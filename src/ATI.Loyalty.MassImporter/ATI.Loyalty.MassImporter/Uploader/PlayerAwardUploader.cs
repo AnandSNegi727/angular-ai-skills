@@ -4,7 +4,7 @@ using System.Linq;
 using ATI.BulkUpdateUtility.Entities;
 using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility.Uploader
 {

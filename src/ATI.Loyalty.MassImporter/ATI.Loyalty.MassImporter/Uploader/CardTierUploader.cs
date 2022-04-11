@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using ATI.Loyalty.Common.Utilities;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Entities;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility.Uploader
 {

@@ -6,6 +6,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/font-awesome.min.css" rel="stylesheet" />
+    <link href="CSS/bootstrap-multiselect.css" rel="stylesheet" />
     <link href="Themes/google-font.css" rel="stylesheet" />
     <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
     <link href="Themes/dist/css/adminlte.min.css" rel="stylesheet" />
@@ -13,6 +14,20 @@
     <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
+    <style type="text/css">
+        textarea {
+            resize: none !important;
+        }
+        .bootstrap-iso .text-left {
+            text-align: left !important;
+        }
+        .multiselect-selected-text {
+            font-size: .875rem !important;
+        }
+        .text-left {
+            text-align: left !important;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row">
@@ -40,13 +55,20 @@
                                         <div class="p-2">
                                         <div class="row align-items-center pt-3">
                                             <div class="col-6">
-                                                <asp:Label ID="lblExclusionPlanName" runat="server" Text="<%$Resources:ExclusionPlanName %>"></asp:Label>
+                                                <asp:Label ID="lblExclusionPlanType" runat="server" Text="<%$Resources:ExclusionPlanType %>"></asp:Label>
                                             </div>
-                                            <div class="col-3">
+                                            <div class="col-6">
                                                 <asp:DropDownList runat="server" ID="ddlExclusionPlans" OnSelectedIndexChanged="ddlExclusionPlans_SelectedIndexChanged" CssClass="form-control form-control-sm" Width="100%" AutoPostBack="true"></asp:DropDownList>
                                             </div>
+                                        </div>                   
+                                        <div class="row pt-3 align-items-center">
+                                            <div class="col-6">
+                                                <asp:Label ID="lblExclusionPlanNames" runat="server" Text="<%$Resources:ExclusionPlanName %>"></asp:Label>
+                                            </div>
+                                            <div class="col-6">
+                                                <asp:ListBox runat="server" ID="lstExclusionPlanNames" SelectionMode="Multiple" Height="100%" CssClass="border-0" Width="100%"></asp:ListBox>
+                                            </div>
                                         </div>
-
                                         <div class="row pt-3 align-items-center">
                                             <div class="col-6">
                                                 <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:Global, Property %>"></asp:Label>
@@ -59,14 +81,14 @@
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
 
-                                <div class="row p-2">
-                                    <div class="offset-6 col-5">
+                                <div class="row p-2 pt-3">
+                                    <div class="col-10">
                                         <div class="custom-file">
                                             <asp:FileUpload runat="server" CssClass="custom-file-input" onchange="ValidateFileExtension(this.value);" ID="uploadPatronFile" accept=".xls,.xlsx,.csv" />
                                             <label class="custom-file-label" for="uploadPatronFile" data-browse="Browse Player Accounts"><%= Localize("FileFormatMessage") %></label>
                                         </div>
                                     </div>
-                                    <div class="col-1">
+                                    <div class="col-2">
                                         <asp:LinkButton runat="server" ID="downloadSample" class="btn h-auto w-auto pull-right" ToolTip="<%$Resources:DownloadSample %>" OnClick="downloadSample_Click">
                                          <i class="fa fa-2x fa-download text-primary"></i>
                                         </asp:LinkButton>
@@ -145,6 +167,7 @@
         <uc:Message ID="ucMessage" runat="server" OnCancel="ucMessage_Cancel" />
     </div>
     <script src="JS/Bootstrap/bootstrap.min.js" type="text/javascript"></script>
+    <script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
     <script type="text/javascript">
         function ShowLoadButton() {
             document.getElementById("authorizing").style.display = "block";
@@ -178,9 +201,29 @@
                 });
         }
 
+        function RenderPlanNamesMultiSelectDropDown() {
+            $('#<%=lstExclusionPlanNames.ClientID%>').multiselect({
+                buttonClass: 'form-control text-left',
+                buttonWidth: '100%',
+                includeSelectAllOption: true,
+                nonSelectedText: '<%= Globalize("NoneSelected") %>',
+                nSelectedText: '<%= Globalize("Selected") %>',
+                allSelectedText: '<%= Globalize("AllSelected") %>',
+                selectAllText: '<%= Globalize("SelectAll") %>',
+                enableFiltering: true,
+                enableCaseInsensitiveFiltering: true,
+                maxHeight: 500,
+                includeFilterClearBtn: true
+            });
+        };
+
         $(document).ready(function () {
             BrowseFile();
+            RenderPlanNamesMultiSelectDropDown();
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            function EndRequestHandler(sender, args) {
+                RenderPlanNamesMultiSelectDropDown();
+            }
         });
     </script>
 </asp:Content>

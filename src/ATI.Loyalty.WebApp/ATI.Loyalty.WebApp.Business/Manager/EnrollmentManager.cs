@@ -56,9 +56,9 @@ namespace BUSINESS.Manager
 
 		private DataSet dsEnrollment = new DataSet();
 
-		public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+		public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string typeId, string identificationId)
 		{
-			dsEnrollment = EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
+			dsEnrollment = EnrollmentDAL.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address,typeId,identificationId);
 			return dsEnrollment;
 		}
 	}

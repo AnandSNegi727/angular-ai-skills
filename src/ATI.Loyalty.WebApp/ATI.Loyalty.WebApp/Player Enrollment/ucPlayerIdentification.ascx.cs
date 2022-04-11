@@ -872,5 +872,32 @@ namespace HA.HALo.WebApp.Player_Enrollment
         {
             ddlType_SelectedIndexChanged(null, null);
         }
+
+        public PlayerIdentification GetIdentification()
+        {
+            PlayerIdentification identification = new PlayerIdentification();
+            try
+            {
+                if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()))
+                {
+                    identification.IdentificationTypeId = Convert.ToInt64(ddlType.SelectedItem.Value);
+                    identification.IDNumber = txtID.Text;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetIdentification", "ucPlayerIdentity", ex.Message);
+            }
+            return identification;
+        }
+
+        protected void txtID_TextChanged(object sender, EventArgs e)
+        {
+            if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()))
+            {    
+                var enroll = (EnrollNewPlayer)this.Page;
+                enroll.CheckDuplicateCriteria(true, null, null, "IdentityCheck");
+            }
+        }
     }
 }
