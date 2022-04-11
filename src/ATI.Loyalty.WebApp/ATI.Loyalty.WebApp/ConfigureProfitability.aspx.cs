@@ -801,7 +801,7 @@ namespace HA.HALo.WebApp
                         case GlobalConstants.TRANSPORT_MANAGEMENT_AWARD_REDEEMED_EXPENSE:
                             {
                                 DashBoardBucketAwardManager bucketAwardManager = new DashBoardBucketAwardManager();
-                                var bucketAwardsList = bucketAwardManager.GetNotAssignedBucketAward(0, "A", 0, int.MaxValue);
+                                var bucketAwardsList = bucketAwardManager.GetNotAssignedBucketAward(0, "A", 0, int.MaxValue,null);
                                 var awardBucketViewIds = bucketAwardsList.Select(y => y.BucketViewId).Distinct();
                                 filteredBucketViewInfos = localCompleteBucketViewInfos.Where(x => x.Id.IsIn(awardBucketViewIds.ToArray())).ToList();
                             }
