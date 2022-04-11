@@ -1860,6 +1860,7 @@ namespace BUSINESS.SyncPlayer
         {         
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -1874,7 +1875,8 @@ namespace BUSINESS.SyncPlayer
                 transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                routingKey = routingKey  +".property" + transactionObject.PropertyID.ToString();
+                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
            
         }
