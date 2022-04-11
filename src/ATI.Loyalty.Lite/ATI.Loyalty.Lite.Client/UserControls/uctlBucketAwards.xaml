@@ -10,7 +10,7 @@
              xmlns:converter="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              mc:Ignorable="d" 
-             Height="Auto" Width="890" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" VerticalAlignment="Center" >
+             Height="Auto" Width="980" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" VerticalAlignment="Center" >
     <UserControl.DataContext>
         <vm:BucketAwardViewModel></vm:BucketAwardViewModel>
     </UserControl.DataContext>
@@ -94,8 +94,8 @@
                     </Grid>
                 </StackPanel>
                 <StackPanel Grid.Row="3" Name="ViewPlayerOffersStackPanel" Margin="0,0,0,15">
-                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="890">
-                        <ig:XamGrid Width="890" Height="375" CellClicked="playerAwardsXamlGrid_CellClicked" RowExpansionChanged="playerAwardsXamlGrid_RowExpansionChanged" ItemsSource="{Binding}" Background="GhostWhite" IsAlternateRowsEnabled="False" Name="playerAwardsXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="playerAwardsXamlGrid_PreviewMouseLeftButtonUp">
+                    <Grid VerticalAlignment="Top"  HorizontalAlignment="Center" Width="980">
+                        <ig:XamGrid Width="980" Height="375" CellClicked="playerAwardsXamlGrid_CellClicked" RowExpansionChanged="playerAwardsXamlGrid_RowExpansionChanged" ItemsSource="{Binding}" Background="GhostWhite" IsAlternateRowsEnabled="False" Name="playerAwardsXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="playerAwardsXamlGrid_PreviewMouseLeftButtonUp">
                             <ig:XamGrid.Resources>
                                 <Style TargetType="{x:Type ig:CellControl}" x:Key="FlashStyle">
                                     <Style.Triggers>
@@ -380,6 +380,20 @@
                                             <TextBlock Text="BucketViewID" TextWrapping="Wrap"/>
                                         </DataTemplate>
                                     </ig:TextColumn.HeaderTemplate>
+                                </ig:TextColumn>
+                                <ig:TextColumn Key="PrivateAward"  IsReadOnly="True"  Width="3.3*" TextWrapping="Wrap">
+                                    <ig:TextColumn.HeaderTemplate >
+                                        <DataTemplate>
+                                            <TextBlock Text="Private" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ig:TextColumn.HeaderTemplate>
+                                    <ig:TextColumn.HeaderStyle>
+                                        <Style TargetType="ContentControl">
+                                            <Setter Property="Background"  Value="{DynamicResource TitleBackGroundColor}" />
+                                            <Setter Property="Foreground" Value="White"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </ig:TextColumn.HeaderStyle>
                                 </ig:TextColumn>
                             </ig:XamGrid.Columns>
                             <ig:XamGrid.FilteringSettings>

@@ -130,6 +130,9 @@
     <value>Error Occurred while removing the Configured Exclusion Plan Type.</value>
   </data>
   <data name="ExclusionPlanName" xml:space="preserve">
+    <value>Exclusion Plan Name</value>
+  </data>
+  <data name="ExclusionPlanType" xml:space="preserve">
     <value>Exclusion Plan Type</value>
   </data>
   <data name="ExportErrorButton" xml:space="preserve">

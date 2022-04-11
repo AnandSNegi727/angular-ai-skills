@@ -47,12 +47,12 @@
         }
 
         function printcardEnroll(printQty) {
-            halaunchinie("halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
+            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
         }
 
         //We have same method inside Utility.js file, but that was not working for this page so added same code here 
-        function halaunchinie(url) {
+        function ATILoyaltyAssistInie(url) {
             var myWindow, success = false;
             myWindow = window.open('', '', 'width=550,height=200');
             myWindow.document.write("<iframe width=10 height=10 style='visibility:hidden;display:none' src='" + url + "'></iframe>");
@@ -921,14 +921,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                 function ScanId() {
                     var myWindow, success = false;
-                    var url = "halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
                     //if (navigator.appName == 'Microsoft Internet Explorer') {                    
                     //myWindow = window.open('', '', 'width=550,height=200');
                     //myWindow.document.write("<iframe src='" + url + "'></iframe>"); 
 
-                    RemoveHaLaunchIframeElement();   //Check whether iFrameHalaunch already exist or not if yes then remove it.
-                    var element = document.createElement("iframe"); //Add the iframe element and set src attribute to HALaunch Url.
-                    element.setAttribute('id', 'iFrameHalaunch');
+                    RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
+                    var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
+                    element.setAttribute('id', 'iFrameATILoyaltyAssist');
                     element.setAttribute('src', url);
                     document.body.appendChild(element);
                     element.style.display = "none";
@@ -943,11 +943,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         }
                         if (success) {
                             //myWindow.setTimeout('window.close()', 5000);
-                            setTimeout(RemoveHaLaunchIframeElement, 5000);
+                            setTimeout(RemoveATILoyaltyAssistIframeElement, 5000);
                             //window.location.href = url;                            
                         } else {
                             //myWindow.close();
-                            RemoveHaLaunchIframeElement();
+                            RemoveATILoyaltyAssistIframeElement();
                             alert("Protocol not defined");
                         }
                     }, 5000);
@@ -958,10 +958,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 }
                 //End Scan ID  
 
-                //Remove the iFrameHalaunch element from the page if exists.
-                function RemoveHaLaunchIframeElement() {
+                //Remove the iFrameATILoyaltyAssist element from the page if exists.
+                function RemoveATILoyaltyAssistIframeElement() {
                     try {
-                        var element = document.getElementById("iFrameHalaunch");
+                        var element = document.getElementById("iFrameATILoyaltyAssist");
                         if (element != null) {
                             element.remove();
                         }

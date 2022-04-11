@@ -754,6 +754,8 @@ namespace HALo.SideCar.Client.UserControls
             {
                 this.Dispatcher.Invoke(new System.Windows.Forms.MethodInvoker(delegate ()
                 {
+                    long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                    LoadIdVerificationPopup(playerId);
                     LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                     LoadCommentPopup(ClientManager.objPlayerSearch, false);
                     DashBoardLoading(ClientManager.objPlayerSearch);
@@ -2482,6 +2484,8 @@ namespace HALo.SideCar.Client.UserControls
                             ClientManager.logEvent(LogLevel.INFO, "One Player found.");
                             ModalPopUpHolder.Visibility = Visibility.Hidden;
                             ClientManager.objPlayerSearch = searchPlayer.FirstOrDefault();
+                            long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                            LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
                             DashBoardLoading(ClientManager.objPlayerSearch, true);
@@ -2602,6 +2606,11 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private void LoadIdVerificationPopup(long playerId)
+        {
+            if(!_clientManager.RecoverIdVerified(playerId))
+                UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
+        }
         /// <summary>
         /// Loads the comment popup.
         /// </summary>

@@ -182,6 +182,7 @@ namespace HALo.SideCar.Client.UserControls
                 else
                 {
                     lblMessage.Visibility = Visibility.Visible;
+                    lblMessage.Foreground = Brushes.Red;
                 }
             }
             catch (Exception ex)
@@ -243,12 +244,12 @@ namespace HALo.SideCar.Client.UserControls
                         }
                         if (notarchived)
                         {
-                            RemoveDoNotArchiveButton.Visibility = Visibility.Visible;
-                            RemoveDoNotArchiveButton.IsEnabled = true;
-                            ArchiveButton.IsEnabled = false;
                             lblMessage.Content = SuccessMessage;
                             lblMessage.Visibility = Visibility.Visible;
                             lblMessage.Foreground = Brushes.Green;
+                            UserControl_Loaded(sender, null);
+                            var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                            home.DashBoardLoading(ClientManager.objPlayerSearch);
                         }
                         else
                         {
@@ -264,9 +265,9 @@ namespace HALo.SideCar.Client.UserControls
                                 lblMessage.Content = RemoveDoNotArchiveMessage;
                                 lblMessage.Visibility = Visibility.Visible;
                                 lblMessage.Foreground = Brushes.Green;
-                                RemoveDoNotArchiveButton.Visibility = Visibility.Hidden;
-                                DoNotArchiveButton.Visibility = Visibility.Visible;
-                                DoNotArchiveButton.IsEnabled = true;
+                                UserControl_Loaded(sender, null);
+                                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                home.DashBoardLoading(ClientManager.objPlayerSearch);
                             }
                         }
                     }
@@ -304,7 +305,7 @@ namespace HALo.SideCar.Client.UserControls
             bool doNotArchive = false;
             DataTable dtArchive = new DataTable();
             lblMessage.Content = sender.GetType().Name == this.GetType().Name ? string.Empty : lblMessage.Content;
-            PlayerActivityTextBox.Text = string.Empty;
+            lblPlayerActivity.Content = string.Empty;
             try
             {
                 long defaultPropertyId = Convert.ToInt64(ClientManager.PropertyID);
@@ -322,7 +323,7 @@ namespace HALo.SideCar.Client.UserControls
                     {
                         var datePlayer = Convert.ToString(dtArchive.Rows[0][PlayerLastUpdatedDate]);
                         DateTime dTime = DateTime.Parse(datePlayer, System.Globalization.CultureInfo.InvariantCulture);
-                        PlayerActivityTextBox.Text = dTime.ToString("MM/dd/yyyy");
+                        lblPlayerActivity.Content = dTime.ToString("MM/dd/yyyy");
                     }
                 }
 

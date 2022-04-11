@@ -15,6 +15,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -306,6 +307,10 @@ namespace HA.HALo.WebApp.Business
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, enrollmentTypeId);
                 ds = db.ExecuteDataSet(dbCommand);
+                if(ds.HasData())
+                {
+                    ds.Tables[0].DefaultView.Sort = GlobalConstants.NAME + " asc"; //Sort the rows based on Name Column.
+                }
             }
             catch (Exception ex)
             {
@@ -1558,7 +1563,7 @@ namespace HA.HALo.WebApp.Business
 
         #region Duplicate Account
 
-        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address,string typeId,string identificationId)
         {
             var ds = new DataSet();
             var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
@@ -1578,6 +1583,10 @@ namespace HA.HALo.WebApp.Business
                 db.AddInParameter(dbCommand, "@State", DbType.String, state);
             if (!string.IsNullOrEmpty(address) && address.Trim() != "")
                 db.AddInParameter(dbCommand, "@Address", DbType.String, address);
+            if (!string.IsNullOrEmpty(typeId) && typeId.Trim() != "")
+                db.AddInParameter(dbCommand, "@TypeID", DbType.String, typeId);
+            if (!string.IsNullOrEmpty(identificationId) && identificationId.Trim() != "")
+                db.AddInParameter(dbCommand, "@IdentificationID", DbType.String, identificationId);
 
             try
             {
