@@ -4677,12 +4677,8 @@ namespace HA.HALo.WebApp
                 if (isDupeCheckDone && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck",StringComparison.InvariantCultureIgnoreCase) && DuplicateCriterias.IsIdentification)
                 {
                     string hexvalue = string.Empty;
-                    if (!string.IsNullOrEmpty(txtSSN.Text) && txtSSN.Text != ssnMaskedValue)
-                    {
-                        string ssn = txtSSN.Text.Replace("-", string.Empty);
-                        string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                        hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
-                    }
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                    hexvalue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
 
                     LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexvalue));

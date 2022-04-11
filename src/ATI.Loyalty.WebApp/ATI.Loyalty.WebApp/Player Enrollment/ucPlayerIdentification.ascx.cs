@@ -40,6 +40,18 @@ namespace HA.HALo.WebApp.Player_Enrollment
         public string gender { get { return ddlGender.SelectedValue; } }
         public bool IsPrimary { get { return chkPrimary.Checked; } }
 
+        public DuplicateCriteria DuplicatePermission
+        {
+            get
+            {
+                return ViewState["DuplicatePermission"] != null ? (DuplicateCriteria)ViewState["DuplicatePermission"] : new DuplicateCriteria();
+            }
+            set
+            {
+                ViewState["DuplicatePermission"] = value;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             try
@@ -50,11 +62,21 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 {
                     _objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 }
+                if (IsPostBack)
+                {
+                    SetDuplicateCreteria();
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("Page_Load", "ucPlayerIdentification", ex.Message);
             }
+        }
+
+        private void SetDuplicateCreteria()
+        {
+            EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
+            DuplicatePermission = manager.GetDuplicateCriteria();
         }
 
         public void BindData(string controlId, bool hideBad, long propertyId = 0)
@@ -893,7 +915,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
 
         protected void txtID_TextChanged(object sender, EventArgs e)
         {
-            if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()))
+            if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()) && DuplicatePermission.IsIdentification)
             {    
                 var enroll = (EnrollNewPlayer)this.Page;
                 enroll.CheckDuplicateCriteria(true, null, null, "IdentityCheck");
