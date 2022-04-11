@@ -7707,6 +7707,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwards.Add(award);
                 }
             }
@@ -7929,7 +7930,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
@@ -7961,7 +7962,8 @@ namespace HALo.SideCar.Business
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
                     dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
                 }
-
+                if (IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, IsPrivate.Value);
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
@@ -7983,6 +7985,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwardList.Add(award);
                 }
             }
