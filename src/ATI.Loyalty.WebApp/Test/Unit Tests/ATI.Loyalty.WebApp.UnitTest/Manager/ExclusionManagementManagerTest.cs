@@ -193,7 +193,7 @@ namespace WebApp.UnitTest.Manager
             _exclusionManager.Setup(x => x.GetConfiguredExclusionPlanName(It.IsAny<string>())).Returns(EXCLUSION_PLAN_NAME);
 
             //Act
-            List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(IDENTITY_ONE, DateTime.Now, string.Empty, true);
+            List<ExclusionPlan> exclusionPlans = _manager.GetPatronExclusions(IDENTITY_ONE, DateTime.Now, string.Empty, null, true);
 
             //Assert
             Assert.AreNotEqual(null, exclusionPlans);
@@ -214,7 +214,7 @@ namespace WebApp.UnitTest.Manager
             try
             {
                 //Act
-                exclusionPlans = _manager.GetPatronExclusions(IDENTITY_ONE, DateTime.Now, string.Empty, true);
+                exclusionPlans = _manager.GetPatronExclusions(IDENTITY_ONE, DateTime.Now, string.Empty, null, true);
             }
             catch (Exception ex)
             {

@@ -186,6 +186,7 @@ namespace HA.HALo.WebApp
 
         private int ADUserGroupId => GetADGroupsId();
 
+        protected bool HasViewAssignPlayerPrivateOffer;
         #region Protected Methods/Events
         /// <summary>
         /// Handles the Click event of the btnPopupOK control.
@@ -251,6 +252,9 @@ namespace HA.HALo.WebApp
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+            else
+                Response.Redirect("Login.aspx", true);
+
             _objSessionInfo = new SessionInfo();
 
             if (!string.IsNullOrEmpty(Convert.ToString(Session["TourId_View"])))
@@ -267,8 +271,9 @@ namespace HA.HALo.WebApp
                     btnEdit.Visible = groupPermission.TM_EDITTOUR;
                     btnExportExcel.Visible = groupPermission.TM_MANIFESTLISTREPORT;
                     btnExportPDF.Visible = groupPermission.TM_MANIFESTLISTREPORT;
+                    HasViewAssignPlayerPrivateOffer = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
                 }
-
+           
                 InitializePage();
                 PopulateOffer();
                 PopulateBucketAward();
@@ -419,7 +424,7 @@ namespace HA.HALo.WebApp
 
                         long tourId = Convert.ToInt64(lblConfirmationValue.Text);
                         bool isAnyException = false;
-                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE))
+                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission:  groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER))
                         {
                             InitializePage();
                             changeUIAfterSaveOrCancel();
@@ -872,7 +877,10 @@ namespace HA.HALo.WebApp
                 {
                     chkBucketAward.Checked = true;
                     ddlBucketAwards.Enabled = true;
-                    ddlBucketAwards.SelectedValue = offers.OfferTypeBucketId.ToString();
+                  
+                    //restricted the pre-selction of an award which is no longer available or expired 
+                    if (ddlBucketAwards.Items.FindByValue(offers.OfferTypeBucketId.ToString()) != null)
+                        ddlBucketAwards.SelectedValue = offers.OfferTypeBucketId.ToString();
                 }
 
                 if (offers.OfferTypePromo && offers.PromoAmount > 0)
@@ -1731,7 +1739,7 @@ namespace HA.HALo.WebApp
             if (offers != null && offers.Count > 0)
             {
                 offers.Insert(0, new MasterOffer { OfferName = Localize("SelectTxt"), OfferMasterId = 0 });
-                wddOffer.DataSource = offers;
+                wddOffer.DataSource = groupPermission.MANAGEPRIVATEOFFER ? offers : offers.Where(o => !o.IsPrivate);
                 wddOffer.TextField = "OfferName";
                 wddOffer.ValueField = "OfferMasterId";
                 wddOffer.DataBind();
@@ -2223,7 +2231,7 @@ namespace HA.HALo.WebApp
                                     int.TryParse(DdlBucket.SelectedValue, out int bucketViewId);
                                     long.TryParse(hdnCompItemId.Value, out long compItemId);
                                     string userIpAddress = Request.UserHostAddress;
-                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE);
+                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission: groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER);
                                 }
                                 if (isAnyException)
                                 {
@@ -2247,18 +2255,18 @@ namespace HA.HALo.WebApp
             }
         }
 
-		private void ShowErrorPopup(string header, string playerids, string message)
-		{
-			ucMessage.ShowCloseIcon = false;
-			ucMessage.ShowProceedButton = true;
-			ucMessage.ProceedButtonText = Globalize("Ok");
-			ucMessage.ShowCloseButton = false;
-			message = playerids + "<br/>" + message;
-			ucMessage.HeaderText = header;
-			ucMessage.BodyText = message;
-			ucMessage.ModalType = Enums.ModalType.Error;
-			ucMessage.ShowMessageBox_AsyncPostback();
-		}
+        private void ShowErrorPopup(string header, string playerids, string message)
+        {
+            ucMessage.ShowCloseIcon = false;
+            ucMessage.ShowProceedButton = true;
+            ucMessage.ProceedButtonText = Globalize("Ok");
+            ucMessage.ShowCloseButton = false;
+            message = playerids + "<br/>" + message;
+            ucMessage.HeaderText = header;
+            ucMessage.BodyText = message;
+            ucMessage.ModalType = Enums.ModalType.Error;
+            ucMessage.ShowMessageBox_AsyncPostback();
+        }
 
         private void ShowErrorPopup()
         {
