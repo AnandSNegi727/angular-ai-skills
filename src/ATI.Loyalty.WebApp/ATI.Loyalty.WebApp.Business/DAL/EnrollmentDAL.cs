@@ -307,17 +307,16 @@ namespace HA.HALo.WebApp.Business
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, enrollmentTypeId);
                 ds = db.ExecuteDataSet(dbCommand);
-                if(ds.HasData())
-                {
-                    ds.Tables[0].DefaultView.Sort = GlobalConstants.NAME + " asc"; //Sort the rows based on Name Column.
-                }
+
+                //Call sort extension method.
+                ds = ds.SortDataSetByColumn(GlobalConstants.NAME);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetEnrollmentTypeList", "EnrollmentDAL", ex.Message);
             }
             return ds;
-        }
+        }       
 
         public static DataSet GetNationalityList()
         {

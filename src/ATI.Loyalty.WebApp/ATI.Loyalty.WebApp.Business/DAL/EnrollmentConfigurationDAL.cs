@@ -126,17 +126,16 @@ namespace BUSINESS.DAL
             try
             {
                 dsEnrollment = db.ExecuteDataSet(dbCommand);
-                if(dsEnrollment.HasData())
-                {
-                    dsEnrollment.Tables[0].DefaultView.Sort = GlobalConstants.NAME + " asc"; //Sort the rows based on Name Column.                    
-                }
+
+                //Call sort extension method.
+                dsEnrollment = dsEnrollment.SortDataSetByColumn(GlobalConstants.NAME);                
             }
             catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
             }
             return dsEnrollment;
-        }
+        }        
 
         public static long InsertAccountType(AccountType AccountType, List<long> PropertyIds, long MenuID)
         {
