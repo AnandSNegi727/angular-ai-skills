@@ -83,6 +83,7 @@ namespace BUSINESS
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -97,7 +98,8 @@ namespace BUSINESS
                 transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
+                bucketApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
         }
 
