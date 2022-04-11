@@ -4610,12 +4610,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> playerBucketAwardList = new List<BucketAward>();
             try
             {
-                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {

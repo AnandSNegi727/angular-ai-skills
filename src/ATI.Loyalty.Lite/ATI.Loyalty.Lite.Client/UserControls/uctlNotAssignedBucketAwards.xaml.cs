@@ -31,6 +31,11 @@ namespace HALo.SideCar.Client.UserControls
         private const string SC_DAPOVERRIDE = "SC_DAPOVERRIDE";
         private const string ACTIVE = "A";
         private const string SC_ASSIGNAWARD = "SC_ASSIGNAWARD";
+        private const string SC_VIEWASSIGNPRIVATEAWARD = "SC_VIEWASSIGNPRIVATEAWARD";
+        private const string ISPRIVATECOLUMNHEADERTEXT = "Private";
+        private const string PRIVATEAWARDCMBOXALL = "Select All";
+        private const string PRIVATEAWARDCMBOXYES = "Yes";
+        private const string PRIVATEAWARDCMBOXNO = "No";
         #endregion
 
         public uctlNotAssignedBucketAwards()
@@ -48,6 +53,7 @@ namespace HALo.SideCar.Client.UserControls
             try
             {
                 ManagePanels();
+                BindPrivateComboBox();
                 DialogTitleLabel.Text = $"{ClientManager.AccountDetails.PlayerName}                    {ClientManager.AccountDetails.UniversalId}";           
                 FilterOffers(null, null);
                 _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
@@ -55,6 +61,7 @@ namespace HALo.SideCar.Client.UserControls
                 
                 ClientManager.logEvent(LogLevel.INFO, "uctlBucketAwards.xaml loaded.");
                 this.DataContext = new BucketAwardViewModel();
+                TogglePrivateAwardByPermission();
             }
             catch (Exception ex)
             {
@@ -98,7 +105,7 @@ namespace HALo.SideCar.Client.UserControls
                     bucketLists = bucketList.ConvertAll(i => (short)i);
                 }
 
-                List<BucketAward> playerAssignedBucketAward = clientmanger.GetNotAssignedBucketAward(ClientManager.AccountDetails.PlayerId, statusList, bucketLists, propertyIds, PlayerAwardTextBox.Text);
+                List<BucketAward> playerAssignedBucketAward = clientmanger.GetNotAssignedBucketAward(ClientManager.AccountDetails.PlayerId, statusList, bucketLists, propertyIds, PlayerAwardTextBox.Text, !IsViewAssignPrivateAwardPermissionExist() ? false : IsPrivateAward());
 
                 BindBucketAwards(playerAssignedBucketAward.OrderBy(x => x.EndDate).ToList());
             }
@@ -385,6 +392,37 @@ namespace HALo.SideCar.Client.UserControls
         private void SearchAward_Click(object sender, RoutedEventArgs e)
         {
             FilterOffers(null, null);
+        }
+        private bool IsViewAssignPrivateAwardPermissionExist()
+        {
+            return ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_VIEWASSIGNPRIVATEAWARD) != null;
+        }
+        private void BindPrivateComboBox()
+        {
+            PrivateCmbBox.Items.Add(PRIVATEAWARDCMBOXALL);
+            PrivateCmbBox.Items.Add(PRIVATEAWARDCMBOXYES);
+            PrivateCmbBox.Items.Add(PRIVATEAWARDCMBOXNO);
+        }
+        private bool? IsPrivateAward()
+        {
+            bool? isPrivate = null;
+            if (!IsViewAssignPrivateAwardPermissionExist())
+                return isPrivate;
+            string privateCombobox = PrivateCmbBox.SelectedValue.ToString();
+            isPrivate = privateCombobox == PRIVATEAWARDCMBOXALL ? isPrivate : privateCombobox == PRIVATEAWARDCMBOXYES ? true : false;
+            return isPrivate;
+        }
+
+        private void TogglePrivateAwardByPermission()
+        {
+            PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Visible; SearchAward.Margin = new Thickness(900, 0, 0, 0);
+            if (!IsViewAssignPrivateAwardPermissionExist())
+            {
+                PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Collapsed;
+                SearchAward.Margin = new Thickness(630, 0, 0, 0);
+                if (playerAwardsXamlGrid.Rows.Count > 0)
+                    playerAwardsXamlGrid.Columns.Where(x => x.HeaderText == ISPRIVATECOLUMNHEADERTEXT).FirstOrDefault().Visibility = Visibility.Collapsed;
+            }
         }
     }
 }
