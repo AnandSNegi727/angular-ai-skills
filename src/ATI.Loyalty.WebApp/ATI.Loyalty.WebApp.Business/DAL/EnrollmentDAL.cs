@@ -15,6 +15,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -306,6 +307,10 @@ namespace HA.HALo.WebApp.Business
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, enrollmentTypeId);
                 ds = db.ExecuteDataSet(dbCommand);
+                if(ds.HasData())
+                {
+                    ds.Tables[0].DefaultView.Sort = GlobalConstants.NAME + " asc"; //Sort the rows based on Name Column.
+                }
             }
             catch (Exception ex)
             {

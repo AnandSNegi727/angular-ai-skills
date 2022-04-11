@@ -655,7 +655,7 @@ namespace HA.HALo.WebApp
                     {
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
                         string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
+                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
@@ -724,7 +724,7 @@ namespace HA.HALo.WebApp
 
                         EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, enrollPropertyId);
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, enrollPropertyId);
-                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
+                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
