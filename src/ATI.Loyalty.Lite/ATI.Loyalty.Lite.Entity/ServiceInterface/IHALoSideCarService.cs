@@ -1329,6 +1329,11 @@ namespace HALo.SideCar.Entity.ServiceInterface
         bool EBVoidComp(int bucketViewId, decimal compValue, long PlayerId, long PropertyId, long transactionId, long SessionUserId, string Comments, long? ReasonCodeID, ref string errorMessage);
 
         [OperationContract]
+        bool RecoverIdVerified(long playerId);
+        [OperationContract]
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId);
+
+        [OperationContract]
         bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID);
 
         /// <summary>

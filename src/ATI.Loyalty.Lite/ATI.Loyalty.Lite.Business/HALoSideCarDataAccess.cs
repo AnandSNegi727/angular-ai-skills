@@ -9459,6 +9459,40 @@ namespace HALo.SideCar.Business
             return mresult;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            bool idVerified = true;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        idVerified = DataParser.GetSafeBool(reader, "RecoverIDVerifiedFlagValue", true);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                idVerified = true;
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return idVerified;
+        }
+
         /// <summary>
         /// Get Disc Comp Balance
         /// </summary>
@@ -18195,6 +18229,42 @@ namespace HALo.SideCar.Business
                 updateNotArchiveStatus = false;
             }
             return updateNotArchiveStatus;
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            Database db = DatabaseFactory.CreateDatabase();
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd"))
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, playerId);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, idVerified);                        
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1 ? true : false;
+                        scope.Complete();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+                success = false;
+            }
+            return success;
         }
 
         public List<BucketViewAdGroup> GetAllBucketViewAdGroup(long? adGroupId)

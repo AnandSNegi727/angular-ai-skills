@@ -4340,6 +4340,48 @@ namespace HALo.SideCar.Service
             return false;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return _dataAccessLayer.RecoverIdVerified(playerId);
+            }
+            catch(Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            try
+            {
+                return _dataAccessLayer.UpdateIdVerificationStatus(idVerified, playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return false;
+            }
+        }
+
         public bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID)
         {
             try
