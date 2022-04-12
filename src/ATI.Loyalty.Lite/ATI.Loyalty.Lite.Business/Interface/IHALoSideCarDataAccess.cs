@@ -261,6 +261,6 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="idVerified"></param>
         /// <param name="playerId"></param>
         /// <returns></returns>
-        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long logedInUser);
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser);
     }
 }

@@ -4361,11 +4361,11 @@ namespace HALo.SideCar.Service
             }
         }
 
-        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long LogedInUser)
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
         {
             try
             {
-                return _dataAccessLayer.UpdateIdVerificationStatus(idVerified, playerId,LogedInUser);
+                return _dataAccessLayer.UpdateIdVerificationStatus(idVerified, playerId, loggedInUser);
             }
             catch (Exception ex)
             {

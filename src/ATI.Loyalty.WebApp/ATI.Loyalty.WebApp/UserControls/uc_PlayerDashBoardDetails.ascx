@@ -2089,15 +2089,6 @@
         document.getElementById('dvVerificationPopUp').style.display = "block";
     }
 
-    function ShowProgress() {
-        var spinner = document.getElementById("pagespinner");
-        spinner.style.display = "block";
-    }
-    function padZero(UID) {
-        UID = UID + '';
-        return UID.length >= 9 ? UID : new Array(9 - UID.length + 1).join('0') + UID;
-    }
-
     function LoadPlayerDashBoard() {
         var PlayerDashBoardUrl = parent.document.URL;
         self.parent.location = PlayerDashBoardUrl;

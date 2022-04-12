@@ -18241,7 +18241,7 @@ namespace HALo.SideCar.Business
             return updateNotArchiveStatus;
         }
 
-        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long logedInUser)
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
         {
             Database db = DatabaseFactory.CreateDatabase();
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
@@ -18255,7 +18255,7 @@ namespace HALo.SideCar.Business
                     {
                         database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, playerId);
                         database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, idVerified);
-                        database.AddInParameter(dbCommand, "@UserID", DbType.Int64, logedInUser);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int64, loggedInUser);
                         result = database.ExecuteNonQuery(dbCommand);
                         success = result == -1 ? true : false;
                         scope.Complete();
