@@ -9,7 +9,7 @@
     TagPrefix="ig" %>
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-
+    <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -32,6 +32,15 @@
 
         function reloadConfigOffer() {
             window.location.reload();
+        }
+
+        function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {           
+            var column = evntArgs.getSelectedRows().getItem(0).get_cell(5).get_element().innerText;
+            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val();
+            if (column.toUpperCase() == "Y" && objPermission.toUpperCase() == "N") {
+                $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
+            }
+            else { $('#<%=btnVoidOffer.ClientID%>').prop('disabled', false); }
         }
 
 
@@ -147,6 +156,12 @@
                                             Width="20%">
                                             <Header Text="To"></Header>
                                         </ig:BoundDataField>
+                                         <ig:TemplateDataField Key="IsPrivate" Width="10%">
+                                            <Header Text="Private"></Header>
+                                            <ItemTemplate>   
+                                                <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>                                                                                        
+                                            </ItemTemplate>
+                                        </ig:TemplateDataField>
                                     </Columns>
                                     <Behaviors>
                                         <ig:Activation Enabled="true" />
@@ -155,6 +170,7 @@
                                         <ig:Filtering EnableInheritance="True">
                                         </ig:Filtering>
                                         <ig:Selection CellClickAction="Row" RowSelectType="Single" Enabled="True">
+                                            <SelectionClientEvents RowSelectionChanged="wdgOffer_RowSelectionChanged" />
                                         </ig:Selection>
                                     </Behaviors>
                                 </ig:WebDataGrid>

@@ -105,6 +105,9 @@
                                 <ig:BoundDataField DataFieldName="SegmentName" Key="SegmentName" CssClass="wd82">
                                     <Header Text="Segment Name" CssClass="wd82"></Header>
                                 </ig:BoundDataField>
+                                 <ig:BoundDataField DataFieldName="SegmentID" Key="SegmentID" Hidden="true" CssClass="wd82">
+                                    <Header Text="Segment ID" CssClass="wd82"></Header>
+                                </ig:BoundDataField>
                             </Columns>
                             <Behaviors>
 
@@ -344,6 +347,7 @@
                             <asp:CheckBox ID="chkReserve" Text="Reservable" runat="server" />
                             <asp:CheckBox ID="chkPartialRedemptions" Text="Partially Redeemable" runat="server" />
                             <asp:CheckBox ID="chkKiosk" Text="Kiosk" runat="server" />
+                            <asp:CheckBox ID="chkPrivate" Text="Private" runat="server" />
                         </div>
                     </div>
 

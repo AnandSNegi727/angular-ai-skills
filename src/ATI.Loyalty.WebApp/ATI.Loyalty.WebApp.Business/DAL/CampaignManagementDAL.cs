@@ -1152,7 +1152,8 @@ namespace BUSINESS.DAL
                             StartDate = DataParser.GetSafeDateTime(reader, "ValidFrom", DateTime.MinValue),
                             SegmentName = DataParser.GetSafeString(reader, "SegmentName", string.Empty),
                             EndDate = DataParser.GetSafeDateTime(reader, "ValidTo", DateTime.MinValue),
-                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false)
+                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false),
+                            SegmentID = DataParser.GetSafeLong(reader, "SegmentID", 0)
                         };
                         result.Add(data);
                     }

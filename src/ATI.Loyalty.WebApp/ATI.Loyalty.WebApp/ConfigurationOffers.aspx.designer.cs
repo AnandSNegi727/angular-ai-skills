@@ -15,6 +15,15 @@ namespace HA.HALo.WebApp
     {
 
         /// <summary>
+        /// hdnPrivateDelete control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnPrivateDelete;
+
+        /// <summary>
         /// btnViewActiveOffers control.
         /// </summary>
         /// <remarks>

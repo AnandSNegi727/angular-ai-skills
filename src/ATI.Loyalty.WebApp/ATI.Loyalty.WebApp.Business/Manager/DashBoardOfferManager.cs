@@ -103,9 +103,9 @@ namespace HA.HALo.WebApp.Business
         /// Gets the active offer master.
         /// </summary>
         /// <returns></returns>
-        public DataSet GetActiveOfferMaster()
+        public DataSet GetActiveOfferMaster(bool? isPrivate = null)
         {
-            return _dashboardOfferDAL.GetActiveOfferMaster();
+            return _dashboardOfferDAL.GetActiveOfferMaster(isPrivate);
         }
 
         /// <summary>

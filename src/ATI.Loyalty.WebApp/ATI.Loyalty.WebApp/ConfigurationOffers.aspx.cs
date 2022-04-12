@@ -40,6 +40,9 @@ namespace HA.HALo.WebApp
                 pnlOffer.Visible = false;
                 Response.Redirect("~/OfferTerminalGroupMapping.aspx", true);
             }
+            hdnPrivateDelete.Value = null;
+            if (_objGroupPermission != null && !_objGroupPermission.DELETEPRIVATEOFFER)
+                hdnPrivateDelete.Value = "N";
             if (!Page.IsPostBack)
             {
                 if (Session["PlayerId"] != null)
@@ -65,13 +68,17 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                DataSet dsOffer = objOffer.GetActiveOfferMaster();
+                DataSet dsOffer = objOffer.GetActiveOfferMaster(!_objGroupPermission.MANAGEPRIVATEOFFER ? false : new Nullable<bool>());
 
                 if (dsOffer != null && dsOffer.Tables[0].Rows.Count > 0)
                 {
                     //wdgOffer.ClearDataSource();
                     wdgOffer.DataSource = dsOffer;
                     wdgOffer.DataBind();
+
+                    this.wdgOffer.Columns[5].Hidden = false;
+                    if (_objGroupPermission != null && !_objGroupPermission.MANAGEPRIVATEOFFER)
+                        this.wdgOffer.Columns[5].Hidden = true;
                 }
                 else
                 {

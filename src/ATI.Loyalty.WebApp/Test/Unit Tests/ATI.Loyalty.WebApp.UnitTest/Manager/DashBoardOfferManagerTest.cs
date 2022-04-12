@@ -168,7 +168,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetActiveOfferMaster_When_ValidData()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster()).Returns(new DataSet());
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(new DataSet());
 
             //Act
             var actual = _dashBoardOfferManager.GetActiveOfferMaster();
@@ -185,7 +185,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetActiveOfferMaster_When_Throws_Exception()
         {
             //Arrange
-            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster()).Throws(new Exception("SQL Exception"));
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Throws(new Exception("SQL Exception"));
 
             //Act
             DataSet ds = null;
