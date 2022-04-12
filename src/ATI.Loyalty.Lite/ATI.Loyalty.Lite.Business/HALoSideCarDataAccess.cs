@@ -17976,6 +17976,12 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "DefaultPropertyId", DbType.String, exclusionPlan.CreatedPropertyID.Value);
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, exclusionPlan.IsEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+            db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
+            if (exclusionPlan.ExclusionPlanNameId != null)
+            {
+                db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
+            }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 1);
             try
             {
@@ -18031,9 +18037,10 @@ namespace HALo.SideCar.Business
                                 IsRemovable = DBUtil.Parse<bool>(row["IsExclusionRemove"], false),
                                 Comment = DBUtil.Parse<string>(row["Comments"], string.Empty),
                                 ExclusionPlanDescription = DBUtil.Parse<string>(row["StatusCodeDesc"], string.Empty),
-                                ExclusionPlanNameId = DBUtil.Parse<int>(row["ExclusionPlanIds"], 0),
+                                ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
-                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty)
+                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
                             });
                         }
                     }
