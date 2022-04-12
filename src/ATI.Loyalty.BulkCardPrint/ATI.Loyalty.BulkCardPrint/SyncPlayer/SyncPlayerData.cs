@@ -3,12 +3,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
-using BatchEnrollCardPrint.DAL;
-using BatchEnrollCardPrint.Entities;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.System.Common;
-using HA.HALo.Common.Business.System.Configuration.Gateway;
-using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
+using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
@@ -17,6 +14,8 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
+using BatchEnrollCardPrint.DAL;
+using BatchEnrollCardPrint.Entities;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace BatchEnrollCardPrint.SyncPlayer
@@ -148,7 +147,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     try
                     {
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
-                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATIOutboundAllMessages.s2sMessage>(s2smessage126);
+                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                         db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
                     }
                     catch (Exception ex)
@@ -161,7 +160,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     try
                     {
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
-                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
+                        outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                         db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
                     }
                     catch (Exception ex)
@@ -182,28 +181,28 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// <param name="messageID">The message identifier.</param>
         /// <param name="propId">The property identifier.</param>
         /// <returns></returns>
-        private ATIOutboundAllMessages.s2sMessage ToPlayerUpdateS2SMessage126(long propertyID, out long messageID, string propId = "")
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage ToPlayerUpdateS2SMessage126(long propertyID, out long messageID, string propId = "")
         {
             string propCode = propId;
 
-            ATIOutboundAllMessages.s2sMessage result = new ATIOutboundAllMessages.s2sMessage();
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage();
             PlayerBLL playerBLL = new PlayerBLL();
 
             var player = playerBLL.GetPlayerWithPlayerID(PlayerId);
 
             result.Items = new Object[2];
-            var header = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
-            var body = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
+            var header = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
+            var body = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
 
             body.Items = new Object[1];
-            var patron = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.patron>(ref body.Items[0]);
-            patron.Item = new ATIOutboundAllMessages.updatePatron();
-            var updatePatron = patron.Item as ATIOutboundAllMessages.updatePatron;
-            updatePatron.patronTransData = new ATIOutboundAllMessages.patronTransData();
-            updatePatron.patronInfo = new ATIOutboundAllMessages.patronInfo[1];
-            updatePatron.patronInfo[0] = new ATIOutboundAllMessages.patronInfo();
+            var patron = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patron>(ref body.Items[0]);
+            patron.Item = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.updatePatron();
+            var updatePatron = patron.Item as ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.updatePatron;
+            updatePatron.patronTransData = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransData();
+            updatePatron.patronInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronInfo[1];
+            updatePatron.patronInfo[0] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronInfo();
             var patronInfo = updatePatron.patronInfo[0];
-            patronInfo.patronProfile = new ATIOutboundAllMessages.patronProfile();
+            patronInfo.patronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronProfile();
             var patronProfile = patronInfo.patronProfile;
 
             patron.propertyId = propCode;
@@ -217,20 +216,20 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
 
             patron.gameDate = (DateTime.Now).ToString(GlobalConstants.UtcDateTimeFormat);
-            patron.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.UtcNow;
+            patron.dateTime = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.UtcNow;
             patron.commandId = header.messageId;
             patron.timeToLive = GatewayServiceConfig.BALLY_TimeToLive(TransactionType.PlayerUpdate);
-            patron.sessionType = ATIOutboundAllMessages.sessionType.request;
+            patron.sessionType = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.sessionType.request;
 
             patron.sessionRetry = 0;
 
-            updatePatron.patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.update;
+            updatePatron.patronTransData.transAction = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransDataTransAction.update;
             updatePatron.patronTransData.transDateTime = Convert.ToDateTime((DateTime.Now).ToString(GlobalConstants.UtcDateTimeFormat));
             updatePatron.patronTransData.transStation = "UNIV";
             updatePatron.patronTransData.postedBy = "UNIV";
             updatePatron.patronTransData.approvedBy = "";
 
-            patronInfo.patronId = new ATIOutboundAllMessages.patronId();
+            patronInfo.patronId = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronId();
             patronInfo.patronId.Value = UniversalPlayerId;
 
             patronProfile.profileBirthday = DateUtils.GetSafeDate(player.BirthDate) ?? DateTime.Now;
@@ -294,11 +293,11 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                         playerAddresses = scrubber.ValidateAddresses(playerAddresses);
 
-                        var objPatronProfileList = new List<ATIOutboundAllMessages.patronAddress>();
+                        var objPatronProfileList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress>();
 
                         foreach (UC_PL_Address address in playerAddresses)
                         {
-                            var objPatronProfile = new ATIOutboundAllMessages.patronAddress();
+                            var objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress();
 
                             var addresstype = playerBLL.GetPlayerAddressTypeWithTypeID(address.AddressTypeID.Value, propertyID);
                             if (addresstype.AddressTypeMasterID == scrubber.Mailing.AddressTypeMasterID)
@@ -308,16 +307,16 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                             objPatronProfile.addressCity = address.City.Trim();
 
-                            objPatronProfile.addressLine = new ATIOutboundAllMessages.patronAddressAddressLine[3];
-                            objPatronProfile.addressLine[0] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressLine[3];
+                            objPatronProfile.addressLine[0] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressLine();
                             objPatronProfile.addressLine[0].Value = SafeDataUtil.SafeString(address.Address1.Trim());
                             objPatronProfile.addressLine[0].line = 0;
 
-                            objPatronProfile.addressLine[1] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine[1] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressLine();
                             objPatronProfile.addressLine[1].Value = SafeDataUtil.SafeString(address.Address2.Trim());
                             objPatronProfile.addressLine[1].line = 1;
 
-                            objPatronProfile.addressLine[2] = new ATIOutboundAllMessages.patronAddressAddressLine();
+                            objPatronProfile.addressLine[2] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressLine();
                             objPatronProfile.addressLine[2].Value = SafeDataUtil.SafeString(address.Address3.Trim());
                             objPatronProfile.addressLine[2].line = 2;
 
@@ -331,7 +330,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                             if (state != null)
                                 objPatronProfile.stateProvId = SafeDataUtil.SafeStringNull(state.StateCode);
 
-                            objPatronProfile.addressMailCode = ATIOutboundAllMessages.patronAddressAddressMailCode.Complete;
+                            objPatronProfile.addressMailCode = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddressAddressMailCode.Complete;
 
                             //Added For Returned field added
                             objPatronProfile.addressRtnMail = address.Returned ?? false;
@@ -344,7 +343,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                         if (objPatronProfileList != null && objPatronProfileList.Count > 0)
                         {
-                            patronInfo.patronAddress = objPatronProfileList.ToArray<ATIOutboundAllMessages.patronAddress>();
+                            patronInfo.patronAddress = objPatronProfileList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronAddress>();
                         }
                     }
                 }
@@ -361,14 +360,14 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         playerPhonees.RemoveAll(X => (X.Active ?? false) == false);
 
-                        var objPatronPhoneList = new List<ATIOutboundAllMessages.patronPhone>();
+                        var objPatronPhoneList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronPhone>();
                         foreach (UC_PL_Phone Phone in playerPhonees)
                         {
                             var Phonetype = playerBLL.GetPlayerPhoneTypeWithTypeID(Phone.PhoneTypeID ?? 0, propertyID);
                             if (Phonetype != null)
                             {
-                                var objPatronPhone = new ATIOutboundAllMessages.patronPhone();
-                                objPatronPhone = new ATIOutboundAllMessages.patronPhone();
+                                var objPatronPhone = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronPhone();
+                                objPatronPhone = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronPhone();
 
                                 objPatronPhone.phoneAreaCode = Phone.PhoneAreaCode;
                                 objPatronPhone.phoneCallTo = Phone.CallToPhone ?? false;
@@ -387,7 +386,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                         }
                         if (objPatronPhoneList != null && objPatronPhoneList.Count > 0)
                         {
-                            patronInfo.patronPhone = objPatronPhoneList.ToArray<ATIOutboundAllMessages.patronPhone>();
+                            patronInfo.patronPhone = objPatronPhoneList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronPhone>();
                         }
 
                     }
@@ -403,7 +402,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     List<UC_PL_Email> playerEmailes = playerBLL.GetPlayerEmailWithPlayerID(PlayerId);
                     if (playerEmailes != null && playerEmailes.Count() > 0)
                     {
-                        var objPatronEmailList = new List<ATIOutboundAllMessages.patronEmail>();
+                        var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
 
                         for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
                         {
@@ -411,7 +410,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                             if (emailType != null)
                             {
-                                var objPatronEmail = new ATIOutboundAllMessages.patronEmail();
+                                var objPatronEmail = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail();
                                 objPatronEmail.emailAddress = playerEmailes[iCount].EmailAddress.Trim();
                                 objPatronEmail.emailActive = playerEmailes[iCount].Active ?? false;
                                 objPatronEmail.emailPrimary = playerEmailes[iCount].Primary ?? false;
@@ -423,7 +422,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                         if (objPatronEmailList != null && objPatronEmailList.Count > 0)
                         {
-                            patronInfo.patronEmail = objPatronEmailList.ToArray<ATIOutboundAllMessages.patronEmail>();
+                            patronInfo.patronEmail = objPatronEmailList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronEmail>();
                         }
 
                     }
@@ -440,14 +439,14 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         List<UC_X_IdentificationTypeMaster> lstIdentificationTypeMaster = playerBLL.GetIdentificationTypeMaster();
                         bool IsSSN;
-                        var objPatronIdentList = new List<ATIOutboundAllMessages.patronIdent>();
+                        var objPatronIdentList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronIdent>();
                         for (var iCount = 0; iCount < playerIdentes.Count; ++iCount)
                         {
                             var idnt = playerBLL.GetPlayerIdentWithIdentTypeID((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].IdentificationTypeID)), propertyID);
                             if (idnt != null)
                             {
                                 IsSSN = lstIdentificationTypeMaster?.FirstOrDefault(x => x.IdentificationTypeMasterID == idnt.IdentificationTypeMasterID)?.IsSSN ?? false;
-                                var objPatronIdent = new ATIOutboundAllMessages.patronIdent();
+                                var objPatronIdent = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronIdent();
 
                                 var country = playerBLL.GetPlayerDestinationCountryCode((long)(SafeDataUtil.SafeLong(playerIdentes[iCount].CountryCodeID)), propertyID);
                                 if (country != null)
@@ -483,7 +482,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                         }
                         if (objPatronIdentList != null && objPatronIdentList.Count > 0)
                         {
-                            patronInfo.patronIdent = objPatronIdentList.ToArray<ATIOutboundAllMessages.patronIdent>();
+                            patronInfo.patronIdent = objPatronIdentList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronIdent>();
                         }
                     }
                 }
@@ -499,17 +498,17 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     int dapCount = stopDetails.IsNullOrEmpty() ? 0 : stopDetails.Count;
                     if (dapCount > 0)
                     {
-                        patronInfo.patronStop = new ATIOutboundAllMessages.patronStop[dapCount];
+                        patronInfo.patronStop = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronStop[dapCount];
                         int nextIndex = 0;
                         foreach (var plan in stopDetails)
                         {
-                            patronInfo.patronStop[nextIndex] = new ATIOutboundAllMessages.patronStop();
+                            patronInfo.patronStop[nextIndex] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronStop();
                             var objPatronStop = patronInfo.patronStop[nextIndex];
                             objPatronStop.endDateTime = plan.EndDateTime;
                             objPatronStop.endDateTimeSpecified = true;
                             objPatronStop.startDateTime = plan.EffectiveDateTime;
                             objPatronStop.startDateTimeSpecified = true;
-                            objPatronStop.stopAction = ATIOutboundAllMessages.patronStopStopAction.Warning;
+                            objPatronStop.stopAction = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronStopStopAction.Warning;
                             objPatronStop.stopActive = true;
                             objPatronStop.stopId = plan.StopType;
                             nextIndex++;
@@ -533,8 +532,8 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                     if (tier != null)
                     {
-                        patronInfo.patronClub = new ATIOutboundAllMessages.patronClub[1];
-                        patronInfo.patronClub[0] = new ATIOutboundAllMessages.patronClub();
+                        patronInfo.patronClub = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronClub[1];
+                        patronInfo.patronClub[0] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronClub();
 
                         if (PropertyUtils.PropertyVersion(propertyID) == S2SVersion.S2S126)
                         {
@@ -552,9 +551,9 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                     }
 
-                    ATIOutboundAllMessages.patronCustom playerCardCustom = null;
+                    ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom playerCardCustom = null;
                     UC_PL_Card playerCard = playerBLL.GetPlayerCard(PlayerId, true);
-                    playerCardCustom = new ATIOutboundAllMessages.patronCustom();
+                    playerCardCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom();
                     playerCardCustom.patronCustomId = "cardSuffix";
 
                     if (playerCard != null)
@@ -563,17 +562,17 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     if (String.IsNullOrEmpty(playerCardCustom.patronCustomValue))
                         playerCardCustom.patronCustomValue = "0";
 
-                    patronInfo.patronCustom = new ATIOutboundAllMessages.patronCustom[1];
+                    patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[1];
                     patronInfo.patronCustom[0] = playerCardCustom;
                 }
             }
             #endregion           
 
-            ATIOutboundAllMessages.patronCustom playerPropertyCustom = null;
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom playerPropertyCustom = null;
 
             if (playerPropertyCustom != null)
             {
-                patronInfo.patronCustom = new ATIOutboundAllMessages.patronCustom[1];
+                patronInfo.patronCustom = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronCustom[1];
                 patronInfo.patronCustom[0] = playerPropertyCustom;
             }
             #endregion
@@ -587,15 +586,15 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// <param name="messageID">The message identifier.</param>
         /// <param name="propId">The property identifier.</param>
         /// <returns></returns>
-        private BallyModifyPlayerInfoRequest.s2sMessage ToPlayerUpdateS2SMessage151(long propertyId, out long messageID, string propId = "")
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage ToPlayerUpdateS2SMessage151(long propertyId, out long messageID, string propId = "")
         {
 
             string propCode = propId;
-            BallyModifyPlayerInfoRequest.s2sMessage result = new BallyModifyPlayerInfoRequest.s2sMessage();
-            result.s2sBody = new BallyModifyPlayerInfoRequest.s2sMessageS2sBody();
-            result.s2sHeader = new BallyModifyPlayerInfoRequest.s2sMessageS2sHeader();
-            result.s2sBody.playerInfo = new BallyModifyPlayerInfoRequest.playerInfo();
-            result.s2sBody.playerInfo.modifyPlayerInfo = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfo();
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage();
+            result.s2sBody = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessageS2sBody();
+            result.s2sHeader = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessageS2sHeader();
+            result.s2sBody.playerInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfo();
+            result.s2sBody.playerInfo.modifyPlayerInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfo();
 
             result.s2sHeader.fromSystem = PropertyUtils.UniversalPropertyOutboundHost(propertyId);
             result.s2sHeader.toSystem = PropertyUtils.PropertyInboundHost(propertyId);
@@ -603,14 +602,14 @@ namespace BatchEnrollCardPrint.SyncPlayer
             PlayerBLL playerBLL = new PlayerBLL();
             result.s2sHeader.messageId = db.usp_UC_X_GetNewSequenceNumber();
             messageID = result.s2sHeader.messageId;
-            result.s2sHeader.dateTimeSent = (DateTime)HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now);
+            result.s2sHeader.dateTimeSent = (DateTime)TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now);
 
-            result.s2sBody.playerInfo.transDateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            result.s2sBody.playerInfo.transDateTime = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
             result.s2sBody.playerInfo.transStation = TransStation;
             result.s2sBody.playerInfo.transEmployee = TransEmployee;
 
-            result.s2sBody.playerInfo.gameDate = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
-            result.s2sBody.playerInfo.dateTime = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            result.s2sBody.playerInfo.gameDate = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
+            result.s2sBody.playerInfo.dateTime = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(DateTime.Now) ?? DateTime.Now;
 
             List<UC_PL_Address> previousAddressList = null;
 
@@ -667,33 +666,33 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// <param name="messageID">The message identifier.</param>
         /// <param name="property">The property.</param>
         /// <returns></returns>
-        private ATIOutboundAllMessages.s2sMessage ToPinCreateS2SMessage126(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage ToPinCreateS2SMessage126(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
         {
             messageID = 0;
-            var result = new ATIOutboundAllMessages.s2sMessage();
+            var result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage();
 
             result.Items = new Object[2];
 
-            var header = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
+            var header = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sHeader>(ref result.Items[0]);
 
-            var body = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
+            var body = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sBody>(ref result.Items[1]);
 
             body.Items = new Object[1];
-            var patron = ObjectUtil.InitAndTypeCast<ATIOutboundAllMessages.patron>(ref body.Items[0]);
+            var patron = ObjectUtil.InitAndTypeCast<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patron>(ref body.Items[0]);
 
 
             patron.Item = new Object();
-            patron.Item = new ATIOutboundAllMessages.updatePatron();
-            var updatePatron = patron.Item as ATIOutboundAllMessages.updatePatron;
+            patron.Item = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.updatePatron();
+            var updatePatron = patron.Item as ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.updatePatron;
 
-            var patroninfo = new ATIOutboundAllMessages.patronInfo[1];
-            patroninfo[0] = new ATIOutboundAllMessages.patronInfo();
+            var patroninfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronInfo[1];
+            patroninfo[0] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronInfo();
             updatePatron.patronInfo = patroninfo;
 
-            var patronTransData = new ATIOutboundAllMessages.patronTransData();
+            var patronTransData = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransData();
             updatePatron.patronTransData = patronTransData;
 
-            var patronPin = new ATIOutboundAllMessages.patronPIN();
+            var patronPin = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronPIN();
             patroninfo[0].patronPIN = patronPin;
 
             #region ATI
@@ -706,7 +705,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
             header.messageId = db.usp_UC_X_GetNewSequenceNumber();
             messageID = header.messageId;
             header.referencemessageId = SafeDataUtil.SafeLong(messageID);
-            header.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
+            header.dateTimeSent = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
 
 
             if (property == null)
@@ -723,18 +722,18 @@ namespace BatchEnrollCardPrint.SyncPlayer
             patron.dateTime = DateTime.Now;
 
             patron.timeToLive = GatewayServiceConfig.ATI_TimeToLive(TransactionType.PinCreate); ;
-            patron.sessionType = ATIOutboundAllMessages.sessionType.request;
+            patron.sessionType = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.sessionType.request;
             //patron.sessionRetry = inBoundMessage.s2sBody.patron.sessionRetry;
 
 
-            patroninfo[0].patronId = new ATIOutboundAllMessages.patronId { Value = obj.UnivPlayerID.Trim() };
+            patroninfo[0].patronId = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronId { Value = obj.UnivPlayerID.Trim() };
             patronPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
             //tronPin.pinActive =obj.PinActive;
 
             if (obj.TransactionType == TransactionType.PinCreate)
-                patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.add;
+                patronTransData.transAction = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransDataTransAction.add;
             else if (obj.TransactionType == TransactionType.PinUpdate)
-                patronTransData.transAction = ATIOutboundAllMessages.patronTransDataTransAction.update;
+                patronTransData.transAction = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransDataTransAction.update;
 
             patronTransData.transDateTime = obj.TransDateTime;
             patronTransData.transStation = "UNIV";
@@ -753,15 +752,15 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// <param name="messageID">The message identifier.</param>
         /// <param name="property">The property.</param>
         /// <returns></returns>
-        private BallyPinUpdateRequest.s2sMessage ToPinUpdateS2SMessage151(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
+        private ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage ToPinUpdateS2SMessage151(PinCreateAndUpdateTransaction obj, bool isBally, out long messageID, UC_X_Property property = null)
         {
             messageID = 0;
-            BallyPinUpdateRequest.s2sMessage result = new BallyPinUpdateRequest.s2sMessage();
-            result.s2sBody = new BallyPinUpdateRequest.s2sMessageS2sBody();
-            result.s2sHeader = new BallyPinUpdateRequest.s2sMessageS2sHeader();
-            result.s2sBody.playerInfo = new BallyPinUpdateRequest.playerInfo();
-            result.s2sBody.playerInfo.modifyPlayerPin = new BallyPinUpdateRequest.playerInfoModifyPlayerPin();
-            result.s2sBody.playerInfo.modifyPlayerPin.playerPin = new BallyPinUpdateRequest.playerInfoModifyPlayerPinPlayerPin();
+            ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage result = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage();
+            result.s2sBody = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessageS2sBody();
+            result.s2sHeader = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessageS2sHeader();
+            result.s2sBody.playerInfo = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.playerInfo();
+            result.s2sBody.playerInfo.modifyPlayerPin = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.playerInfoModifyPlayerPin();
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.playerInfoModifyPlayerPinPlayerPin();
 
             #region Bally PIN Create
 
@@ -773,7 +772,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
             messageID = result.s2sHeader.messageId;
             result.s2sHeader.referenceMessageId = 0;//SafeDataUtil.SafeLong(inBoundMessage.s2sHeader.messageId)
             result.s2sHeader.referenceMessageIdSpecified = true;
-            result.s2sHeader.dateTimeSent = HA.HALo.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
+            result.s2sHeader.dateTimeSent = TimeZoneHelper.Instance.GetPropertyLocalUTCDateTime(currenPropId);
 
             if (property == null)
             {
@@ -795,10 +794,10 @@ namespace BatchEnrollCardPrint.SyncPlayer
             result.s2sBody.playerInfo.retryCount = 0;
             result.s2sBody.playerInfo.retryCountSpecified = true;
 
-            result.s2sBody.playerInfo.sessionType = ATIOutboundAllMessages.sessionType.request.ToString();
+            result.s2sBody.playerInfo.sessionType = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.sessionType.request.ToString();
             result.s2sBody.playerInfo.clientId = GatewayServiceConfig.BALLY_CLIENTID;
             result.s2sBody.playerInfo.clientType = GlobalConstants.S2S_SYSTEM;
-            result.s2sBody.playerInfo.transAction = ATIOutboundAllMessages.patronTransDataTransAction.add.ToString();
+            result.s2sBody.playerInfo.transAction = ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.patronTransDataTransAction.add.ToString();
             result.s2sBody.playerInfo.transDateTime = DateTime.Now;
             result.s2sBody.playerInfo.transApproved = "";
             result.s2sBody.playerInfo.modifyPlayerPin.playerId = obj.UnivPlayerID.Trim();
@@ -830,7 +829,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
         /// <param name="blankTitle">if set to <c>true</c> [blank title].</param>
         /// <param name="OriginatingPropertyID">The originating property identifier.</param>
         /// <returns></returns>
-        public bool PopulateUpdatePlayerStructureFromDB(List<UC_PL_Address> previousAddresses, long playerId, string univPlayerId, long propertyId, string propertyCode, TransactionType transactionType, BallyModifyPlayerInfoRequest.s2sMessage objResponse, long? transactionID, bool includeProfileChanged = true, bool includeAddress = true, bool includeEmail = true, bool includeIdent = true, bool includeStop = true, bool includePhone = true, bool includeCard = true, bool includePin = true, bool blankTitle = false, long OriginatingPropertyID = 0)
+        public bool PopulateUpdatePlayerStructureFromDB(List<UC_PL_Address> previousAddresses, long playerId, string univPlayerId, long propertyId, string propertyCode, TransactionType transactionType, ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage objResponse, long? transactionID, bool includeProfileChanged = true, bool includeAddress = true, bool includeEmail = true, bool includeIdent = true, bool includeStop = true, bool includePhone = true, bool includeCard = true, bool includePin = true, bool blankTitle = false, long OriginatingPropertyID = 0)
         {
 
             PlayerBLL playerbll = new PlayerBLL();
@@ -859,7 +858,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
             var flags = db.USP_UC_PL_ExternalFlags_Get(playerId, propertyId);
 
-            objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
+            objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
 
             if (includeProfileChanged)
             {
@@ -939,7 +938,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                 if (tier != null)
                 {
-                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerClub();
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerClub = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerClub();
 
                     UC_PL_Card playerCard = playerbll.GetPlayerCard(playerId, true);
 
@@ -995,7 +994,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                 if (playerAddresses != null && playerAddresses.Count() > 0)
                 {
-                    var objPatronProfileList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
+                    var objPatronProfileList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
 
                     new BallyAddressScrubber().ValidateAddresses(player.PlayerID, playerAddresses, propertyId);
 
@@ -1004,7 +1003,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                         var addresstype = playerbll.GetPlayerAddressTypeWithTypeID(address.AddressTypeID ?? 0, propertyId);
                         if (addresstype != null)
                         {
-                            var objPatronProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
+                            var objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
 
                             UC_PL_Address oldAddress = null;
 
@@ -1015,7 +1014,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                                               select ADD).FirstOrDefault();
                             }
 
-                            objPatronProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
+                            objPatronProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress();
 
                             if (SafeDataUtil.SafeString(address.City).Trim() != string.Empty)
                                 objPatronProfile.addressCity = address.City.Trim();
@@ -1092,7 +1091,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                     if (objPatronProfileList != null && objPatronProfileList.Count > 0)
                     {
-                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerAddress = objPatronProfileList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerAddress = objPatronProfileList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerAddress>();
                     }
                 }
             }
@@ -1105,13 +1104,13 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 if (playerEmailes != null && playerEmailes.Count() > 0)
                 {
 
-                    var objPatronEmailList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
+                    var objPatronEmailList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
                     for (var iCount = 0; iCount < playerEmailes.Count; ++iCount)
                     {
                         var emailType = playerbll.GetPlayerEmailTypeWithTypeID(playerEmailes[iCount].EmailTypeID ?? 0, propertyId);
                         if (emailType != null)
                         {
-                            var objPatronEmail = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail();
+                            var objPatronEmail = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail();
 
                             string ContactTypeName = playerEmailes[iCount].Name;
                             string ConfigValue = string.Empty;
@@ -1133,7 +1132,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                     if (objPatronEmailList != null && objPatronEmailList.Count > 0)
                     {
-                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerEmail = objPatronEmailList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerEmail = objPatronEmailList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerEmail>();
                     }
 
                 }
@@ -1147,7 +1146,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 {
                     List<UC_X_IdentificationTypeMaster> lstIdentificationTypeMaster = playerbll.GetIdentificationTypeMaster();
                     bool IsSSN;
-                    var objPatronIdentList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
+                    var objPatronIdentList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
 
                     for (var iCount = 0; iCount < playerIdentes.Count; ++iCount)
                     {
@@ -1155,7 +1154,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                         if (idnt != null)
                         {
                             IsSSN = lstIdentificationTypeMaster?.FirstOrDefault(x => x.IdentificationTypeMasterID == idnt.IdentificationTypeMasterID)?.IsSSN ?? false;
-                            var objPatronIdent = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent();
+                            var objPatronIdent = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent();
 
                             var country = playerbll.GetPlayerDestinationCountryCode((long)(playerIdentes[iCount].CountryCodeID ?? 0), propertyId);
                             if (country != null)
@@ -1199,7 +1198,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
 
                     if (objPatronIdentList != null && objPatronIdentList.Count > 0)
                     {
-                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerIdent = objPatronIdentList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerIdent = objPatronIdentList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerIdent>();
                     }
 
 
@@ -1214,7 +1213,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 {
                     playerPhonees.RemoveAll(X => (X.Active ?? false) == false);
 
-                    var objPatronPhoneList = new List<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
+                    var objPatronPhoneList = new List<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
 
                     foreach (UC_PL_Phone Phone in playerPhonees)
                     {
@@ -1224,8 +1223,8 @@ namespace BatchEnrollCardPrint.SyncPlayer
                             string ContactTypeName = Phone.Name;
                             string ConfigValue = String.Empty;
 
-                            var objPatronPhone = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
-                            objPatronPhone = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
+                            var objPatronPhone = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
+                            objPatronPhone = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone();
                             objPatronPhone.callToPhone = Phone.CallToPhone ?? false;
                             objPatronPhone.callToPhoneSpecified = true;
                             objPatronPhone.phoneCountry = Phone.PhoneCountry;
@@ -1252,7 +1251,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     }
                     if (objPatronPhoneList != null && objPatronPhoneList.Count > 0)
                     {
-                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerPhone = objPatronPhoneList.ToArray<BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerPhone = objPatronPhoneList.ToArray<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerPhone>();
                     }
 
                 }
@@ -1265,11 +1264,11 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 int dapCount = stopDetails.IsNullOrEmpty() ? 0 : stopDetails.Count;
                 if (dapCount > 0)
                 {
-                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop[dapCount];
+                    objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop[dapCount];
                     int nextIndex = 0;
                     foreach (var plan in stopDetails)
                     {
-                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop[nextIndex] = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop();
+                        objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop[nextIndex] = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerStop();
                         var objPatronStop = objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerStop[nextIndex];
                         objPatronStop.stopEffectiveDate = plan.EffectiveDateTime;
                         objPatronStop.stopEffectiveDateSpecified = true;
@@ -1288,7 +1287,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 {
                     if (playerPin.PlayerPIN != string.Empty)
                     {
-                        if (objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile == null) objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
+                        if (objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile == null) objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile = new ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.playerInfoModifyPlayerInfoPlayerProfile();
                         objResponse.s2sBody.playerInfo.modifyPlayerInfo.playerProfile.pinNumber = SafeDataUtil.SafeString(playerPin.PlayerPIN);
                     }
                 }
