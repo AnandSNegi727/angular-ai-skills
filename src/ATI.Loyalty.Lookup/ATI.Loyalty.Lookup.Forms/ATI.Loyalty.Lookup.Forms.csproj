@@ -219,10 +219,8 @@
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\svcOpen\</RelPath>
       <UpdateFromURL>http://vm-univ-3:5285/OpenGateway%3fsinglewsdl</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
+      <ServiceLocationURL></ServiceLocationURL>
+      <CachedDynamicPropName></CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>BalanceLookupWidgetForms_svcOpen_OpenGatewayMessage</CachedSettingsPropName>
     </WebReferenceUrl>
