@@ -30,7 +30,9 @@
 
         function RecoverDisplayStatus()
         {    
-            document.getElementById('dvPlayerArchival').style.display = "none"; 
+            document.getElementById('dvPlayerArchival').style.display = "none";
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.hideModalPopup('lgCommonModalPopup1');
         }
 
         function DisplayStatus(VarMsg) {
