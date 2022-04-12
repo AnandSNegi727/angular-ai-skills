@@ -38,15 +38,14 @@
             document.getElementById('dvPlayerArchival').style.display = "none"; 
             var remainderTimer;
             clearTimeout(remainderTimer);           
-            var miliExpTime = 5 * 1000;              
-            document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;             
+            var miliExpTime = 5 * 1000;
+            document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
             $('#archiveLoder').hide();
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
         }
 
         function Success() {
-            var spinner = document.getElementById("pagespinner");
-            spinner.style.display = "block";
             parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');  
             
@@ -128,7 +127,7 @@
 
                 <div class="modal-footer">
                     <asp:Button ID="btnArchive" runat="server" Text="<%$ Resources: ArchivePlayer %>" CssClass="btn btn-sm btn-info" OnClick="btnArchivePlayer_Click" OnClientClick="ShowProgress();" autopostback="false" />
-                    <asp:Button ID="btnRecover" runat="server" Text="<%$ Resources: RecoverPlayer %>" CssClass="btn btn-sm btn-info" Visible="false" OnClick="btnUnarchivePlayer_Click" OnClientClick="Success();"/>
+                    <asp:Button ID="btnRecover" runat="server" Text="<%$ Resources: RecoverPlayer %>" CssClass="btn btn-sm btn-info" Visible="false" OnClick="btnUnarchivePlayer_Click" OnClientClick="ShowProgress();"/>
                     <asp:Button ID="btnNotArchive" runat="server" Text="<%$ Resources: DoNotArchivePlayer %>" CssClass="btn btn-sm btn-secondary" OnClick="btnNotArchivePlayer_Click" />
                 </div>
 
