@@ -36,34 +36,6 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DataCardWrapper">
-      <HintPath>..\..\..\Common\External\DataCard\DataCardWrapper.dll</HintPath>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="HA.Common">
-      <HintPath>..\..\..\Common\Internal\HA.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Authentication">
-      <HintPath>..\..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Enrollment">
-      <HintPath>..\..\..\Common\Internal\HA.Common.Enrollment.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.PrinterTemplate">
-      <HintPath>..\..\..\Common\Internal\HA.PrinterTemplate.dll</HintPath>
-    </Reference>
-    <Reference Include="InfragisticsWPF4.Controls.Grids.XamGrid.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.Controls.Grids.XamGrid.v11.2.dll</HintPath>
-    </Reference>
-    <Reference Include="InfragisticsWPF4.DataManager.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.DataManager.v11.2.dll</HintPath>
-    </Reference>
-    <Reference Include="InfragisticsWPF4.v11.2, Version=11.2.20112.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\Infragistics\11.2\WPF\Version 2316\InfragisticsWPF4.v11.2.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.DotNet.PlatformAbstractions.2.0.4\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
     </Reference>
@@ -90,17 +62,6 @@
     </Reference>
     <Reference Include="Microsoft.Extensions.Primitives, Version=2.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.Extensions.Primitives.2.0.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -381,28 +342,7 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Source\ExternalInterfaces\HA.HALo.External\Source\CardPrinter\HA.Common.XPSCardPrinter\HA.Common.CardPrinter.csproj">
-      <Project>{470c10f6-1772-421d-be11-7033af1f415d}</Project>
-      <Name>HA.Common.CardPrinter</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Common\Source\HA.Common\Ha.Util.ExclusionControl\Ha.Util.ExclusionControl.csproj">
-      <Project>{192dc2dc-d9a9-490f-88c1-76835d9f679f}</Project>
-      <Name>Ha.Util.ExclusionControl</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj">
-      <Project>{f8a8b72c-f9c9-4696-98bd-0523bc4a6dbb}</Project>
-      <Name>HA.HALo.Common.Business</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj">
-      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
-      <Name>HA.HALo.Common.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0f9ce842-4734-4096-9258-f049e5fabf80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
