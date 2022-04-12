@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.Doorman.Service</RootNamespace>
     <AssemblyName>ATI.Loyalty.Doorman.Service</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -19,7 +20,8 @@
     <SccProvider>SAK</SccProvider>
   </PropertyGroup>
   <PropertyGroup>
-    <StartupObject></StartupObject>
+    <StartupObject>
+    </StartupObject>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -146,10 +148,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj">
       <Project>{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}</Project>
       <Name>ATI.Loyalty.Doorman.Business</Name>

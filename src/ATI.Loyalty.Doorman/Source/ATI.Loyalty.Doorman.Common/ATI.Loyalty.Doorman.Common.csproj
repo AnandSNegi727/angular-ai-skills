@@ -174,12 +174,6 @@
     <Compile Include="ServiceContract\ILoungeService.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
-      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
-      <Name>HA.HALo.Common.Utility</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
