@@ -348,7 +348,7 @@ namespace HA.HALo.WebApp
             Session[PLAYER_ID] = null;
             Session[Universal_Player_Session] = null;
             Session["PlayerInfo"] = null;
-            Session["IdVerified"] = "";
+            Session["IdVerified"] = string.Empty;
 
             PlayerManager objPlayer = new PlayerManager();
             DateTime dt = DateTime.MinValue;

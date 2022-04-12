@@ -1304,6 +1304,10 @@ namespace HA.HALo.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+
+        /// <summary>
+        /// Validates and shows the player verification popup
+        /// </summary>
         protected void ShowPlayerVerificationPopUp()
         {
             try
@@ -1327,24 +1331,27 @@ namespace HA.HALo.WebApp.UserControls
             }
         }
 
-
+        /// <summary>
+        /// Binds the address for the respective player id
+        /// </summary>
+        /// <param name="playerId">player id</param>
         protected void BindAddress(long playerId)
         {
-            string decryptionKey = "", originalvalue = "";
-            dynamic add = "";
+            string decryptionKey = string.Empty, originalvalue = string.Empty;
+            dynamic add = string.Empty;
             try
             {
                 List<PlayerAddress> listPlayerAddress = UpdateContactInformationDAL.GetPlayerAddress(playerId);
                 if (listPlayerAddress.Count > 0)
                 {
                     add = listPlayerAddress.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
-                    string strAddress2 = string.IsNullOrEmpty(add.Address2) ? "" : (" " + add.Address2);
-                    string strAddress3 = string.IsNullOrEmpty(add.Address3) ? "" : (" " + add.Address3);
-                    string strCity = string.IsNullOrEmpty(add.City) ? "" : (" " + add.City);
-                    string strState = string.IsNullOrEmpty(add.StateCode) ? "" : (", " + add.StateCode);
-                    string strZip = string.IsNullOrEmpty(add.ZipCode) ? "" : (" " + add.ZipCode);
-                    string strcountry = string.IsNullOrEmpty(add.CountryCode) ? "" : (", " + add.CountryCode);
-                    string country = "", state = "";
+                    string strAddress2 = string.IsNullOrEmpty(add.Address2) ? string.Empty : (" " + add.Address2);
+                    string strAddress3 = string.IsNullOrEmpty(add.Address3) ? string.Empty : (" " + add.Address3);
+                    string strCity = string.IsNullOrEmpty(add.City) ? string.Empty : (" " + add.City);
+                    string strState = string.IsNullOrEmpty(add.StateCode) ? string.Empty : (", " + add.StateCode);
+                    string strZip = string.IsNullOrEmpty(add.ZipCode) ? string.Empty : (" " + add.ZipCode);
+                    string strcountry = string.IsNullOrEmpty(add.CountryCode) ? string.Empty : (", " + add.CountryCode);
+                    string country = string.Empty, state = string.Empty;
                     DataSet dsCountry = EnrollmentDAL.GetCountryName(add.CountryCode);
                     DataTable dtCountryName = dsCountry.Tables["Table"];
                     var countryName = from p in dtCountryName.AsEnumerable()
@@ -1371,7 +1378,7 @@ namespace HA.HALo.WebApp.UserControls
                 }
                 var identifications = EnrollmentDAL.GetIdentification(playerId, null);
                 long identificationTypeId = 0;
-                if (identifications.Count > 0)
+                if (identifications != null && identifications.Any())
                 {
                     var idTypeListdataSet = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session["DefaultProp"]));
                     foreach (var identi in identifications)
@@ -1385,7 +1392,7 @@ namespace HA.HALo.WebApp.UserControls
                         }
                     }
                     DataTable dtIdentification = idTypeListdataSet.Tables["Table"];
-                    if (originalvalue == "" || originalvalue == null)
+                    if (string.IsNullOrEmpty(originalvalue))
                     {
                         identificationTypeId = identifications.Select(x => x.IdentificationTypeId).FirstOrDefault();  //Rows[0].Field<long>("IdentificationTypeID");
                         var idNumber = identifications.Select(x => x.IDNumber).FirstOrDefault(); //dtIdentification.Rows[0].Field<string>("IDNumber");
@@ -1399,7 +1406,7 @@ namespace HA.HALo.WebApp.UserControls
                                      idType = p.Field<string>("IdentificationType")
                                  };
                     string idTypes = result.Select(x => x.idType).FirstOrDefault();
-                    txtID.Text = idTypes + ":" + " " + originalvalue;
+                    txtID.Text = string.Format("{0}: {1}", idTypes, originalvalue);
                 }
                 else
                 {
@@ -1424,13 +1431,15 @@ namespace HA.HALo.WebApp.UserControls
             Response.Redirect("EnrollNewPlayer.aspx?Mode=Edit");
         }
 
+        /// <summary>
+        /// Updates the recovered id flag to determine if the player is a recovered one or not
+        /// </summary>
         private void UpdatePlayerRecoverIDVerifiedFlag()
         {
             try
             {
                 var userID = Session["LoginUserId"].ToString();
-
-                if (string.IsNullOrEmpty(userID))
+                if (string.IsNullOrWhiteSpace(userID))
                 {
                     return;
                 }

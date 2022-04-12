@@ -1683,7 +1683,6 @@
 
 <asp:HiddenField ID="msg1" runat="server" />
 <asp:HiddenField ID="title1" runat="server" />
-<%--<asp:Button ID="btnUpdateRecoverActiveFlag" runat="server" OnClick="btnUpdateRecoverActiveFlag_Click" style="display:none" />--%>
 
 <div id="mask">
 </div>

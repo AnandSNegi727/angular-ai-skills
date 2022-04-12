@@ -643,7 +643,7 @@ namespace HA.HALo.WebApp.Business
                         database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, true);
                         database.AddInParameter(dbCommand, "@UserID", DbType.Int32, Convert.ToInt32(userID));
                         result = database.ExecuteNonQuery(dbCommand);
-                        success = result == -1 ? true : false;
+                        success = result == -1;
                         transScope.Complete();
                         transScope.Dispose();
                     }
