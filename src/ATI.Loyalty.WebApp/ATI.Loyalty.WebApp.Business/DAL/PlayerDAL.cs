@@ -603,24 +603,30 @@ namespace HA.HALo.WebApp.Business
         /// </summary>
         /// <param name="Playerid">The id of player</param>
         /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
-        public int GetPlayerRecoveryIDVerifiedFlag(long Playerid)
+        public bool GetPlayerRecoveryIDVerifiedFlag(long Playerid)
         {
-            int universalId = 1;
+            bool idVerified = true;
             Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
-
-            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
 
             try
             {
-                universalId = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        idVerified = DataParser.GetSafeBool(reader, "RecoverIDVerifiedFlagValue", true);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.Message);
             }
 
-            return universalId;
+            return idVerified;
         }
 
         /// <summary>

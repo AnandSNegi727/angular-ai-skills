@@ -171,7 +171,7 @@ namespace HA.HALo.WebApp.Business
         /// </summary>
         /// <param name="Playerid">The id of player</param>
         /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
-        public int GetPlayerRecoveryIDVerifiedFlag(long playerID)
+        public bool GetPlayerRecoveryIDVerifiedFlag(long playerID)
         {
             return _playerDal.GetPlayerRecoveryIDVerifiedFlag(playerID);
         }

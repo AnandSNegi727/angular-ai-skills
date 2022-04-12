@@ -1312,7 +1312,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             try
             {
-                if (objPlayerManager.GetPlayerRecoveryIDVerifiedFlag(playerID) == 1)
+                if (objPlayerManager.GetPlayerRecoveryIDVerifiedFlag(playerID))
                 {
                     return;
                 }
@@ -1378,7 +1378,7 @@ namespace HA.HALo.WebApp.UserControls
                 }
                 var identifications = EnrollmentDAL.GetIdentification(playerId, null);
                 long identificationTypeId = 0;
-                if (identifications != null && identifications.Any())
+                if (!identifications.IsNullOrEmpty())
                 {
                     var idTypeListdataSet = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session["DefaultProp"]));
                     foreach (var identi in identifications)

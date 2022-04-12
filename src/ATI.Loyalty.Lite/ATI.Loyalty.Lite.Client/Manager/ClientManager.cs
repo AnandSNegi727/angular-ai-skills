@@ -3216,7 +3216,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                return HAloService.UpdateIdVerificationStatus(idVerified, playerId);
+                return HAloService.UpdateIdVerificationStatus(idVerified, playerId, LoggedInUserId);
             }
             catch (Exception ex)
             {

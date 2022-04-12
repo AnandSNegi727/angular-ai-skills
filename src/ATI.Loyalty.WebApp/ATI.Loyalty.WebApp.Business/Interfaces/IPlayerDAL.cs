@@ -265,7 +265,7 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <param name="Playerid">The id of player</param>
         /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
-        int GetPlayerRecoveryIDVerifiedFlag(long playerID);
+        bool GetPlayerRecoveryIDVerifiedFlag(long playerID);
 
         /// <summary>
         /// Updates the Player ID Recovery Verified Flag.
