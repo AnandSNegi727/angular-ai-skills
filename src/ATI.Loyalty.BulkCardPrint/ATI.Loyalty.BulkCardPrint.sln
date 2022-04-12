@@ -49,6 +49,7 @@ Global
 		{AB1F9599-5D9C-46B8-BBF7-7B281CDEF2B9} = {9AB174C7-892A-4C4F-8919-67E31B99D548}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPath = ion.2.1.505.0\lib\NET35;ry.Common.5.0.505.0\lib\NET35;ry.Logging.5.0.505.0\lib\NET35;ry.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {C338D3BA-ACF1-4329-856F-372FDB47E9AA}
 	EndGlobalSection
 EndGlobal
