@@ -1,4 +1,4 @@
-﻿namespace BalanceLookupWidgetForms
+namespace BalanceLookupWidgetForms
 {
     partial class BalanceLookupWidget
     {

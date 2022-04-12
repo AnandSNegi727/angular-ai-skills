@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Threading;
 using System.Windows;
 using BalanceLookupWidget.Logging;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace BalanceLookupWidget
 {

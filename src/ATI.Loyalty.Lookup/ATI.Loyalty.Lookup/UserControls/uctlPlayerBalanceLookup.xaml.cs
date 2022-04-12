@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -10,16 +10,16 @@ using Ati.Buckets.Models.BO.BucketView;
 using BalanceLookupWidget.DAL;
 using BalanceLookupWidget.Entity;
 using BalanceLookupWidget.svcOpen;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BucketApiEnums;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared.WPFCommonSupport.ViewModels;
-using commonBusinessObject = HA.HALo.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
+using commonBusinessObject = ATI.Loyalty.Common.Shared.BusinessObjects;
 namespace BalanceLookupWidget.UserConrols
 {
     /// <summary>
