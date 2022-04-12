@@ -9,6 +9,7 @@ using BalanceLookupWidgetForms.DAL;
 using BalanceLookupWidgetForms.Entity;
 using BalanceLookupWidgetForms.svcOpen;
 using System.Threading;
+using ATI.Loyalty.Lookup.Forms.Properties;
 
 namespace BalanceLookupWidgetForms
 {
@@ -20,7 +21,7 @@ namespace BalanceLookupWidgetForms
             InitializeComponent();
 
             string[] corp = new string[5];
-            var settings = new Properties.Settings();
+            var settings = new Settings();
 
             for (int i = 0; i < 5; i++)
             {
@@ -150,7 +151,7 @@ namespace BalanceLookupWidgetForms
 
         private void LookupPlayer()
         {
-            var settings = new Properties.Settings();
+            var settings = new Settings();
 
             string uPlayerID = "";
             string localPlayerID = "";
@@ -283,7 +284,7 @@ namespace BalanceLookupWidgetForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Properties.Settings.Default.MsgGatewayError + ex.Message);
+                MessageBox.Show(Settings.Default.MsgGatewayError + ex.Message);
             }
         }
 

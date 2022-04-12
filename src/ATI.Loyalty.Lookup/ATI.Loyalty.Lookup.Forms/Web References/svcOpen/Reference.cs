@@ -20,8 +20,9 @@ namespace BalanceLookupWidgetForms.svcOpen {
     using System.Web.Services.Protocols;
     using System.Xml.Serialization;
     using System.ComponentModel;
-    
-    
+    using ATI.Loyalty.Lookup.Forms.Properties;
+
+
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -89,7 +90,7 @@ namespace BalanceLookupWidgetForms.svcOpen {
         
         /// <remarks/>
         public OpenGatewayMessage() {
-            this.Url = global::BalanceLookupWidgetForms.Properties.Settings.Default.BalanceLookupWidgetForms_svcOpen_OpenGatewayMessage;
+            this.Url = Settings.Default.BalanceLookupWidgetForms_svcOpen_OpenGatewayMessage;
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;
