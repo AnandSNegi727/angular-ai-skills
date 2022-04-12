@@ -1,4 +1,4 @@
-﻿using GiftPointsRedemptionClient.Properties;
+using GiftPointsRedemptionClient.Properties;
 
 namespace GiftPointsRedemptionClient.Entities
 {

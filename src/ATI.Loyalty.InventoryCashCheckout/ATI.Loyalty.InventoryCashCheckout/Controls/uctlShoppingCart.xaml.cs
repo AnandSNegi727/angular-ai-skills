@@ -1,4 +1,4 @@
-﻿using GiftPointsRedemptionClient.Common;
+using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
 using System;
 using System.Linq;

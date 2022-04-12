@@ -1,4 +1,4 @@
-﻿namespace GiftPointsRedemptionClient
+namespace GiftPointsRedemptionClient
 {
     partial class Installer
     {
