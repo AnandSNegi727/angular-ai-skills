@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using Entity;
+using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
@@ -381,6 +382,12 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "DefaultPropertyId", DbType.String, exclusionPlan.CreatedPropertyID.Value);
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, isEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+            db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now)); // TimeZoneHelper.Instance.GetPropertyTimeZoneDate(TimeZoneHelper.Instance.GetTimeZoneByPropertyId(exclusionPlan.CreatedPropertyID.Value), DateTime.Now));
+            if (exclusionPlan.ExclusionPlanNameId != null)
+            {
+                db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
+            }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 0);
             try
             {
@@ -391,7 +398,7 @@ namespace BUSINESS.DAL
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            return string.IsNullOrEmpty(output) ? 0 : Convert.ToInt64(output);
+            return string.IsNullOrEmpty(output) ? -1 : Convert.ToInt64(output);
         }
 
 
@@ -433,7 +440,7 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "PasswordUsed", DbType.Boolean, isPasswordUsed);
                     db.AddInParameter(dbCommand, "Comment", DbType.String, exclusionPlan.Comment);
                     db.AddInParameter(dbCommand, "CreatedBy", DbType.String, exclusionPlan.CreatedBy);
-                    db.AddInParameter(dbCommand, "CreatedDateTime", DbType.DateTime, DateTime.Now);
+                    db.AddInParameter(dbCommand, "CreatedDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
                     db.AddInParameter(dbCommand, "Operation", DbType.String, operation);
                     db.AddInParameter(dbCommand, "ApprovedBy", DbType.String, exclusionPlan.Authorizer);
                     db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
@@ -488,9 +495,10 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "PasswordUsed", DbType.Boolean, isPasswordUsed);
                     db.AddInParameter(dbCommand, "Comment", DbType.String, exclusionPlan.Comment);
                     db.AddInParameter(dbCommand, "CreatedBy", DbType.String, exclusionPlan.CreatedBy);
-                    db.AddInParameter(dbCommand, "CreatedDateTime", DbType.DateTime, DateTime.Now);
+                    db.AddInParameter(dbCommand, "CreatedDTO", DbType.DateTimeOffset, TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
                     db.AddInParameter(dbCommand, "Operation", DbType.String, operation);
                     db.AddInParameter(dbCommand, "ApprovedBy", DbType.String, exclusionPlan.Authorizer);
+                    db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
                     DataSet ds = db.ExecuteDataSet(dbCommand);
                     dtOutput = ds != null && ds.Tables.Count > 0 ? ds.Tables[0] : dtOutput;
 
@@ -543,9 +551,10 @@ namespace BUSINESS.DAL
                                 IsConfigurableExclusion= DBUtil.Parse<bool>(row["IsConfigurableExclusion"], false),
                                 IsLocalExclusion = DBUtil.Parse<bool>(row["IsLocalExclusion"], false),
                                 ExclusionPlanDescription = DBUtil.Parse<string>(row["StatusCodeDesc"], string.Empty),
-                                ExclusionPlanNameId = DBUtil.Parse<int>(row["ExclusionPlanIds"], 0),
+                                ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
-                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty)
+                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
                             });
                         }
                     }

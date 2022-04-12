@@ -2462,7 +2462,7 @@ namespace HALo.SideCar.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "halaunch:PRN[" + clientManager.GetHALoConnectionString() + "] [" + ScandataKey + "] [S]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetHALoConnectionString() + "] [" + ScandataKey + "] [S]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {

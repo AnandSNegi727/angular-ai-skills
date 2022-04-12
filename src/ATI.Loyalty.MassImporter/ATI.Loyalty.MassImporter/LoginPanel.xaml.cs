@@ -8,7 +8,7 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility
 {

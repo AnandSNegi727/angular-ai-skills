@@ -137,7 +137,8 @@ namespace HALo.SideCar.Client.UserControls
                     STATUS = u.STATUS,
                     AmountDisplay = clientmanger.GetFormatedBalance(u.Amount, u.BucketView),
                     RemainingDisplay = clientmanger.GetFormatedBalance(u.Remaining, u.BucketView),
-                    BucketAwardTransactions = u.BucketAwardTransactions
+                    BucketAwardTransactions = u.BucketAwardTransactions,
+                    PrivateAward = u.PrivateAward
                 });
                 playerAwardsXamlGrid.Visibility = Visibility.Visible;
                 NoPlayerBucketAwards.Content = "";               
@@ -363,7 +364,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (ClientManager.objPlayerSearch.IsPlayerMerged || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                     return;
                 }
@@ -383,7 +384,7 @@ namespace HALo.SideCar.Client.UserControls
             if (_Archived)
             {
                 App.getMessage(DAP_PLAYER_DENY);
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 return;
             }

@@ -655,7 +655,7 @@ namespace HA.HALo.WebApp
                     {
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
                         string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
+                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
@@ -724,7 +724,7 @@ namespace HA.HALo.WebApp
 
                         EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, enrollPropertyId);
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, enrollPropertyId);
-                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
+                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
@@ -4601,23 +4601,36 @@ namespace HA.HALo.WebApp
         }
 
 
-        public void CheckDuplicateCriteria(string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
+        public void CheckDuplicateCriteria(bool isIdentification = false, string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
         {
             if (OtherCriterias.EnableDuplicateCheck
                 && !Request.QueryString.AllKeys.Contains(MODE)
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollOnly"
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollPrint")
             {
-                LoggingManager.WriteInfo("Duplicate criteria check is enabled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate criteria check is enabled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                 bool isDupeCheckDone = Session["IsDupeCheckDone"] != null && Session["IsDupeCheckDone"].ToString() == "True";
                 var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
                 var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderByDescending(i => i.Prefered.Checked).ToList();
                 PlayerInfo playerIden = playerIdentity.GetPlayerIdentiy();
                 PlayerAddress playerAdd = address.Count > 0 ? address.FirstOrDefault().GetAddress() : new PlayerAddress();
                 string add = playerAdd.Address1;
                 string firstName = playerIden.FIRSTNAME;
                 string lastName = playerIden.LASTNAME;
+
+                string identificationTypeId = string.Empty;
+                string idNumber = string.Empty;
+                bool isPrimaryChecked = false;
+                if (isIdentification)
+                {
+                    //Product Backlog Item 574088: Enrollment Duplicate Criteria - Add Identification
+                    var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().FirstOrDefault();
+                    PlayerIdentification identification = identifications.GetIdentification();
+                    identificationTypeId = identification.IdentificationTypeId.ToString();
+                    idNumber = identification.IDNumber;
+                    isPrimaryChecked = identification.Primary;
+                }
+
                 DateTime? birthDate = null;
                 if (playerIden.DATEOFBIRTH != DateTime.MinValue)
                 {
@@ -4630,7 +4643,7 @@ namespace HA.HALo.WebApp
                 if (Convert.ToString(playerAdd.StateCodeID) != NEGONE)
                     state = string.IsNullOrEmpty(preferredStateCodeId) ? Convert.ToString(playerAdd.StateCodeID) : preferredStateCodeId;
 
-                if(sender == "Preferred")
+                if (sender == "Preferred")
                 {
                     if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
            || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
@@ -4640,14 +4653,14 @@ namespace HA.HALo.WebApp
            || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
            || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state)))
                     {
-                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                         return;
                     }
                 }
                 if (!isDupeCheckDone || rescanButtonClicked.Value == "True")
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, idNumber);
                 }
 
                 if (isDupeCheckDone && (DuplicateCriterias.IsFirstName && Session["FirstNameInput"] != null && firstName != null && Session["FirstNameInput"].ToString().Trim() != firstName.Trim() ||
@@ -4658,14 +4671,23 @@ namespace HA.HALo.WebApp
                         DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty)
                          ))
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, idNumber);
+                }
+                if (isDupeCheckDone && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck",StringComparison.InvariantCultureIgnoreCase) && DuplicateCriterias.IsIdentification)
+                {
+                    string hexvalue = string.Empty;
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                    hexvalue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
+
+                    LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexvalue));
                 }
             }
         }
 
 
-        public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add)
+       public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string typeId, string identificationId)
         {
 
             EnrollmentManager objEnrollmentManager = new EnrollmentManager();
@@ -4676,14 +4698,14 @@ namespace HA.HALo.WebApp
             Session["GenderInput"] = gender;
             Session["CityInput"] = city;
             Session["StateInput"] = state;
-            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add);
+            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add, typeId, identificationId);
 
             //Add Account Status Column to Duplicate Account Dataset.
             dsDuplicateAccount = AddAccountStatusColumn(dsDuplicateAccount);
 
             if (dsDuplicateAccount != null && dsDuplicateAccount.Tables.Count > 0 && dsDuplicateAccount.Tables[0].Rows.Count > 0)
             {
-                LoggingManager.WriteInfo("Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
                 ResetPopupPanel();
                 pnlDuplicate.Visible = true;
                 Session["DuplicateAccountData"] = null;
@@ -4694,7 +4716,7 @@ namespace HA.HALo.WebApp
             }
             else
             {
-                LoggingManager.WriteInfo("No Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("No Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
             }
         }
 
@@ -4702,9 +4724,10 @@ namespace HA.HALo.WebApp
 
         protected void hdnLinkButton_Click(object sender, EventArgs e)
         {
-            LoggingManager.WriteInfo("Entered to check the duplicate criteria.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
-            LoggingManager.WriteInfo("Duplicate criteria check finished.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
         }
     }
 }
+

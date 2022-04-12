@@ -48,6 +48,8 @@ namespace HALo.SideCar.Entity
 
         [DataMember]
         public short BucketViewID { get; set; }
+        [DataMember]
+        public string PrivateAward { get; set; }
     }
 
     [DataContract]

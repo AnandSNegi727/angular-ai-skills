@@ -84,7 +84,7 @@ namespace HALo.SideCar.Client.UserControls
             if (ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId))
             {
                 App.getMessage("DAPPlDeny");
-                ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                 UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 return;
             }

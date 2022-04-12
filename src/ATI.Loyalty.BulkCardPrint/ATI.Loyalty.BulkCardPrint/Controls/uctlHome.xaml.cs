@@ -1,4 +1,4 @@
-﻿using BatchEnrollCardPrint.Common;
+using BatchEnrollCardPrint.Common;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;

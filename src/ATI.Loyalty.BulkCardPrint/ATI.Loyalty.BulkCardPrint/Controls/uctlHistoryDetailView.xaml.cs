@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using BatchEnrollCardPrint.Common;
@@ -8,8 +8,8 @@ using Infragistics.Controls.Grids;
 using System.Collections.Generic;
 using BatchEnrollCardPrint.Enum;
 using System.Threading;
-using HA.PrinterTemplate;
-using HA.Common.CardPrinter;
+using ATI.Loyalty.PrinterTemplate;
+using ATI.Loyalty.Common.CardPrinter;
 using System.Data;
 using System.Drawing.Printing;
 using System.IO;

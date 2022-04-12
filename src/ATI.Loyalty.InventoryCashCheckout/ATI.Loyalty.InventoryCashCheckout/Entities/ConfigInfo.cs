@@ -1,4 +1,4 @@
-﻿namespace GiftPointsRedemptionClient.Entities
+namespace GiftPointsRedemptionClient.Entities
 {
     /// <summary>
     /// Application Configuration

@@ -148,10 +148,10 @@ namespace QuickMerge.Controls
                 }
 
                 LstDomainName.ItemsSource = domains;
-                if (Properties.Settings.Default.RememberMe)
+                if (ATI.Loyalty.UniMerge.Properties.Settings.Default.RememberMe)
                 {
-                    UsernameTextBox.Text = Properties.Settings.Default.UserID;
-                    TxtDomainName.Text = Properties.Settings.Default.Domain;
+                    UsernameTextBox.Text = ATI.Loyalty.UniMerge.Properties.Settings.Default.UserID;
+                    TxtDomainName.Text = ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain;
                     RememberMeCheckBox.IsChecked = true;
                     UserPasswordBox.Focus();
                 }
@@ -207,12 +207,12 @@ namespace QuickMerge.Controls
                     if (loginSuccess)
                     {
                         //Save Settings
-                        Properties.Settings.Default.Domain = TxtDomainName.Text;
-                        Properties.Settings.Default.UserID = UsernameTextBox.Text;
+                        ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain = TxtDomainName.Text;
+                        ATI.Loyalty.UniMerge.Properties.Settings.Default.UserID = UsernameTextBox.Text;
                         if (RememberMeCheckBox.IsChecked != null)
-                            Properties.Settings.Default.RememberMe = RememberMeCheckBox.IsChecked.Value;
+                            ATI.Loyalty.UniMerge.Properties.Settings.Default.RememberMe = RememberMeCheckBox.IsChecked.Value;
 
-                        Properties.Settings.Default.Save();
+                        ATI.Loyalty.UniMerge.Properties.Settings.Default.Save();
 
                         //get user default property id from ad group list
                         try
@@ -265,7 +265,7 @@ namespace QuickMerge.Controls
         {
             try
             {
-                Properties.Settings.Default.Domain = ((Domain)LstDomainName.SelectedValue).Name;
+                ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain = ((Domain)LstDomainName.SelectedValue).Name;
 
                 foreach (Domain domain in LstDomainName.Items)
                 {
@@ -284,7 +284,7 @@ namespace QuickMerge.Controls
                 LstDomainName.EndInit();
 
 
-                TxtDomainName.Text = Properties.Settings.Default.Domain;
+                TxtDomainName.Text = ATI.Loyalty.UniMerge.Properties.Settings.Default.Domain;
                 pup.IsOpen = false;
             }
             catch (Exception ex)

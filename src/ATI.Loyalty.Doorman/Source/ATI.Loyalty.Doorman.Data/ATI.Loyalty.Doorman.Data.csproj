@@ -92,14 +92,6 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
-      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
-      <Name>HA.HALo.Common.Utility</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj">
-      <Project>{0F9CE842-4734-4096-9258-F049E5FABF80}</Project>
-      <Name>HA.HALo.Common.Shared</Name>
-    </ProjectReference>
     <ProjectReference Include="..\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
       <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
       <Name>HA.Gateways.IPlayerInfoGateway</Name>

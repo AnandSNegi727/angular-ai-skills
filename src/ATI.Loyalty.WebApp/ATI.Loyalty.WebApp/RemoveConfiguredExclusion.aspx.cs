@@ -46,7 +46,8 @@ namespace HA.HALo.WebApp
         private const string SELECT_KEY = "Select";
         private const string REMOVE_CONFIGURABLE_EXCLUSION_KEY = "RemoveConfigurableExclusion";
         private const string SAMPLE_EXCEL = "Sample";
-        private const string SAMPLE_EXCEL_HEADER = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_REASON = "Reason";
         private const string ERROR_DETAILS = "ErrorDetails";
         private const string ERROR_MESSAGE_KEY = "ErrorMessage";
         private const string EXPORT_ERROR_MESSAGE = "ExportErrorMessage";
@@ -70,7 +71,8 @@ namespace HA.HALo.WebApp
             bool isValid = this.ValidatePageOnInitialization(nameof(_groupPermission.MASSREMOVECONFIGUREDEXCLUSIONPLAYER), Localize(REMOVE_CONFIGURABLE_EXCLUSION_KEY), ref _sessionInfo, ref _groupPermission, ucMessage);
             if (isValid && !IsPostBack)
             {
-                LoadExclusionPlans();
+                LoadExclusionPlans(); 
+                this.BindExclusionPlanNames();
                 ViewState[FILE_PATH] = null;
             }
             ResetFormMessages();
@@ -80,6 +82,8 @@ namespace HA.HALo.WebApp
         {
             try
             {
+                this.BindExclusionPlanNames();
+                txtProperties.Text = string.Empty;
                 long exclusionPlanId = 0;
                 long.TryParse(ddlExclusionPlans.SelectedValue, out exclusionPlanId);
                 if (exclusionPlanId > 0)
@@ -261,7 +265,8 @@ namespace HA.HALo.WebApp
         protected void downloadSample_Click(object sender, EventArgs e)
         {
             DataTable dtPatronAccounts = new DataTable(SAMPLE_EXCEL);
-            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_REASON);
             DataSet dsPatronAccounts = new DataSet(SAMPLE_EXCEL);
             dsPatronAccounts.Tables.Add(dtPatronAccounts);
             string fileName = SAMPLE_EXCEL + XLS_FORMAT.ToLower();
@@ -293,6 +298,51 @@ namespace HA.HALo.WebApp
             ddlExclusionPlans.DataTextField = nameof(ExclusionPlan.ExclusionPlanName);
             ddlExclusionPlans.DataValueField = nameof(ExclusionPlan.ExclusionPlanId);
             ddlExclusionPlans.DataBind();
+        }
+
+        /// <summary>
+        /// Binds the exclusion plan names.
+        /// </summary>
+        private void BindExclusionPlanNames()
+        {
+            var manager = new ExclusionManagementManager();
+            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            var planNames = _exclusionManager.GetExclusionPlanNames();
+            bool isExclusionPlanNameEnable = !planNames.IsNullOrEmpty();
+            lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
+            if (isExclusionPlanNameEnable)
+            {
+                lstExclusionPlanNames.DataSource = planNames;
+                lstExclusionPlanNames.DataTextField = "Name";
+                lstExclusionPlanNames.DataValueField = "Id";
+                lstExclusionPlanNames.DataBind();
+            }
+        }
+
+        /// <summary>
+        /// Gets the selected exclusion plan name ids.
+        /// </summary>
+        /// <returns></returns>
+        private string GetSelectedExclusionPlanNameIds()
+        {
+            List<string> planNameIdList = new List<string>();
+            string planNameIds = null;
+            foreach (ListItem item in lstExclusionPlanNames.Items)
+            {
+                if (item.Selected)
+                {
+                    planNameIdList.Add(item.Value);
+                }
+            }
+            if (!planNameIdList.IsNullOrEmpty())
+            {
+                planNameIds = string.Join(",", planNameIdList);
+            }
+            else
+            {
+                planNameIds = "0";
+            }
+            return planNameIds;
         }
 
         /// <summary>
@@ -346,7 +396,8 @@ namespace HA.HALo.WebApp
                             where !string.IsNullOrEmpty(patronId.UniversalPlayerId)
                             select new
                             {
-                                UniversalPlayerID = patronId.UniversalPlayerId.Trim()
+                                UniversalPlayerID = patronId.UniversalPlayerId.Trim(),
+                                Reason = patronId.Reason.Trim()
                             }).ToList();
                 DataTable dtUniversalIds = ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
@@ -502,6 +553,7 @@ namespace HA.HALo.WebApp
                 plan.CreatedPropertyID = propertyId;
                 plan.Comment = comment;
                 plan.CreatedBy = _sessionInfo.LoginName;
+                plan.ExclusionPlanNameIds = this.GetSelectedExclusionPlanNameIds();
             }
             catch (Exception ex)
             {

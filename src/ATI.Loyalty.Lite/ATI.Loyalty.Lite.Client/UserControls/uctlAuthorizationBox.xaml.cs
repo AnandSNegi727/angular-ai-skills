@@ -7,7 +7,7 @@ using HALo.SideCar.Client.Manager;
 using System.ComponentModel;
 using HALo.SideCar.Entity;
 using System.Collections.Generic;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HALo.SideCar.Client.UserControls

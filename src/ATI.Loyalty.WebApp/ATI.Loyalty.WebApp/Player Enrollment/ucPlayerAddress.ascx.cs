@@ -745,7 +745,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 {
                     return;
                 }               
-                enroll.CheckDuplicateCriteria(txtCity.Text,ddlState.SelectedValue,"Preferred");
+                enroll.CheckDuplicateCriteria(false,txtCity.Text,ddlState.SelectedValue,"Preferred");
             }
         }
     }

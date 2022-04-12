@@ -10,7 +10,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="21" Width="21" Source="/HALo.SideCar.Client;component/Images/iconX.png" />
+                        <Image Height="21" Width="21" Source="/ATI.Loyalty.Lite.Client;component/Images/iconX.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -23,7 +23,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="21" Width="21" Source="/HALo.SideCar.Client;component/Images/btnclose.png" />
+                        <Image Height="21" Width="21" Source="/ATI.Loyalty.Lite.Client;component/Images/btnclose.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -36,7 +36,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonOK.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonOK.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -48,7 +48,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonCancel.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonCancel.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -61,7 +61,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonRedeem.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonRedeem.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -74,7 +74,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonStop.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonStop.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -87,7 +87,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonClose.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonClose.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -100,7 +100,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonSubmit.png" />
+                        <Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonSubmit.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -113,7 +113,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="17" Width="17" Source="/HALo.SideCar.Client;component/Images/iconLogout.png" />
+                        <Image Height="17" Width="17" Source="/ATI.Loyalty.Lite.Client;component/Images/iconLogout.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -126,7 +126,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/linkAccount.png" />
+                        <Image Height="30" Width="75" Source="/ATI.Loyalty.Lite.Client;component/Images/linkAccount.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -139,7 +139,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/confirm.png" />
+                        <Image Height="30" Width="75" Source="/ATI.Loyalty.Lite.Client;component/Images/confirm.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -152,7 +152,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Image Height="30" Width="75" Source="/HALo.SideCar.Client;component/Images/override.png" />
+                        <Image Height="30" Width="75" Source="/ATI.Loyalty.Lite.Client;component/Images/override.png" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -165,7 +165,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                        <Button Height="30" Width="95" Background="DarkGray" Foreground="Black">Archive Player</Button> <!--<Image Height="30" Width="85" Source="/HALo.SideCar.Client;component/Images/buttonSubmit.png" />-->
+                        <Button Height="30" Width="95" Background="DarkGray" Foreground="Black">Archive Player</Button> <!--<Image Height="30" Width="85" Source="/ATI.Loyalty.Lite.Client;component/Images/buttonSubmit.png" />-->
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

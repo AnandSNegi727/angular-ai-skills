@@ -26,9 +26,9 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         private const string CLOSE = "Close";
         /// <summary>
-        /// The halaunch
+        /// The ATI.Loyalty.Assist
         /// </summary>
-        private const string HALAUNCH = "halaunch:PRN[";        
+        private const string LoyaltyAssist = "ATI.Loyalty.Assist:PRN[";        
         /// <summary>
         /// The loyalty assist no installed
         /// </summary>
@@ -158,9 +158,9 @@ namespace HALo.SideCar.Client.UserControls
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
             if (ReIssue == string.Empty)
-                proc.StartInfo.Arguments = HALAUNCH + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "]";
             else
-                proc.StartInfo.Arguments = HALAUNCH + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.PropertyID.ToString() + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.PropertyID.ToString() + "]";
             proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
             if (!File.Exists(proc.StartInfo.FileName))
             {

@@ -33,7 +33,7 @@ namespace BUSINESS.Interfaces
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="status">The status.</param>
         /// <returns>List of bucket wards</returns>
-        List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null);
+        List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null);
         /// <summary>
         /// Gets the bucket award transaction.
         /// </summary>

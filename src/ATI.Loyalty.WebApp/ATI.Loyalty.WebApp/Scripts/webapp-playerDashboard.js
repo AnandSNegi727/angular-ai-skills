@@ -16,8 +16,8 @@ var OverRideType = {
     "AddExclusion": 50056,
     "DeleteExclusion": 60056,
     "InactiveAccountAuthorization": 60002,
-    "RemoveConfigExclusion": 60061,
-    "AddConfigExclusion": 60062,
+    "RemoveConfigExclusion": 60059,
+    "AddConfigExclusion": 60060,
     "AdjustPromoDollars": 80000,
     "AdjustBucketBalance": 61000,
     "BucketActivation": 80003
@@ -595,27 +595,27 @@ function RedirectToAddEditEnrollment() {
 }
 
 function printCompSlip(printTemplate) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [C]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [C]");
 }
 
 function printcard(printQty) {
     if ((document.getElementById('hidCanPrint').value).toUpperCase() == "TRUE") {
-        halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidTierExpiration').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "$" + document.getElementById('hidTierExpiration').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
     }
     else {
-        halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
+        ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [] [" + printQty + "] [" + document.getElementById('hidUserName').value + "]");
     }
 }
 
 function reissuecard(printQty) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "]");
 }
 
 function reissuecard(printQty, PropertyID) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + PropertyID + "]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + document.getElementById('hidplayer').value + "] [R] [" + printQty + "] [" + PropertyID + "]");
 }
 function printticket(printTemplate) {
-    halaunchinie("halaunch:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [T]");
+    ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('hidkey').value + "] [" + printTemplate + "] [T]");
 }
 
 function ShowLoader() {

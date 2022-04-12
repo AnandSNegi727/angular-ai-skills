@@ -14,7 +14,7 @@
         <vm:AddExclusionPopupVM></vm:AddExclusionPopupVM>
     </UserControl.DataContext>
     <Grid>
-        <Border Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+        <Border Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,72,0,40">
             <StackPanel>
                 <Grid Background="{DynamicResource TitleBackGroundColor}">
                     <TextBlock Name="DialogTitleLabel" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White" Margin="5,0,0,0" FontWeight="Bold" Text="{Binding DialogTitleLabel}"></TextBlock>
@@ -34,16 +34,17 @@
                             <RowDefinition/>
                             <RowDefinition/>
                             <RowDefinition/>
+                            <RowDefinition/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,10,0,0" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Label Content="Exclusion Plan Type" Width="119"></Label>
-                            <ComboBox x:Name="cmbExclusionList" Grid.Column="1" Width="150" Margin="2,0,10,0"  ItemsSource="{Binding ExclusionPlans}" SelectedValue="{Binding SelectedExclusionPlan}" SelectedValuePath="ExclusionPlanId" DisplayMemberPath="ExclusionPlanName" IsEnabled="{Binding IsExclusionPlanEnabled}"></ComboBox>
+                            <ComboBox x:Name="cmbExclusionList" Grid.Column="1" Width="250" Margin="2,0,10,0"  ItemsSource="{Binding ExclusionPlans}" SelectedValue="{Binding SelectedExclusionPlan}" SelectedValuePath="ExclusionPlanId" DisplayMemberPath="ExclusionPlanName" IsEnabled="{Binding IsExclusionPlanEnabled}"></ComboBox>
                         </StackPanel>
                         <StackPanel Margin="0,10,0,0" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Label Content="Exclusion Plan Name"></Label>
-                            <ComboBox Name="planNamesCmbBox" Grid.Column="1" Width="150" Margin="2,0,10,0" DataContext="{Binding ExclusionPlanNameViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" Text="{Binding DropDownText, Mode=TwoWay}" ToolTip="{Binding ToolTipText}" Visibility="{Binding DropDownVisibility}" IsEnabled="{Binding IsDropDownEnable, Mode=OneWay}">
+                            <ComboBox Name="planNamesCmbBox" Grid.Column="1" Width="250" Margin="2,0,10,0" DataContext="{Binding ExclusionPlanNameViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" Text="{Binding DropDownText, Mode=TwoWay}" ToolTip="{Binding ToolTipText}" Visibility="{Binding DropDownVisibility}" IsEnabled="{Binding IsDropDownEnable, Mode=OneWay}">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="SelectionChanged">
                                         <i:InvokeCommandAction Command="{Binding SelectItemCommand}" CommandParameter="{Binding Path=SelectedValue, ElementName=planNamesCmbBox}"/>
@@ -57,26 +58,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <TextBox Name="PlanNameTxtBox" Grid.Column="1" Width="150" Margin="2,0,10,0" TextWrapping="Wrap" IsReadOnly="True" Text="{Binding SelectedPlanName}" Visibility="{Binding SelectedPlanNameVisibility}" AcceptsReturn="True"/>
                         </StackPanel>
                         <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" >
                             <Label Content="Excluded Property" ></Label>
-                            <TextBox Name="tbMultiLine" TextWrapping="Wrap" IsReadOnly="True" Margin="15,0,10,0" Width="150" Height="50" AcceptsReturn="True" Text="{Binding Properties}"  VerticalScrollBarVisibility="Visible">
+                            <TextBox Name="tbMultiLine" TextWrapping="Wrap" IsReadOnly="True" IsEnabled="False" Margin="15,0,10,0" Width="250" Height="50" AcceptsReturn="True" Text="{Binding Properties}"  VerticalScrollBarVisibility="Visible">
                             </TextBox>
                         </StackPanel>
                         <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Visibility="{Binding IsDescriptionVisible}" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Label Content="Description"></Label>
-                            <TextBox Name="tbDescription" TextWrapping="Wrap" IsReadOnly="True" Margin="50,0,10,0" Width="150" Height="50" AcceptsReturn="True" Text="{Binding txtDescription}"  VerticalScrollBarVisibility="Visible">
+                            <TextBox Name="tbDescription" TextWrapping="Wrap" IsReadOnly="True" IsEnabled="False" Margin="50,0,10,0" Width="250" Height="50" AcceptsReturn="True" Text="{Binding Description}"  VerticalScrollBarVisibility="Visible">
                             </TextBox>
                         </StackPanel>
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Visibility="{Binding IsCommentVisible}" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <Label Content="Comment"></Label>
-                            <TextBox Name="tbComment" TextWrapping="Wrap" IsReadOnly="True" Margin="56,0,10,0" Width="150" Height="50" AcceptsReturn="True" Text="{Binding txtComment}"  VerticalScrollBarVisibility="Visible">
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Visibility="Visible" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Label Content="Reason"></Label>
+                            <TextBox Name="tbComment" TextWrapping="Wrap" Margin="70,0,10,0" IsEnabled="{Binding IsCommentEnabled}"  Width="250" Height="50" AcceptsReturn="True" Text="{Binding Comment}"  VerticalScrollBarVisibility="Visible">
                             </TextBox>
                         </StackPanel>
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Grid.Row="5" VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <Label Content="Start Date" Grid.Column="0"></Label>
-                            <DatePicker x:Name="txtStartDate" Height="25" Width="150" Margin="56,0,10,0" IsHitTestVisible="{Binding IsStartDateEnable}" SelectedDate="{Binding StartDateFilter}" DisplayDateEnd="{x:Static sys:DateTime.Today}" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Visibility="{Binding IsTransactionDateVisible}" Grid.Row="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Label Content="Transaction Date"></Label>
+                            <TextBox Name="tbTransactionDate" TextWrapping="Wrap" Margin="20,0,10,0" IsEnabled="False"  Width="250" AcceptsReturn="True" Text="{Binding TransactionDate}">
+                            </TextBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Label Content="Start Date" Grid.Column="0"/>
+                            <DatePicker x:Name="txtStartDate" Height="25" Width="150" Margin="56,0,110,0" IsHitTestVisible="{Binding IsStartDateEnable}" SelectedDate="{Binding StartDateFilter}" DisplayDateEnd="{x:Static sys:DateTime.Today}" HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <DatePicker.Resources>
                                     <Style TargetType="DatePickerTextBox">
                                         <Setter Property="Control.Template">
@@ -90,9 +95,9 @@
                                 </DatePicker.Resources>
                             </DatePicker>
                         </StackPanel>
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Label Content="End Date" ></Label>
-                            <DatePicker x:Name="txtEndDate" Height="25" Width="150" SelectedDate="{Binding EndDateFilter}" IsHitTestVisible="{Binding IsEndDateEnable}" Margin="61,0,10,0" HorizontalAlignment="Left" DisplayDateStart="{x:Static sys:DateTime.Today}" VerticalAlignment="Center">
+                            <DatePicker x:Name="txtEndDate" Height="25" Width="150" SelectedDate="{Binding EndDateFilter}" IsHitTestVisible="{Binding IsEndDateEnable}" Margin="61,0,110,0" HorizontalAlignment="Left" DisplayDateStart="{x:Static sys:DateTime.Today}" VerticalAlignment="Center">
                                 <DatePicker.Resources>
                                     <Style TargetType="DatePickerTextBox">
                                         <Setter Property="Control.Template">
@@ -106,14 +111,14 @@
                                 </DatePicker.Resources>
                             </DatePicker>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="-140,10,0,0" Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="-140,10,0,0" Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Label Content="No End Date" ></Label>
-                            <CheckBox Margin="42,5,0,0" IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsCheckedEnable}"></CheckBox>
+                            <CheckBox Margin="42,5,100,0" IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsCheckedEnable}"></CheckBox>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,-30,0,10" Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,-30,0,10" Grid.Row="9" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <TextBlock Name="lblError" Text="{Binding ErrorText}" Foreground="Red" TextWrapping="WrapWithOverflow"></TextBlock>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,30,0,10" Grid.Row="9" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,30,0,10" Grid.Row="10" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Button Name="YesButton" Foreground="Black" Command="{Binding Path=SaveCommand}" Visibility="{Binding IsSubmitButtonVisible}" ToolTip="Save" Style="{StaticResource OKButtonStyle}">
                                 Save
                             </Button>

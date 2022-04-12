@@ -23,7 +23,7 @@ using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.MessageHelper;
-using HALo.SideCar.Client.Resource;
+using ATI.Loyalty.Lite.Client.Resource;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
@@ -629,7 +629,7 @@ namespace HALo.SideCar.Client.UserControls
                 try
                 {
                     string details = "";
-                    string filePath = Assembly.GetExecutingAssembly().Location.Replace("HALo.SideCar.Client.exe", "userdetails.txt");
+                    string filePath = Assembly.GetExecutingAssembly().Location.Replace("ATI.Loyalty.Lite.Client.exe", "userdetails.txt");
 
                     if (File.Exists(filePath))
                     {
@@ -754,6 +754,8 @@ namespace HALo.SideCar.Client.UserControls
             {
                 this.Dispatcher.Invoke(new System.Windows.Forms.MethodInvoker(delegate ()
                 {
+                    long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                    LoadIdVerificationPopup(playerId);
                     LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                     LoadCommentPopup(ClientManager.objPlayerSearch, false);
                     DashBoardLoading(ClientManager.objPlayerSearch);
@@ -1396,7 +1398,7 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.logEvent(LogLevel.INFO, "User logged out.");
                 string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
                 string[] split = cookie.Split(new Char[] { ',' });
-                filePath = Assembly.GetExecutingAssembly().Location.Replace("HALo.SideCar.Client.exe", "userdetails.txt");
+                filePath = Assembly.GetExecutingAssembly().Location.Replace("ATI.Loyalty.Lite.Client.exe", "userdetails.txt");
                 DockableControl.IsLoggedIn = false;
 
                 if (split.Count() > 1)
@@ -2482,6 +2484,8 @@ namespace HALo.SideCar.Client.UserControls
                             ClientManager.logEvent(LogLevel.INFO, "One Player found.");
                             ModalPopUpHolder.Visibility = Visibility.Hidden;
                             ClientManager.objPlayerSearch = searchPlayer.FirstOrDefault();
+                            long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                            LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
                             DashBoardLoading(ClientManager.objPlayerSearch, true);
@@ -2602,6 +2606,15 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private void LoadIdVerificationPopup(long playerId)
+        {
+            if (!_clientManager.RecoverIdVerified(playerId))
+            {
+                ModalPopUpHolder.Visibility = Visibility.Visible;
+                UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
+            }
+                
+        }
         /// <summary>
         /// Loads the comment popup.
         /// </summary>

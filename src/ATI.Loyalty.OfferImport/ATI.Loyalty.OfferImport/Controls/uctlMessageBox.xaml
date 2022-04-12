@@ -9,7 +9,7 @@
         <Border Background="Gray" Opacity="0"></Border>
         <Border HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 0 0 0">
             <Grid>
-                <Image Stretch="None"  Source="/OfferUploadUtility;component/Images/Alert Modal.png"></Image>
+                <Image Stretch="None"  Source="/ATI.Loyalty.OfferImport;component/Images/Alert Modal.png"></Image>
                 <TextBlock Name="txtMessage" Background="Transparent" Foreground="White" TextWrapping="Wrap" MaxWidth="400" 
                              FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 0 50"></TextBlock>
                 <Button Content="{x:Static lang:Resource.OK}" Style="{StaticResource RoundButtonTemplate}" Margin="0 90 0 0" Click="CloseButton_Click" ></Button>

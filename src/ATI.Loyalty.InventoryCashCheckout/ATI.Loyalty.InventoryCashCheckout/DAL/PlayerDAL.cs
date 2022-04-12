@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Class;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using Oasis.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace GiftPointsRedemptionClient.DAL
 {

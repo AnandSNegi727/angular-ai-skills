@@ -76,8 +76,8 @@ namespace HA.HALo.WebApp
 
         protected void btnAddPatron_Click(object sender, EventArgs e)
         {
-            Response.Redirect("HALaunch:Add / Update Patron - Add Patron||");
-            //ClientScript.RegisterStartupScript(this.Page.GetType(), "", "window.open('HALaunch:Add / Update Patron - Add Patron||','');", true);
+            Response.Redirect("ATI.Loyalty.Assist:Add / Update Patron - Add Patron||");
+            //ClientScript.RegisterStartupScript(this.Page.GetType(), "", "window.open('ATI.Loyalty.Assist:Add / Update Patron - Add Patron||','');", true);
         }
 
         protected void btnShowWebCam_Click(object sender, EventArgs e)
