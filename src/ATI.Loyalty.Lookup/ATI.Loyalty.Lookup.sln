@@ -59,7 +59,7 @@ Global
 		{25C23F4A-5847-4B2C-9242-C28F96F1A3DE} = {7DE48D54-C34B-40D2-BF52-DD65D8B0B65D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = 1.505.0\lib\NET35;terception.2.1.505.0\lib\NET35;seLibrary.Common.5.0.505.0\lib\NET35;seLibrary.Data.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPath = 1.505.0\lib\NET35;terception.2.1.505.0\lib\NET35;seLibrary.Common.5.0.505.0\lib\NET35;seLibrary.Data.5.0.505.0\lib\NET35;seLibrary.Logging.5.0.505.0\lib\NET35
 		SolutionGuid = {823B8F06-ECF0-49E3-898B-6FBE886BCD21}
 	EndGlobalSection
 EndGlobal

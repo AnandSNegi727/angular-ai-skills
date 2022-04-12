@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using ATI.Loyalty.Lookup.Properties;
 using BalanceLookupWidget.Common;
 using BalanceLookupWidget.DAL;
 using BalanceLookupWidget.Entity;
@@ -242,7 +243,7 @@ namespace BalanceLookupWidget.UserControls
             {
                 errorCode = -1;
                 LoggingManager.LogEvent(LogLevel.Error,ex);
-                MessageBox.Show(Properties.Settings.Default.MsgGatewayError + ex.Message);
+                MessageBox.Show(Settings.Default.MsgGatewayError + ex.Message);
             }
 
             return errorCode;
