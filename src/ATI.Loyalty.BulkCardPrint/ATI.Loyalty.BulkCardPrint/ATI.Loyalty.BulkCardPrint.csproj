@@ -229,11 +229,6 @@
     <Compile Include="Entities\PrinterInfo.cs" />
     <Compile Include="Entities\Property.cs" />
     <Compile Include="Enum\EncoderType.cs" />
-    <Compile Include="Service References\SpyderService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="SyncPlayer\ATIAddressScrubber.cs" />
     <Compile Include="SyncPlayer\BallyAddressScrubber.cs" />
     <Compile Include="SyncPlayer\SyncPlayerData.cs" />
@@ -357,44 +352,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.CustomerEnrollReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.HaloSpyderException.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.PointAdjustmentReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.PointBalanceReturn.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\BatchEnrollCardPrint.SpyderService.SpyderResultCode.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SpyderService\HaloSpyderWCFService.wsdl" />
-    <None Include="Service References\SpyderService\item.wsdl" />
-    <None Include="Service References\SpyderService\item.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SpyderService\item6.xsd">
-      <SubType>Designer</SubType>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\Alert Modal.png" />
@@ -412,24 +369,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\SpyderService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\item.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SpyderService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
