@@ -1,4 +1,4 @@
-using GiftPointsRedemptionClient.Properties;
+using ATI.Loyalty.InventoryCashCheckout.Properties;
 
 namespace GiftPointsRedemptionClient.Entities
 {

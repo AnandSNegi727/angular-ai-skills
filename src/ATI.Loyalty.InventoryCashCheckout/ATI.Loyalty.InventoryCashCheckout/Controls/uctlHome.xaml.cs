@@ -161,7 +161,7 @@ namespace GiftPointsRedemptionClient.Controls
             DisableErrFlashTimer();
             if (CardSwipeConfig.TrackNumber == 1)
             {
-                if (e.CardTrack == HA.Common.CardReader.CardTrack.TrackOne)
+                if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackOne)
                 {
                     ACSCCardParser cardParser = new ACSCCardParser();
                     string universalId = cardParser.Parse(e.TrackData);
@@ -192,7 +192,7 @@ namespace GiftPointsRedemptionClient.Controls
             }
             else if (CardSwipeConfig.TrackNumber == 2)
             {
-                if (e.CardTrack == HA.Common.CardReader.CardTrack.TrackTwo)
+                if (e.CardTrack == ATI.Loyalty.Common.CardReader.CardTrack.TrackTwo)
                 {
                     ATICardParser atiCardParser = new ATICardParser();
 
