@@ -1427,8 +1427,8 @@ namespace HALo.SideCar.Client.Manager
             /// The pin update
             /// </summary>
             PinUpdate = 11,
-            AddConfigExclusion = 60062,
-            RemoveConfigExclusion = 60061,
+            AddConfigExclusion = 60060,
+            RemoveConfigExclusion = 60059,
             AdjustBucketBalance = 61000,
             VoidBucketBalance = 61001,
             ManualPlayerArchive = 80001,
@@ -1437,7 +1437,7 @@ namespace HALo.SideCar.Client.Manager
         #endregion
 
         public static long ExclusionID { get; set; } = 0;
-        public static long ExclusionPlanNameID { get; set; } = 0;
+        public static short ExclusionPlanNameID { get; set; } = 0;
         public static bool IsEditExclusion { get; set; } = false;
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
@@ -9231,6 +9231,13 @@ namespace HALo.SideCar.Client.Manager
             try
             {
                 lstExclusionPlan = HAloService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
+                {
+                    lstExclusionPlan.ForEach(x =>
+                    {
+                        x.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(x.TransactionDTO.UtcDateTime), TimeZoneInfo.Local);
+                    });
+                }
             }
             catch (Exception ex)
             {
@@ -10513,13 +10520,15 @@ namespace HALo.SideCar.Client.Manager
         /// <summary>
         /// Gets the exclusion plan names.
         /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="statusCodeId">The status code identifier.</param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = null;
             try
             {
-                planNames = HAloService.GetExclusionPlanNames();
+                planNames = HAloService.GetExclusionPlanNames(playerId, statusCodeId);
                 logEvent(LogLevel.INFO, "Client Manager GetExclusionPlanNames execution successful.");
             }
             catch (Exception ex)
