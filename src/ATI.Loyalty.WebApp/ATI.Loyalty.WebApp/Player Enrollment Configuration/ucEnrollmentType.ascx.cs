@@ -1152,8 +1152,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                                                  select r).FirstOrDefault();
                             if (SelectedValue != null)
                             {
-                                IsAlertPopupRequired = true;
-                                EnrollmentTypeName.Append(", " + dBUtil.Parse<string>(SelectedValue.ItemArray[1]));
+                                if(!dBUtil.Parse<bool>(SelectedValue[GlobalConstants.IS_ENROLLMENT_DEFAULT]))
+                                {
+                                    IsAlertPopupRequired = true;
+                                    EnrollmentTypeName.Append(", " + dBUtil.Parse<string>(SelectedValue.ItemArray[1]));
+                                }                                
                             }
                         }
                     }
