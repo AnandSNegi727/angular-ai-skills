@@ -31,7 +31,7 @@
         function RecoverDisplayStatus()
         {    
             document.getElementById('dvPlayerArchival').style.display = "none";
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');
         }
 
@@ -44,11 +44,11 @@
             document.getElementById("<%=lblstatusOverlay.ClientID%>").innerText = VarMsg;
             remainderTimer = setTimeout("Success()", miliExpTime);
             $('#archiveLoder').hide();
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
         }
 
         function Success() {
-            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero('<%=Session["str_UniversalPlayerID"].ToString() %>') + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
+            parent.window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + '<%=Session["str_UniversalPlayerID"].ToString() %>' + '&PlayerId=' + '<%= Session["PlayerID"].ToString()%>' + '&searched=true');
             parent.hideModalPopup('lgCommonModalPopup1');  
             
         }
@@ -59,10 +59,6 @@
         function ShowProgress() {
             var spinner = document.getElementById("pagespinner");
             spinner.style.display = "block";
-        }
-        function padZero(UID) {
-            UID = UID + '';
-            return UID.length >= 9 ? UID : new Array(9 - UID.length + 1).join('0') + UID;
         }
        
     </script>
