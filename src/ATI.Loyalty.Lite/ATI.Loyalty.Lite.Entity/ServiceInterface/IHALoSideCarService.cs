@@ -951,7 +951,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="statusList">The status list.</param>
         /// <returns></returns>
         [OperationContract]
-        List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null);
+        List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null);
 
         /// <summary>
         /// Gets the player bucket awards by identifier.
@@ -2984,7 +2984,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         List<Ati.Buckets.Models.BO.PlayerCompTransactionDetail> PlayerTransactionDetail(long transactionId, long sessionUserId);
 
         [OperationContract]
-        List<ExclusionPlanName> GetExclusionPlanNames();
+        List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null);
 
         [OperationContract]
         int ApplyExceptions(Ati.Buckets.Models.BO.BalanceExpiration balanceExpiration);

@@ -137,7 +137,8 @@ namespace HALo.SideCar.Client.UserControls
                     STATUS = u.STATUS,
                     AmountDisplay = clientmanger.GetFormatedBalance(u.Amount, u.BucketView),
                     RemainingDisplay = clientmanger.GetFormatedBalance(u.Remaining, u.BucketView),
-                    BucketAwardTransactions = u.BucketAwardTransactions
+                    BucketAwardTransactions = u.BucketAwardTransactions,
+                    PrivateAward = u.PrivateAward
                 });
                 playerAwardsXamlGrid.Visibility = Visibility.Visible;
                 NoPlayerBucketAwards.Content = "";               

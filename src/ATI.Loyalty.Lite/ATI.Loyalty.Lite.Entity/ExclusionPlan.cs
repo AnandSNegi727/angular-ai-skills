@@ -183,10 +183,12 @@ namespace HALo.SideCar.Entity
         public long TimeValue { get; set; }
         public bool? IsEdit { get; set; }
         public string ExclusionPlanNameIds { get; set; }
-        public int ExclusionPlanNameId { get; set; }
+        public short? ExclusionPlanNameId { get; set; }
         public string ExclusionPlanNameString { get; set; }
         public string ExcludedPropertyIds { get; set; }
         public string ExcludedPropertyNames { get; set; }
+        public DateTime TransactionDateTime { get; set; }
+        public DateTimeOffset TransactionDTO { get; set; }
     }
 
     [Serializable]

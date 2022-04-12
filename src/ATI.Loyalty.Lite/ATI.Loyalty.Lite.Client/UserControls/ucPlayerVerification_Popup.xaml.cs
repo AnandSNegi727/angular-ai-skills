@@ -79,8 +79,7 @@ namespace HALo.SideCar.Client.UserControls
                 long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
                 if (!UpdateIdVerificationStatus(playerId, true))
                     ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}: Error while verifying the ID.");
-                UIHelper.RemoveComponent(this.Parent);
-                UIHelper.LoadComponent(App.InnerGrid, UIHelper.EnrollPlayer);
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
             }
             catch(Exception ex)
             {

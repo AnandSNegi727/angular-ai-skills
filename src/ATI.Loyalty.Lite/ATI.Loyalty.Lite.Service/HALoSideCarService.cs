@@ -3208,12 +3208,12 @@ namespace HALo.SideCar.Service
         /// <param name="playerId">The player identifier.</param>
         /// <param name="statusList">The status list.</param>
         /// <returns>List&lt;BucketAward&gt;.</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
             {
-                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -9827,15 +9827,17 @@ namespace HALo.SideCar.Service
         }
 
         /// <summary>
-        /// Gets the exclusion plan names.
+        /// Gets the exclusion plan names
         /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="statusCodeId"></param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames();
+                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);

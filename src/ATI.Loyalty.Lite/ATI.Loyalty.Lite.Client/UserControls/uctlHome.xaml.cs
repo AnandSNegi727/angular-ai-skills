@@ -2608,8 +2608,12 @@ namespace HALo.SideCar.Client.UserControls
 
         private void LoadIdVerificationPopup(long playerId)
         {
-            if(!_clientManager.RecoverIdVerified(playerId))
+            if (!_clientManager.RecoverIdVerified(playerId))
+            {
+                ModalPopUpHolder.Visibility = Visibility.Visible;
                 UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
+            }
+                
         }
         /// <summary>
         /// Loads the comment popup.
