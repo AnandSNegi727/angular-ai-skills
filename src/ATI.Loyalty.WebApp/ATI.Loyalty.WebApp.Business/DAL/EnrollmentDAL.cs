@@ -15,6 +15,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -306,13 +307,16 @@ namespace HA.HALo.WebApp.Business
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, enrollmentTypeId);
                 ds = db.ExecuteDataSet(dbCommand);
+
+                //Call sort extension method.
+                ds = ds.SortDataSetByColumn(GlobalConstants.NAME);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetEnrollmentTypeList", "EnrollmentDAL", ex.Message);
             }
             return ds;
-        }
+        }       
 
         public static DataSet GetNationalityList()
         {

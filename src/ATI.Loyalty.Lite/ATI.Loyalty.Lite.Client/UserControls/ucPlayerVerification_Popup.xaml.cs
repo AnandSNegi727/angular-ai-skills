@@ -73,14 +73,27 @@ namespace HALo.SideCar.Client.UserControls
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
-            ClientManager.EnrollmentMode = "edit";
-            UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.EnrollPlayer);
+            try
+            {
+                ClientManager.EnrollmentMode = "edit";
+                long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                if (!UpdateIdVerificationStatus(playerId, true))
+                    ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}: Error while verifying the ID.");
+                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
+            }
+            catch(Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+            }
         }
 
         private void ConfirmButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                if (!UpdateIdVerificationStatus(playerId, true))
+                    ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}: Error while verifying the ID.");
                 UIHelper.RemoveComponent(this.Parent);
             }
             catch (Exception ex)
@@ -93,6 +106,9 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
+                long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                if (!UpdateIdVerificationStatus(playerId, true))
+                    ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}: Error while verifying the ID.");
                 UIHelper.RemoveComponent(this.Parent);
             }
             catch (Exception ex)
@@ -101,6 +117,18 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private bool UpdateIdVerificationStatus(long playerId, bool idVerified)
+        {
+            try
+            {
+                return _clientManager.UpdateIdVerificationStatus(idVerified, playerId);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return false;
+            }
+        }
         private string GetAddress(PlayerAddress address)
         {
             string completeAddress = string.Empty;

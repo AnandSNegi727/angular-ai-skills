@@ -2,7 +2,7 @@
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
-<%@ Register TagPrefix="asp" Namespace="HA.HALo.WebApp.Controls" Assembly="PUMA" %>
+<%@ Register TagPrefix="asp" Namespace="HA.HALo.WebApp.Controls" Assembly="ATI.Loyalty.WebApp" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type ="text/css">

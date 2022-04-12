@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Threading;
 using System.Windows;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -29,16 +28,18 @@ namespace HALo.SideCar.Client.ViewModel
         private bool _isChecked;
         private Visibility _isAuthorisationBoxVisible;
         private string _errorText;
-        private Visibility _isCommentVisible;
+        private bool _isCommentEnabled;
         private Visibility _isDescriptionVisible;
         private Visibility _isSubmitButtonVisible;
+        private Visibility _isTransactionDateVisible;
         private bool _isExclusionPlanEnabled;
         private bool _isStartDateEnable;
         private bool _isEndDateEnable;
         private bool _isCheckedEnable;
         private bool _isNoEndDateRemoved;
-        private string _Description;
-        private string _Comment;
+        private string _description;
+        private string _comment;
+        private DateTime _transactionDate;
         private string _timePeriod;
         private long _timeValue = 0;
         private Visibility _selectedPlanNameVisibility;
@@ -61,14 +62,14 @@ namespace HALo.SideCar.Client.ViewModel
             exclusionPlans.Insert(0, new ExclusionPlan() { ExclusionPlanId = 0, ExclusionPlanName = "Select" });
             SelectedExclusionPlan = "0";
             ExclusionPlans = new ObservableCollection<ExclusionPlan>(exclusionPlans);
-            this.PopulateExclusionPlanNames(new List<int>(), 0);
+            this.PopulateExclusionPlanNames(new List<short>(), 0);
         }
         public AddExclusionPopupVM(long? exclusionId, long exclusionPlanNameId)
         {
             this.ConfirmationPopupVisibility = Visibility.Collapsed;
             IsAuthorisationBoxVisible = Visibility.Hidden;
             List<ExclusionPlan> exclusionPlans = new List<ExclusionPlan>();
-            List<int> selectedPlanNameIds = new List<int>();
+            var selectedPlanNameIds = new List<short>();
             bool isEdit = false;
             bool isEnable = false;
             if (exclusionId != 0)
@@ -78,18 +79,18 @@ namespace HALo.SideCar.Client.ViewModel
                 exclusionPlans = _manager.GetPatronExclusions(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), DateTimeOffset.Now, ClientManager.adGroups, true, false);
                 exclusionPlans.Insert(0, new ExclusionPlan() { ExclusionPlanId = 0, ExclusionPlanName = "Select" });
                 SelectedExclusionPlan = exclusionId.ToString();
-                var allrowsForSamePlanId = exclusionPlans.Where(x => x.ExclusionPlanId == exclusionId).ToList<ExclusionPlan>();
-                allrowsForSamePlanId.ForEach(x=>
+                var allrowsForSamePlanId = exclusionPlans.Where(x => x.ExclusionPlanId == exclusionId && x.ExclusionPlanNameId == exclusionPlanNameId).ToList<ExclusionPlan>();
+                allrowsForSamePlanId.ForEach(x =>
                 {
                     if (x.ExclusionPlanNameId > 0)
                     {
-                        selectedPlanNameIds.Add(x.ExclusionPlanNameId);
+                        selectedPlanNameIds.Add(x.ExclusionPlanNameId ?? 0);
                     }
                 });
 
-                var plan = exclusionPlans.FirstOrDefault(x => x.ExclusionPlanId == exclusionId);
-                txtComment = plan.Comment;
-                txtDescription = plan.ExclusionPlanDescription;
+                var plan = exclusionPlans.FirstOrDefault(x => x.ExclusionPlanId == exclusionId && x.ExclusionPlanNameId == exclusionPlanNameId);
+                Comment = plan.Comment;
+                Description = plan.ExclusionPlanDescription;
                 if (DateTime.TryParseExact(plan.StartDate, CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture, DateTimeStyles.None, out DateTime startDate))
                 {
                     SelectedStartDate = startDate.ToString(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern);
@@ -98,7 +99,7 @@ namespace HALo.SideCar.Client.ViewModel
                 {
                     SelectedEndDate = endDate.ToString(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern);
                 }
-
+                TransactionDate = plan.TransactionDateTime;
                 if (string.IsNullOrEmpty(SelectedEndDate) || SelectedEndDate == "NA")
                 {
                     IsChecked = true;
@@ -121,10 +122,10 @@ namespace HALo.SideCar.Client.ViewModel
         #endregion
 
         #region Private Methods 
-        private void PopulateExclusionPlanNames(List<int> exclusionPlanNameIds, long exclusionPlanNameId = 0)
+        private void PopulateExclusionPlanNames(List<short> exclusionPlanNameIds, long exclusionPlanNameId = 0, long? playerId = null, long? statusCodeId = null)
         {
 
-            var planNames = _manager.GetExclusionPlanNames();
+            var planNames = _manager.GetExclusionPlanNames(playerId, statusCodeId);
             ObservableCollection<MultiSelectComboBoxItemViewModel> items = new ObservableCollection<MultiSelectComboBoxItemViewModel>();
             planNames.ForEach(x =>
             items.Add(
@@ -132,7 +133,7 @@ namespace HALo.SideCar.Client.ViewModel
                 {
                     ItemDisplay = x.Name,
                     ItemId = x.Id,
-                    IsSelected = exclusionPlanNameIds.Any(y => y.Equals(x.Id))
+                    IsSelected = exclusionPlanNameIds.Any(y => y == x.Id)
                 }));
 
             this.ExclusionPlanNameViewModel = new MultiSelectComboBoxViewModel(items);
@@ -145,26 +146,21 @@ namespace HALo.SideCar.Client.ViewModel
 
         private void EnableControl(bool isEnable, bool isEdit)
         {
-            IsStartDateEnable = IsEndDateEnable = IsCheckedEnable = isEnable || isEdit;
+            IsStartDateEnable = IsEndDateEnable = IsCheckedEnable = IsCommentEnabled = isEnable || isEdit;
             IsExclusionPlanEnabled = isEnable;
+            this.ExclusionPlanNameViewModel.IsDropDownEnable = false;
             if (isEnable || isEdit)
             {
                 IsSubmitButtonVisible = Visibility.Visible;
-                IsCommentVisible = Visibility.Collapsed;
-                IsDescriptionVisible = Visibility.Collapsed;
-                this.ExclusionPlanNameViewModel.DropDownVisibility = Visibility.Visible;
-                SelectedPlanNameVisibility = Visibility.Collapsed;
+                IsDescriptionVisible = IsTransactionDateVisible = Visibility.Collapsed;
             }
             else
             {
                 IsSubmitButtonVisible = Visibility.Collapsed;
-                IsCommentVisible = Visibility.Visible;
-                IsDescriptionVisible = Visibility.Visible;
-                this.ExclusionPlanNameViewModel.DropDownVisibility = Visibility.Collapsed;
-                SelectedPlanNameVisibility = Visibility.Visible;
+                IsDescriptionVisible = IsTransactionDateVisible = Visibility.Visible;
             }
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_EXCLUSIONMODIFYDATES");
-            if(function == null)
+            if (function == null)
             {
                 IsEndDateEnable = IsCheckedEnable = false;
             }
@@ -199,6 +195,7 @@ namespace HALo.SideCar.Client.ViewModel
             if (SelectedExclusionPlan == "0")
             {
                 ErrorText = "Please select a valid Configurable Exclusion Plan Type.";
+                return;
             }
             if (!string.IsNullOrEmpty(SelectedEndDate))
             {
@@ -233,20 +230,9 @@ namespace HALo.SideCar.Client.ViewModel
                     {
                         oldEndDate = DateTime.MaxValue;
                     }
-                    
-                    if (!string.IsNullOrWhiteSpace(selectedPlan.StartDate)
-                        && DateTime.TryParseExact(selectedPlan.StartDate, CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture, DateTimeStyles.None, out DateTime oldStartDate)
-                        && !(oldStartDate.Date.Equals(startDate.Date)
-                        && oldEndDate.Date.Equals(endDate.Date)))
-                    {
-                        ClientManager.ConfirmUpdateMessage = $"update '{selectedPlan.ExclusionPlanName}' exclusion plan?{Environment.NewLine}Note: All exclusion plans of '{selectedPlan.ExclusionPlanName}' type will be updated";
-                        this.ConfirmationPopupVisibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        ClientManager.OverrideType = ClientManager.OverRideType.AddConfigExclusion;
-                        IsAuthorisationBoxVisible = Visibility.Visible;
-                    } 
+
+                    ClientManager.OverrideType = ClientManager.OverRideType.AddConfigExclusion;
+                    IsAuthorisationBoxVisible = Visibility.Visible;
                 }
             }
         }
@@ -393,16 +379,28 @@ namespace HALo.SideCar.Client.ViewModel
                 NotifyPropertyChanged("IsDescriptionVisible");
             }
         }
-        public Visibility IsCommentVisible
+        public Visibility IsTransactionDateVisible
         {
             get
             {
-                return _isCommentVisible;
+                return _isTransactionDateVisible;
             }
             set
             {
-                _isCommentVisible = value;
-                NotifyPropertyChanged("IsCommentVisible");
+                _isTransactionDateVisible = value;
+                NotifyPropertyChanged("IsTransactionDateVisible");
+            }
+        }
+        public bool IsCommentEnabled
+        {
+            get
+            {
+                return _isCommentEnabled;
+            }
+            set
+            {
+                _isCommentEnabled = value;
+                NotifyPropertyChanged("IsCommentEnabled");
             }
         }
         public bool IsChecked
@@ -421,7 +419,7 @@ namespace HALo.SideCar.Client.ViewModel
                 NotifyPropertyChanged("IsChecked");
                 NotifyPropertyChanged("SelectedEndDate");
                 NotifyPropertyChanged("IsEndDateEnable");
-                
+
             }
         }
 
@@ -441,6 +439,8 @@ namespace HALo.SideCar.Client.ViewModel
                 NotifyPropertyChanged("SelectedExclusionPlan");
                 NotifyPropertyChanged("IsChecked");
                 NotifyPropertyChanged("SelectedEndDate");
+                this.PopulateExclusionPlanNames(new List<short>(), 0, Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), Convert.ToInt64(value));
+                this.ExclusionPlanNameViewModel.IsDropDownEnable = true;
             }
         }
         public string Properties
@@ -462,7 +462,7 @@ namespace HALo.SideCar.Client.ViewModel
                         {
                             PropertyInfo propInfo = lstProperties.Where(x => x.PropertyId.ToString() == prop).FirstOrDefault();
                             if (propInfo != null)
-                              properties.Append(propInfo.PropertyName + ",");
+                                properties.Append(propInfo.PropertyName + ",");
                         }
                     }
                 }
@@ -478,7 +478,7 @@ namespace HALo.SideCar.Client.ViewModel
         {
             get
             {
-               
+
                 return _startDate;
             }
             set
@@ -491,7 +491,7 @@ namespace HALo.SideCar.Client.ViewModel
                 NotifyPropertyChanged("SelectedStartDate");
                 NotifyPropertyChanged("IsChecked");
                 NotifyPropertyChanged("SelectedEndDate");
-              
+
             }
         }
         public string SelectedStartDate
@@ -529,7 +529,7 @@ namespace HALo.SideCar.Client.ViewModel
         {
             get
             {
-                ErrorText = string.Empty;
+                //ErrorText = string.Empty;
                 if (IsChecked || _isNoEndDateRemoved)
                 {
                     var endDate = DateTime.Now;
@@ -548,7 +548,7 @@ namespace HALo.SideCar.Client.ViewModel
                         IsEndDateEnable = true;
                     else
                         IsEndDateEnable = false;
-                    
+
                     return SetEndDate();
                 }
                 return string.Empty;
@@ -619,29 +619,42 @@ namespace HALo.SideCar.Client.ViewModel
                 _saveCommand = value;
             }
         }
-        public string txtDescription
+        public string Description
         {
             get
             {
-                return _Description;
+                return _description;
             }
             set
             {
-                _Description = value;
+                _description = value;
                 NotifyPropertyChanged("Description");
 
             }
         }
-        public string txtComment
+        public string Comment
         {
             get
             {
-                return _Comment;
+                return _comment;
             }
             set
             {
-                _Comment = value;
+                _comment = value;
                 NotifyPropertyChanged("Comment");
+
+            }
+        }
+        public DateTime TransactionDate
+        {
+            get
+            {
+                return _transactionDate;
+            }
+            set
+            {
+                _transactionDate = value;
+                NotifyPropertyChanged("TransactionDate");
 
             }
         }

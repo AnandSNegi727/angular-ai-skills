@@ -7707,6 +7707,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwards.Add(award);
                 }
             }
@@ -7929,7 +7930,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
@@ -7961,7 +7962,8 @@ namespace HALo.SideCar.Business
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
                     dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
                 }
-
+                if (IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, IsPrivate.Value);
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
@@ -7983,6 +7985,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwardList.Add(award);
                 }
             }
@@ -9457,6 +9460,40 @@ namespace HALo.SideCar.Business
                 LogError(objErr);
             }
             return mresult;
+        }
+
+        public bool RecoverIdVerified(long playerId)
+        {
+            bool idVerified = true;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+                    while (reader.Read())
+                    {
+                        idVerified = DataParser.GetSafeBool(reader, "RecoverIDVerifiedFlagValue", true);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                idVerified = true;
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return idVerified;
         }
 
         /// <summary>
@@ -17939,6 +17976,12 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "DefaultPropertyId", DbType.String, exclusionPlan.CreatedPropertyID.Value);
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, exclusionPlan.IsEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+            db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
+            if (exclusionPlan.ExclusionPlanNameId != null)
+            {
+                db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
+            }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 1);
             try
             {
@@ -17994,9 +18037,10 @@ namespace HALo.SideCar.Business
                                 IsRemovable = DBUtil.Parse<bool>(row["IsExclusionRemove"], false),
                                 Comment = DBUtil.Parse<string>(row["Comments"], string.Empty),
                                 ExclusionPlanDescription = DBUtil.Parse<string>(row["StatusCodeDesc"], string.Empty),
-                                ExclusionPlanNameId = DBUtil.Parse<int>(row["ExclusionPlanIds"], 0),
+                                ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
-                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty)
+                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
                             });
                         }
                     }
@@ -18195,6 +18239,43 @@ namespace HALo.SideCar.Business
                 updateNotArchiveStatus = false;
             }
             return updateNotArchiveStatus;
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
+        {
+            Database db = DatabaseFactory.CreateDatabase();
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd"))
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, playerId);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, idVerified);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int64, loggedInUser);
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1 ? true : false;
+                        scope.Complete();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+                success = false;
+            }
+            return success;
         }
 
         public List<BucketViewAdGroup> GetAllBucketViewAdGroup(long? adGroupId)

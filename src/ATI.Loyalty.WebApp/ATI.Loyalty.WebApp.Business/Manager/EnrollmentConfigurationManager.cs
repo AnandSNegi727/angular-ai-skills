@@ -68,14 +68,14 @@ namespace BUSINESS.Manager
             return enrollmentTypeCriteria = EnrollmentConfigurationDAL.GetEnrollmentTypeCriteria(AccountTypeID);
         }
 
-        public long InsertAccountType(AccountType EnrollmentType)
+        public long InsertAccountType(AccountType EnrollmentType, List<long> PropertyIds, long MenuID)
         {
-            return EnrollmentConfigurationDAL.InsertAccountType(EnrollmentType);
+            return EnrollmentConfigurationDAL.InsertAccountType(EnrollmentType, PropertyIds, MenuID);
         }
 
-        public long UpdateAccountType(AccountType EnrollmentType)
+        public long UpdateAccountType(AccountType EnrollmentType, List<long> PropertyIds, long MenuID)
         {
-            return EnrollmentConfigurationDAL.UpdateAccountType(EnrollmentType);
+            return EnrollmentConfigurationDAL.UpdateAccountType(EnrollmentType, PropertyIds, MenuID);
         }
 
         public bool InsertEnrollmentTypeCriteria(EnrollmentTypeCriteria EnrollmentTypeCriteria)

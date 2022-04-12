@@ -655,7 +655,7 @@ namespace HA.HALo.WebApp
                     {
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
                         string enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
-                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);
+                        EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, propertyID);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
@@ -724,7 +724,7 @@ namespace HA.HALo.WebApp
 
                         EnrollmentTypeList = EnrollmentDAL.GetEnrollmentTypeList(true, enrollPropertyId);
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, enrollPropertyId);
-                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);
+                        enrollmentType = propertyConfig.Any() ? propertyConfig.FirstOrDefault().ConfigValue1 : (kioskConfig != null ? kioskConfig.ConfigValue1 : string.Empty);                        
 
                         if (EnrollmentTypeList != null && EnrollmentTypeList.Tables[0].Rows.Count > 0)
                         {
@@ -4677,12 +4677,8 @@ namespace HA.HALo.WebApp
                 if (isDupeCheckDone && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck",StringComparison.InvariantCultureIgnoreCase) && DuplicateCriterias.IsIdentification)
                 {
                     string hexvalue = string.Empty;
-                    if (!string.IsNullOrEmpty(txtSSN.Text) && txtSSN.Text != ssnMaskedValue)
-                    {
-                        string ssn = txtSSN.Text.Replace("-", string.Empty);
-                        string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                        hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
-                    }
+                    string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                    hexvalue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
 
                     LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexvalue));
