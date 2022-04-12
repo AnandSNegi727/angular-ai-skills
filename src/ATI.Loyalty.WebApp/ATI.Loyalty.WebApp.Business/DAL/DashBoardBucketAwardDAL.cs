@@ -22,11 +22,11 @@ namespace HA.HALo.WebApp.Business
 
         // SQL Parameters
         private const string Player_ID = "PlayerID";
-        private const string I_Record_Seed = "iRecordSeed";
-        private const string I_Record_Count = "iRecordCount";
+        private const string RecordSeed = "iRecordSeed";
+        private const string RecordCount = "iRecordCount";
         private const string Status_List = "StatusList";
         private const string DAP_OverRide_Permission = "DAPOverRidePermission";
-        private const string I_Sort_Desc = "iSortDesc";
+        private const string SortDesc = "iSortDesc";
         private const string Bucket_Award_Name = "BucketAwardName";
         private const string TBucketViewIDs = "@tBucketViewIDs";
 		private const string TProperties = "tProperties";
@@ -98,11 +98,11 @@ namespace HA.HALo.WebApp.Business
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_ActiveByPlayer);
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, Player_ID, DbType.Int64, PlayerID);
-                db.AddInParameter(dbCommand, I_Record_Seed, DbType.Int32, recordSkip);
-                db.AddInParameter(dbCommand, I_Record_Count, DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
                 db.AddInParameter(dbCommand, Status_List, DbType.AnsiString, Status);
                 db.AddInParameter(dbCommand, DAP_OverRide_Permission, DbType.Boolean, DAPOverRidePermission);
-                db.AddInParameter(dbCommand, I_Sort_Desc, DbType.Boolean, 0);
+                db.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
 
                 if (!string.IsNullOrWhiteSpace(bucketAwardName))
                     db.AddInParameter(dbCommand, Bucket_Award_Name, DbType.AnsiString, bucketAwardName);
@@ -181,9 +181,9 @@ namespace HA.HALo.WebApp.Business
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, PlayerID);
                 db.AddInParameter(dbCommand, Status_List, DbType.String, status);
-                db.AddInParameter(dbCommand, I_Record_Seed, DbType.Int32, recordSkip);
-                db.AddInParameter(dbCommand, I_Record_Count, DbType.Int32, recordCount);
-                db.AddInParameter(dbCommand, I_Sort_Desc, DbType.Boolean, 0);
+                db.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
 
                 if (!string.IsNullOrWhiteSpace(bucketAwardName))
                     db.AddInParameter(dbCommand, Bucket_Award_Name , DbType.AnsiString, bucketAwardName);
