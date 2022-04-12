@@ -623,7 +623,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.ToString());
             }
 
             return idVerified;
@@ -657,7 +657,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("UpdatePlayerArchivingRecoverIDVerifiedFlag", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("UpdatePlayerArchivingRecoverIDVerifiedFlag", "PlayerDAL", ex.ToString());
                 success = false;
             }
             return success;
