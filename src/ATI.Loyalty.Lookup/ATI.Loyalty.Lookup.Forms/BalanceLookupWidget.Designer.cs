@@ -330,9 +330,9 @@ namespace BalanceLookupWidgetForms
             this.Controls.Add(this.button1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
-            this.Name = "BalanceLookupWidget";
+            this.Name = "ATI.Loyalty.Lookup";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.Text = "Balance Lookup Widget";
+            this.Text = "ATI.Loyalty.Lookup";
             this.ResumeLayout(false);
             this.PerformLayout();
 
