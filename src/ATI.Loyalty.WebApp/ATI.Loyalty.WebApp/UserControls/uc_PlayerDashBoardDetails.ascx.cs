@@ -1191,6 +1191,7 @@ namespace HA.HALo.WebApp.UserControls
                     getGraph();
                 }
             }
+            btnNewTripSummary_Click(null,null);
         }
 
 
@@ -4616,7 +4617,10 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnNewTripSummary_Click(object sender, EventArgs e)
         {
+            gvTripList.DataSource = null;
+            gvTripList.DataBind();
             GenerateTripNewGrid();
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "trActualWin", "ToggleGridView(trActualWin);", true);
         }
 
         private void GenerateTripNewGrid()
@@ -4661,6 +4665,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
         {
+            Session["IsRedirect"] = true;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
                 if (e.Row.Cells[0].Text == "Property")
@@ -4682,14 +4687,14 @@ namespace HA.HALo.WebApp.UserControls
                         HyperLink hpc = new HyperLink();
                         hpc.Text = e.Row.Cells[i].Text;
                         hpc.ForeColor = Color.Blue;
-                        //e.Row.Cells[i].ForeColor = Color.Blue;
+                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId="+ Session[GlobalConstants.PLAYER_ID] + "&";
                         e.Row.Cells[i].Controls.Add(hpc);
                     }
                 }
                 if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
                 {
                     e.Row.Cells[0].ID = "trActualWin";
-                    e.Row.Cells[0].AddCssClass("fa fa-caret-right");
+                    e.Row.Cells[0].AddCssClass("fa fa-caret-down");
                     e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
                 }
                 if (e.Row.Cells[0].Text == "Slots" || e.Row.Cells[0].Text == "Table Games" || e.Row.Cells[0].Text == "Race &amp; SportsBook")

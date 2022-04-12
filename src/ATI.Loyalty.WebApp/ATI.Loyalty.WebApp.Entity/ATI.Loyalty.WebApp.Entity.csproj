@@ -531,6 +531,7 @@
     <Compile Include="TripInfo.cs" />
     <Compile Include="TripPropertyGroup.cs" />
     <Compile Include="TripType.cs" />
+    <Compile Include="TripViewsEntities.cs" />
     <Compile Include="TypeInfo.cs" />
     <Compile Include="UC_PL_RatingSlotGameException.cs" />
     <Compile Include="UploadAssignmentEntity.cs" />

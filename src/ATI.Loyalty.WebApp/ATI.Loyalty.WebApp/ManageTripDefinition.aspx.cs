@@ -6,6 +6,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
@@ -1259,6 +1260,7 @@ namespace HA.HALo.WebApp
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
                     btnAddTripDefinition.Visible = false;
+                    SearchTrips();
                     break;
                 case BtnTripViews:
                     pnlTripCriteria.Visible = false;
@@ -1271,6 +1273,7 @@ namespace HA.HALo.WebApp
                     divTripsSearch.Visible = false;
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
+                    PopulateMasterTripViewData();
                     break;
                 case BtnTripStart:
                     pnlTripCriteria.Visible = false;
@@ -1285,6 +1288,7 @@ namespace HA.HALo.WebApp
                     divPropertyGroupSearch.Visible = false;
                     btnAddTripDefinition.Visible = false;
                     btnAddTripDefinition.Visible = false;
+                    SearchTrips();
                     break;
                 case BtnTripPropertyGroup:
                     pnlTripCriteria.Visible = false;
@@ -1495,6 +1499,50 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
+        }
+
+        private void PopulateMasterTripViewData()
+        {
+            ddlPeriod1.Items.Insert(0, "Current Trip");
+            ddlPeriod1.SelectedIndex = 0;
+            ddlPeriod2.Items.Insert(0, "Last Trip");
+            ddlPeriod2.SelectedIndex = 0;
+            ddlPeriod3.Items.Insert(0, "Last Days");
+            ddlPeriod3.SelectedIndex = 0;
+            ddlPeriod4.Items.Insert(0, "Last Month");
+            ddlPeriod4.SelectedIndex = 0;
+            ddlPeriod5.Items.Insert(0, "Custom Date");
+            ddlPeriod5.SelectedIndex = 0;
+            ddlPeriod6.Items.Insert(0, "-Select-");
+            ddlPeriod6.SelectedIndex = 0;
+
+            List<TripViewsEntities> lstDonotDisplayEntities = new List<TripViewsEntities>();
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 1, Name = "Average Daily Bet" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 2, Name = "Average Time Played" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 3, Name = "Universal Promo Redeemed" });
+
+            List<TripViewsEntities> lstDisplayEntities = new List<TripViewsEntities>();
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 4, Name = "Property" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 5, Name = "Rated Days" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 6, Name = "Number of Trips" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 7, Name = "Total Time Played" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 8, Name = "Total Actual Win/Loss" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Total Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "ADT" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "ADW" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Comps Used" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Discretionary Comps" });
+
+            lstDoNotDisplay.DataSource = lstDonotDisplayEntities;
+            lstDoNotDisplay.DataTextField = "Name";
+            lstDoNotDisplay.DataValueField = "ID";
+            lstDoNotDisplay.DataBind();
+
+            lstDisplay.DataSource = lstDisplayEntities;
+            lstDisplay.DataTextField = "Name";
+            lstDisplay.DataValueField = "ID";
+            lstDisplay.DataBind();
+
         }
 
     }

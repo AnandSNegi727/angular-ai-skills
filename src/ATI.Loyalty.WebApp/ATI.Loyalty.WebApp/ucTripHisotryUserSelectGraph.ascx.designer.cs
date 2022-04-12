@@ -60,6 +60,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
 
         /// <summary>
+        /// ddlProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlProperty;
+
+        /// <summary>
         /// ddldbTripsDateRange control.
         /// </summary>
         /// <remarks>
@@ -123,49 +132,13 @@ namespace HA.HALo.WebApp
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar dbTripCalendarTo;
 
         /// <summary>
-        /// chkAllProp control.
+        /// ddlBucket control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAllProp;
-
-        /// <summary>
-        /// cklProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBoxList cklProperty;
-
-        /// <summary>
-        /// txtSearchBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchBucket;
-
-        /// <summary>
-        /// chkAllBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAllBucket;
-
-        /// <summary>
-        /// cblBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBoxList cblBucket;
+        protected global::System.Web.UI.WebControls.DropDownList ddlBucket;
 
         /// <summary>
         /// ckDataNumDays control.

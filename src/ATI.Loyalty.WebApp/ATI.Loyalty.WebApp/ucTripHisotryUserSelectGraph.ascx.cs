@@ -91,14 +91,76 @@ namespace HA.HALo.WebApp
 					BindDateRange();
 				}
 				SortDDL(ref this.tdTripDdlRatingType);
+				if (Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]))
+				{
+					ClearGeneratedColumns();
+					gvTripList.DataSource = null;
+					gvTripList.DataBind();
+					ddldbTripsDateRange.Items.Insert(0, "Last 6 Trips");
+					ddldbTripsDateRange.SelectedIndex = 0;
+					GenerateDataSetForTripHistory();
+				}
 			}
 			else
 			{
-				gvTripList.Visible = false;
+				//gvTripList.Visible = false;
 			}
-			txtSearchBucket.Text = string.Empty;
+			
 		}
 
+
+		private void ClearGeneratedColumns()
+        {
+			int count = gvTripList.Columns.Count;
+
+			while (count > 1)
+			{
+				gvTripList.Columns.RemoveAt(count - 1);
+				--count;
+			}
+		}
+		private void GenerateDataSetForTripHistory()
+        {
+			gvTripList.Visible = true;
+			gvTripList.Columns.Add(new BoundField() { HeaderText = "From", DataField = "From" });		
+			gvTripList.Columns.Add(new BoundField() { HeaderText = "To", DataField = "To" });			
+			gvTripList.Columns.Add(new BoundField() { HeaderText = "Number Of Days Played", DataField = "DaysPlayed" });			
+			gvTripList.Columns.Add(new BoundField() { HeaderText = "Total Actual", DataField = "TotalActual" });			
+			gvTripList.Columns.Add(new BoundField() { HeaderText = "Average Daily Theo", DataField = "AvgDailyTheo" });
+
+			DataSet ds = new DataSet();
+			DataTable dt = new DataTable();
+			dt.Columns.Add("TripNumber", typeof(Int64));
+			dt.Columns.Add("From");
+			dt.Columns.Add("To");
+			dt.Columns.Add("DaysPlayed", typeof(Int64));
+			dt.Columns.Add("TotalActual", typeof(decimal));
+			dt.Columns.Add("AvgDailyTheo", typeof(decimal));
+			dt.Rows.Add(15, "01/06/2013", "07/10/2013", 18, 20402.97, 37.39);
+			dt.Rows.Add(16, "09/21/2021", "09/21/2021", 1, 70.70, 71.15);
+			dt.Rows.Add(17, "10/07/2021", "10/07/2021", 1, 10.00, 0.80);
+			dt.Rows.Add(18, "01/20/2022", "01/20/2022", 1, 1500, 154);
+			ds.Tables.Add(dt);
+			gvTripList.DataSource = dt;
+			//Footer Text
+			decimal? total = 0;
+			gvTripList.Columns[0].FooterText = gvTripList.Columns[1].FooterText = string.Empty;
+			gvTripList.Columns[2].FooterText = TOTAL;
+			for (int columnNum = 3; columnNum <= dt.Columns.Count - 1; columnNum++)
+			{
+				if (dt.Columns[columnNum].DataType.Name == "Int64")
+				{
+					gvTripList.Columns[columnNum].FooterText = Convert.ToString(dt.AsEnumerable().Sum(row => row.Field<long?>(dt.Columns[columnNum])));
+				}
+				else
+				{
+					total = dt.AsEnumerable().Sum(row => row.Field<decimal?>(dt.Columns[columnNum]));
+					gvTripList.Columns[columnNum].FooterText = (total.ToString() == "0" ? string.Empty : Convert.ToString(total));
+
+				}
+			}
+			gvTripList.DataBind();
+		}
 		/// <summary>
 		/// Binds the date range.
 		/// </summary>
@@ -261,7 +323,7 @@ namespace HA.HALo.WebApp
 									break;
 
 								case "property":
-									li = cklProperty.Items.FindByValue(dr["setting"].ToString());
+									li = ddlProperty.Items.FindByValue(dr["setting"].ToString());
 									if (li != null)
 									{
 										li.Selected = true;
@@ -270,7 +332,7 @@ namespace HA.HALo.WebApp
 									break;
 
 								case "bucket":
-									li = cblBucket.Items.FindByValue(dr["setting"].ToString());
+									li = ddlBucket.Items.FindByValue(dr["setting"].ToString());
 									if (li != null)
 									{
 										li.Selected = true;
@@ -430,10 +492,10 @@ namespace HA.HALo.WebApp
 			dtPropertySort = dsProperty.Tables[0].DefaultView;
 			dtPropertySort.Sort = "PropertyName asc";
 
-			cklProperty.DataSource = dtPropertySort;
-			cklProperty.DataValueField = "PropertyID";
-			cklProperty.DataTextField = "PropertyName";
-			cklProperty.DataBind();
+			ddlProperty.DataSource = dtPropertySort;
+			ddlProperty.DataValueField = "PropertyID";
+			ddlProperty.DataTextField = "PropertyName";
+			ddlProperty.DataBind();
 		}
 
 		private List<long> GetAdGroupList()
@@ -646,10 +708,10 @@ namespace HA.HALo.WebApp
 						extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
 					}
 
-					cblBucket.DataSource = extendedBucketViewList?.OrderBy(l => l.DisplayName);
-					cblBucket.DataTextField = "DisplayName";
-					cblBucket.DataValueField = "Id";
-					cblBucket.DataBind();
+					ddlBucket.DataSource = extendedBucketViewList?.OrderBy(l => l.DisplayName);
+					ddlBucket.DataTextField = "DisplayName";
+					ddlBucket.DataValueField = "Id";
+					ddlBucket.DataBind();
 				}
 			}
 			catch (Exception ex)
@@ -680,65 +742,65 @@ namespace HA.HALo.WebApp
 
 		protected void btntdTripBuildGraph_click(object sender, EventArgs e)
 		{
-			this.HideTripDetail();
-			TripManager objTripManager = new TripManager();
-			DateTime startDate, endDate;
-			string errorString;
-			long playerID = Convert.ToInt64(Session["PlayerId"]);
-			List<long> propertyList = GetPropertySelection();
-			List<int> bucketList = GetBucketSelection();
-			DataSet ds;
+            this.HideTripDetail();
+            TripManager objTripManager = new TripManager();
+            DateTime startDate, endDate;
+            string errorString;
+            long playerID = Convert.ToInt64(Session["PlayerId"]);
+            List<long> propertyList = GetPropertySelection();
+            List<int> bucketList = GetBucketSelection();
+            DataSet ds;
 
-			if (ViewGraph2() > 0)
-			{
-				if (getGraphDates(out startDate, out endDate, out errorString))
-				{
-					if (propertyList.Count > 0)
-					{
-						List<PropertyIds> propertyIds = new List<PropertyIds>();
-						propertyList.ForEach(id => propertyIds.Add(new PropertyIds { PropertyId = id }));
-						List<BucketIds> bucketIds = new List<BucketIds>();
-						bucketList.ForEach(id => bucketIds.Add(new BucketIds { BucketId = id }));
+            if (ViewGraph2() > 0)
+            {
+                if (getGraphDates(out startDate, out endDate, out errorString))
+                {
+                    if (propertyList.Count > 0)
+                    {
+                        List<PropertyIds> propertyIds = new List<PropertyIds>();
+                        propertyList.ForEach(id => propertyIds.Add(new PropertyIds { PropertyId = id }));
+                        List<BucketIds> bucketIds = new List<BucketIds>();
+                        bucketList.ForEach(id => bucketIds.Add(new BucketIds { BucketId = id }));
 
-						TripHistoryGetRequest tripHistoryGetRequest = new TripHistoryGetRequest
-						{
-							PlayerID = playerID,
-							FromDate = startDate,
-							ToDate = endDate,
-							PropertyIds = propertyIds,
-							BucketIds = bucketIds
-						};
-						ds = objTripManager.GetTripUserDataDisplay(tripHistoryGetRequest);
+                        TripHistoryGetRequest tripHistoryGetRequest = new TripHistoryGetRequest
+                        {
+                            PlayerID = playerID,
+                            FromDate = startDate,
+                            ToDate = endDate,
+                            PropertyIds = propertyIds,
+                            BucketIds = bucketIds
+                        };
+                        ds = objTripManager.GetTripUserDataDisplay(tripHistoryGetRequest);
 
-						if (ds != null)
-						{
-							if (ds.Tables.Count > 0)
-							{
-								if (ds.Tables[0].Rows.Count > 0)
-								{
-									if (!buildGraph(ds))
-										errorString += " Please select a Rating Type. ";
-									else
-										gvTripList.Visible = true;
-								}
-								else
-									errorString = "No Play for this Player. ";
-							}
-							else
-								errorString = "No Play for this Player.";
-						}
-						else
-							errorString = "No Play for this Player. ";
+                        if (ds != null)
+                        {
+                            if (ds.Tables.Count > 0)
+                            {
+                                if (ds.Tables[0].Rows.Count > 0)
+                                {
+                                    if (!buildGraph(ds))
+                                        errorString += " Please select a Rating Type. ";
+                                    else
+                                        gvTripList.Visible = true;
+                                }
+                                else
+                                    errorString = "No Play for this Player. ";
+                            }
+                            else
+                                errorString = "No Play for this Player.";
+                        }
+                        else
+                            errorString = "No Play for this Player. ";
 
-					}
-					else
-						errorString = " Please select a property from the list.";
-				}
-			}
-			else
-				errorString = "Insufficient Privileges to view Graph.";
+                    }
+                    else
+                        errorString = " Please select a property from the list.";
+                }
+            }
+            else
+                errorString = "Insufficient Privileges to view Graph.";
 
-			if (errorString.Length > 0)
+            if (errorString.Length > 0)
 				ScriptManager.RegisterStartupScript(Page, this.GetType(), "DashBoard Trip Error", "ShowAlertModalPopup('','Player Trip', '" + errorString + "');", true);
 		}
 
@@ -786,7 +848,7 @@ namespace HA.HALo.WebApp
 			gvTripList.Columns.Add(new BoundField() { HeaderText = chkUniversalPromoAdjusted.Text, DataField = "UniversalPromoAdjusted" });
 			gvTripList.Columns.Add(new BoundField() { HeaderText = chkUniversalPromoRedeemed.Text, DataField = "UniversalPromoRedeemed" });
 
-			List<ListItem> buckets = cblBucket.Items.Cast<ListItem>()
+			List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
 				.Where(li => li.Selected).ToList();
 
 			foreach (ListItem bucket in buckets)
@@ -896,7 +958,7 @@ namespace HA.HALo.WebApp
 			DataSet newData = new DataSet();
 			newData.Tables.Add(new DataTable());
 
-			List<ListItem> buckets = cblBucket.Items.Cast<ListItem>()
+			List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
 			  .Where(li => li.Selected).ToList();
 
 			DataColumn column = new DataColumn() { ColumnName = "TripNumber", DataType = typeof(Int64) };
@@ -1122,7 +1184,7 @@ namespace HA.HALo.WebApp
 				}
 				gvTripList.DataBind();
 
-				List<ListItem> buckets = cblBucket.Items.Cast<ListItem>()
+				List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
 				  .Where(li => li.Selected).ToList();
 
 				#endregion
@@ -1372,7 +1434,7 @@ namespace HA.HALo.WebApp
 		{
 			List<long> propertyList = new List<long>();
 			long propID;
-			List<ListItem> selected = cklProperty.Items.Cast<ListItem>()
+			List<ListItem> selected = ddlProperty.Items.Cast<ListItem>()
 				.Where(li => li.Selected).ToList();
 
 			foreach (ListItem li in selected)
@@ -1388,7 +1450,7 @@ namespace HA.HALo.WebApp
 			List<int> bucketList = new List<int>();
 			int bucketId;
 
-			List<ListItem> selected = cblBucket.Items.Cast<ListItem>()
+			List<ListItem> selected = ddlBucket.Items.Cast<ListItem>()
 				.Where(li => li.Selected).ToList();
 
 			foreach (ListItem li in selected)
@@ -1484,7 +1546,7 @@ namespace HA.HALo.WebApp
 				settingType.Add("toDate");
 			}
 
-			List<ListItem> selected = cklProperty.Items.Cast<ListItem>()
+			List<ListItem> selected = ddlProperty.Items.Cast<ListItem>()
 				.Where(li => li.Selected)
 				.ToList();
 
@@ -1494,7 +1556,7 @@ namespace HA.HALo.WebApp
 				settingType.Add("property");
 			}
 
-			List<ListItem> selectedBuckets = cblBucket.Items.Cast<ListItem>()
+			List<ListItem> selectedBuckets = ddlBucket.Items.Cast<ListItem>()
 				.Where(x => x.Selected)
 				.ToList();
 
@@ -1712,5 +1774,15 @@ namespace HA.HALo.WebApp
 			ScriptManager.RegisterStartupScript(Page, this.GetType(), "DashBoard Trip Error", "expandChart(false); ShowAlertModalPopup('','Player Trip', '" + notify + "');", true);
 		}
 
-	}
+		protected void gvTripList_RowCommand(object sender, GridViewCommandEventArgs e)
+		{
+			if (e.CommandName.Equals("EditData"))
+			{
+				//string parameters = Convert.ToString(e.CommandArgument);
+				string parameters = "1|1";
+				var tripHistory = (DashBoardTrips)this.Page;
+				tripHistory.ClickLinkTrip(parameters);
+			}
+		}
+    }
 }

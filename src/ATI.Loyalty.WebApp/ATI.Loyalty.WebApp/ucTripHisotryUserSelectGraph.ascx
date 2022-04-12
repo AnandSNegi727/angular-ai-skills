@@ -82,9 +82,9 @@
                             </div>
                         </div>
                         <div id="dbTripTabs" class="row form-group">
-                            <div class="col col-md">
+                           <%-- <div class="col col-md">
                                 <div id="dbTripSetGraph" class="btn btn-sm btn-block btn-info">Hide Graph Setting </div>
-                            </div>
+                            </div>--%>
                             <div class="col col-md">
                                 <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
                                     CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
@@ -95,8 +95,7 @@
                         </div>
                         <div id="divdbTripDropDown">
                             <div class="row form-group">
-                                <div class="col col-md">
-                                    <div class="p-1 border rounded scroll-y" style="height: 150px;">
+                                <div class="col-3 col-md-3">                                  
                                         <div class="form-group">
                                             Rating Type
                                     <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
@@ -106,8 +105,17 @@
                                         <asp:ListItem Value="dbTripOther" Text="Other"></asp:ListItem>
                                         <asp:ListItem Value="dbTripAll" Text="All" Selected="True"></asp:ListItem>
                                     </asp:DropDownList>
-                                        </div>
-                                        <div class="form-group">
+                                        </div>                                   
+                                </div>
+                                <div class="col-3 col-md-3">
+                                     <div class="form-group">
+
+                                        Property
+                                         <asp:DropDownList ID="ddlProperty" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                         </div>
+                                </div>
+                                <div class="col-3 col-md-3">
+                                    <div class="form-group">
                                             Date Range
                                     <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
                                     </asp:DropDownList>
@@ -138,39 +146,18 @@
                                                 </igE:WebMonthCalendar>
                                             </div>
                                         </div>
-                                    </div>
                                 </div>
 
-                                <div class="col col-md">
-                                    <div class="p-1 border rounded scroll-y" style="height: 150px;">
-                                        Property
-                                <div>
-                                    <asp:CheckBox ID="chkAllProp" runat="server" Text="All Properties" onclick="return selectProp();" CssClass="form-check" Style="margin-left: 3px;" />
-                                    <asp:CheckBoxList ID="cklProperty" runat="server" onchange="return selectAllProp();"></asp:CheckBoxList>
-                                </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-4 col-md-4">
-                                    <div class="p-1 border rounded scroll-y scroll-x" style="height: 150px;">
-                                        <div class="row">
-                                            <div class="col-3 col-md-3">Bucket</div>
-                                            <div class="col-9 col-md-9">
-                                                <asp:TextBox ID="txtSearchBucket" runat="server" AutoCompleteType="Search" placeholder="Search" TextMode="Search" onkeyup="SearchBucket()" onsearch="SearchBucket()" CssClass="form-control form-control-sm"></asp:TextBox>
-                                            </div>
+                                <div class="col-3 col-md-3">
+                                        <div class="form-group">
+                                            Bucket
+                                         <asp:DropDownList ID="ddlBucket" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                         </div>
-                                        <div class="row">
-                                            <div class="col col-md">
-                                                <asp:CheckBox ID="chkAllBucket" runat="server" Text="All Buckets" onclick="return selectBucket();" Style="margin-left: 3px;" />
-                                                <asp:CheckBoxList ID="cblBucket" runat="server" onchange="return selectAllBucket();"></asp:CheckBoxList>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
 
                             </div>
 
-                            <div class="divdbTripsel2 from-group border rounded p-2">
+                            <div class="divdbTripsel2 from-group border rounded p-2" style="display:none">
 
                                 <div>
                                     <asp:CheckBox ID="ckDataNumDays" Text="# of Days Played" runat="server" CssClass="form-check dbTripAll" />
@@ -224,8 +211,20 @@
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
                             <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
                                     <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
+                                    <Columns>
+                                         <asp:TemplateField>
+                                                <HeaderTemplate>
+                                                      <div class="text-center">
+                                                                                       Trip Number
+                                                         </div>
+                                                </HeaderTemplate>
+                                                <ItemTemplate>
+                                                    <asp:LinkButton ID="lnkTripNumber"  runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                                </ItemTemplate>
+                                          </asp:TemplateField>
+                                    </Columns>
                                     <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
                                     <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
                                     <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
@@ -292,12 +291,12 @@
     });
     function expandChart(showChart) {
         if (showChart) {
-            $('#divdbTripDropDown').slideUp();
+           /* $('#divdbTripDropDown').slideUp();*/
             $('#divdbTripGraph').slideDown();
             $('#dbTripSetGraph').text('Expand Graph Setting');
         }
         else {
-            $('#divdbTripDropDown').slideDown();
+           /* $('#divdbTripDropDown').slideDown();*/
             $('#divdbTripGraph').slideUp();
             $('#dbTripSetGraph').text('Hide Graph Setting');
 
@@ -320,7 +319,7 @@
         $('.calendar').hide();
     }
 
-    function SearchBucket() {
+    <%--function SearchBucket() {
         var selection = document.getElementById('<%= cblBucket.ClientID %>');
         var tb = document.getElementById('<%= txtSearchBucket.ClientID %>');
         var str = tb.value;
@@ -337,7 +336,7 @@
             return text.match(str);
         });
         $el.empty().append(newOptions);
-    }
+    }--%>
 
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
@@ -395,7 +394,7 @@
         document.getElementById('DivFooterRow').scrollLeft = Scrollablediv.scrollLeft;
     }
 
-    function selectProp() {
+    <%--function selectProp() {
         var chkBoxList = document.getElementById('<%=cklProperty.ClientID%>');
         var chkBoxCount = chkBoxList.getElementsByTagName("input");
 
@@ -443,7 +442,7 @@
         document.getElementById('<%=chkAllBucket.ClientID%>').checked = checked;
         document.getElementById('<%=txtSearchBucket.ClientID%>').value = key;
         SearchBucket();
-    }
+    }--%>
 
     function ShowProgressBar() {
         document.getElementById('dvProgressBar').style.visibility = 'visible';
