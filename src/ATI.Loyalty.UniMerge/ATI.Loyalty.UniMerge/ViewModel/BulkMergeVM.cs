@@ -54,7 +54,7 @@ namespace QuickMerge.ViewModel
             _loggingManagerWrapper = new Logging.LoggingManagerWrapper();
             _mergeUtilityWrapper = new MergeUtlityWrapper();
 
-            UploadLabel = Resources.Resources.BROWSE_PLACEHOLDER;
+            UploadLabel = ATI.Loyalty.UniMerge.Resources.Resources.BROWSE_PLACEHOLDER;
             List<string> recordsHeader = new List<string>() { SURVIVOR_HEADER, VICTIM_HEADER };
             List<string> failedRecordsHeader = new List<string>() { SURVIVOR_HEADER, VICTIM_HEADER, ERROR_MESSAGE_HEADER };
 
@@ -516,7 +516,7 @@ namespace QuickMerge.ViewModel
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.INVALID_CSV_UPLOADED;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.INVALID_CSV_UPLOADED;
                 }
             }
             catch(Exception ex)
@@ -590,21 +590,21 @@ namespace QuickMerge.ViewModel
 
                     if (CSVWrapper.CreateCSV(lines, fileName, directoryPath))
                     {
-                        ErrorMessage = Resources.Resources.IMPORT_SUCCESS_MESSAGE;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_SUCCESS_MESSAGE;
                     }
                     else
                     {
-                        ErrorMessage = Resources.Resources.IMPORT_ERROR_MESSAGE;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_ERROR_MESSAGE;
                     }
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.EMPTY_IMPORT_MESSAGE;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.EMPTY_IMPORT_MESSAGE;
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = Resources.Resources.IMPORT_ERROR_MESSAGE + Environment.NewLine + ex.Message;
+                ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.IMPORT_ERROR_MESSAGE + Environment.NewLine + ex.Message;
                 _serviceClient.ErrorLog("DownloadFailedReport", "BulkMergeVM", ex.ToString());
             }
         }
@@ -687,7 +687,7 @@ namespace QuickMerge.ViewModel
             SingleMergeDetail mergeDetail;
             try
             {
-                     _mergeUtilityWrapper.ShowMessage(Resources.Resources.MERGE_INITIATED_FOR_VALID_PLAYERS);
+                     _mergeUtilityWrapper.ShowMessage(ATI.Loyalty.UniMerge.Resources.Resources.MERGE_INITIATED_FOR_VALID_PLAYERS);
                       if (RecordsToProcess != null && RecordsToProcess.Rows.Count > 0)
                     {
                         long massMergeID = _serviceClient.GetMassMergeID(0);
@@ -867,7 +867,7 @@ namespace QuickMerge.ViewModel
                 {
                     if(data.Count > 1001)
                     {
-                        ErrorMessage = Resources.Resources.MAXIMUM_RECORDS_EXCEEDED;
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.MAXIMUM_RECORDS_EXCEEDED;
                         return false;
                     }
                     //No victim should be duplicated in victim columns
@@ -901,7 +901,7 @@ namespace QuickMerge.ViewModel
                     {
                         StringBuilder builder = new StringBuilder();
                         lstErroredSurvivorPlayers.ForEach(item => builder.Append(item + ","));
-                        ErrorMessage = Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
                         return false;
                     }
 
@@ -911,13 +911,13 @@ namespace QuickMerge.ViewModel
                     {
                         StringBuilder builder = new StringBuilder();
                         lstErroredVictimPlayers.ForEach(item => builder.Append(item + ","));
-                        ErrorMessage = Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
+                        ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.DUPLICATE_RECORDS_FOUND + builder.ToString().TrimEnd(',');
                         return false;
                     }
                 }
                 else
                 {
-                    ErrorMessage = Resources.Resources.INVALID_CSV_UPLOADED;
+                    ErrorMessage = ATI.Loyalty.UniMerge.Resources.Resources.INVALID_CSV_UPLOADED;
                     return false;
                 }
             }
