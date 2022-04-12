@@ -39,6 +39,7 @@ Global
 		{411BDCA7-559F-46E5-858B-A9B20EF66B0D} = {342A3A29-4AB8-458A-A690-14DBFD7AF846}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPath = 505.0\lib\NET35;n.5.0.505.0\lib\NET35;5.0.505.0\lib\NET35;ng.5.0.505.0\lib\NET35
 		SolutionGuid = {F5185E28-FB63-480E-AEFC-CB99D6C909E4}
 	EndGlobalSection
 EndGlobal
