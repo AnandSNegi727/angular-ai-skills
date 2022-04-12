@@ -1327,7 +1327,7 @@ namespace HA.HALo.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1448,7 +1448,7 @@ namespace HA.HALo.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
