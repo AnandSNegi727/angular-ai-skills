@@ -1,4 +1,4 @@
-﻿namespace BatchEnrollCardPrint.Entities
+namespace BatchEnrollCardPrint.Entities
 {
     public class Domain
     {

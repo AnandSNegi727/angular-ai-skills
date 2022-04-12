@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,7 +28,7 @@ namespace BatchEnrollCardPrint
 
             try
             {
-                string path = targetdir + "BatchEnrollCardPrint.exe";
+                string path = targetdir + "ATI.Loyalty.BulkCardPrint.exe";
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
 
                 //Replace Connection String

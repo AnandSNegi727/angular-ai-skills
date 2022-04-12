@@ -1,14 +1,15 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using ATI.Loyalty.Lookup.Properties;
 using BalanceLookupWidget.Common;
 using BalanceLookupWidget.DAL;
 using BalanceLookupWidget.Entity;
 using BalanceLookupWidget.Logging;
 using BalanceLookupWidget.svcOpen;
-using Shared = HA.HALo.Common.Shared;
+using Shared = ATI.Loyalty.Common.Shared;
 
 namespace BalanceLookupWidget.UserControls
 {
@@ -242,7 +243,7 @@ namespace BalanceLookupWidget.UserControls
             {
                 errorCode = -1;
                 LoggingManager.LogEvent(LogLevel.Error,ex);
-                MessageBox.Show(Properties.Settings.Default.MsgGatewayError + ex.Message);
+                MessageBox.Show(Settings.Default.MsgGatewayError + ex.Message);
             }
 
             return errorCode;

@@ -1,8 +1,8 @@
-﻿using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Transactions;
 using GiftPointsRedemptionClient.Enum;
-using HA.HALo.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

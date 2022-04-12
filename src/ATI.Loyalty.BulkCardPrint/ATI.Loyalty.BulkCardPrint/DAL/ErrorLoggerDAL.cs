@@ -1,5 +1,5 @@
-﻿using System.Runtime.CompilerServices;
-using HA.HALo.Common.Shared;
+using System.Runtime.CompilerServices;
+using ATI.Loyalty.Common.Shared;
 
 namespace BatchEnrollCardPrint.DAL
 {

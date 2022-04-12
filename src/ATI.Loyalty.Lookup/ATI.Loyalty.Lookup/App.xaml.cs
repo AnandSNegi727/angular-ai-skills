@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Threading;
 using System.Windows;
 using BalanceLookupWidget.Logging;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using HA.HALo.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace BalanceLookupWidget
 {
@@ -40,7 +40,7 @@ namespace BalanceLookupWidget
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             bool created = false;
-            _mutex = new Mutex(true, "BalanceLookupWidget-HA", out created);
+            _mutex = new Mutex(true, "ATI.Loyalty.Lookup-ATI", out created);
             if (!created)
             {
                 MessageBox.Show("Another instance is already running.");

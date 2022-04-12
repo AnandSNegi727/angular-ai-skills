@@ -1802,7 +1802,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_GetMergeSessionHistory()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<DataTable>(), It.IsAny<int>(),out totalRecords,null,null)).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { Status = "Test", MassMergeId = 1, VictimPlayerUniversalId = "CX0000000001", SurvivorPlayerUniversalId = "CX0000000002" } });
+            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(),out totalRecords,null,null)).Returns(new List<MergeEnquiryHistory> { new MergeEnquiryHistory { Status = "Test", MassMergeId = 1, VictimPlayerUniversalId = "CX0000000001", SurvivorPlayerUniversalId = "CX0000000002" } });
 
             //Act
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = unimergeWebService.GetMergeSessionHistory(0, 0, 0, string.Empty, null, null, null, 0, out totalRecords, null, null);
@@ -1823,7 +1823,7 @@ namespace OasisLoyalty.UniMergeService.UnitTest
         public void Exec_GetMergeSessionHistory_Error()
         {
             //Arrange
-            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTime?>(), It.IsAny<DateTime?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, null, null)).Throws(new Exception { });
+            _uniMergeServiceDAL.Setup(x => x.GetMergeSessionHistory(It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<long?>(), It.IsAny<string>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DateTimeOffset?>(), It.IsAny<DataTable>(), It.IsAny<int>(), out totalRecords, null, null)).Throws(new Exception { });
             _logger.Setup(x => x.Error(It.IsAny<string>(), It.IsAny<long?>()));
             //Act
             List<MergeEnquiryHistory> lstMergeEnquiryHistory = unimergeWebService.GetMergeSessionHistory(0, 0, 0, string.Empty, null, null, null, 0, out totalRecords, null, null);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -103,7 +103,7 @@ namespace BatchEnrollCardPrint.Controls
             try
             {
                 string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
-                var domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
                 var domainList = domainFactory.Get();
                 if (domainList.Count > 0)
                 {

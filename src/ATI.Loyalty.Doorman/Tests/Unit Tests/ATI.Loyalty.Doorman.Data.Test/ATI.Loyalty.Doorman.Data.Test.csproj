@@ -37,26 +37,8 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="HA.Common">
-      <HintPath>..\..\..\..\Common\Internal\HA.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Authentication">
-      <HintPath>..\..\..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Interfaces">
-      <HintPath>..\..\..\..\Common\Internal\HA.Common.Interfaces.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\Common\External\EnterpriseLibrary\5.0\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
-    <Reference Include="SubSonic.Core">
-      <HintPath>..\..\..\..\Common\External\SubSonic\SubSonic.Core.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core">
@@ -82,10 +64,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\Core\Common\HA.HALo.Common.Utility\HA.HALo.Common.Utility.csproj">
-      <Project>{df53db58-4c75-4a80-9567-0c1b4e36d9de}</Project>
-      <Name>HA.HALo.Common.Utility</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Source\HA.Gateways.IPlayerInfoGateway\HA.Gateways.IPlayerInfoGateway.csproj">
       <Project>{7E434333-8724-4691-A62C-D58C48956461}</Project>
       <Name>HA.Gateways.IPlayerInfoGateway</Name>

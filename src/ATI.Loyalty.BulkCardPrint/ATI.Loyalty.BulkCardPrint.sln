@@ -3,32 +3,14 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.31410.357
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.Common.CardPrinter", "..\..\Common\Source\ExternalInterfaces\HA.HALo.External\Source\CardPrinter\HA.Common.XPSCardPrinter\HA.Common.CardPrinter.csproj", "{470C10F6-1772-421D-BE11-7033AF1F415D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.PrinterTemplate", "..\..\Tools\HALaunch\HA.PrinterTemplate\HA.PrinterTemplate.csproj", "{503B70C7-49BE-42B2-87D6-31FCC4532A6B}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{7BC06A11-6197-4927-8EF1-1948C647FFAA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unit Tests", "Unit Tests", "{9AB174C7-892A-4C4F-8919-67E31B99D548}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{C4936767-5364-473E-BA70-42C44CF15099}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Business", "..\..\Core\Common\Source\HA.HALo.Common.Business\HA.HALo.Common.Business.csproj", "{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Data", "..\..\Core\Common\Source\HA.HALo.Common.Data\HA.HALo.Common.Data.csproj", "{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HA.HALo.Common.Shared", "..\..\Core\Common\Source\HA.HALo.Common.Shared\HA.HALo.Common.Shared.csproj", "{0F9CE842-4734-4096-9258-F049E5FABF80}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OasisLoyalty.Common.Utility", "..\..\..\Products\Common\OasisLoyalty.Common.Utility\OasisLoyalty.Common.Utility.csproj", "{18585570-E938-4350-BE88-A286681D3EE1}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ha.Util.ExclusionControl", "..\..\Common\Source\HA.Common\Ha.Util.ExclusionControl\Ha.Util.ExclusionControl.csproj", "{192DC2DC-D9A9-490F-88C1-76835D9F679F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B257E4A0-4439-4071-828E-67F95D7A79B6}"
 	ProjectSection(SolutionItems) = preProject
 		nuget.config = nuget.config
 	EndProjectSection
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OasisLoyalty.Common.Bus", "..\..\..\Products\Common\OasisLoyalty.Common.MessageBroker\OasisLoyalty.Common.Bus.csproj", "{80F58AE3-673F-4EEF-BCB2-088A6D31A029}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.BulkCardPrint", "ATI.Loyalty.BulkCardPrint\ATI.Loyalty.BulkCardPrint.csproj", "{E2FA5DB6-9F02-4250-861F-2ADE6A787E07}"
 EndProject
@@ -42,70 +24,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Debug|x86.Build.0 = Debug|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Release|x86.ActiveCfg = Release|Any CPU
-		{470C10F6-1772-421D-BE11-7033AF1F415D}.Release|x86.Build.0 = Release|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Debug|x86.Build.0 = Debug|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Release|x86.ActiveCfg = Release|Any CPU
-		{503B70C7-49BE-42B2-87D6-31FCC4532A6B}.Release|x86.Build.0 = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Debug|x86.Build.0 = Debug|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|x86.ActiveCfg = Release|Any CPU
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB}.Release|x86.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|x86.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|x86.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|x86.Build.0 = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Debug|x86.Build.0 = Debug|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|x86.ActiveCfg = Release|Any CPU
-		{0F9CE842-4734-4096-9258-F049E5FABF80}.Release|x86.Build.0 = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Debug|x86.Build.0 = Debug|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|x86.ActiveCfg = Release|Any CPU
-		{18585570-E938-4350-BE88-A286681D3EE1}.Release|x86.Build.0 = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Debug|x86.Build.0 = Debug|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|x86.ActiveCfg = Release|Any CPU
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F}.Release|x86.Build.0 = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Debug|x86.Build.0 = Debug|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|Any CPU.Build.0 = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|x86.ActiveCfg = Release|Any CPU
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029}.Release|x86.Build.0 = Release|Any CPU
 		{E2FA5DB6-9F02-4250-861F-2ADE6A787E07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E2FA5DB6-9F02-4250-861F-2ADE6A787E07}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E2FA5DB6-9F02-4250-861F-2ADE6A787E07}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -128,15 +46,10 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9AB174C7-892A-4C4F-8919-67E31B99D548} = {7BC06A11-6197-4927-8EF1-1948C647FFAA}
-		{F8A8B72C-F9C9-4696-98BD-0523BC4A6DBB} = {C4936767-5364-473E-BA70-42C44CF15099}
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB} = {C4936767-5364-473E-BA70-42C44CF15099}
-		{0F9CE842-4734-4096-9258-F049E5FABF80} = {C4936767-5364-473E-BA70-42C44CF15099}
-		{18585570-E938-4350-BE88-A286681D3EE1} = {C4936767-5364-473E-BA70-42C44CF15099}
-		{192DC2DC-D9A9-490F-88C1-76835D9F679F} = {C4936767-5364-473E-BA70-42C44CF15099}
-		{80F58AE3-673F-4EEF-BCB2-088A6D31A029} = {C4936767-5364-473E-BA70-42C44CF15099}
 		{AB1F9599-5D9C-46B8-BBF7-7B281CDEF2B9} = {9AB174C7-892A-4C4F-8919-67E31B99D548}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPath = ion.2.1.505.0\lib\NET35;ry.Common.5.0.505.0\lib\NET35;ry.Logging.5.0.505.0\lib\NET35;ry.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {C338D3BA-ACF1-4329-856F-372FDB47E9AA}
 	EndGlobalSection
 EndGlobal
