@@ -45,6 +45,7 @@ using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
+using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
 
 namespace HA.HALo.WebApp.UserControls
 {
@@ -1164,6 +1165,10 @@ namespace HA.HALo.WebApp.UserControls
                 BindPieChartTitle();
                 GetExpiration();
                 EnableDisablePinLockControl();
+                if(string.IsNullOrEmpty(Convert.ToString(Session["IdVerified"])))
+                {
+                    ShowPlayerVerificationPopUp();
+                }
                 Session[GlobalConstants.ISSUE_COMP_DCOMP] = null;
             }
             if (Session[GlobalConstants.ISSUE_COMP_DCOMP] != null)
@@ -1299,6 +1304,145 @@ namespace HA.HALo.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+        protected void ShowPlayerVerificationPopUp()
+        {
+            try
+            {
+                if (objPlayerManager.GetPlayerRecoveryIDVerifiedFlag(playerID) == 1)
+                {
+                    return;
+                }
+
+                var playerId = Convert.ToInt64(Session[PLAYER_ID]);
+                BindAddress(playerId);
+
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "ShowVerificationPopup", "ShowVerificationPopup();", true);
+
+                Session["IdVerified"] = true;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+
+        protected void BindAddress(long playerId)
+        {
+            string decryptionKey = "", originalvalue = "";
+            dynamic add = "";
+            try
+            {
+                List<PlayerAddress> listPlayerAddress = UpdateContactInformationDAL.GetPlayerAddress(playerId);
+                if (listPlayerAddress.Count > 0)
+                {
+                    add = listPlayerAddress.FirstOrDefault(x => Convert.ToBoolean(x.Preferred));
+                    string strAddress2 = string.IsNullOrEmpty(add.Address2) ? "" : (" " + add.Address2);
+                    string strAddress3 = string.IsNullOrEmpty(add.Address3) ? "" : (" " + add.Address3);
+                    string strCity = string.IsNullOrEmpty(add.City) ? "" : (" " + add.City);
+                    string strState = string.IsNullOrEmpty(add.StateCode) ? "" : (", " + add.StateCode);
+                    string strZip = string.IsNullOrEmpty(add.ZipCode) ? "" : (" " + add.ZipCode);
+                    string strcountry = string.IsNullOrEmpty(add.CountryCode) ? "" : (", " + add.CountryCode);
+                    string country = "", state = "";
+                    DataSet dsCountry = EnrollmentDAL.GetCountryName(add.CountryCode);
+                    DataTable dtCountryName = dsCountry.Tables["Table"];
+                    var countryName = from p in dtCountryName.AsEnumerable()
+                                      select new
+                                      {
+                                          selectedCountry = p.Field<string>("CountryName")
+                                      };
+                    country = ", " + countryName.Select(x => x.selectedCountry).FirstOrDefault();
+                    DataSet dsState = EnrollmentDAL.GetStateName(add.StateCode);
+                    DataTable dtStateName = dsState.Tables["Table"];
+                    var stateName = from p in dtStateName.AsEnumerable()
+                                    select new
+                                    {
+                                        selectedState = p.Field<string>("StateCodeDesc")
+                                    };
+                    state = ", " + stateName.Select(x => x.selectedState).FirstOrDefault();
+                    string completeaddress = add.Address1 + strAddress2 + strAddress3 + strCity + state + strZip +
+                                             country;
+                    txtAddress.Text = completeaddress;
+                }
+                else
+                {
+                    txtAddress.Text = "No address available";
+                }
+                var identifications = EnrollmentDAL.GetIdentification(playerId, null);
+                long identificationTypeId = 0;
+                if (identifications.Count > 0)
+                {
+                    var idTypeListdataSet = EnrollmentDAL.GetIdentificationTypeList(Convert.ToInt64(Session["DefaultProp"]));
+                    foreach (var identi in identifications)
+                    {
+                        if (identi.Primary)
+                        {
+                            decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                            originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
+                            identificationTypeId = identi.IdentificationTypeId;
+                            break;
+                        }
+                    }
+                    DataTable dtIdentification = idTypeListdataSet.Tables["Table"];
+                    if (originalvalue == "" || originalvalue == null)
+                    {
+                        identificationTypeId = identifications.Select(x => x.IdentificationTypeId).FirstOrDefault();  //Rows[0].Field<long>("IdentificationTypeID");
+                        var idNumber = identifications.Select(x => x.IDNumber).FirstOrDefault(); //dtIdentification.Rows[0].Field<string>("IDNumber");
+                        decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                        originalvalue = EncryptionUtil.Decrypt(idNumber, decryptionKey);
+                    }
+                    var result = from p in dtIdentification.AsEnumerable()
+                                 where p.Field<long>("IdentificationTypeID") == identificationTypeId
+                                 select new
+                                 {
+                                     idType = p.Field<string>("IdentificationType")
+                                 };
+                    string idTypes = result.Select(x => x.idType).FirstOrDefault();
+                    txtID.Text = idTypes + ":" + " " + originalvalue;
+                }
+                else
+                {
+                    txtID.Text = "No ID available";
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnConfirmSuccess_Click(object sender, EventArgs e)
+        {
+            UpdatePlayerRecoverIDVerifiedFlag();
+            Response.Redirect($"PlayerDashBoard.aspx?UPlayerId={Session[GlobalConstants.UniversalPlayerId_Str]}&PlayerId={Session[GlobalConstants.PLAYER_ID]}");
+        }
+
+        protected void btnEditSuccess_Click(object sender, EventArgs e)
+        {
+            UpdatePlayerRecoverIDVerifiedFlag();
+            Response.Redirect("EnrollNewPlayer.aspx?Mode=Edit");
+        }
+
+        private void UpdatePlayerRecoverIDVerifiedFlag()
+        {
+            try
+            {
+                var userID = Session["LoginUserId"].ToString();
+
+                if (string.IsNullOrEmpty(userID))
+                {
+                    return;
+                }
+                
+                objPlayerManager.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID,userID);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
         protected void btnAR_Click(object sender, EventArgs e)
         {
             try
@@ -1316,6 +1460,7 @@ namespace HA.HALo.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
+
         protected void btnNA_Click(object sender, EventArgs e)
         {
             try

@@ -259,5 +259,19 @@ namespace BUSINESS.Interfaces
         List<long> GetOtherPlayerProperties(long? PropertyID = null, long? PlayerID = null, string SysSupportedName = null);
 
         KioskUrl GetKioskUrl(string userName, string domainName);
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        int GetPlayerRecoveryIDVerifiedFlag(long playerID);
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID);
     }
 }

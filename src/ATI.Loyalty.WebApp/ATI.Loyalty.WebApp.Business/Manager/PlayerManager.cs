@@ -151,7 +151,6 @@ namespace HA.HALo.WebApp.Business
                 return 0;
         }
 
-
         /// <summary>
         /// Gets the universal player identifier by card number.
         /// </summary>
@@ -165,6 +164,27 @@ namespace HA.HALo.WebApp.Business
         public string USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(string ExternalID)
         {
             return PlayerDAL.USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(ExternalID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public int GetPlayerRecoveryIDVerifiedFlag(long playerID)
+        {
+            return _playerDal.GetPlayerRecoveryIDVerifiedFlag(playerID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long playerID, string userID)
+        {
+            return _playerDal.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID,userID);
         }
 
         /// <summary>

@@ -1510,6 +1510,49 @@
     </div>
 </div>
 
+<%--player verification pop up--%>
+<div id="dvVerificationPopUp" class="modal fade">
+     <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"></h4>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdatePanel1" UpdateMode="Conditional" RenderMode="Block">
+                <ContentTemplate>
+                    <div class="modal-body" id="div3" runat="server">
+                        <div class="form-group row text-left">
+                            <div class="col-8">
+                                <asp:Label ID="lbltitle" runat="server" Text="Verify the Player Address and ID for account recovery:"></asp:Label>
+                            </div>
+                        </div>
+                        <div id="dvaddress" class="form-group row text-left" style="margin-top: 4%" runat="server">
+                            <div class="col-3">
+                                <asp:Label ID="lblAddress" Text="Address:"  runat="server"></asp:Label>                                                
+                            </div>
+                            <div class="col-6">
+                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div id="dvid" class="form-group row text-left" style="margin-top: 4%" runat="server">
+                            <div class="col-3">
+                                <asp:Label ID="lblID" runat="server" Text="ID:"></asp:Label>
+                            </div>
+                            <div class="col-6">
+                                <asp:TextBox ID="txtID" CssClass="form-control form-control-sm" width="135%" ReadOnly="true" runat="server" ></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <asp:Button ID="btnEdit" runat="server" Text="Edit" CssClass="btn btn-sm btn-info" OnClick="btnEditSuccess_Click"/>
+                            <asp:Button ID="btnConfirm" runat="server" Text="Confirm" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
+                            <asp:Button ID="btnSkip" runat="server" Text="Skip" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+     </div>
+</div>    
+
 <%-- Balance expiration model --%>
 <div id="divbalanceExpModalPopup" class="modal fade">
     <div class="modal-dialog">
@@ -1640,6 +1683,7 @@
 
 <asp:HiddenField ID="msg1" runat="server" />
 <asp:HiddenField ID="title1" runat="server" />
+<%--<asp:Button ID="btnUpdateRecoverActiveFlag" runat="server" OnClick="btnUpdateRecoverActiveFlag_Click" style="display:none" />--%>
 
 <div id="mask">
 </div>
@@ -2039,6 +2083,21 @@
             $('#btnCmntCount').click();
         }
     });
+
+    function ShowVerificationPopup() {
+        $("#dvVerificationPopUp .modal-title").html('ID Address Verification');
+        $("#dvVerificationPopUp").modal({ backdrop: 'static', keyboard: false });
+        document.getElementById('dvVerificationPopUp').style.display = "block";
+    }
+
+    function ShowProgress() {
+        var spinner = document.getElementById("pagespinner");
+        spinner.style.display = "block";
+    }
+    function padZero(UID) {
+        UID = UID + '';
+        return UID.length >= 9 ? UID : new Array(9 - UID.length + 1).join('0') + UID;
+    }
 
     function LoadPlayerDashBoard() {
         var PlayerDashBoardUrl = parent.document.URL;

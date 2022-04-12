@@ -599,6 +599,65 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public int GetPlayerRecoveryIDVerifiedFlag(long Playerid)
+        {
+            int universalId = 1;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
+
+            try
+            {
+                universalId = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.Message);
+            }
+
+            return universalId;
+        }
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID)
+        {
+            Database db = DatabaseFactory.CreateDatabase();
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope transScope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd")) 
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, Playerid);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, true);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int32, Convert.ToInt32(userID));
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1 ? true : false;
+                        transScope.Complete();
+                        transScope.Dispose();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdatePlayerArchivingRecoverIDVerifiedFlag", "PlayerDAL", ex.Message);
+                success = false;
+            }
+            return success;
+        }
+
+        /// <summary>
         /// Gets the player phone information.
         /// </summary>
         /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
