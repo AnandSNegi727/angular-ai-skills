@@ -110,7 +110,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         authorized = permissions.Contains(BULK_UPDATE);
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateAwardUpload = permissions.Contains(GlobalConstants.PRIVATEAWARDUPLOAD);
-                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.VIEWASSIGNPRIVATEAWARD);
+                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEAWARD);
                     }
                 }
             }
