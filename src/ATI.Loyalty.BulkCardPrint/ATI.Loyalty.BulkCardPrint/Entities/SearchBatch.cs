@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BatchEnrollCardPrint.Utility;
 
 namespace BatchEnrollCardPrint.Entities

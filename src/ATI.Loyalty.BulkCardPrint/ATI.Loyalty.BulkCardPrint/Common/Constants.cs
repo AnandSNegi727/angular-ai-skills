@@ -1,4 +1,4 @@
-﻿namespace BatchEnrollCardPrint.Common
+namespace BatchEnrollCardPrint.Common
 {
     public static class Constants
     {

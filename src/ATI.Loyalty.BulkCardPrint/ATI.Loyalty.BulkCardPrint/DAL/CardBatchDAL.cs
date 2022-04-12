@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using BatchEnrollCardPrint.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using BatchEnrollCardPrint.Common;
 using System.Data.Common;
 using System.Data;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using BatchEnrollCardPrint.SpyderService;
 using System.Net;
 using System.Net.Sockets;
-using HA.Common.Enrollment;
+using ATI.Loyalty.Common.Enrollment;
 using System.Configuration;
 using BatchEnrollCardPrint.SyncPlayer;
 using static BatchEnrollCardPrint.Entities.PlayerInfo;

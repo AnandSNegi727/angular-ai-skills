@@ -1,23 +1,23 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using ATI.Oasis.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Oasis.Loyalty.Common.Business.Manager.Interface;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
-using HA.HALo.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.System.Common;
 using HA.HALo.Common.Business.System.Configuration.Gateway;
-using HA.HALo.Common.Business.System.Configuration.Laws;
-using HA.HALo.Common.Business.Utilities;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.S2S;
-using HA.HALo.Common.Shared.BusinessObjects.Transaction;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using HA.HALo.Common.Shared.Constants.Laws;
-using HA.HALo.Common.Shared.Utilities;
-using CommonSharedEntity = HA.HALo.Common.Shared.Entity;
+using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
+using ATI.Loyalty.Common.Shared.Utilities;
+using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace BatchEnrollCardPrint.SyncPlayer
 {

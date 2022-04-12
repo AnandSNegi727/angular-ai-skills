@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using BatchEnrollCardPrint.Entities;
 using System.Collections.Generic;
 using BatchEnrollCardPrint.Enum;

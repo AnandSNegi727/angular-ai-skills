@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading;
 using System.Windows;
@@ -11,11 +11,11 @@ using BatchEnrollCardPrint.Entities;
 using BatchEnrollCardPrint.Enum;
 //using BatchEnrollCardPrint.Printing;
 //using BatchEnrollCardPrint.Printing.Common;
-using HA.Common.CardPrinter;
+using ATI.Loyalty.Common.CardPrinter;
 using System.Data;
 using System.Drawing.Printing;
 using System.Drawing;
-using HA.PrinterTemplate;
+using ATI.Loyalty.PrinterTemplate;
 using System.IO;
 
 namespace BatchEnrollCardPrint.Controls
