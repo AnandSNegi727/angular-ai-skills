@@ -2984,7 +2984,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         List<Ati.Buckets.Models.BO.PlayerCompTransactionDetail> PlayerTransactionDetail(long transactionId, long sessionUserId);
 
         [OperationContract]
-        List<ExclusionPlanName> GetExclusionPlanNames();
+        List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null);
 
         [OperationContract]
         int ApplyExceptions(Ati.Buckets.Models.BO.BalanceExpiration balanceExpiration);

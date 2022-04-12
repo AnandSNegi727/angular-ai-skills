@@ -3713,6 +3713,6 @@ namespace HA.HALo.WebApp.Entity
         /// </summary>
         public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
         public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
-       
+        public bool VIEWASSIGNPRIVATEAWARD { get; set; }
     }
 }

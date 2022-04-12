@@ -1,3 +1,30 @@
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.DAL;
+using BUSINESS.Manager;
+using ClosedXML.Excel;
+using Entity;
+using HA.Flex.DAL;
+using HA.Flex.Data;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.BUSINESS;
+using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonHelper;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Utils;
+using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,40 +36,12 @@ using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.Enums;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using BUSINESS.Manager;
-using ClosedXML.Excel;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BucketApiEnums;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
 namespace HA.HALo.WebApp
 {
-    public partial class DashBoardBucketAwards : BasePage
+	public partial class DashBoardBucketAwards : BasePage
     {
         DashBoardBucketAwardManager objBucketAward = new DashBoardBucketAwardManager();
         /// <summary>
@@ -96,9 +95,9 @@ namespace HA.HALo.WebApp
         {
             get
             {
-                if (Session["Deceased"] != null)
+                if (Session[GlobalConstants.DECEASED] != null)
                 {
-                    return (bool)Session["Deceased"];
+                    return (bool)Session[GlobalConstants.DECEASED];
                 }
                 else
                 {
@@ -110,7 +109,7 @@ namespace HA.HALo.WebApp
             }
             set
             {
-                Session["Deceased"] = value;
+                Session[GlobalConstants.DECEASED] = value;
             }
         }
         /// <summary>
@@ -123,9 +122,9 @@ namespace HA.HALo.WebApp
         {
             get
             {
-                if (Session["IsTempPlayer"] != null)
+                if (Session[IS_TEMP_PLAYER] != null)
                 {
-                    return (bool)Session["IsTempPlayer"];
+                    return (bool)Session[IS_TEMP_PLAYER];
                 }
                 else
                 {
@@ -137,8 +136,8 @@ namespace HA.HALo.WebApp
             }
             set
             {
-                Session["IsTempPlayer"] = value;
-            }
+                Session[IS_TEMP_PLAYER] = value;
+            } 
         }
         /// <summary>
         /// Gets or sets a value indicating whether this instance is merge victim.
@@ -150,9 +149,9 @@ namespace HA.HALo.WebApp
         {
             get
             {
-                if (Session["IsMergeVictim"] != null)
+                if (Session[IS_MERGE_VICTIM] != null)
                 {
-                    return (bool)Session["IsMergeVictim"];
+                    return (bool)Session[IS_MERGE_VICTIM];
                 }
                 else
                 {
@@ -324,6 +323,10 @@ namespace HA.HALo.WebApp
         private const string BUCKETVALUEFIELD = "Id";
         private const int PageCount = 10;
         private const int PageSize = 10;
+        private const string ADD = "Add";
+        private const string IS_MERGE_VICTIM = "IsMergeVictim";
+        private const string IS_TEMP_PLAYER = "IsTempPlayer";
+        private const string INFORMATION = "INFORMATION";        
         #endregion
 
         /// <summary>
@@ -333,23 +336,24 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
+            if (Session[GlobalConstants.GROUP_PERMISSION] != null)
             {
-                _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                _objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
             }
             if (Session[DEFAULT_PROP] != null)
             {
                 _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
-            if (Session["PlayerId"] != null)
+            if (Session[GlobalConstants.PLAYERID] != null)
             {
-                playerId = Convert.ToInt64(Session["PlayerId"].ToString());
+                playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
 
                 PlayerManager objPM = new PlayerManager();
                 Deceased = objPM.PlayerDeceased(playerId);
                 TempPlayer = objPM.IsTempPlayer(playerId);
 
                 btnAddBucketAward.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnAddBucketAward, null) + ";");
+                PrivateBucketAwardControlPermission();
 
                 if (!Page.IsPostBack)
                 {
@@ -365,7 +369,6 @@ namespace HA.HALo.WebApp
                     //BindBucketAward();
 
                     pnlBucketAward.Visible = false;
-                    //btnRemovePlayerOffer.Visible = false;
 
                     if (BucketInfoCollection == null)
                     {
@@ -389,7 +392,7 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    if (hdnAction.Value == "Add")
+                    if (hdnAction.Value == ADD)
                     {
                         one = dal.GetUC_X_OverrideTypeList((long)OverRideType.AddOffer)[0];
                     }
@@ -411,6 +414,12 @@ namespace HA.HALo.WebApp
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
         }
+
+        private void PrivateBucketAwardControlPermission()
+        {
+            dvPrivateFilter.Visible = dvFilterLabel.Visible = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;
+            wdgBucketAward.Columns[7].Visible = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;
+        }
         /// <summary>
         /// Handles the Unload event of the Page control.
         /// </summary>
@@ -418,17 +427,17 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Unload(object sender, EventArgs e)
         {
-            Session["DAP"] = null;
-            Session["Deceased"] = null;
-            Session["IsMergeVictim"] = null;
-            Session["IsTempPlayer"] = null;
+            Session[GlobalConstants.DAP] = null;
+            Session[GlobalConstants.DECEASED] = null;
+            Session[IS_MERGE_VICTIM] = null;
+            Session[IS_TEMP_PLAYER] = null;
         }
         /// <summary>
         /// Displays the player information.
         /// </summary>
         private void DisplayPlayerInfo()
         {
-            string str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
+            string str_UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]);
             lblUniversalPlayerID.Text = str_UniversalPlayerID;
             List<PlayerInfo> lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
             if (lstPlayerInfo.Count > 0)
@@ -542,16 +551,25 @@ namespace HA.HALo.WebApp
                 string status = chkBucketActive.Checked ? "A" : string.Empty;
                 List<BucketAward> bucketAwards = new List<BucketAward>();
                 bucketAwards = BucketAwardsStore;
+                bool? isPrivate;
 
                 List<short> bucketViewIds = GetBucketviewIds(lstBucketsAwardType.Items);
                 List<int> propertyIds = GetPropertyIds(lstPropertyAwardType.Items);
+
+                if (objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD)
+                    if (ddlIsPrivate.SelectedIndex == 0)
+                        isPrivate = null;
+                    else
+                        isPrivate = (ddlIsPrivate.SelectedValue.Equals("1")) ? true : false;
+                else
+                    isPrivate = false;
 
                 if (BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
                     || !Enumerable.SequenceEqual(bucketViewIds, BucketList) || NotAssignedBucketAward != txtFilterAwardType.Text)
                 {
                     skip = isPageChanged ? BucketAwardsStore.Count : skip;
                     top = isPageChanged ? top - BucketAwardsStore.Count : top;
-                    var bucketAwardsList = objBucketAward.GetNotAssignedBucketAward(playerId, status, skip, top, bucketViewIds, propertyIds, txtFilterAwardType.Text);
+                    var bucketAwardsList = objBucketAward.GetNotAssignedBucketAward(playerId, status, skip, top, isPrivate, bucketViewIds, propertyIds, txtFilterAwardType.Text);
 
                     if (isPageChanged && bucketAwardsList != null && bucketAwardsList.Any())
                         BucketAwardsStore.AddRange(new List<BucketAward>(bucketAwardsList.OrderBy(x => x.EndDate)));
@@ -565,6 +583,8 @@ namespace HA.HALo.WebApp
                     BucketList = bucketViewIds;
                     NotAssignedBucketAward = txtFilterAwardType.Text;
                 }
+
+                //wdgBucketAward.Columns[5].Visible = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;                    
 
                 if (bucketAwards != null && bucketAwards.Count > 0)
                 {
@@ -625,7 +645,8 @@ namespace HA.HALo.WebApp
                         StartDate = award.StartDate,
                         Status = award.Status,
                         UniversalPlayerID = award.UniversalPlayerID,
-                        BucketViewId = award.BucketViewId 
+                        BucketViewId = award.BucketViewId,
+                        IsPrivate = award.IsPrivate
                     });
 
             }
@@ -917,7 +938,7 @@ namespace HA.HALo.WebApp
                 lblPopupMessage.Text = Localize("AWARDENDDATEPASSED");
             }
             else
-            {               
+            {
                 long bucketAwardId = objBucketAward.AddAwardToPlayer(
                     bucketAwardTypeId,
                     playerId,
@@ -926,7 +947,7 @@ namespace HA.HALo.WebApp
                     startDate,
                     endDate);
                 wdwBucketAwardAction.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
-                wdwBucketAwardAction.Header.CaptionText = "INFORMATION";
+                wdwBucketAwardAction.Header.CaptionText = INFORMATION;
 
                 if (bucketAwardId > 0)
                 {
@@ -955,7 +976,6 @@ namespace HA.HALo.WebApp
 
 
             string method = string.Format(GlobalConstants.WARNING_MODAL, Localize("ADDBUCKETAWARD"), lblPopupMessage.Text);
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("ADDBUCKETAWARD"), method, true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "Awards", "ShowAlertModalPopup('','INFORMATION', '" + lblPopupMessage.Text + "');", true);
 
             pnlPopupValidation.Visible = false;
@@ -1037,11 +1057,9 @@ namespace HA.HALo.WebApp
                 }
 
                 string method = string.Format(GlobalConstants.WARNING_MODAL, Localize("VOIDBUCKETAWARD"), lblPopupMessage.Text);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("VOIDBUCKETAWARD"), method, true);
-
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "Awards", "ShowAlertModalPopup('','INFORMATION', '" + lblPopupMessage.Text + "');", true);
 
-                wdwBucketAwardAction.Header.CaptionText = "INFORMATION";
+                wdwBucketAwardAction.Header.CaptionText = INFORMATION;
 
                 pnlPopupValidation.Visible = false;
                 pnlPopupMessage.Visible = false;
@@ -1282,7 +1300,7 @@ namespace HA.HALo.WebApp
             }
 
             if (ds != null && ds.Tables.Count > 0)
-            {            
+            {
                 decimal amount = Convert.ToDecimal(ds.Tables[0].Rows[0]["IssuedAmount"] != DBNull.Value ? ds.Tables[0].Rows[0]["IssuedAmount"] : 0);
                 decimal redeemAmount = Convert.ToDecimal(ds.Tables[0].Rows[0]["RedeemedAmount"] != DBNull.Value ? ds.Tables[0].Rows[0]["RedeemedAmount"] : 0);
                 decimal availbleAmount = Convert.ToDecimal(ds.Tables[0].Rows[0]["AvailableAmount"] != DBNull.Value ? ds.Tables[0].Rows[0]["AvailableAmount"] : 0);
@@ -1312,15 +1330,15 @@ namespace HA.HALo.WebApp
                 txtUserId.Text = ds.Tables[0].Rows[0]["UserID"].ToString();
 
                 if (ds.Tables[0].Rows[0]["RedeemedDated"] != DBNull.Value)
-                {                    
+                {
                     txtRedeemedDate.Text = GetTransactionDateByServerTimeZone(ds.Tables[0].Rows[0]["RedeemedDated"].ToString());
                 }
 
                 txtRedeemedProperty.Text = ds.Tables[0].Rows[0]["RedeemedProperty"].ToString();
                 txtRedeemedLocation.Text = ds.Tables[0].Rows[0]["RedeemedLocation"].ToString();
-                
+
                 if (ds.Tables[0].Rows[0]["VoidedDate"] != DBNull.Value)
-                {                    
+                {
                     txtVoidedDate.Text = GetTransactionDateByServerTimeZone(ds.Tables[0].Rows[0]["VoidedDate"].ToString());
                 }
                 txtAreaProperty.Text = ds.Tables[0].Rows[0]["Properties"].ToString();
@@ -1341,7 +1359,7 @@ namespace HA.HALo.WebApp
                 pnlAwardDetailModalPopup.Update();
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "AlertBox", "showModalPopup('alert', '" + header + "','');", true);
             }
-        }        
+        }
 
         /// <summary>
         /// Handles the Click event of the btnExportPlayerBucketAward control.
@@ -1374,7 +1392,7 @@ namespace HA.HALo.WebApp
             string status = chkBucketActive.Checked ? "A" : string.Empty;
             List<short> bucketViewIds = GetBucketviewIds(lstBucketsAwardType.Items);
             List<int> propertyIds = GetPropertyIds(lstPropertyAwardType.Items);
-            List<BucketAward> bucketAwards = objBucketAward.GetNotAssignedBucketAward(playerId, status, 0, 200000, bucketViewIds, propertyIds, txtFilterAwardType.Text);
+            List<BucketAward> bucketAwards = objBucketAward.GetNotAssignedBucketAward(playerId, status, 0, 200000, null, bucketViewIds, propertyIds, txtFilterAwardType.Text);
             ExportGridToExcel(GetUpdatedBalance(bucketAwards), "BucketAward.xlsx", false);
         }
 
