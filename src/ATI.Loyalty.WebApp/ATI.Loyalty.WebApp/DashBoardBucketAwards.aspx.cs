@@ -344,6 +344,13 @@ namespace HA.HALo.WebApp
             {
                 _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
+            string _GroupList = string.Empty;
+            if (Session["ADGroupList"] != null)
+            {
+                _GroupList = Convert.ToString(Session["ADGroupList"]);
+            }
+            objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+
             if (Session[GlobalConstants.PLAYERID] != null)
             {
                 playerId = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
@@ -353,19 +360,12 @@ namespace HA.HALo.WebApp
                 TempPlayer = objPM.IsTempPlayer(playerId);
 
                 btnAddBucketAward.Attributes.Add("onclick", " this.disabled = true; " + ClientScript.GetPostBackEventReference(btnAddBucketAward, null) + ";");
-                PrivateBucketAwardControlPermission();
+                
 
                 if (!Page.IsPostBack)
                 {
                     hidDateFormat.Value = HttpContext.Current.Request.UserLanguages[0];
-                    string _GroupList = string.Empty;
-                    if (Session["ADGroupList"] != null)
-                    {
-                        _GroupList = Convert.ToString(Session["ADGroupList"]);
-                    }
-
-                    objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-
+                    PrivateBucketAwardControlPermission();
                     //BindBucketAward();
 
                     pnlBucketAward.Visible = false;
@@ -410,7 +410,7 @@ namespace HA.HALo.WebApp
             this.btnExportPlayerBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
             this.btnExportBucketAward.Enabled = _objGroupPermission.BUCKETAWARDSTABDISPLAYEXPORT;
 
-            FillDetail();
+            FillDetail();         
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
 
         }
