@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using HA.Common.Container;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Shared;
 using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common.Interfaces;
 using HA.HALo.Lounge.Common.ServiceContract;

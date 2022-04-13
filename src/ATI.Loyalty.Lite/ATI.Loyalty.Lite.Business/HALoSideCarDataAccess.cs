@@ -9464,7 +9464,7 @@ namespace HALo.SideCar.Business
 
         public bool RecoverIdVerified(long playerId)
         {
-            bool idVerified = true;
+            bool idVerified;
             Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
@@ -9472,13 +9472,9 @@ namespace HALo.SideCar.Business
             try
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                using (var reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        idVerified = DataParser.GetSafeBool(reader, "RecoverIDVerifiedFlagValue", true);
-                    }
-                }
+                db.AddOutParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, 1);
+                db.ExecuteDataSet(dbCommand);
+                idVerified = Convert.ToBoolean(dbCommand.Parameters["@RecoverIDVerifiedFlagValue"].Value);
             }
             catch (Exception ex)
             {

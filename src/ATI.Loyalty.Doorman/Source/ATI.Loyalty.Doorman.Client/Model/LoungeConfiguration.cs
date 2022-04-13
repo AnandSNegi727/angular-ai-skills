@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.HALo.Lounge.Common.Entity;
+using System;
 using System.Net;
+using ATI.Loyalty.Doorman.Client.Properties;
+using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Client.Model
 {
@@ -14,6 +12,14 @@ namespace HA.HALo.Lounge.Client.Model
 
         private LoungeConfiguration()
         {
+        }
+
+        public static string ColorTheme
+        {
+            get
+            {
+                return Settings.Default.ColorTheme;
+            }
         }
 
         public ApplicationData ConfigData { get; set; }

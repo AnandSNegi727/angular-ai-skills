@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +11,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using HA.HALo.Lounge.Client.ViewModel;
+using HA.HALo.Lounge.Common.Enums;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -21,25 +23,15 @@ namespace HA.HALo.Lounge.Client
     /// </summary>
     public partial class CtrlDialogBox : UserControl
     {
-        public event CloseDialogBox OnDialogClose;
-        public event CloseDialogBox OnOverride;
-        private System.Windows.Threading.DispatcherTimer tmr = null;
-
+        public event CloseDialogBox OnDialogClose;        
+        private System.Windows.Threading.DispatcherTimer tmr = null;        
         public CtrlDialogBox()
         {
             tmr = new System.Windows.Threading.DispatcherTimer();
             tmr.Tick += new EventHandler(Tmr_Tick);
-            tmr.Interval = new TimeSpan(0, 0, 15);
+            tmr.Interval = new TimeSpan(0, 0, 2);
 
             InitializeComponent();
-        }
-
-        public Visibility IsOverRideVisible
-        {
-            set
-            {
-                StkOverride.Visibility = value;
-            }
         }
 
         ~CtrlDialogBox()
@@ -52,9 +44,38 @@ namespace HA.HALo.Lounge.Client
             set
             {
                 // Start automatic timer
+                tripInfoOverRideScreen.Visibility = Visibility.Hidden;
+                BdrDenialMessage.Visibility = Visibility.Collapsed;
+                gridPlayerInfo.Visibility = Visibility.Hidden;
                 tmr.Start();
                 Close.Focus();
-                TxtMessage.Text = value;
+                TxtMessage.Text = (value ?? string.Empty).ToUpper();
+            }
+        }
+
+        public void ShowTripInfo(LoungeAccess LoungeData, string MessageText)
+        {
+            TxtMessage.Text = MessageText.ToUpper();
+            lblDenialMessage.Text = string.Empty;
+            BdrDenialMessage.Visibility = Visibility.Collapsed;
+            Close.Focus();
+            if (LoungeData.DenialReasonCode == DenialReasonCode.DNQ)
+            {
+                tripInfoOverRideScreen.Visibility = Visibility.Visible;
+                gridPlayerInfo.Visibility = Visibility.Visible;
+                tripInfoOverRideScreen.Show(LoungeData);
+                gridPlayerInfo.DataContext = LoungeData;
+                if (!string.IsNullOrEmpty(LoungeData.DenialReason))
+                {
+                    BdrDenialMessage.Visibility = Visibility.Visible;
+                    lblDenialMessage.Text = LoungeData.DenialReason;
+                }
+            }
+            else
+            {
+                tmr.Start();
+                tripInfoOverRideScreen.Visibility = Visibility.Hidden;
+                gridPlayerInfo.Visibility = Visibility.Hidden;
             }
         }
 
@@ -69,7 +90,6 @@ namespace HA.HALo.Lounge.Client
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
-            IsOverRideVisible = System.Windows.Visibility.Collapsed;
             this.Visibility = System.Windows.Visibility.Collapsed;
 
             tmr.Stop();
@@ -80,26 +100,13 @@ namespace HA.HALo.Lounge.Client
         }
 
         private void Close_GotTouchCapture(object sender, TouchEventArgs e)
-        {
-            IsOverRideVisible = System.Windows.Visibility.Collapsed;
+        {   
             this.Visibility = System.Windows.Visibility.Collapsed;
 
             tmr.Stop();
             if (OnDialogClose != null)
             {
                 OnDialogClose();
-            }
-        }
-
-        private void Override_Click(object sender, RoutedEventArgs e)
-        {
-            IsOverRideVisible = System.Windows.Visibility.Collapsed;
-            this.Visibility = System.Windows.Visibility.Collapsed;
-
-            tmr.Stop();
-            if (OnOverride != null)
-            {
-                OnOverride();
             }
         }
     }
