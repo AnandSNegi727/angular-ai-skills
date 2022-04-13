@@ -47,9 +47,6 @@
     <Reference Include="ATI.Loyalty.Common.CardReader, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.CardReader.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.CardReader.dll</HintPath>
     </Reference>
-    <Reference Include="HA.Common.CardReader">
-      <HintPath>R:\HA.Common.CardReader.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Configuration.Install" />

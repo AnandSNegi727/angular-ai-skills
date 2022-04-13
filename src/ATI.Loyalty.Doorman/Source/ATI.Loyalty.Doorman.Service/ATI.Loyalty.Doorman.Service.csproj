@@ -44,13 +44,6 @@
     <Reference Include="Excel, Version=2.1.2.3, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Excel.2.1.2.3\lib\Excel.dll</HintPath>
     </Reference>
-    <Reference Include="HA.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Common\Internal\HA.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="HA.Common.Authentication">
-      <HintPath>..\..\..\Common\Internal\HA.Common.Authentication.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.0.4.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\Microsoft.DotNet.PlatformAbstractions.2.0.4\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
     </Reference>
