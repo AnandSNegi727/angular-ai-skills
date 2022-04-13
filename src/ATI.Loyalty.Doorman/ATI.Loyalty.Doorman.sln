@@ -57,6 +57,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Client.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Service.UnitTest", "Tests\Unit Tests\ATI.Loyalty.Doorman.Service.UnitTest\ATI.Loyalty.Doorman.Service.UnitTest.csproj", "{71FB3C65-FD0C-4669-BBB8-94A9F483169E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Data.Test", "Tests\Unit Tests\ATI.Loyalty.Doorman.Data.Test\ATI.Loyalty.Doorman.Data.Test.csproj", "{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -281,6 +283,18 @@ Global
 		{71FB3C65-FD0C-4669-BBB8-94A9F483169E}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{71FB3C65-FD0C-4669-BBB8-94A9F483169E}.Release|x86.ActiveCfg = Release|Any CPU
 		{71FB3C65-FD0C-4669-BBB8-94A9F483169E}.Release|x86.Build.0 = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Debug|x86.Build.0 = Debug|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|x86.ActiveCfg = Release|Any CPU
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -306,8 +320,10 @@ Global
 		{92DF16C3-B61D-494D-B024-0C9BE6D62686} = {BE37DB39-4F01-403D-B445-99688075B835}
 		{DACF26B8-1429-4F3C-937E-04B7E281E1FA} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
 		{71FB3C65-FD0C-4669-BBB8-94A9F483169E} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
+		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		EnterpriseLibraryConfigurationToolBinariesPath = .505.0\lib\NET35;erception.2.1.505.0\lib\NET35;eLibrary.Common.5.0.505.0\lib\NET35;eLibrary.Data.5.0.505.0\lib\NET35;eLibrary.Logging.5.0.505.0\lib\NET35
 		SolutionGuid = {026EEB20-5272-46B5-BF11-3B575CE79FF6}
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
