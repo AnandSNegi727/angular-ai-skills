@@ -344,12 +344,12 @@ namespace HA.HALo.WebApp
             {
                 _propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
             }
-            string _GroupList = string.Empty;
+            string _groupList = string.Empty;
             if (Session["ADGroupList"] != null)
             {
-                _GroupList = Convert.ToString(Session["ADGroupList"]);
+                _groupList = Convert.ToString(Session["ADGroupList"]);
             }
-            objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+            objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_groupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
             if (Session[GlobalConstants.PLAYERID] != null)
             {
