@@ -252,6 +252,7 @@
 		<col key="yes" def="s72">Name</col>
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
+		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
 		<row><td>ISXMLCFG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isxmlcfg.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
@@ -340,10 +341,10 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td>{9E0DA818-21B0-4DC2-8353-9BC178C1EF20}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.inventorycashche2</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>{69A83319-DF7E-4486-9451-DDBF9F4E82C0}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllOtherFiles</td><td>{9DC07C78-6A99-4976-9DBD-8A4EA862B28E}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>Dlls</td><td>{0F20B56C-34DD-437E-8AEA-7F217520DF83}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>GiftPointsRedemptionClient.exe</td><td>{3A9A917F-CFB1-419E-AA4F-5000F3AFA978}</td><td>INSTALLDIR</td><td>264</td><td/><td>giftpointsredemptionclient.e</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>GiftPointsRedemptionClient.exe.config</td><td>{69A83319-DF7E-4486-9451-DDBF9F4E82C0}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1039,7 +1040,7 @@
 	<table name="CreateFolder">
 		<col key="yes" def="s72">Directory_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>INSTALLDIR</td><td>GiftPointsRedemptionClient.exe.config</td></row>
+		<row><td>INSTALLDIR</td><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td></row>
 	</table>
 
 	<table name="CustomAction">
@@ -1051,6 +1052,10 @@
 		<col def="S255">ISComments</col>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
+		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>ISXmlCosting</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlCosting</td><td/><td/></row>
 		<row><td>ISXmlFinalize</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlFinalize</td><td/><td/></row>
 		<row><td>ISXmlInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlInstall</td><td/><td/></row>
@@ -1866,10 +1871,10 @@
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>InventoryCashCheckout</td><td>ATI.Loyalty.InventoryCashCheckout.exe</td></row>
+		<row><td>InventoryCashCheckout</td><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td></row>
 		<row><td>InventoryCashCheckout</td><td>AllOtherFiles</td></row>
 		<row><td>InventoryCashCheckout</td><td>Dlls</td></row>
-		<row><td>InventoryCashCheckout</td><td>GiftPointsRedemptionClient.exe</td></row>
-		<row><td>InventoryCashCheckout</td><td>GiftPointsRedemptionClient.exe.config</td></row>
 	</table>
 
 	<table name="File">
@@ -1884,8 +1889,8 @@
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>giftpointsredemptionclient.e</td><td>GiftPointsRedemptionClient.exe</td><td>GIFTPO~1.EXE|GiftPointsRedemptionClient.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>1</td><td/></row>
-		<row><td>giftpointsredemptionclient.e1</td><td>AllOtherFiles</td><td>GIFTPO~1.CON|GiftPointsRedemptionClient.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.inventorycashche</td><td>AllOtherFiles</td><td>ATILOY~1.CON|ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES6&gt;\ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.inventorycashche2</td><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES6&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2033,10 +2038,10 @@
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td/><td/><td>_2CE794AC_80A0_4F3D_8C88_284CD0F72A4B_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td><td/><td/><td>_6E9C411C_FECF_4742_B413_B4B92741AE7C_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllOtherFiles</td><td/><td/><td>_F081459C_487D_4C00_AB7D_D0B48E88EF73_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>Dlls</td><td/><td/><td>_E8BD4B69_90E7_4E76_8BA9_7CE268DA1A0B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>GiftPointsRedemptionClient.exe</td><td/><td/><td>_1C668606_1F97_4BCA_B80C_4A9F2FE6B70E_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>GiftPointsRedemptionClient.exe.config</td><td/><td/><td>_6E9C411C_FECF_4742_B413_B4B92741AE7C_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2376,9 +2381,9 @@
 		<row><td>PATH_TO_RELEASE_FILES3</td><td>&lt;ISProjectFolder&gt;\..\..\..\..\HALo eOffers ATI\HALo.SideCar\HALo.SideCar\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES5</td><td>&lt;ISProjectFolder&gt;\..\..\Sidecar\HALo.SideCar.Client.AutoUpdater\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.InventoryCashCheckout\ATI.Loyalty.InventoryCashCheckout\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Gateway\Open\Source\Penn.SeeSide.WinService\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES8</td><td>&lt;ISProjectFolder&gt;\..\..\UI\GiftPointRedemption\Source\AwardPurchases\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES8</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.InventoryCashCheckout\ATI.Loyalty.InventoryCashCheckout\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -6134,7 +6139,7 @@
 		<row><td>ID_STRING3084</td><td>1033</td><td>setting[@name="UseLegacyCard" and @serializeAs="String"]</td><td>0</td><td/><td>-475681200</td></row>
 		<row><td>ID_STRING3085</td><td>1033</td><td>value</td><td>0</td><td/><td>-475681200</td></row>
 		<row><td>ID_STRING3086</td><td>1033</td><td>1</td><td>0</td><td/><td>-475679152</td></row>
-		<row><td>ID_STRING3087</td><td>1033</td><td>GiftPointsRedemptionClient.exe.config</td><td>0</td><td/><td>-1977164884</td></row>
+		<row><td>ID_STRING3087</td><td>1033</td><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>0</td><td/><td>1781155465</td></row>
 		<row><td>ID_STRING3088</td><td>1033</td><td>configuration</td><td>0</td><td/><td>-1977162836</td></row>
 		<row><td>ID_STRING3089</td><td>1033</td><td>configSections</td><td>0</td><td/><td>-1977162836</td></row>
 		<row><td>ID_STRING309</td><td>1033</td><td>log4net</td><td>0</td><td/><td>1118164206</td></row>
@@ -8690,7 +8695,7 @@
 		<col def="I4">ISAttributes</col>
 		<col def="S0">SelectionNamespaces</col>
 		<col def="S255">Encoding</col>
-		<row><td>ISXmlFile1</td><td>##ID_STRING3087##</td><td>GiftPointsRedemptionClient.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
+		<row><td>ISXmlFile1</td><td>##ID_STRING3087##</td><td>ATI.Loyalty.InventoryCashCheckout.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
 	</table>
 
 	<table name="ISXmlLocator">
@@ -8714,15 +8719,15 @@
 		<row><td>NewShortcut1_81216B44807C4DFCAEC2C044A4836D22.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_8BE999A30BC644B2822CF3033352F8F4.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_8EAA4EBE0170467DAEB9BCAF6BC7EF9C.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\HALo.SideCar.Client.exe</td><td>0</td></row>
-		<row><td>NewShortcut1_9ED3C62201B2420FBBF218CEAB2E3102.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_A9E4C24D160347F6B761422B490AF62E.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_E4FB106C2DA94ACF9C3EAF30B9300878.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_E86B8D17B499453799921FC77471FC47.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\HALo.SideCar.Client.AutoUpdater.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_FCC21115761A4943AA19A55137FD9644.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_47C6ADCFCF6641638C02A0C511A10056.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
+		<row><td>NewShortcut2_689874E5B25C4E4FB5366F5B68E217E0.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\ATI.Loyalty.InventoryCashCheckout.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_788C686DA28D44089EF5CEB6B46DDC1D.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_87566F2F1FE54C979AC5B88546D8021B.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES6&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_C266CFA690D84094BA48F5DE6A8B53E6.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
-		<row><td>NewShortcut2_C558E4B4EC834F9FA17A6DE4152336A0.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_E2E07C7C97A84EB9BED5F4A92F989740.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES8&gt;\GiftPointsRedemptionClient.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_F70F6050C7F1423696E9C17C9484DE99.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 	</table>
@@ -8766,6 +8771,10 @@
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6601</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>ISXmlCosting</td><td/><td>1502</td><td>This action is required for XML configuration to function properly.</td><td/></row>
 		<row><td>ISXmlFinalize</td><td/><td>6602</td><td>This action is required for XML configuration to function properly.</td><td/></row>
 		<row><td>ISXmlInstall</td><td/><td>4001</td><td>This action is required for XML configuration to function properly.</td><td/></row>
@@ -9434,8 +9443,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING2932##</td><td>GiftPointsRedemptionClient.exe</td><td>[INSTALLDIR]GiftPointsRedemptionClient.exe</td><td/><td/><td/><td>NewShortcut1_9ED3C62201B2420FBBF218CEAB2E3102.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING2933##</td><td>GiftPointsRedemptionClient.exe</td><td>[INSTALLDIR]GiftPointsRedemptionClient.exe</td><td/><td/><td/><td>NewShortcut2_C558E4B4EC834F9FA17A6DE4152336A0.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING2932##</td><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td>[INSTALLDIR]ATI.Loyalty.InventoryCashCheckout.exe</td><td/><td/><td/><td>NewShortcut1_E4FB106C2DA94ACF9C3EAF30B9300878.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING2933##</td><td>ATI.Loyalty.InventoryCashCheckout.exe</td><td>[INSTALLDIR]ATI.Loyalty.InventoryCashCheckout.exe</td><td/><td/><td/><td>NewShortcut2_689874E5B25C4E4FB5366F5B68E217E0.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">
