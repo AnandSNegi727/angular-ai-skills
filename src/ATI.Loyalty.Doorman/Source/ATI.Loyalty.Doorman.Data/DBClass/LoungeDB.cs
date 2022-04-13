@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HA.HALo.Lounge.Common.Interfaces;
-using HA.Common.Container;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Utilities;
 using System.Data;
 using System.Data.Common;
 using System.Data.Sql;

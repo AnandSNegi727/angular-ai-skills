@@ -162,13 +162,15 @@ namespace HA.HALo.WebApp.Business
         /// Gets the active offer master.
         /// </summary>
         /// <returns></returns>
-        public DataSet GetActiveOfferMaster()
+        public DataSet GetActiveOfferMaster(bool? isPrivate = null)
         {
             DataSet ds = new DataSet();
             try
             {
                 Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_X_OfferMaster_GetActive);
+                if (isPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, isPrivate.Value);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)

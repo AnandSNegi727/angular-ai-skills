@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.DAL;
 using GiftPointsRedemptionClient.Entities;

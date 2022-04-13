@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -63,7 +63,7 @@ namespace BalanceLookupWidget
             }
             try
             {
-                string path = targetDirectory + "BalanceLookupWidget.exe";
+                string path = targetDirectory + "ATI.Loyalty.Lookup.exe";
 
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
 

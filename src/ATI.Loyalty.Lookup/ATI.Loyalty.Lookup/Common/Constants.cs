@@ -1,4 +1,4 @@
-﻿namespace BalanceLookupWidget.Common
+namespace BalanceLookupWidget.Common
 {
     /// <summary>
     /// Application Setting Constants

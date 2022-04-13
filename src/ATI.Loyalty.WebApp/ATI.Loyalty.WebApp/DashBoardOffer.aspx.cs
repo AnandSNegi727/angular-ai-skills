@@ -2133,6 +2133,11 @@ namespace HA.HALo.WebApp
                     btnReserveOffer.Enabled = Archived ? false : true;
                 }
                 btnViewPlayerOffer.Enabled = true;
+                Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
+                if (lblPrivate.ToolTip == "Y" && !objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER)
+                {
+                    btnRemovePlayerOffer.Enabled = false;
+                }
 
             }
             else

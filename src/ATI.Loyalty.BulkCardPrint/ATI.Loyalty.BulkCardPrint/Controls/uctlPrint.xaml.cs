@@ -1,22 +1,18 @@
-﻿using System;
-using System.Linq;
+using System;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using ATI.Loyalty.Common.CardPrinter;
+using ATI.Loyalty.PrinterTemplate;
 using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
 using BatchEnrollCardPrint.Enum;
-//using BatchEnrollCardPrint.Printing;
-//using BatchEnrollCardPrint.Printing.Common;
-using HA.Common.CardPrinter;
-using System.Data;
-using System.Drawing.Printing;
-using System.Drawing;
-using HA.PrinterTemplate;
-using System.IO;
+using ATI.Loyalty.BulkCardPrint.Properties;
 
 namespace BatchEnrollCardPrint.Controls
 {
@@ -73,9 +69,9 @@ namespace BatchEnrollCardPrint.Controls
             ZipCodeTextBox.Text = App.PrintBatch.ConfigInfo.ZipCode;
             TempCardsTextBox.Text = Convert.ToString(App.ConfigValues.DefaultNumberToPrint);
 
-            PrinterNameTextBox.Text = Properties.Settings.Default.PrinterName;
-            PrintIntervalTextBox.Text = Properties.Settings.Default.PrintInterval;
-            EnocoderTypeComboBox.SelectedValue = Properties.Settings.Default.EncoderType;
+            PrinterNameTextBox.Text = Settings.Default.PrinterName;
+            PrintIntervalTextBox.Text = Settings.Default.PrintInterval;
+            EnocoderTypeComboBox.SelectedValue = Settings.Default.EncoderType;
         }
         private void StartPrint()
         {            
@@ -614,10 +610,10 @@ namespace BatchEnrollCardPrint.Controls
         private void StartButton_OnClick(object sender, RoutedEventArgs e)
         {
             //Save Config Value
-            Properties.Settings.Default.PrinterName = PrinterNameTextBox.Text;
-            Properties.Settings.Default.PrintInterval = PrintIntervalTextBox.Text;
-            Properties.Settings.Default.EncoderType = EnocoderTypeComboBox.SelectedValue.ToString();
-            Properties.Settings.Default.Save();
+            Settings.Default.PrinterName = PrinterNameTextBox.Text;
+            Settings.Default.PrintInterval = PrintIntervalTextBox.Text;
+            Settings.Default.EncoderType = EnocoderTypeComboBox.SelectedValue.ToString();
+            Settings.Default.Save();
 
             if (App.PrintBatch.BatchStage == BatchStage.Idle)
             { StartPrint(); }

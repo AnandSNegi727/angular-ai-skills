@@ -1,7 +1,7 @@
-﻿using GiftPointsRedemptionClient.Common;
+using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
 using GiftPointsRedemptionClient.Logging;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;

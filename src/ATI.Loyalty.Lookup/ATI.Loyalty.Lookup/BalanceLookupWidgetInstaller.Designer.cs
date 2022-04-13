@@ -1,4 +1,4 @@
-﻿namespace BalanceLookupWidget
+namespace BalanceLookupWidget
 {
     partial class BalanceLookupWidgetInstaller
     {

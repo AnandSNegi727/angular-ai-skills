@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using HA.HALo.Lounge.Client.Model;
 using System.Threading;
@@ -24,7 +24,7 @@ namespace HA.HALo.Lounge.Client
             {
                 if (LoungeConfiguration.Instance().IsSuccess)
                 {
-                    ((MainWindow)this.Parent).NavigateTo(new Login());
+                    Utility.Utility.NavigateTo(new Login());                    
                 }
                 else
                 {
@@ -35,7 +35,7 @@ namespace HA.HALo.Lounge.Client
 
         private void dBox_OnDialogClose()
         {
-            ((MainWindow)Parent).Close();
+            App.Current.MainWindow.Close();            
         }
     }
 }

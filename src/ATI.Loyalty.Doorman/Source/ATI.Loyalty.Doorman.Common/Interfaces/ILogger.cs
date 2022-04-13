@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Common.Interfaces

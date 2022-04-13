@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.ServiceModel;
 using System.ServiceProcess;
-using HA.Common.Container;
+using ATI.Loyalty.Common.Container;
 using HA.HALo.Lounge.Business.LoginManager;
 using HA.HALo.Lounge.Business.PlayerInfoManager;
 using HA.HALo.Lounge.Business.RedemptionManager;

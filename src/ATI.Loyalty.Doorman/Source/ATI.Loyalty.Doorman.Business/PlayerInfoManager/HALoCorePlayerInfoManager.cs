@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using HA.HALo.Lounge.Common;
 using HA.HALo.Lounge.Common.Entity;

@@ -3714,5 +3714,15 @@ namespace HA.HALo.WebApp.Entity
         public bool MASSRECOVERARCHIVEDACCOUNTS { get; set; }
         public bool VIEWASSIGNPLAYERPRIVATEOFFER { get; set; }
         public bool VIEWASSIGNPRIVATEAWARD { get; set; }
+        /// <summary>
+        /// Allow user to delete player private offer
+        /// </summary>
+        public bool DELETEPLAYERPRIVATEOFFER { get; set; }
+
+        /// <summary>
+        /// Allow user to delete private offer
+        /// </summary>
+        public bool DELETEPRIVATEOFFER { get; set; }
+
     }
 }

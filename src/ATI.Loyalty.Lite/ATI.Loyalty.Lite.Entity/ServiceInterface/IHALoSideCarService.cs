@@ -1331,7 +1331,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         [OperationContract]
         bool RecoverIdVerified(long playerId);
         [OperationContract]
-        bool UpdateIdVerificationStatus(bool idVerified, long playerId);
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long logedInUser);
 
         [OperationContract]
         bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID);
