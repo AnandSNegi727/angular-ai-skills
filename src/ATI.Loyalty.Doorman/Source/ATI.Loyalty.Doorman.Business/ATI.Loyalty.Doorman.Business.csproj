@@ -274,6 +274,10 @@
       <Project>{BBB395EE-0B18-495A-AD87-7ED356226FBC}</Project>
       <Name>ATI.Loyalty.Doorman.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway\ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway.csproj">
+      <Project>{D71ED5BB-B309-4CC9-8E87-D577D5421659}</Project>
+      <Name>ATI.Loyalty.Doorman.Gateways.IPlayerInfoGateway</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.Doorman.PlayerInfoGatewayClient\ATI.Loyalty.Doorman.PlayerInfoGatewayClient.csproj">
       <Project>{B84CEC7D-605D-46C4-9B8F-15ECEEB2CDC7}</Project>
       <Name>ATI.Loyalty.Doorman.PlayerInfoGatewayClient</Name>

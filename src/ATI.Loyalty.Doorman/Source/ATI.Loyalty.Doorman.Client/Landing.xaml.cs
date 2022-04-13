@@ -1,18 +1,17 @@
+using System;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Client.Model;
-using HA.HALo.Lounge.Common.Entity;
 using System.Windows.Threading;
-using System.Threading;
 using ATI.Loyalty.Common.CardReader;
 using ATI.Loyalty.Common.CardReader.Factory;
-using ATI.Loyalty.Common.CardReader.Serial;
-using System.Configuration;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader.Parser;
-using System;
-using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Common.CardReader.Serial;
+using ATI.Loyalty.Doorman.Client.LoungeClient;
+using HA.HALo.Lounge.Client.Model;
+using HA.HALo.Lounge.Client.ViewModel;
+using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Client
 {
@@ -212,7 +211,7 @@ namespace HA.HALo.Lounge.Client
                 {
                     try
                     {
-                        PlayerInfoResponse info = LoungeModel.GetPlayerInfo(universalID, landingVM.LocationID);
+                        Common.Entity.PlayerInfoResponse info = LoungeModel.GetPlayerInfo(universalID, landingVM.LocationID);
 
                         if (info == null)
                         {
@@ -267,7 +266,7 @@ namespace HA.HALo.Lounge.Client
 
         }
 
-        private void AdmitGuest(string universalID, PlayerInfoResponse info)
+        private void AdmitGuest(string universalID, Common.Entity.PlayerInfoResponse info)
         {
 
             LandingVM landingVM = this.DataContext as LandingVM;

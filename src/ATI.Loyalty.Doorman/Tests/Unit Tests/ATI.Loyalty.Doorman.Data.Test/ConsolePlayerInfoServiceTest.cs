@@ -162,7 +162,7 @@ namespace HA.Test.HALo.Lounge.Data
             try
             {
                 c_playerInfoList actual = target.getPlayerInfo(Request);
-                HASerializer<c_playerInfoList> serializer = new HASerializer<c_playerInfoList>();
+                ATISerializer<c_playerInfoList> serializer = new ATISerializer<c_playerInfoList>();
                 String serializedPlayerInfo = serializer.Serialize(actual);
                 serializedPlayerInfo.Trim();
             }

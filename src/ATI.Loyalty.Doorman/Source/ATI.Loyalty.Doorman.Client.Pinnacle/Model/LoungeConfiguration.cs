@@ -1,7 +1,7 @@
 using System;
-using HA.HALo.Lounge.Client.Properties;
-using HA.HALo.Lounge.Common.Entity;
 using System.Net;
+using ATI.Loyalty.Doorman.Client.Pinnacle.Properties;
+using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Client.Model
 {

@@ -1,12 +1,12 @@
+using System.Net;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using HA.HALo.Lounge.Client.Model;
-using HA.HALo.Lounge.Common.Entity;
-using HA.HALo.Lounge.Client.ViewModel;
-using HA.HALo.Lounge.Client.Properties;
-using System.Threading;
 using System.Windows.Threading;
-using System.Net;
+using ATI.Loyalty.Doorman.Client.Pinnacle.Properties;
+using HA.HALo.Lounge.Client.Model;
+using HA.HALo.Lounge.Client.ViewModel;
+using HA.HALo.Lounge.Common.Entity;
 
 namespace HA.HALo.Lounge.Client
 {

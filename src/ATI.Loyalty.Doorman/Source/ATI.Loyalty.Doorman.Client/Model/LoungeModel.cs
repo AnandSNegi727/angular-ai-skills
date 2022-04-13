@@ -14,7 +14,7 @@ namespace HA.HALo.Lounge.Client.Model
         {
             try
             {
-                using (LoungeClient.LoungeServiceClient client = new LoungeClient.LoungeServiceClient())
+                using (ATI.Loyalty.Doorman.Client.LoungeClient.LoungeServiceClient client = new ATI.Loyalty.Doorman.Client.LoungeClient.LoungeServiceClient())
                 {
                     return client.Login(userName, password, domain, locationID);
                 }

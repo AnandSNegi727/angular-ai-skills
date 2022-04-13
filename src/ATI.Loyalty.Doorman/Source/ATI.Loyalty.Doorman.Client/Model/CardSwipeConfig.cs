@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.HALo.Lounge.Client.Properties;
+using ATI.Loyalty.Doorman.Client.Properties;
 
 namespace HA.HALo.Lounge.Client.Model
 {
