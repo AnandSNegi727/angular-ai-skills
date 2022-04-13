@@ -202,6 +202,100 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
+        [TestMethod]
+        public void Execute_GetActiveOfferMaster_When_ValidData_NonPrivateOffer()
+        {           
+            DataTable dt = new DataTable();
+            dt.Clear();
+            dt.Columns.Add("OfferId");
+            dt.Columns.Add("offertypeid");
+            dt.Columns.Add("offername");
+            dt.Columns.Add("OfferCode");
+            dt.Columns.Add("offertypename");
+            dt.Columns.Add("AvailableStartDate");
+            dt.Columns.Add("AvailableEndDate");
+            dt.Columns.Add("IsPrivate");
+            DataRow dr = dt.NewRow();
+            dr["OfferId"] = "26";
+            dr["offertypeid"] = "7";
+            dr["offername"] = "Normaloffer";
+            dr["OfferCode"] = "MCTTRDC8M";
+            dr["offertypename"] = "Hotel";
+            dr["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            dr["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            dr["IsPrivate"] = "0";
+           
+            dt.Rows.Add(dr);
+
+            DataSet ds = new DataSet();
+            ds.Tables.Add(dt);
+
+            //Arrange
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(ds);
+
+            //Act
+            var actual = _dashBoardOfferManager.GetActiveOfferMaster(false);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Tables.Count);
+            Assert.AreEqual("0", actual.Tables[0].Rows[0]["IsPrivate"].ToString());
+        }
+
+        [TestMethod]
+        public void Execute_GetActiveOfferMaster_When_ValidData_AllOffer()
+        {
+            DataTable dt = new DataTable();
+            dt.Clear();
+            dt.Columns.Add("OfferId");
+            dt.Columns.Add("offertypeid");
+            dt.Columns.Add("offername");
+            dt.Columns.Add("OfferCode");
+            dt.Columns.Add("offertypename");
+            dt.Columns.Add("AvailableStartDate");
+            dt.Columns.Add("AvailableEndDate");
+            dt.Columns.Add("IsPrivate");
+            DataRow dr = dt.NewRow();
+            dr["OfferId"] = "26";
+            dr["offertypeid"] = "7";
+            dr["offername"] = "Normaloffer";
+            dr["OfferCode"] = "MCTTRDC8M";
+            dr["offertypename"] = "Hotel";
+            dr["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            dr["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            dr["IsPrivate"] = "0";
+
+            dt.Rows.Add(dr);
+
+            DataRow drNew = dt.NewRow();
+            drNew["OfferId"] = "32";
+            drNew["offertypeid"] = "7";
+            drNew["offername"] = "Privateoffer";
+            drNew["OfferCode"] = "MCTTRDY0G";
+            drNew["offertypename"] = "Hotel";
+            drNew["AvailableStartDate"] = "2022-03-17 18:49:00.000";
+            drNew["AvailableEndDate"] = "2022-04-14 19:41:00.000";
+            drNew["IsPrivate"] = "1";
+
+            dt.Rows.Add(drNew);
+
+            DataSet ds = new DataSet();
+            ds.Tables.Add(dt);
+
+            //Arrange
+            _dashboardOfferDAL.Setup(x => x.GetActiveOfferMaster(It.IsAny<bool?>())).Returns(ds);
+
+            //Act
+            var actual = _dashBoardOfferManager.GetActiveOfferMaster(null);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Tables.Count);
+            Assert.AreEqual(2, actual.Tables[0].Rows.Count);
+            Assert.AreEqual("0", actual.Tables[0].Rows[0]["IsPrivate"].ToString());
+            Assert.AreEqual("1", actual.Tables[0].Rows[1]["IsPrivate"].ToString());
+        }
+
         /// <summary>
         /// Executes the get not assigned offer when valid data.
         /// </summary>

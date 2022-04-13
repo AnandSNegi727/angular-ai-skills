@@ -112,7 +112,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Offers - View Active Offers</h3>
+                    <h3 class="card-title"><%= Localize("MANAGE_OFFERS") %> </h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -141,23 +141,23 @@
                                     key="offerid" AutoGenerateBands="False" AutoGenerateColumns="False" EnableDataViewState="True" EnableAjax="false">
                                     <Columns>
                                         <ig:BoundDataField DataFieldName="OfferName" Key="OfferName" Width="26%">
-                                            <Header Text="Offer"></Header>
+                                            <Header Text="<%$Resources:OFFER_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferCode" Key="OfferCode" Width="14%">
-                                            <Header Text="OfferCode"></Header>
+                                            <Header Text="<%$Resources:OFFERCODE_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferTypeName" Key="OfferTypeName" Width="20%">
-                                            <Header Text="OfferType"></Header>
+                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" Width="20%">
-                                            <Header Text="From"></Header>
+                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableEndDate" Key="AvailableEndDate" DataFormatString="{0:MM/dd/yyyy}"
                                             Width="20%">
-                                            <Header Text="To"></Header>
+                                            <Header Text="<%$Resources:TO_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                          <ig:TemplateDataField Key="IsPrivate" Width="10%">
-                                            <Header Text="Private"></Header>
+                                            <Header Text="<%$Resources:PRIVATE_COLUMN_HEADER %>"></Header>
                                             <ItemTemplate>   
                                                 <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>                                                                                        
                                             </ItemTemplate>
@@ -184,7 +184,7 @@
                                             <div style="width: 380px">
                                                 <div id="leftColumn" style="float: left; width: 175px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Restrictions
+                                                        <%= Localize("RESTRICTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -194,7 +194,7 @@
                                                 </div>
                                                 <div id="rightColumn" style="float: right; width: 150px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Description
+                                                        <%= Localize("DESCRIPTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -342,7 +342,7 @@
                                     <div class="modal-dialog">
                                         <div class="modal-content">
                                             <div class="modal-header bg-info">
-                                                <h4 class="modal-title">AUTHORIZATION</h4>
+                                                <h4 class="modal-title"><%= Localize("AUTHORIZATION") %></h4>
                                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>

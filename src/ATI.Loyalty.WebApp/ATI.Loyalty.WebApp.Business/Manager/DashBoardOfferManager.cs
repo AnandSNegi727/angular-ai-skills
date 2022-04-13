@@ -99,9 +99,11 @@ namespace HA.HALo.WebApp.Business
             return _dashboardOfferDAL.GetOfferReason();
         }
 
+
         /// <summary>
         /// Gets the active offer master.
         /// </summary>
+        /// <param name="isPrivate"></param>
         /// <returns></returns>
         public DataSet GetActiveOfferMaster(bool? isPrivate = null)
         {

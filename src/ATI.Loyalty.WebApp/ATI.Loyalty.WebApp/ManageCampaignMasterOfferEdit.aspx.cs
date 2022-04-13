@@ -12,10 +12,11 @@ using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class ManageCampaignMasterOfferEdit : System.Web.UI.Page
+    public partial class ManageCampaignMasterOfferEdit : BasePage
     {
         #region Members
         CampaignManagementManager manager = new CampaignManagementManager();
@@ -337,7 +338,7 @@ namespace HA.HALo.WebApp
                         ddlStatus.SelectedValue = Convert.ToString(dsOfferDetails.Tables[0].Rows[0]["Active"]);
 
                         DisplayOfferRevenueCenter(offerMasterId);
-                        if(ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
+                        if (ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
                         {
                             chkKiosk.Visible = false;
                         }
@@ -872,7 +873,7 @@ namespace HA.HALo.WebApp
                 return false;
             }
 
-            if (ddlOfferType.SelectedValue!="0" && ddlOfferSubType.SelectedValue == "0")
+            if (ddlOfferType.SelectedValue != "0" && ddlOfferSubType.SelectedValue == "0")
             {
                 ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('Please select a valid Offer SubType.');", true);
                 return false;
@@ -965,7 +966,7 @@ namespace HA.HALo.WebApp
             string selectedOff = string.Empty;
             foreach (GridRecord grow in wdgMasterOfrList.Rows)
             {
-                string rowSelected = "Y";
+                string rowSelected = Localize("SELECTED");
                 string functionId = Convert.ToString(grow.Items[0].Value);
                 bool isSelected = Convert.ToBoolean(grow.Items[1].Value);
                 long segmentId = Convert.ToInt64(grow.Items[9].Value);
@@ -1015,9 +1016,9 @@ namespace HA.HALo.WebApp
             {
                 List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(item);
 
-                var privateCount = list.Where(x => x.IsPrivate).Count();
+                var privateCount = list?.Where(x => x.IsPrivate).Count();
 
-                var nonPrivateCount = list.Where(x => !x.IsPrivate).Count();
+                var nonPrivateCount = list?.Where(x => !x.IsPrivate).Count();
 
                 var selectionList = segmentCollection[item];
 
@@ -1025,24 +1026,24 @@ namespace HA.HALo.WebApp
 
                 string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
 
-                if (privateCount > 0 && selectionList.Split(',').Where(x => x.ToString() == "Y").Count() == privateCount && _objGroupPermission.MANAGEPRIVATEOFFER)
+                if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == privateCount.Value && _objGroupPermission.MANAGEPRIVATEOFFER)
                 {
                     continue;
                 }
-                else if (privateCount > 0 && selectionList.Split(',').Where(x => x.ToString() == "Y").Count() != privateCount && !chkPrivate.Checked)
+                else if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != privateCount.Value && !chkPrivate.Checked)
                 {
-                    mess = $" Private offer {offerName} can not be clubbed with non private offer."; 
+                    mess = string.Format(Localize("PRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                        
                     return false;
                 }
 
-                else if (nonPrivateCount > 0 && selectionList.Split(',').Where(x => x.ToString() == "Y").Count() == nonPrivateCount)
+                else if (nonPrivateCount.HasValue && nonPrivateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == nonPrivateCount.Value)
                 {
                     continue;
                 }
 
-                else if (nonPrivateCount > 0 && selectionList.Split(',').Where(x => x.ToString() == "Y").Count() != nonPrivateCount && chkPrivate.Checked)
+                else if (nonPrivateCount.HasValue && nonPrivateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != nonPrivateCount.Value && chkPrivate.Checked)
                 {
-                    mess = $"Non private offer {offerName} can not be clubbed with private offer.";
+                    mess = string.Format(Localize("NONPRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                    
                     return false;
                 }
 
@@ -1251,7 +1252,7 @@ namespace HA.HALo.WebApp
                         if (hasAccess != "")
                             hasAccess = hasAccess.Substring(0, hasAccess.Length - 1);
                         if (result > 0)
-                        {                            
+                        {
                             objOfferDetail.SegmentID = Convert.ToInt64(hdnSegmentID.Value);
                             ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('The changes have been successfully updated.');", true);
                             hdnError.Value = "Success";
@@ -1267,7 +1268,7 @@ namespace HA.HALo.WebApp
                 ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('The changes have not been saved.');", true);
             }
         }
-        
+
 
         private OfferMasterEx SetOfferExValues()
         {
@@ -2256,8 +2257,7 @@ namespace HA.HALo.WebApp
                 List<long> privateSegmentId = new List<long>();
                 objOfferList.ForEach((OfferDetails off) =>
                 {
-                    List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(off.SegmentID);
-                    if (list.Any(x => x.IsPrivate))
+                    if (off.IsPrivate && !privateSegmentId.Contains(off.SegmentID))
                     {
                         privateSegmentId.Add(off.SegmentID);
                     }
@@ -2274,7 +2274,6 @@ namespace HA.HALo.WebApp
         protected void btnClear_Click(object sender, EventArgs e)
         {
             ResetAll();
-
         }
 
         protected void btnAddInclude_Click(object sender, EventArgs e)
@@ -2688,8 +2687,8 @@ namespace HA.HALo.WebApp
                 long kioskDistributionId;
                 if (long.TryParse(ViewState[KIOSK_DISTRIBUTION_CHANNEL]?.ToString(), out kioskDistributionId))
                 {
-                    chkDistributionlist = !string.IsNullOrWhiteSpace(chkDistributionlist) ? 
-                        chkDistributionlist + GlobalConstants.COMMA + kioskDistributionId.ToString() 
+                    chkDistributionlist = !string.IsNullOrWhiteSpace(chkDistributionlist) ?
+                        chkDistributionlist + GlobalConstants.COMMA + kioskDistributionId.ToString()
                         : kioskDistributionId.ToString();
                 }
             }

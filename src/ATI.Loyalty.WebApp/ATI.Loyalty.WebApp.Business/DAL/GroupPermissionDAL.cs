@@ -1721,6 +1721,8 @@ namespace HA.HALo.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
 
             objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = false;
+            objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
+            objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
 
         }
         #endregion

@@ -12,10 +12,11 @@ using HA.HALo.WebApp.BUSINESS;
 using HA.Flex.DAL;
 using HA.Flex.Data;
 using ATI.Loyalty.Common.Shared;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class ConfigurationOffers : System.Web.UI.Page
+    public partial class ConfigurationOffers : BasePage
     {
         DashBoardOfferManager objOffer = new DashBoardOfferManager();
         long SessionId = 0;
@@ -76,9 +77,9 @@ namespace HA.HALo.WebApp
                     wdgOffer.DataSource = dsOffer;
                     wdgOffer.DataBind();
 
-                    this.wdgOffer.Columns[5].Hidden = false;
+                    this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = false;
                     if (_objGroupPermission != null && !_objGroupPermission.MANAGEPRIVATEOFFER)
-                        this.wdgOffer.Columns[5].Hidden = true;
+                        this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = true;
                 }
                 else
                 {
