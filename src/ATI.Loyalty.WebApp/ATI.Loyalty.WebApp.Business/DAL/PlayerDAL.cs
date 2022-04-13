@@ -613,13 +613,10 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
-                using (var reader = db.ExecuteReader(dbCommand))
-                {
-                    while (reader.Read())
-                    {
-                        idVerified = DataParser.GetSafeBool(reader, "RecoverIDVerifiedFlagValue", true);
-                    }
-                }
+                db.AddOutParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, 1);
+                db.ExecuteNonQuery(dbCommand);
+                var output = db.GetParameterValue(dbCommand, "RecoverIDVerifiedFlagValue");
+                idVerified = Convert.ToBoolean(output);
             }
             catch (Exception ex)
             {
