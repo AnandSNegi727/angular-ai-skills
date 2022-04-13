@@ -12,10 +12,11 @@ using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class ManageCampaignMasterOfferEdit : System.Web.UI.Page
+    public partial class ManageCampaignMasterOfferEdit : BasePage
     {
         #region Members
         CampaignManagementManager manager = new CampaignManagementManager();
@@ -107,6 +108,9 @@ namespace HA.HALo.WebApp
                 }
 
                 lblMessage.Text = "";
+
+                if (_objGroupPermission != null)
+                    chkPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
 
                 if (!Page.IsPostBack)
                 {
@@ -334,7 +338,7 @@ namespace HA.HALo.WebApp
                         ddlStatus.SelectedValue = Convert.ToString(dsOfferDetails.Tables[0].Rows[0]["Active"]);
 
                         DisplayOfferRevenueCenter(offerMasterId);
-                        if(ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
+                        if (ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
                         {
                             chkKiosk.Visible = false;
                         }
@@ -860,6 +864,7 @@ namespace HA.HALo.WebApp
             }
         }
 
+        Dictionary<long, string> selectedOfferIds = new Dictionary<long, string>();
         private bool Validation()
         {
             if (chklstproperties.SelectedValue != "0" && ddlDisclaimer.SelectedValue == "0") // Because Disclaimer dropdown will be populated, when OfferType --> OfferSubType and Property have been selected.
@@ -868,7 +873,7 @@ namespace HA.HALo.WebApp
                 return false;
             }
 
-            if (ddlOfferType.SelectedValue!="0" && ddlOfferSubType.SelectedValue == "0")
+            if (ddlOfferType.SelectedValue != "0" && ddlOfferSubType.SelectedValue == "0")
             {
                 ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('Please select a valid Offer SubType.');", true);
                 return false;
@@ -955,14 +960,40 @@ namespace HA.HALo.WebApp
                 }
             }
             bool valid = false;
+            Dictionary<long, string> selectedSegment = new Dictionary<long, string>();
 
+            string status = string.Empty;
+            string selectedOff = string.Empty;
             foreach (GridRecord grow in wdgMasterOfrList.Rows)
             {
+                string rowSelected = Localize("SELECTED");
                 string functionId = Convert.ToString(grow.Items[0].Value);
                 bool isSelected = Convert.ToBoolean(grow.Items[1].Value);
+                long segmentId = Convert.ToInt64(grow.Items[9].Value);
                 if (isSelected)
                 {
                     valid = true;
+                    if (_objGroupPermission.MANAGEPRIVATEOFFER)
+                    {
+                        if (selectedSegment.ContainsKey(segmentId))
+                        {
+                            status = $"{status},{rowSelected}";
+                            selectedOff = $"{selectedOff},{functionId}";
+                            selectedSegment[segmentId] = status;
+                            selectedOfferIds[segmentId] = selectedOff;
+                        }
+                        else
+                        {
+                            status = rowSelected;
+                            selectedOff = functionId;
+                            selectedSegment.Add(segmentId, status);
+                            selectedOfferIds.Add(segmentId, selectedOff);
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
                 }
             }
             if (!valid)
@@ -970,9 +1001,55 @@ namespace HA.HALo.WebApp
                 lblMessage.Text = "Please select an offer.";
                 return false;
             }
+            string validationMessage = string.Empty;
+            if (_objGroupPermission.MANAGEPRIVATEOFFER && !CheckOfferSegmentPrivateOrNonPrivate(selectedSegment, ref validationMessage))
+            {
+                ScriptManager.RegisterStartupScript(this, GetType(), "ErrorMessage", "SuccessMessage('" + validationMessage + "');", true);
+                return false;
+            }
             return true;
         }
+        private bool CheckOfferSegmentPrivateOrNonPrivate(Dictionary<long, string> segmentCollection, ref string mess)
+        {
+            //Checking validation if private offer cannot be clubbed with non private offer and vice versa.            
+            foreach (var item in segmentCollection.Keys)
+            {
+                List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(item);
 
+                var privateCount = list?.Where(x => x.IsPrivate).Count();
+
+                var nonPrivateCount = list?.Where(x => !x.IsPrivate).Count();
+
+                var selectionList = segmentCollection[item];
+
+                var off = selectedOfferIds[item];
+
+                string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
+
+                if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == privateCount.Value && _objGroupPermission.MANAGEPRIVATEOFFER)
+                {
+                    continue;
+                }
+                else if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != privateCount.Value && !chkPrivate.Checked)
+                {
+                    mess = string.Format(Localize("PRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                        
+                    return false;
+                }
+
+                else if (nonPrivateCount.HasValue && nonPrivateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == nonPrivateCount.Value)
+                {
+                    continue;
+                }
+
+                else if (nonPrivateCount.HasValue && nonPrivateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != nonPrivateCount.Value && chkPrivate.Checked)
+                {
+                    mess = string.Format(Localize("NONPRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                    
+                    return false;
+                }
+
+            }
+            return true;
+        }
         public void GetBreadCrumb(long CampaignID, long SegmentID)
         {
             try
@@ -1076,7 +1153,7 @@ namespace HA.HALo.WebApp
                             DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
                             objOffer.AvailableEndDateTime = endDateTime;
                         }
-
+                        objOffer.IsPrivate = chkPrivate.Checked;
                         this.UpdateWeekDaySelection(objOffer);
                         objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
                         objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);
@@ -1176,7 +1253,6 @@ namespace HA.HALo.WebApp
                             hasAccess = hasAccess.Substring(0, hasAccess.Length - 1);
                         if (result > 0)
                         {
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
                             objOfferDetail.SegmentID = Convert.ToInt64(hdnSegmentID.Value);
                             ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('The changes have been successfully updated.');", true);
                             hdnError.Value = "Success";
@@ -1192,7 +1268,7 @@ namespace HA.HALo.WebApp
                 ScriptManager.RegisterStartupScript(this, GetType(), "SuccessMessage", "SuccessMessage('The changes have not been saved.');", true);
             }
         }
-        
+
 
         private OfferMasterEx SetOfferExValues()
         {
@@ -2175,6 +2251,21 @@ namespace HA.HALo.WebApp
                 objOfferList.RemoveAll(X => X.OfferType.ToUpper() == "SLOT DOLLAR" && X.StartDate < DateTime.Now);
             }
 
+            if (!_objGroupPermission.MANAGEPRIVATEOFFER)
+            {
+                //Removing all private segment if any offer from list of OfferDetails is private
+                List<long> privateSegmentId = new List<long>();
+                objOfferList.ForEach((OfferDetails off) =>
+                {
+                    if (off.IsPrivate && !privateSegmentId.Contains(off.SegmentID))
+                    {
+                        privateSegmentId.Add(off.SegmentID);
+                    }
+                });
+
+                objOfferList.RemoveAll(x => privateSegmentId.Any(y => y == x.SegmentID));
+            }
+
             //wdgMasterOfrList.ClearDataSource();
             wdgMasterOfrList.DataSource = objOfferList;
             wdgMasterOfrList.DataBind();
@@ -2183,7 +2274,6 @@ namespace HA.HALo.WebApp
         protected void btnClear_Click(object sender, EventArgs e)
         {
             ResetAll();
-
         }
 
         protected void btnAddInclude_Click(object sender, EventArgs e)
@@ -2424,7 +2514,7 @@ namespace HA.HALo.WebApp
             long result = 0;
             try
             {
-                if ((string)Session["Invalidpassword"] != "InvalidPass")
+                if ((string)Session["Invalidpassword"] != "InvalidPass" && e.passEntered.HasValue)
                 {
                     OfferDetails objOffer = new OfferDetails();
                     if (!string.IsNullOrWhiteSpace(hdnCampaignID.Value))
@@ -2461,7 +2551,7 @@ namespace HA.HALo.WebApp
                         DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
                         objOffer.AvailableEndDateTime = endDateTime;
                     }
-
+                    objOffer.IsPrivate = chkPrivate.Checked;
                     this.UpdateWeekDaySelection(objOffer);
                     objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
                     objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);
@@ -2597,8 +2687,8 @@ namespace HA.HALo.WebApp
                 long kioskDistributionId;
                 if (long.TryParse(ViewState[KIOSK_DISTRIBUTION_CHANNEL]?.ToString(), out kioskDistributionId))
                 {
-                    chkDistributionlist = !string.IsNullOrWhiteSpace(chkDistributionlist) ? 
-                        chkDistributionlist + GlobalConstants.COMMA + kioskDistributionId.ToString() 
+                    chkDistributionlist = !string.IsNullOrWhiteSpace(chkDistributionlist) ?
+                        chkDistributionlist + GlobalConstants.COMMA + kioskDistributionId.ToString()
                         : kioskDistributionId.ToString();
                 }
             }
