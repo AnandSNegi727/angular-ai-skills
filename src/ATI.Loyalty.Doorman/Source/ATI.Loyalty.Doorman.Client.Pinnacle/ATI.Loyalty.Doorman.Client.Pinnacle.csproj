@@ -276,21 +276,6 @@
     <None Include="HA.HALo.Lounge.Client_TemporaryKey.pfx" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
-    <None Include="Properties\DataSources\HA.HALo.Lounge.Common.Entity.BucketType.datasource" />
-    <None Include="Properties\DataSources\HA.HALo.Lounge.Common.Entity.OverrideInfo.datasource" />
-    <None Include="Properties\DataSources\HA.HALo.Lounge.Common.Entity.OverrideReasons.datasource" />
-    <None Include="Properties\DataSources\HA.Mohegan.Common.Entity.ApplicationData.datasource">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Properties\DataSources\HA.Mohegan.Common.Entity.LoginResponse.datasource">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Properties\DataSources\HA.Mohegan.Common.Entity.PlayerInfoResponse.datasource">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Properties\DataSources\HA.Mohegan.Common.Entity.RedeemResponse.datasource">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
