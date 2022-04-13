@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,13 +7,13 @@ using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Data;
 using HA.HALo.Lounge.Common.Enums;
 using HA.HALo.Lounge.Common.Constants;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Data;
-using HA.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
 using Ati.Buckets.Models.Messages.Request.Transactions;
-using HA.HALo.Common.Shared.BusinessObjects.Hotel;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Hotel;
 using Ati.Buckets.Models.BO.Comp;
 
 namespace HA.HALo.Lounge.Business.RedemptionManager

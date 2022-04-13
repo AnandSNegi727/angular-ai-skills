@@ -1,4 +1,4 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using HA.HALo.Lounge.Client.ViewModel;
 
 namespace HA.HALo.Lounge.Client

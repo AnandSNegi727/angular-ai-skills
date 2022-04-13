@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data.SqlClient;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Utilities;
 
 namespace PlayerInfoServiceConsole
 {

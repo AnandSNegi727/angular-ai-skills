@@ -1,18 +1,18 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using HA.HALo.Lounge.Client.ViewModel;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Common.Entity;
 using System.Windows.Threading;
 using System.Threading;
-using HA.Common.CardReader;
-using HA.Common.CardReader.Factory;
-using HA.Common.CardReader.Serial;
+using ATI.Loyalty.Common.CardReader;
+using ATI.Loyalty.Common.CardReader.Factory;
+using ATI.Loyalty.Common.CardReader.Serial;
 using System.Configuration;
-using HA.Common.CardReader.Interface;
-using HA.Common.CardReader.Parser;
+using ATI.Loyalty.Common.CardReader.Interface;
+using ATI.Loyalty.Common.CardReader.Parser;
 using System;
-using HA.HALo.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Utility.Utilities;
 
 namespace HA.HALo.Lounge.Client
 {

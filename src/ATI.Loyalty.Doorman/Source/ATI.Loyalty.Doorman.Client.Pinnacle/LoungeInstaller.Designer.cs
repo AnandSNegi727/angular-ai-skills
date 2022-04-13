@@ -1,4 +1,4 @@
-﻿namespace HA.HALo.Lounge.Client
+namespace HA.HALo.Lounge.Client
 {
     partial class LoungeInstaller
     {

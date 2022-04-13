@@ -1,9 +1,9 @@
-﻿using PlayerInfoServiceConsole.Service;
+using PlayerInfoServiceConsole.Service;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Xml;
 using System.Collections.Generic;
-using HA.Common.Serializer;
+using ATI.Loyalty.Common.Serializer;
 
 namespace HA.Test.HALo.Lounge.Data
 {

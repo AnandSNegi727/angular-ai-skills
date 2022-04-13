@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +7,7 @@ using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common;
 using HA.HALo.Lounge.Data;
 using HA.HALo.Lounge.Business.PlayerCompService;
-using HA.Common.Serializer;
+using ATI.Loyalty.Common.Serializer;
 using HA.HALo.Lounge.Common.Constants;
 
 namespace HA.HALo.Lounge.Business.RedemptionManager

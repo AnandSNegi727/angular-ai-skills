@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Common.Entity;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +9,7 @@ using HA.HALo.Lounge.PlayerInfoGatewayClient.Entities;
 using HA.HALo.Lounge.PlayerInfoGatewayClient;
 using HA.HALo.Lounge.Common.Enums;
 using HA.HALo.Lounge.Data;
-using HA.Common.Container;
+using ATI.Loyalty.Common.Container;
 using HA.Gateways.IPlayerInfoGateway.Entities;
 
 namespace HA.HALo.Lounge.Business.PlayerInfoManager
