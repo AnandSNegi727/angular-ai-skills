@@ -5,11 +5,6 @@ VisualStudioVersion = 16.0.31410.357
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Source", "Source", "{25B38701-201F-4463-9ACA-15FAAE7670B8}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Install", "Install", "{713D695F-A512-4DD7-BEF5-3754ABB6A15A}"
-	ProjectSection(SolutionItems) = preProject
-		Install\logo.ico = Install\logo.ico
-	EndProjectSection
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{6414C2EF-F95F-4D4C-AE23-F7138AE61F64}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Functional Tests", "Functional Tests", "{BE37DB39-4F01-403D-B445-99688075B835}"
