@@ -1,4 +1,4 @@
-using ATI.Loyalty.Doorman.Client.Pinnacle.Properties;
+using ATI.Loyalty.Doorman.Client.Properties;
 
 namespace HA.HALo.Lounge.Client.Model
 {

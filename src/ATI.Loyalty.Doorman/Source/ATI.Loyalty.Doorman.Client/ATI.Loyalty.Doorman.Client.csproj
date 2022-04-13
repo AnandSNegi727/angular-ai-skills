@@ -8,8 +8,8 @@
     <ProjectGuid>{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>ATI.Loyalty.Doorman.Client.Pinnacle</RootNamespace>
-    <AssemblyName>ATI.Loyalty.Doorman.Client.Pinnacle</AssemblyName>
+    <RootNamespace>ATI.Loyalty.Doorman.Client</RootNamespace>
+    <AssemblyName>ATI.Loyalty.Doorman.Client</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <TargetFrameworkProfile>
     </TargetFrameworkProfile>

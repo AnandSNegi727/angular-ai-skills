@@ -3,7 +3,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using ATI.Loyalty.Doorman.Client.Pinnacle.Properties;
+using ATI.Loyalty.Doorman.Client.Properties;
 using HA.HALo.Lounge.Client.Model;
 using HA.HALo.Lounge.Client.ViewModel;
 using HA.HALo.Lounge.Common.Entity;

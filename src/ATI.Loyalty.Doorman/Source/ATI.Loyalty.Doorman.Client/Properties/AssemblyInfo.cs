@@ -7,11 +7,11 @@ using System.Windows;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("ATI.Loyalty.Doorman.Client.Pinnacle")]
-[assembly: AssemblyDescription("ATI.Loyalty.Doorman.Client.Pinnacle")]
+[assembly: AssemblyTitle("ATI.Loyalty.Doorman.Client")]
+[assembly: AssemblyDescription("ATI.Loyalty.Doorman.Client")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Copyright © 2022")]
-[assembly: AssemblyProduct("ATI.Loyalty.Doorman.Client.Pinnacle")]
+[assembly: AssemblyProduct("ATI.Loyalty.Doorman.Client")]
 [assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

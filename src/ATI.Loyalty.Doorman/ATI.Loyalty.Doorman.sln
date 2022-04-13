@@ -20,8 +20,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Service
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Business", "Source\ATI.Loyalty.Doorman.Business\ATI.Loyalty.Doorman.Business.csproj", "{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Client.Pinnacle", "Source\ATI.Loyalty.Doorman.Client.Pinnacle\ATI.Loyalty.Doorman.Client.Pinnacle.csproj", "{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Common", "Source\ATI.Loyalty.Doorman.Common\ATI.Loyalty.Doorman.Common.csproj", "{0C5736D6-563E-4032-9465-E887764DDA85}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Data", "Source\ATI.Loyalty.Doorman.Data\ATI.Loyalty.Doorman.Data.csproj", "{BBB395EE-0B18-495A-AD87-7ED356226FBC}"
@@ -51,6 +49,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Service.UnitTest", "Tests\Unit Tests\ATI.Loyalty.Doorman.Service.UnitTest\ATI.Loyalty.Doorman.Service.UnitTest.csproj", "{71FB3C65-FD0C-4669-BBB8-94A9F483169E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Data.Test", "Tests\Unit Tests\ATI.Loyalty.Doorman.Data.Test\ATI.Loyalty.Doorman.Data.Test.csproj", "{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Doorman.Client", "Source\ATI.Loyalty.Doorman.Client\ATI.Loyalty.Doorman.Client.csproj", "{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -86,18 +86,6 @@ Global
 		{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}.Release|x86.ActiveCfg = Release|Any CPU
 		{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84}.Release|x86.Build.0 = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|x86.Build.0 = Debug|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|x86.ActiveCfg = Release|Any CPU
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|x86.Build.0 = Release|Any CPU
 		{0C5736D6-563E-4032-9465-E887764DDA85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0C5736D6-563E-4032-9465-E887764DDA85}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C5736D6-563E-4032-9465-E887764DDA85}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -278,6 +266,18 @@ Global
 		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|x86.ActiveCfg = Release|Any CPU
 		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC}.Release|x86.Build.0 = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Debug|x86.Build.0 = Debug|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|x86.ActiveCfg = Release|Any CPU
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -287,7 +287,6 @@ Global
 		{67F77F9B-9618-46DB-92CA-2ACAADC5F8B5} = {6414C2EF-F95F-4D4C-AE23-F7138AE61F64}
 		{6E9F2CA9-95B4-48B0-8CE6-8957BADED217} = {BE37DB39-4F01-403D-B445-99688075B835}
 		{1BB770C1-5E5F-49E2-9CBD-89105F5B2D84} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
-		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
 		{0C5736D6-563E-4032-9465-E887764DDA85} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
 		{BBB395EE-0B18-495A-AD87-7ED356226FBC} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
 		{D71ED5BB-B309-4CC9-8E87-D577D5421659} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
@@ -303,10 +302,11 @@ Global
 		{DACF26B8-1429-4F3C-937E-04B7E281E1FA} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
 		{71FB3C65-FD0C-4669-BBB8-94A9F483169E} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
 		{2A4AC742-AFF0-44FE-8481-4D73F1E91BCC} = {67F77F9B-9618-46DB-92CA-2ACAADC5F8B5}
+		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {026EEB20-5272-46B5-BF11-3B575CE79FF6}
 		EnterpriseLibraryConfigurationToolBinariesPath = .505.0\lib\NET35;erception.2.1.505.0\lib\NET35;eLibrary.Common.5.0.505.0\lib\NET35;eLibrary.Data.5.0.505.0\lib\NET35;eLibrary.Logging.5.0.505.0\lib\NET35
+		SolutionGuid = {026EEB20-5272-46B5-BF11-3B575CE79FF6}
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = HA.Mohegan.Lounge.vsmdi
