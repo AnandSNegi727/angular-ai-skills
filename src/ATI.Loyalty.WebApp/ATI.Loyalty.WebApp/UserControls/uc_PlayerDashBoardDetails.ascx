@@ -2171,7 +2171,6 @@
     }
 
     function ToggleGridView(sender) {
-        debugger;
         if ($('#' + sender.id).hasClass("fa-caret-down")) {
             $($('#' + sender.id).closest('tr').next()).hide();
             $($('#' + sender.id).closest('tr').next().next()).hide();

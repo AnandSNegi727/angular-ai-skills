@@ -32,7 +32,6 @@
         }
 
         function SearchMechanism(sender) {
-            debugger;
             var selectionEl;
             var tb;
             if (sender == 'NotIncludedTrips') {

@@ -1102,7 +1102,7 @@
                                     </div>
 
 
-                                    <div class="col-9 col-md-9" style="display:none">
+                                    <div class="col-9 col-md-9 displayNone">
                                         <asp:UpdatePanel runat="server" ID="upd3">
                                             <ContentTemplate>
 
