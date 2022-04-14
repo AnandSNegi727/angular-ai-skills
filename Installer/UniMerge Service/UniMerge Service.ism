@@ -342,9 +342,9 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.unimergeservice.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>{A5CBBE40-FADA-4FC7-8978-8A2EE08F6F4A}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{FE07A27B-49AB-4E83-A091-FBD2DF411B33}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>oasisloyalty.unimergeservice</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>{A5CBBE40-FADA-4FC7-8978-8A2EE08F6F4A}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>System.Reactive.Core.dll</td><td>{083850F7-8179-4071-9995-F4BFCCFA6D77}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.core.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>System.Reactive.Interfaces.dll</td><td>{6F0C5C9E-484A-4CC8-A544-3F7455A0C47C}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.interfaces.d</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>prometheus_net.dll</td><td>{6C069A7E-C2DA-4583-ADDC-E3ACE1517DC8}</td><td>INSTALLDIR</td><td>264</td><td/><td>prometheus_net.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
@@ -1075,7 +1075,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "OasisLoyalty.UniMergeService.ServiceHost"
+AppName = "ATI.Loyalty.UniMergeService.ServiceHost"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
@@ -1892,9 +1892,9 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td></row>
 		<row><td>UniMergeService</td><td>AllDlls</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td></row>
 		<row><td>UniMergeService</td><td>System.Reactive.Core.dll</td></row>
 		<row><td>UniMergeService</td><td>System.Reactive.Interfaces.dll</td></row>
 		<row><td>UniMergeService</td><td>prometheus_net.dll</td></row>
@@ -1913,8 +1913,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>oasisloyalty.unimergeservice</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>OASISL~1.EXE|OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
-		<row><td>oasisloyalty.unimergeservice1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>OASISL~1.CON|OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.1</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>ATILOY~1.CON|ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
 		<row><td>prometheus_net.dll</td><td>prometheus_net.dll</td><td>PROMET~1.DLL|prometheus-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\prometheus-net.dll</td><td>1</td><td/></row>
 		<row><td>protobuf_net.dll</td><td>protobuf_net.dll</td><td>PROTOB~1.DLL|protobuf-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\protobuf-net.dll</td><td>1</td><td/></row>
 		<row><td>system.reactive.core.dll</td><td>System.Reactive.Core.dll</td><td>SYSTEM~1.DLL|System.Reactive.Core.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\System.Reactive.Core.dll</td><td>1</td><td/></row>
@@ -2066,9 +2066,9 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_12AD906D_8041_4FBD_86D0_82E73D5B7FC3_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_AF6F0E75_9347_4E4D_A77F_359F4A76D10B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_12AD906D_8041_4FBD_86D0_82E73D5B7FC3_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>System.Reactive.Core.dll</td><td/><td/><td>_218D811E_0DA7_4A31_B840_E51CA1879CAC_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>System.Reactive.Interfaces.dll</td><td/><td/><td>_4BD7ED45_CDDA_40FB_B3BC_3B518E3FA787_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>prometheus_net.dll</td><td/><td/><td>_1F6DE88A_1B55_41CC_ACFE_D9C81EF0CDD2_FILTER</td><td/><td/><td/><td/></row>
@@ -2407,8 +2407,8 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PATH_TO_ENTERPRISELIBRA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\EnterpriseLibrary</td><td/><td>2</td></row>
 		<row><td>PATH_TO_NTRIGHTS_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\NTRights</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\Packages\Encryption1.1\release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -4586,7 +4586,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING764</td><td>1033</td><td>value</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING765</td><td>1033</td><td>3020</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING766</td><td>1033</td><td>add[@key="Port" and @value="3020"]</td><td>0</td><td/><td>-198791762</td></row>
-		<row><td>ID_STRING767</td><td>1033</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1713817774</td></row>
+		<row><td>ID_STRING767</td><td>1033</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1646940279</td></row>
 		<row><td>ID_STRING768</td><td>1033</td><td>configuration</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING769</td><td>1033</td><td>configSections</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING77</td><td>1033</td><td>name</td><td>0</td><td/><td>581280814</td></row>
@@ -5149,7 +5149,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<col def="S0">SelectionNamespaces</col>
 		<col def="S255">Encoding</col>
-		<row><td>ISXmlFile1</td><td>##ID_STRING767##</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
+		<row><td>ISXmlFile1</td><td>##ID_STRING767##</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
 	</table>
 
 	<table name="ISXmlLocator">
@@ -5844,7 +5844,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="I2">Wait</col>
 		<col def="s72">Component_</col>
-		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
 	</table>
 
 	<table name="ServiceInstall">
@@ -5861,7 +5861,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="s72">Component_</col>
 		<col def="L255">Description</col>
-		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
+		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
 	</table>
 
 	<table name="Shortcut">

@@ -1907,7 +1907,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
 		<row><td>ati.loyalty.massimporter.exe</td><td>ConfigFile</td><td>ATI.Loyalty.MassImporter.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.MassImporter.exe.config</td><td>1</td><td/></row>
-		<row><td>ati.loyalty.massimporter.exe1</td><td>Executable</td><td>ATI.Loyalty.MassImporter.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.MassImporter.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.massimporter.exe1</td><td>Executable</td><td>ATILOY~1.EXE|ATI.Loyalty.MassImporter.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.MassImporter.exe</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">

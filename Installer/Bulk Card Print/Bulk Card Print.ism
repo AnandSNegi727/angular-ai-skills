@@ -343,9 +343,8 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>DataCardDll</td><td>{752201D7-0041-4BA9-9A8F-49752697C836}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>Dlls</td><td>{F93B0E9C-DE08-4546-88A9-63668DC9C5B8}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>Executable</td><td>{19800EA1-CE08-41D6-BC6B-6BF5DCF03056}</td><td>INSTALLDIR</td><td>264</td><td/><td>bulkenrollcardprint.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>Executables</td><td>{1CEBC282-8C60-48CD-BAB4-F9DA16BFE557}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.bulkcardprint.ex2</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1070,7 +1069,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "BulkEnrollCardPrint"
+AppName = "ATI.Loyalty.BulkCardPrint"
 
 Session.Property("ApplicationName") = AppName
  
@@ -1895,9 +1894,8 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>BulkCardPrint</td><td>DataCardDll</td></row>
 		<row><td>BulkCardPrint</td><td>Dlls</td></row>
-		<row><td>BulkCardPrint</td><td>Executable</td></row>
+		<row><td>BulkCardPrint</td><td>Executables</td></row>
 	</table>
 
 	<table name="File">
@@ -1912,9 +1910,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>bulkenrollcardprint.exe</td><td>Executable</td><td>BULKEN~1.EXE|BulkEnrollCardPrint.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BulkEnrollCardPrint.exe</td><td>1</td><td/></row>
-		<row><td>bulkenrollcardprint.exe.conf</td><td>Executable</td><td>BulkEnrollCardPrint.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BulkEnrollCardPrint.exe.config</td><td>1</td><td/></row>
-		<row><td>datacard.dll</td><td>DataCardDll</td><td>DataCard.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_DATACARD_FILES&gt;\DataCard.dll</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.bulkcardprint.ex2</td><td>Executables</td><td>ATILOY~1.EXE|ATI.Loyalty.BulkCardPrint.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.bulkcardprint.ex3</td><td>Executables</td><td>ATILOY~1.CON|ATI.Loyalty.BulkCardPrint.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.BulkCardPrint.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2062,9 +2059,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
-		<row><td>DataCardDll</td><td/><td/><td>_84A09FAA_F6E5_4F9A_9075_D3E1231BAC15_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>Dlls</td><td/><td/><td>_AE27B97A_928F_4BF6_97F2_3C0B043A19A0_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>Executable</td><td/><td/><td>_8E648F18_6EED_45F1_9EA5_5355F587881F_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>Executables</td><td/><td/><td>_0742D728_03D9_4E47_BB8F_61C8D21AB0D6_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2395,14 +2391,14 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISProductFolder2014</td><td>C:\Program Files (x86)\InstallShield\2014 SAB\Redist\Language Independent</td><td/><td>2</td></row>
 		<row><td>ISProjectDataFolder</td><td/><td/><td>1</td></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
-		<row><td>PATH_TO_BATCHENROLLCARD_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\BatchEnroll\BatchEnrollCardPrint</td><td/><td>2</td></row>
+		<row><td>PATH_TO_BATCHENROLLCARD_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.BulkCardPrint\ATI.Loyalty.BulkCardPrint</td><td/><td>2</td></row>
 		<row><td>PATH_TO_CERTUTIL_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\CertUtil</td><td/><td>2</td></row>
 		<row><td>PATH_TO_DATACARD_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Common\External\DataCard</td><td/><td>2</td></row>
 		<row><td>PATH_TO_ENTERPRISELIBRA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\EnterpriseLibrary</td><td/><td>2</td></row>
 		<row><td>PATH_TO_NTRIGHTS_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\NTRights</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\Packages\Encryption1.1\release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\Aristocrat.OASIS.PatronService.Host\bin\release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\UI\BatchEnroll\BatchEnrollCardPrint\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.BulkCardPrint\ATI.Loyalty.BulkCardPrint\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Gateway\Open\Source\Penn.SeeSide.WinService\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
@@ -2692,7 +2688,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>ConfigChanges</td><td>Executable</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>ConfigChanges</td><td>Executables</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -7420,10 +7416,10 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I2">ISIconIndex</col>
 		<row><td>ARPPRODUCTICON.exe</td><td/><td>&lt;PATH_TO_BATCHENROLLCARD_FILES&gt;\logo.ico</td><td>0</td></row>
-		<row><td>NewShortcut1_1D2546CEAFD04563983C6EB5159A81D4.exe</td><td/><td>&lt;PATH_TO_BATCHENROLLCARD_FILES&gt;\logo.ico</td><td>0</td></row>
 		<row><td>NewShortcut1_921B59B216F0411694C0EF164AED31D7.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BatchEnrollCardPrint.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_A3371A51BC3740249A71E268F6113E32.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\BulkUpdateUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_AA994EAA906A4F1D9BE60850339940CE.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\BulkUpdateUtility.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_B3F91EF786AC4052B808CC7F2128B0C6.exe</td><td/><td>&lt;PATH_TO_BATCHENROLLCARD_FILES&gt;\logo.ico</td><td>0</td></row>
 		<row><td>NewShortcut2_3ED2F8CE498E4DB8BCD8AC57C61DED38.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BatchEnrollCardPrint.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_A4D6D46AB67E435F83EA3F3B77D66159.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\BulkUpdateUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_B8713162DB044C89ACB8F1DE047FDFF9.exe</td><td/><td>&lt;PATH_TO_BATCHENROLLCARD_FILES&gt;\logo.ico</td><td>0</td></row>
@@ -8064,7 +8060,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="L255">FileName</col>
 		<col def="s72">DirProperty</col>
 		<col def="i2">InstallMode</col>
-		<row><td>NewShortcut1</td><td>Executable</td><td/><td>newfolder1</td><td>2</td></row>
+		<row><td>RemoveFile1</td><td>Executables</td><td/><td>newfolder1</td><td>2</td></row>
 	</table>
 
 	<table name="RemoveIniFile">
@@ -8150,8 +8146,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1992##</td><td>Executable</td><td>[INSTALLDIR]BulkEnrollCardPrint.exe</td><td/><td/><td/><td>NewShortcut1_1D2546CEAFD04563983C6EB5159A81D4.exe</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING1993##</td><td>Executable</td><td>[INSTALLDIR]BulkEnrollCardPrint.exe</td><td/><td/><td/><td>NewShortcut2_B8713162DB044C89ACB8F1DE047FDFF9.exe</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1992##</td><td>Executables</td><td>[INSTALLDIR]ATI.Loyalty.BulkCardPrint.exe</td><td/><td/><td/><td>NewShortcut1_B3F91EF786AC4052B808CC7F2128B0C6.exe</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING1993##</td><td>Executables</td><td>[INSTALLDIR]ATI.Loyalty.BulkCardPrint.exe</td><td/><td/><td/><td>NewShortcut2_B8713162DB044C89ACB8F1DE047FDFF9.exe</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">
