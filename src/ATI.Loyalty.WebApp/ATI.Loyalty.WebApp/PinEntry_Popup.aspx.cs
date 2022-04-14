@@ -148,9 +148,9 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsBadPinTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-                                        if(ds != null && ds.Tables.Count >0)
+                                        if(dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count >0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction, loginUserId);
                                         }
                                     }
                                 }
@@ -195,9 +195,9 @@ namespace HA.HALo.WebApp
                                         {
                                             dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                            if (ds != null && ds.Tables.Count > 0)
+                                            if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                             {
-                                                publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                                                publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                             }
                                         }
                                     }
@@ -243,9 +243,9 @@ namespace HA.HALo.WebApp
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                        if (ds != null && ds.Tables.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                         }
                                     }
                                 }
@@ -289,9 +289,9 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].Value, PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-                                        if (ds != null && ds.Tables.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                         }
                                     }
                                 }

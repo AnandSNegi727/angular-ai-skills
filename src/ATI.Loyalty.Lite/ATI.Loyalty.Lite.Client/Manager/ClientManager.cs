@@ -9034,9 +9034,11 @@ namespace HALo.SideCar.Client.Manager
         {
             return HAloService.SearchConfiguration(searchCriteria);
         }
-        public void AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
         {
-            HAloService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            DataSet ds;
+            ds = HAloService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            return ds;
         }
 
         /// <summary>
