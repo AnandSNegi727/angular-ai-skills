@@ -4662,7 +4662,8 @@ namespace HA.HALo.WebApp
                         return;
                     }
                 }
-                if ((!isDupeCheckDone || rescanButtonClicked.Value == "True") && !sender.Equals("IdentityCheck", StringComparison.InvariantCultureIgnoreCase))
+
+                if ((!isDupeCheckDone || rescanButtonClicked.Value == "True") && !isIdentification)
                 {
                     LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
@@ -4679,7 +4680,8 @@ namespace HA.HALo.WebApp
                     LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
                 }
-                if (isIdentification && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck", StringComparison.InvariantCultureIgnoreCase) && DuplicateCriterias.IsIdentification)
+
+                if (isIdentification && DuplicateCriterias.IsIdentification)
                 {
                     LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
