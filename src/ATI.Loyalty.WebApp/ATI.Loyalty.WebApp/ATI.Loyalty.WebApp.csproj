@@ -543,6 +543,7 @@
     <Content Include="BadProfile_PopUp.aspx" />
     <Content Include="BalanceExpiration.aspx" />
     <Content Include="BulkBalanceExpiration.aspx" />
+    <Content Include="ComparisionPeriods.aspx" />
     <Content Include="ConfigureCompItemExpiration.aspx" />
     <Content Include="CompTerminalGroupMapping.aspx" />
     <Content Include="ConfigurableExclusion.aspx" />
@@ -2855,6 +2856,7 @@
     <Content Include="TourSearch.aspx" />
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
+    <Content Include="TripData.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
     <Content Include="ucOverride.ascx" />
@@ -3595,6 +3597,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Common\BucketApiHandler.cs" />
+    <Compile Include="ComparisionPeriods.aspx.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComparisionPeriods.aspx.designer.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CompingGroupPermission.aspx.AdjustLimits.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -4922,6 +4931,13 @@
     </Compile>
     <Compile Include="TransportationManagement.aspx.designer.cs">
       <DependentUpon>TransportationManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TripData.aspx.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripData.aspx.designer.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\AuthorizeExt.ascx.cs">
       <DependentUpon>AuthorizeExt.ascx</DependentUpon>

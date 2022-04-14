@@ -136,12 +136,11 @@
                                     </div>
                                   
                                      <div class="row">
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtDoNotDisplay" TextMode="Search" CssClass="form-control form-control-sm"
                                                                 MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstDoNotDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
-
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
                                                                 <asp:LinkButton ID="btnAddOneDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgAddOne_Command" CssClass="btn btn-sm">
@@ -163,13 +162,25 @@
                                                                 </asp:LinkButton>
                                                             </div>
                                                         </div>
-
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
-                                                    </div>
+                                                        <div class="col-2 col-md-2">
+                                                                                <div class="row text-center">
+                                                                                    <asp:LinkButton runat="server" ID="btnExtUp"  CssClass="btn btn-sm" OnClick="btnExtUp_Click">
+                                                        <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
+                                                                                    </asp:LinkButton>
+                                                                                </div>
+                                                                                <div class="row text-center">
+                                                                                    <asp:LinkButton runat="server" ID="btnExtDown"  CssClass="btn btn-sm" OnClick="btnExtDown_Click">
+                                                            <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
+                                                                                    </asp:LinkButton>
+                                                                                </div>
+                                                                            </div>
+                                     </div>
+                                                   
                                     </div>
                                     <div class="modal-footer text-right" id="divCommand">
                                         <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info"  Text="Save" OnClick="btnSave_Click" />

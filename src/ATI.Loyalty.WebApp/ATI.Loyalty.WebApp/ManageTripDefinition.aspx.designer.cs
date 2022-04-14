@@ -870,6 +870,10 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewInclude;
         protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewInclude;
         protected global::System.Web.UI.WebControls.Label lblTripDetailsViewError;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryUp;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryDown;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsUp;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsDown;
 
     }
 }

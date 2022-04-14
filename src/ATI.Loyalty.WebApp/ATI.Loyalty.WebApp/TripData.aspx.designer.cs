@@ -141,6 +141,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstDisplay;
 
         /// <summary>
+        /// btnExtUp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnExtUp;
+
+        /// <summary>
+        /// btnExtDown control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnExtDown;
+
+        /// <summary>
         /// btnSave control.
         /// </summary>
         /// <remarks>

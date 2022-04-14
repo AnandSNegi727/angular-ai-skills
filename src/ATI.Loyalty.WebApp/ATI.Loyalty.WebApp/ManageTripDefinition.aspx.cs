@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -1239,6 +1240,7 @@ namespace HA.HALo.WebApp
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
                     btnAddTripDefinition.Visible = true;
+                    pnlTripDetailsView.Visible = false;
                     SearchTrips();
                     break;
 
@@ -1254,6 +1256,7 @@ namespace HA.HALo.WebApp
                     divTripTypeSearch.Visible = true;
                     divPropertyGroupSearch.Visible = false;
                     btnAddTripDefinition.Visible = true;
+                    pnlTripDetailsView.Visible = false;
                     SearchTripType();
                     break;
 
@@ -1539,21 +1542,30 @@ namespace HA.HALo.WebApp
         private void PopulateMasterTripDetailViewData()
         {
             List<TripViewsEntities> lstDonotDisplayEntities = new List<TripViewsEntities>();
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 1, Name = "Average Daily Bet" });
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 2, Name = "Average Time Played" });
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 3, Name = "Universal Promo Redeemed" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 1, Name = "Number of Days Played" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 2, Name = "Total Actual" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 3, Name = "Average Daily Theo" });
 
             List<TripViewsEntities> lstDisplayEntities = new List<TripViewsEntities>();
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 4, Name = "Property" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 5, Name = "Rated Days" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 6, Name = "Number of Trips" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 7, Name = "Total Time Played" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 8, Name = "Total Actual Win/Loss" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Total Theo" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "ADT" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "ADW" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Comps Used" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Discretionary Comps" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 4, Name = "Average Pit Daily Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 5, Name = "Non Gaming Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 6, Name = "Others Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 7, Name = "Adjusted" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 8, Name = "Total Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Universal Promo Adjusted" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "Total Slot Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "Non Gaming Spend" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Slot Earned" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Award Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Universal Promo Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "Average Slot Daily Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "Offer Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Slot Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Tier Points" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Prize Redeemed" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Non Gaming Earned" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Other Earned" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Total Coin In" });
 
             lstTripsDetailsViewExclude.DataSource = lstDonotDisplayEntities;
             lstTripsDetailsViewExclude.DataTextField = "Name";
@@ -1607,6 +1619,131 @@ namespace HA.HALo.WebApp
             lstDisplay.DataValueField = "ID";
             lstDisplay.DataBind();
 
+        }
+
+        protected void btnExtUp_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ListBox listBox = new ListBox();
+                if(pnlTripViews.Visible)
+                {
+                    listBox = lstDisplay;
+                }
+                else
+                {
+                    listBox = lstTripsDetailsViewInclude;
+                }
+                MoveUp(listBox);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private void MoveUp(ListBox listBox)
+        {
+            if (listBox.Items.Count == 1)
+            {
+                return;
+            }
+
+            if (listBox.SelectedIndex != -1)
+            {
+                int selectedItemIndex = listBox.SelectedIndex;
+                List<ListItem> selectedItems = new List<ListItem>();
+                int repositionIndex = 0;
+
+                foreach (ListItem item in listBox.Items)
+                {
+                    if (item.Selected)
+                    {
+                        selectedItems.Add(item);
+                    }
+                }
+
+                repositionIndex = selectedItemIndex - 1;
+                foreach (ListItem item in selectedItems)
+                {
+                    listBox.Items.Remove(item);
+                    if (selectedItemIndex != 0)
+                        listBox.Items.Insert(repositionIndex, item);
+                    repositionIndex++;
+                }
+
+                if (selectedItemIndex == 0)
+                {
+                    repositionIndex = listBox.Items.Count;
+                    foreach (ListItem item in selectedItems)
+                    {
+                        listBox.Items.Insert(repositionIndex, item);
+                        repositionIndex++;
+                    }
+                }
+            }
+        }
+
+        protected void btnExtDown_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ListBox listBox = new ListBox();
+                if (pnlTripViews.Visible)
+                {
+                    listBox = lstDisplay;
+                }
+                else
+                {
+                    listBox = lstTripsDetailsViewInclude;
+                }
+                MoveDown(listBox);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private void MoveDown(ListBox listBox)
+        {
+            if (listBox.Items.Count == 1)
+            {
+                return;
+            }
+
+            if (listBox.SelectedIndex != -1)
+            {
+                int selectedItemIndex = listBox.SelectedIndex;
+                List<ListItem> selectedItems = new List<ListItem>();
+                int repositionIndex = 0;
+                bool isContainLastElement = false;
+                foreach (ListItem item in listBox.Items)
+                {
+                    if (item.Selected)
+                    {
+                        if (listBox.Items.IndexOf(item) == listBox.Items.Count - 1)
+                        {
+                            isContainLastElement = true;
+                        }
+
+                        selectedItems.Add(item);
+                    }
+                }
+
+                repositionIndex = selectedItemIndex + 1;
+                foreach (ListItem item in selectedItems)
+                {
+                    listBox.Items.Remove(item);
+                }
+
+                repositionIndex = isContainLastElement ? 0 : repositionIndex;
+                foreach (ListItem item in selectedItems)
+                {
+                    listBox.Items.Insert(repositionIndex, item);
+                    repositionIndex++;
+                }
+            }
         }
 
     }
