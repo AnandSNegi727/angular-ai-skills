@@ -18,6 +18,7 @@ using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
 using System.Drawing;
 using System.Web;
+using BUSINESS;
 
 namespace HA.HALo.WebApp
 {
@@ -590,9 +591,14 @@ namespace HA.HALo.WebApp
             try
             {
                 #region Update Player Flags
+                PublishHelper publishHelper = new PublishHelper();
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out loginUserId);
                 bool isPlayerDeceased = Convert.ToBoolean(Session[ISPLAYERDECEASED]);
                 foreach (ListItem li in chkPlayerStatus.Items)
                 {
+                    DataSet ds = null;
                     objPlayerStatusFlags.FlagTypeID = Convert.ToInt64(li.Value);
                     objPlayerStatusFlags.Active = li.Selected;
                     objPlayerStatusFlags.PlayerId = Convert.ToInt64(Session[PLAYERID].ToString());
@@ -602,10 +608,17 @@ namespace HA.HALo.WebApp
                     objPlayerStatusFlags.sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
                     objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(objPlayerStatusFlags);
                     if (li.Text == NEW_FLAGTYPENAME && li.Selected && !isPlayerDeceased)
-                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), true, _objSessionInfo.LoginName);
-                    else if(li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
-                        objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), false, _objSessionInfo.LoginName);
-
+                    {
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), true, _objSessionInfo.LoginName);
+                    }
+                    else if (li.Text == NEW_FLAGTYPENAME && !li.Selected && isPlayerDeceased)
+                    {
+                        ds = objPlayerManager.AddRemoveDeaceasedFlag(Convert.ToInt64(Session[PLAYERID].ToString()), false, _objSessionInfo.LoginName);
+                    }
+                    if(ds != null && ds.Tables.Count >0 && ds.Tables[0].Rows.Count >0)
+                    {
+                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                    }
                 }
                 SetMessage(Resource.Contact_Updated, true);
                 #endregion
