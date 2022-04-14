@@ -80,11 +80,6 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     lblMessage.Style["display"] = "block";
                     BindDuplicateCriteria();
                 }
-                else
-                {
-                    lblMessage.Text = "Some error occured, check logs for more details.";
-                    lblMessage.ForeColor = Color.Red;
-                }
             }
             catch (Exception ex)
             {
