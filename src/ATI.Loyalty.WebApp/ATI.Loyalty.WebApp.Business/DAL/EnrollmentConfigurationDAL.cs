@@ -441,7 +441,7 @@ namespace BUSINESS.DAL
                         db.AddInParameter(dbComd, "@UserID", DbType.Int64, duplicateCriteria.UserId);
                         db.AddInParameter(dbComd, "@CreatedBy", DbType.AnsiString, duplicateCriteria.CreatedBy);
                         db.AddInParameter(dbComd, "@UpdatedBy", DbType.AnsiString, duplicateCriteria.CreatedBy);
-                        saved = database.ExecuteNonQuery(dbComd);
+                        saved = DBUtil.Parse<Int64>(database.ExecuteScalar(dbComd));
                         scope.Complete();
                     }
                 }

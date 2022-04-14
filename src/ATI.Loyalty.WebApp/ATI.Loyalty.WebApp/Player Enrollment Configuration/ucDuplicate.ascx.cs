@@ -73,18 +73,12 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 duplicateCriteria.MenuId = menuList?.Find(x => x.MenuName.ToUpper() == MenuName)?.AccessMenuId.ToString();
                 duplicateCriteria.UserId = Convert.ToInt32(Session["LoginUserId"]);
                 long result = manager.InsertDuplicateCriteria(duplicateCriteria);
-                if (!string.IsNullOrEmpty(result.ToString()))
+                if (result > 0)
                 {
                     lblMessage.Text = "Duplicate criteria saved successfully.";
                     lblMessage.ForeColor = Color.Green;
                     lblMessage.Style["display"] = "block";
                     BindDuplicateCriteria();
-                }
-                else if (result == 0 || string.IsNullOrEmpty(result.ToString()))
-                {
-                    lblMessage.Text = "Some error occured, check logs for more details.";
-                    lblMessage.ForeColor = Color.Red;
-                    lblMessage.Style["display"] = "block";
                 }
             }
             catch (Exception ex)
