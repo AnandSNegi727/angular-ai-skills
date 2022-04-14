@@ -12,6 +12,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Data;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -487,6 +492,7 @@ namespace HALo.SideCar.Client.UserControls
                     PlayerStatusFlags playerFlag = null;
                     foreach (CheckedListItem<FlagType> type in Flags)
                     {
+                        DataSet ds = null;
                         playerFlag = new PlayerStatusFlags();
                         playerFlag.FlagTypeID = Convert.ToInt64(type.Item.FlagTypeID);
                         playerFlag.Active = Convert.ToBoolean(type.IsChecked);
@@ -501,7 +507,11 @@ namespace HALo.SideCar.Client.UserControls
 
                         if (!IsDeceased && type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && type.IsChecked)
                         {
-                            clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
+                           ds =  clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
+                            if(ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                            {
+                                PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                            }
                         }
                     }
 
@@ -1139,6 +1149,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 foreach (CheckedListItem<FlagType> type in Flags)
                 {
+                    DataSet ds = null;
                     bool isDeceasedRemoval = false;
                     isDeceasedRemoval = (IsDeceased && type.Item.FlagTypeName.ToLower() == DECEASED_FLAG && !type.IsChecked) ? true : false;
                     playerFlag = new PlayerStatusFlags();
@@ -1154,7 +1165,11 @@ namespace HALo.SideCar.Client.UserControls
                     clientmanager.UpdatePlayerStatusFlags(playerFlag);
                     if (isDeceasedRemoval)
                     {
-                        clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, false, ClientManager.LogedInUser);
+                       ds= clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, false, ClientManager.LogedInUser);
+                        if(ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                        {
+                            PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                        }
                     }
                 }
 
@@ -1329,6 +1344,40 @@ namespace HALo.SideCar.Client.UserControls
         private bool IsContactInformationExcluded()
         {
             return UIHelper.ValidatePlayerRestriction(Restrictions.EditContactPreferences, this.Parent) || UIHelper.ValidatePlayerRestriction(Restrictions.EditPatronData, this.Parent);
+        }
+
+        private void PostPublisherMessage(DataSet ds, long? sessionUserId)
+        {
+            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
+                transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
+                transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
+                transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
+                transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
+                transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
+                transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                {
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                }
+                transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                {
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                }
+                transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                {
+                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }
+                transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
+                transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
+                routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+            }
+
         }
     }
 }

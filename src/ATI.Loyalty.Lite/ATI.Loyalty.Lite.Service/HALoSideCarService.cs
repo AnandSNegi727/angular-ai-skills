@@ -8336,8 +8336,9 @@ namespace HALo.SideCar.Service
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         /// <exception cref="System.NotImplementedException"></exception>
         [OperationBehavior]
-        public void AddRemoveDeaceasedFlag(long playerID, bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerID, bool isPlayerDeceased, string userId)
         {
+            DataSet ds = null;
             List<long> otherBallyProperties = _dataAccessLayer.GetOtherPlayerProperties(new long?(0L), new long?(playerID), BALLY);
             List<long> otherATIProperties = _dataAccessLayer.GetOtherPlayerProperties(new long?(0L), new long?(playerID), ATI);
 
@@ -8345,11 +8346,11 @@ namespace HALo.SideCar.Service
             {
                 if (isPlayerDeceased)
                 {
-                    _dataAccessLayer.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _dataAccessLayer.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _dataAccessLayer.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                    ds = _dataAccessLayer.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
 
@@ -8357,14 +8358,14 @@ namespace HALo.SideCar.Service
             {
                 if (isPlayerDeceased)
                 {
-                    _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                   ds =  _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _dataAccessLayer.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                    ds = _dataAccessLayer.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
-
+            return ds;
         }
 
         [OperationBehavior]
