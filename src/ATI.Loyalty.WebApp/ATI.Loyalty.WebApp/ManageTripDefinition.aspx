@@ -885,7 +885,7 @@
                                                                             </div>
                                                     </div>
                                                 </asp:Panel>
-                                                <asp:Panel ID="pnlTripDetailsView" runat="server">
+                                                <asp:Panel ID="pnlTripDetailsView" runat="server" Visible="false">
                                                       <div class="row">
                                                         <div class="form-group col-5 col-md-5">
                                                             <asp:Label ID="lblTripsDetailsViewExclude" runat="server" Text="Exclude"></asp:Label>
