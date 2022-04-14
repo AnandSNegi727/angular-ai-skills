@@ -389,7 +389,7 @@
 																				<ItemTemplate>
 																					<asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
 																						ToolTip='<%# Eval("IsPrivate").ToString() == "Y" ? Globalize("Y") : Globalize("N") %>'>
-                                    <%# Eval("IsPrivate").ToString()  == "True" ? Globalize("Y") : Globalize("N")%>                                                            
+                                    <%# Eval("IsPrivate").ToString()  == "Y" ? Globalize("Y") : Globalize("N")%>                                                            
 																					</asp:Label>
 																					<asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>' />
 																				</ItemTemplate>
