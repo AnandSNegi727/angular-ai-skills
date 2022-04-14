@@ -856,6 +856,21 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupSearch;
         protected global::System.Web.UI.WebControls.ListBox lstPropertyGroupSearch;
         protected global::System.Web.UI.WebControls.CheckBox chkCloseTrip;
+        protected global::System.Web.UI.WebControls.LinkButton btnTripsDetailView;
+
+        protected global::System.Web.UI.WebControls.Panel pnlTripDetailsView;
+        protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewAddOne;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewAddAll;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewRemoveAll;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewRemoveOne;
+        protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.Label lblTripDetailsViewError;
+
     }
 }
 

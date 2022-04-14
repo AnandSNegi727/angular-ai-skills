@@ -486,7 +486,7 @@
                                                 </div>
                                                 <div class="col-2 col-md-2 p-3">
                                                   <div class="btn-group btn-group-sm ml-5">
-                                                        <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnNewTripSummary_Click"></asp:LinkButton>
+                                                        <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
                                                         <button type="button" class="btn btn-secondary">
                                                             <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                                                         </button>
@@ -494,7 +494,7 @@
                                                 </div>
                                                 <div class="col-2 col-md-2 p-3">
                                                    <div class="btn-group btn-group-sm">
-                                                        <asp:LinkButton runat="server" ID="btnComparisionPeriod" Text="Comparision Period" CssClass="btn btn-info" ></asp:LinkButton>
+                                                        <asp:LinkButton runat="server" ID="btnComparisionPeriod" Text="Comparision Period" CssClass="btn btn-info" OnClick="btnComparisionPeriod_Click" ></asp:LinkButton>
                                                         <button type="button" class="btn btn-secondary">
                                                             <i id="btnSearchIcon1" class="fa fa-chevron-circle-right"></i>
                                                         </button>

@@ -30,6 +30,7 @@ namespace HA.HALo.WebApp
         private const string BtnTripStart = "btnTripStart";
         private const string BtnTripPropertyGroup = "btnTripPropertyGroup";
         private const string BtnTripViews = "btnTripViews";
+        private const string BtnTripsDetailView = "btnTripsDetailView";
         #endregion
 
         #region Private Variables
@@ -575,6 +576,14 @@ namespace HA.HALo.WebApp
                 }
             }
             if (pnlTripCriteria.Visible)
+            {
+
+            }
+            if (pnlTripViews.Visible)
+            {
+
+            }
+            if (pnlTripDetailsView.Visible)
             {
 
             }
@@ -1215,6 +1224,7 @@ namespace HA.HALo.WebApp
             btnTripStart.CssClass = Localize("cssLinkInActive");
             btnTripType.CssClass = Localize("cssLinkInActive");
             btnTripViews.CssClass = Localize("cssLinkInActive");
+            btnTripsDetailView.CssClass = Localize("cssLinkInActive");
             switch (imgBtnSelected.ID)
             {
                 case BtnTrip:
@@ -1250,6 +1260,7 @@ namespace HA.HALo.WebApp
                 case BtnTripCriteria:
 
                     pnlTripPropertyGroup.Visible = false;
+                    pnlTripDetailsView.Visible = false;
                     pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
@@ -1264,6 +1275,7 @@ namespace HA.HALo.WebApp
                     break;
                 case BtnTripViews:
                     pnlTripCriteria.Visible = false;
+                    pnlTripDetailsView.Visible = false;
                     pnlTripPropertyGroup.Visible = false;
                     pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
@@ -1273,10 +1285,11 @@ namespace HA.HALo.WebApp
                     divTripsSearch.Visible = false;
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
-                    PopulateMasterTripViewData();
+                    PopulateMasterTripSummaryViewData();
                     break;
                 case BtnTripStart:
                     pnlTripCriteria.Visible = false;
+                    pnlTripDetailsView.Visible = false;
                     pnlTripPropertyGroup.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
@@ -1292,6 +1305,7 @@ namespace HA.HALo.WebApp
                     break;
                 case BtnTripPropertyGroup:
                     pnlTripCriteria.Visible = false;
+                    pnlTripDetailsView.Visible = false;
                     pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
@@ -1304,6 +1318,22 @@ namespace HA.HALo.WebApp
                     btnAddTripDefinition.Visible = true;
                     SearchTripPropertyGroup();
                     break;
+                case BtnTripsDetailView:
+                    pnlTripCriteria.Visible = false;
+                    pnlTripPropertyGroup.Visible = false;
+                    pnlTripStart.Visible = false;
+                    pnlTripType.Visible = false;
+                    pnlTrip.Visible = false;
+                    pnlTripViews.Visible = false;
+                    divTripsSearch.Visible = false;
+                    divTripTypeSearch.Visible = false;
+                    divPropertyGroupSearch.Visible = false;
+                    pnlTripDetailsView.Visible = true;
+                    btnAddTripDefinition.Visible = false;
+                    btnTripsDetailView.AddCssClass("nav-link active");
+                    PopulateMasterTripDetailViewData();
+                    break;
+
 
             }
         }
@@ -1411,6 +1441,11 @@ namespace HA.HALo.WebApp
                 lstBox.Insert(0, lstZipCodeNotIncluded);
                 lstBox.Insert(1, lstZipCodeIncluded);
             }
+            if (paramterName == "DetailsView")
+            {
+                lstBox.Insert(0, lstTripsDetailsViewExclude);
+                lstBox.Insert(1, lstTripsDetailsViewInclude);
+            }
             return lstBox;
         }
 
@@ -1501,7 +1536,36 @@ namespace HA.HALo.WebApp
             }
         }
 
-        private void PopulateMasterTripViewData()
+        private void PopulateMasterTripDetailViewData()
+        {
+            List<TripViewsEntities> lstDonotDisplayEntities = new List<TripViewsEntities>();
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 1, Name = "Average Daily Bet" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 2, Name = "Average Time Played" });
+            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 3, Name = "Universal Promo Redeemed" });
+
+            List<TripViewsEntities> lstDisplayEntities = new List<TripViewsEntities>();
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 4, Name = "Property" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 5, Name = "Rated Days" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 6, Name = "Number of Trips" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 7, Name = "Total Time Played" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 8, Name = "Total Actual Win/Loss" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Total Theo" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "ADT" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "ADW" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Comps Used" });
+            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Discretionary Comps" });
+
+            lstTripsDetailsViewExclude.DataSource = lstDonotDisplayEntities;
+            lstTripsDetailsViewExclude.DataTextField = "Name";
+            lstTripsDetailsViewExclude.DataValueField = "ID";
+            lstTripsDetailsViewExclude.DataBind();
+
+            lstTripsDetailsViewInclude.DataSource = lstDisplayEntities;
+            lstTripsDetailsViewInclude.DataTextField = "Name";
+            lstTripsDetailsViewInclude.DataValueField = "ID";
+            lstTripsDetailsViewInclude.DataBind();
+        }
+        private void PopulateMasterTripSummaryViewData()
         {
             ddlPeriod1.Items.Insert(0, "Current Trip");
             ddlPeriod1.SelectedIndex = 0;

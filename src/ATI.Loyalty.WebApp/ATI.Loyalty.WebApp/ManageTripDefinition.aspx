@@ -119,6 +119,14 @@
                 selectionEl = document.getElementById('<%= lstDoNotDisplay.ClientID %>');
                 tb = document.getElementById('<%= txtDoNotDisplay.ClientID %>');
             }
+            else if (sender == 'DetailsViewNotIncluded') {
+                selectionEl = document.getElementById('<%= lstTripsDetailsViewExclude.ClientID %>');
+                tb = document.getElementById('<%= txtTripsDetailsViewExclude.ClientID %>');
+            }
+            else if (sender == 'DetailsViewIncluded') {
+                selectionEl = document.getElementById('<%= lstTripsDetailsViewInclude.ClientID %>');
+                tb = document.getElementById('<%= txtTripsDetailsViewInclude.ClientID %>');
+            }
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
@@ -234,8 +242,11 @@
 
                                                             </li>
                                                             <li class="nav-item">
-                                                                <asp:LinkButton ID="btnTripViews" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Views" ToolTip="Trip Views" />
+                                                                <asp:LinkButton ID="btnTripViews" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Views" ToolTip="Trip Summary Views" />
 
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                     <asp:LinkButton ID="btnTripsDetailView" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Details Views" ToolTip="Trip Views" />
                                                             </li>
                                                         </ul>
                                                     </div>
@@ -860,6 +871,58 @@
                                                             <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                        </div>
+                                                    </div>
+                                                </asp:Panel>
+                                                <asp:Panel ID="pnlTripDetailsView" runat="server">
+                                                      <div class="row">
+                                                        <div class="form-group col-5 col-md-5">
+                                                            <asp:Label ID="lblTripsDetailsViewExclude" runat="server" Text="Exclude"></asp:Label>
+                                                        </div>
+                                                        <div class="form-group col-2 col-md-2">
+                                                        </div>
+                                                        <div class="form-group col-5 col-md-5">
+                                                            <asp:Label ID="lblTripsDetailsViewInclude" runat="server" Text="Include"></asp:Label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-5 col-md-5">
+                                                            <asp:TextBox ID="txtTripsDetailsViewExclude" TextMode="Search" onsearch="SearchMechanism('DetailsViewNotIncluded')" onkeyup="SearchMechanism('DetailsViewNotIncluded')" CssClass="form-control form-control-sm"
+                                                                MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                            <asp:ListBox ID="lstTripsDetailsViewExclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
+                                                        </div>
+
+                                                        <div class="col-2 col-md-2 pt-4">
+                                                            <div class="form-group text-center">
+                                                                <asp:LinkButton ID="lnkTripsDetailsViewAddOne" CommandArgument="DetailsView" OnCommand="imgAddOne_Command" runat="server" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
+                                                            </div>
+                                                            <div class="form-group text-center">
+                                                                <asp:LinkButton ID="lnkTripsDetailsViewAddAll" runat="server" CommandArgument="DetailsView" OnCommand="imgAddAll_Command" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                            <div class="form-group text-center">
+                                                                <asp:LinkButton ID="lnkTripsDetailsViewRemoveAll" runat="server" CommandArgument="DetailsView" OnCommand="imgRemoveAll_Command" CssClass="btn btn-sm">
+                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                            <div class="form-group text-center">
+                                                                <asp:LinkButton ID="lnkTripsDetailsViewRemoveOne" runat="server" CommandArgument="DetailsView" OnCommand="imgRemoveOne_Command" CssClass="btn btn-sm">
+                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-5 col-md-5">
+                                                            <asp:TextBox ID="txtTripsDetailsViewInclude" onkeyup="SearchMechanism('DetailsViewIncluded')" onsearch="SearchMechanism('DetailsViewIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                runat="server" placeholder="Search"></asp:TextBox>
+                                                            <asp:ListBox ID="lstTripsDetailsViewInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row form-group">
+                                                        <div class="col-12 col-md-12 text-center">
+                                                            <asp:Label ID="lblTripDetailsViewError" ForeColor="Red" runat="server"></asp:Label>
                                                         </div>
                                                     </div>
                                                 </asp:Panel>

@@ -96,7 +96,7 @@ namespace HA.HALo.WebApp
 					ClearGeneratedColumns();
 					gvTripList.DataSource = null;
 					gvTripList.DataBind();
-					ddldbTripsDateRange.Items.Insert(0, "Last 6 Trips");
+					ddldbTripsDateRange.Items.Insert(0, "Last 1 Month");
 					ddldbTripsDateRange.SelectedIndex = 0;
 					GenerateDataSetForTripHistory();
 				}
@@ -1784,5 +1784,23 @@ namespace HA.HALo.WebApp
 				tripHistory.ClickLinkTrip(parameters);
 			}
 		}
-    }
+
+		protected void btnTripData_Click(object sender, EventArgs e)
+		{
+			string popupHeaderTitle = "Trip Data";
+			string pageName = "TripData";
+			string popupHeight = "400px";
+
+			StringBuilder jsScriptBuilder = new StringBuilder();
+			jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+
+			ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+			ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+		}
+
+		protected void btnExport_Click(object sender, EventArgs e)
+		{
+
+		}
+	}
 }

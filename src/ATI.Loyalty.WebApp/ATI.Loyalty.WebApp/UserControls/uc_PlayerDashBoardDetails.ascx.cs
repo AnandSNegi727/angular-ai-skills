@@ -4589,6 +4589,33 @@ namespace HA.HALo.WebApp.UserControls
             return (primaryBucketId, totalAmount, earnedTodayAmount, awardAmount);
         }
 
+        protected void btnTripData_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Trip Data";
+            string pageName = "TripData";
+            string popupHeight = "400px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+        protected void btnComparisionPeriod_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Comparision Period";
+            string pageName = "ComparisionPeriods";
+            string popupHeight = "400px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+
         protected void lnkReissueCard_Click(object sender, EventArgs e)
         {
             try

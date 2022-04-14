@@ -85,17 +85,20 @@
                            <%-- <div class="col col-md">
                                 <div id="dbTripSetGraph" class="btn btn-sm btn-block btn-info">Hide Graph Setting </div>
                             </div>--%>
-                            <div class="col col-md">
+                            <div class="col-4 col-md-4">
                                 <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
                                     CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
                             </div>
-                            <div class="col col-md">
+                            <div class="col-4 col-md-4">
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="Save Search Settings" Visible="false" />
+                            </div>
+                             <div class="col-4 col-md-4">
+                                <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="Export" />
                             </div>
                         </div>
                         <div id="divdbTripDropDown">
                             <div class="row form-group">
-                                <div class="col-3 col-md-3">                                  
+                                <div class="col-2 col-md-2">                                  
                                         <div class="form-group">
                                             Rating Type
                                     <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
@@ -114,7 +117,7 @@
                                          <asp:DropDownList ID="ddlProperty" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                          </div>
                                 </div>
-                                <div class="col-3 col-md-3">
+                                <div class="col-2 col-md-2">
                                     <div class="form-group">
                                             Date Range
                                     <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
@@ -147,12 +150,19 @@
                                             </div>
                                         </div>
                                 </div>
-
                                 <div class="col-3 col-md-3">
                                         <div class="form-group">
                                             Bucket
                                          <asp:DropDownList ID="ddlBucket" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
                                         </div>
+                                </div>
+                                <div class="col-2 col-md-2 p-3">
+                                   <div class="btn-group btn-group-sm p-1">
+                                       <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                       <button type="button" class="btn btn-secondary">
+                                           <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                       </button>
+                                    </div>
                                 </div>
 
                             </div>
