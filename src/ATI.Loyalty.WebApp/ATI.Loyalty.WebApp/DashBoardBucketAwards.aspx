@@ -186,40 +186,43 @@
 										</div>
 										<div class="row">
 											<div class="col col-md">
-												<asp:Panel ID="pnlPlayerBucketAward" runat="server">
+												<asp:Panel ID="pnlPlayerBucketAward" runat="server" Width="100%">
 													<div class="card">
 														<div class="card-body">
 															<div class="row align-items-center p-1">
-																<div class="col-1">
+																<div class="col-2">
 																	<asp:CheckBox ID="chkActive" Checked="True" runat="server" Text="<%$Resources:ACTIVE %>" AutoPostBack="true"
 																		OnCheckedChanged="chkStatusChanged" />
 																</div>
-																<div class="col-1">
+																<div class="col-2">
 																	<asp:CheckBox ID="chkRedeemed" Checked="false" runat="server" Text="<%$Resources:REDEEMED %>" AutoPostBack="true"
 																		OnCheckedChanged="chkStatusChanged" />
 																</div>
-																<div class="col-1">
+																<div class="col-2">
 																	<asp:CheckBox ID="chkVoided" Checked="false" runat="server" Text="<%$Resources:VOIDED %>" AutoPostBack="true"
 																		OnCheckedChanged="chkStatusChanged" />
 																</div>
-																<div class="col-1">
+																<div class="col-2">
 																	<asp:CheckBox ID="chkExpired" Checked="false" runat="server" Text="<%$Resources:EXPIRED %>" AutoPostBack="true"
 																		OnCheckedChanged="chkStatusChanged" />
-																</div>
+																</div>			
+															   													
 
-																<div class="col-2">
+																
+															</div>
+															<div class="row align-items-center p-1">
+																 <div class="col-3">
 																	<asp:ListBox ID="lstProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-																</div>
-																<div class="col-2">
+																</div>	
+																<div class="col-3">
 																	<asp:ListBox ID="lstBuckets" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-																</div>
+																</div>	
 																<div class="col-3">
 																	<asp:TextBox ID="txtFilter" runat="server"
 																		placeholder="<%$Resources:SEARCHAWARDBYNAME %>" TextMode="Search" autocomplete="off" CssClass="form-control form-control-sm">
 																	</asp:TextBox>
 																</div>
-
-																<div class="col text-right">
+																<div class="col">
 																	<asp:Button ID="btnGetResult" OnClientClick="ShowWaitAnimationPlayerAward();" runat="server" CssClass="btn btn-sm btn-info" OnClick="btnGetResult_Click" Text="<%$Resources:SEARCHBUTTONTEXT %>"></asp:Button>
 																</div>
 															</div>
@@ -229,8 +232,8 @@
 																</div>
 															</div>
 															<asp:HiddenField ID="hidDateFormat" runat="server" />
-															<div id="dvGrid" class="row">
-																<div class="col col-md">
+															<div id="dvGrid" class="row p-1">
+																<div class="table-responsive p-0 gridview">
 																	<asp:GridView runat="server" ID="wdgPlayerBucketAward" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False" PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="10" DataKeyNames="ID" GridLines="None" HeaderStyle-Height="5%" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" HeaderStyle-CssClass="GVFixedHeader" OnSelectedIndexChanged="wdgPlayerBucketAward_SelectedIndexChanged"
 																		OnPageIndexChanged="wdgPlayerBucketAward_PageIndexChanged" OnPageIndexChanging="wdgPlayerBucketAward_PageIndexChanging" OnRowDataBound="wdgPlayerBucketAward_RowDataBound" AllowPaging="true">
 																		<EmptyDataTemplate>
@@ -553,13 +556,10 @@
 											</div>
 										</div>
 
-										<div class="row">
-											<div class="col col-md">
-												<asp:Panel ID="pnlBucketAward" runat="server">
-													<div class="card">
-														<div class="card-body">
-															<div class="row align-items-center p-1">
-																<div class="col-2">
+										<asp:Panel ID="pnlBucketAward" runat="server" Width="100%">				       
+																			 														
+									     <div class="row align-items-center p-1">
+																<div class="col-4">
 																	<strong><%=Localize("VIEWBUCKETAWARDNOTASSIGNEDTOPLAYER") %></strong>
 																</div>
 																<div class="col-1">
@@ -567,13 +567,16 @@
 																		OnCheckedChanged="chkBucketActive_CheckedChanged" />
 																</div>
 
-																<div class="col-2 ">
+																
+															</div>
+											<div class="row align-items-center p-1">
+												<div class="col-2">
 																	<asp:ListBox ID="lstPropertyAwardType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
 																</div>
 																<div class="col-2">
 																	<asp:ListBox ID="lstBucketsAwardType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
 																</div>
-																<div class="col-2">
+																<div class="col-3">
 																	<asp:TextBox ID="txtFilterAwardType" runat="server"
 																		placeholder="<%$Resources:SEARCHAWARDBYNAME %>" TextMode="Search" autocomplete="off" CssClass="form-control form-control-sm">
 																	</asp:TextBox>
@@ -581,27 +584,25 @@
 																<div class="col-1 text-right" runat="server" id="dvFilterLabel">
 																	<asp:Label ID="lblPrivate" runat="server" Font-Bold="true"><%= Localize("PRIVATE") %></asp:Label>
 																</div>
-																<div class="col-1" runat="server" id="dvPrivateFilter" visible="false">
+																<div class="col-2" runat="server" id="dvPrivateFilter" visible="false">
 																	<asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
 																		<asp:ListItem Value="-1" Text="<%$Resources:Global,All %>"></asp:ListItem>
 																		<asp:ListItem Value="1" Text="<%$Resources:Global,Yes %>"></asp:ListItem>
 																		<asp:ListItem Value="0" Text="<%$Resources:Global,No %>"></asp:ListItem>
 																	</asp:DropDownList>
 																</div>
-
-																<div class="col text-right">
+																<div class="col">
 																	<asp:Button ID="btnGetResultAwardType" OnClientClick="ShowWaitAnimation();" runat="server" CssClass="btn btn-sm btn-info"
 																		OnClick="btnGetResultAwardType_Click" Text="<%$Resources:SEARCHBUTTONTEXT %>"></asp:Button>
 																</div>
-															</div>
-
-															<div class="row form-group">
-																<div class="col-12 col-md-12 text-center text-info" id="pageSpinner" style="display: none">
-																	<span class="spinner-border spinner-border-sm" style="width: 3rem; height: 3rem;"></span>
-																</div>
-															</div>
-															<div id="divwdgBucketAward" class="row">
-																<div class="col col-md">
+										    </div>
+									     <div class="row form-group">
+										   <div class="col-12 col-md-12 text-center text-info" id="pageSpinner" style="display: none">
+												<span class="spinner-border spinner-border-sm" style="width: 3rem; height: 3rem;"></span>
+										   </div>
+										 </div>
+										 <div id="divwdgBucketAward" class="row p-1">
+																<div class="table-responsive p-0 gridview">
 																	<asp:GridView runat="server" ID="wdgBucketAward" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False" PageSize="10" PagerSettings-Visible="True" PagerSettings-Mode="Numeric" PagerSettings-PageButtonCount="10" DataKeyNames="ID,BucketViewID" Width="100%" GridLines="None" PagerStyle-CssClass="pagination-ys" CssClass="table table-head-fixed text-nowrap" HeaderStyle-CssClass="GVFixedHeader"
 																		OnSelectedIndexChanged="wdgBucketAward_SelectedIndexChanged"
 																		OnPageIndexChanged="wdgBucketAward_PageIndexChanged" OnPageIndexChanging="wdgBucketAward_PageIndexChanging" OnRowDataBound="wdgBucketAward_RowDataBound" AllowPaging="true">
@@ -716,17 +717,13 @@
 																		</Columns>
 																	</asp:GridView>
 																</div>
-															</div>
-														</div>
-														<div class="card-footer text-right">
+															</div>														
+										 <div class="card-footer text-right">
 															<asp:Button Text="<%$Resources:CANCELANDRETURNTOPLAYERBUCKETAWARD %>" OnClick="btnCancel_Click" ID="btnCancel" CssClass="btn btn-sm btn-secondary" runat="server" />
 															<asp:Button Text="<%$Resources:Export %>" OnClick="btnExportBucketAward_Click" ID="btnExportBucketAward" CssClass="btn btn-sm btn-success" runat="server" />
 															<asp:Button Text="<%$Resources:ADDBUCKETAWARDTOPLAYER %>" OnClick="btnAddBucketAward_Click" ID="btnAddBucketAward" CssClass="btn btn-info" runat="server" />
-														</div>
-													</div>
-												</asp:Panel>
-											</div>
-										</div>
+														</div>											
+										</asp:Panel>
 									</div>
 									<div class="ig-dialog">
 										<ig:WebDialogWindow ID="wdwAwardRestriction" runat="server" Height="320px" Modal="True"
