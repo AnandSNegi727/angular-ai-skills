@@ -174,17 +174,6 @@ namespace HALo.SideCar.Client.UserControls
             if (((XamGrid)sender).ActiveItem != null && ((XamGrid)sender).ActiveItem is BucketAward)
             {
                 btnAwardDetail.IsEnabled = true;
-
-                if ((((BucketAward)((XamGrid)sender).ActiveItem).STATUS.ToUpper() == "ACTIVE" || ((BucketAward)((XamGrid)sender).ActiveItem).STATUS.ToUpper() == "REDEEMED") && ((BucketAward)((XamGrid)sender).ActiveItem).IsKiosk.ToUpper() != "Y")
-                {
-                    ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
-                    if (function != null && ((BucketAward)((XamGrid)sender).ActiveItem).BucketAwardTransactions.Count == 0)
-                        btnVoidAward.IsEnabled = true;
-                }
-                else
-                    btnVoidAward.IsEnabled = false;
-
-
             }
             else
             {
@@ -228,47 +217,43 @@ namespace HALo.SideCar.Client.UserControls
                         ClientManager.CurrentSelectedBucketViewName = selectedAward.BucketView;
                         btnAwardDetail.IsEnabled = true;
 
-                        ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
-                        if (function != null)
-                        {
-                            if (selectedAward.STATUS.ToUpper() != "ACTIVE" && selectedAward.STATUS.ToUpper() != "EXPIRED" && selectedAward.STATUS.ToUpper() != "REDEEMED")
-                            {
-                                redemptiontransactions.Visibility = Visibility.Collapsed;
-                                btnVoidAward.IsEnabled = false;
-                                btnVoidAward.Background = Brushes.Silver;
-                            }
-                            else if (selectedAward.IsKiosk.ToUpper() == "Y")
-                            {
-                                redemptiontransactions.Visibility = Visibility.Collapsed;
-                                btnVoidAward.IsEnabled = false;
-                                btnVoidAward.Background = Brushes.Silver;
-                            }
-                            else
-                            {
-                                if (selectedAward.STATUS.ToUpper() == "ACTIVE" || selectedAward.STATUS.ToUpper() == "REDEEMED" || selectedAward.STATUS.ToUpper() == "EXPIRED")
-                                {
-                                    if (selectedAward.BucketAwardTransactions != null && selectedAward.BucketAwardTransactions.Any())
-                                    {
-                                        btnVoidAward.IsEnabled = false;
-                                        redemptiontransactions.Visibility = Visibility.Visible;
-                                    }
-                                    else
-                                    {
-                                        redemptiontransactions.Visibility = Visibility.Collapsed;
-                                        btnVoidAward.IsEnabled = true;
-                                        btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                                    }
-                                }
-
-                            }
-                        }
-                        else
+                        ADGroupFunctions voidAwardPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD");
+                        ADGroupFunctions voidPrivateAwardPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDPRIVATEAWARD");
+                        if ((selectedAward.STATUS.ToUpper() != "ACTIVE" && selectedAward.STATUS.ToUpper() != "EXPIRED" && selectedAward.STATUS.ToUpper() != "REDEEMED") || selectedAward.IsKiosk.ToUpper() == "Y")
                         {
                             redemptiontransactions.Visibility = Visibility.Collapsed;
                             btnVoidAward.IsEnabled = false;
                             btnVoidAward.Background = Brushes.Silver;
                         }
-
+                        else
+                        {
+                            if (selectedAward.STATUS.ToUpper() == "ACTIVE" || selectedAward.STATUS.ToUpper() == "REDEEMED" || selectedAward.STATUS.ToUpper() == "EXPIRED")
+                            {
+                                if (selectedAward.BucketAwardTransactions != null && selectedAward.BucketAwardTransactions.Any())
+                                {
+                                    btnVoidAward.IsEnabled = false;
+                                    redemptiontransactions.Visibility = Visibility.Visible;
+                                }
+                                else if(selectedAward.PrivateAward.Equals("Y", StringComparison.InvariantCultureIgnoreCase) && voidPrivateAwardPermission != null)
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = true;
+                                    btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                                }
+                                else if (!selectedAward.PrivateAward.Equals("Y", StringComparison.InvariantCultureIgnoreCase) && voidAwardPermission != null)
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = true;
+                                    btnVoidAward.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+                                }
+                                else
+                                {
+                                    redemptiontransactions.Visibility = Visibility.Collapsed;
+                                    btnVoidAward.IsEnabled = false;
+                                    btnVoidAward.Background = Brushes.Silver;
+                                }
+                            }
+                        }
                     }
                     else
                     {
