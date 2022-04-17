@@ -4645,13 +4645,32 @@ namespace HA.HALo.WebApp
                 if (Convert.ToString(playerAdd.StateCodeID) != NEGONE)
                     state = string.IsNullOrEmpty(preferredStateCodeId) ? Convert.ToString(playerAdd.StateCodeID) : preferredStateCodeId;
 
+                #region Check all duplicate creteria first
+
+                if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
+                     || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
+                     || (DuplicateCriterias.IsGender && gender.Contains("Select"))
+                     || (DuplicateCriterias.IsBirthday && birthDate == null)
+                     || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName 
+                        && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity 
+                        && !DuplicateCriterias.IsIdentification)
+                     || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
+                     || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
+                     || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
+                {
+                    LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    return;
+                }
+
+                #endregion
+
                 if (sender == "Preferred")
                 {
                     if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
                        || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
                        || (DuplicateCriterias.IsGender && gender.Contains("Select"))
                        || (DuplicateCriterias.IsBirthday && birthDate == null)
-                       || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity)
+                       || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity && !DuplicateCriterias.IsIdentification)
                        || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
                        || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
                        || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
@@ -4673,34 +4692,27 @@ namespace HA.HALo.WebApp
                         DuplicateCriterias.IsCity && Session["CityInput"] != null && city != null && Session["CityInput"].ToString().Trim() != city.Trim() ||
                         DuplicateCriterias.IsState && Session["StateInput"] != null && state != null && Session["StateInput"].ToString().Trim() != state.Trim() ||
                         DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty) ||
-                        DuplicateCriterias.IsIdentification && Session["IdentificationId"] != null && !string.IsNullOrEmpty(hexValue.ToString()) && Session["IdentificationId"].ToString().Trim() != hexValue.ToString().Trim() 
+                        DuplicateCriterias.IsIdentification && Session["IdentificationId"] != null && !string.IsNullOrEmpty(hexValue.ToString()) && Session["IdentificationId"].ToString().Trim() != hexValue.ToString().Trim()
                          ))
                 {
                     LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                     DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
                 }
 
-
-
-                if (isIdentification)
+                if (isIdentification )
+                        
                 {
-                    if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
-                     || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
-                     || (DuplicateCriterias.IsGender && gender.Contains("Select"))
-                     || (DuplicateCriterias.IsBirthday && birthDate == null)
-                     || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity)
-                     || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
-                     || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
-                     || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
+                    //duplicate popup close via cross(X)
+                    if (Session["IdentificationId"] != null
+                        && !string.IsNullOrEmpty(hexValue.ToString())
+                        && Session["IdentificationId"].ToString().Trim() == hexValue.ToString().Trim())
                     {
-                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                         return;
                     }
                     else
                     {
                         LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                         DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
-
                     }
                 }
             }
@@ -4718,7 +4730,7 @@ namespace HA.HALo.WebApp
             Session["GenderInput"] = gender;
             Session["CityInput"] = city;
             Session["StateInput"] = state;
-            Session["IdentificationId"]= identificationId;
+            Session["IdentificationId"] = identificationId;
             DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add, typeId, identificationId);
 
             //Add Account Status Column to Duplicate Account Dataset.
