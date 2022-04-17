@@ -78,6 +78,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     lblMessage.Text = "Duplicate criteria saved successfully.";
                     lblMessage.ForeColor = Color.Green;
                     lblMessage.Style["display"] = "block";
+                    Session["DuplicatePermission"] = null;
                     BindDuplicateCriteria();
                 }
             }
