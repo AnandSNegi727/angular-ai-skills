@@ -606,7 +606,7 @@ namespace HA.HALo.WebApp
 		private bool IsPrivateSegment(long SegmentID)
 		{
 			List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(SegmentID);
-			bool isPrivateSegment = list.Any(x => x.IsPrivate);
+			bool isPrivateSegment = list.Any(x => x.IsPrivate.Value);
 			return isPrivateSegment;
 		}
 		#endregion

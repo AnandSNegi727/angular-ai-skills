@@ -1559,7 +1559,8 @@ namespace BUSINESS.DAL
                 {
                     db.AddInParameter(dbCommand, PROPERTYGROUPIDS, DbType.String, objOfferDetails.PropertyGroupIDs);
                 }
-                db.AddInParameter(dbCommand, ISPRIVATE, DbType.Boolean, objOfferDetails.IsPrivate);
+                if (objOfferDetails.IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, ISPRIVATE, DbType.Boolean, objOfferDetails.IsPrivate);
                 int iret = 0;
                 iret = db.ExecuteNonQuery(dbCommand);
                 return iret;
