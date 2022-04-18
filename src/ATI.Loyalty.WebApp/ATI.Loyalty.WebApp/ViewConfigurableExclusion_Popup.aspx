@@ -66,6 +66,12 @@
             max-width:700px !important; 
             margin: 1.25rem auto !important;
         }
+        .fa-2x {
+            font-size: 1.5em !important;
+        }
+        .padding-top-2 {
+            padding-top: 2px !important;
+        }
 
     </style>
 
@@ -206,7 +212,7 @@
                                                     </asp:Label>
 
                                                     <div runat="server" visible='<%# DataBinder.Eval(Container.DataItem, "EndDate").ToString()== string.Empty ? true : false %>'>
-                                                        <div class="col-5 align-items-center">
+                                                        <div class="col-5 align-items-center padding-top-2">
                                                             <i class="fa fa-2x fa-times text-danger"></i>
                                                         </div>
                                                     </div>
@@ -340,7 +346,7 @@
                                                     <asp:Label ID="lblStartDate" runat="server" Text="<%$Resources:StartDate %>"></asp:Label>
                                                 </div>
                                                 <div class="col-8">
-                                                    <div class="input-group date datepicker" id="startDate">
+                                                    <div class="input-group date datepicker ml-1" id="startDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="<%$Resources:ExclusionStartDateHeader %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
                                                         <span class="input-group-addon cal" id="spanStartDate" runat="server">
                                                             <i class="fa fa-calendar p-2"></i>
@@ -354,7 +360,7 @@
                                                     <asp:Label ID="lblEndDate" runat="server" Text="<%$Resources:EndDate %>"></asp:Label>
                                                 </div>
                                                 <div class="col-8">
-                                                    <div class="input-group date datepicker" id="endDate">
+                                                    <div class="input-group date datepicker ml-1" id="endDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:ExclusionEndDateHeader %>"></asp:TextBox>
                                                         <span class="input-group-addon cal" id="spanEndDate" runat="server">
                                                             <i class="fa fa-calendar p-2"></i>

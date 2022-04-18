@@ -3613,7 +3613,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYATIOUTBOUND);
         }
@@ -3630,7 +3630,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYBALLYOUTBOUND);
         }
@@ -3647,10 +3647,10 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3663,16 +3663,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                 ds = database.ExecuteDataSet(dbCommand);             
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDADDDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -3684,7 +3682,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEATIOUTBOUND);
         }
@@ -3698,7 +3696,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEBALLYOUTBOUND);
         }
@@ -3713,10 +3711,10 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3727,16 +3725,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                ds = database.ExecuteDataSet(dbCommand);               
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDREMOVEDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>

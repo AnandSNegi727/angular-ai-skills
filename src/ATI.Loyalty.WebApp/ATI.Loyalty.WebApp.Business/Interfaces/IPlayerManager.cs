@@ -1,6 +1,7 @@
 using HA.HALo.WebApp.Entity;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 
@@ -23,6 +24,6 @@ namespace BUSINESS.Interfaces
         /// Adds the remove deaceased flag.
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
-        void AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
+        DataSet AddRemoveDeaceasedFlag(long playerId,bool isPlayerDeceased, string userId);
     }
 }

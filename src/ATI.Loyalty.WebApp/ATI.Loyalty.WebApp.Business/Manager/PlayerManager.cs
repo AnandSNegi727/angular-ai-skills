@@ -735,8 +735,10 @@ namespace HA.HALo.WebApp.Business
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         /// <exception cref="System.NotImplementedException"></exception>
-        public void AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
         {
+
+            DataSet ds = null;
             List<long> otherBallyProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), BALLY);
             List<long> otherATIProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), ATI);
 
@@ -744,11 +746,11 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                   ds = _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                  ds=  _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
 
@@ -756,14 +758,14 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                   ds = _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
-
+            return ds;
         }
 
         public string ConvertFromNineDigitPlayerID(string UvPlayerId)

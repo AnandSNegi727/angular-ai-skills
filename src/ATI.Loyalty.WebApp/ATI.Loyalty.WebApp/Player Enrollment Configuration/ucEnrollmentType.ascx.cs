@@ -65,7 +65,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// <summary>
         /// Menu Id
         /// </summary>
-        private const string MenuName = "PlayerEnrollmentConfiguration";
+        private const string MenuName = "PlayerEnrollmentConfiguration";        
         #endregion
         #region Variables, Properties & Objects
 
@@ -310,115 +310,154 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         {
             if (lstAccountTypeField != null && lstAccountTypeField.Count > 0)
             {
-                var lstIdentity1 = lstAccountTypeField[0];
-                string[] Identity1 = lstIdentity1.Name.Split('(');
-                lblPlayerIdentity1.Text = Identity1[0];
-                lblPlayerSubIdentity1.Text = "(" + Identity1[1];
-                hdnPlayerIdentity1.Value = Convert.ToString(lstIdentity1.EnrollmentTypeFieldID);
-                hdnPlayerIdentityCriteria1.Value = Convert.ToString(lstIdentity1.EnrollmentTypeCriteriaID);
-                rdoRequirePlayerIdentity1.Checked = lstIdentity1.IsRequired;
-                rdoOptionalPlayerIdentity1.Checked = lstIdentity1.IsOptional;
-                rdoVisiblePlayerIdentity1.Checked = lstIdentity1.IsNotVisible;
+                var objIdentity1 = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PLAYER_IDENTITY_ONE).FirstOrDefault();
+                if(objIdentity1 != null)
+                {
+                    string[] Identity1 = objIdentity1.Name.Split('(');
+                    lblPlayerIdentity1.Text = Identity1[0];
+                    lblPlayerSubIdentity1.Text = "(" + Identity1[1];
+                    hdnPlayerIdentity1.Value = Convert.ToString(objIdentity1.EnrollmentTypeFieldID);
+                    hdnPlayerIdentityCriteria1.Value = Convert.ToString(objIdentity1.EnrollmentTypeCriteriaID);
+                    rdoRequirePlayerIdentity1.Checked = objIdentity1.IsRequired;
+                    rdoOptionalPlayerIdentity1.Checked = objIdentity1.IsOptional;
+                    rdoVisiblePlayerIdentity1.Checked = objIdentity1.IsNotVisible;
+                }
 
-                var lstIdentity2 = lstAccountTypeField[1];
-                string[] Identity2 = lstIdentity2.Name.Split('(');
-                lblPlayerIdentity2.Text = Identity2[0];
-                lblPlayerSubIdentity2.Text = "(" + Identity2[1];
-                hdnPlayerIdentity2.Value = Convert.ToString(lstIdentity2.EnrollmentTypeFieldID);
-                hdnPlayerIdentityCriteria2.Value = Convert.ToString(lstIdentity2.EnrollmentTypeCriteriaID);
-                rdoRequirePlayerIdentity2.Checked = lstIdentity2.IsRequired;
-                rdoOptionalPlayerIdentity2.Checked = lstIdentity2.IsOptional;
-                rdoVisiblePlayerIdentity2.Checked = lstIdentity2.IsNotVisible;
+                var objIdentity2 = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PLAYER_IDENTITY_SECOND).FirstOrDefault();                
+                if(objIdentity2 != null)
+                {
+                    string[] Identity2 = objIdentity2.Name.Split('(');
+                    lblPlayerIdentity2.Text = Identity2[0];
+                    lblPlayerSubIdentity2.Text = "(" + Identity2[1];
+                    hdnPlayerIdentity2.Value = Convert.ToString(objIdentity2.EnrollmentTypeFieldID);
+                    hdnPlayerIdentityCriteria2.Value = Convert.ToString(objIdentity2.EnrollmentTypeCriteriaID);
+                    rdoRequirePlayerIdentity2.Checked = objIdentity2.IsRequired;
+                    rdoOptionalPlayerIdentity2.Checked = objIdentity2.IsOptional;
+                    rdoVisiblePlayerIdentity2.Checked = objIdentity2.IsNotVisible;
+                }                
 
-                var lstGender = lstAccountTypeField[2];
-                lblGender.Text = lstGender.Name;
-                hdnGender.Value = Convert.ToString(lstGender.EnrollmentTypeFieldID);
-                hdnGenderCriteria.Value = Convert.ToString(lstGender.EnrollmentTypeCriteriaID);
-                rdoRequireGender.Checked = lstGender.IsRequired;
-                rdoOptionalGender.Checked = lstGender.IsOptional;
-                rdoVisibleGender.Checked = lstGender.IsNotVisible;
+                var objGender = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.GENDER).FirstOrDefault();
+                if(objGender != null)
+                {
+                    lblGender.Text = objGender.Name;
+                    hdnGender.Value = Convert.ToString(objGender.EnrollmentTypeFieldID);
+                    hdnGenderCriteria.Value = Convert.ToString(objGender.EnrollmentTypeCriteriaID);
+                    rdoRequireGender.Checked = objGender.IsRequired;
+                    rdoOptionalGender.Checked = objGender.IsOptional;
+                    rdoVisibleGender.Checked = objGender.IsNotVisible;
+                }                
 
-                var lstIdentification = lstAccountTypeField[3];
-                lblIdentification.Text = lstIdentification.Name;
-                hdnIdentification.Value = Convert.ToString(lstIdentification.EnrollmentTypeFieldID);
-                hdnIdentificationCriteria.Value = Convert.ToString(lstIdentification.EnrollmentTypeCriteriaID);
-                rdoRequireIdentification.Checked = lstIdentification.IsRequired;
-                rdoOptionalIdentification.Checked = lstIdentification.IsOptional;
-                rdoVisibleIdentification.Checked = lstIdentification.IsNotVisible;
+                var objIdentification = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.IDENTIFICATION).FirstOrDefault();
+                if(objIdentification != null)
+                {
+                    lblIdentification.Text = objIdentification.Name;
+                    hdnIdentification.Value = Convert.ToString(objIdentification.EnrollmentTypeFieldID);
+                    hdnIdentificationCriteria.Value = Convert.ToString(objIdentification.EnrollmentTypeCriteriaID);
+                    rdoRequireIdentification.Checked = objIdentification.IsRequired;
+                    rdoOptionalIdentification.Checked = objIdentification.IsOptional;
+                    rdoVisibleIdentification.Checked = objIdentification.IsNotVisible;
+                }                
 
-                var lstAddress = lstAccountTypeField[4];
-                string[] Address = lstAddress.Name.Split('(');
-                lblAddress.Text = Address[0];
-                lblSubAddress.Text = "(" + Address[1];
-                hdnAddress.Value = Convert.ToString(lstAddress.EnrollmentTypeFieldID);
-                rdoRequireAddress.Checked = lstAddress.IsRequired;
-                hdnAddressCriteria.Value = Convert.ToString(lstAddress.EnrollmentTypeCriteriaID);
-                rdoOptionalAddress.Checked = lstAddress.IsOptional;
-                rdoVisibleAddress.Checked = lstAddress.IsNotVisible;
+                var objAddress = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.ADDRESS).FirstOrDefault();
+                if(objAddress != null)
+                {
+                    string[] Address = objAddress.Name.Split('(');
+                    lblAddress.Text = Address[0];
+                    lblSubAddress.Text = "(" + Address[1];
+                    hdnAddress.Value = Convert.ToString(objAddress.EnrollmentTypeFieldID);
+                    rdoRequireAddress.Checked = objAddress.IsRequired;
+                    hdnAddressCriteria.Value = Convert.ToString(objAddress.EnrollmentTypeCriteriaID);
+                    rdoOptionalAddress.Checked = objAddress.IsOptional;
+                    rdoVisibleAddress.Checked = objAddress.IsNotVisible;
+                }                
 
-                var lstTelephone = lstAccountTypeField[5];
-                lblTelephone.Text = lstTelephone.Name;
-                hdnTelephone.Value = Convert.ToString(lstTelephone.EnrollmentTypeFieldID);
-                hdnTelephoneCriteria.Value = Convert.ToString(lstTelephone.EnrollmentTypeCriteriaID);
-                rdoRequireTelephone.Checked = lstTelephone.IsRequired;
-                rdoOptionalTelephone.Checked = lstTelephone.IsOptional;
-                rdoVisibleTelephone.Checked = lstTelephone.IsNotVisible;
+                var objTelephone = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.TELEPHONE).FirstOrDefault();
+                if(objTelephone != null)
+                {
+                    lblTelephone.Text = objTelephone.Name;
+                    hdnTelephone.Value = Convert.ToString(objTelephone.EnrollmentTypeFieldID);
+                    hdnTelephoneCriteria.Value = Convert.ToString(objTelephone.EnrollmentTypeCriteriaID);
+                    rdoRequireTelephone.Checked = objTelephone.IsRequired;
+                    rdoOptionalTelephone.Checked = objTelephone.IsOptional;
+                    rdoVisibleTelephone.Checked = objTelephone.IsNotVisible;
+                }                
 
-                var lstEmail = lstAccountTypeField[6];
-                lblEmail.Text = lstEmail.Name;
-                hdnEmail.Value = Convert.ToString(lstEmail.EnrollmentTypeFieldID);
-                hdnEmailCriteria.Value = Convert.ToString(lstEmail.EnrollmentTypeCriteriaID);
-                rdoRequireEmail.Checked = lstEmail.IsRequired;
-                rdoOptionalEmail.Checked = lstEmail.IsOptional;
-                rdoVisibleEmail.Checked = lstEmail.IsNotVisible;
+                var objEmail = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.EMAIL_ADDRESS).FirstOrDefault();
+                if(objEmail != null)
+                {
+                    lblEmail.Text = objEmail.Name;
+                    hdnEmail.Value = Convert.ToString(objEmail.EnrollmentTypeFieldID);
+                    hdnEmailCriteria.Value = Convert.ToString(objEmail.EnrollmentTypeCriteriaID);
+                    rdoRequireEmail.Checked = objEmail.IsRequired;
+                    rdoOptionalEmail.Checked = objEmail.IsOptional;
+                    rdoVisibleEmail.Checked = objEmail.IsNotVisible;
+                }                
 
-                var lstSocial = lstAccountTypeField[7];
-                lblSocial.Text = lstSocial.Name;
-                hdnSocial.Value = Convert.ToString(lstSocial.EnrollmentTypeFieldID);
-                hdnSocialCriteria.Value = Convert.ToString(lstSocial.EnrollmentTypeCriteriaID);
-                rdoRequireSocial.Checked = lstSocial.IsRequired;
-                rdoOptionalSocial.Checked = lstSocial.IsOptional;
-                rdoVisibleSocial.Checked = lstSocial.IsNotVisible;
+                var objSocial = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SOCIAL_WHITESPACE_NETWORK).FirstOrDefault();
+                if(objSocial != null)
+                {
+                    lblSocial.Text = objSocial.Name;
+                    hdnSocial.Value = Convert.ToString(objSocial.EnrollmentTypeFieldID);
+                    hdnSocialCriteria.Value = Convert.ToString(objSocial.EnrollmentTypeCriteriaID);
+                    rdoRequireSocial.Checked = objSocial.IsRequired;
+                    rdoOptionalSocial.Checked = objSocial.IsOptional;
+                    rdoVisibleSocial.Checked = objSocial.IsNotVisible;
+                }                
 
-                var lstSMS = lstAccountTypeField[8];
-                lblSMS.Text = lstSMS.Name;
-                hdnSMS.Value = Convert.ToString(lstSMS.EnrollmentTypeFieldID);
-                hdnSMSCriteria.Value = Convert.ToString(lstSMS.EnrollmentTypeCriteriaID);
-                rdoRequireSMS.Checked = lstSMS.IsRequired;
-                rdoOptionalSMS.Checked = lstSMS.IsOptional;
-                rdoVisibleSMS.Checked = lstSMS.IsNotVisible;
+                var objSMS = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SMS).FirstOrDefault();
+                if(objSMS != null)
+                {
+                    lblSMS.Text = objSMS.Name;
+                    hdnSMS.Value = Convert.ToString(objSMS.EnrollmentTypeFieldID);
+                    hdnSMSCriteria.Value = Convert.ToString(objSMS.EnrollmentTypeCriteriaID);
+                    rdoRequireSMS.Checked = objSMS.IsRequired;
+                    rdoOptionalSMS.Checked = objSMS.IsOptional;
+                    rdoVisibleSMS.Checked = objSMS.IsNotVisible;
+                }                
 
-                var lstPin = lstAccountTypeField[9];
-                lblPin.Text = lstPin.Name;
-                hdnPin.Value = Convert.ToString(lstPin.EnrollmentTypeFieldID);
-                hdnPinCriteria.Value = Convert.ToString(lstPin.EnrollmentTypeCriteriaID);
-                rdoRequirePIN.Checked = lstPin.IsRequired;
-                rdoOptionalPIN.Checked = lstPin.IsOptional;
-                rdoVisiblePIN.Checked = lstPin.IsNotVisible;
+                var objPin = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PIN).FirstOrDefault();
+                if(objPin != null)
+                {
+                    lblPin.Text = objPin.Name;
+                    hdnPin.Value = Convert.ToString(objPin.EnrollmentTypeFieldID);
+                    hdnPinCriteria.Value = Convert.ToString(objPin.EnrollmentTypeCriteriaID);
+                    rdoRequirePIN.Checked = objPin.IsRequired;
+                    rdoOptionalPIN.Checked = objPin.IsOptional;
+                    rdoVisiblePIN.Checked = objPin.IsNotVisible;
+                }                
 
-                var lstSSN = lstAccountTypeField[10];
-                lblSSN.Text = lstSSN.Name;
-                hdnSSN.Value = Convert.ToString(lstSSN.EnrollmentTypeFieldID);
-                hdnSSNCriteria.Value = Convert.ToString(lstSSN.EnrollmentTypeCriteriaID);
-                rdoRequireSSN.Checked = lstSSN.IsRequired;
-                rdoOptionalSSN.Checked = lstSSN.IsOptional;
-                rdoVisibleSSN.Checked = lstSSN.IsNotVisible;
+                var objSSN = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SSN).FirstOrDefault();
+                if(objSSN != null)
+                {
+                    lblSSN.Text = objSSN.Name;
+                    hdnSSN.Value = Convert.ToString(objSSN.EnrollmentTypeFieldID);
+                    hdnSSNCriteria.Value = Convert.ToString(objSSN.EnrollmentTypeCriteriaID);
+                    rdoRequireSSN.Checked = objSSN.IsRequired;
+                    rdoOptionalSSN.Checked = objSSN.IsOptional;
+                    rdoVisibleSSN.Checked = objSSN.IsNotVisible;
+                }                
 
-                var lstOccupation = lstAccountTypeField[11];
-                lblOccupation.Text = lstOccupation.Name;
-                hdnOccupation.Value = Convert.ToString(lstOccupation.EnrollmentTypeFieldID);
-                hdnOccupationCriteria.Value = Convert.ToString(lstOccupation.EnrollmentTypeCriteriaID);
-                rdoRequireOccupation.Checked = lstOccupation.IsRequired;
-                rdoOptionalOccupation.Checked = lstOccupation.IsOptional;
-                rdoVisibleOccupation.Checked = lstOccupation.IsNotVisible;
-
-                var lstEnrollProp = lstAccountTypeField[12];
-                lblEnrollProp.Text = lstEnrollProp.Name;
-                HdnFieldEnrollProp.Value = Convert.ToString(lstEnrollProp.EnrollmentTypeFieldID);
-                HdnFieldEnrollPropCriteria.Value = Convert.ToString(lstEnrollProp.EnrollmentTypeCriteriaID);
-                rdoRequireEnrollProp.Checked = lstEnrollProp.IsRequired;
-                rdoOptionalEnrollProp.Checked = lstEnrollProp.IsOptional;
-                rdoVisibleEnrollProp.Checked = lstEnrollProp.IsNotVisible;
+                var objOccupation = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.OCCUPATION).FirstOrDefault();
+                if(objOccupation != null)
+                {
+                    lblOccupation.Text = objOccupation.Name;
+                    hdnOccupation.Value = Convert.ToString(objOccupation.EnrollmentTypeFieldID);
+                    hdnOccupationCriteria.Value = Convert.ToString(objOccupation.EnrollmentTypeCriteriaID);
+                    rdoRequireOccupation.Checked = objOccupation.IsRequired;
+                    rdoOptionalOccupation.Checked = objOccupation.IsOptional;
+                    rdoVisibleOccupation.Checked = objOccupation.IsNotVisible;
+                }                
+               
+                var objEnrollProp = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.ENROLLMENT_PROPERTY).FirstOrDefault();
+                if(objEnrollProp != null)
+                {
+                    lblEnrollProp.Text = objEnrollProp.Name;
+                    HdnFieldEnrollProp.Value = Convert.ToString(objEnrollProp.EnrollmentTypeFieldID);
+                    HdnFieldEnrollPropCriteria.Value = Convert.ToString(objEnrollProp.EnrollmentTypeCriteriaID);
+                    rdoRequireEnrollProp.Checked = objEnrollProp.IsRequired;
+                    rdoOptionalEnrollProp.Checked = objEnrollProp.IsOptional;
+                    rdoVisibleEnrollProp.Checked = objEnrollProp.IsNotVisible;
+                }                
             }
             else
             {
