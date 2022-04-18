@@ -171,7 +171,7 @@ namespace HA.HALo.WebApp
                 objOfferList = objCampaignAll.Where(c => c.IsExpired).ToList().Union(objOfferList).ToList();
 			}
 
-			IsPrivateSegment = objOfferList.Any(x => x.IsPrivate);
+			IsPrivateSegment = objOfferList.Any(x => x.IsPrivate.Value);
             if(IsPrivateSegment && !_objGroupPermission.MANAGEPRIVATEOFFER)
 			{              
                objOfferList.Clear();          
