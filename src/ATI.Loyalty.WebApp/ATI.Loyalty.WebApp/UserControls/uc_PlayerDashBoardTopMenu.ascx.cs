@@ -1541,7 +1541,7 @@ namespace HA.HALo.WebApp.UserControls
                 List<string> groupNames = Session[AD_GROUP_LIST].ToString().TrimEnd(',').Split(',').ToList<string>();
                 AccessControlManager objaccesscontrolmanager = new AccessControlManager();
                 var groupDetails = objaccesscontrolmanager.GetActiveDirectoryGroupInfos();
-                adGroupIds.AddRange(groupDetails.Where(x => groupNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(groupDetails.Where(x => groupNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
 
             return adGroupIds;
