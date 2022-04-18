@@ -1189,7 +1189,7 @@ namespace HA.HALo.WebApp.UserControls
                     && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
                 {
                     getGraph();
-                }
+                }             
             }
             btnNewTripSummary_Click(null,null);
         }
@@ -4644,6 +4644,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnNewTripSummary_Click(object sender, EventArgs e)
         {
+            gvTripList.Columns.Clear();
             gvTripList.DataSource = null;
             gvTripList.DataBind();
             GenerateTripNewGrid();

@@ -1237,7 +1237,7 @@
             <div class="modal-content">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title">Total no. of ratings :
-                        <asp:Label ID="lblRatingsCnt" Style="font-weight: bolder;" runat="server">
+                        <asp:Label ID="lblRatingsCnt" Style="font-weight: bolder;" Text="7" runat="server">
                         </asp:Label>
                     </h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
