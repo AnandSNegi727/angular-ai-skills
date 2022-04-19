@@ -749,6 +749,7 @@ namespace HA.HALo.WebApp
                     case ActiveFilter.All:
                         break;
                 }
+
                 lstPropertyGroupSearch.DataSource = list;
                 lstPropertyGroupSearch.DataTextField = "TripPropertyGroupName";
                 lstPropertyGroupSearch.DataValueField = "TripPropertyGroupID";
@@ -1063,16 +1064,32 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void PopulateProperty(ListBox lstBox)
         {
-            var propertyIds = Session["AssignedProperties"];
+            //var propertyIds = Session["AssignedProperties"];
 
-            var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
-            if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
-            {
-                lstBox.DataSource = dsProperties;
-                lstBox.DataTextField = "PropertyName";
-                lstBox.DataValueField = "PropertyID";
-                lstBox.DataBind();
-            }
+            //var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
+            //if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
+            //{
+            //    lstBox.DataSource = dsProperties;
+            //    lstBox.DataTextField = "PropertyName";
+            //    lstBox.DataValueField = "PropertyID";
+            //    lstBox.DataBind();
+            //}
+
+            #region To Remove Code
+
+            List<Property> properties = new List<Property>();
+            properties.Add(new Property { PropertyName = "Property 1", PropertyId = 1 });
+            properties.Add(new Property { PropertyName = "Property 2", PropertyId = 2 });
+            properties.Add(new Property { PropertyName = "Property 3", PropertyId = 3 });
+            properties.Add(new Property { PropertyName = "Property 4", PropertyId = 4 });
+            properties.Add(new Property { PropertyName = "Property 5", PropertyId = 5 });
+            properties.Add(new Property { PropertyName = "Property 6", PropertyId = 6 });
+            lstBox.DataSource = properties;
+            lstBox.DataTextField = "PropertyName";
+            lstBox.DataValueField = "PropertyId";
+            lstBox.DataBind();
+
+            #endregion
         }
 
         private void ApplyBucketEventFilter(TripConfiguration tripDetails)
@@ -1288,6 +1305,7 @@ namespace HA.HALo.WebApp
                     divTripsSearch.Visible = false;
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
+                    btnAddTripDefinition.Visible = false;
                     PopulateMasterTripSummaryViewData();
                     break;
                 case BtnTripStart:
@@ -1579,6 +1597,12 @@ namespace HA.HALo.WebApp
         }
         private void PopulateMasterTripSummaryViewData()
         {
+            #region Enable Controls
+            txtPeriod2.Enabled = true;
+            txtPeriod3.Enabled = true;
+            txtPeriod4.Enabled = true;
+            #endregion
+
             ddlPeriod1.Items.Insert(0, "Current Trip");
             ddlPeriod1.SelectedIndex = 0;
             ddlPeriod2.Items.Insert(0, "Last Trip");

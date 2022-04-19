@@ -4604,7 +4604,7 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnComparisionPeriod_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Comparision Period";
+            string popupHeaderTitle = "Comparison Period";
             string pageName = "ComparisionPeriods";
             string popupHeight = "400px";
 

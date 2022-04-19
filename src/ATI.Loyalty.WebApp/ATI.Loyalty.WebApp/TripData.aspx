@@ -128,10 +128,10 @@
                                     <div class="modal-body">
                                     <div class="row form-group" style="font-weight:bold;">
                                         <div class="col-7 col-md-7">
-                                            Exclude
+                                            Do Not Display
                                         </div>
                                         <div class="col-5 col-md-5">                                           
-                                           Include
+                                           Display
                                         </div>
                                     </div>
                                   

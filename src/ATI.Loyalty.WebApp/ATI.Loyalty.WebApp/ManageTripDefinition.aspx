@@ -742,7 +742,7 @@
                                                 <asp:Panel ID="pnlTripViews" runat="server" Visible="false">
                                                     <div class="row">
                                                         <div class="col-12 col-md-12">
-                                                            <asp:Label ID="lblComparisionPeriods" Font-Bold="true" runat="server" Text="Comparision Periods"></asp:Label>
+                                                            <asp:Label ID="lblComparisionPeriods" Font-Bold="true" runat="server" Text="Comparison Periods"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row pt-2">
@@ -888,12 +888,12 @@
                                                 <asp:Panel ID="pnlTripDetailsView" runat="server" Visible="false">
                                                       <div class="row">
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblTripsDetailsViewExclude" runat="server" Text="Exclude"></asp:Label>
+                                                            <asp:Label ID="lblTripsDetailsViewExclude" runat="server" Text="Do Not Display"></asp:Label>
                                                         </div>
                                                         <div class="form-group col-2 col-md-2">
                                                         </div>
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblTripsDetailsViewInclude" runat="server" Text="Include"></asp:Label>
+                                                            <asp:Label ID="lblTripsDetailsViewInclude" runat="server" Text="Display"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row">
