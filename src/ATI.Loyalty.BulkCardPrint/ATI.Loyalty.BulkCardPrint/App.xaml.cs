@@ -22,6 +22,8 @@ namespace BatchEnrollCardPrint
         public static string AssociatedPropertyIDs { get; set; }
         public static long UserDefaultPropId { get; set; }
 
+        public static int SessionUserId { get; set; }
+
         public static ConfigInfo ConfigValues { get; set; }
         public static PrintBatch PrintBatch { get; set; }
         public static PrinterInfo PrinterInfo { get; set; }
