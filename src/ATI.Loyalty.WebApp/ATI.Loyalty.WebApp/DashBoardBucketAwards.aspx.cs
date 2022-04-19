@@ -702,12 +702,12 @@ namespace HA.HALo.WebApp
         protected void btnVoidBucketAward_Click(object sender, EventArgs e)
         {
             try
-            {
+            {              
                 PlayerRestriction playerRestriction = PlayerRestriction(playerId, _propertyId, Restrictions.VoidBucketAward, _objGroupPermission.DAPOVERRIDE);
                 if (playerRestriction.IsRestricted)
                 {
                     ShowInactivePlayerModal(playerRestriction, false, false, false);
-                }
+                }               
                 else if (wdgPlayerBucketAward.SelectedRow != null && wdgPlayerBucketAward.SelectedRow.Cells.Count > 0)
                 {
                     DoVoidBucketAward();
@@ -1508,6 +1508,7 @@ namespace HA.HALo.WebApp
 
                         long id = Convert.ToInt64(wdgPlayerBucketAward.DataKeys[wdgPlayerBucketAward.SelectedIndex].Values[0]);
                         var kioskAward = (wdgPlayerBucketAward.SelectedRow.FindControl("lblIsKiosk") as Label);
+                        string IsPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField).Value;
                         var isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
                         if (onekey.Text != "Voided" && onekey.Text != "Expired" && onekey.Text != GlobalConstants.REDEEMED_EXPENSE)
                         {
@@ -1517,6 +1518,11 @@ namespace HA.HALo.WebApp
                         else
                             btnVoidAward.Enabled = false;
                         hdnBucketAward.Value = Convert.ToString(id);
+
+                        if(isPrivate.Value.Equals(GlobalConstants.Yes) && !objGroupPermissionInfo.VOIDPRIVATEAWARD)
+						{
+                            btnVoidAward.Enabled = false;
+                        }
 
                         if ((onekey.Text.Equals(GlobalConstants.REDEEMED_EXPENSE, StringComparison.InvariantCultureIgnoreCase)
                             || onekey.Text.Equals(GlobalConstants.ACTIVE, StringComparison.InvariantCultureIgnoreCase)
