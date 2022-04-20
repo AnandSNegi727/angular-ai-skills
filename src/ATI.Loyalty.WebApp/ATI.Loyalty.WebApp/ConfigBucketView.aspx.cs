@@ -44,6 +44,13 @@ namespace HA.HALo.WebApp
         private const string INACTIVE = "InActive";
         private const string CREATE_EB = "Create_ExtendedBucketView";
         private const string UPDATE_EB = "Create_ExtendedBucketView";
+        private const string Id = "Id";
+        private const string Name = "Name";
+        private const string DisplayName = "DisplayName";
+        private const string XmlName = "XmlName";
+        private const string Downloadable = "Downloadable";
+        private const string Cashable = "Cashable";
+        private const string CompOnOasis = "CompOnOasis";
 
         private EBucketViewInfo _eBucketViewInfo
         {
@@ -259,6 +266,7 @@ namespace HA.HALo.WebApp
             return dsTier.Tables[0].Select("TierID=" + TierID).Count() > 0 ? dsTier.Tables[0].Select("TierID=" + TierID)[0]["TierName"].ToString() : string.Empty;
         }
 
+        
         private void SearchBucketView(string status = ACTIVE, bool forceReload = false, string filterType = "")
         {
             List<BucketViewData> displayList = new List<BucketViewData>();
@@ -276,43 +284,43 @@ namespace HA.HALo.WebApp
                 extendedBucketViewList = extendedBucketViewList.FindAll(x => !x.IsActive);
             }
 
-            if (filterType.IsIn(Localize("NAME")))
+            if (filterType.IsIn(Name))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
-                lstBucketView.DataTextField = "Name";
+                lstBucketView.DataTextField = Name;
             }
-            else if (filterType.IsIn(Localize("DISPLAY_NAME")))
+            else if (filterType.IsIn(DisplayName))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
-                lstBucketView.DataTextField = "DisplayName";
+                lstBucketView.DataTextField = DisplayName;
             }
-            else if (filterType.IsIn(Localize("XML_RETURN_NAME")))
+            else if (filterType.IsIn(XmlName))
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.XmlName);
-                lstBucketView.DataTextField = "XmlName";
+                lstBucketView.DataTextField = XmlName;
             }
-            else if (filterType.IsIn(Localize("DOWNLOADABLE")))
+            else if (filterType.IsIn(Downloadable))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsDownloadable).OrderBy(x => x.IsDownloadable);
-                lstBucketView.DataTextField = "Name";
+                lstBucketView.DataTextField = Name;
             }
-            else if (filterType.IsIn(Localize("CASHABLE")))
+            else if (filterType.IsIn(Cashable))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsCashable).OrderBy(x => x.Name);
-                lstBucketView.DataTextField = "Name";
+                lstBucketView.DataTextField = Name;
             }
-            else if (filterType.IsIn(Localize("COMP_ON_OASIS")))
+            else if (filterType.IsIn(CompOnOasis))
             {
                 lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsComp).OrderBy(x => x.Name);
-                lstBucketView.DataTextField = "Name";
+                lstBucketView.DataTextField = Name;
             }
             else
             {
                 lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
-                lstBucketView.DataTextField = "Name";
+                lstBucketView.DataTextField = Name;
             }
 
-            lstBucketView.DataValueField = "Id";
+            lstBucketView.DataValueField = Id;
             lstBucketView.DataBind();
 
             //Tooltip for all items of listbox
@@ -2318,7 +2326,7 @@ namespace HA.HALo.WebApp
                 ResetExtendedBucketViewTier();
                 HideAndDisplayBucketPanel("SAVE");
 
-                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Text);
+                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Value);
 
                 AddExtendedBucketsListBox();
                 hidBucketViewID.Value = NEG_ONE;

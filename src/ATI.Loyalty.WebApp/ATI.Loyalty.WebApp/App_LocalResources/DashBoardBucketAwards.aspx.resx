@@ -295,7 +295,7 @@
     <value>Transaction is still in progress, Please check logs for more details.</value>
   </data>
   <data name="All" xml:space="preserve">
-    <value>All</value>
+    <value>Select All</value>
   </data>
   <data name="No" xml:space="preserve">
     <value>No</value>

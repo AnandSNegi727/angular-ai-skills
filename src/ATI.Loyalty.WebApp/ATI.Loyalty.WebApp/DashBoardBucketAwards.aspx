@@ -389,7 +389,7 @@
 																				<ItemTemplate>
 																					<asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
 																						ToolTip='<%# Eval("IsPrivate").ToString() == "Y" ? Globalize("Y") : Globalize("N") %>'>
-                                    <%# Eval("IsPrivate").ToString()  == "True" ? Globalize("Y") : Globalize("N")%>                                                            
+                                    <%# Eval("IsPrivate").ToString()  == "Y" ? Globalize("Y") : Globalize("N")%>                                                            
 																					</asp:Label>
 																					<asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container, "DataItem.IsPrivate") %>' />
 																				</ItemTemplate>
@@ -586,7 +586,7 @@
 																</div>
 																<div class="col-2" runat="server" id="dvPrivateFilter" visible="false">
 																	<asp:DropDownList ID="ddlIsPrivate" runat="server" CssClass="form-control form-control-sm">
-																		<asp:ListItem Value="-1" Text="<%$Resources:Global,All %>"></asp:ListItem>
+																		<asp:ListItem Value="-1" Text="<%$Resources:All %>"></asp:ListItem>
 																		<asp:ListItem Value="1" Text="<%$Resources:Global,Yes %>"></asp:ListItem>
 																		<asp:ListItem Value="0" Text="<%$Resources:Global,No %>"></asp:ListItem>
 																	</asp:DropDownList>

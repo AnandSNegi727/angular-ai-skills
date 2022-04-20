@@ -529,7 +529,7 @@ namespace HALo.SideCar.Client.ViewModel
         {
             get
             {
-                //ErrorText = string.Empty;
+                ErrorText = string.Empty;
                 if (IsChecked || _isNoEndDateRemoved)
                 {
                     var endDate = DateTime.Now;

@@ -1,13 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Linq;
+using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
@@ -148,7 +151,10 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
-                        db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, "Webapp", string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = new DataSet();
+                        ds.Tables.Add(dt);
+                        PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
                     {
@@ -161,7 +167,10 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
-                        db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataTable dt = GetOutboundTransactionDataTable(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), outBoundMessage, "Webapp", string.Empty, PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = new DataSet();
+                        ds.Tables.Add(dt);
+                        PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
                     {
@@ -1339,7 +1348,60 @@ namespace BatchEnrollCardPrint.SyncPlayer
             return plAddresses;
         }
 
+        private DataTable GetOutboundTransactionDataTable(long messageID, long propertyID, long playerId, int playerModValue, long outboundTransactionType, string transactionXML, string createdBy, string outBoundQueue, int propertyModValue)
+        {
+            DataTable dataTable = new DataTable();
+            dataTable.Columns.Add("MessageID", typeof(long));
+            dataTable.Columns.Add("PropertyID", typeof(long));
+            dataTable.Columns.Add("PlayerID", typeof(long));
+            dataTable.Columns.Add("PlayerMod", typeof(int));
+            dataTable.Columns.Add("OutboundTransactionTypeID", typeof(long));
+            dataTable.Columns.Add("TransactionXML", typeof(string));
+            dataTable.Columns.Add("CreatedBy", typeof(string));
+            dataTable.Columns.Add("OutboundQueue", typeof(string));
+            dataTable.Columns.Add("PropertyMod", typeof(int));
+            dataTable.Columns.Add("TransactionDateTime", typeof(DateTime));
+            dataTable.Columns.Add("CreatedDate", typeof(DateTime));
+            dataTable.Columns.Add("UpdatedBy", typeof(string));
+            dataTable.Columns.Add("UpdatedDate", typeof(DateTime));
+            dataTable.Rows.Add(messageID, propertyID, playerId, playerModValue, outboundTransactionType, transactionXML, createdBy, outBoundQueue, propertyModValue, DateTime.Now, DateTime.Now, createdBy, DateTime.Now);
+            return dataTable;
+        }
 
+        public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
+            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
+                transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
+                transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
+                transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
+                transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
+                transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
+                transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                {
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                }
+                transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                {
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                }
+                transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                {
+                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }
+                transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
+                transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
+                routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+            }
+        }
     }
 
     public class PinCreateAndUpdateTransaction

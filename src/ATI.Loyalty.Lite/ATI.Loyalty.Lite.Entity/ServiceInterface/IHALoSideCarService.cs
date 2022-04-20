@@ -2624,7 +2624,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         [OperationContract]
-        void AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId);
+        DataSet AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId);
 
         /// <summary>
         /// Gets the outlets.
