@@ -564,7 +564,9 @@ namespace HA.HALo.WebApp
                 else
                     isPrivate = false;
 
-                if (BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
+                
+
+                if ( (ViewState["IsPrivate"] != null && ViewState["IsPrivate"] != ddlIsPrivate.SelectedValue) || BucketAwardsStore.Count < top || !BucketAwardsStore.Any() || NotAssignedStatus != status || !Enumerable.SequenceEqual(propertyIds, PropertyList)
                     || !Enumerable.SequenceEqual(bucketViewIds, BucketList) || NotAssignedBucketAward != txtFilterAwardType.Text)
                 {
                     skip = isPageChanged ? BucketAwardsStore.Count : skip;
@@ -583,7 +585,7 @@ namespace HA.HALo.WebApp
                     BucketList = bucketViewIds;
                     NotAssignedBucketAward = txtFilterAwardType.Text;
                 }
-
+                ViewState["IsPrivate"] = ddlIsPrivate.SelectedValue;
                 //wdgBucketAward.Columns[5].Visible = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;                    
 
                 if (bucketAwards != null && bucketAwards.Count > 0)
@@ -1506,6 +1508,7 @@ namespace HA.HALo.WebApp
 
                         long id = Convert.ToInt64(wdgPlayerBucketAward.DataKeys[wdgPlayerBucketAward.SelectedIndex].Values[0]);
                         var kioskAward = (wdgPlayerBucketAward.SelectedRow.FindControl("lblIsKiosk") as Label);
+                        var isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
                         if (onekey.Text != "Voided" && onekey.Text != "Expired" && onekey.Text != GlobalConstants.REDEEMED_EXPENSE)
                         {
                             btnVoidAward.Enabled = objGroupPermissionInfo.VOIDAWARD && !IsMergeVictim && !Deceased && !TempPlayer && string.IsNullOrEmpty(kioskAward.Text) && !Archived;

@@ -2262,7 +2262,7 @@ namespace HA.HALo.WebApp
             if (adGroupList != null && adGroupList.Any())
             {
                 var groupsNames = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
             return adGroupIds;
         }

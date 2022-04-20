@@ -10,6 +10,7 @@ using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.Entities;
 using System.Collections.Generic;
 using System.Net;
+using ATI.Loyalty.Common.Shared;
 
 namespace BatchEnrollCardPrint.Controls
 {
@@ -190,6 +191,13 @@ namespace BatchEnrollCardPrint.Controls
                             //get user default property id from ad group list
                             try
                             {
+                                AuthenticationDAL authenticationDal = new AuthenticationDAL();
+                                UserLoginDataStore userLogin = authenticationDal.GetUserLoginDetail(domain, userId);
+                                if (userLogin != null && userLogin.UserId > 0)
+                                {
+                                    App.SessionUserId = userLogin.UserId;
+                                }
+
                                 App.AdGroupList = groupList;
 
                                 DataSet dsProperty = AuthenticationDAL.ADGroupUserPropertyAccess(groupList);

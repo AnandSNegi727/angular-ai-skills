@@ -883,7 +883,7 @@ namespace Entity
         /// <value>The offer master ex details.</value>
         public OfferMasterEx OfferMasterExDetails { get; set; }
        
-        public bool IsPrivate { get; set; }
+        public bool? IsPrivate { get; set; }
     }
     /// <summary>
     /// Class UpdatePlayerOfferStatus.

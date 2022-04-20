@@ -973,7 +973,7 @@ namespace HA.HALo.WebApp
                 if (isSelected)
                 {
                     valid = true;
-                    if (_objGroupPermission.MANAGEPRIVATEOFFER)
+                    if (_objGroupPermission.MANAGEPRIVATEOFFER && chkPrivate.Checked)
                     {
                         if (selectedSegment.ContainsKey(segmentId))
                         {
@@ -1002,7 +1002,7 @@ namespace HA.HALo.WebApp
                 return false;
             }
             string validationMessage = string.Empty;
-            if (_objGroupPermission.MANAGEPRIVATEOFFER && !CheckOfferSegmentPrivateOrNonPrivate(selectedSegment, ref validationMessage))
+            if (_objGroupPermission.MANAGEPRIVATEOFFER && chkPrivate.Checked && !CheckOfferSegmentPrivateOrNonPrivate(selectedSegment, ref validationMessage))
             {
                 ScriptManager.RegisterStartupScript(this, GetType(), "ErrorMessage", "SuccessMessage('" + validationMessage + "');", true);
                 return false;
@@ -1016,9 +1016,9 @@ namespace HA.HALo.WebApp
             {
                 List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(item);
 
-                var privateCount = list?.Where(x => x.IsPrivate).Count();
+                var privateCount = list?.Where(x => x.IsPrivate.Value).Count();
 
-                var nonPrivateCount = list?.Where(x => !x.IsPrivate).Count();
+                var nonPrivateCount = list?.Where(x => !x.IsPrivate.Value).Count();
 
                 var selectionList = segmentCollection[item];
 
@@ -1153,7 +1153,7 @@ namespace HA.HALo.WebApp
                             DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
                             objOffer.AvailableEndDateTime = endDateTime;
                         }
-                        objOffer.IsPrivate = chkPrivate.Checked;
+                        objOffer.IsPrivate = chkPrivate.Checked? true : default(bool?);
                         this.UpdateWeekDaySelection(objOffer);
                         objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
                         objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);
@@ -2257,7 +2257,7 @@ namespace HA.HALo.WebApp
                 List<long> privateSegmentId = new List<long>();
                 objOfferList.ForEach((OfferDetails off) =>
                 {
-                    if (off.IsPrivate && !privateSegmentId.Contains(off.SegmentID))
+                    if (off.IsPrivate.Value && !privateSegmentId.Contains(off.SegmentID))
                     {
                         privateSegmentId.Add(off.SegmentID);
                     }
@@ -2551,7 +2551,7 @@ namespace HA.HALo.WebApp
                         DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
                         objOffer.AvailableEndDateTime = endDateTime;
                     }
-                    objOffer.IsPrivate = chkPrivate.Checked;
+                    objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool?);
                     this.UpdateWeekDaySelection(objOffer);
                     objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
                     objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);

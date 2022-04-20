@@ -31,13 +31,13 @@
                     <StackPanel Grid.Row="3">
                         <Button BorderBrush="Transparent" BorderThickness="0" Margin="0,15,0,0" Name="SignInButton" Width="190" Height="35" Style="{StaticResource FlatButton}" Click="SignInButton_Click">
                             <Button.Background>
-                                <ImageBrush ImageSource="/BulkEnrollCardPrint;component/Images/signin.png" Stretch="UniformToFill"></ImageBrush>
+                                <ImageBrush ImageSource="/ATI.Loyalty.BulkCardPrint;component/Images/signin.png" Stretch="UniformToFill"></ImageBrush>
                             </Button.Background>
                         </Button>
                     </StackPanel>
                 </Grid>
             </Border>
-            <Image Source="/BulkEnrollCardPrint;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
+            <Image Source="/ATI.Loyalty.BulkCardPrint;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
         </Grid>
     </Border>
 </UserControl>
