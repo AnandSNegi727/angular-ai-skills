@@ -149,27 +149,6 @@ namespace BUSINESS.SyncPlayer
                 ErrorLoggerDAL.ErrorLog("EnrollForeignPlayer", GetType().Name, ex.Message);
             }
         }
-
-        private DataTable GetOutboundTransactionDataTable(long messageID, long propertyID, long playerId, int playerModValue, long outboundTransactionType, string transactionXML, string createdBy, string outBoundQueue, int propertyModValue)
-        {
-            DataTable dataTable = new DataTable();
-            dataTable.Columns.Add("MessageID", typeof(long));
-            dataTable.Columns.Add("PropertyID", typeof(long));
-            dataTable.Columns.Add("PlayerID", typeof(long));
-            dataTable.Columns.Add("PlayerMod", typeof(int));
-            dataTable.Columns.Add("OutboundTransactionTypeID", typeof(long));
-            dataTable.Columns.Add("TransactionXML", typeof(string));
-            dataTable.Columns.Add("CreatedBy", typeof(string));
-            dataTable.Columns.Add("OutboundQueue", typeof(string));
-            dataTable.Columns.Add("PropertyMod", typeof(int));
-            dataTable.Columns.Add("TransactionDateTime", typeof(DateTime));
-            dataTable.Columns.Add("CreatedDate", typeof(DateTime));
-            dataTable.Columns.Add("UpdatedBy", typeof(string));
-            dataTable.Columns.Add("UpdatedDate", typeof(DateTime));
-            dataTable.Rows.Add(messageID, propertyID, playerId, playerModValue, outboundTransactionType, transactionXML, createdBy, outBoundQueue, propertyModValue, DateTime.Now, DateTime.Now, createdBy, DateTime.Now);
-            return dataTable;
-        }
-
         /// <summary>
         /// Pushes the foreign player.
         /// </summary>
