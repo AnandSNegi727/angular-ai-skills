@@ -8,6 +8,7 @@ using Infragistics.Web.UI.GridControls;
 using BUSINESS.Manager;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -213,14 +214,14 @@ namespace HA.HALo.WebApp
                 }
                 else
                 {
-                    string Msg = Resources.Resource.CorporateReward_Add_Edit_Delete_Error;
+                    string Msg = Resource.CorporateReward_Add_Edit_Delete_Error;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), CORPORATE_REWARD, "PumaMessage('" + Msg + "', 'Corporate Reward');", true);
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), PROGRESS_HIDE, "dvProgressHide();", true);
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.EDIT_CORPORATEREWARD_CLICK, CORPORATE_REWARD, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.EDIT_CORPORATEREWARD_CLICK, CORPORATE_REWARD, ex.Message);
             }
         }
         #endregion

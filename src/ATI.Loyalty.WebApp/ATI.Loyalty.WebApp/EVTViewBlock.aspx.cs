@@ -34,6 +34,8 @@ using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.WebApp.Resources;
+
 namespace HA.HALo.WebApp
 {
     /// <summary>
@@ -930,7 +932,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.OVERRIDE_ON_OK, GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.OVERRIDE_ON_OK, GetType().Name, ex.Message);
             }
         }
 
@@ -1319,7 +1321,7 @@ namespace HA.HALo.WebApp
             {
                 lblListMessage.Text = SOMETHING_WENT_WRONG;
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.AWARD_EVENT_DETAIL, Resources.Resource.IMAGE_BTN_ACCESS_LIST, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.AWARD_EVENT_DETAIL, Resource.IMAGE_BTN_ACCESS_LIST, ex.Message);
             }
         }
 
@@ -1432,7 +1434,7 @@ namespace HA.HALo.WebApp
             catch (Exception ex)
             {
                 lblListMessage.Text = SOMETHING_WENT_WRONG;
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.AWARD_EVENT_DETAIL, Resources.Resource.IMAGE_BTN_ACCESS_LIST, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.AWARD_EVENT_DETAIL, Resource.IMAGE_BTN_ACCESS_LIST, ex.Message);
             }
         }
 
@@ -1511,7 +1513,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.BTN_WAITING_LIST_CLICK, Resources.Resource.VIEW_BLOCK, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.BTN_WAITING_LIST_CLICK, Resource.VIEW_BLOCK, ex.Message);
             }
         }
         /// <summary>
@@ -1898,7 +1900,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.IS_PLAYER_TIER_VALID, Resources.Resource.VIEW_BLOCK, ex.Message);
+                ErrorLoggerDAL.ErrorLog(Resource.IS_PLAYER_TIER_VALID, Resource.VIEW_BLOCK, ex.Message);
             }
             return result;
 

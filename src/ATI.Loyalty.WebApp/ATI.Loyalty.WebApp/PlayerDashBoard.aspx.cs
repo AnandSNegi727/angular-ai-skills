@@ -32,7 +32,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.String;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 
 namespace HA.HALo.WebApp
 {
