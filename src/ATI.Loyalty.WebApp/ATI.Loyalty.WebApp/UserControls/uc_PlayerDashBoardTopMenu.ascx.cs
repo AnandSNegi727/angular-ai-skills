@@ -27,7 +27,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using static System.String;
 
 

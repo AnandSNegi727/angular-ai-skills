@@ -343,7 +343,7 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>Dlls</td><td>{1A272026-C763-41CC-8507-8CB27B0A00E8}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>Dlls</td><td>{1A272026-C763-41CC-8507-8CB27B0A00E8}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.common.shared.dl</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>ExecutableandConfig</td><td>{FD5F7BB2-988F-49C2-9D64-9417EE8074C9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.lookup.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
@@ -1165,7 +1165,7 @@ Dim strFileName
 Dim strText
 Dim strUpdatedText
 
-strFileName = Session.Property("INSTALLDIR") &amp; "OasisLoyaltyLookup.exe.config"
+strFileName = Session.Property("INSTALLDIR") &amp; "ATI.Loyalty.Lookup.exe.config"
 
 Dim objFSO
 Set objFSO = CreateObject("Scripting.FileSystemObject")
@@ -2011,6 +2011,7 @@ Set objFSO = nothing
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
+		<row><td>ati.loyalty.common.shared.dl</td><td>Dlls</td><td>ATI.Loyalty.Common.Shared.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Common.Shared.dll</td><td>1</td><td/></row>
 		<row><td>ati.loyalty.lookup.exe</td><td>ExecutableandConfig</td><td>ATILOY~1.EXE|ATI.Loyalty.Lookup.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe</td><td>1</td><td/></row>
 		<row><td>ati.loyalty.lookup.exe.confi</td><td>ExecutableandConfig</td><td>ATILOY~1.CON|ATI.Loyalty.Lookup.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe.config</td><td>1</td><td/></row>
 	</table>
@@ -2079,8 +2080,8 @@ Set objFSO = nothing
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
-		<row><td>EncryptIGSessionPassword</td><td>Assembly</td><td>[#ha.halo.common.shared.dll]</td></row>
-		<row><td>EncryptIGSessionPassword</td><td>Class</td><td>HA.HALo.Common.Shared.Utilities.EncryptionUtil</td></row>
+		<row><td>EncryptIGSessionPassword</td><td>Assembly</td><td>[#ati.loyalty.common.shared.dl]</td></row>
+		<row><td>EncryptIGSessionPassword</td><td>Class</td><td>ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Method</td><td>Encrypt</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Param1</td><td>[INTEGRATION_GATEWAY_SESSION_PASSWORD]</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Param2</td><td>[ENCRYPTION_KEY]</td></row>
@@ -2261,7 +2262,7 @@ Set objFSO = nothing
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES&gt;</td><td>4</td><td>*.dll</td><td>HA.HALo.Common.Shared.dll</td><td>8</td></row>
+		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES&gt;</td><td>4</td><td>*.dll</td><td>ATI.Loyalty.Common.Shared.dll</td><td>8</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">

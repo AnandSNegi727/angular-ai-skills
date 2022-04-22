@@ -23,6 +23,7 @@ using BUSINESS.Manager;
 using HA.HALo.WebApp.Entity;
 using ATI.Loyalty.Common.Business.Utilities;
 using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -191,7 +192,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         btnEBLimits.AddCssClass("nav-link active");
-                        lblEBMessage.Text = Resources.Resource.Select_Bucket_Msg;
+                        lblEBMessage.Text = Resource.Select_Bucket_Msg;
                         lblEBMessage.ForeColor = System.Drawing.Color.Red;
                     }
                     break;
@@ -212,7 +213,7 @@ namespace HA.HALo.WebApp
                     else
                     {
                         btnEBDefinition.AddCssClass("nav-link active");
-                        lblEBMessage.Text = Resources.Resource.Select_Bucket_Msg;
+                        lblEBMessage.Text = Resource.Select_Bucket_Msg;
                         lblEBMessage.ForeColor = System.Drawing.Color.Red;
                     }
                     break;

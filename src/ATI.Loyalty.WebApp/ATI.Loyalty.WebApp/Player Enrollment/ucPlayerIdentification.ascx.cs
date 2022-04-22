@@ -918,6 +918,12 @@ namespace HA.HALo.WebApp.Player_Enrollment
             if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()) && DuplicatePermission.IsIdentification)
             {
                 var enroll = (EnrollNewPlayer)this.Page;
+                if (Session["IdentificationTypeId"] != null
+                        && Session["IdentificationTypeId"].ToString().Trim() != ddlType.SelectedItem.Value.Trim())
+                {
+                    enroll.CheckDuplicateCriteria(true, null, null, "IdentityTypeCheck");
+                    return;
+                }
                 enroll.CheckDuplicateCriteria(true, null, null, "IdentityCheck");
             }
         }
