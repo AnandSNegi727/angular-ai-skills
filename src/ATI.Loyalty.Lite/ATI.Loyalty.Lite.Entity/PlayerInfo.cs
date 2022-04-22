@@ -55,6 +55,12 @@ namespace HALo.SideCar.Entity
         public string Gender { get; set; }
         [DataMember]
         public string BirthDate { get; set; }
+
+        [DataMember]
+        public string IdentificationType { get; set; }
+
+        [DataMember]
+        public string IdentificationId { get; set; }
     }
 
     [DataContract]
