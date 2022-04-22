@@ -11,6 +11,7 @@ using HA.HALo.WebApp.Entity;
 using System.Linq;
 using System.Text;
 using System.Reflection;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -173,7 +174,7 @@ namespace HA.HALo.WebApp
                     {
                         if (AssetsIDs.Length > 25000)
                         {
-                            lblManageAssetErrorMsg.Text = Resources.Resource.CSV_can_not_contain_more_than_25K_records;
+                            lblManageAssetErrorMsg.Text = Resource.CSV_can_not_contain_more_than_25K_records;
                         }
                         else
                         {
@@ -216,25 +217,25 @@ namespace HA.HALo.WebApp
                             }
                             else
                             {
-                                lblManageAssetErrorMsg.Text = Resources.Resource.Uploaded_csv_file_is_not_in_proper_format;
+                                lblManageAssetErrorMsg.Text = Resource.Uploaded_csv_file_is_not_in_proper_format;
                             }
                         }
                     }
                     else
                     {
-                        lblManageAssetErrorMsg.Text = Resources.Resource.Uploaded_csv_file_is_not_in_proper_format;
+                        lblManageAssetErrorMsg.Text = Resource.Uploaded_csv_file_is_not_in_proper_format;
                     }
                 }
                 else
                 {
-                    lblManageAssetErrorMsg.Text = Resources.Resource.Only_CSV_file_type_is_allowed;
+                    lblManageAssetErrorMsg.Text = Resource.Only_CSV_file_type_is_allowed;
                     ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                     return;
                 }
             }
             catch (Exception ex)
             {
-                lblManageAssetErrorMsg.Text = Resources.Resource.Something_went_wrong_please_try_again_later;
+                lblManageAssetErrorMsg.Text = Resource.Something_went_wrong_please_try_again_later;
                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }

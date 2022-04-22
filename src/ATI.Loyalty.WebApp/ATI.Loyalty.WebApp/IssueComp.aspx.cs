@@ -38,7 +38,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.Reflection.MethodBase;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
