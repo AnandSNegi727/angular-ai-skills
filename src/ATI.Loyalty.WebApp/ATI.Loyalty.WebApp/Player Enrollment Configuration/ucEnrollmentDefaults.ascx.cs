@@ -123,7 +123,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetAccountTypeMaster(null);
                 if (ds.HasData())
                 {
-                    UIUtility.BindDropDown(ddlDefaultEnrollmentType, ds.Tables[0], GlobalConstants.NAME, GlobalConstants.ID);
+                    DataSet updDataSet = ds.SortDataSetByColumn("Name");
+                    UIUtility.BindDropDown(ddlDefaultEnrollmentType, updDataSet.Tables[0], GlobalConstants.NAME, GlobalConstants.ID);
                 }
             }
             catch (Exception ex)
