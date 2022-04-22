@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
-using ATI.Loyalty.BulkCardPrint.DAL;
 using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
@@ -153,7 +152,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
-                        DataSet ds = EnrollmentDAL.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
                         PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
@@ -167,7 +166,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                     {
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
-                        DataSet ds = EnrollmentDAL.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
+                        DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "Batch Card", null, null, "N", PUSHPropertyMODValue(property.PropertyID));
                         PublishMessageToOutbound(ds, App.SessionUserId);
                     }
                     catch (Exception ex)
