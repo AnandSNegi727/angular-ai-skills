@@ -152,7 +152,13 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             if (dsAccountTypeMaster.HasData())
             {
                 ViewState[ACCOUNT_TYPE_MASTER] = dsAccountTypeMaster;
-                UIUtility.BindDropDown(ddlAccountType, dsAccountTypeMaster, GlobalConstants.NAME, GlobalConstants.ID, GlobalConstants.SELECT_ONE);
+
+                var Rows = (from row in dsAccountTypeMaster.Tables[0].AsEnumerable()
+                            orderby row["Name"] ascending
+                            select row);
+                DataTable dataTable = Rows.AsDataView().ToTable();
+
+                UIUtility.BindDropDown(ddlAccountType, dataTable, GlobalConstants.NAME, GlobalConstants.ID, GlobalConstants.SELECT_ONE);
             }
         }
 
