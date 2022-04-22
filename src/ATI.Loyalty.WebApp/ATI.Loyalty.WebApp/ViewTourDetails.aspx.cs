@@ -186,7 +186,6 @@ namespace HA.HALo.WebApp
 
         private int ADUserGroupId => GetADGroupsId();
 
-        protected bool HasViewAssignPlayerPrivateOffer;
         #region Protected Methods/Events
         /// <summary>
         /// Handles the Click event of the btnPopupOK control.
@@ -271,9 +270,8 @@ namespace HA.HALo.WebApp
                     btnEdit.Visible = groupPermission.TM_EDITTOUR;
                     btnExportExcel.Visible = groupPermission.TM_MANIFESTLISTREPORT;
                     btnExportPDF.Visible = groupPermission.TM_MANIFESTLISTREPORT;
-                    HasViewAssignPlayerPrivateOffer = groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER;
                 }
-           
+
                 InitializePage();
                 PopulateOffer();
                 PopulateBucketAward();
@@ -424,7 +422,7 @@ namespace HA.HALo.WebApp
 
                         long tourId = Convert.ToInt64(lblConfirmationValue.Text);
                         bool isAnyException = false;
-                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission:  groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER))
+                        if (_tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, null, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission: groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER, hasPrivateAwardPermission: groupPermission.VIEWASSIGNPRIVATEAWARD))
                         {
                             InitializePage();
                             changeUIAfterSaveOrCancel();
@@ -877,7 +875,7 @@ namespace HA.HALo.WebApp
                 {
                     chkBucketAward.Checked = true;
                     ddlBucketAwards.Enabled = true;
-                  
+
                     //restricted the pre-selction of an award which is no longer available or expired 
                     if (ddlBucketAwards.Items.FindByValue(offers.OfferTypeBucketId.ToString()) != null)
                         ddlBucketAwards.SelectedValue = offers.OfferTypeBucketId.ToString();
@@ -1178,8 +1176,20 @@ namespace HA.HALo.WebApp
             if (statusCmbBox.SelectedValue.Equals("A") && Session["TourStatus"] != null && Session["TourStatus"].ToString() != "A")
             {
                 bool statusValueValid = IsStatusCmbBoxValueValid();
+                string lblArrivedText = Localize("lblArrivedMessageTxt");
                 if (statusValueValid)
+                {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchUpdateStatusPopUp", "LaunchUpdateStatusPopUp('Notification');", true);
+                    if (!groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER && !groupPermission.VIEWASSIGNPRIVATEAWARD)
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "offers and awards");
+                    else if (!groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "offers");
+                    else if (!groupPermission.VIEWASSIGNPRIVATEAWARD)
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "awards");
+
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "UpdatelblArrivedMessage", string.Format(@"UpdatelblArrivedMessage('{0}');", lblArrivedText), true);
+
+                }
                 else
                 {
                     if (Session["TourStatus"] != null)
@@ -1722,7 +1732,7 @@ namespace HA.HALo.WebApp
             bucketAwardList.Insert(0, new TransportationOffer { OfferType = "O", Name = Localize("SelectTxt"), ID = -1 });
             if (bucketAwardList != null && bucketAwardList.Count > 0)
             {
-                ddlBucketAwards.DataSource = bucketAwardList;
+                ddlBucketAwards.DataSource = groupPermission.VIEWASSIGNPRIVATEAWARD ? bucketAwardList : bucketAwardList.Where(o => !o.IsPrivate);
                 ddlBucketAwards.DataTextField = "Name";
                 ddlBucketAwards.DataValueField = "ID";
                 ddlBucketAwards.DataBind();
@@ -2231,7 +2241,7 @@ namespace HA.HALo.WebApp
                                     int.TryParse(DdlBucket.SelectedValue, out int bucketViewId);
                                     long.TryParse(hdnCompItemId.Value, out long compItemId);
                                     string userIpAddress = Request.UserHostAddress;
-                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission: groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER);
+                                    _tourManager.MarkTourAsArrived(tourId, sessionInfo.LoginName, restrictedPropertyId, issuancePropertyId, issuancePropertyId, bucketViewId, BucketInfoCollection, compItemId, ADUserGroupId, userIpAddress, player.PlayerID, SessionUserId, ref isAnyException, groupPermission.DAPOVERRIDE, adUserGroupIds: GetADGroupsIds(), hasDapOverridePermission: groupPermission.DAPOVERRIDE, hasPrivateOfferPermission: groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER, hasPrivateAwardPermission: groupPermission.VIEWASSIGNPRIVATEAWARD);
                                 }
                                 if (isAnyException)
                                 {
