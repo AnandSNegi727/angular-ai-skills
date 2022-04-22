@@ -485,6 +485,8 @@ namespace HA.HALo.WebApp.Entity
 
         public string UniversalPlayerId { get; set; }
 
+        public string Reason { get; set; }
+
         public bool IsPlayerDiscreet { get; set; }
 
         public bool IsPlayerVIP { get; set; }

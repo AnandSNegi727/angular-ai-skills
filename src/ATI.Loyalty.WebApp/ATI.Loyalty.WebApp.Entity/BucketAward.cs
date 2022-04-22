@@ -24,6 +24,7 @@ namespace Entity
         public string PlayerName { get; set; }
         public long SourceTransactionId { get; set; }
         public int BucketViewId { get; set; }
+        public string IsPrivate { get; set; }
     }
 
  
@@ -128,5 +129,6 @@ namespace Entity
         /// </value>
         public string PlayerName { get; set; }
         public int BucketViewId { get; set; }
+        public string IsPrivate { get; set; }
     }
 }

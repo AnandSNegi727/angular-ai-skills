@@ -9,7 +9,7 @@
              xmlns:vm="clr-namespace:HALo.SideCar.Client.ViewModel"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              mc:Ignorable="d" 
-             Height="Auto" Width="794" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+             Height="Auto" Width="900" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
     <UserControl.DataContext>
         <vm:MultiSelectSearchFiltersVM></vm:MultiSelectSearchFiltersVM>
     </UserControl.DataContext>
@@ -38,12 +38,13 @@
                                 <RowDefinition></RowDefinition>
                                 <RowDefinition></RowDefinition>
                                 <RowDefinition></RowDefinition>
-                            </Grid.RowDefinitions>                           
+                            </Grid.RowDefinitions>
                             <TextBlock Name="DialogLabelBucket" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="18,0,0,0"  FontWeight="Bold" Text="Offer Name" ></TextBlock>
                             <TextBlock Visibility="Hidden" Name="DialogLabelStatus" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="120,0,0,0"  FontWeight="Bold" Text="Offer Code" ></TextBlock>
                             <TextBlock Name="DialogLabelProperty" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="180,0,0,0"  FontWeight="Bold" Text="Property" ></TextBlock>
                             <TextBlock Name="DialogLabelOutlet" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="345,0,0,0"  FontWeight="Bold" Text="From Date" ></TextBlock>
                             <TextBlock Name="DialogLabelDateRange" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="510,0,0,0"  FontWeight="Bold" Text="To Date" ></TextBlock>
+                            <TextBlock Name="DialogLabelPrivateOffer" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="677,0,0,0"  FontWeight="Bold" Text="Private" ></TextBlock>
                             <TextBox Grid.Row="1" Width="150" Name="txtOfferName" HorizontalAlignment="Left" Height="25" Margin="18,5,0,0"></TextBox>
                             <TextBox Visibility="Hidden" Grid.Row="1" Width="100" Name="txtOfferCode" HorizontalAlignment="Left" Height="25" Margin="120,5,0,0"></TextBox>
                             <ComboBox Grid.Row="1" HorizontalAlignment="Left" DataContext="{Binding PropertyViewModel}" ItemsSource="{Binding DropDownItems}" IsEditable="True" 
@@ -65,13 +66,15 @@
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
                             <DatePicker x:Name="txtFromDate" Grid.Row="1" Height="25" Width="150" Margin="345,5,0,0"  HorizontalAlignment="Left"  />
-                            <DatePicker x:Name="txtToDate"  Grid.Row="1" Height="25" Width="150" Margin="510,5,0,0"  HorizontalAlignment="Left" />                                                        
-                            <Button Grid.Column="1"  Grid.Row="1" Name="Search" Click="Search_Click" Width="80" Height="25" Content="Search" Margin="670,0,0,0"></Button>
+                            <DatePicker x:Name="txtToDate"  Grid.Row="1" Height="25" Width="150" Margin="510,5,0,0"  HorizontalAlignment="Left" />
+                            <ComboBox Name="PrivateCmbBox" SelectedIndex="0" Grid.Row="1" Background="White" Height="25" Width="100" Margin="675,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                            </ComboBox>
+                            <Button Grid.Column="1"  Grid.Row="1" Name="Search" Click="Search_Click" Width="80" Height="25" VerticalAlignment="Bottom" Content="Search" Margin="790,0,0,0"></Button>
                         </Grid>
                     </StackPanel>
                     <StackPanel Grid.Row="3">
-                        <Grid Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
-                            <ig:XamGrid Background="GhostWhite" Height="425" CellClicked="allOffersXamGrid_CellClicked" IsAlternateRowsEnabled="False" Name="allOffersXamGrid"  AutoGenerateColumns="False" PreviewMouseLeftButtonUp="allOffersXamGrid_PreviewMouseLeftButtonUp" Width="735">
+                        <Grid Margin="3,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Width="900" >
+                            <ig:XamGrid Background="GhostWhite" Height="425" CellClicked="allOffersXamGrid_CellClicked" IsAlternateRowsEnabled="False" Name="allOffersXamGrid"  AutoGenerateColumns="False" PreviewMouseLeftButtonUp="allOffersXamGrid_PreviewMouseLeftButtonUp" Width="900">
                                 <ig:XamGrid.Resources>
                                     <Style TargetType="{x:Type ig:CellControl}" x:Key="FlashStyle">
                                         <Style.Triggers>
@@ -131,6 +134,7 @@
                                     <ig:TextColumn Key="ToDate" HeaderText="To" IsReadOnly="True" FormatString="{}{0:d}" Width="2*"/>
                                     <ig:TextColumn Key="AmountPresentation" HeaderText="Amount" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2*"/>
                                     <ig:TextColumn Key="PropertyName" HeaderText="Property" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2*"/>
+                                    <ig:TextColumn Key="PrivateOffer" HeaderText="Private" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2*"/>
                                     <ig:TextColumn Key="Restricted" HeaderText="Restricted" CellStyle="{StaticResource FlashStyle}" HorizontalContentAlignment="Center" IsReadOnly="True" Width="2.2*"/>
                                 </ig:XamGrid.Columns>
                                 <ig:XamGrid.FilteringSettings>

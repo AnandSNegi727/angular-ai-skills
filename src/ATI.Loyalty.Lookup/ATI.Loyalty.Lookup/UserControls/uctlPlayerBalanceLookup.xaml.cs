@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -10,16 +10,18 @@ using Ati.Buckets.Models.BO.BucketView;
 using BalanceLookupWidget.DAL;
 using BalanceLookupWidget.Entity;
 using BalanceLookupWidget.svcOpen;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.BucketsApiHelper;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BucketApiEnums;
-using HA.HALo.Common.Shared.Constants.Configuration;
-using HA.HALo.Common.Shared.Entity;
-using HA.HALo.Common.Shared.Utilities;
-using HA.HALo.Common.Shared.WPFCommonSupport.ViewModels;
-using commonBusinessObject = HA.HALo.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
+using commonBusinessObject = ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Lookup.Properties;
+
 namespace BalanceLookupWidget.UserConrols
 {
     /// <summary>
@@ -128,10 +130,10 @@ namespace BalanceLookupWidget.UserConrols
         {
             for (int i = 0; i < 5; i++)
             {
-                if (i < 5 - Properties.Settings.Default.CorpCode.Count)
+                if (i < 5 - Settings.Default.CorpCode.Count)
                     corp[i] = string.Empty;
                 else
-                    corp[i] = Properties.Settings.Default.CorpCode[i + Properties.Settings.Default.CorpCode.Count - 5];
+                    corp[i] = Settings.Default.CorpCode[i + Settings.Default.CorpCode.Count - 5];
             }
             btnA.Visibility = string.IsNullOrWhiteSpace(corp[0]) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
             btnB.Visibility = string.IsNullOrWhiteSpace(corp[1]) ? System.Windows.Visibility.Hidden : System.Windows.Visibility.Visible;
@@ -282,7 +284,7 @@ namespace BalanceLookupWidget.UserConrols
                 txtPlayerID.Text = txtPlayerID.Text.Trim();
             }
 
-            foreach (string corp in Properties.Settings.Default.CorpCode)
+            foreach (string corp in Settings.Default.CorpCode)
             {
                 if (!string.IsNullOrEmpty(txtPlayerID.Text) && txtPlayerID.Text.Substring(0, 1).ToUpper() == corp.Substring(0, 1).ToUpper())
                 {
@@ -308,20 +310,20 @@ namespace BalanceLookupWidget.UserConrols
                         }
                         else
                         {
-                            MessageBox.Show(Properties.Settings.Default.MsgPlayerNotFount);
+                            MessageBox.Show(Settings.Default.MsgPlayerNotFount);
                             return;
                         }
                     }
                     catch
                     {
-                        MessageBox.Show(Properties.Settings.Default.MsgDatabaseError);
+                        MessageBox.Show(Settings.Default.MsgDatabaseError);
                         return;
                     }
 
                 }
                 else
                 {
-                    MessageBox.Show(Properties.Settings.Default.MsgInvalidPlayerID);
+                    MessageBox.Show(Settings.Default.MsgInvalidPlayerID);
                     return;
                 }
             }
@@ -406,7 +408,7 @@ namespace BalanceLookupWidget.UserConrols
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Properties.Settings.Default.MsgGatewayError + ex.Message);
+                MessageBox.Show(Settings.Default.MsgGatewayError + ex.Message);
             }
         }
 

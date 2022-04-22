@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using BatchEnrollCardPrint.Entities;
 using System.Collections.Generic;
 using BatchEnrollCardPrint.Enum;
@@ -46,6 +46,7 @@ namespace BatchEnrollCardPrint
                 PrinterInfo = new PrinterInfo();
 
                 ConfigValues = PrintBatch.ConfigInfo = ConfigDAL.Get("CARDBATCH_CONFIG");
+                ConfigValues.EncryptionKey = ConfigDAL.GetConfigValue("PIN_ENCRYPTION_KEY");
                 PrintBatch.NumberOfCards = PrintBatch.ConfigInfo.DefaultNumberToPrint;
                 App.PrintTemplates = CardBatchDAL.GetCardPrintTemplates();
 

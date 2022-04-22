@@ -37,7 +37,7 @@
                                     <!--<Setter Property="Background" Value="{DynamicResource TitleBackGroundColor}"/>
                                     <Setter Property="Foreground" Value="#FFFFFF"/>-->
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsDAP}" Value="True">
+                                        <DataTrigger Binding="{Binding HasDapPlan}" Value="True">
                                             <DataTrigger.EnterActions>
                                                 <BeginStoryboard>
                                                     <Storyboard x:Name="Blink" AutoReverse="True" RepeatBehavior="Forever">
@@ -48,7 +48,7 @@
                                                 </BeginStoryboard>
                                             </DataTrigger.EnterActions>
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding IsDAP}" Value="True">
+                                        <DataTrigger Binding="{Binding HasDapPlan}" Value="True">
                                             <Setter Property="Foreground" Value="Transparent" />
                                             <Setter Property="FontWeight" Value="Bold"></Setter>
                                         </DataTrigger>
@@ -75,7 +75,7 @@
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="State" HeaderText="State" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="Tier" HeaderText="Tier Name" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="Matches" HeaderText="Match %" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="IsDAP" HeaderText="IsDAP" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn CellStyle="{StaticResource GridHeaderStyle}" Key="HasDapPlan" HeaderText="HasDapPlan" Visibility="Hidden" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                             </ig:XamGrid.Columns>
                             <ig:XamGrid.EditingSettings>
                                 <ig:EditingSettings AllowEditing="Cell" IsMouseActionEditingEnabled="DoubleClick" IsEnterKeyEditingEnabled="True" IsF2EditingEnabled="True" IsOnCellActiveEditingEnabled="False" />

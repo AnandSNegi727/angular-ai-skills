@@ -1,11 +1,11 @@
-﻿using HA.HALo.Common.Shared;
-using HA.HALo.Common.Utiliy.Utilities;
+using System;
+using System.Data;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utility.Utilities;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Interfaces;
-using OasisLoyalty.Common.Bus;
-using System;
-using System.Data;
 
 namespace HALo.BulkUpdateUtility.HALoProcessor
 {

@@ -36,7 +36,7 @@ namespace HALo.SideCar.ClientSetUpHelper
         {
             try
             {
-                string path = System.IO.Path.Combine(Directory.GetParent(Assembly.GetExecutingAssembly().Location).FullName, "HALo.SideCar.Client.exe");
+                string path = System.IO.Path.Combine(Directory.GetParent(Assembly.GetExecutingAssembly().Location).FullName, "ATI.Loyalty.Lite.Client.exe");
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
                 config.AppSettings.Settings["ApplicationMode"].Value = rdbModeDocked.IsChecked == true ? "Docked" : "Floating";
 

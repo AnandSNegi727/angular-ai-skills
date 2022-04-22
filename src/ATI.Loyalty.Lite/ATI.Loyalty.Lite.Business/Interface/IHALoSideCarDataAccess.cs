@@ -249,5 +249,18 @@ namespace HALo.SideCar.Business.Interface
         /// <returns></returns>
         DataSet GetEnrollmentDefaultList();
 
+        /// <summary>
+        /// Id Verified after Player UnArchive.
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        bool RecoverIdVerified(long playerId);
+        /// <summary>
+        /// Update Id verification status.
+        /// </summary>
+        /// <param name="idVerified"></param>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser);
     }
 }

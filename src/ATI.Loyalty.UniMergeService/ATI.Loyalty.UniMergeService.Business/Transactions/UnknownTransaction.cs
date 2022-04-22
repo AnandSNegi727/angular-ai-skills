@@ -1,6 +1,6 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 
 namespace OasisLoyalty.UniMergeService.Business.Transactions
 {

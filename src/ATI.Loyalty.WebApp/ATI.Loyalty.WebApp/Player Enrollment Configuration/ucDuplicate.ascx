@@ -74,19 +74,18 @@
 
                                         <tr>
                                             <td>
-                                                <asp:Label ID="lblAddress" runat="server" Text="Address"></asp:Label>
-                                            </td>
-                                            <td>
-                                                <asp:CheckBox ID="chkAddress" runat="server" />
-                                            </td>
-                                        </tr>
-
-                                        <tr>
-                                            <td>
                                                 <asp:Label ID="Label1" runat="server" Text="Include Archived Accounts"></asp:Label>
                                             </td>
                                             <td>
                                                 <asp:CheckBox ID="chkArchived" runat="server" />
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td>
+                                                <asp:Label ID="lblIdentity" runat="server" Text="Identification"></asp:Label>
+                                            </td>
+                                            <td>
+                                                <asp:CheckBox ID="chkIdentification" runat="server" />
                                             </td>
                                         </tr>
                                     </table>

@@ -818,7 +818,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="DapOverride">The dap override.</param>
         /// <returns></returns>
         [OperationContract]
-        List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList, bool? DapOverride = false,string offerName = "",DateTime? validFromDate = null, DateTime? validToDate = null);
+        List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null);
 
         /// <summary>
         /// Gets all active offers not associated to player.
@@ -828,7 +828,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null);
+        List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false);
 
         /// <summary>
         /// Gets the offer details.
@@ -951,7 +951,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="statusList">The status list.</param>
         /// <returns></returns>
         [OperationContract]
-        List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null);
+        List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null);
 
         /// <summary>
         /// Gets the player bucket awards by identifier.
@@ -1329,6 +1329,11 @@ namespace HALo.SideCar.Entity.ServiceInterface
         bool EBVoidComp(int bucketViewId, decimal compValue, long PlayerId, long PropertyId, long transactionId, long SessionUserId, string Comments, long? ReasonCodeID, ref string errorMessage);
 
         [OperationContract]
+        bool RecoverIdVerified(long playerId);
+        [OperationContract]
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long logedInUser);
+
+        [OperationContract]
         bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID);
 
         /// <summary>
@@ -1555,7 +1560,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId);
+        List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "");
 
         /// <summary>
         /// Gets the email type list.
@@ -1860,7 +1865,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="countryCodeId">The country code identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetStateCodeList(long? countryCodeId = null);
+        DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "");
 
         /// <summary>
         /// Gets the nationality list.
@@ -2979,7 +2984,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         List<Ati.Buckets.Models.BO.PlayerCompTransactionDetail> PlayerTransactionDetail(long transactionId, long sessionUserId);
 
         [OperationContract]
-        List<ExclusionPlanName> GetExclusionPlanNames();
+        List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null);
 
         [OperationContract]
         int ApplyExceptions(Ati.Buckets.Models.BO.BalanceExpiration balanceExpiration);

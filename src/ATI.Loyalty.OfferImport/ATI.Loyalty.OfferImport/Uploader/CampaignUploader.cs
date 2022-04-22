@@ -6,7 +6,7 @@ using System.Data;
 using OfferUploadUtility.Logging;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared.Utilities;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 
 namespace OfferUploadUtility.Uploader
 {

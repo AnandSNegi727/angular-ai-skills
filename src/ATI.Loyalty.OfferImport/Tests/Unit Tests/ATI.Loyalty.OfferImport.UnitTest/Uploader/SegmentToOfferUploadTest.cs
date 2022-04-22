@@ -9,10 +9,10 @@ using System.Diagnostics;
 
 namespace OfferUploadUtility.UnitTest.Uploader
 {
-	[TestClass]
-	public class SegmentToOfferUploadTest
-	{
-		private SegmentToOfferUploader _segmentToOfferUploader = null;
+    [TestClass]
+    public class SegmentToOfferUploadTest
+    {
+        private SegmentToOfferUploader _segmentToOfferUploader = null;
         // Segment
         private string SegmentName = "Segment Name";
         private string AssociatedCampaign = "Associated Campaign #";
@@ -64,10 +64,9 @@ namespace OfferUploadUtility.UnitTest.Uploader
         #endregion
 
         #region Test Method
-        [Ignore]
         [TestMethod]
         public void Execute_Check_SegmentToOffer_ClubbedError()
-		{
+        {
             // Arrange
             App.SheetDataSet = GetOfferUpload_InValidData();
             LoggingManager.WriteToDefaultLog = (object value, TraceEventType severity) => { };
@@ -99,17 +98,17 @@ namespace OfferUploadUtility.UnitTest.Uploader
         #endregion
 
         private DataSet GetOfferUpload_InValidData()
-		{
+        {
             DataSet dsOfferUpload = new DataSet();
             DataTable dtCampaign = GetMasterCampaign(new Campaign() { CampaignID = 1, CampaignName = "Test1", CampaignCode = "ABCDEF91", BudgetAllocated = 100, DistributionChannel = "Test", EstimatedRevenue = 120, MiscellaneousCosts = 140, CampaignStatus = "New", Notes = "Test", OverheadPerDay = 50, GamingTaxRate = 20, PostagePerPiece = 30, PrintPerPiece = 5, ProgramType = "Type1", ProgramSubType = "Sub Type 1", CampaignStartDate = Convert.ToDateTime("1/3/2022"), CampaignEndDate = Convert.ToDateTime("12/30/2122"), CreatedBy = "UT User", VisibleBeforeDays = 10, ReminderType = "Test" });
             DataTable dtSegment = GetMasterSegment(new Segments() { SegmentName = "SEG1", AssociatedCampaign = "1" });
             DataTable dtOffer = GetOfferMasterData(new OffersMaster(), false);
             List<SegmentOffer> lstSegmentOffer = new List<SegmentOffer>();
-            
-            SegmentOffer segmnentOffer1 = new SegmentOffer { Segment = "SEG1", AssociatedOffers = "1"};
+
+            SegmentOffer segmnentOffer1 = new SegmentOffer { Segment = "SEG1", AssociatedOffers = "1" };
             SegmentOffer segmnentOffer2 = new SegmentOffer { Segment = "SEG1", AssociatedOffers = "2" };
             SegmentOffer segmnentOffer3 = new SegmentOffer { Segment = "SEG1", AssociatedOffers = "3" };
-            
+
             lstSegmentOffer.Add(segmnentOffer1);
             lstSegmentOffer.Add(segmnentOffer2);
             lstSegmentOffer.Add(segmnentOffer3);
@@ -150,33 +149,33 @@ namespace OfferUploadUtility.UnitTest.Uploader
 
         #region Segment To Offer Data
         private DataTable GetSegmentToOfferMaster(List<SegmentOffer> segmentOffer)
-		{
+        {
             DataTable dtSegmentToOffer = new DataTable("SegmentToOffer");
             dtSegmentToOffer.Columns.Add(SegmentName, typeof(string));
             dtSegmentToOffer.Columns.Add(ASSOCIATED_OFFER, typeof(double));
-            foreach(var segment in segmentOffer)
-			{
+            foreach (var segment in segmentOffer)
+            {
                 DataRow dr = dtSegmentToOffer.NewRow();
                 dr[SegmentName] = segment.Segment;
                 dr[ASSOCIATED_OFFER] = segment.AssociatedOffers;
                 dtSegmentToOffer.Rows.Add(dr);
-            }           
+            }
             return dtSegmentToOffer;
         }
 
-        public DataTable GetMasterSegment(Segments segments)
+        private DataTable GetMasterSegment(Segments segments)
         {
             DataTable dtMasterSegment = new DataTable("Segment");
             dtMasterSegment.Columns.Add(new DataColumn(SegmentName, typeof(string)));
             dtMasterSegment.Columns.Add(new DataColumn(AssociatedCampaign, typeof(string)));
             DataRow dr = dtMasterSegment.NewRow();
             dr[SegmentName] = segments.SegmentName;
-			dr[AssociatedCampaign] = segments.AssociatedCampaign;
-			dtMasterSegment.Rows.Add(dr);
+            dr[AssociatedCampaign] = segments.AssociatedCampaign;
+            dtMasterSegment.Rows.Add(dr);
             return dtMasterSegment;
         }
 
-        public DataTable GetMasterCampaign(Campaign campaign)
+        private DataTable GetMasterCampaign(Campaign campaign)
         {
             DataTable dtMasterCampaign = new DataTable("Campaigns");
 
@@ -226,12 +225,12 @@ namespace OfferUploadUtility.UnitTest.Uploader
 
         private DataTable GetOfferMasterData(OffersMaster offerMaster, bool isValid = true)
         {
-            DataTable dtMasterOffer = CreateOfferTable();                 
+            DataTable dtMasterOffer = CreateOfferTable();
 
-            for(int i=0;i<3;i++)
-			{
+            for (int i = 0; i < 3; i++)
+            {
                 DataRow drMasterOffer = dtMasterOffer.NewRow();
-                drMasterOffer["Offer #"] = i +1;
+                drMasterOffer["Offer #"] = i + 1;
                 drMasterOffer["Offer Name"] = string.IsNullOrEmpty(offerMaster.OfferName) ? "Promo_Offer" : offerMaster.OfferName;
                 drMasterOffer["Property/Property Group"] = string.IsNullOrEmpty(offerMaster.Property) ? "Property 1" : offerMaster.Property;
                 drMasterOffer["Offer Type"] = string.IsNullOrEmpty(offerMaster.OfferType) ? "Promo" : offerMaster.OfferType;
@@ -266,12 +265,12 @@ namespace OfferUploadUtility.UnitTest.Uploader
                 else
                     drMasterOffer["Is Private"] = "Y";
                 dtMasterOffer.Rows.Add(drMasterOffer);
-            }         
+            }
             return dtMasterOffer;
         }
 
         private DataTable CreateOfferTable()
-		{
+        {
             DataTable dtMasterOffer = new DataTable("Offers");
             dtMasterOffer.Columns.Add(new DataColumn("Offer #", typeof(string)));
             dtMasterOffer.Columns.Add(new DataColumn("Offer Name", typeof(string)));

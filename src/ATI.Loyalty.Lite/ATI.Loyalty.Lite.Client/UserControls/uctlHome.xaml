@@ -18,11 +18,11 @@
         <Image x:Key="pinImage"
        Width="14"
        Height="14" 
-       Source="/HALo.SideCar.Client;component/Images/PinIcon_Green.png" />
+       Source="/ATI.Loyalty.Lite.Client;component/Images/PinIcon_Green.png" />
         <Image x:Key="unPinImage"
        Width="14"
        Height="14"
-       Source="/HALo.SideCar.Client;component/Images/PinIcon_White.png" />
+       Source="/ATI.Loyalty.Lite.Client;component/Images/PinIcon_White.png" />
 
         <Style x:Key="pinButtonStyle"
        TargetType="{x:Type ToggleButton}">
@@ -45,7 +45,7 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-      
+
         <ControlTemplate x:Key="ButtonBaseControlTemplate" TargetType="{x:Type ButtonBase}">
             <ContentPresenter ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
             <ControlTemplate.Triggers>
@@ -86,7 +86,7 @@
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 HorizontalAlignment="Right" Height="20px" Width="auto" Margin="0,0,12,0"
                 Click="btnApplicationExit_Click">
-                                    <Image Source="/HALo.SideCar.Client;component/Images/buttonExit.png" />
+                                    <Image Source="/ATI.Loyalty.Lite.Client;component/Images/buttonExit.png" />
                                 </Button>
                             </DockPanel>
                             <!--</StackPanel>-->
@@ -96,7 +96,7 @@
                                 <StackPanel Name="LoginTitle"  Background="{DynamicResource TitleBackGroundColor}" Height="25" Orientation="Horizontal">
 
                                     <Label Content="LOG IN" Margin="144 0 0 0"  Foreground="White" FontWeight="Heavy"></Label>
-                                    <Image Margin="5,0,5,0" Width="22" Source="/HALo.SideCar.Client;component/Images/iconLogin.png"></Image>
+                                    <Image Margin="5,0,5,0" Width="22" Source="/ATI.Loyalty.Lite.Client;component/Images/iconLogin.png"></Image>
 
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" Margin="0,10,0,0" Width="auto">
@@ -158,7 +158,7 @@
                                     </StackPanel>
                                     <StackPanel Name="SearchPlayerStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="SearchPlayerStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="SearchPlayerTextBlock" FontWeight="Bold">Player Search</TextBlock>
-                                        <Image Margin="120,0,0,0"  Name="PlSearchImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed" HorizontalAlignment="Right" ></Image>
+                                        <Image Margin="120,0,0,0"  Name="PlSearchImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed" HorizontalAlignment="Right" ></Image>
                                     </StackPanel>
 
                                     <StackPanel Name="SearchPlayerSubStackPanel" Visibility="Collapsed" Background="#FFFFFF">
@@ -181,7 +181,7 @@
                                                 <RowDefinition Height="25"/>
                                                 <RowDefinition Height="20"/>
                                                 <RowDefinition Height="25"/>
-                                                <RowDefinition Height="20"/>                                             
+                                                <RowDefinition Height="20"/>
                                             </Grid.RowDefinitions>
                                             <Label Grid.Row="1" Content="Player ID/Name" Height="20" VerticalAlignment="Bottom" Padding="12,3,0,0" FontWeight="Bold"></Label>
                                             <StackPanel Grid.Row="2" Orientation="Horizontal">
@@ -191,12 +191,12 @@
                                                     <Button.Template>
                                                         <ControlTemplate>
                                                             <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                                                <Image Source="/HALo.SideCar.Client;component/Images/search.png" Width="24" Height="24"/>
+                                                                <Image Source="/ATI.Loyalty.Lite.Client;component/Images/search.png" Width="24" Height="24"/>
                                                             </Border>
                                                         </ControlTemplate>
                                                     </Button.Template>
                                                 </Button>
-                                            </StackPanel>                                          
+                                            </StackPanel>
                                             <Label Grid.Row="3" Content="City" Padding="12,4,0,0" FontWeight="Bold"></Label>
                                             <TextBox Name="CityTextBox" Width="205" Grid.Row="4" Margin="10,0,0,0" HorizontalAlignment="Left">
                                             </TextBox>
@@ -240,9 +240,9 @@
                                     <StackPanel Name="ViewPlayerDashboardStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="ViewPlayerDashboardStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="ViewPlayerDashboardTextBlock" FontWeight="Bold">Player Dashboard</TextBlock>
                                         <StackPanel Orientation="Horizontal" Width="Auto"  Margin="80,0,0,0" HorizontalAlignment="Right">
-                                            <Image Name="LockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/lock_icon.png" HorizontalAlignment="Right" ></Image>
-                                            <Image Name="UnlockImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/unlock_icon.png" HorizontalAlignment="Right"   Visibility="Collapsed"></Image>
-                                            <Image Name="PlDashboardImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                            <Image Name="LockImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/lock_icon.png" HorizontalAlignment="Right" ></Image>
+                                            <Image Name="UnlockImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/unlock_icon.png" HorizontalAlignment="Right"   Visibility="Collapsed"></Image>
+                                            <Image Name="PlDashboardImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                         </StackPanel>
                                     </StackPanel>
 
@@ -268,7 +268,7 @@
                                                     <ColumnDefinition Width="auto"/>
                                                 </Grid.ColumnDefinitions>
                                                 <Image Grid.Column="0" Height="100" Name="PlayerImage" VerticalAlignment="Top" Margin="0 10"></Image>
-                                                <Image Grid.Column="0" Height="100" Name="DefaultImage" Margin="0 5" Source="/HALo.SideCar.Client;component/Images/iconPerson.PNG" VerticalAlignment="Top"></Image>
+                                                <Image Grid.Column="0" Height="100" Name="DefaultImage" Margin="0 5" Source="/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG" VerticalAlignment="Top"></Image>
                                                 <StackPanel Grid.Column="1" Orientation="Vertical">
                                                     <TextBlock TextWrapping="WrapWithOverflow" Name="NameLabel" Width="125" Padding="0,4,0,0" FontWeight="Bold" HorizontalAlignment="Left" Margin="5"></TextBlock>
                                                     <TextBlock Name="PlayerIdLabel" FontWeight="Bold" HorizontalAlignment="Left" Width="130" Margin="5 0" TextWrapping="Wrap"></TextBlock>
@@ -339,8 +339,8 @@
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="AR" FontWeight="Bold" ToolTip="Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#BCAAA4" Margin="5" Name="btnNA" Visibility="Collapsed">
-                                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="NA" FontWeight="Bold" ToolTip="Not Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
-                                                  </Border>
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="NA" FontWeight="Bold" ToolTip="Not Archived Account" MouseLeftButtonUp="IsArchived_OnMouseLeftButtonUp" ></TextBlock>
+                                                    </Border>
                                                     <Border Height="25" Width="25" Background="#C39BD3" Margin="5" Name="btnBucketBalanceException" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="BX" FontWeight="Bold" MouseLeftButtonUp="TextBlock_MouseLeftButtonUp_BalanceException" ></TextBlock>
                                                     </Border>
@@ -393,7 +393,7 @@
                                                     <Label Name="DashBoardNextTierLabel"  Content ="Points to Next Tier:" Height="16" Padding="10,0,0,0" Grid.Column="0"></Label>
                                                     <Label Name="PointsToNextTierLabel" Content ="" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" Grid.Column="1"></Label>
                                                 </Grid>
-                                                
+
                                                 <Grid  Margin="0 10 0 0" Name="DashboardTierPoints">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"/>
@@ -401,6 +401,15 @@
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Name="DashboardTierPointsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
                                                     <Label Name="DashboardTierPointsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
+                                                </Grid>
+
+                                                <Grid  Margin="0 10 0 0" Name="DashboardTierRetainPoints">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Name="DashboardTierRetainPointsLabel" Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
+                                                    <TextBlock Name="DashboardTierRetainPointsValue" Height="Auto" Grid.Column="0" Padding="10,16,10,5" FontWeight="Bold" HorizontalAlignment="Left"></TextBlock>
                                                 </Grid>
 
                                                 <Grid  Margin="0 2 0 0" Name="DashboardTierPointsEarnedToday">
@@ -476,7 +485,7 @@
                                                                     <ig:TextColumn Key="BucketBalance" IsResizable="False"  HeaderText="Bucket Balance" IsReadOnly="True" MinimumWidth="50" Width="50" HorizontalContentAlignment="Right" CellStyle="{StaticResource CellStyle}"></ig:TextColumn>
                                                                 </ig:XamGrid.Columns>
                                                             </ig:XamGrid>
-                                                        </Grid>                                                       
+                                                        </Grid>
                                                     </TextBlock>
                                                 </Expander>
                                                 <Grid  Margin="0 0 0 0" Name="OasisCompBucketPanel">
@@ -487,7 +496,7 @@
                                                     <TextBlock Name="DashboardOasisCompBucketLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
                                                     <Label Name="DashboardOasisCompBucketValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
                                                 </Grid>
-                                                
+
                                                 <Grid  Margin="0 0 0 0" Name="OasisCompBucketEarnedTodayPanel">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"/>
@@ -504,7 +513,7 @@
                                                     <TextBlock Name="OasisCompBucketAwardsLabel"  Height="Auto" Padding="10,0,0,0" Grid.Column="0"></TextBlock>
                                                     <Label Name="OasisCompBucketAwardsValue" FontWeight="Bold" Height="16" Padding="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.Column="1"></Label>
                                                 </Grid>
-                                                
+
 
                                             </StackPanel>
 
@@ -533,7 +542,7 @@
                                     </StackPanel>
                                     <StackPanel Name="PlayerActionsStackPanel" VerticalAlignment="Center" Orientation="Horizontal" Height="25"  Background="#DAD9D9" IsVisibleChanged="PlayerActionsStackPanel_IsVisibleChanged" >
                                         <TextBlock Margin="7,5,0,0"  Name="PlayerActionsTextBlock" FontWeight="Bold">Player Actions</TextBlock>
-                                        <Image Margin="120,0,5,0" Name="PlActionsImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                        <Image Margin="120,0,5,0" Name="PlActionsImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                     </StackPanel>
 
                                     <StackPanel Name="PlActionsSubStackPanel" Visibility="Collapsed">
@@ -584,7 +593,7 @@
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </Grid>
-                                               
+
                                                 <Grid Grid.Row="6">
                                                     <StackPanel Orientation="Vertical" Name="PlayerInformationSyncStackPanel" >
 
@@ -719,7 +728,7 @@
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </Grid>
-                                                
+
                                                 <Grid Grid.Row="20">
                                                     <StackPanel Orientation="Vertical" Name="EventBlockStackPanel" >
                                                         <StackPanel   VerticalAlignment="Center" Height="25"  Background="#FFFFFF">
@@ -831,7 +840,7 @@
                                     </StackPanel>
                                     <StackPanel VerticalAlignment="Center" Height="25" Orientation="Horizontal" Name="PlayerHistoryStackPanel"  Background="#DAD9D9" IsVisibleChanged="PlayerHistoryStackPanel_IsVisibleChanged">
                                         <TextBlock Margin="7,5,0,0" Name="PlayerHistoryTextBlock" FontWeight="Bold">Player History</TextBlock>
-                                        <Image Margin="120,0,5,0" Name="PlHistoryImage" Width="20" Height="15" Source="/HALo.SideCar.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
+                                        <Image Margin="120,0,5,0" Name="PlHistoryImage" Width="20" Height="15" Source="/ATI.Loyalty.Lite.Client;component/Images/cross.png" Visibility="Collapsed"></Image>
                                     </StackPanel>
                                     <StackPanel Name="PlHistorySubStackPanel" Visibility="Collapsed">
                                         <StackPanel>
@@ -865,7 +874,7 @@
                                                     </StackPanel>
                                                 </StackPanel>
 
-                                            </Grid>                                                                                        
+                                            </Grid>
                                             <Grid Grid.Row="5">
                                                 <StackPanel Orientation="Vertical" Visibility="Collapsed"  Name="ViewCompTransactionsHistStackPanel">
 
@@ -885,7 +894,7 @@
                                                     <StackPanel  Background="#DAD9D9" Height="3">
                                                     </StackPanel>
                                                 </StackPanel>
-                                            </Grid>                                            
+                                            </Grid>
                                             <Grid Grid.Row="8">
                                                 <StackPanel Orientation="Vertical"  Name="ViewPlayerRunningBalancesHistStackPanel">
 
@@ -962,7 +971,7 @@
                                         </StackPanel>
                                     </StackPanel>
                                 </StackPanel>
-                            </Grid>                           
+                            </Grid>
                             <Grid Grid.Row="6">
 
                                 <StackPanel Orientation="Vertical"   Name="EnrollPlayerStackPanel" Visibility="Collapsed">
@@ -1130,7 +1139,7 @@
                                                 <ig:XamGrid.Resources>
                                                     <Style TargetType="{x:Type ig:CellControl}" x:Key="DapPlayerStyle">
                                                         <Style.Triggers>
-                                                           <DataTrigger Binding="{Binding HasPropertyDAPPlan}" Value="True">
+                                                            <DataTrigger Binding="{Binding HasPropertyDAPPlan}" Value="True">
                                                                 <Setter Property="Background" Value="#E8E6D1" />
                                                                 <Setter Property="Foreground" Value="Transparent" />
                                                                 <Setter Property="FontWeight" Value="Bold"></Setter>

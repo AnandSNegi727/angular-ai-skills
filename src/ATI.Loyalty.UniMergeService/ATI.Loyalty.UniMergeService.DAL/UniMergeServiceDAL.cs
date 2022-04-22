@@ -1,16 +1,15 @@
-﻿using HA.Common.Authentication;
-using HA.Common.Authentication.Factory;
-using HA.Common.Shared.Entities;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Helpers;
-using HA.HALo.Common.Utiliy.Data;
+﻿using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Shared.BusinessObjects;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Utility.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using OasisLoyalty.UniMergeService.Shared;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using OasisLoyalty.UniMergeService;
+using OasisLoyalty.UniMergeService.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -19,7 +18,12 @@ using System.Data.Common;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Transactions;
-using static OasisLoyalty.UniMergeService.Shared.Enums.Enums;
+using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.Utility;
+using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -2196,7 +2200,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             {
                 string connString = ConfigurationManager.ConnectionStrings[LOYALTY_DB].ConnectionString;
 
-                var domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
                 lstDomainInfo = domainFactory.Get();
             }

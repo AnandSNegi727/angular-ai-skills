@@ -329,7 +329,7 @@ namespace HA.HALo.WebApp
                             rbYearly.Checked = false;
                             txtScheduleStartDate.Enabled = true;
                             txtScheduleStartTime.Enabled = true;
-                            
+
                             txtScheduleStartDate.Text = expirationSchedule.ScheduleDate.Value.Date.ToShortDateString();
                             txtScheduleStartTime.Text = expirationSchedule.ScheduleTime.ToString();
                             OptionVisibilityOnConditional();
@@ -372,7 +372,7 @@ namespace HA.HALo.WebApp
                         case Ati.Buckets.Models.Enums.ExpirationScheduleTypesEnum.Yearly:
                             rbYearly.Checked = true;
                             rbDaily.Checked = false;
-                            rbOneTime.Checked = false;                           
+                            rbOneTime.Checked = false;
                             ddlMonth.Enabled = true;
                             txtMonthDays.Enabled = true;
                             txtTmDtMonthDatewise.Enabled = true;
@@ -386,6 +386,7 @@ namespace HA.HALo.WebApp
                 rbdSeedBucket.Checked = false;
                 rbdRange.Checked = false;
                 btnRange.Enabled = false;
+                rbdNone.Checked = false;
                 btnUploadFile.Enabled = false;
                 if (expirationBucketSeeding != null)
                 {
@@ -399,18 +400,26 @@ namespace HA.HALo.WebApp
                         rdResetTier.Checked = true;
                     }
 
-                    if (type == Localize("SeedTypeByRange"))
+                    if (string.Equals(type, Localize("SeedTypeByRange"), StringComparison.OrdinalIgnoreCase))
                     {
                         rbdRange.Checked = true;
                         btnRange.Enabled = true;
                     }
-                    else
+                    else if (string.Equals(type, Localize("SeedTypeByPlayer"), StringComparison.OrdinalIgnoreCase))
                     {
                         IsBucketSeeded.Value = "1";
                         rbdSeedBucket.Checked = true;
                         btnUploadFile.Enabled = true;
                     }
+                    else
+                    {
+                        rbdNone.Checked = true;
+                    }
                     BucketSeedingID.Value = expirationBucketSeeding.BucketSeedingID.ToString();
+                }
+                else
+                {
+                    rbdNone.Checked = true;
                 }
             }
             catch (Exception ex)
@@ -441,18 +450,19 @@ namespace HA.HALo.WebApp
             rbtExprOldrThn.Checked = false;
             rbtExprPlyrInactve.Checked = false;
             rbtExpBlnceAftr.Checked = false;
-            rbtRecurring.Checked = false;           
+            rbtRecurring.Checked = false;
             rbDaily.Checked = false;
             rbYearly.Checked = false;
             ddlBucketToExpire.SelectedIndex = -1;
-            chkActive.Checked = false;           
+            chkActive.Checked = false;
             pnlTab1.Enabled = true;
             pnlTab2.Enabled = true;
             pnlTab3.Enabled = true;
             btnBcktSdng.Visible = false;
             btnSave.Visible = true;
-            rbdRange.Checked = true;
+            rbdRange.Checked = false;
             rbdSeedBucket.Checked = false;
+            rbdNone.Checked = true;
             rdRecBucketExp.Checked = true;
             rdResetTier.Checked = false;
         }
@@ -861,12 +871,15 @@ namespace HA.HALo.WebApp
                 }
                 expirationBucketSeeding.ConfigureExpirationRange = lstconfigureExpirationRang;
 
+                string BucketSeedingType = string.Empty;
                 if (rbdRange.Checked)
-                    expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == Localize("SeedTypeByRange")).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
+                    BucketSeedingType = Localize("SeedTypeByRange");
+                else if (rbdSeedBucket.Checked)
+                    BucketSeedingType = Localize("SeedTypeByPlayer");
+                else
+                    BucketSeedingType = Localize("None");
 
-                if (rbdSeedBucket.Checked)
-                    expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == Localize("SeedTypeByPlayer")).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
-
+                expirationBucketSeeding.BucketSeedingTypeID = ListSeedingTypes.Where(x => x.BucketSeedingType == BucketSeedingType).Select(y => y.BucketSeedingTypeID).FirstOrDefault();
             }
             catch (Exception ex)
             {
@@ -1026,7 +1039,7 @@ namespace HA.HALo.WebApp
         {
             ApplyListBoxFilter();
         }
-        
+
         protected void rbtExprPlyrInactve_CheckedChanged(object sender, EventArgs e)
         {
             DisableExpirationCntl();
@@ -1050,8 +1063,8 @@ namespace HA.HALo.WebApp
             txtFixedFromTime.Enabled = true;
         }
         private void DisableExpirationCntl()
-		{
-            bool isVisible = false;           
+        {
+            bool isVisible = false;
             txtFixedFromDate.Enabled = isVisible;
             txtFixedFromTime.Enabled = isVisible;
             txtFixedFromDate.Text = string.Empty;
@@ -1072,7 +1085,7 @@ namespace HA.HALo.WebApp
         }
 
         private void DisableScheduleControl()
-		{
+        {
             bool isVisible = false;
             txtScheduleStartDate.Text = string.Empty;
             txtScheduleStartTime.Text = string.Empty;
@@ -1101,7 +1114,7 @@ namespace HA.HALo.WebApp
         }
         protected void rbtRecurring_CheckedChanged(object sender, EventArgs e)
         {
-            DisableExpirationCntl();              
+            DisableExpirationCntl();
             btnBcktSdng.Visible = true;
             btnRange.Enabled = true;
         }
@@ -1110,19 +1123,19 @@ namespace HA.HALo.WebApp
             DisableScheduleControl();
             txtScheduleStartDate.Enabled = true;
             txtScheduleStartTime.Enabled = true;
-            
+
         }
         protected void rbDaily_CheckedChanged(object sender, EventArgs e)
-        {            
+        {
             DisableScheduleControl();
-            txtRunDays.Enabled = txtMontDays.Enabled = ddlOptions.Enabled = ddlDays.Enabled = txtStartRollingTime.Enabled = true;                     
-        }               
+            txtRunDays.Enabled = txtMontDays.Enabled = ddlOptions.Enabled = ddlDays.Enabled = txtStartRollingTime.Enabled = true;
+        }
         protected void rbYearly_CheckedChanged(object sender, EventArgs e)
         {
             DisableScheduleControl();
             ddlMonth.Enabled = true;
             txtMonthDays.Enabled = true;
-            txtTmDtMonthDatewise.Enabled = true;           
+            txtTmDtMonthDatewise.Enabled = true;
         }
         protected void rbtExpBlnceAftr_CheckedChanged(object sender, EventArgs e)
         {

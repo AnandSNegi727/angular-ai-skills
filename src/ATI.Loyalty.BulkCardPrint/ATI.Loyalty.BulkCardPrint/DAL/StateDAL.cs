@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.Common;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.Entities;

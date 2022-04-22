@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using QuickMerge.DAL;
 using System.Windows.Input;
 using QuickMerge.Controls;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System.ServiceModel;
 
 namespace QuickMerge.Common

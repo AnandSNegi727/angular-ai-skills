@@ -676,7 +676,7 @@ namespace HA.HALo.WebApp
         private void SETADDBUTTONBYPERMISSION()
 		{
             List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(SegmentID);
-            bool isPrivateSegment = list.Any(x => x.IsPrivate);
+            bool isPrivateSegment = list.Any(x => x.IsPrivate.Value);
             if (isPrivateSegment && !_objGroupPermission.SEARCHADDPLAYERPRIVATEOFFER)
 			{
                 lnkAddNewPlayers.Enabled = false;

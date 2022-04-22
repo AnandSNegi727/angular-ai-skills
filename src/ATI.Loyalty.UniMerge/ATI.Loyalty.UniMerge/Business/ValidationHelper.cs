@@ -1,9 +1,9 @@
-﻿using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.BusinessObjects.DataStore;
-using Oasis.Loyalty.Common.Shared.Entity;
-using Oasis.Loyalty.Common.Shared.Enum;
-using OasisLoyalty.UniMergeService.Shared.Entities;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
 using System;
 using System.Collections.Generic;
@@ -93,9 +93,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId, 
                                                             App.CurrentUserId, 
                                                             App.UserDefaultPropId, 
-                                                            String.Format(Properties.Resources.PlayerVictimMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PlayerVictimMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = String.Format(Properties.Resources.PlayerVictimMessage, victimPlayerInfo.UniversalPlayerId);
+                errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PlayerVictimMessage, victimPlayerInfo.UniversalPlayerId);
                 return true;
             }
 
@@ -105,9 +105,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId,
-                                                            String.Format(Properties.Resources.PlayerVictimMessage, survivorPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PlayerVictimMessage, survivorPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = String.Format(Properties.Resources.PlayerVictimMessage, survivorPlayerInfo.UniversalPlayerId);
+                errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PlayerVictimMessage, survivorPlayerInfo.UniversalPlayerId);
                 return true;
             }
 
@@ -127,7 +127,7 @@ namespace QuickMerge.Business
             List<PlayerPromoAccount> players = new List<PlayerPromoAccount>();
             players.Add(new PlayerPromoAccount() { PlayerId = mergeDetail.SurvivorPlayer.PlayerId, UniversalPlayerId = mergeDetail.SurvivorPlayer.UniversalPlayerId });
             players.Add(new PlayerPromoAccount() { PlayerId = mergeDetail.VictimPlayer.PlayerId, UniversalPlayerId = mergeDetail.VictimPlayer.UniversalPlayerId });
-            players = _serviceClient.FreezePlayerPromoAccount(players, App.UserDefaultPropId, App.CurrentUserId, HA.HALo.Common.Shared.CoreCommonEnums.BucketType.Promo, false);
+            players = _serviceClient.FreezePlayerPromoAccount(players, App.UserDefaultPropId, App.CurrentUserId, ATI.Loyalty.Common.Shared.CoreCommonEnums.BucketType.Promo, false);
             errorMessage = null;
             if (players != null)
             {
@@ -139,16 +139,16 @@ namespace QuickMerge.Business
                                                                     mergeDetail.SurvivorPlayer.PlayerId,
                                                                     App.CurrentUserId,
                                                                     App.UserDefaultPropId,
-                                                                    String.Format(Properties.Resources.AccountFrozenMessage, player.UniversalPlayerId), -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                                    String.Format(ATI.Loyalty.UniMerge.Properties.Resources.AccountFrozenMessage, player.UniversalPlayerId), -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                        errorMessage = String.Format(Properties.Resources.AccountFrozenMessage, player.UniversalPlayerId);
+                        errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.AccountFrozenMessage, player.UniversalPlayerId);
                         return true;
                     }
                 }
             }
             else
             {
-                errorMessage = Resources.Resources.SOMETHINGWENTWRONG;
+                errorMessage = ATI.Loyalty.UniMerge.Resources.Resources.SOMETHINGWENTWRONG;
                 return true;
             }
             return false;
@@ -172,9 +172,9 @@ namespace QuickMerge.Business
                                                             mergeDetail.SurvivorPlayer.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId, 
-                                                            String.Format(Properties.Resources.PendingMergeMessage, mergeDetail.SurvivorPlayer.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PendingMergeMessage, mergeDetail.SurvivorPlayer.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = String.Format(Properties.Resources.PendingMergeMessage, mergeDetail.SurvivorPlayer.UniversalPlayerId);
+                errorMessage = String.Format(ATI.Loyalty.UniMerge.Properties.Resources.PendingMergeMessage, mergeDetail.SurvivorPlayer.UniversalPlayerId);
                 return true;
             }
 
@@ -217,9 +217,9 @@ namespace QuickMerge.Business
                                                                 survivorPlayerInfo.PlayerId,
                                                                 App.CurrentUserId,
                                                                 App.UserDefaultPropId,
-                                                                String.Format(Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                                String.Format(ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                    errorMessage = Properties.Resources.CreditAndLimitedErrorMessage;
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
                     return true;
                 }
             }
@@ -248,9 +248,9 @@ namespace QuickMerge.Business
                                                                 survivorPlayerInfo.PlayerId,
                                                                 App.CurrentUserId,
                                                                 App.UserDefaultPropId,
-                                                                String.Format(Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                                String.Format(ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                    errorMessage = Properties.Resources.CreditAndLimitedErrorMessage;
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
                     return true;
                 }
             }
@@ -277,9 +277,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId, 
-                                                            Properties.Resources.PlayerDeceasedMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            ATI.Loyalty.UniMerge.Properties.Resources.PlayerDeceasedMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = Properties.Resources.PlayerDeceasedMessage;
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PlayerDeceasedMessage;
                 return true;
             }
 
@@ -289,9 +289,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId,
-                                                            Properties.Resources.PlayerDeceasedMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            ATI.Loyalty.UniMerge.Properties.Resources.PlayerDeceasedMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = Properties.Resources.PlayerDeceasedMessage;
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PlayerDeceasedMessage;
                 return true;
             }
 
@@ -317,9 +317,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId, 
-                                                            Properties.Resources.ExpiredTierMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            ATI.Loyalty.UniMerge.Properties.Resources.ExpiredTierMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = Properties.Resources.ExpiredTierMessage;
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.ExpiredTierMessage;
                 return true;
             }
 
@@ -329,9 +329,9 @@ namespace QuickMerge.Business
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId,
-                                                            Properties.Resources.ExpiredTierMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                                                            ATI.Loyalty.UniMerge.Properties.Resources.ExpiredTierMessage,-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
 
-                errorMessage = Properties.Resources.ExpiredTierMessage;
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.ExpiredTierMessage;
                 return true;
             }
 
@@ -449,17 +449,17 @@ namespace QuickMerge.Business
                 if (validPlayer.Archived)
                 {
                     // Player Archived
-                    errorMessage = Properties.Resources.PlayerArchivedMessage;
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PlayerArchivedMessage;
                 }
                 else if(validPlayer.Deceased)
                 {
                     // Check Player Deceased
-                    errorMessage = Properties.Resources.PlayerDeceasedMessage;
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PlayerDeceasedMessage;
                 }
                 else if(validPlayer.Merged)
                 {
                     // Check Player Merged
-                    errorMessage = Properties.Resources.PlayerVictimMessage;
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PlayerVictimMessage;
                 }
             }
 

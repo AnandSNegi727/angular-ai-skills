@@ -1,7 +1,7 @@
-﻿using ATIOutboundAllMessages;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
+using ATI.Loyalty.Shared.Interfaces;
 using OasisLoyalty.UniMergeService.Business.Transactions;
-using OasisLoyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
 
 namespace OasisLoyalty.UniMergeService.Business.TransactionFactory
 {

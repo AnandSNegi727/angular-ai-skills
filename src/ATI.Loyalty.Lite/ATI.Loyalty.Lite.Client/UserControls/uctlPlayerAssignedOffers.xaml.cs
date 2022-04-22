@@ -15,7 +15,7 @@ using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
-using static HALo.SideCar.Client.Resources.Resource;
+using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -87,11 +87,11 @@ namespace HALo.SideCar.Client.UserControls
         }
 
         private void ManagePanels()
-        {           
+        {
             AddActiveOfferStackPanel.Visibility = Visibility.Visible;
             if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWALLOFFERS") == null)
                 AddActiveOfferStackPanel.Visibility = Visibility.Collapsed;
-        }       
+        }
 
         /// <summary>
         /// Filters the offers.
@@ -143,7 +143,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                     statusList = statusList.Substring(1, statusList.Length - 1);
 
-                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID,propId,statusList, false, txtOfferName.Text,
+                List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
 
                 BindOffers(playerAssignedOffers);
@@ -307,9 +307,25 @@ namespace HALo.SideCar.Client.UserControls
                 info.UniversalPlayerId = ClientManager.AccountDetails.UniversalId;
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
-
+                bool _enableDeleteBtn = false;
                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
                 if (function != null)
+                { 
+                    if (selectedOffer.PrivateOffer.Equals("Y",StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
+                        if (function != null)
+                            _enableDeleteBtn = true;
+                        else
+                            _enableDeleteBtn = false;
+                    }
+                    else
+                        _enableDeleteBtn = true;
+                }
+                else
+                    _enableDeleteBtn = false;
+
+                if (_enableDeleteBtn)
                 {
                     btnOfferDelete.IsEnabled = true;
                     btnOfferDelete.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
@@ -652,7 +668,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (ClientManager.objPlayerSearch.IsPlayerMerged || _Deceased || _Archived)
                 {
                     App.getMessage(DAP_PLAYER_DENY);
-                    ClientManager.Message = HALo.SideCar.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
                 }
 
@@ -720,7 +736,7 @@ namespace HALo.SideCar.Client.UserControls
             if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                 statusList = statusList.Substring(1, statusList.Length - 1);
 
-            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, false, txtOfferName.Text,
+            List<Offer> playerAssignedOffers = clientmanger.GetPlayerOffers(ClientManager.AccountDetails.PlayerId, ClientManager.PropertyID, propId, statusList, txtOfferName.Text,
                                                                                         txtFromDate.SelectedDate, txtToDate.SelectedDate);
             if (playerAssignedOffers == null || (playerAssignedOffers != null && playerAssignedOffers.Count == 0))
             {

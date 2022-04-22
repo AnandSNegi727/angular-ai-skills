@@ -1427,15 +1427,17 @@ namespace HALo.SideCar.Client.Manager
             /// The pin update
             /// </summary>
             PinUpdate = 11,
-            AddConfigExclusion = 60062,
-            RemoveConfigExclusion = 60061,
+            AddConfigExclusion = 60060,
+            RemoveConfigExclusion = 60059,
             AdjustBucketBalance = 61000,
             VoidBucketBalance = 61001,
+            ManualPlayerArchive = 80001,
+            ManualPlayerRecovery = 80002
         }
         #endregion
 
         public static long ExclusionID { get; set; } = 0;
-        public static long ExclusionPlanNameID { get; set; } = 0;
+        public static short ExclusionPlanNameID { get; set; } = 0;
         public static bool IsEditExclusion { get; set; } = false;
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
@@ -3197,6 +3199,32 @@ namespace HALo.SideCar.Client.Manager
             return data;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return HAloService.RecoverIdVerified(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            try
+            {
+                return HAloService.UpdateIdVerificationStatus(idVerified, playerId, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return false;
+            }
+        }
+
         /// <summary>
         /// Gets the comment.
         /// </summary>
@@ -4186,12 +4214,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID,string propertyIds = null, string statusList = "1", bool? DapOverride = false,string offerName ="", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public List<Offer> GetPlayerOffers(long playerId, long defaultPropertyID, string propertyIds = null, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> playerOffersList = new List<Offer>();
             try
             {
-                playerOffersList = HAloService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, DapOverride,offerName,validFromDate,validToDate);
+                playerOffersList = HAloService.GetPlayerOffers(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, statusList, offerName, validFromDate, validToDate);
                 if (!playerOffersList.IsNullOrEmpty())
                 {
                     playerOffersList.ForEach(ofr =>
@@ -4224,13 +4252,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;Offer&gt;.
         /// </returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, long defaultPropertyID, string propertyIds = null, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = HAloService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate);
+                allActiveOffers = HAloService.GetAllActiveOffersNotAssociatedToPlayer(playerId, string.IsNullOrEmpty(propertyIds) ? App.AssignedPropertyIDs : propertyIds, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
                 if (!allActiveOffers.IsNullOrEmpty())
                 {
                     allActiveOffers.ForEach(ofr =>
@@ -4608,12 +4636,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> playerBucketAwardList = new List<BucketAward>();
             try
             {
-                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -6383,12 +6411,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;HALo.SideCar.Entity.CountryCode&gt;.
         /// </returns>
-        public List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId)
+        public List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "")
         {
             List<HALo.SideCar.Entity.CountryCode> dsCountryType = new List<HALo.SideCar.Entity.CountryCode>();
             try
             {
-                dsCountryType = HAloService.GetCountryCodeList(propertyId, CountryCodeId);
+                dsCountryType = HAloService.GetCountryCodeList(propertyId, CountryCodeId, countryCode);
             }
             catch (Exception ex)
             {
@@ -6477,20 +6505,19 @@ namespace HALo.SideCar.Client.Manager
             return dsSMSType;
         }
         /// <summary>
-        /// Gets the player status flags list.
+        /// GetPlayerStatusFlagsList
         /// </summary>
-        /// <param name="playerid">The playerid.</param>
-        /// <returns>
-        /// List&lt;HALo.SideCar.Entity.FlagType&gt;.
-        /// </returns>
-        public List<HALo.SideCar.Entity.FlagType> GetPlayerStatusFlagsList(long playerid)
+        /// <param name="playerid"></param>
+        /// <param name="getAllFlag"></param>
+        /// <returns></returns>
+        public List<HALo.SideCar.Entity.FlagType> GetPlayerStatusFlagsList(long playerid, bool getAllFlag = false)
         {
             List<HALo.SideCar.Entity.FlagType> dsPhoneType = new List<HALo.SideCar.Entity.FlagType>();
             try
             {
                 dsPhoneType = HAloService.GetPlayerStatusFlagsList(playerid);
 
-                if (!dsPhoneType.IsNullOrEmpty())
+                if (!dsPhoneType.IsNullOrEmpty() && !getAllFlag)
                 {
                     dsPhoneType = dsPhoneType.Where(dp => !dp.FlagTypeName.Trim().Equals("Do Not Archive") && !dp.FlagTypeName.Trim().Equals("Merge Error")).ToList();
                 }
@@ -7081,13 +7108,13 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;StateCodeList&gt;.
         /// </returns>
-        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null)
+        public List<StateCodeList> GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             DataSet ds = new DataSet();
             List<StateCodeList> stateCodeList = new List<StateCodeList>();
             try
             {
-                ds = HAloService.GetStateCodeList(countryCodeId);
+                ds = HAloService.GetStateCodeList(countryCodeId, stateCode);
                 foreach (DataRow row in ds.Tables[0].Rows)
                 {
                     stateCodeList.Add(new StateCodeList
@@ -7840,7 +7867,8 @@ namespace HALo.SideCar.Client.Manager
                             IsMergedVictim = DBUtil.Parse<bool>(row[GlobalConstants.IS_MEREGED_VICTIM], false),                                                        
                             IsDeceased = DBUtil.Parse<bool>(row[GlobalConstants.IS_DECEASED], false),
                             IsConfigurableExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_CONFIGURABLE_EXCLUSION], false),
-                            IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),                            
+                            IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),
+                            HasDapPlan = (DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP]) || DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION])) ? true : false,
                             Status = CommonMethods.GetAccountStatusString(row),
                             PlayerID = DBUtil.Parse<Int64>(row[GlobalConstants.PLAYER_ID_CONST])
                         });
@@ -9231,6 +9259,13 @@ namespace HALo.SideCar.Client.Manager
             try
             {
                 lstExclusionPlan = HAloService.GetPatronExclusions(patronId, currentDate, userGroup, active, isIncludeRestrictedList);
+                if (lstExclusionPlan != null && lstExclusionPlan.Count > 0)
+                {
+                    lstExclusionPlan.ForEach(x =>
+                    {
+                        x.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(x.TransactionDTO.UtcDateTime), TimeZoneInfo.Local);
+                    });
+                }
             }
             catch (Exception ex)
             {
@@ -10513,13 +10548,15 @@ namespace HALo.SideCar.Client.Manager
         /// <summary>
         /// Gets the exclusion plan names.
         /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <param name="statusCodeId">The status code identifier.</param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = null;
             try
             {
-                planNames = HAloService.GetExclusionPlanNames();
+                planNames = HAloService.GetExclusionPlanNames(playerId, statusCodeId);
                 logEvent(LogLevel.INFO, "Client Manager GetExclusionPlanNames execution successful.");
             }
             catch (Exception ex)

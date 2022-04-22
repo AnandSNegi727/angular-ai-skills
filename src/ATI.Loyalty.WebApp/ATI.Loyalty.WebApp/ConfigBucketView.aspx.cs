@@ -12,6 +12,7 @@ using BUSINESS.Manager;
 using BUSINESS.Utility;
 using HA.Flex.DAL;
 using HA.Flex.Data;
+using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
@@ -43,6 +44,13 @@ namespace HA.HALo.WebApp
         private const string INACTIVE = "InActive";
         private const string CREATE_EB = "Create_ExtendedBucketView";
         private const string UPDATE_EB = "Create_ExtendedBucketView";
+        private const string Id = "Id";
+        private const string Name = "Name";
+        private const string DisplayName = "DisplayName";
+        private const string XmlName = "XmlName";
+        private const string Downloadable = "Downloadable";
+        private const string Cashable = "Cashable";
+        private const string CompOnOasis = "CompOnOasis";
 
         private EBucketViewInfo _eBucketViewInfo
         {
@@ -258,7 +266,8 @@ namespace HA.HALo.WebApp
             return dsTier.Tables[0].Select("TierID=" + TierID).Count() > 0 ? dsTier.Tables[0].Select("TierID=" + TierID)[0]["TierName"].ToString() : string.Empty;
         }
 
-        private void SearchBucketView(string status = ACTIVE, bool forceReload = false)
+        
+        private void SearchBucketView(string status = ACTIVE, bool forceReload = false, string filterType = "")
         {
             List<BucketViewData> displayList = new List<BucketViewData>();
 
@@ -275,9 +284,43 @@ namespace HA.HALo.WebApp
                 extendedBucketViewList = extendedBucketViewList.FindAll(x => !x.IsActive);
             }
 
-            lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
-            lstBucketView.DataTextField = "Name";
-            lstBucketView.DataValueField = "Id";
+            if (filterType.IsIn(Name))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
+                lstBucketView.DataTextField = Name;
+            }
+            else if (filterType.IsIn(DisplayName))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
+                lstBucketView.DataTextField = DisplayName;
+            }
+            else if (filterType.IsIn(XmlName))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.XmlName);
+                lstBucketView.DataTextField = XmlName;
+            }
+            else if (filterType.IsIn(Downloadable))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsDownloadable).OrderBy(x => x.IsDownloadable);
+                lstBucketView.DataTextField = Name;
+            }
+            else if (filterType.IsIn(Cashable))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsCashable).OrderBy(x => x.Name);
+                lstBucketView.DataTextField = Name;
+            }
+            else if (filterType.IsIn(CompOnOasis))
+            {
+                lstBucketView.DataSource = extendedBucketViewList.Where(x => x.IsComp).OrderBy(x => x.Name);
+                lstBucketView.DataTextField = Name;
+            }
+            else
+            {
+                lstBucketView.DataSource = extendedBucketViewList.OrderBy(x => x.Name);
+                lstBucketView.DataTextField = Name;
+            }
+
+            lstBucketView.DataValueField = Id;
             lstBucketView.DataBind();
 
             //Tooltip for all items of listbox
@@ -863,7 +906,7 @@ namespace HA.HALo.WebApp
                 ResetExtendedBucketView();
                 ResetExtendedBucketViewTier();
                 HideAndDisplayBucketPanel("SAVE");
-                SearchBucketView(ddlExtStatus.SelectedItem.Text);
+                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Text);
                 AddExtendedBucketsListBox();
                 hidBucketViewID.Value = NEG_ONE;
                 btnExtSave.Visible = false;
@@ -1247,7 +1290,7 @@ namespace HA.HALo.WebApp
                         ResetExtendedBucketViewTier();
                         ddlExtStatus.SelectedValue = "All";
                         txtFilter.Text = string.Empty;
-                        SearchBucketView("All");
+                        SearchBucketView("All", false, ddlFilterType.SelectedItem.Text);
                         HideAndDisplayBucketPanel(EXTENDEDBUCKETVIEW);
                         DisplayExtendedBucketView(_eBucketViewInfo.Id);
                         AddExtendedBucketsListBox();
@@ -2248,7 +2291,8 @@ namespace HA.HALo.WebApp
                     ddlExtStatus_SelectedIndexChanged(null, null);
                     lstBucketView.SelectedValue = newBucketId.ToString();
                     int.TryParse(newBucketId.ToString(), out int bucketId);
-                    DisplayExtendedBucketView(bucketId);
+                    if (!string.IsNullOrEmpty(lstBucketView.SelectedValue))
+                        DisplayExtendedBucketView(bucketId);
                     lblExtMessage.Text = Localize("BV_SAVE_SUCCESS");
                     lblExtMessage.ForeColor = System.Drawing.Color.Green;
                 }
@@ -2272,5 +2316,29 @@ namespace HA.HALo.WebApp
 
         #endregion " Save and Update Bucket View"
 
+        protected void ddlFilterType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                lstBucketView.SelectedIndex = -1;
+                txtFilter.Text = string.Empty;
+                ResetExtendedBucketView();
+                ResetExtendedBucketViewTier();
+                HideAndDisplayBucketPanel("SAVE");
+
+                SearchBucketView(ddlExtStatus.SelectedItem.Text, false, ddlFilterType.SelectedItem.Value);
+
+                AddExtendedBucketsListBox();
+                hidBucketViewID.Value = NEG_ONE;
+                btnExtSave.Visible = false;
+                pnlExtTier.Visible = false;
+                pnlExtSelectBuckt.Visible = true;
+                SetEBPermissions();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
     }
 }

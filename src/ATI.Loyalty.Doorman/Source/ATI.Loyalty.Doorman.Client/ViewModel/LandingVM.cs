@@ -1,13 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.ComponentModel;
+using System.Windows;
 
 namespace HA.HALo.Lounge.Client.ViewModel
 {
     public class LandingVM : INotifyPropertyChanged
-    {
+    {   
         string userID;
         public string UserID
         {
@@ -22,19 +23,17 @@ namespace HA.HALo.Lounge.Client.ViewModel
             }
         }
 
-        
-
-        long entryPrice;
-        public long EntryPrice
+        string domain;
+        public string Domain
         {
             get
             {
-                return entryPrice;
+                return domain;
             }
             set
             {
-                entryPrice = value;
-                RaisePropertyChanged("EntryPrice");
+                domain = value;
+                RaisePropertyChanged("Domain");
             }
         }
 
@@ -47,15 +46,7 @@ namespace HA.HALo.Lounge.Client.ViewModel
                 RaisePropertyChanged("IsOverrideVisible");
             }
         }
-
-        public System.Windows.Visibility IsOverrideVisible
-        {
-            get
-            {
-                return isOverridePermission ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-            }
-        }
-
+        
         long locationID;
         public long LocationID
         {
@@ -84,33 +75,56 @@ namespace HA.HALo.Lounge.Client.ViewModel
             }
         }
 
-        public string ACSCID { get; set; }
-
-        public bool HasOverridePermission { get; set; }
-
-        string choiceDisplayText;
-        public string ChoiceDisplayText
+        private bool isLastLoungEntryAllowed;
+        public bool IsLastLoungEntryAllowed
         {
-            get
+             get
             {
-                return choiceDisplayText;
+                return isLastLoungEntryAllowed;
             }
             set
             {
-                choiceDisplayText = value;
-                RaisePropertyChanged("ChoiceDisplayText");
+                isLastLoungEntryAllowed = value;
+                RaisePropertyChanged("IsLastLoungEntryAllowed");
+                RaisePropertyChanged("LastLoungEntryAllowed");
+                RaisePropertyChanged("LastLoungEntryVisibility");
             }
         }
 
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public Visibility LastLoungEntryVisibility
+        {
+            get { return (isLastLoungEntryAllowed ? Visibility.Visible : Visibility.Collapsed); }            
+        }
 
+        string lastLoungEntryAllowed;
+        public string LastLoungEntryAllowed
+        {
+            get
+            {
+                return lastLoungEntryAllowed;
+            }
+            set
+            {
+                lastLoungEntryAllowed = value;
+                RaisePropertyChanged("LastLoungEntryAllowed");
+            }
+        }
+
+        public string ACSCID { get; set; }
+
+        public bool HasOverridePermission { get; set; }
+
+        public bool HasVoidNonPlayTripPermission { get; set; }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public string Password { get; set; }
         private void RaisePropertyChanged(string prop)
         {
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(prop));
             }
-        }
+        }        
     }
 }

@@ -81,6 +81,11 @@
             document.getElementById('dvProgress').style.display = "block";
         }
 
+        function ShowLoadButton() {
+            document.getElementById("authorizing").style.display = "block";
+            document.getElementById("<%=btnAdjust.ClientID%>").style.display = "none";
+        }
+
         function CheckAdjustmentValue() {
             if (document.getElementById('<%=lblMessage.ClientID%>') != null) {
                 document.getElementById('<%=lblMessage.ClientID%>').value = "";
@@ -234,7 +239,11 @@
                         <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal" onclick="parent.hideModalPopup('lgCommonModalPopup1');">Close</button>
                         <asp:LinkButton ID="hdnLnkTier" runat="server" CssClass="displayNone" OnClick="hdnLnkTier_Click"></asp:LinkButton>
                         <div id="divVisible">
-                            <asp:Button ID="btnAdjust" OnClientClick="dvProgressShow();" runat="server" Text="<%$Resources:ADJUST %>" CssClass="btn btn-sm btn-info" OnClick="btnAdjust_Click" />
+                            <button class="btn btn-sm btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            <%= Localize("ADJUST") %>
+                                        </button>
+                            <asp:Button ID="btnAdjust" OnClientClick="dvProgressShow();ShowLoadButton();" runat="server" Text="<%$Resources:ADJUST %>" CssClass="btn btn-sm btn-info" OnClick="btnAdjust_Click" />
                         </div>
                         <asp:Button Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-default" Visible="false" ID="imgStopTier" runat="server" OnClick="imgStopTier_Click" />
                         <asp:HiddenField runat="server" ID="isUniversalPromo" Value="" />

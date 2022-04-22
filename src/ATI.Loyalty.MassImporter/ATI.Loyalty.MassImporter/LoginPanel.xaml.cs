@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using HA.HALo.Common.Data;
-using HA.HALo.Common.Data.Interface;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility
 {
@@ -62,7 +62,7 @@ namespace HALo.BulkUpdateUtility
             {
                 string connString = ConfigurationManager.ConnectionStrings[DB_CONNECTION_STRING].ConnectionString;
 
-                HA.Common.Authentication.Factory.DomainListFactory domainFactory = new HA.Common.Authentication.Factory.DomainListFactory(connString);
+                ATI.Loyalty.Common.Authentication.Factory.DomainListFactory domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
                 var domainList = domainFactory.Get();
 

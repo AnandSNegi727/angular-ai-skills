@@ -5,6 +5,7 @@ using System.Web;
 using System.Text;
 using Infragistics.Web.UI.EditorControls;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 
 namespace HA.HALo.WebApp
 {
@@ -68,6 +69,34 @@ namespace HA.HALo.WebApp
             one.ClientEvents.SelectionChanged = string.Format("SetDate{0}", txt.ClientID);
 
             return generate_selectionchanged_script(txt, one);
+        }
+
+        /// <summary>
+        /// Binds the drop down.
+        /// </summary>
+        /// <param name="drpObject">The DRP object.</param>
+        /// <param name="dataBinder">The data binder.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="text">The text.</param>
+        /// <param name="customSelectText">The custom select text.</param>
+        public static void BindDropDown(DropDownList drpObject, object dataBinder, string text, string value, string customSelectText = GlobalConstants.SELECT)
+        {
+            try
+            {
+                drpObject.DataSource = dataBinder;
+                drpObject.DataTextField = text;
+                drpObject.DataValueField = value;
+                drpObject.DataBind();
+                if (!string.IsNullOrWhiteSpace(customSelectText))
+                {
+                    var li = new ListItem { Text = customSelectText, Value = GlobalConstants.NEGONE };
+                    drpObject.Items.Insert(0, li);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
         }
 
     }

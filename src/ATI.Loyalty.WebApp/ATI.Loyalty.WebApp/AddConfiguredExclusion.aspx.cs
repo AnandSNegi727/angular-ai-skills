@@ -55,7 +55,8 @@ namespace HA.HALo.WebApp
         private const string ERROR_MESSAGE_KEY = "ErrorMessage";
         private const string ERROR_DETAILS = "ErrorDetails";
         private const string SAMPLE_EXCEL = "Sample";
-        private const string SAMPLE_EXCEL_HEADER = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID = "UniversalPlayerId";
+        private const string SAMPLE_EXCEL_HEADER_REASON = "Reason";
         private const string EXPORT_ERROR_MESSAGE = "ExportErrorMessage";
         private const string EXPORT_ERROR_EXCEPTION_MESSAGE = "ExportErrorExceptionMessage";
         private const string PROCESS_COMPLETE_MESSAGE = "ProcessComplete";
@@ -269,7 +270,8 @@ namespace HA.HALo.WebApp
         protected void downloadSample_Click(object sender, EventArgs e)
         {
             DataTable dtPatronAccounts = new DataTable(SAMPLE_EXCEL);
-            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_UNIVERSALPLAYERID);
+            dtPatronAccounts.Columns.Add(SAMPLE_EXCEL_HEADER_REASON);
             DataSet dsPatronAccounts = new DataSet(SAMPLE_EXCEL);
             dsPatronAccounts.Tables.Add(dtPatronAccounts);
             string fileName = SAMPLE_EXCEL + XLS_FORMAT.ToLower();
@@ -583,7 +585,8 @@ namespace HA.HALo.WebApp
                             where !string.IsNullOrEmpty(patronId.UniversalPlayerId)
                             select new
                             {
-                                UniversalPlayerID = patronId.UniversalPlayerId.Trim()
+                                UniversalPlayerID = patronId.UniversalPlayerId.Trim(),
+                                Reason = patronId.Reason.Trim()
                             }).ToList();
                 DataTable dtUniversalIds = ATI.Loyalty.Common.Shared.Helpers.ListExtensions.ToDataTable(data);
                 ExclusionPlan plan = SetExclusionDetails(exclusionPlanId, comment);
@@ -634,6 +637,10 @@ namespace HA.HALo.WebApp
             if (!planNameIdList.IsNullOrEmpty())
             {
                 planNameIds = string.Join(",", planNameIdList);
+            }
+            else
+            {
+                planNameIds = "0";
             }
 
             return planNameIds;

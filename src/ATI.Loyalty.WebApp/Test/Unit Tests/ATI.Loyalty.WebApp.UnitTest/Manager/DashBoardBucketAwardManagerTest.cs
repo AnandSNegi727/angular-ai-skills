@@ -127,10 +127,10 @@ namespace UnitTests.Manager
         {
             //Arrange
             _dashboardBucketAwardDAL.Setup(x => x.GetNotAssignedBucketAward(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<int>(), 
-                It.IsAny<int>(),It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Returns(new List<BucketAward>());
+                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Returns(new List<BucketAward>());
 
             //Act
-            var actual = _dashBoardBucketAwardManager.GetNotAssignedBucketAward(1, "", 1, 1);
+            var actual = _dashBoardBucketAwardManager.GetNotAssignedBucketAward(1, "", 1, 1,null);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -145,13 +145,13 @@ namespace UnitTests.Manager
         {
             //Arrange
             _dashboardBucketAwardDAL.Setup(x => x.GetNotAssignedBucketAward(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<int>(), 
-                It.IsAny<int>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
+                It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<List<short>>(), It.IsAny<List<int>>(), It.IsAny<string>())).Throws(new Exception("SQL Exception"));
 
             //Act
             List<BucketAward> lst = null;
             try
             {
-                lst = _dashBoardBucketAwardManager.GetNotAssignedBucketAward(1, "", 1, 1);
+                lst = _dashBoardBucketAwardManager.GetNotAssignedBucketAward(1, "", 1, 1,null);
             }
             catch (Exception ex)
             {

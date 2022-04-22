@@ -1,4 +1,4 @@
-﻿using HA.HALo.Lounge.Data;
+using HA.HALo.Lounge.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using HA.HALo.Lounge.Common.Entity;

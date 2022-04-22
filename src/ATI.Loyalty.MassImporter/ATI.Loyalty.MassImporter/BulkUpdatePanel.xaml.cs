@@ -1,4 +1,4 @@
-﻿/*=================================================================================    
+/*=================================================================================    
 * Author        : Unknown 
 * Created On    : Unknown   
 * Description   : Database Operation for Bulk Uploading
@@ -16,7 +16,7 @@ using System.Windows.Threading;
 using Ati.Buckets.Models.Messages.Request;
 using Ati.BulkUpdateUtility.HALoProcessor;
 using Ati.BulkUpdateUtility.Uploader;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Entities;
@@ -24,7 +24,7 @@ using HALo.BulkUpdateUtility.HALoProcessor;
 using HALo.BulkUpdateUtility.Interfaces;
 using HALo.BulkUpdateUtility.Rollback;
 using HALo.BulkUpdateUtility.Uploader;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility
 {
@@ -33,7 +33,7 @@ namespace HALo.BulkUpdateUtility
     /// </summary>
     public partial class BulkUpdatePanel : UserControl
     {
-        const string beginBulkUpdateImageInactivePath = "/BulkUpdateUtility;component/Images/buttonBeginBulkUpdateInactive.png";
+        const string beginBulkUpdateImageInactivePath = "/ATI.Loyalty.MassImporter;component/Images/buttonBeginBulkUpdateInactive.png";
         const string XLSXEXTENSION = ".xlsx";
         const string SampleFileName = "SampleFiles";
 

@@ -1,7 +1,7 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using OasisLoyalty.UniMergeService.Business.Interfaces;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
 
 namespace OasisLoyalty.UniMergeService.Business.TransactionStausUpdater
 {

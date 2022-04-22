@@ -1,7 +1,7 @@
-﻿using HA.Common.Authentication.Factory;
-using HA.HALo.Common.Business.System.Common;
-using HA.HALo.Common.Shared;
-using HA.HALo.Common.Shared.Helpers;
+using ATI.Loyalty.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Configuration;
@@ -110,7 +110,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         authorized = permissions.Contains(BULK_UPDATE);
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateAwardUpload = permissions.Contains(GlobalConstants.PRIVATEAWARDUPLOAD);
-                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.VIEWASSIGNPRIVATEAWARD);
+                        App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEAWARD);
                     }
                 }
             }

@@ -12,7 +12,7 @@ using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using OfferUploadUtility.Common;
 using OfferUploadUtility.DAL;
-using Resources;
+using ATI.Loyalty.OfferImport.Resources;
 namespace OfferUploadUtility.Controls
 {
     /// <summary>
@@ -81,9 +81,9 @@ namespace OfferUploadUtility.Controls
         {
             string packUri = string.Empty;
             if (App.LogoImage == "HALo")
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/HALo_Header.png";
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/HALo_Header.png";
             else
-                packUri = "pack://application:,,,/OfferUploadUtility;component/Images/360_Header.png";
+                packUri = "pack://application:,,,/ATI.Loyalty.OfferImport;component/Images/360_Header.png";
 
             imglogo.Source = new ImageSourceConverter().ConvertFromString(packUri) as ImageSource;
 

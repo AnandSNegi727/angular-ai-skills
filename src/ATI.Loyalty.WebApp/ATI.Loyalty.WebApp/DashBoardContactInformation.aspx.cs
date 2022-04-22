@@ -56,7 +56,7 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// The new flagtypename
         /// </summary>
-        private const string NEW_FLAGTYPENAME = "Deceased/Inactive";
+        private const string NEW_FLAGTYPENAME = "Deceased";
         /// <summary>
         /// The isplayerdeceased
         /// </summary>

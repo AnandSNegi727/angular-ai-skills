@@ -2,140 +2,157 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:local="clr-namespace:HA.HALo.Lounge.Client"
-             
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"           >
+             xmlns:local="clr-namespace:HA.HALo.Lounge.Client"             
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition  />
-            <ColumnDefinition Width="250" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="110" />
-            <RowDefinition />
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <Border Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Background="Black">
-            <Grid>
-                <Button Style="{StaticResource stlBtnX}" Name="btnClose" Click="btnClose_Click">
-                </Button>
-                <StackPanel Orientation="Horizontal" Visibility="{Binding HideCardOnlyControls}">
-                    <StackPanel Width="200" HorizontalAlignment="Left" Margin="20 20 0 0">
-                        <TextBlock Text="{Binding PlayerFullName}" Style="{StaticResource stlTbWhite}"></TextBlock>
-                        <TextBlock Text="{Binding UniversalPlayerID}" Style="{StaticResource stlTbWhite}"></TextBlock>
-                    </StackPanel>
-                    <StackPanel HorizontalAlignment="Left" Margin="20 20 0 0">
-                        <TextBlock Text="{Binding PlayerTierName}" Style="{StaticResource stlTbWhite}"></TextBlock>
-                        <TextBlock Text="{Binding EntriesPerDayLabel}" Style="{StaticResource stlTbWhite}"></TextBlock>
-                        <TextBlock Text="{Binding EntriesRedeemedLabel}" Style="{StaticResource stlTbWhite}"></TextBlock>
-                    </StackPanel>
-                </StackPanel>
-            </Grid>
-        </Border>
-        <Border Grid.Row="1" Grid.Column="0" >
-            <Grid>
-                <Grid Margin="30">
+        <Grid Height="593" Width="944" Name="grLounge">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Background="Transparent">
+                <Grid>
+                    <Button IsTabStop="False" Style="{StaticResource stlBtnX}" Name="btnClose" Click="btnClose_Click">
+                    </Button>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel MinWidth="250" HorizontalAlignment="Left" Margin="20 20 0 0">
+                            <TextBlock Text="{Binding PlayerFullName}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding UniversalPlayerID}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding TodaysTierPointLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding BirthDate}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Margin="20 20 0 0" MinWidth="200">
+                            <TextBlock Text="{Binding PlayerTierName}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding EntriesPerDayLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding EntriesRedeemedLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Margin="20 20 0 0" MinWidth="300">
+                            <TextBlock Text="{Binding PointsEarnedInLastNTripsLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding LastTripDateLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                            <TextBlock Text="{Binding TotalTripsWithoutPlayLabel}" Style="{StaticResource stlTbBlack}"></TextBlock>
+                        </StackPanel>
+                    </StackPanel>                    
+                    <TextBlock Name="txtMessage" Text="Press F12 to enter Guest Player ID with the keyboard" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="310" FontWeight="Bold" FontStyle="Italic"/>
+                </Grid>
+            </Border>
+            <Border  Grid.Row="1" Grid.Column="1" Background="Transparent" Margin="10 0 10 0" IsEnabled="{Binding AllowGuests}">                
+                <Grid Background="Transparent" HorizontalAlignment="Right">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="40"/>
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition  Height="25" />
-                        <RowDefinition Height="68"/>
-                        <RowDefinition Height="68"/>
-                        <RowDefinition Height="68"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                    <Button IsTabStop="False" Grid.Column="2" Grid.Row="1" TabIndex="1" Style="{StaticResource stlBtn1}" Click="btnNumber_Click" Tag="1" ></Button>
+                    <Button IsTabStop="False" Grid.Column="3" Grid.Row="1" TabIndex="2" Style="{StaticResource stlBtn2}" Click="btnNumber_Click" Tag="2"></Button>
+                    <Button IsTabStop="False" Grid.Column="4" Grid.Row="1" TabIndex="3" Style="{StaticResource stlBtn3}" Click="btnNumber_Click" Tag="3"></Button>
+                    <Button IsTabStop="False" Grid.Column="2" Grid.Row="2" TabIndex="4" Style="{StaticResource stlBtn4}" Click="btnNumber_Click" Tag="4"></Button>
+                    <Button IsTabStop="False" Grid.Column="3" Grid.Row="2" TabIndex="5" Style="{StaticResource stlBtn5}" Click="btnNumber_Click" Tag="5"></Button>
+                    <Button IsTabStop="False" Grid.Column="4" Grid.Row="2" TabIndex="6" Style="{StaticResource stlBtn6}" Click="btnNumber_Click" Tag="6"></Button>
 
-                    <TextBlock Grid.Row="0" HorizontalAlignment="Center" Grid.Column="1" Style="{StaticResource stlTbBlack}" Visibility="{Binding HideCardOnlyControls}"><Run Text="{Binding ChoiceDisplayText}"></Run></TextBlock>
-                    <TextBlock Text="Available" Grid.Row="1" Grid.Column="0" Style="{StaticResource stlTbBlack}" Visibility="{Binding HideCardOnlyControls}"></TextBlock>
-                    <local:InputOrange  Grid.Row="1" Grid.Column="1" Text="{Binding ChoiceCreditBalance}" Visibility="{Binding HideCardOnlyControls}"></local:InputOrange>
-                    <TextBlock Text="Total" Grid.Row="2" Grid.Column="0" Style="{StaticResource stlTbBlack}" Visibility="{Binding HideCardOnlyControls}"></TextBlock>
-                    <local:InputOrange Grid.Row="2" Grid.Column="1" Text="{Binding NeededCredit, Mode=OneWay}" Visibility="{Binding HideCardOnlyControls}"></local:InputOrange>
-                    <TextBlock Text="Balance" Grid.Row="3" Grid.Column="0" Style="{StaticResource stlTbBlack}" Visibility="{Binding HideCardOnlyControls}"></TextBlock>
-                    <local:InputOrange  Grid.Row="3" Grid.Column="1" Text="{Binding RemainingCredit, Mode=OneWay}" Visibility="{Binding HideCardOnlyControls}" TextForeGround="{Binding RemainingCreditForeGround}"></local:InputOrange>
+                    <Button IsTabStop="False" Grid.Column="2" Grid.Row="3" TabIndex="7" Style="{StaticResource stlBtn7}" Click="btnNumber_Click" Tag="7"></Button>
+                    <Button IsTabStop="False" Grid.Column="3" Grid.Row="3" TabIndex="8" Style="{StaticResource stlBtn8}" Click="btnNumber_Click" Tag="8"></Button>
+                    <Button IsTabStop="False" Grid.Column="4" Grid.Row="3" TabIndex="9" Style="{StaticResource stlBtn9}" Click="btnNumber_Click" Tag="9"></Button>
 
-                    <TextBlock Text="GUESTS" Grid.Row="0" HorizontalAlignment="Center" Grid.Column="4" Style="{StaticResource stlTbBlack}"></TextBlock>
+                    <Button IsTabStop="False" Grid.Column="2" Grid.Row="4" TabIndex="10" Style="{StaticResource stlBtn0}" Click="btnNumber_Click" Tag="0"></Button>
+                    <Button IsTabStop="False" Grid.Column="3" Grid.Row="4" TabIndex="11" Style="{StaticResource stlBtnEnter}"  Grid.ColumnSpan="2" Name="btnEnter" Click="btnEnter_Click" ></Button>
 
-                    <TextBlock Text="Admit" Grid.Row="1" Grid.Column="3" Style="{StaticResource stlTbBlack}" Visibility="{Binding HideCardOnlyControls}"></TextBlock>
-                    <local:InputOrange Grid.Row="1" Grid.Column="4" Visibility="{Binding HideCardOnlyControls}"></local:InputOrange>
-                    <TextBox Name="txtChargedGuest" Grid.Row="1" Grid.Column="4" Focusable="True" GotFocus="txtChargedGuest_GotFocus" PreviewTextInput="PreviewInputText" TextChanged="txtChargedGuest_TextChanged" Text="{Binding ChargedGuest}" Height="62" Width="152" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="Transparent" TextWrapping="Wrap" MaxLength="2" Foreground="Black" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="35" FontWeight="Bold" FontFamily="Arial" Visibility="{Binding HideCardOnlyControls}"></TextBox>
-
-                    <TextBlock Text="Override" Grid.Row="2" Grid.Column="3" Style="{StaticResource stlTbBlack}"></TextBlock>
-                    <local:InputOrange Grid.Row="2" Grid.Column="4" ></local:InputOrange>
-                    <TextBox Name="txtCompedGuest" Grid.Row="2" Grid.Column="4" Text="{Binding CompedGuest}" GotFocus="txtCompedGuest_GotFocus" PreviewTextInput="PreviewInputText" TextChanged="txtCompedGuest_TextChanged" Height="62" Width="152" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="Transparent" TextWrapping="Wrap" MaxLength="2" Foreground="Black" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="35" FontWeight="Bold" FontFamily="Arial" ></TextBox>
-                    <TextBlock Text="Total" Grid.Row="3" Grid.Column="3" Style="{StaticResource stlTbBlack}"></TextBlock>
-                    <local:InputOrange Grid.Row="3" Grid.Column="4" Text="{Binding TotalGuest, Mode=OneWay}"></local:InputOrange>
+                    <TextBox IsTabStop="False" Text="{Binding SelectedPropCode.PropCode}" BorderBrush="Black" Margin="3 2" Visibility="{Binding IsNineDigitOnVisibility}" IsReadOnly="True" Focusable="False" VerticalContentAlignment="Center" IsHitTestVisible="False" HorizontalContentAlignment="Center" MaxLength="9" FontSize="20" FontWeight="Bold" Grid.Column="1" Grid.Row="0" Tag="0"></TextBox>
+                    <TextBox IsTabStop="False" Text="{Binding KeyPlayerID, Mode=OneWay}" BorderBrush="Black" Margin="3 2" IsReadOnly="True" Focusable="False" VerticalContentAlignment="Center" IsHitTestVisible="False" HorizontalContentAlignment="Center" MaxLength="9" FontSize="20" FontWeight="Bold" Grid.Column="2" Grid.Row="0" Grid.ColumnSpan="2" Tag="0"></TextBox>
+                    <Button IsTabStop="False" Grid.Column="4" Grid.Row="0" TabIndex="12" Style="{StaticResource stlBtnClear}" Name="btnClear" Click="btnClear_Click" ></Button>
+                    <Button IsTabStop="False" Grid.Column="1" Grid.Row="1" TabIndex="13" Visibility="{Binding IsNineDigitOnVisibility}" Style="{StaticResource stlBtnUp}" Name="btnUp" Click="btnUp_Click" ></Button>
+                    <Button IsTabStop="False" Grid.Column="1" Grid.Row="2" TabIndex="14" Visibility="{Binding IsNineDigitOnVisibility}" Style="{StaticResource stlBtnDown}" Name="btnDown" Click="btnDown_Click"></Button>
                 </Grid>
-
+            </Border>
+            <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
+            <Grid Grid.ColumnSpan="2" Grid.Row="1" Grid.Column="1" Name="popCardedUser" Visibility="Collapsed" Background="LightGray">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="15"></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>                    
+                    <Grid Grid.Row="1" Name="grdPlayerDetails">                        
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="100" />
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="GUEST PLAYER ID" Style="{StaticResource stlTbBlack}" VerticalAlignment="Bottom" Margin="10 0"></TextBlock>
+                        <TextBox Name="txtGuestPlayerID"  Grid.Row="1" Grid.Column="1" Height="60" Background="White" FontSize="36" FontWeight="Bold" MaxLength="11" FontFamily="Arial" Style="{StaticResource stlTxtBox}" CharacterCasing="Upper" Width="260"></TextBox>
+                        <Button IsTabStop="False" Grid.Row="2" Style="{StaticResource stlBtnUncardedOk}" Grid.Column="1" Name="btnCardedPlayer" Click="btnCardedPlayer_Click"></Button>
+                    </Grid>
+                </Grid>
             </Grid>
-        </Border>
-        <Border Grid.Row="2" Background="Black" Visibility="{Binding ReasonCodeVisible}" Height="210">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition  Width="25"/>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="75"/>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="30" />
-                    <RowDefinition Height="25"/>
-                    <RowDefinition Height="45"/>
-                    <RowDefinition Height="10" />
-                    <RowDefinition Height="25"/>
-                    <RowDefinition Height="30"/>
-                    <RowDefinition Height="50"/>
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Column="1" Grid.Row="1" Text="Please select reason Code" Style="{StaticResource stlTbWhite}" />
-                <ComboBox Grid.Column="1" Grid.Row="2" Width="250" Name="cboReasonCode" DisplayMemberPath="Description" SelectedValuePath="Description" SelectedItem="{Binding SelectedReasonCode}"  Style="{StaticResource stlcbo}" ></ComboBox>
+            <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
+            <Button Grid.Column="1" Grid.Row="2" IsTabStop="False" Style="{StaticResource stlBtnAdmitGuests}"  IsEnabled="{Binding IsAdmitGuestEnable}" Grid.ColumnSpan="4" Name="btnAdmitGuests" Click="btnAdmitGuests_Click"></Button>
 
-                <TextBlock Grid.Column="3" Grid.Row="1" Text="Compor ID" Style="{StaticResource stlTbWhite}" />
+            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="1" Background="Black">
+                <Grid>
+                    <Grid Margin="30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition  Height="25" />
+                            <RowDefinition Height="68"/>
+                            <RowDefinition Height="68"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource stlTbWhite}" TextWrapping="Wrap" Width="155" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0 0 0 0">PLEASE SWIPE GUEST PLAYER CARDS</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource stlTbWhite}" TextWrapping="Wrap" Width="195" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0 0 0 0" >CLICK ADMIT GUESTS TO COMPLETE TRANSACTION</TextBlock>
+                        <StackPanel Grid.Row="3" Grid.Column="0" Margin="-5 0 0 0">
+                            <TextBlock  Style="{StaticResource stlTbWhite}" TextWrapping="Wrap" Width="195" HorizontalAlignment="Left" >ADMIT GUEST:</TextBlock>
+                            <TextBlock  Style="{StaticResource stlTbWhite}" TextWrapping="Wrap" Width="195" HorizontalAlignment="Left" Text="{Binding GuestName}"></TextBlock>
+                            <TextBlock  Style="{StaticResource stlTbWhite}" TextWrapping="Wrap" Width="195" HorizontalAlignment="Left" Text="{Binding GuestUniversalPlayerID}" ></TextBlock>
+                        </StackPanel>
+                        <TextBlock Text="GUESTS" Grid.Row="0" HorizontalAlignment="Center" Grid.Column="4" Style="{StaticResource stlTbWhite}"></TextBlock>
+                        <TextBlock Text="Admit" Grid.Row="1" Grid.Column="3" Style="{StaticResource stlTbWhite}"></TextBlock>
+                        <Grid Height="64" Width="156" Grid.Row="1" Grid.Column="4" Background="White" >
+                            <Viewbox >
+                                <TextBlock Name="txtValue" Text="{Binding ChargedGuest, Mode=OneWay}" Margin="10" TextWrapping="Wrap" LineHeight="35" Foreground="Black" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="35" FontWeight="Bold" FontFamily="Arial"></TextBlock>
+                            </Viewbox>
+                        </Grid>
+                        <TextBlock Text="Override" Grid.Row="2" Grid.Column="3" Style="{StaticResource stlTbWhite}"></TextBlock>
+                        <TextBlock  />
+                        <Grid Height="64" Width="156" Background="{Binding CompedGuestBackGroundColor, Mode=OneWay}" Grid.Row="2" Grid.Column="4" >
+                            <Viewbox>
+                                <TextBlock  Foreground="{Binding CompedGuestForeGroundColor, Mode=OneWay}"  Text="{Binding CompedGuest, Mode=OneWay}" Margin="10" TextWrapping="Wrap" LineHeight="35" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="35" FontWeight="Bold" FontFamily="Arial"></TextBlock>
+                            </Viewbox>
+                        </Grid>
+                        <TextBlock Text="Total" Grid.Row="3" Grid.Column="3" Style="{StaticResource stlTbWhite}"></TextBlock>
+                        <Grid Height="64" Width="156" Background="White" Grid.Row="3" Grid.Column="4"  >
+                            <Viewbox>
+                                <TextBlock  Text="{Binding TotalGuest, Mode=OneWay}" Margin="10" TextWrapping="Wrap" LineHeight="35" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="35" FontWeight="Bold" FontFamily="Arial"></TextBlock>
+                            </Viewbox>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
 
-                <TextBox Grid.Column="3" Grid.Row="2" Width="250" Height="25" MaxLength="50" Style="{StaticResource stlTxtBox}" Name="txtComporID" TextChanged="txtComporID_TextChanged" ></TextBox>
-
-                <TextBlock Grid.Column="1" Grid.Row="4" Text="Primary Guest Name" Style="{StaticResource stlTbWhite}" Visibility="{Binding ShowPrimaryGuestName}"/>
-                <TextBox Grid.Column="1" Grid.Row="5" Width="585" HorizontalAlignment="Left" MaxLength="100"  Grid.ColumnSpan="3" Visibility="{Binding ShowPrimaryGuestName}" Name="txtPrimaryGuestName" TextChanged="txtPrimaryGuestName_TextChanged" Style="{StaticResource stlTxtBox}" ></TextBox>
-            </Grid>
-        </Border>
-        <Border Grid.Row="1" Grid.Column="1" Grid.RowSpan="2" Background="Black">
-            <Grid Width="226" Height="470" Background="Black"  VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10 -5 10 0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="70" />
-                    <RowDefinition Height="70"/>
-                    <RowDefinition Height="70"/>
-                    <RowDefinition Height="70"/>
-                    <RowDefinition Height="10"/>
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                </Grid.ColumnDefinitions>
-                <!--<ToggleButton Grid.RowSpan="2" IsChecked="{Binding IsChargeActive}" Style="{StaticResource stlToggleCharge}" Visibility="{Binding HideCardOnlyControls}"></ToggleButton>-->
-                <!--<ToggleButton Grid.Column="0" IsChecked="{Binding IsCompActive}" Grid.Row="2" Style="{StaticResource stlToggleComp}" Grid.RowSpan="2" ></ToggleButton>-->
-                <Button Grid.Column="2" Grid.Row="0" TabIndex="1" Style="{StaticResource stlBtn1}" Click="btnNumber_Click" Tag="1" ></Button>
-                <Button Grid.Column="3" Grid.Row="0" TabIndex="2" Style="{StaticResource stlBtn2}" Click="btnNumber_Click" Tag="2"></Button>
-                <Button Grid.Column="4" Grid.Row="0" TabIndex="3" Style="{StaticResource stlBtn3}" Click="btnNumber_Click" Tag="3"></Button>
-                <Button Grid.Column="2" Grid.Row="1" TabIndex="4" Style="{StaticResource stlBtn4}" Click="btnNumber_Click" Tag="4"></Button>
-                <Button Grid.Column="3" Grid.Row="1" TabIndex="5" Style="{StaticResource stlBtn5}" Click="btnNumber_Click" Tag="5"></Button>
-                <Button Grid.Column="4" Grid.Row="1" TabIndex="6" Style="{StaticResource stlBtn6}" Click="btnNumber_Click" Tag="6"></Button>
-
-                <Button Grid.Column="2" Grid.Row="2" TabIndex="7" Style="{StaticResource stlBtn7}" Click="btnNumber_Click" Tag="7"></Button>
-                <Button Grid.Column="3" Grid.Row="2" TabIndex="8" Style="{StaticResource stlBtn8}" Click="btnNumber_Click" Tag="8"></Button>
-                <Button Grid.Column="4" Grid.Row="2" TabIndex="9" Style="{StaticResource stlBtn9}" Click="btnNumber_Click" Tag="9"></Button>
-                <Button Grid.Column="2" Grid.Row="3" TabIndex="10" Style="{StaticResource stlBtn0}" Click="btnNumber_Click" Tag="0"></Button>
-                <Button Grid.Column="3" Grid.Row="3" TabIndex="11" Style="{StaticResource stlBtnClear}"  Grid.ColumnSpan="2" Name="btnClear" Click="btnClear_Click" ></Button>
-                <Button Grid.Column="2" Grid.Row="5" TabIndex="0" Style="{StaticResource stlBtnAdmitGuests}" IsEnabled="{Binding IsAdmitGuestEnable}" Grid.ColumnSpan="3" Name="btnAdmitGuests" Click="btnAdmitGuests_Click"></Button>
-            </Grid>
-        </Border>
-
+            <Border Grid.Row="2" Grid.Column="0">
+                <local:ctrlTripInfo IsTabStop="False" x:Name="ctrlTripInfo"/>
+            </Border>
+            <TextBox IsTabStop="False" Name="txtCardSwipeInput" IsHitTestVisible="False" Focusable="True" BorderBrush="Transparent"  IsEnabled="False" Visibility="Collapsed" Height="40" Width="75" HorizontalAlignment="Left" Margin="20" Foreground="Transparent" Background="Transparent" CaretBrush="Transparent" BorderThickness="0"></TextBox>
+		</Grid>
+        <local:ctrlOverride IsTabStop="False"   x:Name="CtrlOverride" Visibility="Collapsed" OnClose="CtrlOverride_OnOnClose" OnOverride="CtrlOverride_OnOverride" ></local:ctrlOverride>
     </Grid>
 </UserControl>

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Globalization;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media.Imaging;
-using HA.HALo.Common.Business.System.Configuration;
-using HA.HALo.Common.Shared;
+using ATI.Loyalty.Common.Business.System.Configuration;
+using ATI.Loyalty.Common.Shared;
 
 namespace HALo.BulkUpdateUtility
 {

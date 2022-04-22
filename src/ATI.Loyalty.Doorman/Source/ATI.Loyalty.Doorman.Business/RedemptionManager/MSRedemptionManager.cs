@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +7,7 @@ using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common;
 using HA.HALo.Lounge.Data;
 using HA.HALo.Lounge.Business.PlayerCompService;
-using HA.Common.Serializer;
+using ATI.Loyalty.Common.Serializer;
 using HA.HALo.Lounge.Common.Constants;
 
 namespace HA.HALo.Lounge.Business.RedemptionManager
@@ -78,7 +78,7 @@ namespace HA.HALo.Lounge.Business.RedemptionManager
                                     req.playerCompDetail.employeeId, req.playerCompDetail.compPurposeId);
                         _logger.LogMessage(LogLevel.Info, logmsg, redeemRequest.PlayerId, redeemRequest.LoungeId);
 
-                        HASerializer<issuePlayerCompReqest> serializer = new HASerializer<issuePlayerCompReqest>();
+                        ATISerializer<issuePlayerCompReqest> serializer = new ATISerializer<issuePlayerCompReqest>();
                         string reqString = serializer.Serialize(req);
                         _logger.LogMessage(LogLevel.Info, "Request XML: " + reqString, redeemRequest.PlayerId, redeemRequest.LoungeId);
 
@@ -91,7 +91,7 @@ namespace HA.HALo.Lounge.Business.RedemptionManager
                             _logger.LogMessage(LogLevel.Info, "CompAction response Success", redeemRequest.PlayerId, redeemRequest.LoungeId);
                             response.Success = Redeem(redeemRequest, adjustmentRequest) > 0;
 
-                            HASerializer<c_playerCompAction> responseSerializer = new HASerializer<c_playerCompAction>();
+                            ATISerializer<c_playerCompAction> responseSerializer = new ATISerializer<c_playerCompAction>();
                             string resString = responseSerializer.Serialize(compActionResponse);
                             _logger.LogMessage(LogLevel.Info, "Response XML: " + resString, redeemRequest.PlayerId, redeemRequest.LoungeId);
                         }

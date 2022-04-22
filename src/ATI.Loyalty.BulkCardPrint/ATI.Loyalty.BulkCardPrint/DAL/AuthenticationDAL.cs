@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Collections.Generic;
-using HA.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
 using BatchEnrollCardPrint.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;

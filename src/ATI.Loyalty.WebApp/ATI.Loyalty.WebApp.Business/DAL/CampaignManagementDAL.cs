@@ -1090,7 +1090,7 @@ namespace BUSINESS.DAL
                 db.AddInParameter(dbCommand, DEFAULT_PROPERTY_ID, DbType.Int64, string.IsNullOrEmpty(objOfferDetails.Property) ? 0 : Convert.ToInt64(objOfferDetails.Property));
                 db.AddInParameter(dbCommand, OFFER_DESC, DbType.String, objOfferDetails.OfferDescription == string.Empty ? null : objOfferDetails.OfferDescription);
                 db.AddInParameter(dbCommand, ALTER_DESC, DbType.String, objOfferDetails.AlternateDescription == string.Empty ? null : objOfferDetails.AlternateDescription);
-                db.AddInParameter(dbCommand, STATUS, DbType.String, objOfferDetails.Status == string.Empty ? null : objOfferDetails.Status);                
+                db.AddInParameter(dbCommand, STATUS, DbType.String, objOfferDetails.Status == string.Empty ? null : objOfferDetails.Status);
                 using (var reader = db.ExecuteReader(dbCommand))
                 {
                     while (reader.Read())
@@ -1106,7 +1106,7 @@ namespace BUSINESS.DAL
                             Property = DataParser.GetSafeString(reader, "Property", string.Empty),
                             StartDate = DataParser.GetSafeDateTime(reader, "ValidFrom", DateTime.MinValue),
                             EndDate = DataParser.GetSafeDateTime(reader, "ValidTo", DateTime.MinValue),
-                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate",false)
+                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false)
                         };
                         result.Add(data);
                     }
@@ -1151,7 +1151,9 @@ namespace BUSINESS.DAL
                             Property = DataParser.GetSafeString(reader, "Property", string.Empty),
                             StartDate = DataParser.GetSafeDateTime(reader, "ValidFrom", DateTime.MinValue),
                             SegmentName = DataParser.GetSafeString(reader, "SegmentName", string.Empty),
-                            EndDate = DataParser.GetSafeDateTime(reader, "ValidTo", DateTime.MinValue)
+                            EndDate = DataParser.GetSafeDateTime(reader, "ValidTo", DateTime.MinValue),
+                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false),
+                            SegmentID = DataParser.GetSafeLong(reader, "SegmentID", 0)
                         };
                         result.Add(data);
                     }
@@ -1557,6 +1559,8 @@ namespace BUSINESS.DAL
                 {
                     db.AddInParameter(dbCommand, PROPERTYGROUPIDS, DbType.String, objOfferDetails.PropertyGroupIDs);
                 }
+                if (objOfferDetails.IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, ISPRIVATE, DbType.Boolean, objOfferDetails.IsPrivate);
                 int iret = 0;
                 iret = db.ExecuteNonQuery(dbCommand);
                 return iret;

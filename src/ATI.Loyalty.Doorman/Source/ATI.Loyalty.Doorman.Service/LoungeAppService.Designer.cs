@@ -1,4 +1,4 @@
-﻿namespace HA.HALo.Lounge.Service
+namespace HA.HALo.Lounge.Service
 {
     public partial class LoungeAppService
     {

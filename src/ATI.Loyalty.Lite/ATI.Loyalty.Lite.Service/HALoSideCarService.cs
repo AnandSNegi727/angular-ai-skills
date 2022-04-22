@@ -2721,12 +2721,12 @@ namespace HALo.SideCar.Service
         /// <param name="statusList">The status list.</param>
         /// <param name="DapOverride">if set to <c>true</c> [dap override].</param>
         /// <returns>List&lt;Offer&gt;.</returns>
-        public List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", bool? DapOverride = false, string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
+        public List<Offer> GetPlayerOffers(long playerId, string propertyIds, long defaultPropertyID, string statusList = "1", string offerName = "", DateTime? validFromDate = null, DateTime? validToDate = null)
         {
             List<Offer> playerOffersList = new List<Offer>();
             try
             {
-                playerOffersList = HALoSideCarDataAccess.GetPlayerOffers(playerId, propertyIds, defaultPropertyID, statusList, DapOverride, offerName, validFromDate,validToDate);
+                playerOffersList = HALoSideCarDataAccess.GetPlayerOffers(playerId, propertyIds, defaultPropertyID, statusList, offerName, validFromDate, validToDate);
             }
             catch (Exception ex)
             {
@@ -2749,13 +2749,13 @@ namespace HALo.SideCar.Service
         /// <param name="propertyIDs">The property i ds.</param>
         /// <param name="defaultPropertyID">The default property identifier.</param>
         /// <returns>List&lt;Offer&gt;.</returns>
-        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null,DateTime? fromDate = null, DateTime? toDate = null)
+        public List<Offer> GetAllActiveOffersNotAssociatedToPlayer(long playerId, string propertyIDs, long defaultPropertyID, string offerName = null, DateTime? fromDate = null, DateTime? toDate = null, bool? isPrivate = false)
         {
             List<Offer> allActiveOffers = new List<Offer>();
 
             try
             {
-                allActiveOffers = HALoSideCarDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate);
+                allActiveOffers = HALoSideCarDataAccess.GetAllActiveOffersNotAssociatedToPlayer(playerId, propertyIDs, defaultPropertyID, offerName, fromDate, toDate, isPrivate);
                 if (allActiveOffers != null && allActiveOffers.Count > 0)
                 {
                     allActiveOffers = allActiveOffers.Where(x => x.OfferType != OfferTypes.Bonusing.ToString() && !x.IsKiosk).ToList();
@@ -3208,12 +3208,12 @@ namespace HALo.SideCar.Service
         /// <param name="playerId">The player identifier.</param>
         /// <param name="statusList">The status list.</param>
         /// <returns>List&lt;BucketAward&gt;.</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
             {
-                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -4340,6 +4340,48 @@ namespace HALo.SideCar.Service
             return false;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return _dataAccessLayer.RecoverIdVerified(playerId);
+            }
+            catch(Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
+        {
+            try
+            {
+                return _dataAccessLayer.UpdateIdVerificationStatus(idVerified, playerId, loggedInUser);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return false;
+            }
+        }
+
         public bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID)
         {
             try
@@ -5176,12 +5218,12 @@ namespace HALo.SideCar.Service
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns>List&lt;CountryCode&gt;.</returns>
         [OperationBehavior]
-        public List<CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId)
+        public List<CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "")
         {
             List<CountryCode> dsCountryCode = new List<CountryCode>();
             try
             {
-                dsCountryCode = HALoSideCarDataAccess.GetCountryCodeList(propertyId, CountryCodeId);
+                dsCountryCode = HALoSideCarDataAccess.GetCountryCodeList(propertyId, CountryCodeId, countryCode);
             }
             catch (Exception ex)
             {
@@ -6162,12 +6204,12 @@ namespace HALo.SideCar.Service
         /// <param name="countryCodeId">The country code identifier.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetStateCodeList(long? countryCodeId = null)
+        public DataSet GetStateCodeList(long? countryCodeId = null, string stateCode = "")
         {
             DataSet ds = new DataSet();
             try
             {
-                ds = HALoSideCarDataAccess.GetStateCodeList(countryCodeId);
+                ds = HALoSideCarDataAccess.GetStateCodeList(countryCodeId, stateCode);
             }
             catch (Exception ex)
             {
@@ -9786,15 +9828,17 @@ namespace HALo.SideCar.Service
         }
 
         /// <summary>
-        /// Gets the exclusion plan names.
+        /// Gets the exclusion plan names
         /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="statusCodeId"></param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames();
+                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);

@@ -100,15 +100,15 @@ namespace HALo.SideCar.Client.ViewModel
             try
             {
                 Task.Factory.StartNew(() => StartReadingFromCardService());
-                if(App.CardSwipeMode == Resources.Resource.EVENT_MANAGEMENT)
+                if(App.CardSwipeMode == ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT)
                 {
-                    CardSwipeMessage = Resources.Resource.TICKET_PICKUP_MESSAGE;
-                    CardSwipeHeader = Resources.Resource.EVENT_MANAGEMENT;
+                    CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.TICKET_PICKUP_MESSAGE;
+                    CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT;
                 }
                 else
                 {
-                    CardSwipeMessage = Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
-                    CardSwipeHeader = Resources.Resource.PLAYER_ACCOUNT_HEADER;
+                    CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
+                    CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_HEADER;
                 }
             }
             catch (Exception ex)

@@ -1,14 +1,14 @@
-﻿using HA.Common.Container;
-using HA.Common.Shared.Entities;
-using HA.Common.Shared.Interfaces;
+﻿using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Shared.Entities;
+using ATI.Loyalty.Shared.Interfaces;
 using Microsoft.Practices.EnterpriseLibrary.Logging;
 using Microsoft.Practices.Unity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using OasisLoyalty.UniMergeService.Business.Logger;
-using OasisLoyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using System;
-using static OasisLoyalty.UniMergeService.Shared.Enums.Enums;
+using static ATI.Loyalty.UniMergeService.Shared.Enums.Enums;
+using OasisLoyalty.UniMergeService.Business.Logger;
 
 namespace OasisLoyalty.UniMergeService.UnitTest.LoggerTest
 {

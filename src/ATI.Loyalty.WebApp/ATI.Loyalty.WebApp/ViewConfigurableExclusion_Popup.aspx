@@ -62,6 +62,16 @@
         .icon-padding{
             padding: 0 .25rem .75rem 0 !important
         }
+        .dialog-width{
+            max-width:700px !important; 
+            margin: 1.25rem auto !important;
+        }
+        .fa-2x {
+            font-size: 1.5em !important;
+        }
+        .padding-top-2 {
+            padding-top: 2px !important;
+        }
 
     </style>
 
@@ -73,6 +83,7 @@
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
 
     <script type="text/javascript" src="JS/jquery.min.js"></script>
+    <script src="JS/Bootstrap/bootstrap.bundle.min.js"></script>
     <script src="JS/Bootstrap/Popper.js" type="text/javascript"></script>
     <script type="text/javascript" src="JS/Bootstrap/bootstrap.js"></script>
 
@@ -102,6 +113,20 @@
                                             </div>
                                         </EmptyDataTemplate>
                                         <Columns>
+                                            <asp:TemplateField HeaderStyle-Width="19.6%">
+                                                <HeaderTemplate>
+                                                    <div class="row">
+                                                        <div class="col text-center">
+                                                            <%= Localize("ExclusionTransactionDateHeader") %>
+                                                        </div>
+                                                    </div>
+                                                </HeaderTemplate>
+                                                <ItemTemplate>
+                                                    <asp:Label ToolTip='<%# DataBinder.Eval(Container.DataItem, "TransactionDateTime") %>' runat="server">
+                                                <%# DataBinder.Eval(Container.DataItem, "TransactionDateTime") %>
+                                                    </asp:Label>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
                                             <asp:TemplateField HeaderStyle-Width="19.6%">
                                                 <HeaderTemplate>
                                                     <div class="row">
@@ -155,7 +180,7 @@
                                                 </HeaderTemplate>
                                                 <ItemTemplate>
                                                     <asp:Label ToolTip='<%# DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames") %>' runat="server">
-                                                    <%# DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames").ToString().Length > 10 ? DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames").ToString().Substring(0,10) + "..." : DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames") %>
+                                                    <%# DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames").ToString().Length > 23 ? DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames").ToString().Substring(0,20) + "..." : DataBinder.Eval(Container.DataItem, "ExcludedPropertyNames") %>
                                                     </asp:Label>
                                                 </ItemTemplate>
                                             </asp:TemplateField>
@@ -187,7 +212,7 @@
                                                     </asp:Label>
 
                                                     <div runat="server" visible='<%# DataBinder.Eval(Container.DataItem, "EndDate").ToString()== string.Empty ? true : false %>'>
-                                                        <div class="col-5 align-items-center">
+                                                        <div class="col-5 align-items-center padding-top-2">
                                                             <i class="fa fa-2x fa-times text-danger"></i>
                                                         </div>
                                                     </div>
@@ -251,7 +276,7 @@
 
                 <div class="bootstrap-iso">
                     <div id="ExclusionModal" class="modal border-success" role="dialog">
-                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-dialog modal-dialog-centered modal-lg dialog-width">
 
                             <!-- Modal content-->
                             <div class="modal-content">
@@ -263,58 +288,65 @@
                                     <ContentTemplate>
                                         <div class="modal-body">
                                             <div class="row align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblExclusionPlanName" runat="server" Text="<%$Resources:ExclusionPlanType %>"></asp:Label>
                                                     <asp:HiddenField ID="hdnTimePeriod" runat="server" />
                                                     <asp:HiddenField ID="hdnTimeValue" runat="server" />
                                                     <asp:HiddenField ID="hdnDateEditPermission" runat="server" Value="1" />
                                                 </div>
-                                                <div class="col">
+                                                <div class="col-8">
                                                     <asp:DropDownList runat="server" ID="ddlExclusionPlans" OnSelectedIndexChanged="ddlExclusionPlans_SelectedIndexChanged" CssClass="form-control  form-control-sm" Width="100%" AutoPostBack="true"></asp:DropDownList>
                                                 </div>
                                             </div>
 
                                             <div class="row pt-3 align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblExclusionPlanNames" runat="server" Text="<%$Resources:ExclusionPlanName %>"></asp:Label>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-8">
                                                     <asp:ListBox runat="server" ID="lstExclusionPlanNames" SelectionMode="Multiple" Height="100%" CssClass="border-0" Width="100%" Visible="false"></asp:ListBox>
                                                     <asp:TextBox class="form-control form-control-sm" ID="txtExclusionPlanNameValue" ReadOnly="true" TextMode="MultiLine" Width="100%" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
 
                                             <div class="row pt-3 align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:ExcludeProperty %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
+                                                <div class="col-8">
                                                     <asp:TextBox class="form-control form-control-sm" ID="txtProperties" ReadOnly="true" TextMode="MultiLine" Width="100%" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
                                             <div class="row pt-3 align-items-center" id="dvDescription" runat="server" visible="false">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblDescription" runat="server" Text="<%$Resources:ExclusionDescriptionHeader %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
+                                                <div class="col-8">
                                                     <asp:TextBox class="form-control  form-control-sm" ID="txtDescription" ReadOnly="true" TextMode="MultiLine" Width="100%" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
-                                            <div class="row pt-3 align-items-center" id="dvComment" runat="server" visible="false">
-                                                <div class="col">
-                                                    <asp:Label ID="lblComment" runat="server" Text="<%$Resources:ExclusionCommentHeader %>"></asp:Label>
+                                            <div class="row pt-3 align-items-center" id="dvComment" runat="server">
+                                                <div class="col-4">
+                                                    <asp:Label ID="lblComment" runat="server" Text="<%$Resources:ExclusionReasonHeader %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
-                                                    <asp:TextBox class="form-control form-control-sm" ID="txtComment" ReadOnly="true" TextMode="MultiLine" Width="100%" runat="server"></asp:TextBox>
+                                                <div class="col-8">
+                                                    <asp:TextBox class="form-control form-control-sm" ID="txtComment" TextMode="MultiLine" Width="100%" runat="server"></asp:TextBox>
+                                                </div>
+                                            </div>                                            
+                                            <div class="row pt-3 align-items-center" id="divTransactionDate" runat="server">
+                                                <div class="col-4">
+                                                    <asp:Label ID="lblTransactionDate" runat="server" Text="<%$Resources:ExclusionTransactionDateHeader %>"></asp:Label>
+                                                </div>
+                                                <div class="col-8">
+                                                    <asp:TextBox class="form-control form-control-sm" ID="txtTransactionDate" ReadOnly="true" Width="100%" runat="server"></asp:TextBox>
                                                 </div>
                                             </div>
-
                                             <div class="row pt-3 align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblStartDate" runat="server" Text="<%$Resources:StartDate %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
-                                                    <div class="input-group date datepicker" id="startDate">
+                                                <div class="col-8">
+                                                    <div class="input-group date datepicker ml-1" id="startDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtStartDate" AutoPostBack="true" placeholder="<%$Resources:ExclusionStartDateHeader %>" OnTextChanged="txtStartDate_OnTextChanged"></asp:TextBox>
                                                         <span class="input-group-addon cal" id="spanStartDate" runat="server">
                                                             <i class="fa fa-calendar p-2"></i>
@@ -324,11 +356,11 @@
                                             </div>
 
                                             <div class="row pt-3 align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblEndDate" runat="server" Text="<%$Resources:EndDate %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
-                                                    <div class="input-group date datepicker" id="endDate">
+                                                <div class="col-8">
+                                                    <div class="input-group date datepicker ml-1" id="endDate">
                                                         <asp:TextBox CssClass="form-control form-control-sm dateStyle" runat="server" ID="txtEndDate" AutoPostBack="false" placeholder="<%$Resources:ExclusionEndDateHeader %>"></asp:TextBox>
                                                         <span class="input-group-addon cal" id="spanEndDate" runat="server">
                                                             <i class="fa fa-calendar p-2"></i>
@@ -338,10 +370,10 @@
                                             </div>
 
                                             <div class="row pt-3 align-items-center">
-                                                <div class="col">
+                                                <div class="col-4">
                                                     <asp:Label ID="lblNoEndDate" runat="server" Text="<%$Resources:NoEndDate %>"></asp:Label>
                                                 </div>
-                                                <div class="col">
+                                                <div class="col-8">
                                                     <asp:CheckBox CssClass="checkbox" ID="chkNoEndDate" runat="server"></asp:CheckBox>
                                                 </div>
                                             </div>
@@ -386,13 +418,13 @@
             $("#ExclusionModal").modal({ backdrop: 'static', keyboard: false });
             $('#endDate').datepicker({
                 startDate: new Date(Date.now()),
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 todayHighlight: false,
                 autoclose: true
             });
             $('#startDate').datepicker({
                 endDate: "dateToday",
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 todayHighlight: false,
                 autoclose: true
             });
@@ -423,7 +455,7 @@
 
         function RenderDatePicker() {
             $("#startDate").datepicker({
-                format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                 endDate: "dateToday",
                 todayHighlight: false,
                 autoclose: true
@@ -448,7 +480,7 @@
             var IsDateEditPermission = $('#hdnDateEditPermission').val();
             if (IsDateEditPermission == 1) {
                 $("#endDate").datepicker({
-                    format: '<%= HA.HALo.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
+                    format: '<%= ATI.Loyalty.Common.Shared.GlobalConstants.MM_DD_YYYY_DateFormat.ToLower() %>',
                     startDate: new Date(Date.now()),
                     todayHighlight: false,
                     autoclose: true

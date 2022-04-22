@@ -1,7 +1,11 @@
 ﻿<Window x:Class="HA.HALo.Lounge.Client.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MainWindow" WindowStyle="None" SnapsToDevicePixels="True"   
-        WindowStartupLocation="CenterScreen" WindowState="Maximized">
+        Title="Oasis Loyalty Doorman" WindowStyle="None" Background="LightGray"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Width="1024" Height="768" Icon="logo.ico">
+    <Viewbox Name="vbContent">
+
+    </Viewbox>
 
 </Window>

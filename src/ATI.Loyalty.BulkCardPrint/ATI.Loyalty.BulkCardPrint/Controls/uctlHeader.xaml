@@ -16,12 +16,12 @@
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Bulk Card Print" Style="{StaticResource FormTitle}"></TextBlock>
                 <Button Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Width="25" Height="25" Margin="0" BorderBrush="Transparent" BorderThickness="0" Name="MinimizeButton" Click="MinimizeButton_Click" Style="{StaticResource FlatButton}" Grid.ColumnSpan="3">
                     <Button.Background>
-                        <ImageBrush ImageSource="/BulkEnrollCardPrint;component/Images/minimize.PNG"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.BulkCardPrint;component/Images/minimize.PNG"></ImageBrush>
                     </Button.Background>
                 </Button>             
                 <Button Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center"  Width="25" Height="25" Margin="0" BorderBrush="Transparent" BorderThickness="0" Name="CloseButton" Click="CloseButton_Click" Style="{StaticResource FlatButton}">
                     <Button.Background>
-                        <ImageBrush ImageSource="/BulkEnrollCardPrint;component/Images/imgRedX.PNG"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.BulkCardPrint;component/Images/imgRedX.PNG"></ImageBrush>
                     </Button.Background>
                 </Button>
             </Grid>

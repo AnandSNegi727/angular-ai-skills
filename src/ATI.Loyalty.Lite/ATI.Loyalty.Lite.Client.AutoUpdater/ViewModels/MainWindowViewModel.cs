@@ -18,7 +18,7 @@ namespace HALo.SideCar.Client.AutoUpdater.ViewModels
     public class MainWindowViewModel : ViewModelBase
     {
         #region Private Constants
-        private const string SideCar_Exe_Path = @"..\..\Client\HALo.SideCar.Client.exe";
+        private const string SideCar_Exe_Path = @"..\..\Client\ATI.Loyalty.Lite.Client.exe";
         private const string Workstation_Id = "WorkStationId";
         private const string Current_Version = "CurrentVersion";
         private const string Product_Version = "ProductVersion";

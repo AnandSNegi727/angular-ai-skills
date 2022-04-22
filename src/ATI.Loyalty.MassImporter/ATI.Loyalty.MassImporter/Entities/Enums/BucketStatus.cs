@@ -1,4 +1,4 @@
-﻿namespace Ati.BulkUpdateUtility.Entities.Enums
+namespace Ati.BulkUpdateUtility.Entities.Enums
 {
 	public enum BucketStatus
 	{

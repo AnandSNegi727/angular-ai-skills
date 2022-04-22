@@ -9,7 +9,7 @@
     TagPrefix="ig" %>
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
-
+    <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -32,6 +32,15 @@
 
         function reloadConfigOffer() {
             window.location.reload();
+        }
+
+        function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {           
+            var column = evntArgs.getSelectedRows().getItem(0).get_cell(5).get_element().innerText;
+            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val();
+            if (column.toUpperCase() == "Y" && objPermission.toUpperCase() == "N") {
+                $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
+            }
+            else { $('#<%=btnVoidOffer.ClientID%>').prop('disabled', false); }
         }
 
 
@@ -103,7 +112,7 @@
         <div class="col-12 col-md-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Offers - View Active Offers</h3>
+                    <h3 class="card-title"><%= Localize("MANAGE_OFFERS") %> </h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -132,21 +141,27 @@
                                     key="offerid" AutoGenerateBands="False" AutoGenerateColumns="False" EnableDataViewState="True" EnableAjax="false">
                                     <Columns>
                                         <ig:BoundDataField DataFieldName="OfferName" Key="OfferName" Width="26%">
-                                            <Header Text="Offer"></Header>
+                                            <Header Text="<%$Resources:OFFER_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferCode" Key="OfferCode" Width="14%">
-                                            <Header Text="OfferCode"></Header>
+                                            <Header Text="<%$Resources:OFFERCODE_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferTypeName" Key="OfferTypeName" Width="20%">
-                                            <Header Text="OfferType"></Header>
+                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" Width="20%">
-                                            <Header Text="From"></Header>
+                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableEndDate" Key="AvailableEndDate" DataFormatString="{0:MM/dd/yyyy}"
                                             Width="20%">
-                                            <Header Text="To"></Header>
+                                            <Header Text="<%$Resources:TO_HEADER %>"></Header>
                                         </ig:BoundDataField>
+                                         <ig:TemplateDataField Key="IsPrivate" Width="10%">
+                                            <Header Text="<%$Resources:PRIVATE_COLUMN_HEADER %>"></Header>
+                                            <ItemTemplate>   
+                                                <asp:Label runat="server" ID="lblPrivate" Text='<%#Eval("IsPrivate").ToString()=="True" ? "Y" : "N"%>'></asp:Label>                                                                                        
+                                            </ItemTemplate>
+                                        </ig:TemplateDataField>
                                     </Columns>
                                     <Behaviors>
                                         <ig:Activation Enabled="true" />
@@ -155,6 +170,7 @@
                                         <ig:Filtering EnableInheritance="True">
                                         </ig:Filtering>
                                         <ig:Selection CellClickAction="Row" RowSelectType="Single" Enabled="True">
+                                            <SelectionClientEvents RowSelectionChanged="wdgOffer_RowSelectionChanged" />
                                         </ig:Selection>
                                     </Behaviors>
                                 </ig:WebDataGrid>
@@ -168,7 +184,7 @@
                                             <div style="width: 380px">
                                                 <div id="leftColumn" style="float: left; width: 175px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Restrictions
+                                                        <%= Localize("RESTRICTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -178,7 +194,7 @@
                                                 </div>
                                                 <div id="rightColumn" style="float: right; width: 150px;">
                                                     <div style="clear: both; width: 100%; text-align: center; font-weight: bold">
-                                                        Description
+                                                        <%= Localize("DESCRIPTIONS") %>
                                                     </div>
                                                     <div style="clear: both; height: 20px">
                                                     </div>
@@ -326,7 +342,7 @@
                                     <div class="modal-dialog">
                                         <div class="modal-content">
                                             <div class="modal-header bg-info">
-                                                <h4 class="modal-title">AUTHORIZATION</h4>
+                                                <h4 class="modal-title"><%= Localize("AUTHORIZATION") %></h4>
                                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                     <span aria-hidden="true">&times;</span>
                                                 </button>

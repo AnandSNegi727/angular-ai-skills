@@ -12,10 +12,11 @@ using HA.HALo.WebApp.BUSINESS;
 using HA.Flex.DAL;
 using HA.Flex.Data;
 using ATI.Loyalty.Common.Shared;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class ConfigurationOffers : System.Web.UI.Page
+    public partial class ConfigurationOffers : BasePage
     {
         DashBoardOfferManager objOffer = new DashBoardOfferManager();
         long SessionId = 0;
@@ -40,6 +41,9 @@ namespace HA.HALo.WebApp
                 pnlOffer.Visible = false;
                 Response.Redirect("~/OfferTerminalGroupMapping.aspx", true);
             }
+            hdnPrivateDelete.Value = null;
+            if (_objGroupPermission != null && !_objGroupPermission.DELETEPRIVATEOFFER)
+                hdnPrivateDelete.Value = "N";
             if (!Page.IsPostBack)
             {
                 if (Session["PlayerId"] != null)
@@ -65,13 +69,17 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                DataSet dsOffer = objOffer.GetActiveOfferMaster();
+                DataSet dsOffer = objOffer.GetActiveOfferMaster(!_objGroupPermission.MANAGEPRIVATEOFFER ? false : new Nullable<bool>());
 
                 if (dsOffer != null && dsOffer.Tables[0].Rows.Count > 0)
                 {
                     //wdgOffer.ClearDataSource();
                     wdgOffer.DataSource = dsOffer;
                     wdgOffer.DataBind();
+
+                    this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = false;
+                    if (_objGroupPermission != null && !_objGroupPermission.MANAGEPRIVATEOFFER)
+                        this.wdgOffer.Columns[Localize("ISPRIVATE_COLUMN")].Hidden = true;
                 }
                 else
                 {
