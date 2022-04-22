@@ -13,7 +13,7 @@ using HA.HALo.WebApp.BUSINESS;
 using System.Threading;
 using BUSINESS.SyncPlayer;
 using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
 using System.Drawing;

@@ -10,7 +10,7 @@ using BUSINESS;
 using BUSINESS.DAL;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 using HA.HALo.WebApp.Utitlity;
 
 namespace HA.HALo.WebApp

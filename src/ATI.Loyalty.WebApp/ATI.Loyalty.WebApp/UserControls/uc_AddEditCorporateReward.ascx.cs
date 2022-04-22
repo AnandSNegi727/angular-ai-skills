@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp.UserControls
 {
@@ -209,33 +210,33 @@ namespace HA.HALo.WebApp.UserControls
                     }
                     if (corporateRewardID != 0 && corporateRewardID != -1 && corporateRewardID != -2)
                     {
-                        lblError.Text = Resources.Resource.CorporateReward_Success;
+                        lblError.Text = Resource.CorporateReward_Success;
                         RefreshGridView();
                     }
                     else
                     {
                         if (corporateRewardID == -1)
                         {
-                            lblError.Text = Resources.Resource.CorporateRewardExist;
+                            lblError.Text = Resource.CorporateRewardExist;
                         }
                         else if (corporateRewardID == -2)
                         {
-                            lblError.Text = Resources.Resource.CompanyCodeExist;
+                            lblError.Text = Resource.CompanyCodeExist;
                         }
                         else
                         {
-                            lblError.Text = Resources.Resource.CorporateReward_Error;
+                            lblError.Text = Resource.CorporateReward_Error;
                         }
                     }
 
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Resources.Resource.HIDE_PROGRESS_BAR, "HideProgressBar();", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Resource.HIDE_PROGRESS_BAR, "HideProgressBar();", true);
                 }
 
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(Resources.Resource.SAVE_CLICK, Resources.Resource.ADD_EDIT_CORPORATE_REWARD, ex.Message);
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), Resources.Resource.HIDE_PROGRESS_BAR, "HideProgressBar();", true);
+                ErrorLoggerDAL.ErrorLog(Resource.SAVE_CLICK, Resource.ADD_EDIT_CORPORATE_REWARD, ex.Message);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), Resource.HIDE_PROGRESS_BAR, "HideProgressBar();", true);
             }
         }
         private bool ValidateInputs()

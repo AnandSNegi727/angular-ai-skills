@@ -16,5 +16,6 @@ namespace HALo.SideCar.Entity
         public bool IsStateRequired { get; set; }
         public bool IsAddreddRequired { get; set; }
         public bool IsDupeCheckDone { get; set; }
+        public bool IsIdentificationRequired { get; set; }
     }
 }
