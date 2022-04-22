@@ -28,7 +28,7 @@ namespace HALo.SideCar.Client.ViewModel
         private bool _isChecked;
         private Visibility _isAuthorisationBoxVisible;
         private string _errorText;
-        private bool _isCommentEnabled;
+        private bool _isCommentReadOnly;
         private Visibility _isDescriptionVisible;
         private Visibility _isSubmitButtonVisible;
         private Visibility _isTransactionDateVisible;
@@ -146,7 +146,8 @@ namespace HALo.SideCar.Client.ViewModel
 
         private void EnableControl(bool isEnable, bool isEdit)
         {
-            IsStartDateEnable = IsEndDateEnable = IsCheckedEnable = IsCommentEnabled = isEnable || isEdit;
+            IsStartDateEnable = IsEndDateEnable = IsCheckedEnable = isEnable || isEdit;
+            IsCommentReadOnly = !(isEnable || isEdit);
             IsExclusionPlanEnabled = isEnable;
             this.ExclusionPlanNameViewModel.IsDropDownEnable = false;
             if (isEnable || isEdit)
@@ -391,16 +392,16 @@ namespace HALo.SideCar.Client.ViewModel
                 NotifyPropertyChanged("IsTransactionDateVisible");
             }
         }
-        public bool IsCommentEnabled
+        public bool IsCommentReadOnly
         {
             get
             {
-                return _isCommentEnabled;
+                return _isCommentReadOnly;
             }
             set
             {
-                _isCommentEnabled = value;
-                NotifyPropertyChanged("IsCommentEnabled");
+                _isCommentReadOnly = value;
+                NotifyPropertyChanged("IsCommentReadOnly");
             }
         }
         public bool IsChecked
