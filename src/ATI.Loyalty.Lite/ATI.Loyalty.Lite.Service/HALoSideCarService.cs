@@ -7073,12 +7073,12 @@ namespace HALo.SideCar.Service
         /// <param name="address">The address.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
             var ds = new DataSet();
             try
             {
-                ds = HALoSideCarDataAccess.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
+                ds = HALoSideCarDataAccess.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, identificationType, identificationId);
             }
             catch (Exception ex)
             {

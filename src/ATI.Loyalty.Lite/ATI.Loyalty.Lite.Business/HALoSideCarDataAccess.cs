@@ -3268,6 +3268,7 @@ namespace HALo.SideCar.Business
                         duplicateEnrollmentCriteria.IsCityRequired = DataParser.GetSafeBool(reader, "City", false);
                         duplicateEnrollmentCriteria.IsStateRequired = DataParser.GetSafeBool(reader, "State", false);
                         duplicateEnrollmentCriteria.IsAddreddRequired = DataParser.GetSafeBool(reader, "Address", false);
+                        duplicateEnrollmentCriteria.IsIdentificationRequired = DataParser.GetSafeBool(reader, "Identification", false);
                     }
                     reader.Close();
                 }
@@ -14550,7 +14551,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
             var ds = new DataSet();
             Database db = DatabaseFactory.CreateDatabase();
@@ -14570,6 +14571,10 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, "@State", DbType.String, state);
             if (!string.IsNullOrEmpty(address) && address.Trim() != "")
                 db.AddInParameter(dbCommand, "@Address", DbType.String, address);
+            if (!string.IsNullOrEmpty(identificationType) && identificationType.Trim() != "")
+                db.AddInParameter(dbCommand, "@TypeID", DbType.String, identificationType);
+            if (!string.IsNullOrEmpty(identificationId) && identificationId.Trim() != "")
+                db.AddInParameter(dbCommand, "@IdentificationID", DbType.String, identificationId);
 
             try
             {
