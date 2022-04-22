@@ -1508,8 +1508,8 @@ namespace HA.HALo.WebApp
 
                         long id = Convert.ToInt64(wdgPlayerBucketAward.DataKeys[wdgPlayerBucketAward.SelectedIndex].Values[0]);
                         var kioskAward = (wdgPlayerBucketAward.SelectedRow.FindControl("lblIsKiosk") as Label);
-                        string IsPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField).Value;
                         var isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
+                        
                         if (onekey.Text != "Voided" && onekey.Text != "Expired" && onekey.Text != GlobalConstants.REDEEMED_EXPENSE)
                         {
                             btnVoidAward.Enabled = objGroupPermissionInfo.VOIDAWARD && !IsMergeVictim && !Deceased && !TempPlayer && string.IsNullOrEmpty(kioskAward.Text) && !Archived;
