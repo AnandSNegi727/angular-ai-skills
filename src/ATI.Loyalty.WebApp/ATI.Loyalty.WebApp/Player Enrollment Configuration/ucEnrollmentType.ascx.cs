@@ -65,7 +65,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// <summary>
         /// Menu Id
         /// </summary>
-        private const string MenuName = "PlayerEnrollmentConfiguration";        
+        private const string MenuName = "PlayerEnrollmentConfiguration";
         #endregion
         #region Variables, Properties & Objects
 
@@ -137,10 +137,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     lstProperty.DataBind();
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 LoggingManager.WriteError(ex);
-            }                   
+            }
         }
 
         /// <summary>
@@ -152,13 +152,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             if (dsAccountTypeMaster.HasData())
             {
                 ViewState[ACCOUNT_TYPE_MASTER] = dsAccountTypeMaster;
-
-                var Rows = (from row in dsAccountTypeMaster.Tables[0].AsEnumerable()
-                            orderby row["Name"] ascending
-                            select row);
-                DataTable dataTable = Rows.AsDataView().ToTable();
-
-                UIUtility.BindDropDown(ddlAccountType, dataTable, GlobalConstants.NAME, GlobalConstants.ID, GlobalConstants.SELECT_ONE);
+                DataSet updDataSet = dsAccountTypeMaster.SortDataSetByColumn("Name");
+                UIUtility.BindDropDown(ddlAccountType, updDataSet.Tables[0], GlobalConstants.NAME, GlobalConstants.ID, GlobalConstants.SELECT_ONE);
             }
         }
 
@@ -317,7 +312,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
             if (lstAccountTypeField != null && lstAccountTypeField.Count > 0)
             {
                 var objIdentity1 = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PLAYER_IDENTITY_ONE).FirstOrDefault();
-                if(objIdentity1 != null)
+                if (objIdentity1 != null)
                 {
                     string[] Identity1 = objIdentity1.Name.Split('(');
                     lblPlayerIdentity1.Text = Identity1[0];
@@ -329,8 +324,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoVisiblePlayerIdentity1.Checked = objIdentity1.IsNotVisible;
                 }
 
-                var objIdentity2 = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PLAYER_IDENTITY_SECOND).FirstOrDefault();                
-                if(objIdentity2 != null)
+                var objIdentity2 = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PLAYER_IDENTITY_SECOND).FirstOrDefault();
+                if (objIdentity2 != null)
                 {
                     string[] Identity2 = objIdentity2.Name.Split('(');
                     lblPlayerIdentity2.Text = Identity2[0];
@@ -340,10 +335,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequirePlayerIdentity2.Checked = objIdentity2.IsRequired;
                     rdoOptionalPlayerIdentity2.Checked = objIdentity2.IsOptional;
                     rdoVisiblePlayerIdentity2.Checked = objIdentity2.IsNotVisible;
-                }                
+                }
 
                 var objGender = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.GENDER).FirstOrDefault();
-                if(objGender != null)
+                if (objGender != null)
                 {
                     lblGender.Text = objGender.Name;
                     hdnGender.Value = Convert.ToString(objGender.EnrollmentTypeFieldID);
@@ -351,10 +346,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireGender.Checked = objGender.IsRequired;
                     rdoOptionalGender.Checked = objGender.IsOptional;
                     rdoVisibleGender.Checked = objGender.IsNotVisible;
-                }                
+                }
 
                 var objIdentification = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.IDENTIFICATION).FirstOrDefault();
-                if(objIdentification != null)
+                if (objIdentification != null)
                 {
                     lblIdentification.Text = objIdentification.Name;
                     hdnIdentification.Value = Convert.ToString(objIdentification.EnrollmentTypeFieldID);
@@ -362,10 +357,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireIdentification.Checked = objIdentification.IsRequired;
                     rdoOptionalIdentification.Checked = objIdentification.IsOptional;
                     rdoVisibleIdentification.Checked = objIdentification.IsNotVisible;
-                }                
+                }
 
                 var objAddress = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.ADDRESS).FirstOrDefault();
-                if(objAddress != null)
+                if (objAddress != null)
                 {
                     string[] Address = objAddress.Name.Split('(');
                     lblAddress.Text = Address[0];
@@ -375,10 +370,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     hdnAddressCriteria.Value = Convert.ToString(objAddress.EnrollmentTypeCriteriaID);
                     rdoOptionalAddress.Checked = objAddress.IsOptional;
                     rdoVisibleAddress.Checked = objAddress.IsNotVisible;
-                }                
+                }
 
                 var objTelephone = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.TELEPHONE).FirstOrDefault();
-                if(objTelephone != null)
+                if (objTelephone != null)
                 {
                     lblTelephone.Text = objTelephone.Name;
                     hdnTelephone.Value = Convert.ToString(objTelephone.EnrollmentTypeFieldID);
@@ -386,10 +381,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireTelephone.Checked = objTelephone.IsRequired;
                     rdoOptionalTelephone.Checked = objTelephone.IsOptional;
                     rdoVisibleTelephone.Checked = objTelephone.IsNotVisible;
-                }                
+                }
 
                 var objEmail = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.EMAIL_ADDRESS).FirstOrDefault();
-                if(objEmail != null)
+                if (objEmail != null)
                 {
                     lblEmail.Text = objEmail.Name;
                     hdnEmail.Value = Convert.ToString(objEmail.EnrollmentTypeFieldID);
@@ -397,10 +392,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireEmail.Checked = objEmail.IsRequired;
                     rdoOptionalEmail.Checked = objEmail.IsOptional;
                     rdoVisibleEmail.Checked = objEmail.IsNotVisible;
-                }                
+                }
 
                 var objSocial = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SOCIAL_WHITESPACE_NETWORK).FirstOrDefault();
-                if(objSocial != null)
+                if (objSocial != null)
                 {
                     lblSocial.Text = objSocial.Name;
                     hdnSocial.Value = Convert.ToString(objSocial.EnrollmentTypeFieldID);
@@ -408,10 +403,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireSocial.Checked = objSocial.IsRequired;
                     rdoOptionalSocial.Checked = objSocial.IsOptional;
                     rdoVisibleSocial.Checked = objSocial.IsNotVisible;
-                }                
+                }
 
                 var objSMS = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SMS).FirstOrDefault();
-                if(objSMS != null)
+                if (objSMS != null)
                 {
                     lblSMS.Text = objSMS.Name;
                     hdnSMS.Value = Convert.ToString(objSMS.EnrollmentTypeFieldID);
@@ -419,10 +414,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireSMS.Checked = objSMS.IsRequired;
                     rdoOptionalSMS.Checked = objSMS.IsOptional;
                     rdoVisibleSMS.Checked = objSMS.IsNotVisible;
-                }                
+                }
 
                 var objPin = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.PIN).FirstOrDefault();
-                if(objPin != null)
+                if (objPin != null)
                 {
                     lblPin.Text = objPin.Name;
                     hdnPin.Value = Convert.ToString(objPin.EnrollmentTypeFieldID);
@@ -430,10 +425,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequirePIN.Checked = objPin.IsRequired;
                     rdoOptionalPIN.Checked = objPin.IsOptional;
                     rdoVisiblePIN.Checked = objPin.IsNotVisible;
-                }                
+                }
 
                 var objSSN = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.SSN).FirstOrDefault();
-                if(objSSN != null)
+                if (objSSN != null)
                 {
                     lblSSN.Text = objSSN.Name;
                     hdnSSN.Value = Convert.ToString(objSSN.EnrollmentTypeFieldID);
@@ -441,10 +436,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireSSN.Checked = objSSN.IsRequired;
                     rdoOptionalSSN.Checked = objSSN.IsOptional;
                     rdoVisibleSSN.Checked = objSSN.IsNotVisible;
-                }                
+                }
 
                 var objOccupation = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.OCCUPATION).FirstOrDefault();
-                if(objOccupation != null)
+                if (objOccupation != null)
                 {
                     lblOccupation.Text = objOccupation.Name;
                     hdnOccupation.Value = Convert.ToString(objOccupation.EnrollmentTypeFieldID);
@@ -452,10 +447,10 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireOccupation.Checked = objOccupation.IsRequired;
                     rdoOptionalOccupation.Checked = objOccupation.IsOptional;
                     rdoVisibleOccupation.Checked = objOccupation.IsNotVisible;
-                }                
-               
+                }
+
                 var objEnrollProp = lstAccountTypeField.Where(x => x.FieldName == GlobalConstants.ENROLLMENT_PROPERTY).FirstOrDefault();
-                if(objEnrollProp != null)
+                if (objEnrollProp != null)
                 {
                     lblEnrollProp.Text = objEnrollProp.Name;
                     HdnFieldEnrollProp.Value = Convert.ToString(objEnrollProp.EnrollmentTypeFieldID);
@@ -463,7 +458,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                     rdoRequireEnrollProp.Checked = objEnrollProp.IsRequired;
                     rdoOptionalEnrollProp.Checked = objEnrollProp.IsOptional;
                     rdoVisibleEnrollProp.Checked = objEnrollProp.IsNotVisible;
-                }                
+                }
             }
             else
             {
@@ -1109,7 +1104,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                             }
                             else
                             {
-                                toDelete.Add(row);                                
+                                toDelete.Add(row);
                             }
                         }
                         else
@@ -1197,11 +1192,11 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                                                  select r).FirstOrDefault();
                             if (SelectedValue != null)
                             {
-                                if(!dBUtil.Parse<bool>(SelectedValue[GlobalConstants.IS_ENROLLMENT_DEFAULT]))
+                                if (!dBUtil.Parse<bool>(SelectedValue[GlobalConstants.IS_ENROLLMENT_DEFAULT]))
                                 {
                                     IsAlertPopupRequired = true;
                                     EnrollmentTypeName.Append(", " + dBUtil.Parse<string>(SelectedValue.ItemArray[1]));
-                                }                                
+                                }
                             }
                         }
                     }
