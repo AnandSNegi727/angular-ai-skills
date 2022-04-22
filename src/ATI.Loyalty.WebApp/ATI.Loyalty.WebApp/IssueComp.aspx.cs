@@ -2182,6 +2182,7 @@ namespace HA.HALo.WebApp
                             ddlAuthReason.DataSource = (new PlayerManager()).GetOverrideReasons((Int64)Entity.OverRideType.IssueComp);
                             ddlAuthReason.DataTextField = OVERRIDE_REASON;
                             ddlAuthReason.DataValueField = REASON_ID;
+                            ddlAuthReason.SelectedValue = null;
                             ddlAuthReason.DataBind();
                             ddlAuthReason.Items.Insert(0, new ListItem(SELECT_REASON, Zero));
                             ddlAuthReason.SelectedValue = Zero;
