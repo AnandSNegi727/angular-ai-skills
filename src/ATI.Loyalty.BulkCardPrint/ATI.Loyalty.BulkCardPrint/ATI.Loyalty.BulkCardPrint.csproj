@@ -217,6 +217,7 @@
       <DependentUpon>uctlHistorySearch.xaml</DependentUpon>
     </Compile>
     <Compile Include="DAL\CardBatchDAL.cs" />
+    <Compile Include="DAL\EnrollmentDAL.cs" />
     <Compile Include="DAL\StateDAL.cs" />
     <Compile Include="Entities\AuthorizationUser.cs" />
     <Compile Include="Entities\CardBatch.cs" />
