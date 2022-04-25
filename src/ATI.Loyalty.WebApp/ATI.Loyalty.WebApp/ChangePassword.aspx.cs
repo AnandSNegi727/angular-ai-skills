@@ -6,7 +6,7 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Data.Helper;
 using HA.HALo.WebApp.App_Constants;
 using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {

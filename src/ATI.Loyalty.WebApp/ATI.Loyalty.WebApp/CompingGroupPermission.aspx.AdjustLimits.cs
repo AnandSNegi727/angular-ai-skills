@@ -14,7 +14,7 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 
 namespace HA.HALo.WebApp
 {

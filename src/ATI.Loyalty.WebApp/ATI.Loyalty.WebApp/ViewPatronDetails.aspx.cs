@@ -35,6 +35,8 @@ using Infragistics.Web.UI.Framework.Data;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.WebApp.Resources;
+
 namespace HA.HALo.WebApp
 {
     public partial class ViewPatronDetails : BasePage
@@ -489,7 +491,7 @@ namespace HA.HALo.WebApp
                         if (_lstBlockDetails != null && _lstBlockDetails.FirstOrDefault(x => x.BlockAllocationID.ToString() == Session[BLOCK_ALLOCATION_ID].ToString() &&
                                   statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null)
                         {
-                            lblerror.Text = Resources.Resource.TICKET_PICKED_UP_ERROR;
+                            lblerror.Text = Resource.TICKET_PICKED_UP_ERROR;
 
                             //Guests can still be added.
                             var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
