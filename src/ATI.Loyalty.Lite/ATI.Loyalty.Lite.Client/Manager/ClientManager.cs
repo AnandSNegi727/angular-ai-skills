@@ -9759,7 +9759,7 @@ namespace HALo.SideCar.Client.Manager
 
         public bool PublishPinRequest(DataSet data)
         {
-            bool isPublishSuccessful  = true;
+            bool isPublishSuccessful  = false;
             try
             {
                 isPublishSuccessful = HAloService.PublishPinMessage(data,LoggedInUserId);
