@@ -3723,6 +3723,7 @@ namespace HA.HALo.WebApp.Entity
         /// Allow user to delete private offer
         /// </summary>
         public bool DELETEPRIVATEOFFER { get; set; }
+        public bool VOIDPRIVATEAWARD { get; set; }
 
     }
 }

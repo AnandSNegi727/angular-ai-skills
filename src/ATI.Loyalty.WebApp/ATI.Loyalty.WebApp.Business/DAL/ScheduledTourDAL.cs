@@ -503,7 +503,7 @@ namespace BUSINESS.DAL
         /// <param name="issuancePropertyId">The issuance property identifier.</param>
         /// <param name="playerID"></param>
         /// <returns></returns>
-        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false, bool hasPrivateOfferPermission = false)
+        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false, bool hasPrivateOfferPermission = false, bool hasPrivateAwardPermission = false)
         {
             int result = -1;
             var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
@@ -513,6 +513,7 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "@IssuancePropertyId", DbType.Int64, issuancePropertyId);
             db.AddInParameter(dbCommand, "@IsDapOverride", DbType.Boolean, dapOverride);
             db.AddInParameter(dbCommand, "@IsPrivateOfferPermission", DbType.Boolean, hasPrivateOfferPermission);
+            db.AddInParameter(dbCommand, "@IsPrivateAwardPermission", DbType.Boolean, hasPrivateAwardPermission);
             if (playerID != null)
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);

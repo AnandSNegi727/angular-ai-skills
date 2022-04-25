@@ -10,6 +10,7 @@ using Entity;
 using BUSINESS;
 using System.Reflection;
 using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -175,7 +176,7 @@ namespace HA.HALo.WebApp
                 }
                 catch (Exception ex)
                 {
-                    ErrorLoggerDAL.ErrorLog(Resources.Resource.PAGE_LOAD, Resources.Resource.COMPING_GROUP_PERMISSIONS, ex.Message);
+                    ErrorLoggerDAL.ErrorLog(Resource.PAGE_LOAD, Resource.COMPING_GROUP_PERMISSIONS, ex.Message);
                 }
 
             }

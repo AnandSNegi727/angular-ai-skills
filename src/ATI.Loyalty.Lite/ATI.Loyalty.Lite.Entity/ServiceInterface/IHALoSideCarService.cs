@@ -2156,7 +2156,7 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <param name="address">The address.</param>
         /// <returns></returns>
         [OperationContract]
-        DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address);
+        DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId);
 
         /// <summary>
         /// Gets the duplicate account detail.

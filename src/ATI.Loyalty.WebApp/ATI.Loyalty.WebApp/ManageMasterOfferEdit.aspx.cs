@@ -13,7 +13,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using NPOI.SS.Formula.Functions;
 using System.Reflection;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
