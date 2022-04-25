@@ -9757,7 +9757,7 @@ namespace HALo.SideCar.Client.Manager
             return isPlayerPinValid;
         }
 
-        public bool PublishPinRequest(DataSet data)
+        public bool PublishPinRequest(List<UC_ST_OutboundTransaction> data)
         {
             bool isPublishSuccessful  = false;
             try
