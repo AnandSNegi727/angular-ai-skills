@@ -9113,6 +9113,60 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
+        public bool PublishPinMessage(DataSet ds,long? sessionUserId)
+        {
+            bool isPublishSuccessful = true;
+            try
+            {
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                    UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
+                    transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
+                    transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
+                    transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
+                    transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
+                    transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
+                    transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                    {
+                        transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    }
+                    transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
+                    transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                    {
+                        transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    }
+                    transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                    {
+                        transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    }
+                    transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
+                    transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
+                    bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                }
+            }
+            catch (Exception ex)
+            {
+                isPublishSuccessful = false;
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return isPublishSuccessful;
+        }
+
+        [OperationBehavior]
         public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
             List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
@@ -9838,7 +9892,7 @@ namespace HALo.SideCar.Service
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
+                var result = _exclusionManager.GetExclusionPlanNames();
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);
