@@ -9757,6 +9757,22 @@ namespace HALo.SideCar.Client.Manager
             return isPlayerPinValid;
         }
 
+        public bool PublishPinRequest(List<UC_ST_OutboundTransaction> data)
+        {
+            bool isPublishSuccessful  = false;
+            try
+            {
+                isPublishSuccessful = HAloService.PublishPinMessage(data,LoggedInUserId);
+                logEvent(LogLevel.INFO, "Client Manager PublishPinRequest execution successful.");
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager PublishPinRequest :: " + ex.ToString());
+            }
+            return isPublishSuccessful;
+
+        }
+
         /// <summary>
         /// Gets the profitability time frames.
         /// </summary>

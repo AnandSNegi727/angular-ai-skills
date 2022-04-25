@@ -9113,6 +9113,36 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
+        public bool PublishPinMessage(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
+        {
+            bool isPublishSuccessful = true;
+            try
+            {
+                foreach (var transactionObject in transactionObjects)
+                {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
+                    bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                }
+            }
+            catch (Exception ex)
+            {
+                isPublishSuccessful = false;
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return isPublishSuccessful;
+        }
+
+        [OperationBehavior]
         public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
             List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
