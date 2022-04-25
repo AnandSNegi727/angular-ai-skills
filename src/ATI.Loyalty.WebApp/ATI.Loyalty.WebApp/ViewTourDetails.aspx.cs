@@ -1181,11 +1181,11 @@ namespace HA.HALo.WebApp
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchUpdateStatusPopUp", "LaunchUpdateStatusPopUp('Notification');", true);
                     if (!groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER && !groupPermission.VIEWASSIGNPRIVATEAWARD)
-                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "offers and awards");
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferAwardPermissionMsg"), "offers and awards");
                     else if (!groupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
-                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "offers");
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferAwardPermissionMsg"), "offers");
                     else if (!groupPermission.VIEWASSIGNPRIVATEAWARD)
-                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferPermissionMsg"), "awards");
+                        lblArrivedText = lblArrivedText + string.Format(Localize("PrivateOfferAwardPermissionMsg"), "awards");
 
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "UpdatelblArrivedMessage", string.Format(@"UpdatelblArrivedMessage('{0}');", lblArrivedText), true);
 
