@@ -228,7 +228,7 @@ namespace HALo.SideCar.Client.UserControls
                            }
                         if(lstTransactions != null && lstTransactions.Any())
                         {
-                            result = _clientManager.PublishPinRequest(lstTransactions);
+                            result = _clientManager.PublishRequestToOutbound(lstTransactions);
                         }
                         
                     }

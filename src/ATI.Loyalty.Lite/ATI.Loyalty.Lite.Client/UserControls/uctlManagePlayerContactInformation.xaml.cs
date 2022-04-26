@@ -17,6 +17,7 @@ using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Utility.Utilities;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -510,7 +511,11 @@ namespace HALo.SideCar.Client.UserControls
                            ds =  clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, true, ClientManager.LogedInUser);
                             if(ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                             {
-                                PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                                List<UC_ST_OutboundTransaction> lstTransactions =  PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                                if(lstTransactions != null && lstTransactions.Count > 0)
+                                {
+                                    clientmanager.PublishRequestToOutbound(lstTransactions);
+                                }
                             }
                         }
                     }
@@ -1168,7 +1173,11 @@ namespace HALo.SideCar.Client.UserControls
                        ds= clientmanager.AddRemoveDeaceasedFlag(ClientManager.AccountDetails.PlayerId, false, ClientManager.LogedInUser);
                         if(ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
-                            PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                            List<UC_ST_OutboundTransaction> lstTransactions = PostPublisherMessage(ds, ClientManager.LoggedInUserId);
+                            if(lstTransactions != null && lstTransactions.Count > 0)
+                            {
+                                clientmanager.PublishRequestToOutbound(lstTransactions);
+                            }
                         }
                     }
                 }
@@ -1346,11 +1355,11 @@ namespace HALo.SideCar.Client.UserControls
             return UIHelper.ValidatePlayerRestriction(Restrictions.EditContactPreferences, this.Parent) || UIHelper.ValidatePlayerRestriction(Restrictions.EditPatronData, this.Parent);
         }
 
-        private void PostPublisherMessage(DataSet ds, long? sessionUserId)
+        private List<UC_ST_OutboundTransaction> PostPublisherMessage(DataSet ds, long? sessionUserId)
         {
+            List<UC_ST_OutboundTransaction> lstTransactions = new List<UC_ST_OutboundTransaction>();
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
-                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -1363,6 +1372,7 @@ namespace HALo.SideCar.Client.UserControls
                     transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
                 }
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
+                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
                 if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
                 {
                     transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
@@ -1374,9 +1384,9 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
-                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
-            }
+                lstTransactions.Add(transactionObject);
+          }
+            return lstTransactions;
 
         }
     }

@@ -9757,17 +9757,17 @@ namespace HALo.SideCar.Client.Manager
             return isPlayerPinValid;
         }
 
-        public bool PublishPinRequest(List<UC_ST_OutboundTransaction> data)
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data)
         {
             bool isPublishSuccessful  = false;
             try
             {
-                isPublishSuccessful = HAloService.PublishPinMessage(data,LoggedInUserId);
-                logEvent(LogLevel.INFO, "Client Manager PublishPinRequest execution successful.");
+                isPublishSuccessful = HAloService.PublishRequestToOutbound(data,LoggedInUserId);
+                logEvent(LogLevel.INFO, "Client Manager PublishRequestToOutbound execution successful.");
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager PublishPinRequest :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager PublishRequestToOutbound :: " + ex.ToString());
             }
             return isPublishSuccessful;
 
