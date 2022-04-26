@@ -9284,25 +9284,32 @@ namespace HALo.SideCar.Service
             return dtPlayerArchival;
         }
 
-        /// <summary>Insert and upadte the archived player.</summary>       
-        /// <param name="playerArchivalData">The Player Archival data.</param>
-        /// <param name="operationType">The Operation Type identifier.</param>
-        /// <param name="userId">The user identifier.</param>
-        /// <param name="source">The source identifier.</param>
-        /// <param name="authorizerId">The authorizer identifier.</param>
-        /// <param name="resultSet">The authorizer identifier.</param>
-        /// <param name="stopCodeStatus">The stop code status identifier.</param>
-        /// <param name="fromStopCodeStatus">The From stop code status identifier.</param>
-        /// <param name="isUniverse">universe identifier.</param>
-        /// <param name="archiveFlag">The achive flag identifier.</param>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <returns></returns>
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        {
+            DataSet dsPlayerMassUploadIns = new DataSet();
+            try
+            {
+                dsPlayerMassUploadIns = _dataAccessLayer.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return dsPlayerMassUploadIns;
+        }
+
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = _dataAccessLayer.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = _dataAccessLayer.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
             }
             catch (Exception ex)
             {
