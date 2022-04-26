@@ -9113,7 +9113,7 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
-        public bool PublishPinMessage(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
         {
             bool isPublishSuccessful = true;
             try
