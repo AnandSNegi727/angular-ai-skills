@@ -3533,7 +3533,7 @@ namespace HALo.SideCar.Business
         public static DataSet adjustplayerStatus(StatusInfo objstatus)
         {
             DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TierManualAdjust_mrg");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, objstatus.PlayerId);
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, objstatus.TierID);
@@ -17974,7 +17974,7 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, exclusionPlan.IsEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
             db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
-            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value.ToString(), DateTimeOffset.Now));
             if (exclusionPlan.ExclusionPlanNameId != null)
             {
                 db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);

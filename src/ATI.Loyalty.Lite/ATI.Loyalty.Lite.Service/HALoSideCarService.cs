@@ -9868,7 +9868,7 @@ namespace HALo.SideCar.Service
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
+                var result = _exclusionManager.GetExclusionPlanNames();
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);
@@ -10576,6 +10576,7 @@ namespace HALo.SideCar.Service
             {
                 for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
                 {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
                     UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                     transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                     transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -10583,14 +10584,28 @@ namespace HALo.SideCar.Service
                     transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                     transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                     transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                    {
+                        transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    }
+                   
                     transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                    {
+                        transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    }
+                   
                     transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                    {
+                        transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    }
+                    
                     transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                     transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
             catch(Exception ex)
