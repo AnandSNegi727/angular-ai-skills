@@ -9868,7 +9868,7 @@ namespace HALo.SideCar.Service
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames();
+                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);
