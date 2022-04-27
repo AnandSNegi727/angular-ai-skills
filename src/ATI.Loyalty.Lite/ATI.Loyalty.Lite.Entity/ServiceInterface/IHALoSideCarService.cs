@@ -2846,6 +2846,9 @@ namespace HALo.SideCar.Entity.ServiceInterface
         /// <returns></returns>
         [OperationContract]
         bool ProcessPINRepeatValidate(long playerID, string playerPIN);
+
+        [OperationContract]
+        bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data, long? SessionUserId);
         [OperationContract]
         List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
 
