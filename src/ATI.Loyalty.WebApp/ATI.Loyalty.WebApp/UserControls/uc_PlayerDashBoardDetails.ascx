@@ -507,7 +507,7 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-12 col-md-12">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" Font-Size="X-Small" OnRowDataBound="gvTripList_RowDataBound" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
                                    <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
                                    <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
                                     <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"

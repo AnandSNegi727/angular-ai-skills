@@ -4720,7 +4720,7 @@ namespace HA.HALo.WebApp.UserControls
                     }
                 }
                 if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {
+                {                
                     e.Row.Cells[0].ID = "trActualWin";
                     e.Row.Cells[0].AddCssClass("fa fa-caret-down");
                     e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
@@ -4731,15 +4731,17 @@ namespace HA.HALo.WebApp.UserControls
                     {
                         if (i == 0)
                         {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Right;
+                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
                         }
                         else
                         {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
+                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
                         }
                         e.Row.Cells[i].Font.Italic = true;
                         e.Row.Cells[i].BorderStyle = BorderStyle.None;
                         e.Row.Cells[i].BorderWidth = 0;
+                        e.Row.Cells[i].Style.Add("padding-left", "40px;");
+                       
                     }
                 }
             }
