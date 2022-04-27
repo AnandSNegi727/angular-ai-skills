@@ -147,51 +147,51 @@ namespace HALo.SideCar.Client.UserControls
                         var universeProperty = properties.FirstOrDefault();
                         DataSet dsPlayerMassUploadIns = new DataSet();
                         dsPlayerMassUploadIns = _playerArchivalStatusVM.InsertIntoPlayerArchivingDetailsMassUpload(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
-                        operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
                         if (dsPlayerMassUploadIns.HasData())
                         {
+                            operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
                             noOfError = Convert.ToInt32(dsPlayerMassUploadIns.Tables[0].Rows[0][NoOfErrorRecords]);
                             if (noOfError > 0)
                             {
                                 var playerArchivalErrorMessage = Convert.ToString(dsPlayerMassUploadIns.Tables[ErrorTable].Rows[0][PlayerArchivalErrorMessage]);
                                 SetUIErrorMessage(playerArchivalErrorMessage, Visibility.Visible, Brushes.Red);
                             }
-                        }
-                        if (noOfError == 0)
-                        {
-                            if (operationSuccess)
+                            else
                             {
-                                dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                                if (dtPlayerArchivalStatus.Rows.Count > 0)
+                                if (operationSuccess)
                                 {
-                                    archiveStatus = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
-                                }
-                                if (archiveStatus && operationType == Archive)
-                                {
-                                    lblMessage.Content = ArchiveSuccessMessage;
-                                    lblMessage.Visibility = Visibility.Visible;
-                                    lblMessage.Foreground = Brushes.Green;
-                                    UserControl_Loaded(sender, e);
-                                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                                    home.DashBoardLoading(ClientManager.objPlayerSearch);
-                                }
-                                else if (!archiveStatus && operationType == UnArchive)
-                                {
-                                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                                    home.DashBoardLoading(ClientManager.objPlayerSearch);
-                                    UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
+                                    dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
+                                    if (dtPlayerArchivalStatus.Rows.Count > 0)
+                                    {
+                                        archiveStatus = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
+                                    }
+                                    if (archiveStatus && operationType == Archive)
+                                    {
+                                        lblMessage.Content = ArchiveSuccessMessage;
+                                        lblMessage.Visibility = Visibility.Visible;
+                                        lblMessage.Foreground = Brushes.Green;
+                                        UserControl_Loaded(sender, e);
+                                        var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                        home.DashBoardLoading(ClientManager.objPlayerSearch);
+                                    }
+                                    else if (!archiveStatus && operationType == UnArchive)
+                                    {
+                                        var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                        home.DashBoardLoading(ClientManager.objPlayerSearch);
+                                        UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
+                                    }
+                                    else
+                                    {
+                                        lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
+                                        lblMessage.Visibility = Visibility.Visible;
+                                        lblMessage.Foreground = Brushes.Red;
+                                    }
                                 }
                                 else
                                 {
-                                    lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
-                                    lblMessage.Visibility = Visibility.Visible;
-                                    lblMessage.Foreground = Brushes.Red;
+                                    var errorMsg = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
+                                    SetUIErrorMessage(errorMsg, Visibility.Visible, Brushes.Red);
                                 }
-                            }
-                            else
-                            {
-                                var errorMsg = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
-                                SetUIErrorMessage(errorMsg, Visibility.Visible, Brushes.Red);
                             }
                         }
                     }
