@@ -9113,6 +9113,36 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
+        {
+            bool isPublishSuccessful = true;
+            try
+            {
+                foreach (var transactionObject in transactionObjects)
+                {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
+                    bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                }
+            }
+            catch (Exception ex)
+            {
+                isPublishSuccessful = false;
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return isPublishSuccessful;
+        }
+
+        [OperationBehavior]
         public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
             List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
@@ -9284,25 +9314,32 @@ namespace HALo.SideCar.Service
             return dtPlayerArchival;
         }
 
-        /// <summary>Insert and upadte the archived player.</summary>       
-        /// <param name="playerArchivalData">The Player Archival data.</param>
-        /// <param name="operationType">The Operation Type identifier.</param>
-        /// <param name="userId">The user identifier.</param>
-        /// <param name="source">The source identifier.</param>
-        /// <param name="authorizerId">The authorizer identifier.</param>
-        /// <param name="resultSet">The authorizer identifier.</param>
-        /// <param name="stopCodeStatus">The stop code status identifier.</param>
-        /// <param name="fromStopCodeStatus">The From stop code status identifier.</param>
-        /// <param name="isUniverse">universe identifier.</param>
-        /// <param name="archiveFlag">The achive flag identifier.</param>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <returns></returns>
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        {
+            DataSet dsPlayerMassUploadIns = new DataSet();
+            try
+            {
+                dsPlayerMassUploadIns = _dataAccessLayer.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return dsPlayerMassUploadIns;
+        }
+
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = _dataAccessLayer.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = _dataAccessLayer.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
             }
             catch (Exception ex)
             {
@@ -10546,6 +10583,7 @@ namespace HALo.SideCar.Service
             {
                 for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
                 {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
                     UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                     transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                     transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -10553,14 +10591,28 @@ namespace HALo.SideCar.Service
                     transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                     transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                     transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                    {
+                        transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    }
+                   
                     transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                    {
+                        transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    }
+                   
                     transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                    {
+                        transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    }
+                    
                     transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                     transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
             catch(Exception ex)
