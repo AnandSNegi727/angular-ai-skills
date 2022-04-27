@@ -27,44 +27,44 @@
                     </Grid>
                     <DataGrid IsReadOnly="True" Margin="20,20,20,0" Name="dataGridRevenue" ItemsSource="{Binding ExclusionPlans}" CanUserSortColumns="False" CanUserReorderColumns="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden"  Width="Auto" Height="200" AutoGenerateColumns="False" CanUserResizeColumns="False" CanUserResizeRows="False" >
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Transaction Date" MinWidth="140" Binding="{Binding Path=TransactionDateTime}">
+                            <DataGridTextColumn Header="Transaction Date" Width="140" Binding="{Binding Path=TransactionDateTime}">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding TransactionDateTime}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Type" Binding="{Binding Path=ExclusionPlanName}" MinWidth="100" TextBlock.TextAlignment="Center">
+                            <DataGridTextColumn Header="Type" Binding="{Binding Path=ExclusionPlanName}" Width="100" TextBlock.TextAlignment="Center">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExclusionPlanName}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Name" Binding="{Binding Path=ExclusionPlanNameString}" MinWidth="100">
+                            <DataGridTextColumn Header="Name" Binding="{Binding Path=ExclusionPlanNameString}" Width="100">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExclusionPlanNameString}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Property" Binding="{Binding Path=Property}" MinWidth="90">
+                            <DataGridTextColumn Header="Property" Binding="{Binding Path=Property}" Width="90">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding Property}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Excluded Property" Binding="{Binding Path=ExcludedPropertyNames}" MinWidth="130">
+                            <DataGridTextColumn Header="Excluded Property" Binding="{Binding Path=ExcludedPropertyNames}" Width="130">
                                 <DataGridTextColumn.CellStyle>
                                     <Style TargetType="DataGridCell">
                                         <Setter Property="ToolTip" Value="{Binding ExcludedPropertyNames}" />
                                     </Style>
                                 </DataGridTextColumn.CellStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Start Date" MinWidth="75" Binding="{Binding Path=StartDate}"></DataGridTextColumn>
-                            <DataGridTextColumn Header="End Date" MinWidth="75" Binding="{Binding Path=EndDate}"></DataGridTextColumn>
-                            <DataGridTemplateColumn Width="*" MinWidth="50">
+                            <DataGridTextColumn Header="Start Date" Width="75" Binding="{Binding Path=StartDate}"></DataGridTextColumn>
+                            <DataGridTextColumn Header="End Date" Width="75" Binding="{Binding Path=EndDate}"></DataGridTextColumn>
+                            <DataGridTemplateColumn Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">

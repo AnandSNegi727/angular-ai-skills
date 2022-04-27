@@ -89,7 +89,7 @@ namespace BUSINESS.Manager
         /// <returns></returns>
         public bool MarkTourAsArrived(long tourId, string userName, long restrictedPropertyId, long issuancePropertyId, long transactionPropertyId, 
                                       int bucketViewId, List<BucketInfo> bucketInfos, long compItemId, long adUserGroupId, string userIP, long? playerID,
-                                      long? sessionUserId, ref bool isAnyException, bool overrideRestrictions = false, List<long> adUserGroupIds = null, bool hasDapOverridePermission = false, bool hasPrivateOfferPermission = false)
+                                      long? sessionUserId, ref bool isAnyException, bool overrideRestrictions = false, List<long> adUserGroupIds = null, bool hasDapOverridePermission = false, bool hasPrivateOfferPermission = false,bool hasPrivateAwardPermission=false)
         {
             bool isMarkTourAsArrived = false;
             DateTime expirationDate = DateTime.Now.ToUniversalTime();
@@ -232,7 +232,7 @@ namespace BUSINESS.Manager
 
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    isMarkTourAsArrived = _scheduleTourDal.MarkTourAsArrived(tourId, userName, restrictedPropertyId, issuancePropertyId, playerID, false, hasPrivateOfferPermission);
+                    isMarkTourAsArrived = _scheduleTourDal.MarkTourAsArrived(tourId, userName, restrictedPropertyId, issuancePropertyId, playerID, false, hasPrivateOfferPermission,hasPrivateAwardPermission);
 
                     scope.Complete();
                 }

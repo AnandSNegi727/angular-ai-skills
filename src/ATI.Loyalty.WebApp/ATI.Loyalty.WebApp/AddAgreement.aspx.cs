@@ -171,7 +171,7 @@ namespace HA.HALo.WebApp
         {
             CarrierDal carrierDal = new CarrierDal();
             DataTable dt = carrierDal.GetCarrierSummary();
-            if (dt != null &&  dt.Rows.Count >0)
+            if (dt != null && dt.Rows.Count > 0)
             {
                 dt = (from c in dt.AsEnumerable()
                       where c.Field<bool>("Active") == true
@@ -328,7 +328,7 @@ namespace HA.HALo.WebApp
         {
             if (chkPromoAmount.Checked)
             {
-                decimal amount = 0; 
+                decimal amount = 0;
                 if (decimal.TryParse(txtPromoAmount.Text, out amount) && amount > 0)
                 {
                     int expiry = 0;
@@ -343,11 +343,11 @@ namespace HA.HALo.WebApp
                     }
                 }
                 else
-                {                    
+                {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "CheckPromoAmount", "alert('" + string.Format(InvalidPromoNotAllowed, "Promo amount") + "');", true);
                     return false;
                 }
-                
+
             }
             else
             {
@@ -800,7 +800,7 @@ namespace HA.HALo.WebApp
 
             if (bucketAwardList != null && bucketAwardList.Count > 0)
             {
-                ddlchkBucketAward.DataSource = bucketAwardList;
+                ddlchkBucketAward.DataSource = groupPermission.VIEWASSIGNPRIVATEAWARD ? bucketAwardList : bucketAwardList.Where(o => !o.IsPrivate);
                 ddlchkBucketAward.DataTextField = "Name";
                 ddlchkBucketAward.DataValueField = "ID";
                 ddlchkBucketAward.DataBind();
@@ -975,7 +975,7 @@ namespace HA.HALo.WebApp
                 else
                 {
                     SaveAgreemement();
-                    isInsurance= true;
+                    isInsurance = true;
                 }
             }
             return isInsurance;

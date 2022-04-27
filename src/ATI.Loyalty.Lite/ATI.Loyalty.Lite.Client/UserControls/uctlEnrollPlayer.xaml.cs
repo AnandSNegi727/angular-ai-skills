@@ -1891,7 +1891,7 @@ namespace HALo.SideCar.Client.UserControls
                         chkNonUsCitizen.IsChecked = identi.NonUSCitizen;
                         string decryptionKey = ClientManager.EncryptionKey;
                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                        this.ExistingSSN = this.FormatNumberToSSN(Originalvalue);
+                        this.ExistingSSN = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : this.FormatNumberToSSN(Originalvalue.Replace("-", string.Empty));
                         if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
                         {
                             txtSocialSecurity.IsEnabled = false;

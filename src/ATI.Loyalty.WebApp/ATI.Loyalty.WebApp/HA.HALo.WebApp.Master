@@ -746,7 +746,7 @@
             </div>
         </div>
 
-        <div id="playerSearch" style="display: none; position: absolute; border-style: solid; border-color: #999999; border-width: 2px; display: none; top: 30%; left: 40%; background-color: #e6e6e6; height: 26%; width: 29%; z-index: 999999;">
+        <div id="playerSearch" style="display: none; position: absolute; border-style: solid; border-color: #999999; border-width: 2px; display: none; top: 30%; left: 40%; background-color: #e6e6e6; height: 29%; width: 29%; z-index: 999999;">
             <div class="modal-header bg-info">
                 <h4 class="modal-title">
                     <label id="lblCardSwipeHeader"></label>

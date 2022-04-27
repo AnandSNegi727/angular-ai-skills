@@ -24,6 +24,7 @@ using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
 using Infragistics.Web.UI.EditorControls;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -610,7 +611,7 @@ namespace HA.HALo.WebApp
 
                     if (!isValidDate || dateTime < DateTime.Now.Date)
                     {
-                        lblMessage.Text = Resources.Resource.ERROR_INVALID_EXPIRATION_DATE;
+                        lblMessage.Text = Resource.ERROR_INVALID_EXPIRATION_DATE;
                         dvMessage.Visible = true;
                         return;
                     }
@@ -641,7 +642,7 @@ namespace HA.HALo.WebApp
 
                     if (!chkNoExpiration.Checked && tmp > 0 && string.IsNullOrWhiteSpace(txtExpirationDate.Text))
                     {
-                        lblMessage.Text = Resources.Resource.ERROR_INVALID_EXPIRATION_DATE;
+                        lblMessage.Text = Resource.ERROR_INVALID_EXPIRATION_DATE;
                         dvMessage.Visible = true;
                         return;
                     }
