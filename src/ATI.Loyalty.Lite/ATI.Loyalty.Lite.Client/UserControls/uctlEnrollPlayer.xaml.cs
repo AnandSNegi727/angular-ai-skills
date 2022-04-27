@@ -2603,6 +2603,7 @@ namespace HALo.SideCar.Client.UserControls
                         identification.txtDOBDate.Text = Convert.ToString(row["BirthDay"]);
                         address.txtAddressLine1.Text = Convert.ToString(row["Address"]);
                         address.txtCity.Text = Convert.ToString(row["City"]);
+                        identification.txtIDNumber.Text = Convert.ToString(row["IDNumber"]);
                         txtOccupation.Text = ds.Tables[0].Columns["Occupation"] != null && row["Occupation"] != null ? Convert.ToString(row["Occupation"]) : null;
                         if (identification.ComboState.ItemsSource != null && row["State"] != null)
                             identification.ComboState.SelectedItem = ((List<StateCodeList>)identification.ComboState.ItemsSource).Where(X => X.StateCodeId == Convert.ToInt64(row["State"])).FirstOrDefault();
@@ -2623,7 +2624,6 @@ namespace HALo.SideCar.Client.UserControls
                         else
                             address.txtZip.Text = Convert.ToString(row["Zip"]);
 
-                        identification.txtIDNumber.Text = Convert.ToString(row["IDNumber"]);
                         identification.txtExpiryDate.Text = Convert.ToString(row["ExpireDate"]);
                         status = Convert.ToString(row["Status"]);
                     }
@@ -2820,10 +2820,10 @@ namespace HALo.SideCar.Client.UserControls
                 //Product Backlog Item 587503: Enrollment Duplicate Criteria - Add Identification- Loyalty Lite
 
                 var identification = stkpnlIdentification.Children.OfType<uctlPlayerIdentification>().FirstOrDefault();
-                PlayerIdentification plyrIdentification = new PlayerIdentification();
-                plyrIdentification = identification.GetIdentification();
-                identificationTypeId = plyrIdentification.IdentificationTypeId.ToString();
-                idNumber = plyrIdentification.IDNumber;
+                if (identification == null) return;
+                PlayerIdentification plyrIdentification = identification?.GetIdentification();
+                identificationTypeId = plyrIdentification?.IdentificationTypeId.ToString();
+                idNumber = plyrIdentification?.IDNumber;
 
                 string encryptionKey = ClientManager.EncryptionKey;
                 hexValue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
