@@ -6,6 +6,7 @@ using System.Threading;
 using System.Timers;
 using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.Interfaces;
+using MassImporter = ATI.Loyalty.MassImporter;
 
 namespace HALo.BulkUpdateUtility.HALoProcessor
 {
@@ -250,7 +251,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
         {
             if (_pollTimer == null)
             {
-                var settings = new Properties.Settings();
+                var settings = new MassImporter.Properties.Settings();
                 _pollTimer = new System.Timers.Timer(settings.ProgressPollTimer);
                 _pollTimer.AutoReset = true;
                 _pollTimer.Elapsed += new ElapsedEventHandler(pollTimer_Elapsed);
