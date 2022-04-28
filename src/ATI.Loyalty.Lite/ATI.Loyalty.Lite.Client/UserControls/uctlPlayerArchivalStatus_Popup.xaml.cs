@@ -48,13 +48,6 @@ namespace HALo.SideCar.Client.UserControls
         /// The reasoncode identifier
         /// </summary>
         private const string ReasonCodeKey = "ReasoncodeID";
-        private const string PlayerArchivalErrorMessage = "ErrorMessage";
-        private const string NoOfErrorRecords = "NoOfErrorRecords";
-        #endregion
-        #region Integer Constant
-
-        private const int ErrorTable = 1;
-
         #endregion
 
         private readonly ClientManager _clientManager;
@@ -134,65 +127,55 @@ namespace HALo.SideCar.Client.UserControls
                     playerArchiveData = DBUtil.ListToDataTable(lstPlayerArchive);
                     if (flagArchive)
                     {
-                        SetUIErrorMessage(PendingArchiveMessage, Visibility.Visible, Brushes.Red);
+                        lblMessage.Content = PendingArchiveMessage;
+                        lblMessage.Visibility = Visibility.Visible;
+                        lblMessage.Foreground = Brushes.Red;
                     }
                     else if (flagUnArchive)
                     {
-                        SetUIErrorMessage(PendingUnArchiveMessage, Visibility.Visible, Brushes.Red);
+                        lblMessage.Content = PendingUnArchiveMessage;
+                        lblMessage.Visibility = Visibility.Visible;
+                        lblMessage.Foreground = Brushes.Red;
                     }
                     else
                     {
-                        var noOfError = 0;
                         var properties = _clientManager.GetUniversePropCode(true);
                         var universeProperty = properties.FirstOrDefault();
-                        DataSet dsPlayerMassUploadIns = new DataSet();
-                        dsPlayerMassUploadIns = _playerArchivalStatusVM.InsertIntoPlayerArchivingDetailsMassUpload(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
-                        operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
-                        if (dsPlayerMassUploadIns.HasData())
+                        operationSuccess = _playerArchivalStatusVM.SetPlayerArchive(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
+                        if (operationSuccess)
                         {
-                            noOfError = Convert.ToInt32(dsPlayerMassUploadIns.Tables[0].Rows[0][NoOfErrorRecords]);
-                            if (noOfError > 0)
+                            dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
+                            if (dtPlayerArchivalStatus.Rows.Count > 0)
                             {
-                                var playerArchivalErrorMessage = Convert.ToString(dsPlayerMassUploadIns.Tables[ErrorTable].Rows[0][PlayerArchivalErrorMessage]);
-                                SetUIErrorMessage(playerArchivalErrorMessage, Visibility.Visible, Brushes.Red);
+                                archiveStatus = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
                             }
-                        }
-                        if (noOfError == 0)
-                        {
-                            if (operationSuccess)
+                            if (archiveStatus && operationType == Archive)
                             {
-                                dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
-                                if (dtPlayerArchivalStatus.Rows.Count > 0)
-                                {
-                                    archiveStatus = dtPlayerArchivalStatus.Rows[0][Archived].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0][Archived]) : false;
-                                }
-                                if (archiveStatus && operationType == Archive)
-                                {
-                                    lblMessage.Content = ArchiveSuccessMessage;
-                                    lblMessage.Visibility = Visibility.Visible;
-                                    lblMessage.Foreground = Brushes.Green;
-                                    UserControl_Loaded(sender, e);
-                                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                                    home.DashBoardLoading(ClientManager.objPlayerSearch);
-                                }
-                                else if (!archiveStatus && operationType == UnArchive)
-                                {
-                                    var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
-                                    home.DashBoardLoading(ClientManager.objPlayerSearch);
-                                    UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
-                                }
-                                else
-                                {
-                                    lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
-                                    lblMessage.Visibility = Visibility.Visible;
-                                    lblMessage.Foreground = Brushes.Red;
-                                }
+                                lblMessage.Content = ArchiveSuccessMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Green;
+                                UserControl_Loaded(sender, e);
+                                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                home.DashBoardLoading(ClientManager.objPlayerSearch);
+                            }
+                            else if (!archiveStatus && operationType == UnArchive)
+                            {
+                                var home = (UctlHome)GetDescendantFromName(App.Current.MainWindow, "homeCtrl");
+                                home.DashBoardLoading(ClientManager.objPlayerSearch);
+                                UIHelper.RemoveAndLoadComponent(App.InnerGrid, UIHelper.IdVerification);
                             }
                             else
                             {
-                                var errorMsg = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
-                                SetUIErrorMessage(errorMsg, Visibility.Visible, Brushes.Red);
+                                lblMessage.Content = operationType == Archive ? ArchiveErrorMessage : UnArchiveErrorMessage;
+                                lblMessage.Visibility = Visibility.Visible;
+                                lblMessage.Foreground = Brushes.Red;
                             }
+                        }
+                        else
+                        {
+                            lblMessage.Content = operationType == Archive ? ArchiveGenericError : UnArchiveErrorMessage;
+                            lblMessage.Visibility = Visibility.Visible;
+                            lblMessage.Foreground = Brushes.Red;
                         }
                     }
                 }
@@ -209,13 +192,6 @@ namespace HALo.SideCar.Client.UserControls
                 lblMessage.Foreground = Brushes.Red;
                 ClientManager.logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
             }
-        }
-
-        private void SetUIErrorMessage(string errorMsg, Visibility visibility, SolidColorBrush colorBrush)
-        {
-            lblMessage.Content = errorMsg;
-            lblMessage.Visibility = visibility;
-            lblMessage.Foreground = colorBrush;
         }
 
         protected void btnNotArchivePlayer_Click(object sender, EventArgs e)

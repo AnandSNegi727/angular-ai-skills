@@ -21,16 +21,10 @@ namespace HALo.SideCar.Client.ViewModel
             DataTable dtPlayerArchival = manager.GetArchivalLastActivity(playerId, defaultPropertyId);
             return dtPlayerArchival;
         }
-        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             ClientManager manager = new ClientManager();
-            DataSet dsPlayerMassUploadIns = manager.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
-            return dsPlayerMassUploadIns;
-        }
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
-        {
-            ClientManager manager = new ClientManager();
-            bool updateStatus = manager.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            bool updateStatus = manager.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
             return updateStatus;
         }
         public UserLoginDataStore GetLoginDetails(string domain, string userName)
