@@ -1306,6 +1306,7 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARDBATCHUPLOAD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = true; }
                     }
                 }
             }
@@ -1724,6 +1725,7 @@ namespace HA.HALo.WebApp.BUSINESS
             objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
             objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
+            objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 
         }
         #endregion
