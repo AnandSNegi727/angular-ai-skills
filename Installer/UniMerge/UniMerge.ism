@@ -342,7 +342,7 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>AllFilesandExe</td><td>{87CC95FC-6A82-4E8C-87D7-1C6FA98BC096}</td><td>INSTALLDIR</td><td>8</td><td/><td>ati.loyalty.unimerge.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>AllFilesandExe</td><td>{87CC95FC-6A82-4E8C-87D7-1C6FA98BC096}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.unimerge.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
