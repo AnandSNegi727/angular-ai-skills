@@ -46,7 +46,7 @@ namespace BUSINESS.DAL
         private const string TransactionDate = "@transactionDate";
         private const string ResultSet = "@ResultSet";
         private const string PlayerArchivalData = "@PlayerArchivalData";
-        private const string UniversalPlayerID = "@UniversalPlayerID";
+        private const string UniversalPlayerID = "@UniversalPlayerIDs";
         private const string StopCodeStatus = "@StopCodeStatus";
         private const string IsUniverse = "@IsUniverse";
         private const string ArchiveFlag = "@ArchiveFlag";
@@ -107,7 +107,7 @@ namespace BUSINESS.DAL
                     {
                         using (DbCommand dbCommand = db.GetStoredProcCommand(uspPlayerArchivingDetailsStopCodeStatusUpd))
                         {
-                            database.AddInParameter(dbCommand, UniversalPlayerID, DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                            database.AddInParameter(dbCommand, UniversalPlayerID, SqlDbType.Structured, playerArchivalData);
                             database.AddInParameter(dbCommand, StopCodeStatus, DbType.String, stopCodeStatus);
                             database.AddInParameter(dbCommand, FromStopCodeStatus, DbType.String, fromStopCodeStatus);
                             database.AddInParameter(dbCommand, IsUniverse, DbType.Int32, isUniverse);
