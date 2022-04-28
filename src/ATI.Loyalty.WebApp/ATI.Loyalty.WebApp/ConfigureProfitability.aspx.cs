@@ -1,3 +1,21 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using BUSINESS.Utitlity;
+using HA.HALo.WebApp.App_Constants;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonHelper;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,25 +25,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Web;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.Common.Shared.Entity;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using BUSINESS.Utitlity;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BucketApiEnums;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
 
 namespace HA.HALo.WebApp
 {

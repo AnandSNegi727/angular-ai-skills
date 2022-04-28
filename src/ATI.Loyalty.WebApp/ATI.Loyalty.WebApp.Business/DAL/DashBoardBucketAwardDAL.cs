@@ -1,10 +1,8 @@
 using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
 using BUSINESS.Interfaces;
 using Entity;
-using ATI.Loyalty.Common.Data.TVPs;
-using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
 using System.Collections.Generic;
 using System.Data;
