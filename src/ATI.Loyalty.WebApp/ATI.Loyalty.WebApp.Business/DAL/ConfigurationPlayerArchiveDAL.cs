@@ -147,9 +147,9 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, Source, DbType.String, source);
-                        dbCommand.CommandTimeout = 120;
+                        dbCommand.CommandTimeout = 300;
                         ds = database.ExecuteDataSet(dbCommand);
-
+                        
                         scope.Complete();
 
                     }
