@@ -18099,7 +18099,7 @@ namespace HALo.SideCar.Business
                     {
                         using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingDetailsStopCodeStatus_upd"))
                         {
-                            database.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                            database.AddInParameter(dbCommand, "@UniversalPlayerIDs", SqlDbType.Structured, playerArchivalData);
                             database.AddInParameter(dbCommand, "@StopCodeStatus", DbType.String, stopCodeStatus);
                             database.AddInParameter(dbCommand, "@FromStopCodeStatus", DbType.String, fromStopCodeStatus);
                             database.AddInParameter(dbCommand, "@IsUniverse", DbType.Int32, isUniverse);

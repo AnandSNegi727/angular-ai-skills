@@ -138,6 +138,9 @@
   <data name="POPUP_TITLE" xml:space="preserve">
     <value>Award Details for Batch - </value>
   </data>
+  <data name="PRIVATE" xml:space="preserve">
+    <value>Private</value>
+  </data>
   <data name="RECORD_COUNT" xml:space="preserve">
     <value>Total Records</value>
   </data>

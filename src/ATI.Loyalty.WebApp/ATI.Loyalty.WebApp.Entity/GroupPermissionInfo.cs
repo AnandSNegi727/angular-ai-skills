@@ -3724,6 +3724,7 @@ namespace HA.HALo.WebApp.Entity
         /// </summary>
         public bool DELETEPRIVATEOFFER { get; set; }
         public bool VOIDPRIVATEAWARD { get; set; }
+        public bool VOIDPRIVATEAWARDBATCHUPLOAD { get; set; }
 
     }
 }
