@@ -13,7 +13,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetReport(string AdGroup, Int64 ReportType, string ReportName, bool? IsRestrictedPermission )
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Report_Get");
             db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, AdGroup);
             db.AddInParameter(dbCommand, "@ReportType", DbType.Int64, ReportType);
@@ -33,7 +34,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetProperty()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, true);
             //USP_UC_PL_PropPlay_Get
@@ -55,7 +57,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetReportDescription(long ln_ReportID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Report_GetById");
             if (ln_ReportID != 0)
             {
@@ -80,7 +83,8 @@ namespace HA.HALo.WebApp.Business
 
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ReportParameter_GetByReportId");
                 db.AddInParameter(dbCommand, "@ReportID", DbType.Int64, ln_ReportID);
 
@@ -110,7 +114,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetReportType()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ReportType_GetAll");
             try
             {

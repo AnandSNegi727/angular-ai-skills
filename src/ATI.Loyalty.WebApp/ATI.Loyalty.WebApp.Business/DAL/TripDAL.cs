@@ -34,7 +34,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Get");
 
             if (playerID != 0)
@@ -63,7 +64,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Trips");
 
             if (playerID != 0)
@@ -133,7 +135,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRating");
 
             if (ratingid != 0)
@@ -163,7 +166,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRatingList");
 
             if (playerID != 0)
@@ -193,7 +197,8 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
 
             if (propertyid != 0)
@@ -324,7 +329,8 @@ namespace HA.HALo.WebApp.Business
         {
 
             DataSet dsComp = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_InsertUserSetting");
 
             string settingTypeString, settingString;
@@ -368,7 +374,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet USP_UC_PL_TripHistory_GetUserSetting(string loginName)
         {
             DataSet dsComp = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_GetUserSetting");
 
             if (loginName.Length > 255)
@@ -395,7 +402,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet USP_UC_PL_TripHistory_getActiveTrip(long playerID)
         {
             DataSet dsComp = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_getActiveTrip");
 
             db.AddInParameter(dbCommand, "@playerID", DbType.Int64, playerID);

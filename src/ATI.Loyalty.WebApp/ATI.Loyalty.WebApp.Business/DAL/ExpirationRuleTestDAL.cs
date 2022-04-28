@@ -22,7 +22,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="objExpirationRuleInfo">The object expiration rule information.</param>
         public void InsertExpirationRules(ExpirationRuleInfo objExpirationRuleInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = null;
             int ret = 0;
 
@@ -118,7 +119,8 @@ namespace HA.HALo.WebApp.Business
             try
             {
 
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_CalNext");
                 db.AddInParameter(dbCommand, "@TimePeriod", DbType.Int64, iTimePeriod);
                 db.AddInParameter(dbCommand, "@ScheduleTimePeriodValue", DbType.Int64, ScheduleTimePeriodValue);

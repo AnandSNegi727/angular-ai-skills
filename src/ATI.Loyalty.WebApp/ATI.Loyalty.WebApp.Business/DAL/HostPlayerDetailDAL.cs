@@ -26,7 +26,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public HostPlayerDetailDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             _logger = new LogDAL();
         }
         #endregion
@@ -46,7 +47,8 @@ namespace BUSINESS.DAL
         public HostEntity GetActiveHostList()
         {
             var lst = new HostEntity();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_Host_GetActive");
@@ -102,7 +104,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerListByHost(long hostId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_Host_GetPlayerList");
@@ -120,7 +123,8 @@ namespace BUSINESS.DAL
         public List<HostEntity> GetHost()
         {
             var list = new List<HostEntity>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             
             try
             {
@@ -163,7 +167,8 @@ namespace BUSINESS.DAL
         public List<HostEntity> GetHostActive()
         {
             var list = new List<HostEntity>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
 
             try
             {
@@ -193,7 +198,8 @@ namespace BUSINESS.DAL
         public DataSet GetHostDetail(long hostId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_Host_GetByHostID");

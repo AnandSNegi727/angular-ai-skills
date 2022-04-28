@@ -115,7 +115,8 @@ namespace BUSINESS.DAL
             profitabilityDetail.PromoRedeemed = zeroFromattedAmount;
             profitabilityDetail.PromoExpired = zeroFromattedAmount;
             profitabilityDetail.PromoIssued = zeroFromattedAmount;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_PromoTourAmount_Get");
             db.AddInParameter(dbCommand, "@TourId", DbType.Int64, tourID);
             try
@@ -163,7 +164,8 @@ namespace BUSINESS.DAL
         /// <param name="profitabilityDetail"></param>
         public void GetOffersAwardsAndCompsOfTour(long tourID, ProfitabilityDetails profitabilityDetail)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             var dbCommand = db.GetStoredProcCommand("BUS.usp_NonPromoAwardOfferandCompsRedeemedAtTour_sel");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, profitabilityDetail.PropertyID);

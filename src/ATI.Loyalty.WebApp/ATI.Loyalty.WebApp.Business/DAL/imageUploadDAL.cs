@@ -19,7 +19,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Insert");
             int result = 0;
 
@@ -47,7 +48,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static byte[] getImagefromDatabase(long playerID,string imageType)
         {
             byte[] objArray = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Get");
             
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);

@@ -53,7 +53,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
         public bool PlayerCorporateInfoBulkInsert(CorporateRewardInfo corporateRewardInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(XCCnnString); 
             SqlConnection objSqlCon = null;
             try
             {
@@ -697,7 +698,8 @@ namespace HA.HALo.WebApp.BUSINESS
                     dtPlayerInfo.Rows.Add(corporateRewardInfo.CorporateRewardID, Convert.ToString(item.UniversalPlayerId), 0, "REDEEMER", item.IsActive);
             }
 
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(XCCnnString); 
             DataSet PlayerDS = new DataSet();
             SqlConnection objSqlCon = null;
             try

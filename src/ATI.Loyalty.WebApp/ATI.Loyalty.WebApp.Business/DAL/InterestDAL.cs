@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
 
         public InterestDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             _logger = new LogDAL();
         }
 
@@ -109,7 +110,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterest()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");
@@ -133,7 +135,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterest(long? ID = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");
@@ -157,7 +160,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterest(string Name)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetAll");

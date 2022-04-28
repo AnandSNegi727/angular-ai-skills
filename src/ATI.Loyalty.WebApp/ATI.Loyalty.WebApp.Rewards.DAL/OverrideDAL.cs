@@ -29,7 +29,8 @@ namespace HA.Flex.DAL
         /// </summary>
         public OverrideDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             _logger = new LogDAL();
         }
         #endregion

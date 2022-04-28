@@ -12,7 +12,8 @@ namespace BUSINESS.DAL
     {
         public DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_GETUSERPROPACCESS");

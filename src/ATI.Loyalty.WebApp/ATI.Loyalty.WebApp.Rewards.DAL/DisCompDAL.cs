@@ -20,7 +20,8 @@ namespace HA.Flex.DAL
         public DisCompDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
         }
         #region ADTLevel
         public List<ADTLevel> GetADTLevelList(long? ID)

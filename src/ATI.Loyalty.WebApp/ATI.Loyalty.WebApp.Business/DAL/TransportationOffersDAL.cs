@@ -25,7 +25,8 @@ namespace BUSINESS.DAL
         public List<TransportationOffer> GetActiveBucketAwardOffer()
         {
             List<TransportationOffer> listTransportationOffer = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllActiveBucketAward]");
 
             try
@@ -53,7 +54,8 @@ namespace BUSINESS.DAL
         public List<TransportationOffer> GetActiveCompItems()
         {
             List<TransportationOffer> listTransportationOffer = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_GetAll");
 
             try

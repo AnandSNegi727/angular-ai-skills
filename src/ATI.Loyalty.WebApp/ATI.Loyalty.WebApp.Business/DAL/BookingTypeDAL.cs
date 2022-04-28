@@ -31,7 +31,8 @@ namespace BUSINESS.DAL
         public static long InsertBcoBookingType(BcoBookingTypeInfo BcoBookingType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, BcoBookingType.BcoBookingTypeName);
@@ -64,7 +65,8 @@ namespace BUSINESS.DAL
         public static long UpdateBcoBookingType(BcoBookingTypeInfo BcoBookingType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, BcoBookingType.BcoBookingTypeId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, BcoBookingType.BcoBookingTypeName);
@@ -95,7 +97,8 @@ namespace BUSINESS.DAL
         public static List<BcoBookingTypeInfo> GetBcoBookingType(BcoBookingTypeInfo objEntity)
         {
             var objReturn = new List<BcoBookingTypeInfo>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Get");
 
             if (objEntity.ID > 0)

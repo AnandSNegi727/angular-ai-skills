@@ -28,7 +28,8 @@ namespace HA.HALo.WebApp.BUSINESS
 
         public ConfigADGroupDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
         }
 
@@ -42,7 +43,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<ADGroup> list = new List<ADGroup>();
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Get");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -81,7 +83,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Insert");
@@ -119,7 +122,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Update");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -154,7 +158,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             int deleted = 0;
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroup_Delete");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -188,7 +193,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
@@ -220,7 +226,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public List<ADGroupProperty> GetADGroupPropertyList(long ADGroupID)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             List<ADGroupProperty> adGroupPropertyList = new List<ADGroupProperty>();
 
@@ -257,7 +264,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetAllActiveProperties()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
 
@@ -276,7 +284,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetPropertyListByADGroups(string ADGroupIds, string ADGroupNames)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupPropXref_Get");
@@ -302,7 +311,8 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public bool SaveCompLimits(ADGroup adGroup)
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_AdGroupCompLimits_mrg");
             int ret = 0;
 

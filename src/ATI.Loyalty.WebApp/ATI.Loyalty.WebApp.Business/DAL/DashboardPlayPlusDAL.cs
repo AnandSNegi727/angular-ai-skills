@@ -17,7 +17,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand dbCommand = db.GetStoredProcCommand("[PPC].[PP_X_Transaction_GetByPlayerID]");
                 db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -38,7 +39,8 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand dbCommand = db.GetStoredProcCommand("[HPY].[PP_PL_PayPlus_GetByPlayerID]");
                 db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -57,7 +59,8 @@ namespace HA.HALo.WebApp.Business
             int res = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand dbCommand = db.GetStoredProcCommand("[HPY].[PP_PL_PayPlusFlag_GetByPlayerID]");
                 db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
                 res = Convert.ToInt32(db.ExecuteScalar(dbCommand));

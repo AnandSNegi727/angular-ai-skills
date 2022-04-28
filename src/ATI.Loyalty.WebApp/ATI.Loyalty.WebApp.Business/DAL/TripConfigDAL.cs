@@ -42,7 +42,8 @@ namespace BUSINESS.DAL
         public TripConfiguration GetTripDetailsById(long tripID)
         {
             TripConfiguration tripConfig = new TripConfiguration();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("DBO.usp_UC_X_GetTripDetails");
             db.AddInParameter(dbCommand, "@TripID", DbType.Int64, tripID);
             try
@@ -117,7 +118,8 @@ namespace BUSINESS.DAL
         public List<TripConfiguration> GetTripsConfiguration()
         {
             List<TripConfiguration> trips = new List<TripConfiguration>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("DBO.usp_UC_X_GetTrips");
             try
             {
@@ -151,7 +153,8 @@ namespace BUSINESS.DAL
         public List<TripEvents> GetEvents()
         {
             List<TripEvents> events = new List<TripEvents>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("DBO.usp_UC_X_GetTripEvents");
             try
             {
@@ -185,7 +188,8 @@ namespace BUSINESS.DAL
         public long InsertTrip(TripConfiguration tripConfig)
         {
             long tripIdentity = -1;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_TripDetails_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, tripConfig.Name);
@@ -238,7 +242,8 @@ namespace BUSINESS.DAL
         public long UpdateTrip(TripConfiguration tripConfig)
         {
             long tripIdentity = 1;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_TripDetails_Update");
 
             db.AddInParameter(dbCommand, "@TripID", DbType.Int64, tripConfig.TripID);
@@ -290,7 +295,8 @@ namespace BUSINESS.DAL
         public DataSet GetTripTypeList()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_GetTripTypes]");
 
             try

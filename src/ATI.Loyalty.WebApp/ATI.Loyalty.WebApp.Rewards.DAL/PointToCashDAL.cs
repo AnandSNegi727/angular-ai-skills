@@ -33,7 +33,8 @@ namespace HA.Flex.DAL
         public PointToCashDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
         }
         public List<LookupInfo> GetPointToCashScheduleTypeLookup()
         {

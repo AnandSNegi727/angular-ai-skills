@@ -55,7 +55,8 @@ namespace HA.Flex.DAL
 
         public MonitorDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
         }
         public List<ServiceInfo> GetServiceInfos(string dummy)
         {

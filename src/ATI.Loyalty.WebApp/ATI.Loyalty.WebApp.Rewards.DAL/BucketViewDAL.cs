@@ -45,7 +45,8 @@ namespace HA.Flex.DAL
         public BucketViewDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
         }
 
         public List<BucketViewException>  GetBucketViewExceptionList(long? BucketViewExceptionID, long? BucketViewID)

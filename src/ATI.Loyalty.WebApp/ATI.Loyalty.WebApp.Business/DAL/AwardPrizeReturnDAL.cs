@@ -49,7 +49,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardPrizeReturnDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
             _logger = new LogDAL();
         }
         #endregion
@@ -117,7 +118,8 @@ namespace BUSINESS.DAL
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
                 DbCommand cmd = db.GetStoredProcCommand(AWA_UCPL_PrizeRedemptionDetail_ByID);
                 db.AddInParameter(cmd, "@PrizeRedemptionID", DbType.Int64, prizeRedemptionID);
                 if(prizeId>0)

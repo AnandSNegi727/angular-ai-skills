@@ -16,7 +16,8 @@ namespace HA.HALo.WebApp.Business
 
         public STTransactionDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
         }
 
         public long TransactionInsert(STTransaction one)

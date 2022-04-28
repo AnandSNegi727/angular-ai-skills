@@ -40,7 +40,8 @@ namespace HA.Flex.DAL
         {
             logger = new LogDAL();
 
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
+            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
 
         }
 
