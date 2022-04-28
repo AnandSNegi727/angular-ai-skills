@@ -18057,11 +18057,25 @@ namespace HALo.SideCar.Business
             return lstExclusionPlan;
         }
 
-        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        /// <summary>Insert and upadte the archived player.</summary>       
+        /// <param name="playerArchivalData">The Player Archival data.</param>
+        /// <param name="operationType">The Operation Type identifier.</param>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="source">The source identifier.</param>
+        /// <param name="authorizerId">The authorizer identifier.</param>
+        /// <param name="resultSet">The authorizer identifier.</param>
+        /// <param name="stopCodeStatus">The stop code status identifier.</param>
+        /// <param name="fromStopCodeStatus">The From stop code status identifier.</param>
+        /// <param name="isUniverse">universe identifier.</param>
+        /// <param name="archiveFlag">The achive flag identifier.</param>
+        /// <param name="propertyId">The property identifier.</param>
+        /// <returns></returns>
+        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
+            int result = 0;
             Database db = DatabaseFactory.CreateDatabase();
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
-            DataSet ds = new DataSet();
+            bool updateStatus = false;
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -18074,50 +18088,34 @@ namespace HALo.SideCar.Business
                         database.AddInParameter(dbCommand, "@source", DbType.String, source);
                         database.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, "@ResultSet", DbType.Int32, 0);
-                        ds = database.ExecuteDataSet(dbCommand);
+                        result = database.ExecuteNonQuery(dbCommand);
                         scope.Complete();
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                ErrorLogInfo objErr = new ErrorLogInfo();
-                objErr.Active = true;
-                objErr.LogDate = DateTime.Now;
-                objErr.LogMessage = ex.ToString();
-                objErr.LogType = MethodBase.GetCurrentMethod().Name;
-                objErr.SourceType = LOYALTY_LITE;
-                LogError(objErr);
-            }
-            return ds;
-        }
-
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
-        {
-            Database db = DatabaseFactory.CreateDatabase();
-            SqlDatabase database = new SqlDatabase(db.ConnectionString);
-            bool updateStatus = false;
-            try
-            {
-                using (TransactionScope transScope = new TransactionScope())
+                updateStatus = result == -1 ? true : false;
+                if (updateStatus)
                 {
-                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingDetailsStopCodeStatus_upd"))
+                    using (TransactionScope transScope = new TransactionScope())
                     {
-                        database.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
-                        database.AddInParameter(dbCommand, "@StopCodeStatus", DbType.String, stopCodeStatus);
-                        database.AddInParameter(dbCommand, "@FromStopCodeStatus", DbType.String, fromStopCodeStatus);
-                        database.AddInParameter(dbCommand, "@IsUniverse", DbType.Int32, isUniverse);
-                        database.AddInParameter(dbCommand, "@ArchiveFlag", DbType.Int32, archiveFlag);
-                        database.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
-                        database.AddInParameter(dbCommand, "@source", DbType.String, source);
-                        database.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerId);
-                        database.AddInParameter(dbCommand, "@UserID", DbType.Int32, userId);
-                        database.AddInParameter(dbCommand, "@OperationType", DbType.String, operationType);
-                        var result = database.ExecuteNonQuery(dbCommand);
-                        updateStatus = result == -1 ? true : false;
-                        transScope.Complete();
-                        transScope.Dispose();
+                        using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingDetailsStopCodeStatus_upd"))
+                        {
+                            database.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                            database.AddInParameter(dbCommand, "@StopCodeStatus", DbType.String, stopCodeStatus);
+                            database.AddInParameter(dbCommand, "@FromStopCodeStatus", DbType.String, fromStopCodeStatus);
+                            database.AddInParameter(dbCommand, "@IsUniverse", DbType.Int32, isUniverse);
+                            database.AddInParameter(dbCommand, "@ArchiveFlag", DbType.Int32, archiveFlag);
+                            database.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
+                            database.AddInParameter(dbCommand, "@source", DbType.String, source);
+                            database.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerId);
+                            database.AddInParameter(dbCommand, "@UserID", DbType.Int32, userId);
+                            database.AddInParameter(dbCommand, "@OperationType", DbType.String, operationType);
+                            result = database.ExecuteNonQuery(dbCommand);
+                            updateStatus = result == -1 ? true : false;
+                            transScope.Complete();
+                            transScope.Dispose();
+                        }
                     }
+
                 }
             }
             catch (Exception ex)
@@ -18131,7 +18129,6 @@ namespace HALo.SideCar.Business
                 LogError(objErr);
                 updateStatus = false;
             }
-
             return updateStatus;
         }
 
