@@ -122,7 +122,22 @@
                                                                     </asp:Label>
                                                                 </ItemTemplate>
                                                             </asp:TemplateField>
-
+                                                              <asp:TemplateField>
+                                                                <HeaderTemplate>
+                                                                    <div class="row">
+                                                                        <div class="col text-left">
+                                                                           <%= Localize("PRIVATE") %>
+                                                                        </div>
+                                                                    </div>
+                                                                </HeaderTemplate>
+                                                                <ItemTemplate>
+                                                                    <asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
+																						ToolTip='<%# Eval("IsPrivate").ToString() == "True" ? Globalize("Y") : Globalize("N") %>'>
+                                    <%# Eval("IsPrivate").ToString()  == "True" ? Globalize("Y") : Globalize("N")%>                                                            
+																					</asp:Label>
+                                                                    <asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# Eval("IsPrivate") %>' />
+                                                                </ItemTemplate>
+                                                            </asp:TemplateField>
                                                             <asp:TemplateField>
                                                                 <HeaderTemplate>
                                                                     <div class="row">

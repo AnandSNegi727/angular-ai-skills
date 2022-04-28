@@ -3533,7 +3533,7 @@ namespace HALo.SideCar.Business
         public static DataSet adjustplayerStatus(StatusInfo objstatus)
         {
             DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TierManualAdjust_mrg");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, objstatus.PlayerId);
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, objstatus.TierID);
@@ -18099,7 +18099,7 @@ namespace HALo.SideCar.Business
                     {
                         using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingDetailsStopCodeStatus_upd"))
                         {
-                            database.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                            database.AddInParameter(dbCommand, "@UniversalPlayerIDs", SqlDbType.Structured, playerArchivalData);
                             database.AddInParameter(dbCommand, "@StopCodeStatus", DbType.String, stopCodeStatus);
                             database.AddInParameter(dbCommand, "@FromStopCodeStatus", DbType.String, fromStopCodeStatus);
                             database.AddInParameter(dbCommand, "@IsUniverse", DbType.Int32, isUniverse);
