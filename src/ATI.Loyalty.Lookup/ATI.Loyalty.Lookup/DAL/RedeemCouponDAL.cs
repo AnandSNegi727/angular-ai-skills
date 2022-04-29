@@ -11,7 +11,8 @@ namespace BalanceLookupWidget.DAL
     public static class RedeemCouponDAL
     {
         #region Variables, Properties & Objects
-        static readonly Database Db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+        DatabaseProviderFactory factory = new DatabaseProviderFactory();
+        static readonly Database Db = factory.Create(Constants.HaLoCoreDb);
         #endregion
 
         /// <summary>

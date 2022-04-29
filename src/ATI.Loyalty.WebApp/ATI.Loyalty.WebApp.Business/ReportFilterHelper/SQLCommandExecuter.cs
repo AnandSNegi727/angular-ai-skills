@@ -23,7 +23,8 @@ namespace BUSINESS.ReportFilterHelper
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString))
                 {
                     using (SqlCommand cmd = new SqlCommand(reportCommandJsonModel.CommandName, con))

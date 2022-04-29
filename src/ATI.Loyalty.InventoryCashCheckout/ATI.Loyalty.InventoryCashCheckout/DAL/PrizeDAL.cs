@@ -20,7 +20,8 @@ namespace GiftPointsRedemptionClient.DAL
         /// <summary>
         /// The database
         /// </summary>
-        static readonly Database Db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+        DatabaseProviderFactory factory = new DatabaseProviderFactory();
+        static readonly Database Db = factory.Create(Constants.HaLoCoreDb);
         #endregion
 
         /// <summary>

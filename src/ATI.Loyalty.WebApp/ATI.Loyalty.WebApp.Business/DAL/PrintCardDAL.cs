@@ -26,7 +26,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPrintcardDetails(long PlayerId)
         {
             DataSet dsPrintCard = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_CardRePrint_GetAll");
             if (PlayerId > 0)
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, PlayerId);
@@ -51,7 +52,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPrintTemplateFormate(long lnFormId)
         {
             DataSet dsPrintCard = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_Form_Get");
             db.AddInParameter(Dbcmd, "FormId", DbType.Int64, lnFormId);
 
@@ -74,7 +76,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetCardSuffix(long lnPlayerID)
         {
             DataSet dsPrintCard = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_Card_GetCardSuffix");
             db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, lnPlayerID);
 
@@ -102,7 +105,8 @@ namespace HA.HALo.WebApp.Business
         public int InsertPrintCardDetails(string CreatedBy, long PropertyId, long PlayerId, int PrintCount)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_CardReprint_Ins");
             if (string.IsNullOrEmpty(CreatedBy) == false)
             {
@@ -136,7 +140,8 @@ namespace HA.HALo.WebApp.Business
         public int CheckPlayerDailyPrintLimit(long PlayerId, long PropertyId, bool IsReIssue = false)
         {
             DataSet dsPrintCardLimit = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand Dbcmd = db.GetStoredProcCommand(CHECKPLAYERDAILYPRINTLIMIT);
             if (PlayerId > 0)
                 db.AddInParameter(Dbcmd, PLAYERID, DbType.Int64, PlayerId);
@@ -168,7 +173,8 @@ namespace HA.HALo.WebApp.Business
         {
             string StrMessage = "";
             DataSet dsPrintCardLimit = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_SystemMessage_GetFirst");
             if (MessageConfigID > 0)
                 db.AddInParameter(Dbcmd, "MessageConfigID", DbType.Int64, MessageConfigID);
@@ -202,7 +208,8 @@ namespace HA.HALo.WebApp.Business
         public int PrintCardCount(long PlayerID)
         {
             int result = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Card_GetActiveCount");
             db.AddInParameter(dbCommand, "@playerID", DbType.Int64, PlayerID);
             try
@@ -226,7 +233,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetCardTrackData(long propertyId, long playerId, bool isReissue = false)
         {
             DataSet dsResult = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardPrintInfo_GetTrackInfo");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);

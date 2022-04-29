@@ -29,7 +29,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public HostTypeDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -38,7 +39,8 @@ namespace BUSINESS.DAL
         public DataSet GetActiveHostTypes()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_HostType_GetActive");

@@ -31,7 +31,8 @@ namespace BUSINESS.DAL
         public List<ReportConfiguration> GetReportsConfigurationDetails(long reportType)
         {
             List<ReportConfiguration> lstReportConfiguration = new List<ReportConfiguration>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Report_GetAll");
 
             try
@@ -59,7 +60,8 @@ namespace BUSINESS.DAL
         {
             long retValue = 0;
 
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("dbo.usp_UpdateReportsStatus");
@@ -89,7 +91,8 @@ namespace BUSINESS.DAL
         public DataSet GetReportTypes()
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ReportType_GetAll");
 
             try

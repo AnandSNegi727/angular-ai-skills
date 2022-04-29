@@ -40,7 +40,8 @@ namespace BUSINESS
         public long GetRunId(string fileName, long interFaceId, string userId, long propId)
         {
             long runId = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_MU_OnboardingRun_Insert");
             db.AddInParameter(dbCommand, "UpdateType", DbType.Int64, interFaceId);
             db.AddInParameter(dbCommand, "FileName", DbType.String, fileName);
@@ -145,7 +146,8 @@ namespace BUSINESS
         public int BulkInsertUniversalIds(DataTable dtUniversalIds, DateTimeOffset dateTimeOffset, long runId)
         {
             int id = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             using (DbConnection con = db.CreateConnection())
             {
                 try
@@ -196,7 +198,8 @@ namespace BUSINESS
         public DataSet GetErrorLogs(long? runId)
         {
             DataSet dataSet = new DataSet();
-             Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+             DatabaseProviderFactory factory = new DatabaseProviderFactory();
+             Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
             dataSet = db.ExecuteDataSet(dbCommand);
@@ -246,7 +249,8 @@ namespace BUSINESS
         /// <returns></returns>
         public IDataReader GetBulkErrors(long? runId)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
             return db.ExecuteReader(dbCommand);

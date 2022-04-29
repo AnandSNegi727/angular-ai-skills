@@ -27,7 +27,8 @@ namespace BUSINESS.DAL
 
         public CompItemExpirationDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
         public List<TimePeriodEntity> GetTimePeriodOptions(bool isHourRequired)
@@ -226,7 +227,8 @@ namespace BUSINESS.DAL
         }
         public int InsertCompItemExpirationSchedule(CompItemExpirationSchedules compItemExpirationSchedule, int userId, long menuId, bool IsUpdate)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("usp_CompItemExpirationSchedules_mrg");

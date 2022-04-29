@@ -16,7 +16,8 @@ namespace BUSINESS
 		public static decimal GetAdjustmentsLimits(string ADGroupIds)
 		{
 			decimal maxLimit = 0;
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create();
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ADGroupEntryAdjustmentLimits_GetByADGroup");
 
 			db.AddInParameter(dbCommand, "@ADGroupNameList", DbType.String, ADGroupIds);
@@ -34,7 +35,8 @@ namespace BUSINESS
 		public static decimal GetAdjustmentsLimitsByID(long ADGroupId)
 		{
 			decimal maxLimit = 0;
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create();
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ADGroupEntryAdjustmentLimits_Get");
 
 			db.AddInParameter(dbCommand, "@ADGroupId", DbType.Int64, ADGroupId);
@@ -51,7 +53,8 @@ namespace BUSINESS
 
 		public static long AdjustmentsLimits_InsertUpdate(ADGroupEntryAdjustmentLimits ADGroupEntryAdjustmentLimits)
 		{
-			Database db = DatabaseFactory.CreateDatabase();
+   DatabaseProviderFactory factory = new DatabaseProviderFactory();
+			Database db = factory.Create();
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ADGroupEntryAdjustmentLimits_InsertUpdate");
 			long result = 0;
 

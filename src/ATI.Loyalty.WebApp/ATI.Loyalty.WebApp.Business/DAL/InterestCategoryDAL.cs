@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
 
         public InterestCategoryDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         public long Insert_InterestCategory(InterestCategoryEntity entity)
@@ -81,7 +82,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterestCategory()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InterestCategory_GetAll");
@@ -104,7 +106,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterestCategory(long? ID = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InterestCategory_GetAll");
@@ -127,7 +130,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterestCategory(string Name)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InterestCategory_GetAll");

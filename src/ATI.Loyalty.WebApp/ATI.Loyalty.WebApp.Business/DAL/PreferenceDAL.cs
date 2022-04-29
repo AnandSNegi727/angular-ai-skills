@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public PreferenceDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -67,7 +68,8 @@ namespace BUSINESS.DAL
         public DataSet GetPreferencePreview(long PlayerID, long? PropertyID, long? PreferenceCategoryID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PreferencePreview_Get");
@@ -87,7 +89,8 @@ namespace BUSINESS.DAL
         public DataSet GetPreferenceByID(long PreferenceID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Preference_GetByID");
@@ -109,7 +112,8 @@ namespace BUSINESS.DAL
         public List<PreferenceProperty> ADGroupUserPropertyAccess(string groupList)
         {
             List<PreferenceProperty> lstProperty = new List<PreferenceProperty>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             //DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_GETUSERPROPACCESS");
@@ -140,7 +144,8 @@ namespace BUSINESS.DAL
         public List<PreferenceProperty> GetAllActiveProperty()
         {
             List<PreferenceProperty> lstProperty = new List<PreferenceProperty>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetAll");
@@ -168,7 +173,8 @@ namespace BUSINESS.DAL
         public DataSet GetCategoryByPropertyID(long? PropertyId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategory_GetByPropertyID");
@@ -186,7 +192,8 @@ namespace BUSINESS.DAL
         public DataSet GetPreferenceEntryByKey(long ID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PreferenceEntry_GetByKey");
@@ -203,7 +210,8 @@ namespace BUSINESS.DAL
         public DataSet GetByKey(long ID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Preference_GetByKey");
@@ -220,7 +228,8 @@ namespace BUSINESS.DAL
         public DataSet GetActive(long PlayerID, long? PropertyID,long? PreferenceCategoryID,string GroupList, string User, bool ADGroup = false)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Preference_GetActive");
@@ -242,7 +251,8 @@ namespace BUSINESS.DAL
         public DataSet GetPreferenceEntryByPreference(long PreferenceID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PreferenceEntry_GetByPreference");

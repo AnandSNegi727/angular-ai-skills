@@ -18,7 +18,8 @@ namespace BUSINESS.DAL
         public List<PropertyNetworkSubnetConfig> PropertyNetworkSubnetConfig_GET(long propertyID, bool visibility = true)
         {
             var lstIPRange = new List<PropertyNetworkSubnetConfig>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_GET]");
 
             if (propertyID > 0)
@@ -90,7 +91,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPropertyByName(string name = null, string propList = null)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Property_GetByName]");
             if (!string.IsNullOrEmpty(name))
             {
@@ -115,7 +117,8 @@ namespace BUSINESS.DAL
         public long UpdateNetworkRange(long ID, string UpdatedBy)
         {
             long result = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_UPDATE]");
             try
@@ -137,7 +140,8 @@ namespace BUSINESS.DAL
             try
             {
 
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_INSERT]");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);

@@ -15,7 +15,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetTierExpirationRule(long ln_TierExpirationRuleID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Get");
             if (ln_TierExpirationRuleID != 0)
                 db.AddInParameter(dbCommand, "@TierExpirationRuleID", DbType.Int32, ln_TierExpirationRuleID);
@@ -34,7 +35,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetAllTierExpirationRule(long ln_TierExpirationRuleID)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Get");
             if (ln_TierExpirationRuleID == 0)
                 db.AddInParameter(dbCommand, "@TierExpirationRuleID", DbType.Int32, ln_TierExpirationRuleID);

@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public CommentTypeDal()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -38,7 +39,8 @@ namespace BUSINESS.DAL
         public DataSet GetActiveCommentTypes()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_X_CommentType_GetAll");
@@ -54,7 +56,8 @@ namespace BUSINESS.DAL
         public CommentType GetCommentTypesByID(long ID)
         {
             CommentType commentType = null;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_X_CommentType_GetAll");

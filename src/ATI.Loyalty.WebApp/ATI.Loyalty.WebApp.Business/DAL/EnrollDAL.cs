@@ -19,7 +19,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static int SignatureToDatabase(long playerID, byte[] signature, string loginName)
         {
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Signature_InsertOrUpdate");
             int result = 0;
 
@@ -44,7 +45,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static byte[] getSignaturefromDatabase(long playerID)
         {
             byte[] objArray = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_GetFirst");
             
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);
@@ -71,7 +73,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public static byte[] getHeadShotfromDatabase(long playerID)
         {
             byte[] objArray = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerImage_GetFirst");
 
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);

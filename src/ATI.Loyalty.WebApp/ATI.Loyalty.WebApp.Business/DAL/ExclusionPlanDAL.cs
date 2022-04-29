@@ -16,7 +16,8 @@ namespace BUSINESS.DAL
         public static DataSet GetTimePeriod(long? TimePeriodID = null, string TimePeriod = null, string TimePeriodName = null, string TimePeriodDesc = null, bool? Active = null, DateTime? CreatedDate = null, string CreatedBy = null, DateTime? UpdatedDate = null, string UpdatedBy = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_TimePeriod_Get");
             
             try
@@ -34,7 +35,8 @@ namespace BUSINESS.DAL
         public static DataSet GetConfigurationProperty()
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             //DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetAll");
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetActive"); 
             try
@@ -51,7 +53,8 @@ namespace BUSINESS.DAL
         public static DataSet GetStatusCodeByProperty(long propertyId)
         {
             DataSet dsCode = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_StatusCode_GetByPropertyID");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
 
@@ -68,7 +71,8 @@ namespace BUSINESS.DAL
         public static long AddUpdateExclusionPlan(ExclusionPlan objExclusionEntity)
         {
             long iret = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExclusionPlan_InsUpd");
             if (objExclusionEntity.ExclusionPlanId != null)
                 db.AddInParameter(dbCommand, "@ExclusionPlanID", DbType.Int64, objExclusionEntity.ExclusionPlanId);
@@ -95,7 +99,8 @@ namespace BUSINESS.DAL
         public static long AddUpdateExclusionProperty(long ExclusionPlanID, long PropertyId, long StatusCode, long dapID, bool isSave, string EncryptedPropertyKey = null, string EncryptedExclusionPlanID = null)
         {
             long iret = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExclusionPlanProp_InsUpdDel");
             db.AddInParameter(dbCommand, "@ExclusionPlanID", DbType.Int64, ExclusionPlanID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyId);
@@ -124,7 +129,8 @@ namespace BUSINESS.DAL
             try
             {
 
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ExclusionPlan_Get");
                 if (Active != null)
                     db.AddInParameter(dbCommand, "@Active", DbType.Boolean, Active);
@@ -154,7 +160,8 @@ namespace BUSINESS.DAL
         public static DataSet GetPropertyDetails(long exclusionPlanId)
         {
             DataSet dsPropertyDetails = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ExclusionPlan_GetByID");
             db.AddInParameter(dbCommand, "@exclusionPlanID", DbType.Int64, exclusionPlanId);
             try
@@ -178,7 +185,8 @@ namespace BUSINESS.DAL
             long affectedRows = 0;
              try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ExclusionPlan_Delete");
                 db.AddInParameter(dbCommand, "@ExclusionPlanID", DbType.Int64, ExclusionPlanID);
 
@@ -201,7 +209,8 @@ namespace BUSINESS.DAL
             long iret = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_IsPatronsAssignedInExclusionPlan");
                 db.AddInParameter(dbCommand, "@DecryptExclusionPlanID", DbType.String, DecryptExclusionPlanID);
 
@@ -218,7 +227,8 @@ namespace BUSINESS.DAL
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ExclusionPlanPropXRef_Delete");
                 db.AddInParameter(dbCommand, "@ExclusionPlanID", DbType.Int64, ExclusionPlanID);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyId);
@@ -234,7 +244,8 @@ namespace BUSINESS.DAL
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_ExclusionPlanSortOrder");
                 db.AddInParameter(dbCommand, "@MoveFrom", DbType.Int64, moveFrom);
                 db.AddInParameter(dbCommand, "@MoveTo", DbType.Int64, moveTo);

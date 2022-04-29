@@ -16,7 +16,8 @@ namespace BatchEnrollCardPrint.DAL
         {
             var result = new List<States>();
             long countryCodeMasterId = 0;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CountryCodeMaster_GetAll");
 
             db.AddInParameter(dbCommand, "@CountryCode", DbType.String, "USA");

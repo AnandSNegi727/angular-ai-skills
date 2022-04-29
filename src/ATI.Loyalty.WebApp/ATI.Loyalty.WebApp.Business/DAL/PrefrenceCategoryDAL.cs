@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
 
         public PrefrenceCategoryDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         public long Insert_PreferenceCategory(PreferenceCategoryEntity entity)
@@ -83,7 +84,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPreferenceCategory()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategory_GetAll");               
@@ -102,7 +104,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPreferenceCategory(long? ID = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategory_GetAll");
@@ -121,7 +124,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPreferenceCategory(string Name, bool? Active)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategory_GetAll");
@@ -140,7 +144,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPreferenceCategoryProperty(long? ID = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PreferenceCategoryProperty_GetAll");

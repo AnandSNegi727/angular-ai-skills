@@ -26,7 +26,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public HostPlayerDetailDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -46,7 +47,8 @@ namespace BUSINESS.DAL
         public HostEntity GetActiveHostList()
         {
             var lst = new HostEntity();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_Host_GetActive");
@@ -102,7 +104,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerListByHost(long hostId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_Host_GetPlayerList");
@@ -120,7 +123,8 @@ namespace BUSINESS.DAL
         public List<HostEntity> GetHost()
         {
             var list = new List<HostEntity>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             
             try
             {
@@ -163,7 +167,8 @@ namespace BUSINESS.DAL
         public List<HostEntity> GetHostActive()
         {
             var list = new List<HostEntity>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
 
             try
             {
@@ -193,7 +198,8 @@ namespace BUSINESS.DAL
         public DataSet GetHostDetail(long hostId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_H_Host_GetByHostID");
@@ -210,7 +216,8 @@ namespace BUSINESS.DAL
         public long PlayerHostDetail_Primary_Update(long playerId, string userId, long? sourcePropertyID, DataTable dtPrimaryHosts)
         {
             long saved = 0;
-            var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = (SqlDatabase)factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerHostDetail_Primary_Update");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@Source", DbType.String, StaticGlobalValues._source);
@@ -233,7 +240,8 @@ namespace BUSINESS.DAL
         {
             var ds = new DataSet();
             int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
-            var db = (SqlDatabase)DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = (SqlDatabase)factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PlayerHostDetail_Bulk_Primary_Update);
             dbCommand.CommandTimeout = timeout;
             db.AddInParameter(dbCommand, "@Source", DbType.String, StaticGlobalValues._source);

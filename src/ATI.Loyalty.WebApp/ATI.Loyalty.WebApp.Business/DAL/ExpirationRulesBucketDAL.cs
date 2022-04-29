@@ -47,7 +47,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetExpirationRules()
         {
             DataSet dsExpirationRules = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_BalanceExpirationRules_sel");
 
             dsExpirationRules = db.ExecuteDataSet(dbCommand);
@@ -59,7 +60,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetExpirationSchedule(long balanceExpirationRuleId)
         {
             DataSet dsSchedules = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);        
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);        
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_ExpirationSchedules_sel");
             db.AddInParameter(dbCommand, "@BalanceExpirationRuleID", DbType.Int16, balanceExpirationRuleId);
             dsSchedules = db.ExecuteDataSet(dbCommand);
@@ -68,7 +70,8 @@ namespace HA.HALo.WebApp.Business
 
         public short InsertExpirationRule(Ati.Buckets.Models.BO.ExpirationRule expirationRule, int userId, long menuId, bool IsUpdate)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("usp_BalanceExpirationRules_mrg");
@@ -120,7 +123,8 @@ namespace HA.HALo.WebApp.Business
 
         public long InsertExpirationSchedule(Ati.Buckets.Models.BO.ExpirationSchedule expirationSchedule, int userId, long menuId, bool IsUpdate)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("usp_ExpirationSchedules_mrg");
@@ -167,7 +171,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetExpirationMethod()
         {
             DataSet dsExpirationMethods = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpireMethod_Get");
             dsExpirationMethods = db.ExecuteDataSet(dbCommand);
 
@@ -183,7 +188,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSpecificExpirationRules(long lExpirationRuleId)
         {
             DataSet dsExpirationRules = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_Get");
             db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, lExpirationRuleId);
             dsExpirationRules = db.ExecuteDataSet(dbCommand);
@@ -198,7 +204,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public IDataReader GetExpirationRuleTransactionTypes(long l_ExpirationRuleId)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRuleTransactionTypeXRef_Get");
             db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, l_ExpirationRuleId);
             try
@@ -218,7 +225,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public long InsertExpirationRules(ExpirationRuleInfo expirationRule)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             int ret = 0;
             string transactionTypes = string.Empty;
@@ -311,7 +319,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public IDataReader GetSeedBuckeRanges(Int16 expirationRuleId)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_BucketSeedingRules_sel");
             db.AddInParameter(dbCommand, "@BalanceExpirationRuleID", DbType.Int16, expirationRuleId);
             try
@@ -326,7 +335,8 @@ namespace HA.HALo.WebApp.Business
 
         public Int16 InsertExpirationBucketSeeding(Ati.Buckets.Models.BO.ExpirationBucketSeeding expirationBucketSeeding, int userId, long menuId, bool IsUpdate)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("usp_BucketSeeding_mrg");
@@ -477,7 +487,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetBucketExpirationSeeding(long balanceExpirationRuleId)
         {
             DataSet dsSchedules = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_BucketSeeding_sel");
             db.AddInParameter(dbCommand, "@BalanceExpirationRuleID", DbType.Int16, balanceExpirationRuleId);
             dsSchedules = db.ExecuteDataSet(dbCommand);

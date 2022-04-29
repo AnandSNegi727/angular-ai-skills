@@ -20,7 +20,8 @@ namespace HA.Flex.DAL
         public DisCompDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
         #region ADTLevel
         public List<ADTLevel> GetADTLevelList(long? ID)

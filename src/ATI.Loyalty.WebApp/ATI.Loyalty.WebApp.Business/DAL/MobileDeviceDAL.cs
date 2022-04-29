@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public MobileDeviceDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -43,7 +44,8 @@ namespace BUSINESS.DAL
         public List<MobileDeviceEntity> GetMobileDevice(MobileDeviceEntity mDevice)
         {
             var list = new List<MobileDeviceEntity>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_Devices_get");
             if (mDevice.Status != null)
                 _db.AddInParameter(dbCommand, "@Status", DbType.String, mDevice.Status);
@@ -90,7 +92,8 @@ namespace BUSINESS.DAL
         public List<UC_X_DeviceOwnership> GetAllActive_UC_X_DeviceOwnership()
         {
             var list = new List<UC_X_DeviceOwnership>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_DeviceOwnership_get");
             try
             {
@@ -118,7 +121,8 @@ namespace BUSINESS.DAL
         public List<UC_X_DeviceType> GetAllActive_UC_X_DeviceType()
         {
             var list = new List<UC_X_DeviceType>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_DeviceType_get");
             try
             {
@@ -146,7 +150,8 @@ namespace BUSINESS.DAL
         public DataSet GetByDeviceID_UC_L_ActionLog(long DeviceID)
         {
             var _ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_L_ActionLog_getbydeviceid");
             _db.AddInParameter(dbCommand, "@DeviceID", DbType.Int64, DeviceID);
             try
@@ -167,7 +172,8 @@ namespace BUSINESS.DAL
         public long UpdateMobileDevice(MobileDeviceEntity mDevice)
         {
             long deviceId = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("mob.UC_X_Devices_upd");
             db.AddInParameter(dbCommand, "@DeviceId", DbType.Int64, mDevice.DeviceID);
             db.AddInParameter(dbCommand, "@Status", DbType.String, mDevice.Status);
@@ -190,5 +196,4 @@ namespace BUSINESS.DAL
 
     }
 }
-
 

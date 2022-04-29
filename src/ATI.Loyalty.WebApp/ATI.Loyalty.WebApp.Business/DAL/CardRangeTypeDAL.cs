@@ -28,7 +28,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public CardRangeTypeDal()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -37,7 +38,8 @@ namespace BUSINESS.DAL
         public DataSet GetActiveCardRangeTypes()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetActive");
@@ -122,7 +124,8 @@ namespace BUSINESS.DAL
         public DataSet Get_All(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetAll");
@@ -142,7 +145,8 @@ namespace BUSINESS.DAL
         public DataSet GetByKey(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetByKey");
@@ -159,7 +163,8 @@ namespace BUSINESS.DAL
         public DataSet GetCount(CardRangeType cardRangeType)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetCount");
@@ -183,7 +188,8 @@ namespace BUSINESS.DAL
         public DataSet GetFirst(CardRangeType comment)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CardRangeType_GetFirst");

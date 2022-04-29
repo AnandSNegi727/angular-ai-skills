@@ -25,7 +25,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getADDomains()
         {
             DataSet dsAddomain = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_U_ADDomains_GetAll");
             try
             {
@@ -50,7 +51,8 @@ namespace HA.HALo.WebApp.Business
         /// <param name="ipAddress">The ip address.</param>
         public void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_L_OverrideLog_LoginResult");
             try
             {
@@ -106,7 +108,8 @@ namespace HA.HALo.WebApp.Business
         public static DataSet getADUserGroupByAuth(string Username)
         {
             var ds = new DataSet();
-            var db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_U_GetADGroupName");
             db.AddInParameter(dbCommand, "@UserName", DbType.String, Username);
             try
