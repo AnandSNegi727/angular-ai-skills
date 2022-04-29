@@ -23,8 +23,7 @@ namespace HALo.SideCar.Business
             {
                 HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Received Player Information Sync request for " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
 
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PropPlay_Get");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerID);
 
@@ -71,8 +70,7 @@ namespace HALo.SideCar.Business
                         propList += String.Format("{0},", prop.PropertyID);
                     propList = propList.Substring(0, propList.Length - 1);  // remove last comma
 
-                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                    Database db = factory.Create();
+                    Database db = DatabaseFactory.CreateDatabase();
                     DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerPropSync");
                     db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, universalPlayerID);
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.String, propList);

@@ -25,8 +25,7 @@ namespace BUSINESS.DAL
             Address address = default(Address);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAddress]");
                 db.AddInParameter(dbCommand, "@AddressID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -67,8 +66,7 @@ namespace BUSINESS.DAL
             long addressID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAddress]");
                 PopulateCommandParams(address, db, dbCommand);
                 addressID = db.ExecuteNonQuery(dbCommand);
@@ -91,8 +89,7 @@ namespace BUSINESS.DAL
             long addressID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateAddress]");
                 PopulateCommandParams(address, db, dbCommand);
                 addressID = db.ExecuteNonQuery(dbCommand);

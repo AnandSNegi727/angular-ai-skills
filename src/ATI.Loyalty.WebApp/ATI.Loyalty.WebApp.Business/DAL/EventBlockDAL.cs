@@ -27,8 +27,7 @@ namespace BUSINESS.DAL
         public List<EventBlocks> GetEventBlocks(long playerid, string statusList)
         {
             List<EventBlocks> objList = new List<EventBlocks>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_PL_BlockAllocation_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerid);
             db.AddInParameter(dbCommand, "@statusList", DbType.String, statusList);
@@ -78,8 +77,7 @@ namespace BUSINESS.DAL
         public List<EventSchedules> GetEventSchedule(long playerid, String adUserGroup)
         {
             List<EventSchedules> objList = new List<EventSchedules>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_PL_Event_GetNotAssignedByPlayer");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerid);
             db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, adUserGroup);
@@ -142,8 +140,7 @@ namespace BUSINESS.DAL
         public List<EventSchedules> GetEventScheduleByEvent(long playerid, long eventid, long blockAllocationID)
         {
             List<EventSchedules> objList = new List<EventSchedules>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_PL_Event_GetDetail");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerid);
             db.AddInParameter(dbCommand, "@EventID", DbType.Int64, eventid);
@@ -215,8 +212,7 @@ namespace BUSINESS.DAL
         public List<GuestList> GetGuestList(long playerID, long eventId, long blockAllocationId)
         {
             List<GuestList> objList = new List<GuestList>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_PL_BlockAllocationGuest_Get");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@EventID", DbType.Int64, eventId);
@@ -255,8 +251,7 @@ namespace BUSINESS.DAL
         public List<EventSheduleBlock> GetEventSheduleBlock(long eventId)
         {
             List<EventSheduleBlock> objList = new List<EventSheduleBlock>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_PL_EventSheduleBlock_Get");
             db.AddInParameter(dbCommand, "@EventID", DbType.Int64, eventId);
             try
@@ -294,8 +289,7 @@ namespace BUSINESS.DAL
         public List<BlockAllocationStatus> GetBlockAllocationStatus()
         {
             List<BlockAllocationStatus> objList = new List<BlockAllocationStatus>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.UC_X_AllocationStatus_GetALL");
             try
             {
@@ -330,8 +324,7 @@ namespace BUSINESS.DAL
         public Tour GetTourDetail(long tourID)
         {
             Tour objTour = new Tour();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_CheckTourMenifest]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             try
@@ -368,8 +361,7 @@ namespace BUSINESS.DAL
         public long InsertBlockAllocationByTourID(long tourID, long eventScheduleBlockID, string createdBy)
         {
             long id = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -402,8 +394,7 @@ namespace BUSINESS.DAL
         public long InsertBlockAllocation(long playerId, long eventScheduleBlockID, long allocationStatusID, int allocationCount, string createdBy, long defaultPropertyID)
         {
             long id = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             try
             {
@@ -430,8 +421,7 @@ namespace BUSINESS.DAL
         public decimal UpdateBlockAllocation(long blockallocationID, long allocationStatusID, int allocationCount, string updatedBy, long? transactionId = null)
         {
             decimal pickedUpAmount = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             try
             {
@@ -465,8 +455,7 @@ namespace BUSINESS.DAL
         public long InsertBlockAllocationGuest(long playeid, long blockallocationID, string createdBy)
         {
             long id = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -494,8 +483,7 @@ namespace BUSINESS.DAL
         public long DeleteBlockAllocationGuest(long blockallocationID)
         {
             long id = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             try
             {
@@ -522,8 +510,7 @@ namespace BUSINESS.DAL
         public EventBlockCount GetEventBlockCount(long eventScheduleBlockId)
         {
             EventBlockCount objList = new EventBlockCount();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_EventBlockCount_Get");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
             try
@@ -558,8 +545,7 @@ namespace BUSINESS.DAL
         public List<EventScheduleWaitList> GetEventBlocksWaitList(long eventScheduleBlockId)
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationWaitingList");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
             try
@@ -604,8 +590,7 @@ namespace BUSINESS.DAL
         public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationPlayerList");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
             try
@@ -658,8 +643,7 @@ namespace BUSINESS.DAL
         public List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, String searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationPlayerList_Search");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
             db.AddInParameter(dbCommand, "@SearchTest", DbType.String, searchtext);
@@ -708,8 +692,7 @@ namespace BUSINESS.DAL
         public List<EventBlockDetail> GetEventBlockDetail(long eventScheduleBlockId)
         {
             List<EventBlockDetail> objList = new List<EventBlockDetail>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.usp_UC_X_EventScheduleBlock_sel");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
             try
@@ -780,8 +763,7 @@ namespace BUSINESS.DAL
         public long UpdateEventBlock(EventBlockDetail objEventblock)
         {
             long result = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_EventScheduleBlock_Upd]");
             try
             {
@@ -835,8 +817,7 @@ namespace BUSINESS.DAL
         public decimal UpdateWaitListStatus(long eventScheduleId, long allocationStatusID, string playerIDs, string updatedBy, long? transactionId = null)
         {
             decimal pickedUpAmount = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -870,8 +851,7 @@ namespace BUSINESS.DAL
         public bool IsBlockAllocationSeatAvailable(int requestCount, long eventScheduleBlockId)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_PL_BlockAllocation_IsSeatAvailable]");
             try
@@ -897,8 +877,7 @@ namespace BUSINESS.DAL
         public List<EventBlockDetail> GetEventBlockDetails(long playerId)
         {
             List<EventBlockDetail> eventBlockDetails = new List<EventBlockDetail>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             try
             {

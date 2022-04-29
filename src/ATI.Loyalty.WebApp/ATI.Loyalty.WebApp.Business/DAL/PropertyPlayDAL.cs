@@ -21,8 +21,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPropertyPlay(long PlayerId)
         {
             DataSet dsPropertyPlay = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand Dbcmd = db.GetStoredProcCommand("USP_UC_PL_PropPlay_GetByPlayerId");
             if (PlayerId > 0)
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, PlayerId);
@@ -50,8 +49,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsPropertyPlay = new DataSet();
             bool blFlag = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand Dbcmd = db.GetStoredProcCommand("USP_UC_X_PROPCONFIG_VALIDATE");
             db.AddInParameter(Dbcmd, "PropertyList", DbType.String, StrPropertyList);
             db.AddInParameter(Dbcmd, "PlayerId", DbType.Int64, lnPlayerId);

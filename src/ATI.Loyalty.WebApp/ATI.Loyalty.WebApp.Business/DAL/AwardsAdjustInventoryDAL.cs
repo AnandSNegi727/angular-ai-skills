@@ -31,8 +31,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsAdjustInventoryDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion

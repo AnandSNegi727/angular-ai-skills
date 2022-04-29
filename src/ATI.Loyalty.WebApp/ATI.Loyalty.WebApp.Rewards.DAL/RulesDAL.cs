@@ -28,8 +28,7 @@ namespace HA.Flex.DAL
         /// </summary>
         public RulesDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         }
         #endregion
 

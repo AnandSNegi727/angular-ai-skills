@@ -11,8 +11,7 @@ namespace BalanceLookupWidget.DAL
 
         static ATIDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create("WinOasisConnection");
+            db = DatabaseFactory.CreateDatabase("WinOasisConnection");
         }
 
         public static List<ExternalIDName> usp_ExternalIDNameByPlayerID_sel(int playerid)

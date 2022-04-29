@@ -23,8 +23,7 @@ namespace HA.HALo.WebApp.Business
         public long TierExpirationBatchInsert(string createdBy)
         {
             long retVal = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TierExpirationBatch_Insert");
             try
             {
@@ -44,8 +43,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="batchId">The batch identifier.</param>
         public void CancelTierExpirationProcess(long batchId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CancelTierExpirationProcess");
             try
             {
@@ -64,8 +62,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="batchId">The batch identifier.</param>
         public void ReprocessFailedProcess(long batchId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_ReprocessTierExpiration");
             try
             {
@@ -87,8 +84,7 @@ namespace HA.HALo.WebApp.Business
         public bool LastRunningBatchStatus()
         {
             bool isValid = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationBatch_GetLatestStatus");
 
             try
@@ -109,8 +105,7 @@ namespace HA.HALo.WebApp.Business
         public bool LastRunningErrorStatus()
         {
             bool isValid = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationDetail_ErrorStatus");
 
             try
@@ -132,8 +127,7 @@ namespace HA.HALo.WebApp.Business
         public long LastRunningBatchID()
         {
             long BatchID = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationBatch_GetLatestId");
 
             try
@@ -155,8 +149,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetTierExpirationDetail_ByBatchID(long BatchID)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 
             try
             {
@@ -178,8 +171,7 @@ namespace HA.HALo.WebApp.Business
         public bool CheckTierExpiration()
         {
             bool isValid = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TierExpiration_Exist");
 
             try
@@ -199,8 +191,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public DataSet GetManualTierExpiratinConfigValue()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsManualTier = new DataSet();
             try

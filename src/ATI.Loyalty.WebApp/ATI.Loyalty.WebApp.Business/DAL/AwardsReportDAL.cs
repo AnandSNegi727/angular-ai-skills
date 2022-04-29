@@ -41,8 +41,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsReportDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -57,8 +56,7 @@ namespace BUSINESS.DAL
         {
             var ds = new DataSet();
             var lstPrizeRedemptions = new List<PrizeRedemption>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             DbCommand dbCommand = db.GetStoredProcCommand(AWA_USPPLEventRedemptionHistory);
             db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
@@ -109,8 +107,7 @@ namespace BUSINESS.DAL
         public DataSet GetInventoryAdjustments(string eventDefinitionId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_InventoryAdjustments");
@@ -134,8 +131,7 @@ namespace BUSINESS.DAL
         public DataSet GetPrizeDropShipAddress(Int64 prizeId, Int64 playerId, Int64 eventDefinitionId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_PrizeDropShipAddress");
@@ -159,8 +155,7 @@ namespace BUSINESS.DAL
         public DataSet GetRedeemablePrizes(string playerId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_RedeemablePrizes");
@@ -182,8 +177,7 @@ namespace BUSINESS.DAL
         public DataSet GetReturablePrizes(string playerId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_ReturablePrizes");

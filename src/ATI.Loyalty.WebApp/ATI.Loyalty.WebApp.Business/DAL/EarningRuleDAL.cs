@@ -16,8 +16,7 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetEarningBasisInfo()
         {
             DataTable dt = new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningBasis_Get");
             try
             {
@@ -41,8 +40,7 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetRatingTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt=new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[USP_UC_X_RatingType_Get]");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
 
@@ -69,8 +67,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataTable dt= new DataTable();
            
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_RL_RatingType_GetAll");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -96,8 +93,7 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetGameTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt = new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GameType");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -122,8 +118,7 @@ namespace HA.HALo.WebApp.Business
         public DataTable GetERuleGameTypeInfo(long ln_EarningRuleID)
         {
             DataTable dt = new DataTable();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_RL_GameType_GetAll");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int32, ln_EarningRuleID);
             try
@@ -150,8 +145,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetEarningRuleByID()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningBasis");
             try
             {

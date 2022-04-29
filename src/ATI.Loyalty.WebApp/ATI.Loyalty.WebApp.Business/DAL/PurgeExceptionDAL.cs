@@ -10,8 +10,7 @@ namespace HA.HALo.WebApp.Business
     {
         public DataSet InsertPurgeException(PurgeException objEntity)
         {           
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             var iret=new DataSet();
             dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_Insert]");
@@ -31,8 +30,7 @@ namespace HA.HALo.WebApp.Business
 
         public DataSet DeletePurgeException(PurgeException objEntity)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             var iret = new DataSet();
             dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_Delete]");
@@ -53,8 +51,7 @@ namespace HA.HALo.WebApp.Business
             var ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_PL_Purge_GetAll]");
                 ds = db.ExecuteDataSet(dbCommand);
             }

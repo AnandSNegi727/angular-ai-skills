@@ -15,8 +15,7 @@ namespace BUSINESS.DAL
         public static List<Property> GetProperty()
         {
             List<Property> properties = new List<Property>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Property_GetAll]");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, 1);
             try
@@ -44,8 +43,7 @@ namespace BUSINESS.DAL
         public static List<AssetGroup> GetAssetGroup(AssetGroup assetGroup)
         {
             List<AssetGroup> assetGroups = new List<AssetGroup>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_AssetGroup_Get]");
             if (assetGroup.AssetGroupID > 0)
                 db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroup.AssetGroupID);
@@ -77,8 +75,7 @@ namespace BUSINESS.DAL
         public static List<AssetsIdentifier> GetAssetsByProperty(AssetGroup assetGroup)
         {
             List<AssetsIdentifier> properties = new List<AssetsIdentifier>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_Asset_Get]");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, assetGroup.PropertyID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, 1);
@@ -109,8 +106,7 @@ namespace BUSINESS.DAL
         public static List<AssetGroup> GetAssetsByAssetGroup(long assetGroupId, long propertyID)
         {
             List<AssetGroup> assetGroups = new List<AssetGroup>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[FLX].[usp_UC_X_AssetGroup_Get]");
             db.AddInParameter(dbCommand, "@AssetGroupID", DbType.Int64, assetGroupId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
@@ -142,8 +138,7 @@ namespace BUSINESS.DAL
         public static long InsertAssetGroup(string Name, bool Active)
         {
             long iret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroup_Insert");
             try
@@ -162,8 +157,7 @@ namespace BUSINESS.DAL
 
         public static void DeleteAssetGroupAssetRef(AssetGroup assetGroup)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroupAssetRef_Delete");
             try
@@ -184,8 +178,7 @@ namespace BUSINESS.DAL
             _ = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("FLX.USP_UC_PL_BulkProcess_Insert");
                 db.AddInParameter(dbCommand, "@ImportFilePath", DbType.String, ImportFilePath);
@@ -209,8 +202,7 @@ namespace BUSINESS.DAL
             long iret = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("FLX.USP_UC_PL_BulkInsertStatus_Update");
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, ID);
@@ -226,8 +218,7 @@ namespace BUSINESS.DAL
         public static long UpdateAssetGroup(AssetGroup assetGroup)
         {
             long iret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroup_Update");
             try
@@ -247,8 +238,7 @@ namespace BUSINESS.DAL
         public static long InsertAssetGroupAssetRef(long AssetGroupID, long AssetID)
         {
             long iret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("FLX.usp_UC_X_AssetGroupAssetRef_Insert");
             try

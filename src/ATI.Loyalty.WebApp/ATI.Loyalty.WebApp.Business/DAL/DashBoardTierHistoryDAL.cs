@@ -24,8 +24,7 @@ namespace HA.HALo.WebApp.Business
             _ = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_getTierStatusHistory");
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);

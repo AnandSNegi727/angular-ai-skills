@@ -24,8 +24,7 @@ namespace HALo.SideCar.Business
         {
             get
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                _dataBaseConnection = factory.Create(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
+                _dataBaseConnection = DatabaseFactory.CreateDatabase(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
                 return _dataBaseConnection;
             }
         }

@@ -15,8 +15,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetDateTypeInfo()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_EX_DateType_GetAll");
@@ -32,8 +31,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet ExpirationRuleTypes()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_ExpirationRuleTypes_sel");
@@ -49,8 +47,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet ExpirationScheduleTypes()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_ScheduleTypes_sel");
@@ -65,8 +62,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSeedingTypes()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_BucketSeedingTypes_sel");
@@ -81,8 +77,7 @@ namespace HA.HALo.WebApp.Business
         public int BulkInsertPlayers(DataTable dtPlayers,long balanceExpirationRuleID, int insertedBy)
         {
             int id = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             using (DbConnection con = db.CreateConnection())
             {
                 try

@@ -55,8 +55,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsEventDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
             _awardsPrizeDetailDal = new AwardsPrizeDetailDAL();
         }
@@ -477,8 +476,7 @@ namespace BUSINESS.DAL
         public List<PrizePrintVoucher> GetPrintTemplateData(long prizeRedemptionDetailId)
         {
             List<PrizePrintVoucher> _objList = new List<PrizePrintVoucher>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.usp_UC_PL_PrintVoucherData_Get");

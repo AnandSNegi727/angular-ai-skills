@@ -14,8 +14,7 @@ namespace HA.HALo.WebApp.Business
         {
             List<MenuDetailsInfo> lstObjMenuDetailsInfo = new List<MenuDetailsInfo>();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenu_List");
@@ -43,8 +42,7 @@ namespace HA.HALo.WebApp.Business
         public static List<MenuDetailsInfo> GetMenuDetail()
         {
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             List<MenuDetailsInfo> lstObjMenuInfo = new List<MenuDetailsInfo>();
             try
             {

@@ -21,8 +21,7 @@ namespace GiftPointsRedemptionClient.DAL
         public static ConfigInfo Get(string strConfigCode)
         {
             ConfigInfo objInfo = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

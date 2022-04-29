@@ -28,8 +28,7 @@ namespace BUSINESS.DAL
             TierCommissionType tierCommissionType = default(TierCommissionType);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionType]");
                 db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -58,8 +57,7 @@ namespace BUSINESS.DAL
         public List<TierCommissionType> GetTierCommissionType(TierCommissionType objEntity)
         {
             var objReturn = new List<TierCommissionType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionType]");
 
             if (objEntity.ID > 0)
@@ -110,8 +108,7 @@ namespace BUSINESS.DAL
             long tierCommissionTypeID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTierCommissionType]");
                 db.AddInParameter(dbCommand, "@Name", DbType.String, tierCommissionType.Name);
                 db.AddInParameter(dbCommand, "@Description", DbType.String, tierCommissionType.Description);
@@ -138,8 +135,7 @@ namespace BUSINESS.DAL
             long tierCommissionTypeID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTierCommissionType]");
                 db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, tierCommissionType.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, tierCommissionType.Name);
@@ -177,8 +173,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllTieredCommissionType(long? Id, bool? active)
         {
             DataSet getTierCommissionType = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionType]");
             db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, Id);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);
@@ -207,8 +202,7 @@ namespace BUSINESS.DAL
             TierCommissionTypeDetail tierCommissionTypeDetail = default(TierCommissionTypeDetail);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionTypeDetail]");
                 db.AddInParameter(dbCommand, "@TierCommissionTypeDetailID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -238,8 +232,7 @@ namespace BUSINESS.DAL
         public List<TierCommissionTypeDetail> GetTierCommissionTypeDetail(TierCommissionTypeDetail objEntity)
         {
             var objReturn = new List<TierCommissionTypeDetail>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTierCommissionTypeDetail]");
 
             if (objEntity.ID > 0)
@@ -290,8 +283,7 @@ namespace BUSINESS.DAL
             long tierCommissionTypeDetailID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTierCommissionTypeDetail]");
                 //db.AddInParameter(dbCommand, "@ID", DbType.Int64, tierCommissionTypeDetail.ID);
                 db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, tierCommissionTypeDetail.TierCommissionTypeID);
@@ -323,8 +315,7 @@ namespace BUSINESS.DAL
             long tierCommissionTypeDetailID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTierCommissionTypeDetail]");
                 db.AddInParameter(dbCommand, "@TierCommissionTypeDetailID", DbType.Int64, tierCommissionTypeDetail.ID);
                 db.AddInParameter(dbCommand, "@TierCommissionTypeID", DbType.Int64, tierCommissionTypeDetail.TierCommissionTypeID);
@@ -373,8 +364,7 @@ namespace BUSINESS.DAL
             List<TieredCommissionTypeProperty> tieredCommissionTypeProperty = new List<TieredCommissionTypeProperty>();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTieredCommissionTypeProperty]");
                 db.AddInParameter(dbCommand, "@TieredCommissionTypeID", DbType.Int64, TieredCommissionTypeID);
                 if (PropertyID != null) db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
@@ -412,8 +402,7 @@ namespace BUSINESS.DAL
             long tieredCommissionTypePropertyID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTieredCommissionTypeProperty]");
                 PopulateCommandParams(tieredCommissionTypeProperty, db, dbCommand);
                 tieredCommissionTypePropertyID = db.ExecuteNonQuery(dbCommand);
@@ -433,8 +422,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_DeleteTieredCommissionTypeProperty]");
                 db.AddInParameter(dbCommand, "@TieredCommissionTypeID", DbType.Int64, tieredCommissionId);
                 db.ExecuteNonQuery(dbCommand);
@@ -456,8 +444,7 @@ namespace BUSINESS.DAL
             long tieredCommissionTypePropertyID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTieredCommissionTypeProperty]");
                 db.AddInParameter(dbCommand, "@TieredCommissionTypeID", DbType.Int64, tieredCommissionTypeProperty.TieredCommissionTypeID);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, tieredCommissionTypeProperty.PropertyID);

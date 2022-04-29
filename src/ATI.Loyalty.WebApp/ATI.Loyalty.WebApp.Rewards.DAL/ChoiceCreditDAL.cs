@@ -40,8 +40,7 @@ namespace HA.Flex.DAL
         {
             logger = new LogDAL();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 
         }
 

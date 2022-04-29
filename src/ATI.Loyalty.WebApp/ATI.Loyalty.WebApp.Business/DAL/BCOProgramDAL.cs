@@ -16,8 +16,7 @@ namespace BUSINESS.DAL
         public static long InsertBCOProgram(BCOProgramType ProgramType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.Name);
@@ -44,8 +43,7 @@ namespace BUSINESS.DAL
         public static List<BCOProgramType> GetProgramType(BCOProgramType objEntity)
         {
             var objReturn = new List<BCOProgramType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Get");
 
             if (objEntity.BCOProgramId > 0)
@@ -84,8 +82,7 @@ namespace BUSINESS.DAL
         public static long UpdateProgramType(BCOProgramType ProgramType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BCOProgramType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, ProgramType.BCOProgramId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.Name);

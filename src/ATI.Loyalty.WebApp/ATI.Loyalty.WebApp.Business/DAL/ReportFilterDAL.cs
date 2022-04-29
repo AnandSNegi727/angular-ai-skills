@@ -20,8 +20,7 @@ namespace BUSINESS.DAL
         public DataSet GetReportFilterByReportID(long reportID)
         {
             DataSet dsReportFilter = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_ReportFilters_sel");
             if (reportID != 0)
             {

@@ -57,8 +57,7 @@ namespace HALo.BulkUpdateUtility.DAL
         /// </summary>
         static BulkUpdateDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create("HALoCoreDB");
+            db = DatabaseFactory.CreateDatabase("HALoCoreDB");
             string timeout = ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;           
         }

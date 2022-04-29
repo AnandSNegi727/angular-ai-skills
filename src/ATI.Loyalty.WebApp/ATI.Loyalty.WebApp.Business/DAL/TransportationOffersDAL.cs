@@ -25,8 +25,7 @@ namespace BUSINESS.DAL
         public List<TransportationOffer> GetActiveBucketAwardOffer()
         {
             List<TransportationOffer> listTransportationOffer = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllActiveBucketAward]");
 
             try
@@ -54,8 +53,7 @@ namespace BUSINESS.DAL
         public List<TransportationOffer> GetActiveCompItems()
         {
             List<TransportationOffer> listTransportationOffer = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_GetAll");
 
             try

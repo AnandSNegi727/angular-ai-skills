@@ -20,8 +20,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool InsertTierExpirationRules(TierExpirationRuleInfo objTierExpirationRuleInfo)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_TierExpirationRule_Ins");

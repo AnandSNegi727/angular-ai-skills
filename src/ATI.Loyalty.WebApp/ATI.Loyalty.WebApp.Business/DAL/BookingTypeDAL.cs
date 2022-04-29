@@ -31,8 +31,7 @@ namespace BUSINESS.DAL
         public static long InsertBcoBookingType(BcoBookingTypeInfo BcoBookingType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, BcoBookingType.BcoBookingTypeName);
@@ -65,8 +64,7 @@ namespace BUSINESS.DAL
         public static long UpdateBcoBookingType(BcoBookingTypeInfo BcoBookingType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, BcoBookingType.BcoBookingTypeId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, BcoBookingType.BcoBookingTypeName);
@@ -97,8 +95,7 @@ namespace BUSINESS.DAL
         public static List<BcoBookingTypeInfo> GetBcoBookingType(BcoBookingTypeInfo objEntity)
         {
             var objReturn = new List<BcoBookingTypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Get");
 
             if (objEntity.ID > 0)

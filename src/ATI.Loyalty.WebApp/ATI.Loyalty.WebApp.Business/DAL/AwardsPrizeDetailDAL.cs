@@ -78,8 +78,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsPrizeDetailDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -280,8 +279,7 @@ namespace BUSINESS.DAL
         public DataSet GetPrizeTypeInfo(long? prizeTypeId = null, string prizeTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_USP_UC_X_PrizeType_GetAll);
@@ -309,8 +307,7 @@ namespace BUSINESS.DAL
             string fulfillmentTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_usp_UC_X_PrizeFulfillmentType_GetAll);

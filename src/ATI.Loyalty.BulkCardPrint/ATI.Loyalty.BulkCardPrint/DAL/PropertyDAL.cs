@@ -16,8 +16,7 @@ namespace BatchEnrollCardPrint.DAL
             List<Property> result = new List<Property>();
             Property property = null;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(Constants.HaLoCoreDb);
+            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetActive");
 
             if (propertyId != null)

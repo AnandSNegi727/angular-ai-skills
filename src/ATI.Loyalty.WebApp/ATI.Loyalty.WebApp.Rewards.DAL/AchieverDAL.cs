@@ -33,8 +33,7 @@ namespace HA.Flex.DAL
         /// </summary>
         public AchieverDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logDAL = new LogDAL();
         }
 

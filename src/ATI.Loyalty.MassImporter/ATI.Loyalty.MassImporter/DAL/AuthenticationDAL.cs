@@ -149,8 +149,7 @@ namespace HALo.BulkUpdateUtility.DAL
         {
             DataSet dsProperrty = new DataSet();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(DB_CONNECTION_NAME);
+            Database db = DatabaseFactory.CreateDatabase(DB_CONNECTION_NAME);
             using (DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS"))
             { 
                 db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, groupList);

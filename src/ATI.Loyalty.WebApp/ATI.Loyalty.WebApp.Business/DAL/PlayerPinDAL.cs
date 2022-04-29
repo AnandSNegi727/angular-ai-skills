@@ -16,8 +16,7 @@ namespace HA.HALo.WebApp.Business
             string str_CreatedBy, DateTime dt_CreatedDate, string str_UpdatedBy, DateTime dt_UpdatedDate)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerPIN_Insert");
             if (ln_PlayerID != 0)
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, ln_PlayerID);
@@ -57,8 +56,7 @@ namespace HA.HALo.WebApp.Business
             string str_CreatedBy, DateTime dt_CreatedDate, string str_UpdatedBy, DateTime dt_UpdatedDate)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerPIN_Update");
             db.AddInParameter(dbCommand, "@PlayerPINID", DbType.Int64, ln_PlayerPINID);
             if (ln_PlayerID != 0)
@@ -97,8 +95,7 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerPinInfo> PlayerPINGet(long ln_PlayerID)
         {
             List<PlayerPinInfo> lstPlayerPinInfo = new List<PlayerPinInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerPIN_GetByKey");
             if (ln_PlayerID != 0)
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, ln_PlayerID);
@@ -142,8 +139,7 @@ namespace HA.HALo.WebApp.Business
             string str_CreatedBy, string str_UniversalPlayerID, string str_PropertyCode, int int_Priority)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_Transaction_Insert");
             if (ln_MessageID != 0)
                 db.AddInParameter(dbCommand, "@MessageID", DbType.Int64, ln_MessageID);
@@ -181,8 +177,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet TransactionControlInsert(long ln_TransactionID)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_uc_st_transactioncontrol_insert");
             if (ln_TransactionID != 0)
                 db.AddInParameter(dbCommand, "@TransactionID", DbType.Int64, ln_TransactionID);
@@ -202,8 +197,7 @@ namespace HA.HALo.WebApp.Business
         public static List<TypeInfo> GetType(string str_TransactionType)
         {
             List<TypeInfo> lstTypeInfo = new List<TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InboundTransactionType_GetAll");
             if (str_TransactionType != "")
                 db.AddInParameter(dbCommand, "@TransactionType", DbType.String, str_TransactionType);
@@ -250,8 +244,7 @@ namespace HA.HALo.WebApp.Business
         public static List<TypeInfo> GetUniversePropCode(bool IsUniverse)
         {
             List<TypeInfo> lstTypeInfo = new List<TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetAll");
             db.AddInParameter(dbCommand, "@IsUniverse", DbType.Boolean, IsUniverse);
             try
@@ -298,8 +291,7 @@ namespace HA.HALo.WebApp.Business
             string str_PlayerPIN, string str_CreatedUpdatedBy)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_ProcessPINCreateUpdate");
             if (str_PlayerCode != "")
                 db.AddInParameter(dbCommand, "@PlayerCode", DbType.String, str_PlayerCode);
@@ -333,8 +325,7 @@ namespace HA.HALo.WebApp.Business
             string str_PlayerPIN, string str_CreatedUpdatedBy, long str_sourcePropertyID, string str_userId, string str_authorizerID)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_ProcessPINCreateUpdate_Universe");
             if (str_PlayerCode != "")
                 db.AddInParameter(dbCommand, "@PlayerCode", DbType.String, str_PlayerCode);
@@ -371,8 +362,7 @@ namespace HA.HALo.WebApp.Business
 
         public static void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_BadPinValidate_upd");
 
             try
@@ -396,8 +386,7 @@ namespace HA.HALo.WebApp.Business
         {
             bool isPlayerPinValid = true;
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_PlayerPINRepeatValidate_sel");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);

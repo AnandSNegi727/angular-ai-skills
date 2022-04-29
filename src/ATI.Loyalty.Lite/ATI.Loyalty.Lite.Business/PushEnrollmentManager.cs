@@ -19,8 +19,7 @@ namespace HALo.SideCar.Business
             {
                 HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "getting property list for push enrollment data " + universalPlayerID,  MethodName = "GetPushEnrollmentData" });
 
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_NotPlayed_Properties");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerID);
 
@@ -59,8 +58,7 @@ namespace HALo.SideCar.Business
             {
                 HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Force enrolling player " + universalPlayerId + " to property " + property.PropertyName,  MethodName = "PushEnrollment" });
 
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ForceEnrollPlayer");
                 db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, universalPlayerId);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int32, property.PropertyID);

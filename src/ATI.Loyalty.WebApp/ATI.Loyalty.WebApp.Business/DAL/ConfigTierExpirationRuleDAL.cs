@@ -21,8 +21,7 @@ namespace BUSINESS.DAL
 
         public ConfigTierExpirationRuleDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
 

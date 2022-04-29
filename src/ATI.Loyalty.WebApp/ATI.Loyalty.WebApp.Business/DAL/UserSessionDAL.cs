@@ -23,8 +23,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public long LogUserSession(UserSessionInfo objUserSessionInfo)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             int ret = 0;
             long SessionID = 0;
@@ -69,8 +68,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool LogOutUserSession(UserSessionInfo objUserSessionInfo)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("USP_UC_L_SessionLog_Update");
@@ -98,8 +96,7 @@ namespace HA.HALo.WebApp.Business
         /// </returns>
         public bool isSessionAlive(string SessionId, string IPAddress, string UserGroups)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("LOG.ML_U_checkSessionAlive");
@@ -143,8 +140,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool ADGroupValidateGlobal(string groupList)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             bool flag = false;
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_ValidateGlobal");
@@ -169,8 +165,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");

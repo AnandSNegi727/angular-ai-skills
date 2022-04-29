@@ -22,8 +22,7 @@ namespace BUSINESS.DAL
         public static long InsertCustomButtonDetail(CustomButtonConfigurationEntity entity)
         {
             long contentId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CustomButtonDetail_Insert");
             db.AddInParameter(dbCommand, "@Name", DbType.String, entity.Name);
             db.AddInParameter(dbCommand, "@DisplayName", DbType.String, entity.DisplayName);
@@ -58,8 +57,7 @@ namespace BUSINESS.DAL
         public static long UpdateCustomButtonDetail(CustomButtonConfigurationEntity entity)
         {
             long contentId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CustomButtonDetail_Update");
             db.AddInParameter(dbCommand, "@ContentID", DbType.Int64, entity.ID);
             db.AddInParameter(dbCommand, "@Name", DbType.String, entity.Name);
@@ -95,8 +93,7 @@ namespace BUSINESS.DAL
         public static List<CustomButtonConfigurationEntity> GetCustomButtonDetail(CustomButtonConfigurationEntity objCustomEntity)
         {
             List<CustomButtonConfigurationEntity> _obj = new List<CustomButtonConfigurationEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
             
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CustomButtonDetail_Get");
             if (objCustomEntity.DisplayName != null)
@@ -147,8 +144,7 @@ namespace BUSINESS.DAL
         public static string GetCorpProp(string propertyId)
         {
             string res = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GetCorpProp");
             if (propertyId != null)
@@ -177,8 +173,7 @@ namespace BUSINESS.DAL
         public static string GetADGroupCorpProp(string userID)
         {
             string res = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CorpPropForADGroup_get");
             if (userID != null)
@@ -206,8 +201,7 @@ namespace BUSINESS.DAL
         public static long IsPlayerExists(string universalPlayerID)
         {
             long res = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Get_PlayerID_With_UniversalID");
             if (universalPlayerID != null)
@@ -236,8 +230,7 @@ namespace BUSINESS.DAL
         #region IsCustomButtonAtive
         public static bool IsCustomButtonActive(long Id, long functionId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(XCCnnString);
+            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GetCorpProp");
             return false;
@@ -246,3 +239,4 @@ namespace BUSINESS.DAL
         #endregion
     }
 }
+

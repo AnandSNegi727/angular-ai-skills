@@ -20,8 +20,7 @@ namespace BUSINESS.DAL
         #region periodic Region for get data
         public static DataSet GetAllUserAssociatedProperties(string userName)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -230,8 +229,7 @@ namespace BUSINESS.DAL
         }
         public static bool DeletePeriodicAward(long ID, string UpdatedBy)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_PeriodicAward_Del");
             try
@@ -250,8 +248,7 @@ namespace BUSINESS.DAL
 
         public static DataSet GetPeriodicAwardType()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsPeriodicAwardType = new DataSet();
             try
@@ -267,8 +264,7 @@ namespace BUSINESS.DAL
         }
         public static DataSet GetPeriodicAwardTimeframe()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsTimeframe = new DataSet();
             try
@@ -289,8 +285,7 @@ namespace BUSINESS.DAL
         public static long InsertUpdatePeriodicAwardblackout(PeriodicAwardBlackout objAwardBlackout)
         {
             long iret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_PeriodicAwardBlackOutDate_InsUpd");
             try
@@ -369,8 +364,7 @@ namespace BUSINESS.DAL
 
         public static DataSet GetPeriodicAwardBlackout(PeriodicAwardBlackout objEntity)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsperiodicAwardblackout = new DataSet();
             try

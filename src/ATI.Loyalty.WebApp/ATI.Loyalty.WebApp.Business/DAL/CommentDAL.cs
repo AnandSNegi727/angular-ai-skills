@@ -20,8 +20,7 @@ namespace BUSINESS.DAL
 
 		public CommentDAL()
 		{
-   DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			_db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			_db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 			_logger = new LogDAL();
 		}
 
@@ -64,8 +63,7 @@ namespace BUSINESS.DAL
 		public DataSet GetActive(long PlayerID, string ADGroups, string User)
 		{
 			var ds = new DataSet();
-   DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create();
+			Database db = DatabaseFactory.CreateDatabase();
 			try
 			{
 				DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Comment_GetActive");
@@ -85,8 +83,7 @@ namespace BUSINESS.DAL
 		public DataSet GetByKey(long ID)
 		{
 			var ds = new DataSet();
-   DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create();
+			Database db = DatabaseFactory.CreateDatabase();
 			try
 			{
 				DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Comment_GetByKey");

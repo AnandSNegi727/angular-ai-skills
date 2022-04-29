@@ -26,8 +26,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_getCompIssuedetailForPrint");
 
             if (CompDetailid != 0)
@@ -54,8 +53,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompItemInfo> GetCompItem(long PropertyID)
         {
             List<CompItemInfo> lstObjCompItem = new List<CompItemInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_GetAll");
             if (PropertyID != 0)
             {
@@ -163,8 +161,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             decimal dec_DiscretionaryComp = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_DiscComp_GroupByProperty");
 
             if (_lnplayerID != 0)
@@ -201,8 +198,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.TypeInfo> GetOutletType(long ID = 0)
         {
             List<Entity.TypeInfo> lstOutletType = new List<Entity.TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_OutletType_GetAll");
             if (ID != 0) db.AddInParameter(dbCommand, "@OutletTypeID", DbType.Int64, ID);
 
@@ -249,8 +245,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static int InsertOutletType(string OutletType, string outletTypeDesc, string UserName, bool Active, bool External, bool Freeplay)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_OutletType_Ins");
@@ -274,8 +269,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static long UpdateOutletType(long ID, string OutletType, string outletTypeDesc, string UserName, bool Active, bool External, bool Freeplay)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_OutletType_Update");
@@ -313,8 +307,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.UC_X_Outlet> GetOutlet(long ID = 0)
         {
             List<Entity.UC_X_Outlet> lstOutlet = new List<Entity.UC_X_Outlet>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Outlet_Get");
             if (ID != 0) db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, ID);
 
@@ -364,8 +357,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static long InsertOutlet(long PropertyID, string OutletName, string OutletDesc, bool? Active, string UpdatedBy, long? FormId, long? OutletTypeId, bool? AutoSettle, string POSID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_Outlet_Insert");
@@ -393,8 +385,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static long UpdateOutlet(long ID, long PropertyID, string OutletName, string OutletDesc, bool? Active, string UpdatedBy, long? FormId, long? OutletTypeId, bool? AutoSettle, string POSID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_Outlet_Update");
@@ -434,8 +425,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.UC_X_CompItem> GetCompItems(long ID = 0)
         {
             List<Entity.UC_X_CompItem> lstCompItem = new List<Entity.UC_X_CompItem>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_GetAll");
             if (ID != 0) db.AddInParameter(dbCommand, "@CompItemID", DbType.Int64, ID);
 
@@ -486,8 +476,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static int InsertCompItem(long OutletID, string UpdatedBy, decimal CompValue, decimal internalCompValue, string CompName, string CompDesc, bool Active)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_Insert");
@@ -513,8 +502,7 @@ namespace HA.HALo.WebApp.Business
         }
         public static int UpdateCompItem(long ID, long OutletID, string UpdatedBy, decimal CompValue, decimal internalCompValue, string CompName, string CompDesc, bool Active)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_Update");
@@ -545,8 +533,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompItemInfo> GetCompItemsByOutletType(long OutletTypeId, string ADGroupList)
         {
             List<CompItemInfo> lstCompItems = new List<CompItemInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("Usp_LoadCompItemsByCompType");
             try
             {
@@ -603,8 +590,7 @@ namespace HA.HALo.WebApp.Business
            string strAccountID, decimal decPlayerCompBalance, string strCompItemId, string strCompName, string strCompDesc, decimal decCompQuantity,
            decimal decCompGross, decimal decCompAmount, string strCompAutoRedeem, string strCompStatus)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_AUD_IssueCompDetailAudit_Insert");
@@ -645,8 +631,7 @@ namespace HA.HALo.WebApp.Business
         public static int InsertCompIssuanceLog(long lnPlayerID, long lnPropertyID,
          long lnCompdetailID, string strIssuedBy, string strIssuedIP, string strSupervisor, string strSupervisorComments)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("UC_L_CompIssuanceLog_ins");
@@ -675,8 +660,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetCompDetailsById(long lnCompDetailId)
         {
             DataSet dsResult = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_getCompDetail_ById");
@@ -700,8 +684,7 @@ namespace HA.HALo.WebApp.Business
         {
             long retValue = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_CompDetail_Update");
@@ -737,8 +720,7 @@ namespace HA.HALo.WebApp.Business
         {
             decimal retValue = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_DiscComp_Balance");
@@ -771,8 +753,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.TypeInfo> GetForms(long ID = 0)
         {
             List<Entity.TypeInfo> lstForm = new List<Entity.TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Form_Get");
             if (ID != 0) db.AddInParameter(dbCommand, "@FormId", DbType.Int64, ID);
 
@@ -820,8 +801,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.TypeInfo> GetProperty()
         {
             List<Entity.TypeInfo> lstProperty = new List<Entity.TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, true);
 
@@ -867,8 +847,7 @@ namespace HA.HALo.WebApp.Business
         public static string getCompPrinterName(string configCode)
         {
             DataSet dsHost = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_GetByConfigCode");
             db.AddInParameter(dbCommand, "ConfigCode", DbType.String, configCode);
             try
@@ -893,8 +872,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompTierLimit> GetTierList()
         {
             List<CompTierLimit> lstCompTierLimit = new List<CompTierLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_Get");
             try
             {
@@ -929,8 +907,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompTierLimit> AddTierList()
         {
             List<CompTierLimit> lstCompTierLimit = new List<CompTierLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Tier_GetALLExceptUSedByTierLimit");
             try
             {
@@ -965,8 +942,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompTierLimit> GetTierLimitList()
         {
             List<CompTierLimit> lstCompTierLimit = new List<CompTierLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CompTierLimit_Get");
             try
             {
@@ -1002,8 +978,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int InsUpdTierLimit(CompTierLimit compTierLimit, string strUserName)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompTierLimit_InsUpd");
@@ -1034,8 +1009,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int DeleteTierLimit(long ID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompTierLimit_DeleteByTierID");
@@ -1056,8 +1030,7 @@ namespace HA.HALo.WebApp.Business
         public static List<Entity.TypeInfo> GetPropertyLimitComp()
         {
             List<Entity.TypeInfo> lstProperty = new List<Entity.TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_LimitComp_Get");
             try
             {
@@ -1085,8 +1058,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompOutletLimit> GetOutletList()
         {
             List<CompOutletLimit> lstOutlet = new List<CompOutletLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Outlet_Get");
             try
             {
@@ -1120,8 +1092,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompOutletLimit> GetOutletListExcluded(long? PropertyID)
         {
             List<CompOutletLimit> lstOutlet = new List<CompOutletLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Outlet_Get_ExludedLimitOutlet");
             try
             {
@@ -1156,8 +1127,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompOutletLimit> GetOutletLimitList(long? PropertyID)
         {
             List<CompOutletLimit> lstCompTierLimit = new List<CompOutletLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CompOutletTierLimit_Get");
             try
             {
@@ -1193,8 +1163,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int InsUpdOutletLimit(CompOutletLimit compOutletLimit, string strUserName)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompOutletTierLimit_InsUpd");
@@ -1226,8 +1195,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int DeleteOutletLimit(long OutletID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompOutletTierLimit_DeleteByOutletID");
@@ -1251,8 +1219,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompItemLimit> GetCompItemsList(long ID = 0)
         {
             List<CompItemLimit> lstCompItemLimit = new List<CompItemLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_GetAll");
             if (ID != 0) db.AddInParameter(dbCommand, "@CompItemID", DbType.Int64, ID);
 
@@ -1288,8 +1255,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompItemLimit> GetCompItemListExcluded(long? OutletID)
         {
             List<CompItemLimit> lstCompItemLimit = new List<CompItemLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CompItem_Get_ExludedLimitCompItem");
             try
             {
@@ -1324,8 +1290,7 @@ namespace HA.HALo.WebApp.Business
         public static List<CompItemLimit> GetCompItemLimitList(long? OutletID, long? PropertyID)
         {
             List<CompItemLimit> lstCompItemLimit = new List<CompItemLimit>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CompItemTierLimit_Get");
             try
             {
@@ -1362,8 +1327,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int InsUpdCompItemTierLimit(CompItemLimit compTierLimit, string strUserName)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompItemTierLimit_InsUpd");
@@ -1395,8 +1359,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static int DeleteCompItemLimit(long CompItemID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CompItemTierLimit_DeleteByCompItemID");

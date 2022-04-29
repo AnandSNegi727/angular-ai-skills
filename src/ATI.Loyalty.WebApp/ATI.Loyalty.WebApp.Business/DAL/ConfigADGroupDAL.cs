@@ -28,8 +28,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
         public ConfigADGroupDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
 
@@ -43,8 +42,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<ADGroup> list = new List<ADGroup>();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Get");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -83,8 +81,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Insert");
@@ -122,8 +119,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long savedID = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Update");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -158,8 +154,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             int deleted = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroup_Delete");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -193,8 +188,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
@@ -226,8 +220,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public List<ADGroupProperty> GetADGroupPropertyList(long ADGroupID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             List<ADGroupProperty> adGroupPropertyList = new List<ADGroupProperty>();
 
@@ -264,8 +257,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetAllActiveProperties()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
 
@@ -284,8 +276,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public DataSet GetPropertyListByADGroups(string ADGroupIds, string ADGroupNames)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupPropXref_Get");
@@ -311,8 +302,7 @@ namespace HA.HALo.WebApp.BUSINESS
         /// <returns></returns>
         public bool SaveCompLimits(ADGroup adGroup)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_AdGroupCompLimits_mrg");
             int ret = 0;
 

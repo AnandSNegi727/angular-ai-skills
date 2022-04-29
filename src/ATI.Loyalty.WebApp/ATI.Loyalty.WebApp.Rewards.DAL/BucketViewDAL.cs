@@ -45,8 +45,7 @@ namespace HA.Flex.DAL
         public BucketViewDAL()
         {
             logger = new LogDAL();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         }
 
         public List<BucketViewException>  GetBucketViewExceptionList(long? BucketViewExceptionID, long? BucketViewID)

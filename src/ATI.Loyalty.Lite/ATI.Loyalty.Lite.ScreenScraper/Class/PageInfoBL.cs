@@ -123,8 +123,7 @@ namespace HALo.ScreenScraper
             List<PageInfo> Pages = new List<PageInfo>();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand(storedProcedure);
 
 

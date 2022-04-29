@@ -48,8 +48,7 @@ namespace BUSINESS.DAL
         {
             long campaignID = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_UC_Campaign_GetByUID");
             db.AddInParameter(dbCommand, "@CampaignUID", DbType.String, campaignUID);
             using(IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -71,8 +70,7 @@ namespace BUSINESS.DAL
         public DataSet Get_ImportList()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.BIS2_Get_ImportList");
             try
             {
@@ -88,8 +86,7 @@ namespace BUSINESS.DAL
         public DataSet Get_HistoryList()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.BIS2_Get_HistoryList");
             try
             {
@@ -108,8 +105,7 @@ namespace BUSINESS.DAL
         {
             ManageExternalCampaignResult result = new ManageExternalCampaignResult();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_UC_Campaign_Import_Start");
             db.AddInParameter(dbCommand, "@CampaignID", DbType.Int64, campaignID);
             db.AddInParameter(dbCommand, "@UserID", DbType.String, userID);
@@ -135,8 +131,7 @@ namespace BUSINESS.DAL
             try
             {
                 long ofrCampaignId = 0;
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_Campaign_Import");
                 db.AddInParameter(dbCommand, "@CampaignID", DbType.String, campaignID);
                 db.AddInParameter(dbCommand, "@UserID", DbType.String, userId);
@@ -192,8 +187,7 @@ namespace BUSINESS.DAL
         #region GetIncompleteMessage
         public string GetIncompleteMessage(long campaignID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[VIZ].[VIZ_Campaign_IncompleteDetails]");
             string result = string.Empty;
 
@@ -215,8 +209,7 @@ namespace BUSINESS.DAL
 
         public void SegmentImport(string campaignID, string userID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_Segment_Import");
 
             db.AddInParameter(dbCommand, "@CampaignID", DbType.String, campaignID);
@@ -234,8 +227,7 @@ namespace BUSINESS.DAL
         public DataSet GetImportedSegments(string campaignID)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_Segment_Get");
 
             db.AddInParameter(dbCommand, "@CampaignID", DbType.String, campaignID);
@@ -253,8 +245,7 @@ namespace BUSINESS.DAL
         public bool SegmentOfferImport(string segmentID, string userID)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_SegmentOffer_Import");
 
             db.AddInParameter(dbCommand, "@SegmentID", DbType.String, segmentID);
@@ -274,8 +265,7 @@ namespace BUSINESS.DAL
 
         public bool SegmentCustomerImport(string segmentID, string userID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_SegmentCustomer_Import");
             bool result = false;
 
@@ -297,8 +287,7 @@ namespace BUSINESS.DAL
         public DataSet GetImportedSegmentOffers(string segmentId)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_VIZ_SegmentOffer_Get");
 
             db.AddInParameter(dbCommand, "@SegmentID", DbType.String, segmentId);
@@ -315,8 +304,7 @@ namespace BUSINESS.DAL
 
         public bool PlayerOfferImport(long segmentId, long offerCodeId, string userId, string segment_uid, long? propertyId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("VIZ.USP_UC_PL_Offer_Import");
             bool result = false;
 

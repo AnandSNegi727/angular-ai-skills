@@ -29,8 +29,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public HostLocationDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -127,8 +126,7 @@ namespace BUSINESS.DAL
         public DataSet GetActiveHostLocation()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostLocation_GetActive");
@@ -148,8 +146,7 @@ namespace BUSINESS.DAL
         public DataSet GetActiveProperties()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetActive");

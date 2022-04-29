@@ -49,8 +49,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardPrizeReturnDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -118,8 +117,7 @@ namespace BUSINESS.DAL
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand cmd = db.GetStoredProcCommand(AWA_UCPL_PrizeRedemptionDetail_ByID);
                 db.AddInParameter(cmd, "@PrizeRedemptionID", DbType.Int64, prizeRedemptionID);
                 if(prizeId>0)

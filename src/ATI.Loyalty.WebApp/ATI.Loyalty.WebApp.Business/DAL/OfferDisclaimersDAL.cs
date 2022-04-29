@@ -20,8 +20,7 @@ namespace BUSINESS.DAL
         public static List<OfferDisclaimer> GetOfferDisclaimer(OfferDisclaimer objEntity)
         {
             var objReturn = new List<OfferDisclaimer>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_GetAll");
             if (objEntity.OfferDisclaimerId > 0)
                 db.AddInParameter(dbCommand, "@DisclaimerId", DbType.String, objEntity.OfferDisclaimerId);
@@ -62,8 +61,7 @@ namespace BUSINESS.DAL
         public static long InsertOfferDisclaimer(OfferDisclaimer objEntity)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_Insert");
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.OfferDisclaimerName);
             db.AddInParameter(dbCommand, "@Disclaimer", DbType.String, objEntity.OfferDisclaimerText);
@@ -97,8 +95,7 @@ namespace BUSINESS.DAL
         public static long UpdateOfferDisclaimer(OfferDisclaimer objEntity)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_Update");
             db.AddInParameter(dbCommand, "@DisclaimerId", DbType.String, objEntity.OfferDisclaimerId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.OfferDisclaimerName);
@@ -128,8 +125,7 @@ namespace BUSINESS.DAL
         public static DataSet GetActiveOfferDisclaimer(long disclaimerId)
         {
             DataSet dsActiveOffer = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ActiveOfferDisclaimer_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, disclaimerId);
 

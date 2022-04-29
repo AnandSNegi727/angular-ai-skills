@@ -16,8 +16,7 @@ namespace BUSINESS.DAL
         public static PlayerContactFlagInfo GetPlayerContactFlags(long playerId)
         {
             PlayerContactFlagInfo lstObjPlayerContactFlagInfo = new PlayerContactFlagInfo();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Flags_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, playerId);

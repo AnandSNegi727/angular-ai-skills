@@ -30,8 +30,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyDetails(long propertyID)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
             db.AddInParameter(dbCommand, "PropertyID", DbType.Int64, propertyID);
             try
@@ -54,8 +53,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationChildPropertyByParentIdDetails(long parentPropertyId)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyChildProperty_sel");
             db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, parentPropertyId);
 
@@ -84,8 +82,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationProperty(string strPropertyList, bool blGlobalPrivilagr)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             if (blGlobalPrivilagr)
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetAll");
@@ -129,8 +126,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyWithCasinoCode(string strPropertyList, bool blGlobalPrivilagr)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             if (blGlobalPrivilagr)
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_sel");
@@ -174,8 +170,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyWithCasinoCode(long PropertyId)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_sel");
             db.AddInParameter(dbCommand, "propertyid", DbType.Int64, PropertyId);
@@ -199,8 +194,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetProperty(string propertyList, bool global)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "PropertyList", DbType.String, propertyList);
@@ -225,8 +219,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationPropertyDetails(string strPropertyList)
         {
             DataSet dsPropertyConfigDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigPropDetail_GetByPropIdList");
             db.AddInParameter(dbCommand, "PropertyList", DbType.String, strPropertyList);
             try
@@ -250,8 +243,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetAllPrintersInProperty(long PropertyID)
         {
             DataSet dsPrinterDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PrinterDetail_GetAll");
             db.AddInParameter(dbCommand, "PropertyID", DbType.Int64, PropertyID);
             try
@@ -278,8 +270,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getConfigurationHostPropertyDetails()
         {
             DataSet dsHostPropertyDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_X_HostPropertyConnect_Get");
             try
             {
@@ -341,8 +332,7 @@ namespace HA.HALo.WebApp.BUSINESS
             bool ret = true;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_UpdateByCode");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
                 db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
@@ -457,8 +447,7 @@ namespace HA.HALo.WebApp.BUSINESS
             int res = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_InsertByCode");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
                 db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
@@ -519,8 +508,7 @@ namespace HA.HALo.WebApp.BUSINESS
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                    Database db = factory.Create();
+                    Database db = DatabaseFactory.CreateDatabase();
                     DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_StatusCodePropertyGroup_Upd");
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyID);
                     db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);
@@ -578,8 +566,7 @@ namespace HA.HALo.WebApp.BUSINESS
             int res = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyChildProperty_sel");
                 db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
                 db.AddInParameter(dbCommand, "@ChildPropertyID", DbType.Int64, ChildPropertyID);
@@ -643,8 +630,7 @@ namespace HA.HALo.WebApp.BUSINESS
             bool ret = false;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_UpdateByCode");
                 db.AddInParameter(dbCommand, "@HostConnectID", DbType.Int64, HostConnectID);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
@@ -685,8 +671,7 @@ namespace HA.HALo.WebApp.BUSINESS
             int res = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create();
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_HostConnect_InsertByCode");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
                 db.AddInParameter(dbCommand, "@HostEndPoint", DbType.String, HostEndPoint);
@@ -716,8 +701,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getRegions()
         {
             DataSet dsRegion = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Region_Get");
             try
             {
@@ -741,8 +725,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getUniverseHost()
         {
             DataSet dsHost = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetAll");
             db.AddInParameter(dbCommand, "@IsUniverse", DbType.Boolean, true);
             try
@@ -763,8 +746,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getHost()
         {
             DataSet dsHost = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Host_Get");
             try
             {
@@ -813,8 +795,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public bool deleteProperty(Int64 PropertyID)
         {
             bool ret = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create();
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Delete");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
             try
