@@ -32,8 +32,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetSuffixList(long propertyId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_Suffix_GetAll");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -52,8 +51,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPrefixList(long propertyId, long? titleID)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_Title_Get");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -72,8 +70,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetCountryCodeList(long? propertyId = null, long? countryCodeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_CountryCode_GetAllByCountryCode");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -92,8 +89,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetCountryName(string countryCode)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_CountryCode_GetAllByCountryCode");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);            
             db.AddInParameter(dbCommand, "@CountryCode", DbType.String, countryCode);
@@ -111,8 +107,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetStateName(string stateCode)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_StateCode_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@StateCode", DbType.String, stateCode);
@@ -130,8 +125,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetStateCodeList(long? countryCodeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_StateCode_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@CountryCodeId", DbType.Int64, countryCodeId);
@@ -149,8 +143,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetSmsTypeList()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_SmsType_GetAll");
             try
             {
@@ -166,8 +159,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetAddressTypeList(long? propertyId = null, long? addressTypeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_AddressType_GetAll_ByPropertyID");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -186,8 +178,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPhoneTypeList(long? propertyId = null, long? phoneTypeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_PhoneType_GetAll");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@PhoneTypeID", DbType.Int64, phoneTypeId);
@@ -205,8 +196,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetSocialTypeList()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_SocialType_GetAll");
             try
             {
@@ -222,8 +212,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetEmailTypeList(long? propertyId = null, long? emailTypeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_EmailType_GetAll");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@EmailTypeID", DbType.Int64, emailTypeId);
@@ -241,8 +230,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetIdentificationTypeList(long propertyId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_IdentificationType_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -262,8 +250,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetOptInTypeList()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_OptinType_GetAll");
             try
             {
@@ -282,8 +269,7 @@ namespace HA.HALo.WebApp.Business
         public static List<TypeInfo> GetGenderType()
         {
             List<TypeInfo> genders = new List<TypeInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Gender_Get");
             try
             {
@@ -313,8 +299,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetEnrollmentTypeList(bool? active, long? PropertyID, long? enrollmentTypeId = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentType_Get");
             try
             {
@@ -336,8 +321,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetNationalityList()
         {
             DataSet dsSysnc = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Nationality_GetAll");
 
             try
@@ -356,8 +340,7 @@ namespace HA.HALo.WebApp.Business
         public static string GetNextUniveralPlayerId()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GetNextUniveralPlayerID");
 
             try
@@ -383,8 +366,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdatePlayer(PlayerInfo playerInfo)
         {
             long playerId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerInfo.UniversalPlayerId);
@@ -558,8 +540,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public static long FetchEnrollmentPropertyID(long EnrollmentPropertyId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CheckAltSpyEnrollment_Get");
             long borrowProperty = EnrollmentPropertyId;
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, EnrollmentPropertyId);
@@ -578,8 +559,7 @@ namespace HA.HALo.WebApp.Business
         public static void UpdatePlayerHex(long playerId, string hexValue)
         {
             PlayerInfo objPlayerInfo = new PlayerInfo();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update_Hex");
             if (playerId != 0)
             {
@@ -604,8 +584,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="EnrollmentPropertyId">The enrollment property identifier.</param>
         public static void UpdatePlayerEnrollmentPropertyId(long playerId, long EnrollmentPropertyId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentPropertyID_Update");
             if (playerId != 0)
             {
@@ -672,8 +651,7 @@ namespace HA.HALo.WebApp.Business
         public static PlayerInfo GetPlayerInfo(long playerId)
         {
             PlayerInfo objPlayerInfo = new PlayerInfo();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Get");
             if (playerId != 0)
             {
@@ -748,8 +726,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsUpdPin(EnrollPlayerPin pinInfo)
         {
             long playerId = 0;
-            //DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            //Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            //var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             //var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");           
             //try
             //{
@@ -767,8 +744,7 @@ namespace HA.HALo.WebApp.Business
         public static long DeleteAddress(PlayerAddress address)
         {
             long addressId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Update");
             db.AddInParameter(dbCommand, "@PlayerAddrID", DbType.Int64, address.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
@@ -807,8 +783,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdateAddress(PlayerAddress address)
         {
             long addressId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Update");
             db.AddInParameter(dbCommand, "@PlayerAddrID", DbType.Int64, address.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
@@ -860,8 +835,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertAddress(PlayerAddress address)
         {
             long addressId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
             db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, address.AddressTypeID);
@@ -904,8 +878,7 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerAddress> GetAddress(long playerId, long? playerAddressId)
         {
             var lstObjPlayerInfo = new List<PlayerAddress>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -973,8 +946,7 @@ namespace HA.HALo.WebApp.Business
         public static long DeleteEmail(PlayerEmail email)
         {
             long emailId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Update");
             db.AddInParameter(dbCommand, "@PlayerEmailID", DbType.Int64, email.ID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, email.Active);
@@ -997,8 +969,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdateEmail(PlayerEmail email)
         {
             long emailId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Update");
             db.AddInParameter(dbCommand, "@PlayerEmailID", DbType.Int64, email.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
@@ -1035,8 +1006,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertEmail(PlayerEmail email)
         {
             long emailId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
             db.AddInParameter(dbCommand, "@EmailAddress", DbType.String, email.EmailAddress);
@@ -1070,8 +1040,7 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerEmail> GetEmail(long playerId, long? playerEmailId)
         {
             var lstObjPlayerInfo = new List<PlayerEmail>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_PL_Email_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -1134,8 +1103,7 @@ namespace HA.HALo.WebApp.Business
         public static long DeletePhone(PlayerPhone phone)
         {
             long phoneId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Update");
             db.AddInParameter(dbCommand, "@PlayerPhoneID", DbType.String, phone.ID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, phone.Active);
@@ -1158,8 +1126,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdatePhone(PlayerPhone phone)
         {
             long phoneId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Update");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, phone.PlayerId);
             db.AddInParameter(dbCommand, "@PlayerPhoneID", DbType.Int64, phone.ID);
@@ -1198,8 +1165,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertPhone(PlayerPhone phone)
         {
             long phoneId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, phone.PlayerId);
             db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, phone.PhoneNumber);
@@ -1235,8 +1201,7 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerPhone> GetPhone(long playerId, long? playerPhoneId)
         {
             var lstObjPlayerInfo = new List<PlayerPhone>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_PL_Phone_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -1299,8 +1264,7 @@ namespace HA.HALo.WebApp.Business
         public static int DeleteSms(ContactSMS contactSms)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Update");
             db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.PlayerSMSID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, contactSms.Status);
@@ -1323,8 +1287,7 @@ namespace HA.HALo.WebApp.Business
         public static int UpdateSms(ContactSMS contactSms)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Update");
             db.AddInParameter(dbCommand, "@PLayerSmsID", DbType.Int64, contactSms.PlayerSMSID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, contactSms.PlayerID);
@@ -1360,8 +1323,7 @@ namespace HA.HALo.WebApp.Business
         public static int InsertSms(ContactSMS contactSms)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Sms_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, contactSms.PlayerID);
             db.AddInParameter(dbCommand, "@SmsNumber", DbType.String, contactSms.Number);
@@ -1393,8 +1355,7 @@ namespace HA.HALo.WebApp.Business
         public static List<ContactSMS> GetSms(long playerId, long? playerSmsid)
         {
             var lstObjPlayerInfo = new List<ContactSMS>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_SMS_GetAll");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, playerId);
@@ -1454,8 +1415,7 @@ namespace HA.HALo.WebApp.Business
         public static int DeleteSocial(ContactSocial contactSocial)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Update");
             db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.PlayerSocialID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, contactSocial.Status);
@@ -1477,8 +1437,7 @@ namespace HA.HALo.WebApp.Business
         public static int UpdateSocial(ContactSocial contactSocial)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Update");
             db.AddInParameter(dbCommand, "@PlayerSocialID", DbType.Int64, contactSocial.PlayerSocialID);
             if (contactSocial.SocialTypeID != 0)
@@ -1513,8 +1472,7 @@ namespace HA.HALo.WebApp.Business
         public static int InsertSocial(ContactSocial contactSocial)
         {
             int saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_Social_Insert");
             db.AddInParameter(dbCommand, "@SocialTypeID", DbType.Int64, contactSocial.SocialTypeID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, contactSocial.PlayerID);
@@ -1546,8 +1504,7 @@ namespace HA.HALo.WebApp.Business
         public static List<ContactSocial> GetSocial(long playerId, long? playerSocialId)
         {
             var lstObjPlayerInfo = new List<ContactSocial>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_SOCIAL_GetAll");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, playerId);
@@ -1608,8 +1565,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address,string typeId,string identificationId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Enroll_GetDuplicate");
 
             if (!string.IsNullOrEmpty(firstName) && firstName.Trim() != "")
@@ -1648,8 +1604,7 @@ namespace HA.HALo.WebApp.Business
         public static long DeleteIdentification(PlayerIdentification identity)
         {
             long identificationId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Update");
             db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, false);
@@ -1672,8 +1627,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertIdentification(PlayerIdentification identity)
         {
             long identificationId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
             db.AddInParameter(dbCommand, "@IDNumber", DbType.String, identity.IDNumber);
@@ -1722,8 +1676,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdateIdentification(PlayerIdentification identity)
         {
             long identificationId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Update");
             db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
@@ -1779,8 +1732,7 @@ namespace HA.HALo.WebApp.Business
         public static List<PlayerIdentification> GetIdentification(long playerId, long? playerIdentificationId)
         {
             var lstObjPlayerInfo = new List<PlayerIdentification>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase();
             var dbCommand = db.GetStoredProcCommand("USP_UC_PL_Identification_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -1847,8 +1799,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetDuplicateAccountDetail(long playerId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Enroll_GetDuplicateAccountDetail");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -1866,8 +1817,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetContactTypeStatus()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_ContactTypeStatus_GetAll");
 
             try
@@ -1885,8 +1835,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPlayerStatusFlagsList(long playerid)
         {
             DataSet dsSysnc = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_FlagType_GetAll");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
             try
@@ -1905,8 +1854,7 @@ namespace HA.HALo.WebApp.Business
         public static long UpdatePlayerStatusFlags(PlayerStatusFlags playerStatusFlag)
         {
             long flagTypeId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerFlagType_InsUpd");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerStatusFlag.PlayerId);
             db.AddInParameter(dbCommand, "@FlagTypeID", DbType.Int64, playerStatusFlag.FlagTypeID);
@@ -1928,8 +1876,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetScanDataByKey(string ScanDataKey)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ScanData_Get");
@@ -1949,8 +1896,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetCountryCode(long? countrycodeId, long? propertyId)
         {
             DataSet dsSysnc = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CountryCode_GetAll");
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "@CountryCodeID", DbType.Int64, countrycodeId);
@@ -1983,8 +1929,7 @@ namespace HA.HALo.WebApp.Business
         public static DataSet GetPropertyEnrollmentConfigDetail(long propertyId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentConfig_GetByPropertyID");

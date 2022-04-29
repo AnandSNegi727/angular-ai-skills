@@ -22,8 +22,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsSoftwareVersions = new DataSet();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_DBVersion_sel");
 

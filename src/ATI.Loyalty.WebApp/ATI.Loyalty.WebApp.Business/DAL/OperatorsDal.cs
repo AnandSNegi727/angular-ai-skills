@@ -46,8 +46,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsOperatorSummary = null;
             DataTable dt = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorsSummary]");
 
             try
@@ -83,8 +82,7 @@ namespace BUSINESS.DAL
         public Operator GetOperatorDetails(long operatorId)
         {
             Operator operatorObj = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorById]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, operatorId);
             try
@@ -155,8 +153,7 @@ namespace BUSINESS.DAL
         /// <param name="operatorObj">The operator object.</param>
         public void UpdateOperatorDetails(Operator operatorObj)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateOperator]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, operatorObj.ID);
             db.AddInParameter(dbCommand, "@MainAddressID", DbType.Int64, operatorObj.MainAddressID);
@@ -188,8 +185,7 @@ namespace BUSINESS.DAL
         public long InsertOperatorDetails(Operator operatorObj)
         {
             long operatorId = -1;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertOperator]");
             PopulateCommandParams(operatorObj, db, dbCommand);
             db.AddInParameter(dbCommand, "@CreatedDate", DbType.String, operatorObj.CreatedDate != DateTime.MinValue ? operatorObj.CreatedDate : SqlDateTime.MinValue.Value);
@@ -257,8 +253,7 @@ namespace BUSINESS.DAL
         public List<OperatorType> GetAllOperatorTypes()
         {
             List<OperatorType> operatorTypeList = null;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllOperatorType]");
 
             try

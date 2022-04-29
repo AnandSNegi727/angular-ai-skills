@@ -64,8 +64,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_X_BucketAwardReason_Get);
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -93,8 +92,7 @@ namespace HA.HALo.WebApp.Business
 
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_ActiveByPlayer);
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, Player_ID, DbType.Int64, PlayerID);
@@ -176,8 +174,7 @@ namespace HA.HALo.WebApp.Business
 
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_NotAssignedByPlayer);
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, PlayerID);
@@ -255,8 +252,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAwardTransaction_Get);
                 if (bucketAwardId != 0)
                     db.AddInParameter(dbCommand, Bucket_Award_ID, DbType.Int64, bucketAwardId);
@@ -288,8 +284,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public long usp_UC_PL_BucketAward_Insert(long bucketAwardTypeId, long playerId, int createdBy, long defaultProperty, DateTime startDate, DateTime endDate)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Insert);
@@ -322,8 +317,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_GetByBucketAward_ID);
                 if (BucketAwardId != null)
                     db.AddInParameter(dbCommand, Bucket_Award_Id_PARAM, DbType.Int64, BucketAwardId);
@@ -345,8 +339,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public DateTime usp_UC_X_Property_CurrentDatetime(long propertyID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(USP_UC_X_Property_CurrentDatetime);
@@ -373,8 +366,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PlayerAward_Batch_Active);
                 db.AddInParameter(dbCommand, "@BatchId", DbType.Int64, BatchId);
                 db.AddInParameter(dbCommand, "@Top", DbType.Int32, Top);
@@ -405,8 +397,7 @@ namespace HA.HALo.WebApp.Business
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PlayerAward_Void))
                     {
                         if (batchId.HasValue)
@@ -445,8 +436,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(UC_X_BucketAwardExclusion_GetByBucketAwardTypeId);
                 db.AddInParameter(dbCommand, Bucket_Award_Type_ID, DbType.Int64, BucketAwardTypeID);
                 db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, playerId);

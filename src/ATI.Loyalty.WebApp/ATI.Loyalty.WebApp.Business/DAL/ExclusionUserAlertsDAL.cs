@@ -21,8 +21,7 @@ namespace BUSINESS.DAL
         public static List<ExclusionUserAlertsEntity> GetExclusionUserAlerts(ExclusionUserAlertsEntity objEntity)
         {
             var objReturn = new List<ExclusionUserAlertsEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_UserExclusionAlerts_Get]");
             if (objEntity.UserExclusionAlertsID > 0)
                 db.AddInParameter(dbCommand, "@UserExclusionAlertsID", DbType.Int64, objEntity.UserExclusionAlertsID);
@@ -66,8 +65,7 @@ namespace BUSINESS.DAL
         public static long InsertExclusionUserAlerts(ExclusionUserAlertsEntity objEntity)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_UserExclusionAlerts_InsUpd]");
             db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, objEntity.Name);
             db.AddInParameter(dbCommand, "@EmailAddress", DbType.AnsiString, objEntity.EmailAddress);
@@ -99,8 +97,7 @@ namespace BUSINESS.DAL
         public static long UpdateExclusionUserAlerts(ExclusionUserAlertsEntity objEntity)
         {
             long update = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_UserExclusionAlerts_InsUpd]");
             db.AddInParameter(dbCommand, "@UserExclusionAlertsID", DbType.Int64, objEntity.UserExclusionAlertsID);
             db.AddInParameter(dbCommand, "@Name", DbType.AnsiString, objEntity.Name);
@@ -133,8 +130,7 @@ namespace BUSINESS.DAL
         private static IEnumerable<ExclusionPlanList> GetAssociatedExclusionPlan(long UserExclusionAlertsID)
         {
             var objReturn = new List<ExclusionPlanList>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_UserExclusionAlertsPlanXRef_GetAll]");
             db.AddInParameter(dbCommand, "@UserExclusionAlertsID", DbType.Int64, UserExclusionAlertsID);
             try
@@ -161,8 +157,7 @@ namespace BUSINESS.DAL
         public static DataSet GetAllListExclusionPlans(bool Active)
         {
             DataSet dsExclusionPlans = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_ExclusionPlan_Get]");
             db.AddInParameter(dbCommand, "@Active", DbType.Int32, Active);
 
@@ -185,8 +180,7 @@ namespace BUSINESS.DAL
         public static List<ExclusionUserAlertsEntity> GetExclusionUserAlertsSideList(ExclusionUserAlertsEntity objEntity)
         {
             var objReturn = new List<ExclusionUserAlertsEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_UserExclusionAlerts_FilterSearch]");
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, objEntity.Active);

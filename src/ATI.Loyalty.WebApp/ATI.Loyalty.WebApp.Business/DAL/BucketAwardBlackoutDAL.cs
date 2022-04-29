@@ -20,8 +20,7 @@ namespace BUSINESS.DAL
 
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("DBO.USP_UC_X_BucketAwardType_GetByID");
                 db.AddInParameter(dbCommand, "BucketAwardTypeID", DbType.Int64, BucketAwardTypeID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -39,8 +38,7 @@ namespace BUSINESS.DAL
 
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("DBO.USP_UC_X_BucketAwardBlackOutDate_GetByID");
                 db.AddInParameter(dbCommand, "BlackoutDateID", DbType.Int64, BlackoutDateID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -58,8 +56,7 @@ namespace BUSINESS.DAL
 
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_BucketAward_FilterSearch");
                 
                 if(Type.Length >0)
@@ -88,8 +85,7 @@ namespace BUSINESS.DAL
             
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_BucketAwardBlackOutDate_Get");
                 db.AddInParameter(dbCommand, "BucketAwardTypeID", DbType.Int64, BucketID);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -103,8 +99,7 @@ namespace BUSINESS.DAL
 
         public long InsertBucketAwardBlackOutDate(BucketAwardBlackoutDetails objBucketAwardDetails)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_BucketAwardBlackOutDate_Ins");
             try
@@ -180,8 +175,7 @@ namespace BUSINESS.DAL
 
         public long UpdateBucketAwardBlackOutDate(BucketAwardBlackoutDetails objBucketAwardDetails)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("DBO.USP_UC_X_BucketAwardBlackOutDate_Upd");
             try

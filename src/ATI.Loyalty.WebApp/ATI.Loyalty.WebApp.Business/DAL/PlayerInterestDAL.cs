@@ -23,8 +23,7 @@ namespace BUSINESS.DAL
 
         public PlayerInterestDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         public long Interest_InsAndUpdate(long playerID, string interestList, string updatedBy)
@@ -54,8 +53,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllPlayerInterest(long playerID)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetSelected");
@@ -72,8 +70,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllInterest(long playerID)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Interest_GetUnSelected");

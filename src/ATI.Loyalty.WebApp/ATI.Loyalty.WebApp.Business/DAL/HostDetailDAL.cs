@@ -34,8 +34,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public HostDetailDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -147,8 +146,7 @@ namespace BUSINESS.DAL
         public DataSet GetUniqueHostLocation()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_H_HostLocation_GetUnique");
@@ -344,8 +342,7 @@ namespace BUSINESS.DAL
         public List<ListEntity> GetAssignedHostLocation(long hostID)
         {
             var list = new List<ListEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_HostLocation_GetAssigned");
@@ -373,8 +370,7 @@ namespace BUSINESS.DAL
         public List<ListEntity> GetUnAssignedHostLocation(long hostID)
         {
             var list = new List<ListEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_HostLocation_GetUnassigned");
@@ -430,8 +426,7 @@ namespace BUSINESS.DAL
         public List<ListEntity> GetAssignedHostFlag(long hostID)
         {
             var list = new List<ListEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_HostFlag_GetAssigned");
@@ -459,8 +454,7 @@ namespace BUSINESS.DAL
         public List<ListEntity> GetUnAssignedHostFlag(long hostID)
         {
             var list = new List<ListEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_H_HostFlag_GetUnassigned");

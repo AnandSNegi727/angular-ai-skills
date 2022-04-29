@@ -18,8 +18,7 @@ namespace BUSINESS.DAL
         public List<PropertyNetworkSubnetConfig> PropertyNetworkSubnetConfig_GET(long propertyID, bool visibility = true)
         {
             var lstIPRange = new List<PropertyNetworkSubnetConfig>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_GET]");
 
             if (propertyID > 0)
@@ -91,8 +90,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllPropertyByName(string name = null, string propList = null)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Property_GetByName]");
             if (!string.IsNullOrEmpty(name))
             {
@@ -117,8 +115,7 @@ namespace BUSINESS.DAL
         public long UpdateNetworkRange(long ID, string UpdatedBy)
         {
             long result = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_UPDATE]");
             try
@@ -140,8 +137,7 @@ namespace BUSINESS.DAL
             try
             {
 
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_INSERT]");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);

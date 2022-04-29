@@ -30,8 +30,7 @@ namespace BUSINESS.DAL
         {
             DataSet ds = new DataSet();
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Optin_GetCurrent");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
 
@@ -49,8 +48,7 @@ namespace BUSINESS.DAL
 
         public static int USP_UC_PL_RegistrationOptins_Insert(string UniversalPlayerID, int OptinTypeID, bool Flag)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_RegistrationOptins_Insert");

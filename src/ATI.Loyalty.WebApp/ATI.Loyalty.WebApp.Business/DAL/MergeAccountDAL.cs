@@ -26,8 +26,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPropertyToMerge(long l_VictimId,long l_SurvivorId)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PropertyMerge_Get");
             if (l_VictimId != 0)
             {
@@ -60,8 +59,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetMergeStatus(string _PropertyList, long _enquirySessionID)
         {
             DataSet dsMergeStatus = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_PL_MergeAction_CheckStatusInquiryMergeRecords");
 
 
@@ -97,8 +95,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_SurvivorStatus">The survivor status.</param>
         public void InsertMergeAction(long _MergeEnquirySessionID, long _PropertyID, char _Action, char _status, long _VictimPlayerID, char _VictimStatus, long _SurvivorPlayerID, char _SurvivorStatus)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_PL_MergeAction_InsertInquiryMergeRecords");
             
 
@@ -136,8 +133,7 @@ namespace HA.HALo.WebApp.Business
         {
             long retValue = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetFirst");
             db.AddInParameter(dbCommand, "@IsUniverse", DbType.Boolean, true);
 

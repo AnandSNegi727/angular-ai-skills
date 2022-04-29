@@ -129,8 +129,7 @@ namespace HA.HALo.WebApp.Business
         public static List<OutletInfo> getAllOutlet(long _lnADGroupId)
         {
             List<OutletInfo> lstOutlet = new List<OutletInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_OutletByADGroups_List");
             if (_lnADGroupId != 0)
             {
@@ -154,8 +153,7 @@ namespace HA.HALo.WebApp.Business
         public List<ADGroup> GetPlayerCompLimits(long playerId, List<long> adGroupIDs, int bucketViewId, DateTime gamingDate, long userId)
         {
             List<ADGroup> adgroupDetails = new List<ADGroup>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             try
             {
                 string conn = db.ConnectionString;
@@ -189,8 +187,7 @@ namespace HA.HALo.WebApp.Business
         public static List<UC_X_ADGroupMaxTierAdjustment> UC_X_ADGroupMaxTierAdjustment_GetAll(long _lnADGroupId)
         {
             List<UC_X_ADGroupMaxTierAdjustment> list = new List<UC_X_ADGroupMaxTierAdjustment>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ADGroupMaxTierAdjustment_GetAll");
             if (_lnADGroupId != 0)
             {
@@ -213,8 +210,7 @@ namespace HA.HALo.WebApp.Business
 
         public static bool UC_X_ADGroupMaxTierAdjustment_Insert(long ADGroupID, long MaxTierID, bool Active, string UpdatedBy)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_ADGroupMaxTierAdjustment_Insert");
             int ret = 0;
 
@@ -237,8 +233,7 @@ namespace HA.HALo.WebApp.Business
 
         public static bool UC_X_ADGroupMaxTierAdjustment_Update(long ID, long ADGroupID, long MaxTierID, bool Active, string UpdatedBy)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_ADGroupMaxTierAdjustment_Update");
             int ret = 0;
 
@@ -265,8 +260,7 @@ namespace HA.HALo.WebApp.Business
             int ret = 0;
             using (TransactionScope scope = new TransactionScope())
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase();
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_ADGroupMaxTierAdjustment_mrg");
 
                 db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, ADGroupID);
@@ -291,8 +285,7 @@ namespace HA.HALo.WebApp.Business
         public static List<LookupInfo> USP_UC_X_ADGroupMaxTierAdjustment_GetAvailableTiers(string adgroups)
         {
             List<LookupInfo> list = new List<LookupInfo>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupMaxTierAdjustment_GetAvailableTiers");
 
             db.AddInParameter(dbCommand, "adgroups", DbType.AnsiString, adgroups);

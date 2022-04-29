@@ -28,8 +28,7 @@ namespace HA.Flex.DAL
         /// </summary>
         public RulesDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         }
         #endregion
 

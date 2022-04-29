@@ -24,8 +24,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPlayerDetailsToMerge(long PlayerId)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_MergeDetails_Get");
             try
             {
@@ -50,8 +49,7 @@ namespace HA.HALo.WebApp.Business
         {
 
             long _returnvalue = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CheckMergeStatus");
 
             db.AddInParameter(dbCommand, "@VictimPlayerID", DbType.Int64, VictimId);
@@ -87,8 +85,7 @@ namespace HA.HALo.WebApp.Business
         public long InsertMergeSessionValues(long VictimId, long SurvivorId,string strUserID, long PropertyID)
         {
             long _returnvalue = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_MergeEnquiry_Insert");
 
             db.AddInParameter(dbCommand, "@VictimPlayerID", DbType.Int64, VictimId);

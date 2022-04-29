@@ -26,8 +26,7 @@ namespace BUSINESS.DAL
             OperatorType operatorType = default(OperatorType);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
                 db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -56,8 +55,7 @@ namespace BUSINESS.DAL
         public List<OperatorType> GetOperatorType(OperatorType objEntity)
         {
             var objReturn = new List<OperatorType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
 
             if (objEntity.ID > 0)
@@ -107,8 +105,7 @@ namespace BUSINESS.DAL
             long operatorTypeID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertOperatorType]");
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);
                 db.AddInParameter(dbCommand, "@Description", DbType.String, operatorType.Description);
@@ -134,8 +131,7 @@ namespace BUSINESS.DAL
             long operatorTypeID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateOperatorType]");
                 db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, operatorType.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);

@@ -18,8 +18,7 @@ namespace HA.Flex.DAL
 
         public RolloverDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
 

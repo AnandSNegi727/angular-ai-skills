@@ -17,8 +17,7 @@ namespace BUSINESS.Config
 			{
 				if (_connectionstring == null)
 				{
-					DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+					var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 					_connectionstring = db.ConnectionString;
 				}
 				return _connectionstring;

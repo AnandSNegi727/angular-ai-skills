@@ -28,8 +28,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetInquiryStatus(string _PropertyList, long _enquirySessionID, string _action)
         {
             DataSet dsInquiryStatus = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_PL_MergeAction_CheckStatusInquiryMergeRecords");
             db.AddInParameter(dbCommand, "@PropertyList", DbType.String, _PropertyList);
             db.AddInParameter(dbCommand, "@MergeEnquirySessionId", DbType.Int64, _enquirySessionID);
@@ -63,8 +62,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_SurvivorStatus">The survivor status.</param>
         public void InsertMergeInquiryAction(long _MergeEnquirySessionID, long _PropertyID, char _Action, char _status, long _VictimPlayerID, char _VictimStatus, long _SurvivorPlayerID, char _SurvivorStatus)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_PL_MergeAction_InsertInquiryMergeRecords");
             db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, _MergeEnquirySessionID);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, _PropertyID);
@@ -100,8 +98,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_SurvivorPlayerID">The survivor player identifier.</param>
         public void executeMergeUniverse(long _MergeEnquirySessionID, long _VictimPlayerID, long _SurvivorPlayerID)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_PL_MergeAction_MergeUniverse");
             db.AddInParameter(dbCommand, "@MergeEnquirySessionID", DbType.Int64, _MergeEnquirySessionID);
             db.AddInParameter(dbCommand, "@VictimPlayerID", DbType.Int64, _VictimPlayerID);
@@ -128,8 +125,7 @@ namespace HA.HALo.WebApp.Business
         {
             bool isVictim = false;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_Player_IsVictim");
             
             try

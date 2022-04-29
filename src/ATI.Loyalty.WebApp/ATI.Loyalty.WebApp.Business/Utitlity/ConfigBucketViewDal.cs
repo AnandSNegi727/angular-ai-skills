@@ -14,8 +14,7 @@ namespace BUSINESS.Utility
 	{
 		public long UpdatePrimaryBucketView(long oldPrimaryBvId, long newPrimaryBvId, long userId)
 		{
-			DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 			Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
 			long saved = 0;
 			try

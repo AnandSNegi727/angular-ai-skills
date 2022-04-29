@@ -28,8 +28,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAllProperty()
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             //db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
             dsProperty = db.ExecuteDataSet(dbCommand);
@@ -48,8 +47,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAllGameTypes()
         {
             DataSet dsGameTypes = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GameType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsGameTypes = db.ExecuteDataSet(dbCommand);
@@ -69,8 +67,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAllRateTypes()
         {
             DataSet dsRateTypes = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_RatingType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsRateTypes = db.ExecuteDataSet(dbCommand);
@@ -86,8 +83,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="objEarningRuleInfo">The object earning rule information.</param>
         public void InsertEarningRules(EarningRuleInfo objEarningRuleInfo)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             int ret = 0;
 

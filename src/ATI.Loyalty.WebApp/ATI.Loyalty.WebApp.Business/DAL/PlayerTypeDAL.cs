@@ -29,8 +29,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public PlayerTypeDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -39,8 +38,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllPlayerTypeDefinition()
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PlayerTypeDefinition_GetActive");

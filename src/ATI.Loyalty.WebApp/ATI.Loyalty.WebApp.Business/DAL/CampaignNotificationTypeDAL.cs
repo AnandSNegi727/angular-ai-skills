@@ -16,8 +16,7 @@ namespace BUSINESS.DAL
         #endregion End Region for Varaiable Declaration
         public CampaignNotificationTypeDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #region Begin Region for Get Notification Type

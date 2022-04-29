@@ -25,8 +25,7 @@ namespace BUSINESS.DAL
         //public static DataSet GetProgramTypeListData(string ProgramTypeName, bool? active)
         //{
         //    DataSet dsProgram = new DataSet();
-        //    DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                //Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+        //    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         //    DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_Get");
         //    db.AddInParameter(dbCommand, "@ID", DbType.String, ProgramTypeName);
         //    try
@@ -43,8 +42,7 @@ namespace BUSINESS.DAL
         public static long InsertProgramType(ProgramType ProgramType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_InsertUpdate");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.ProgramTypeName);
@@ -77,8 +75,7 @@ namespace BUSINESS.DAL
         public static long UpdateProgramType(ProgramType ProgramType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_InsertUpdate");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, ProgramType.ProgramTypeId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, ProgramType.ProgramTypeName);
@@ -109,8 +106,7 @@ namespace BUSINESS.DAL
         public static List<ProgramType> GetProgramType(ProgramType objEntity)
         {
             var objReturn = new List<ProgramType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_Get");
 
             if (objEntity.ID > 0)
@@ -154,8 +150,7 @@ namespace BUSINESS.DAL
         public static List<ProgramSubType> GetProgramSubType(ProgramSubType objEntity)
         {
             var objReturn = new List<ProgramSubType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramSubType_GetAll");
 
             if (objEntity.ProgramSubTypeId > 0)
@@ -202,8 +197,7 @@ namespace BUSINESS.DAL
         public static long InsertProgramSubType(ProgramSubType objEntity)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramSubType_Insert");
             db.AddInParameter(dbCommand, "@ProgramTypeID", DbType.String, objEntity.ProgramTypeId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.ProgramSubTypeName);
@@ -234,8 +228,7 @@ namespace BUSINESS.DAL
         public static long UpdateProgramSubType(ProgramSubType objEntity)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramSubType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.String, objEntity.ProgramSubTypeId);
             db.AddInParameter(dbCommand, "@ProgramTypeID", DbType.String, objEntity.ProgramTypeId);

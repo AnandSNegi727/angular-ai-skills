@@ -27,8 +27,7 @@ namespace BUSINESS.DAL
         {
             List<SocialNetworkType> socialNetworks = new List<SocialNetworkType>();
             DataSet dsSocial = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_SocialType_GetAll");
             db.AddInParameter(dbCommand, "@SocialType", DbType.String, socialTypeName);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);
@@ -63,8 +62,7 @@ namespace BUSINESS.DAL
         public static long InsertSocialType(SocialNetworkType socialType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_SocialType_InsUpd");
             db.AddInParameter(dbCommand, "@SocialType", DbType.String, socialType.SocialType);
             db.AddInParameter(dbCommand, "@SocialTypeDesc", DbType.String, socialType.SocialTypeDesc);
@@ -89,8 +87,7 @@ namespace BUSINESS.DAL
         public static long UpdateOfferType(SocialNetworkType socialType)
         {
             long saved = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_SocialType_InsUpd");
             db.AddInParameter(dbCommand, "@SocialTypeID", DbType.String, socialType.SocialTypeID);
             db.AddInParameter(dbCommand, "@SocialType", DbType.String, socialType.SocialType);

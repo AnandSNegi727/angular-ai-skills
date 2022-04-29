@@ -18,8 +18,7 @@ namespace HA.HALo.WebApp.Business
 		public DataSet getAllProperty()
 		{
 			DataSet dsAllProperty = new DataSet();
-			DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_GetActive");
 			dsAllProperty = db.ExecuteDataSet(dbCommand);
 			return dsAllProperty;
@@ -32,8 +31,7 @@ namespace HA.HALo.WebApp.Business
 		public DataSet getBucket()
 		{
 			DataSet dsBucket = new DataSet();
-			DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+			Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Bucket_Get");
 			dsBucket = db.ExecuteDataSet(dbCommand);
 			return dsBucket;

@@ -31,8 +31,7 @@ namespace BUSINESS.DAL
         public List<ReportConfiguration> GetReportsConfigurationDetails(long reportType)
         {
             List<ReportConfiguration> lstReportConfiguration = new List<ReportConfiguration>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Report_GetAll");
 
             try
@@ -60,8 +59,7 @@ namespace BUSINESS.DAL
         {
             long retValue = 0;
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("dbo.usp_UpdateReportsStatus");
@@ -91,8 +89,7 @@ namespace BUSINESS.DAL
         public DataSet GetReportTypes()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ReportType_GetAll");
 
             try

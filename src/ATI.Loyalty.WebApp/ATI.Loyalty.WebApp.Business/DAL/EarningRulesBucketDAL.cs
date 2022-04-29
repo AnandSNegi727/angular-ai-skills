@@ -26,8 +26,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetEarningRules()
         {
             DataSet dsEarningRules = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             dsEarningRules = db.ExecuteDataSet(dbCommand);
             return dsEarningRules;
@@ -41,8 +40,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSpecificEarningRules(long lEaringRuleId)
         {
             DataSet dsEarningRules = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64,lEaringRuleId);
             dsEarningRules = db.ExecuteDataSet(dbCommand);
@@ -58,8 +56,7 @@ namespace HA.HALo.WebApp.Business
             int ret = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Delete_New");
                 db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64, lEaringRuleId);
                 ret = db.ExecuteNonQuery(dbCommand);

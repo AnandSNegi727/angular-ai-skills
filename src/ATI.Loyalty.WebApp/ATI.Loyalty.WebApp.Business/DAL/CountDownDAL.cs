@@ -32,8 +32,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public CountDownDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -42,8 +41,7 @@ namespace BUSINESS.DAL
         public DataSet GetCountDownList(string active, string dummy,short bucketViewId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_CountDown_GetList");
@@ -62,8 +60,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase();
                 var cmd = db.GetStoredProcCommand("dbo.usp_UC_X_CountDown_SortOrder");
                 db.AddInParameter(cmd, "@MoveFrom", DbType.Int64, moveFrom);
                 db.AddInParameter(cmd, "@MoveTo", DbType.Int64, moveTo);

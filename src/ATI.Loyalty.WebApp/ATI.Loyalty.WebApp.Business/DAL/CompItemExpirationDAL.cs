@@ -27,8 +27,7 @@ namespace BUSINESS.DAL
 
         public CompItemExpirationDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
         public List<TimePeriodEntity> GetTimePeriodOptions(bool isHourRequired)
@@ -227,8 +226,7 @@ namespace BUSINESS.DAL
         }
         public int InsertCompItemExpirationSchedule(CompItemExpirationSchedules compItemExpirationSchedule, int userId, long menuId, bool IsUpdate)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = null;
             int ret = 0;
             dbCommand = db.GetStoredProcCommand("usp_CompItemExpirationSchedules_mrg");

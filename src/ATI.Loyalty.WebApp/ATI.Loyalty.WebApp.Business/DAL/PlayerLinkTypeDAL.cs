@@ -22,8 +22,7 @@ namespace BUSINESS.DAL
         /// <summary>Initializes a new instance of the <see cref="PlayerLinkTypeDAL" /> class.</summary>
         public PlayerLinkTypeDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -57,8 +56,7 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long PlayerLinkTypeBucket_InsAndUpdate(PlayerLinkType linkType, DataTable LinkTypeBucketViews, Int32 userId, Int32 menuId, out string linkTypeId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             linkTypeId = string.Empty;
             long saved = 0;
@@ -129,8 +127,7 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long PlayerLinkTypeCount_InsAndUpdate(PlayerLinkType entity, DataTable LinkTypeBucketViewsCount, Int32 userId, Int32 menuId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             long saved = 0;
 

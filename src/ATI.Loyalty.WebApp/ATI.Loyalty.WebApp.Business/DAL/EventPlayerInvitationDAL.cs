@@ -29,8 +29,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public EventPlayerInvitationDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
             _awardsPrizeDetailDal = new AwardsPrizeDetailDAL();
         }

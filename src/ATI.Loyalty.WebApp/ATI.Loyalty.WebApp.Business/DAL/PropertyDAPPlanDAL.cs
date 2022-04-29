@@ -23,15 +23,13 @@ namespace BUSINESS.DAL
 
         public PropertyDAPPlanDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         public DataSet GetAllPropertyDAPPlanCategory(long? ID = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_PropertyDAPPlanCategory_GetAll");
@@ -53,8 +51,7 @@ namespace BUSINESS.DAL
 
         public long PropertyDAPPlan_Insert(PropertyDAPPlanEntity obj)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             long saved = 0;
             try
             {
@@ -83,8 +80,7 @@ namespace BUSINESS.DAL
 
         public long PropertyDAPPlan_Update(PropertyDAPPlanEntity obj)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             long saved = 0;
             try
             {
@@ -115,8 +111,7 @@ namespace BUSINESS.DAL
         public DataSet PropertyDAPPlan_Get(PropertyDAPPlanEntity obj,long? PlayerID = null)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_StatusCode_GetAll");
@@ -142,8 +137,7 @@ namespace BUSINESS.DAL
         public DataSet GetPropertyDAPbyPlayerID(long playerId)
         {
             var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_GetPropertyDap");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
@@ -164,8 +158,7 @@ namespace BUSINESS.DAL
         public  List<PropertyDAPPlanEntity> GetAllStatusCodeList()
         {
             var result = new List<PropertyDAPPlanEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_StatusCode_GetListAll]");
             try
             {

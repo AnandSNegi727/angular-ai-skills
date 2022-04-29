@@ -18,8 +18,7 @@ namespace BUSINESS.DAL
         public static List<PlayerTransactionLogs> GetTransactionLog(long playerid, long? TranID)
         {
             List<PlayerTransactionLogs> objList = new List<PlayerTransactionLogs>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_TransactionLog_GetByPlayer");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerid);
             db.AddInParameter(dbCommand, "@TranID", DbType.Int64, TranID);

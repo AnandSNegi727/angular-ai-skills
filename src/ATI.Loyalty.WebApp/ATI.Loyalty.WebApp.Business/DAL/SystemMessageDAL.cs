@@ -24,8 +24,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetSystemMessageDetails()
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_Get_Details");
 
             try
@@ -58,8 +57,7 @@ namespace HA.HALo.WebApp.Business
         public int UpdateSystemMessageDetails(long _SystemMessageID, long _MessageConfigID, string _SystemMessage, int _MessageDuration, long _MessageTypeID, string _MessageDescription, string _user, bool _active)
         {
             int ret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_InsertUpdate");
             if (_SystemMessageID.ToString() != "")
             {
@@ -111,8 +109,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="_active">if set to <c>true</c> [active].</param>
         public void InsertSystemMessageDetails(long _SystemMessageID, long _MessageConfigID, string _SystemMessage, int _MessageDuration, long _MessageTypeID, string _MessageDescription, string _user, bool _active)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_InsertUpdate");
             if (_SystemMessageID.ToString() != "")
             {
@@ -155,8 +152,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetMessageTypeInfo()
         {
             DataSet dsAllMessageTypeInfo = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_MessageType_Get_Details");
             try
             {

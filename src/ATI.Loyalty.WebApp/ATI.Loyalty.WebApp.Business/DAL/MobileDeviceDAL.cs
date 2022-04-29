@@ -28,8 +28,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public MobileDeviceDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -44,8 +43,7 @@ namespace BUSINESS.DAL
         public List<MobileDeviceEntity> GetMobileDevice(MobileDeviceEntity mDevice)
         {
             var list = new List<MobileDeviceEntity>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_Devices_get");
             if (mDevice.Status != null)
                 _db.AddInParameter(dbCommand, "@Status", DbType.String, mDevice.Status);
@@ -92,8 +90,7 @@ namespace BUSINESS.DAL
         public List<UC_X_DeviceOwnership> GetAllActive_UC_X_DeviceOwnership()
         {
             var list = new List<UC_X_DeviceOwnership>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_DeviceOwnership_get");
             try
             {
@@ -121,8 +118,7 @@ namespace BUSINESS.DAL
         public List<UC_X_DeviceType> GetAllActive_UC_X_DeviceType()
         {
             var list = new List<UC_X_DeviceType>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_X_DeviceType_get");
             try
             {
@@ -150,8 +146,7 @@ namespace BUSINESS.DAL
         public DataSet GetByDeviceID_UC_L_ActionLog(long DeviceID)
         {
             var _ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = _db.GetStoredProcCommand("mob.UC_L_ActionLog_getbydeviceid");
             _db.AddInParameter(dbCommand, "@DeviceID", DbType.Int64, DeviceID);
             try
@@ -172,8 +167,7 @@ namespace BUSINESS.DAL
         public long UpdateMobileDevice(MobileDeviceEntity mDevice)
         {
             long deviceId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("mob.UC_X_Devices_upd");
             db.AddInParameter(dbCommand, "@DeviceId", DbType.Int64, mDevice.DeviceID);
             db.AddInParameter(dbCommand, "@Status", DbType.String, mDevice.Status);

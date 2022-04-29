@@ -79,8 +79,7 @@ namespace BUSINESS.DAL
         /// <summary>Initializes a new instance of the <see cref="ConfigurationPlayerArchiveDAL" /> class.</summary>
         public ConfigurationPlayerArchiveDAL(ILoggingManagerWrapper logger)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            _db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             _loggerDebug = logger;
 
 
@@ -133,8 +132,7 @@ namespace BUSINESS.DAL
             }
 
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             //long save = 0;
             try
@@ -174,8 +172,7 @@ namespace BUSINESS.DAL
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdatePlayerArchiveConfiguration.Start");
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             long save = 0;
             try
@@ -230,8 +227,7 @@ namespace BUSINESS.DAL
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdateSchedule.Start");
 
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             int playerArchivingScheduleID = 0;
 

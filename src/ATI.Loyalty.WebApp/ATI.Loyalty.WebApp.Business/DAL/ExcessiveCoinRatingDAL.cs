@@ -54,8 +54,7 @@ namespace BUSINESS.DAL
             try
             {
 
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(GET_RATING_SLOT_EXCEPTION_ALL);
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDateTime", DbType.DateTime,  StartDate);
@@ -120,8 +119,7 @@ namespace BUSINESS.DAL
             List<UC_PL_RatingSlotGameException> dsExceptionRatings = new List<UC_PL_RatingSlotGameException>();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_RatingSlotGameExceptionHist_GetAll");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, StartDate == DateTime.MinValue ? null : StartDate);
@@ -169,8 +167,7 @@ namespace BUSINESS.DAL
             List<UC_PL_RatingSlotGameException> dsExceptionRatings = new List<UC_PL_RatingSlotGameException>();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand(GET_IGNORED_SLOT_EXCEPTION_PROC);
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, StartDate == DateTime.MinValue ? null : StartDate);
@@ -216,8 +213,7 @@ namespace BUSINESS.DAL
             DataSet ds = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_RatingSlotGameException_GetByKey");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, RatingID);
                 ds= db.ExecuteDataSet(dbCommand);
@@ -236,8 +232,7 @@ namespace BUSINESS.DAL
         public DataSet UpdateExceptionStatus(DataTable RatingIDs, string Status,string Createdby)
         {
             DataSet ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -262,8 +257,7 @@ namespace BUSINESS.DAL
         public static int IgnoreExceptionStatus(DataTable RatingIDs, string Status, string Createdby)
         {
             int result = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {

@@ -23,8 +23,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfig = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithPopertyDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -49,8 +48,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsConfigID = new DataSet();
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GetParentPropertyID");
                 dsConfigID = db.ExecuteDataSet(dbCommand);
             }
@@ -81,8 +79,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void InsertPropertyDetails(long configID, long propertyID, bool activeFlag, string configValue1, string configValue2, string configValue3, string configValue4, string configValue5, string configValue6, string createdBy, string updatedBy)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_Ins");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -153,8 +150,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="updatedBy">The updated by.</param>
         public void UpdatePropertyDetail(long configPropertyID, long configID, long PropertyId, bool activeFlag, string configValue1, string configValue2, string configValue3, string configValue4, string configValue5, string configValue6, string updatedBy)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_Upd");
             db.AddInParameter(dbCommand, "@ConfigPropDetailID", DbType.Int32, configPropertyID);
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int32, configID);
@@ -214,8 +210,7 @@ namespace HA.HALo.WebApp.Business
         public bool DeletePropertyDetails(long PropertyDetailId)
         {
             int ret = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_Del");
             db.AddInParameter(dbCommand, "@ConfigPropDetailID", DbType.Int32, PropertyDetailId);
             try
@@ -240,8 +235,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPropertyByPropID(long lnPropId)
         {
             DataSet dsProperty = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
             if (lnPropId != 0)
             {

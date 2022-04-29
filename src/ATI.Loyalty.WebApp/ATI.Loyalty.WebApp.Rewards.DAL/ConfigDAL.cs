@@ -20,8 +20,7 @@ namespace HA.Flex.DAL
 
         public ConfigDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         }
 
         public ActivityServiceConfig GetActivityServiceConfig()

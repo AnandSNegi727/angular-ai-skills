@@ -21,8 +21,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetPlayerStatusFlagsList(long playerid)
         {
             DataSet dsSysnc = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_FlagType_GetAll");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
             try
@@ -41,8 +40,7 @@ namespace HA.HALo.WebApp.Business
         public  long UpdatePlayerStatusFlags(PlayerStatusFlags playerStatusFlag)
         {
             long flagTypeId = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             try
             {
                 using (TransactionScope scope = new TransactionScope())

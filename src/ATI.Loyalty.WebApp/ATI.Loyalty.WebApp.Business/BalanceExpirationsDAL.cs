@@ -87,8 +87,7 @@ namespace BUSINESS
         /// <returns>reader</returns>
         public IDataReader GetExceptions(long PlayerId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("usp_BalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerId);
             try

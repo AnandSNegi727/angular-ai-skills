@@ -102,8 +102,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
             setPermissionsDefault(objGroupPermissionInfo);
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_lst");
             db.AddInParameter(dbCommand, "UserGroupList", DbType.String, groupList);
             try
@@ -125,8 +124,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
             setPermissionsDefault(objGroupPermissionInfo);
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_Restrcitedlst");
             db.AddInParameter(dbCommand, "UserGroupList", DbType.String, groupList);
             try
@@ -1741,8 +1739,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetFunctionPermissionswithPwdComments(string adgroups)
         {
             DataSet dspermissions = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_Authorisation");
 
             db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, adgroups);

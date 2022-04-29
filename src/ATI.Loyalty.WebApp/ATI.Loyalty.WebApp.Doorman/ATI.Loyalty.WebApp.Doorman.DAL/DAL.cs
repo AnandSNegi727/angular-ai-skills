@@ -269,8 +269,7 @@ namespace HA.Lounge.DAL
             var data = new ScheduleObject();
             try
             {             
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);                 
+                var  db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);                
                
                 if (one.ScheduleID == 0)               
                     spName = "LNG.usp_UC_X_LoungeSchedule_Insert";                
@@ -753,8 +752,7 @@ namespace HA.Lounge.DAL
 
         public LoungeListDAL()
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
         }
 
         public long FindPlayerID(string universalPlayerID)

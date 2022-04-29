@@ -26,8 +26,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetBucketConversionByBucketProperty(long bucketViewId,long propertyId)
         {
             DataSet dsOverflowEarnings = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_BucketConversion_GetByBucketProperty");
             db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int16, bucketViewId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -37,8 +36,7 @@ namespace HA.HALo.WebApp.Business
 
         public void UpdateEarningStatus(long earningOverflowId, bool active, long? bucketConversionId,int userId, short interfaceId, long propertyId)
         {
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLEarningOverFlow_upd");
             db.AddInParameter(dbCommand, "@EarningOverFlowID", DbType.Int64, earningOverflowId);
             db.AddInParameter(dbCommand, "@BucketConversionID", DbType.Int64, bucketConversionId);

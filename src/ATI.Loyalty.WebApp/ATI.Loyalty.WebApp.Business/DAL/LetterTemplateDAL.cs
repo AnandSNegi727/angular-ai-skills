@@ -20,8 +20,7 @@ namespace BUSINESS
             LetterTemplate LetterTemplate = default(LetterTemplate);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplate]");
                 db.AddInParameter(dbCommand, "@LetterTemplateID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -50,8 +49,7 @@ namespace BUSINESS
         public List<LetterTemplate> GetLetterTemplate(LetterTemplate objEntity)
         {
             var objReturn = new List<LetterTemplate>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplate]");
 
             if (objEntity.ID > 0)
@@ -101,8 +99,7 @@ namespace BUSINESS
             long LetterTemplateID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertLetterTemplate]");
                 db.AddInParameter(dbCommand, "@Name", DbType.String, LetterTemplate.Name);
                 db.AddInParameter(dbCommand, "@Letter", DbType.String, LetterTemplate.Letter);
@@ -129,8 +126,7 @@ namespace BUSINESS
             long LetterTemplateID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLetterTemplate]");
                 db.AddInParameter(dbCommand, "@LetterTemplateID", DbType.Int64, LetterTemplate.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, LetterTemplate.Name);
@@ -154,8 +150,7 @@ namespace BUSINESS
         public List<LetterTemplateToken> GetLetterTemplateToken()
         {
             var objReturn = new List<LetterTemplateToken>();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplateToken]");
 
             try
@@ -194,8 +189,7 @@ namespace BUSINESS
             LetterTemplateProperty LetterTemplateProperty = default(LetterTemplateProperty);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplateProperty]");
                 db.AddInParameter(dbCommand, "@LetterTemplateID", DbType.Int64, LetterTemplateID);
                 if (PropertyID != null) db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
@@ -233,8 +227,7 @@ namespace BUSINESS
             long LetterTemplatePropertyID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLetterTemplateProperty]");
                 db.AddInParameter(dbCommand, "@LetterTemplateID", DbType.Int64, LetterTemplateProperty.LetterTemplateID);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, LetterTemplateProperty.PropertyID);

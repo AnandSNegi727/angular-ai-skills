@@ -25,8 +25,7 @@ namespace BUSINESS.DAL
             AgreementSchedule agreementSchedule = default(AgreementSchedule);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAgreementSchedule]");
                 db.AddInParameter(dbCommand, "@AgreementScheduleID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -77,8 +76,7 @@ namespace BUSINESS.DAL
             long agreementScheduleID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAgreementSchedule]");
                 PopulateCommandParams(agreementSchedule, db, dbCommand);
                 agreementScheduleID = db.ExecuteNonQuery(dbCommand);
@@ -101,8 +99,7 @@ namespace BUSINESS.DAL
             long agreementScheduleID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateAgreementSchedule]");
                 PopulateCommandParams(agreementSchedule, db, dbCommand);
                 agreementScheduleID = db.ExecuteNonQuery(dbCommand);

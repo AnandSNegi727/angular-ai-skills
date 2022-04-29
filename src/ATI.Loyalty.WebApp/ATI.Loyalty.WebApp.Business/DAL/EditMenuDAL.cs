@@ -22,8 +22,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getZeroLevelMenuItems()
         {
             DataSet dsLevelZero = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenuParent_Get");
             try
             {
@@ -47,8 +46,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getFirstLevelMenuItems()
         {
             DataSet dsLevelOne = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenuChild1_Get");
             try
             {
@@ -72,8 +70,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getSecondLevelMenuItems()
         {
             DataSet dsLevelTwo = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenuChild2_Get");
             try
             {
@@ -97,8 +94,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getFunctionList()
         {
             DataSet dsFunctionList = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Function_Get");
             try
             {
@@ -131,8 +127,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public bool AddMenuItem(string ParentAccessMenuId, string MenuId, string MenuName, string MenuDesc, string SortOrder, string FunctionId, bool Active, string CreatedBy, long? CustomContentID)
         {
             int res = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenu_InsertByCode");
             //db.AddInParameter(dbCommand, "@AccessMenuID", DbType.Int64, Convert.ToInt64(AccessMenuId));
             if (FunctionId != "0" && FunctionId != "")
@@ -188,8 +183,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public bool EditMenuItem(string ParentAccessMenuId, string AccessMenuId, string MenuId, string MenuName, string MenuDesc, string SortOrder, string FunctionId, bool Active, string UpdatedBy, string CreatedBy, string CreatedDate, string Status, long? CustomContentID)
         {
             int res = 0;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccessMenu_UpdateByCode");
             db.AddInParameter(dbCommand, "@AccessMenuID", DbType.Int64, Convert.ToInt64(AccessMenuId));
             if (FunctionId != "0" && FunctionId != "")
@@ -240,8 +234,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet getCustomContentList()
         {
             DataSet dsCustonContentList = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+            Database db = DatabaseFactory.CreateDatabase();
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CustomContent_Get");
             try
             {

@@ -25,8 +25,7 @@ namespace BUSINESS.DAL
             LetterTemplateToken letterTemplateToken = default(LetterTemplateToken);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplateToken]");
                 db.AddInParameter(dbCommand, "@LetterTemplateTokenID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -57,8 +56,7 @@ namespace BUSINESS.DAL
             long letterTemplateTokenID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertLetterTemplateToken]");
                 PopulateCommandParams(letterTemplateToken, db, dbCommand);
                 letterTemplateTokenID = db.ExecuteNonQuery(dbCommand);
@@ -81,8 +79,7 @@ namespace BUSINESS.DAL
             long letterTemplateTokenID = default(long);
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory(); 
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB); 
+                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLetterTemplateToken]");
                 PopulateCommandParams(letterTemplateToken, db, dbCommand);
                 letterTemplateTokenID = db.ExecuteNonQuery(dbCommand);
