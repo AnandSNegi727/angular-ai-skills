@@ -240,7 +240,7 @@ namespace HA.HALo.WebApp
 			int records, inProgressRecords = 0;
 			bool IsPrivate = false;
 			GroupPermissionInfo _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-
+			btnVoidBatchupload.ToolTip = string.Empty;
 			int.TryParse((selectedRow.Cells[1].FindControl("lblRecordCount") as Label).ToolTip, out records);
 			int.TryParse((selectedRow.Cells[2].FindControl("lblInProgressRecordCount") as Label).ToolTip, out inProgressRecords);
 			bool.TryParse(((selectedRow.Cells[3].FindControl("hdnIsPrivate") as HiddenField).Value).ToString(), out IsPrivate);
@@ -251,7 +251,7 @@ namespace HA.HALo.WebApp
 			else
 			{
 				btnVoidBatchupload.Enabled = false;
-			}
+			}			
 
 			if (IsPrivate &&
 				!_objGroupPermission.VOIDPRIVATEAWARDBATCHUPLOAD)
