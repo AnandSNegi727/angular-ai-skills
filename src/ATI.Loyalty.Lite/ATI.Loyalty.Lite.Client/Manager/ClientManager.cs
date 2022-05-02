@@ -9311,16 +9311,25 @@ namespace HALo.SideCar.Client.Manager
             }
             return dtPlayerArchival;
         }
-
-        /// <summary>
-        /// Insert and update the player Archival Status.
-        /// </summary>
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        {
+            DataSet dsPlayerMassUploadIns = new DataSet();
+            try
+            {
+                dsPlayerMassUploadIns = HAloService.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager SetPlayerArchive: " + ex.ToString());
+            }
+            return dsPlayerMassUploadIns;
+        }
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = HAloService.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = HAloService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
             }
             catch (Exception ex)
             {
