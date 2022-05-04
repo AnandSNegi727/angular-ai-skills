@@ -206,6 +206,9 @@ namespace HA.HALo.WebApp
         private const string DEFAULT_PROP = "DefaultProp";
         private const string PROPERTY_DAP = "PROPERTYDAP";
         private const string KIOSK_ENROLLMENT_TYPE = "KIOSK_ENROLLMENT_TYPE";
+        private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
+        private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
+        private const char BACKSLASH = '/';
         #endregion
 
         #region ""      Variable        ""
@@ -651,6 +654,10 @@ namespace HA.HALo.WebApp
                     ConfigurationBLL configBll = new ConfigurationBLL();
                     UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
 
+                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
+
                     if (!Request.QueryString.AllKeys.Contains(MODE))
                     {
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
@@ -879,6 +886,12 @@ namespace HA.HALo.WebApp
                     && SocialList.Count == 0 && SmsList.Count == 0)
                 {
                     SetDefaultEnrollmentType();
+                }
+
+
+                if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
+                {
+                    playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
                 }
             }
             catch (Exception ex)
@@ -2126,11 +2139,25 @@ namespace HA.HALo.WebApp
                 btnEnrollPrint.Attributes.CssStyle.Add("display", "none");
                 btnEnrollOnly.Text = "Save";
                 dvPnlSubSection.Visible = true;
+                GetPlayerImage();
 
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(EDIT, ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        private void GetPlayerImage()
+        {
+            byte[] objArray = null;
+            objArray = ImageUploadDAL.getImagefromDatabase(PlayerId, "I");
+
+            string base64String = hdnImagease64.Value = Convert.ToBase64String(objArray, 0, objArray.Length);
+
+            if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
+            {
+                playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
             }
         }
 
@@ -2984,6 +3011,13 @@ namespace HA.HALo.WebApp
                                 sms.OrderByDescending(x => x.Prefered.Checked == false).ToList().ForEach(x => x.Save(PlayerId));
                             if (pnlGlobalPreference.Visible)
                                 global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
+                        }
+
+                        if (!string.IsNullOrEmpty(hdnImagease64.Value))
+                        {
+                            byte[] playerImageBytes = new byte[0];
+                            byte[] CardIDImageBytes = System.Convert.FromBase64String(hdnImagease64.Value);
+                            int resultInsert = ImageUploadDAL.ImageToDatabase(PlayerId, playerImageBytes, CardIDImageBytes);
                         }
 
                         if (pnlPIN.Visible)
