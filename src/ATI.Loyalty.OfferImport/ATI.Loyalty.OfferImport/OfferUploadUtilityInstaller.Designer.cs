@@ -1,4 +1,4 @@
-namespace OfferUploadUtility
+namespace ATI.Loyalty.OfferImport
 {
     partial class OfferUploadUtilityInstaller
     {

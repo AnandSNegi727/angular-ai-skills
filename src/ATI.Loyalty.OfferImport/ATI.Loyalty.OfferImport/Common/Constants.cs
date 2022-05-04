@@ -1,9 +1,9 @@
-namespace OfferUploadUtility.Common
+namespace ATI.Loyalty.OfferImport.Common
 {
     public static class Constants
     {
         #region Database String
-        public const string HaLoCoreDb = "HALoCoreDB";
+        public const string LoyaltyCoreDb = "LoyaltyCoreDB";
         #endregion
 
         #region User Control
@@ -89,12 +89,5 @@ namespace OfferUploadUtility.Common
         public const string SegmentToOffer = "Segment to Offer";
         public const string PlayerBarcode = "Player Barcode";
         public const string PlayerUpload = "Player Upload";        
-    }
-
-    public enum UpdateTypes
-    {
-        None=0,
-        OfferUpload=1,
-        PlayerUpload=2
     }
 }

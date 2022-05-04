@@ -6,14 +6,14 @@ using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.DAL;
+using ATI.Loyalty.OfferImport.DAL;
 using System.Windows.Input;
-using OfferUploadUtility.Controls;
+using ATI.Loyalty.OfferImport.Controls;
 using System.Windows.Media;
 using System.IO;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Entities;
 
-namespace OfferUploadUtility.Common
+namespace ATI.Loyalty.OfferImport.Common
 {
     public class BulkUploadUtlity
     {
@@ -53,7 +53,7 @@ namespace OfferUploadUtility.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Redirect(DependencyObject,String)", "OfferUploadUtility.BulkUploadUtlity", ex.Message);
+                ErrorLoggerDal.ErrorLog("Redirect(DependencyObject,String)", "ATI.Loyalty.OfferImport.BulkUploadUtlity", ex.Message);
             }
         }
 
@@ -84,7 +84,7 @@ namespace OfferUploadUtility.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Redirect(String)", "OfferUploadUtility.BulkUploadUtlity", ex.Message);
+                ErrorLoggerDal.ErrorLog("Redirect(String)", "ATI.Loyalty.OfferImport.BulkUploadUtlity", ex.Message);
             }
         }
 
@@ -104,7 +104,7 @@ namespace OfferUploadUtility.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Redirect(String)", "OfferUploadUtility.BulkUploadUtlity", ex.Message);
+                ErrorLoggerDal.ErrorLog("Redirect(String)", "ATI.Loyalty.OfferImport.BulkUploadUtlity", ex.Message);
             }
         }
 
@@ -129,7 +129,7 @@ namespace OfferUploadUtility.Common
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Redirect(String)", "OfferUploadUtility.BulkUploadUtlity", ex.Message);
+                ErrorLoggerDal.ErrorLog("Redirect(String)", "ATI.Loyalty.OfferImport.BulkUploadUtlity", ex.Message);
             }
         }
 
@@ -205,7 +205,7 @@ namespace OfferUploadUtility.Common
             if (result != null)
             {
                 
-                ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "OfferUploadUtility.BulkUploadUtlity", "Number of Table in Excel" + result.Tables.Count);
+                ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "ATI.Loyalty.OfferImport.BulkUploadUtlity", "Number of Table in Excel" + result.Tables.Count);
                 
                 if (App.UpdateType == "Offer Upload")
                 {
@@ -262,7 +262,7 @@ namespace OfferUploadUtility.Common
             }
             else
             {
-                ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "OfferUploadUtility.BulkUploadUtlity", "Number of Table in Excel: NULL");
+                ErrorLoggerDal.ErrorLog("ExcelAsDataSet", "ATI.Loyalty.OfferImport.BulkUploadUtlity", "Number of Table in Excel: NULL");
             }
             return result;
         }

@@ -4,10 +4,10 @@ using System.ComponentModel;
 using System.Configuration.Install;
 using System.Configuration;
 using System.IO;
-using OfferBulkUploadApplicationMode;
+using ATI.Loyalty.OfferImport.ApplicationMode;
 
 
-namespace OfferUploadUtility
+namespace ATI.Loyalty.OfferImport
 {
     [RunInstaller(true)]
     public partial class OfferUploadUtilityInstaller : System.Configuration.Install.Installer
@@ -18,7 +18,7 @@ namespace OfferUploadUtility
         }
 
         const string DATABASE_CONNECTION_SETUP_KEY = "HALOCORECONNECTION";
-        const string HALO_CORE_DB_KEY = "HaloCoreDB";
+        const string HALO_CORE_DB_KEY = "LoyaltyCoreDB";
         const string TARGET_DIRECTORY_KEY = "targetDir";
         const string LogoImage_Key = "LOGOIMAGE";
         string ApplicationMode = string.Empty;
@@ -39,12 +39,12 @@ namespace OfferUploadUtility
 
             if (connectionstring == null)
             {
-                throw new InstallException("You did not specify a HaloCore database to use!");
+                throw new InstallException("You did not specify a LoyaltyCore database to use!");
             }
 
             try
             {
-                string path = Path.Combine(targetDirectory, "OfferUploadUtility.exe");
+                string path = Path.Combine(targetDirectory, "ATI.Loyalty.OfferImport.exe");
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
                 config.ConnectionStrings.ConnectionStrings[HALO_CORE_DB_KEY].ConnectionString = connectionstring;
                 config.AppSettings.Settings["LOGOIMAGE"].Value = LogoImage;

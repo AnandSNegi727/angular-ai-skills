@@ -4,16 +4,16 @@ using System.Data;
 using System.Data.Common;
 using System.Threading;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Interfaces;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Interfaces;
 using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
 	/// <summary>
 	/// 
 	/// </summary>
-	/// <seealso cref="OfferUploadUtility.Interfaces.IUploader" />
+	/// <seealso cref="ATI.Loyalty.OfferImport.Interfaces.IUploader" />
 	public abstract class BaseUploader : IUploader
     {
         /// <summary>
@@ -48,7 +48,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
             
         }
@@ -76,7 +76,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BeginUpload", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("BeginUpload", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -103,7 +103,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -164,7 +164,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RaiseRunCreated", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("RaiseRunCreated", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -184,7 +184,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RaiseProgressUpdate", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("RaiseProgressUpdate", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -201,7 +201,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UpdateProgress", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UpdateProgress", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -221,7 +221,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RaiseUploadComplete", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("RaiseUploadComplete", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -241,7 +241,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RaiseUploadError", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("RaiseUploadError", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -262,7 +262,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("GetSheetData", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("GetSheetData", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
                 this.ErrorString = Resource.ErrorReadingFile;
                 RaiseUploadError(this, new EventArgs());
             }
@@ -288,7 +288,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ProxyThreadStart", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ProxyThreadStart", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 
@@ -320,7 +320,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ProxyThreadStartforOldRecord", "OfferUploadUtility.BaseUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ProxyThreadStartforOldRecord", "ATI.Loyalty.OfferImport.BaseUploader", ex.Message);
             }
         }
 

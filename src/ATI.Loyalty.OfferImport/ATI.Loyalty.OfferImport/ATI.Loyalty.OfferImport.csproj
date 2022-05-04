@@ -11,7 +11,8 @@
     <RootNamespace>ATI.Loyalty.OfferImport</RootNamespace>
     <AssemblyName>ATI.Loyalty.OfferImport</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -374,10 +375,10 @@
     <Compile Include="Entities\ErrorLog.cs" />
     <Compile Include="Entities\BCOPackage.cs" />
     <Compile Include="Entities\OnboardingRun.cs" />
+    <Compile Include="Enum\UpdateTypes.cs" />
     <Compile Include="Entities\UpdateType.cs" />
-    <Compile Include="Entities\UpdateTypes.cs" />
-    <Compile Include="LoyaltyProcessor\BaseHALoProcessor.cs" />
-    <Compile Include="Interfaces\IHALoProcessor.cs" />
+    <Compile Include="LoyaltyProcessor\BaseLoyaltyProcessor.cs" />
+    <Compile Include="Interfaces\ILoyaltyProcessor.cs" />
     <Compile Include="Interfaces\IRollBack.cs" />
     <Compile Include="Interfaces\IUploader.cs" />
     <Compile Include="Interfaces\ProgressEventHandler.cs" />
@@ -531,11 +532,11 @@
     <Resource Include="Images\360_Header.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\HALo_Header.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Images\greenbadge.png" />
     <Resource Include="Images\redbadge.png" />
+    <Resource Include="Images\Loyalty_Header.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Content Include="Images\Untitled.png" />
     <Content Include="Setup.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

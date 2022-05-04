@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace OfferBulkUploadApplicationMode
+namespace ATI.Loyalty.OfferImport.ApplicationMode
 {
     static class Program
     {

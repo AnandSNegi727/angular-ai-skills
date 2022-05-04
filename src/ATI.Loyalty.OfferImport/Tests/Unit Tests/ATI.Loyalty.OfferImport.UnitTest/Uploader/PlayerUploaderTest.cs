@@ -1,13 +1,13 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
-using OfferUploadUtility.Uploader;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Uploader;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
 
-namespace OfferUploadUtility.UnitTest.Uploader
+namespace ATI.Loyalty.OfferImport.UnitTest.Uploader
 {
     [TestClass]
     public class PlayerUploaderTest

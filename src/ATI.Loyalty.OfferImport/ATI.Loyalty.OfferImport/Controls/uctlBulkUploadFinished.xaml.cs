@@ -1,15 +1,15 @@
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Globalization;
 using ATI.Loyalty.Common.Data.Helper;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlBulkUploadFinished.xaml
@@ -44,7 +44,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("btnFinish_Click", "OfferUploadUtility.UctlBulkUploadFinished", ex.Message);
+                ErrorLoggerDal.ErrorLog("btnFinish_Click", "ATI.Loyalty.OfferImport.UctlBulkUploadFinished", ex.Message);
             }
             LoggingManager.WriteInfo("*********** Finished **************");
         }
@@ -74,7 +74,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ucBulkUploadFinished_Loaded", "OfferUploadUtility.UctlBulkUploadFinished", ex.Message);
+                ErrorLoggerDal.ErrorLog("ucBulkUploadFinished_Loaded", "ATI.Loyalty.OfferImport.UctlBulkUploadFinished", ex.Message);
             }
         }
 
@@ -107,7 +107,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RefreshFinishProgress", "OfferUploadUtility.UctlBulkUploadFinished", ex.Message);
+                ErrorLoggerDal.ErrorLog("RefreshFinishProgress", "ATI.Loyalty.OfferImport.UctlBulkUploadFinished", ex.Message);
             }
         }
 
@@ -130,7 +130,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RefreshErrorProgress", "OfferUploadUtility.UctlBulkUploadFinished", ex.Message);
+                ErrorLoggerDal.ErrorLog("RefreshErrorProgress", "ATI.Loyalty.OfferImport.UctlBulkUploadFinished", ex.Message);
             }
         }
 
@@ -146,7 +146,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("btnViewError_Click", "OfferUploadUtility.UctlBulkUploadFinished", ex.Message);
+                ErrorLoggerDal.ErrorLog("btnViewError_Click", "ATI.Loyalty.OfferImport.UctlBulkUploadFinished", ex.Message);
             }
             LoggingManager.WriteInfo("Processed record view errors.");
         }		
