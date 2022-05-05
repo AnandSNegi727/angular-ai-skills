@@ -3015,9 +3015,9 @@ namespace HA.HALo.WebApp
 
                         if (!string.IsNullOrEmpty(hdnImagease64.Value))
                         {
-                            byte[] playerImageBytes = new byte[0];
+                            byte[] playerIDImage = new byte[0];
                             byte[] CardIDImageBytes = System.Convert.FromBase64String(hdnImagease64.Value);
-                            int resultInsert = ImageUploadDAL.ImageToDatabase(PlayerId, playerImageBytes, CardIDImageBytes);
+                            int resultInsert = ImageUploadDAL.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
                         }
 
                         if (pnlPIN.Visible)
