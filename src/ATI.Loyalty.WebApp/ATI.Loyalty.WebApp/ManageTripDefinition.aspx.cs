@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
@@ -736,23 +737,23 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                List<TripPropertyGroup> list = objTripConfigMgr.GetTripPropertyGroupById(-1);
-                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.TripPropertyGroupName.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
-                switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString()))
-                {
-                    case ActiveFilter.Active:
-                        list = list.FindAll(x => x.IsActiveTripPropertyGroup);
-                        break;
-                    case ActiveFilter.Inactive:
-                        list = list.FindAll(x => !x.IsActiveTripPropertyGroup);
-                        break;
-                    case ActiveFilter.All:
-                        break;
-                }
+                List<Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups> list = ApiHelper.RestApiAccess.GetAllPropertyGroups();
+                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.GroupName.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
+                //switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString()))
+                //{
+                //    case ActiveFilter.Active:
+                //        list = list.FindAll(x => x.IsActiveTripPropertyGroup);
+                //        break;
+                //    case ActiveFilter.Inactive:
+                //        list = list.FindAll(x => !x.IsActiveTripPropertyGroup);
+                //        break;
+                //    case ActiveFilter.All:
+                //        break;
+                //}
 
                 lstPropertyGroupSearch.DataSource = list;
-                lstPropertyGroupSearch.DataTextField = "TripPropertyGroupName";
-                lstPropertyGroupSearch.DataValueField = "TripPropertyGroupID";
+                lstPropertyGroupSearch.DataTextField = "GroupName";
+                lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
 
                 ResetControls();
