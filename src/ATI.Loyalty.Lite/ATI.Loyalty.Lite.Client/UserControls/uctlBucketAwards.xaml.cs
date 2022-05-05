@@ -39,8 +39,7 @@ namespace HALo.SideCar.Client.UserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             try
-            {
-                ManagePanels();
+            {                
                 DialogTitleLabel.Text = string.Format("{0}                    {1}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.UniversalId);
                 FilterBucketAwards(null, null);               
                 _Deceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
@@ -56,11 +55,7 @@ namespace HALo.SideCar.Client.UserControls
             }
 
         }
-
-        private void ManagePanels()
-        {
-            if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VOIDAWARD") == null) { btnVoidAward.Visibility = Visibility.Collapsed; }
-        }
+        
 
         /// <summary>
         /// Filters the BucketAwards.
