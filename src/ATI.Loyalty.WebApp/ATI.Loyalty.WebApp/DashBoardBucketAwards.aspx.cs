@@ -1510,19 +1510,26 @@ namespace HA.HALo.WebApp
                         var kioskAward = (wdgPlayerBucketAward.SelectedRow.FindControl("lblIsKiosk") as Label);
                         var isPrivate = (wdgPlayerBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
                         
+                        
                         if (onekey.Text != "Voided" && onekey.Text != "Expired" && onekey.Text != GlobalConstants.REDEEMED_EXPENSE)
                         {
-                            btnVoidAward.Enabled = objGroupPermissionInfo.VOIDAWARD && !IsMergeVictim && !Deceased && !TempPlayer && string.IsNullOrEmpty(kioskAward.Text) && !Archived;
-                            wdgBucketTrans.Visible = false;
+                            bool isVoidEnabled = true;
+                            isVoidEnabled &= !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
+                            isVoidEnabled &= string.IsNullOrEmpty(kioskAward.Text);
+                            
+                            if(isVoidEnabled && isPrivate.Value.Equals(GlobalConstants.Yes) && !objGroupPermissionInfo.VOIDPRIVATEAWARD)
+							{
+                                isVoidEnabled = false;
+                            }                            
+                            else if (!objGroupPermissionInfo.VOIDAWARD && !isPrivate.Value.Equals(GlobalConstants.Yes))
+                                isVoidEnabled = false;
+
+                            btnVoidAward.Enabled = isVoidEnabled;
+                            wdgBucketTrans.Visible = isVoidEnabled;
                         }
                         else
                             btnVoidAward.Enabled = false;
-                        hdnBucketAward.Value = Convert.ToString(id);
-
-                        if(isPrivate.Value.Equals(GlobalConstants.Yes) && !objGroupPermissionInfo.VOIDPRIVATEAWARD)
-						{
-                            btnVoidAward.Enabled = false;
-                        }
+                        hdnBucketAward.Value = Convert.ToString(id);                       
 
                         if ((onekey.Text.Equals(GlobalConstants.REDEEMED_EXPENSE, StringComparison.InvariantCultureIgnoreCase)
                             || onekey.Text.Equals(GlobalConstants.ACTIVE, StringComparison.InvariantCultureIgnoreCase)
