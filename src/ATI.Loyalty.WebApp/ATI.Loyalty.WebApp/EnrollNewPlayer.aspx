@@ -345,7 +345,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                                         <div class="col-4 col-md-4 text-center">
                                             <asp:Panel runat="server" ID="Panel5" CssClass="clear">                                                
-                                                <asp:ImageButton ID="imgCard" ImageUrl="~/Images/NoImageFound.png" OnClientClick="ShowCaptureImagePopUp(); return false;" runat="server" Style="width:90px;height:90px;"  />                                                
+                                                <asp:ImageButton ID="imgCard" ImageUrl="~/Images/NoImageFound.png" OnClientClick="ShowCaptureImagePopUp(); return false;" runat="server" Style="height:80px;width:150px;border-width:0px;"  />                                                
                                             </asp:Panel>
                                         </div>
 
@@ -879,8 +879,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             data: param,
                             contentType: "application/json; charset=utf-8",
                             dataType: "json",
-                            success: function (data) {
-                                if (data.d != '') {                                    
+                            success: function (data) {                                
+                                if (data.d != '') {                                                                       
                                     infomationfound = true;                                   
                                     setTimeout(function () {                                                                                
                                         processfile(data.d);                                        
@@ -1091,7 +1091,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     parent.hideModalPopup('captureImageModalPopup');
                 }
 
-                function DLCardImageCapture(dataBtn) {                    
+                function DLCardImageCapture(dataBtn) {                   
                     var lbl = document.getElementById('<%=Label7.ClientID%>');
                     if (dataBtn === 'CaptureButtonClick') {
                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
@@ -1106,7 +1106,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         cache: false,
                         async: true,
                         crossDomain: true,
-                        success: function (data) {                            
+                        success: function (data) {                           
                             if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
                                 var result = data.childNodes[0].childNodes[0].data;
                                 if (result != '0xFF') {
@@ -1116,7 +1116,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
-                                    }
+                                    }                                 
+
                                 }
                             }
                             else {

@@ -483,7 +483,7 @@ namespace HA.HALo.WebApp.UserControls
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
-        {            
+        {
             Session[PLAYER_DASHBOARD] = null;
             Session["UnlockPin"] = null;
             hdnIsCommentEnabled.Value = "false";
@@ -548,7 +548,7 @@ namespace HA.HALo.WebApp.UserControls
                     StringBuilder sbPropPlay = (StringBuilder)Session[LOGIN_PROPERTIES];
                     PropertyPlayManager ObjMgr = new PropertyPlayManager();
 
-                    SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];                 
+                    SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                     Session[MERGE_PLAYER] = false;
 
                     GetPlayerPin();
@@ -1165,7 +1165,7 @@ namespace HA.HALo.WebApp.UserControls
                 BindPieChartTitle();
                 GetExpiration();
                 EnableDisablePinLockControl();
-                if(string.IsNullOrEmpty(Convert.ToString(Session["IdVerified"])))
+                if (string.IsNullOrEmpty(Convert.ToString(Session["IdVerified"])))
                 {
                     ShowPlayerVerificationPopUp();
                 }
@@ -1194,7 +1194,7 @@ namespace HA.HALo.WebApp.UserControls
                 {
                     getGraph();
                 }
-            }            
+            }
         }
 
         protected DataTable GetPlayerArchivalStatus(long playerId)
@@ -1443,8 +1443,8 @@ namespace HA.HALo.WebApp.UserControls
                 {
                     return;
                 }
-                
-                objPlayerManager.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID,userID);
+
+                objPlayerManager.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID, userID);
             }
             catch (Exception ex)
             {
@@ -2060,7 +2060,7 @@ namespace HA.HALo.WebApp.UserControls
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
-        }       
+        }
 
         /// <summary>
         /// Registering the pop up screen when user click on the bucket freeze status button
@@ -2808,7 +2808,7 @@ namespace HA.HALo.WebApp.UserControls
                     {
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;
-                    }                    
+                    }
                 }
                 if (lstPlayerTierInfo.Count > 0)
                 {
@@ -2830,7 +2830,7 @@ namespace HA.HALo.WebApp.UserControls
 
 
                 btnDap1.Visible = _DapIconVisibility;
-                Session["DAP"] = _DapIconVisibility;                
+                Session["DAP"] = _DapIconVisibility;
 
                 if (_Deceased)
                     btnDe.Visible = true;
@@ -3084,7 +3084,7 @@ namespace HA.HALo.WebApp.UserControls
                         {
                             Session["sessionBytesZoom"] = ByteZoom;
                             string base64String = Convert.ToBase64String(ByteZoom, 0, ByteZoom.Length);
-                            imgIdentificationImg.ImageUrl = "data:image/jpeg;base64," + base64String;
+                            playerImage.ImageUrl = imgIdentificationImg.ImageUrl = "data:image/jpeg;base64," + base64String;
                             Random r = new Random();
                             int n = r.Next();
                             //ImgZoomCard.ImageUrl = "~/CardImageZoomHandler.aspx?num=" + n.ToString();
@@ -3781,7 +3781,7 @@ namespace HA.HALo.WebApp.UserControls
         #region // Player Balances 
 
         private void PopulateBalances()
-        {            
+        {
             try
             {
                 if (_bucketInfoCollection == null)
@@ -3796,7 +3796,7 @@ namespace HA.HALo.WebApp.UserControls
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("PopulateBalances", "uc_PlayerDashBoardDetails.ascx.cs", ex.Message);
-            }           
+            }
         }
 
         private List<PopupBucketViewBalance> GetBucketBalances(bool isAwards, bool isTierAndPromo = false)
