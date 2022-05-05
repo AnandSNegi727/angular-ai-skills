@@ -1152,7 +1152,8 @@ namespace BUSINESS.DAL
                             StartDate = DataParser.GetSafeDateTime(reader, "ValidFrom", DateTime.MinValue),
                             SegmentName = DataParser.GetSafeString(reader, "SegmentName", string.Empty),
                             EndDate = DataParser.GetSafeDateTime(reader, "ValidTo", DateTime.MinValue),
-                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false)
+                            IsPrivate = DataParser.GetSafeBool(reader, "IsPrivate", false),
+                            SegmentID = DataParser.GetSafeLong(reader, "SegmentID", 0)
                         };
                         result.Add(data);
                     }
@@ -1558,7 +1559,8 @@ namespace BUSINESS.DAL
                 {
                     db.AddInParameter(dbCommand, PROPERTYGROUPIDS, DbType.String, objOfferDetails.PropertyGroupIDs);
                 }
-                db.AddInParameter(dbCommand, ISPRIVATE, DbType.Boolean, objOfferDetails.IsPrivate);
+                if (objOfferDetails.IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, ISPRIVATE, DbType.Boolean, objOfferDetails.IsPrivate);
                 int iret = 0;
                 iret = db.ExecuteNonQuery(dbCommand);
                 return iret;

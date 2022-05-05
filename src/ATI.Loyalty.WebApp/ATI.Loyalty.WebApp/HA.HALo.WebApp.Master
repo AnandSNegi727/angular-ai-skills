@@ -687,7 +687,7 @@
 
             <div class="modal fade" id="MasterPopUp">
                 <div class="modal-dialog">
-                    <div class="modal-content" style="width: 700px;">
+                    <div class="modal-content" style="width: 800px;">
                         <div class="modal-header bg-info">
                             <h4 class="modal-title"></h4>
                             <button id="btnClosePopup" type="button" class="close" data-dismiss="modal" onclick="UnLoadUrl();">&times;</button>
@@ -746,7 +746,7 @@
             </div>
         </div>
 
-        <div id="playerSearch" style="display: none; position: absolute; border-style: solid; border-color: #999999; border-width: 2px; display: none; top: 30%; left: 40%; background-color: #e6e6e6; height: 26%; width: 29%; z-index: 999999;">
+        <div id="playerSearch" style="display: none; position: absolute; border-style: solid; border-color: #999999; border-width: 2px; display: none; top: 30%; left: 40%; background-color: #e6e6e6; height: auto; width: 29%; z-index: 999999;">
             <div class="modal-header bg-info">
                 <h4 class="modal-title">
                     <label id="lblCardSwipeHeader"></label>
@@ -801,6 +801,8 @@
                         <h4 class="modal-title font-weight-bold text-dark">Event Management</h4>
                         <button type="button" class="close" onclick="javascript:ClosePickUpTickets(); return false;">&times;</button>
                     </div>
+                    <asp:UpdatePanel ID="updPickUpTickets" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
                     <div class="modal-body">
                         <div class="row form-group">
                             <div class="col-6 col-md-6">
@@ -863,9 +865,11 @@
                                 <asp:Button runat="server" CssClass="btn btn-sm btn-info" Text="Pick Up Tickets" ID="PickTickets" OnClick="PickTickets_Click" />
                             </div>
                         </div>
-                    </div>
+                    </div>                        
                     <asp:HiddenField ID="PlayerIdentity" Value="0" runat="server" />
                     <asp:HiddenField ID="EventScheduleBlockID" Value="0" runat="server" />
+                      </ContentTemplate>
+                    </asp:UpdatePanel>
                 </div>
             </div>
         </div>

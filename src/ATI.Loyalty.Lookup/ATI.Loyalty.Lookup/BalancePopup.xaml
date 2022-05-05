@@ -1,7 +1,7 @@
 ﻿<Window x:Class="BalanceLookupWidget.BalancePopup"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:cnvrtr="clr-namespace:HA.HALo.Common.Shared.WPFCommonSupport.Converters;assembly=HA.HALo.Common.Shared"
+        xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
         Title="Player Balances" Height="300" Width="300">
     <Window.Resources>
         <cnvrtr:NegativeNumberSignToBoolConvertor x:Key="negativeToBoolConvertor"/>

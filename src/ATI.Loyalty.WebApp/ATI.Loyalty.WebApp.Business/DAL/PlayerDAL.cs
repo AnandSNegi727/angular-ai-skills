@@ -599,6 +599,68 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool GetPlayerRecoveryIDVerifiedFlag(long Playerid)
+        {
+            bool idVerified = true;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, Playerid);
+                db.AddOutParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, 1);
+                db.ExecuteNonQuery(dbCommand);
+                var output = db.GetParameterValue(dbCommand, "RecoverIDVerifiedFlagValue");
+                idVerified = Convert.ToBoolean(output);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetPlayerRecoveryIDVerfiedFlag", "PlayerDAL", ex.ToString());
+            }
+
+            return idVerified;
+        }
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID)
+        {
+            Database db = DatabaseFactory.CreateDatabase();
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope transScope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd")) 
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, Playerid);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, true);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int32, Convert.ToInt32(userID));
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1;
+                        transScope.Complete();
+                        transScope.Dispose();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("UpdatePlayerArchivingRecoverIDVerifiedFlag", "PlayerDAL", ex.ToString());
+                success = false;
+            }
+            return success;
+        }
+
+        /// <summary>
         /// Gets the player phone information.
         /// </summary>
         /// <param name="str_UniversalPlayerID">The string universal player identifier.</param>
@@ -3551,7 +3613,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYATIOUTBOUND);
         }
@@ -3568,7 +3630,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYBALLYOUTBOUND);
         }
@@ -3585,10 +3647,10 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3601,16 +3663,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                 ds = database.ExecuteDataSet(dbCommand);             
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDADDDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -3622,7 +3682,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEATIOUTBOUND);
         }
@@ -3636,7 +3696,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEBALLYOUTBOUND);
         }
@@ -3651,10 +3711,10 @@ namespace HA.HALo.WebApp.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase(XCCnnString);
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -3665,16 +3725,14 @@ namespace HA.HALo.WebApp.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                ds = database.ExecuteDataSet(dbCommand);               
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(OUTBOUNDREMOVEDAPMESSAGE, this.GetType().Name, ex.Message);
                 throw;
             }
-            return num;
+            return ds;
         }
 
         /// <summary>

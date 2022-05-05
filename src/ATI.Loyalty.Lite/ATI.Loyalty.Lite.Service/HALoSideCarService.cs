@@ -3208,12 +3208,12 @@ namespace HALo.SideCar.Service
         /// <param name="playerId">The player identifier.</param>
         /// <param name="statusList">The status list.</param>
         /// <returns>List&lt;BucketAward&gt;.</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
             {
-                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                bucketAwardList = HALoSideCarDataAccess.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -4338,6 +4338,48 @@ namespace HALo.SideCar.Service
                 HALoSideCarDataAccess.LogError(objErr);
             }
             return false;
+        }
+
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return _dataAccessLayer.RecoverIdVerified(playerId);
+            }
+            catch(Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
+        {
+            try
+            {
+                return _dataAccessLayer.UpdateIdVerificationStatus(idVerified, playerId, loggedInUser);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo error = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = reflection.MethodBase.GetCurrentMethod().Name,
+                    SourceType = GlobalConstants.OasisLoyaltyLiteApp
+                };
+                HALoSideCarDataAccess.LogError(error);
+                return false;
+            }
         }
 
         public bool VoidComp(long CompDetailID, string CompStatus, string UpdatedBy, string CompType, long PlayerId, long PropertyId, string Comments, long? ReasonCodeID)
@@ -7031,12 +7073,12 @@ namespace HALo.SideCar.Service
         /// <param name="address">The address.</param>
         /// <returns>DataSet.</returns>
         [OperationBehavior]
-        public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
             var ds = new DataSet();
             try
             {
-                ds = HALoSideCarDataAccess.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
+                ds = HALoSideCarDataAccess.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, identificationType, identificationId);
             }
             catch (Exception ex)
             {
@@ -8294,8 +8336,9 @@ namespace HALo.SideCar.Service
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         /// <exception cref="System.NotImplementedException"></exception>
         [OperationBehavior]
-        public void AddRemoveDeaceasedFlag(long playerID, bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerID, bool isPlayerDeceased, string userId)
         {
+            DataSet ds = null;
             List<long> otherBallyProperties = _dataAccessLayer.GetOtherPlayerProperties(new long?(0L), new long?(playerID), BALLY);
             List<long> otherATIProperties = _dataAccessLayer.GetOtherPlayerProperties(new long?(0L), new long?(playerID), ATI);
 
@@ -8303,11 +8346,11 @@ namespace HALo.SideCar.Service
             {
                 if (isPlayerDeceased)
                 {
-                    _dataAccessLayer.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _dataAccessLayer.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _dataAccessLayer.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                    ds = _dataAccessLayer.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
 
@@ -8315,14 +8358,14 @@ namespace HALo.SideCar.Service
             {
                 if (isPlayerDeceased)
                 {
-                    _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                   ds =  _dataAccessLayer.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _dataAccessLayer.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                    ds = _dataAccessLayer.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
-
+            return ds;
         }
 
         [OperationBehavior]
@@ -9070,6 +9113,36 @@ namespace HALo.SideCar.Service
         }
 
         [OperationBehavior]
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> transactionObjects,long? sessionUserId)
+        {
+            bool isPublishSuccessful = true;
+            try
+            {
+                foreach (var transactionObject in transactionObjects)
+                {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
+                    bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                }
+            }
+            catch (Exception ex)
+            {
+                isPublishSuccessful = false;
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = $"{this.GetType().Name}.{System.Reflection.MethodBase.GetCurrentMethod().Name}",
+                    SourceType = SOURCETYPE
+                };
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return isPublishSuccessful;
+        }
+
+        [OperationBehavior]
         public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
             List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
@@ -9785,15 +9858,17 @@ namespace HALo.SideCar.Service
         }
 
         /// <summary>
-        /// Gets the exclusion plan names.
+        /// Gets the exclusion plan names
         /// </summary>
+        /// <param name="playerId"></param>
+        /// <param name="statusCodeId"></param>
         /// <returns></returns>
-        public List<ExclusionPlanName> GetExclusionPlanNames()
+        public List<ExclusionPlanName> GetExclusionPlanNames(long? playerId = null, long? statusCodeId = null)
         {
             List<ExclusionPlanName> planNames = new List<ExclusionPlanName>();
             try
             {
-                var result = _exclusionManager.GetExclusionPlanNames();
+                var result = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
                 if (!result.IsNullOrEmpty())
                 {
                     planNames.AddRange(result);
@@ -10501,6 +10576,7 @@ namespace HALo.SideCar.Service
             {
                 for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
                 {
+                    string routingKey = BusConstant.RoutingKey.OutboundMessage;
                     UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                     transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                     transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -10508,14 +10584,28 @@ namespace HALo.SideCar.Service
                     transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                     transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                     transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                    {
+                        transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                    }
+                   
                     transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                    if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                    {
+                        transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                    }
+                   
                     transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                    {
+                        transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                    }
+                    
                     transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                     transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
+                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
             catch(Exception ex)

@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common.Interfaces;
-using HA.Common.Container;
-using HA.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Authentication.Factory;
 using HA.HALo.Lounge.Data;
-using HA.Common.Authentication;
-using HA.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Interfaces;
 
 namespace HA.HALo.Lounge.Business.LoginManager
 {

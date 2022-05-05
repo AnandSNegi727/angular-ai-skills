@@ -159,9 +159,10 @@ namespace BUSINESS.Manager
         /// <param name="patronId">The patron identifier.</param>
         /// <param name="currentDate">The current date.</param>
         /// <param name="userGroup">The user group.</param>
+        /// <param name="localZone">The local zone.</param>
         /// <param name="active">if set to <c>true</c> [active].</param>
         /// <returns></returns>
-        public List<ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true)
+        public List<ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, TimeZoneInfo localZone, bool active = true)
         {
             var plans = _exclusionDal.GetPatronExclusions(patronId, currentDate, userGroup, active);
             plans.ForEach(x =>
@@ -171,7 +172,10 @@ namespace BUSINESS.Manager
                 {
                     x.ExclusionPlanName = configuredName;
                 }
-
+                if (localZone != null)
+                {
+                    x.TransactionDateTime = TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(x.TransactionDTO.UtcDateTime), localZone);
+                }
 
                 if (!string.IsNullOrWhiteSpace(x.ExcludedPropertyIds))
                 {

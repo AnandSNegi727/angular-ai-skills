@@ -10,7 +10,7 @@ using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.API_Helper;
 using HALo.BulkUpdateUtility.DAL;
 using HALo.BulkUpdateUtility.Entities;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 using TimeZoneHelper = HALo.BulkUpdateUtility.Helper.TimeZoneHelper;
 
 namespace HALo.BulkUpdateUtility.Uploader

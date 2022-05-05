@@ -8,7 +8,8 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using HALo.BulkUpdateUtility.DAL;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
+using MassImporter = ATI.Loyalty.MassImporter;
 
 namespace HALo.BulkUpdateUtility
 {
@@ -31,10 +32,10 @@ namespace HALo.BulkUpdateUtility
             UserNameTextBox.Text = "";
             UserPasswordBox.Password = "";
 
-            RememberUserIdCheckBox.IsChecked = Properties.Settings.Default.RememberUser;
-            if (Properties.Settings.Default.RememberUser)
+            RememberUserIdCheckBox.IsChecked = MassImporter.Properties.Settings.Default.RememberUser;
+            if (MassImporter.Properties.Settings.Default.RememberUser)
             {
-                UserNameTextBox.Text = Properties.Settings.Default.UserID;
+                UserNameTextBox.Text = MassImporter.Properties.Settings.Default.UserID;
                 UserPasswordBox.Focus();
             }
             else
@@ -44,10 +45,10 @@ namespace HALo.BulkUpdateUtility
 
             LoadDomains();
 
-            RememberDomainCheckBox.IsChecked = Properties.Settings.Default.RememberDomain;
-            if (Properties.Settings.Default.RememberDomain)
+            RememberDomainCheckBox.IsChecked = MassImporter.Properties.Settings.Default.RememberDomain;
+            if (MassImporter.Properties.Settings.Default.RememberDomain)
             {
-                DomainComboBox.SelectedValue = Properties.Settings.Default.Domain;
+                DomainComboBox.SelectedValue = MassImporter.Properties.Settings.Default.Domain;
             }
         }
 
@@ -105,12 +106,12 @@ namespace HALo.BulkUpdateUtility
                     if (loginSuccess)
                     {
                         //Save Settings
-                        Properties.Settings.Default.Domain = DomainComboBox.SelectedValue as string;
-                        Properties.Settings.Default.UserID = UserNameTextBox.Text;
-                        Properties.Settings.Default.RememberUser = RememberUserIdCheckBox.IsChecked.Value;
-                        Properties.Settings.Default.RememberDomain = RememberDomainCheckBox.IsChecked.Value;
+                        MassImporter.Properties.Settings.Default.Domain = DomainComboBox.SelectedValue as string;
+                        MassImporter.Properties.Settings.Default.UserID = UserNameTextBox.Text;
+                        MassImporter.Properties.Settings.Default.RememberUser = RememberUserIdCheckBox.IsChecked.Value;
+                        MassImporter.Properties.Settings.Default.RememberDomain = RememberDomainCheckBox.IsChecked.Value;
 
-                        Properties.Settings.Default.Save();
+                        MassImporter.Properties.Settings.Default.Save();
                         App.UserDefaultPropId = defaultPropertyID;
                         App.IsRestrictTransaction = isRestrictedTransaction;
                         App.ADGroups = groupList;

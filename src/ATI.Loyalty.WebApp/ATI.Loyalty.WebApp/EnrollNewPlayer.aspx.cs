@@ -206,6 +206,9 @@ namespace HA.HALo.WebApp
         private const string DEFAULT_PROP = "DefaultProp";
         private const string PROPERTY_DAP = "PROPERTYDAP";
         private const string KIOSK_ENROLLMENT_TYPE = "KIOSK_ENROLLMENT_TYPE";
+        private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
+        private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
+        private const char BACKSLASH = '/';
         #endregion
 
         #region ""      Variable        ""
@@ -651,6 +654,10 @@ namespace HA.HALo.WebApp
                     ConfigurationBLL configBll = new ConfigurationBLL();
                     UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
 
+                    DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+                    if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
+                        ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
+
                     if (!Request.QueryString.AllKeys.Contains(MODE))
                     {
                         List<UC_X_ConfigPropDetail> propertyConfig = configBll.GetPropertyConfigByCode(KIOSK_ENROLLMENT_TYPE, propertyID);
@@ -879,6 +886,12 @@ namespace HA.HALo.WebApp
                     && SocialList.Count == 0 && SmsList.Count == 0)
                 {
                     SetDefaultEnrollmentType();
+                }
+
+
+                if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
+                {
+                    playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
                 }
             }
             catch (Exception ex)
@@ -1505,7 +1518,7 @@ namespace HA.HALo.WebApp
                                     {
                                         string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue);
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
                                         ViewSSNRequired();
                                         hdnSSNId.Value = Convert.ToString(identi.ID);
                                         chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -1898,7 +1911,7 @@ namespace HA.HALo.WebApp
                             {
                                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                 string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue);
+                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
                                 ViewSSNRequired();
                                 hdnSSNId.Value = Convert.ToString(identi.ID);
                                 chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -2126,11 +2139,25 @@ namespace HA.HALo.WebApp
                 btnEnrollPrint.Attributes.CssStyle.Add("display", "none");
                 btnEnrollOnly.Text = "Save";
                 dvPnlSubSection.Visible = true;
+                GetPlayerImage();
 
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(EDIT, ENROLLNEWPLAYER, ex.Message);
+            }
+        }
+
+        private void GetPlayerImage()
+        {
+            byte[] objArray = null;
+            objArray = ImageUploadDAL.getImagefromDatabase(PlayerId, "I");
+
+            string base64String = hdnImagease64.Value = Convert.ToBase64String(objArray, 0, objArray.Length);
+
+            if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
+            {
+                playerImage.ImageUrl = imgCard.ImageUrl = "data:image/jpeg;base64," + hdnImagease64.Value;
             }
         }
 
@@ -2256,9 +2283,9 @@ namespace HA.HALo.WebApp
                 OtherCriterias = manager.GetOtherCriteria();
                 DuplicateCriterias = manager.GetDuplicateCriteria();
                 duplicateFirstName.Value = DuplicateCriterias.IsFirstName.ToString();
-                duplicateLastName.Value =  DuplicateCriterias.IsLastName.ToString();
+                duplicateLastName.Value = DuplicateCriterias.IsLastName.ToString();
                 duplicateGender.Value = DuplicateCriterias.IsGender.ToString();
-                duplicateDateOfBirth.Value =  DuplicateCriterias.IsBirthday.ToString();
+                duplicateDateOfBirth.Value = DuplicateCriterias.IsBirthday.ToString();
                 duplicateState.Value = DuplicateCriterias.IsState.ToString();
                 duplicateCity.Value = DuplicateCriterias.IsCity.ToString();
             }
@@ -2941,7 +2968,7 @@ namespace HA.HALo.WebApp
                                 playerIdentification.Primary = false;
                                 playerIdentification.ExpireDate = new DateTime(2079, 6, 6);
                                 playerIdentification.NonUSCitizen = chkNonUsCitizen.Checked;
-                                playerIdentification.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;                                
+                                playerIdentification.authorizerID = Session[SECONDARY_AUTH_CONFIG_CODE] != null ? Session[SECONDARY_AUTH_CONFIG_CODE].ToString() : _objSessionInfo.LoginName;
                                 if (txtSSN.Visible && !string.IsNullOrEmpty(hdnSSNId.Value))
                                 {
                                     playerIdentification.ID = Convert.ToInt64(hdnSSNId.Value);
@@ -2950,7 +2977,7 @@ namespace HA.HALo.WebApp
                                     playerIdentification.sourcePropertyID = Session[DEFAULTPROP] != null ? Convert.ToInt64(Session[DEFAULTPROP]) : (long?)null;
                                     playerIdentification.userId = _objSessionInfo.LoginName;
                                     result = Convert.ToBoolean(EnrollmentDAL.UpdateIdentification(playerIdentification));
-                                }                                
+                                }
                                 else if (!string.IsNullOrEmpty(hexvalue))
                                 {
                                     // only insert ssn as id when user put it in, don't save an empty record.
@@ -2986,6 +3013,13 @@ namespace HA.HALo.WebApp
                                 global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
                         }
 
+                        if (!string.IsNullOrEmpty(hdnImagease64.Value))
+                        {
+                            byte[] playerIDImage = new byte[0];
+                            byte[] CardIDImageBytes = System.Convert.FromBase64String(hdnImagease64.Value);
+                            int resultInsert = ImageUploadDAL.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
+                        }
+
                         if (pnlPIN.Visible)
                             pin.Save(PlayerId);
 
@@ -3013,7 +3047,7 @@ namespace HA.HALo.WebApp
                                                 string encryptedKey = EncryptionUtil.Encrypt(pin.PlayerPin, StaticGlobalInfo.objConfigInfo.EncryptionKey);
                                                 //Sending 0 propertyID so that it can send the request to own CMS as well
                                                 SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, string.Empty, _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
-                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]),loginUserId);
+                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]), loginUserId);
                                             }
                                             catch (Exception ex)
                                             {
@@ -3789,7 +3823,7 @@ namespace HA.HALo.WebApp
                                 playerIdentification.Primary = false;
                                 playerIdentification.ExpireDate = new DateTime(2079, 6, 6);
                                 playerIdentification.NonUSCitizen = chkNonUsCitizen.Checked;
-                                
+
                                 if (txtSSN.Visible && !string.IsNullOrEmpty(hdnSSNId.Value))
                                 {
                                     playerIdentification.ID = Convert.ToInt64(hdnSSNId.Value);
@@ -3799,7 +3833,7 @@ namespace HA.HALo.WebApp
                                     playerIdentification.userId = _objSessionInfo.LoginName;
                                     playerIdentification.authorizerID = null;
                                     Convert.ToBoolean(EnrollmentDAL.UpdateIdentification(playerIdentification));
-                                }                                
+                                }
                                 else if (!string.IsNullOrEmpty(hexvalue))
                                 {
                                     playerIdentification.CreatedBy = _objSessionInfo.LoginName;
@@ -3841,42 +3875,42 @@ namespace HA.HALo.WebApp
                         {
                             SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
 
-                        if (pnlPIN.Visible)
-                        {
-                            if (!string.IsNullOrEmpty(Session[PLAYERPIN_CAPS].ToString()))
+                            if (pnlPIN.Visible)
                             {
-                                try
+                                if (!string.IsNullOrEmpty(Session[PLAYERPIN_CAPS].ToString()))
                                 {
-                                    long loginUserId;
-                                    var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
-                                    long.TryParse(loginId, out loginUserId);
-                                    new Thread(() =>
+                                    try
                                     {
-                                        try
+                                        long loginUserId;
+                                        var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                                        long.TryParse(loginId, out loginUserId);
+                                        new Thread(() =>
                                         {
-                                            string encryptedKey = EncryptionUtil.Encrypt(Session[PLAYERPIN_CAPS].ToString(), StaticGlobalInfo.objConfigInfo.EncryptionKey);
-                                            //Sending 0 propertyID so that it can send the request to own CMS as well
-                                            SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, "", _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
-                                            syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]),loginUserId);
+                                            try
+                                            {
+                                                string encryptedKey = EncryptionUtil.Encrypt(Session[PLAYERPIN_CAPS].ToString(), StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                                //Sending 0 propertyID so that it can send the request to own CMS as well
+                                                SyncPlayerData syncPlayer = new SyncPlayerData(PlayerId, UniversalPlayerId, "", _objSessionInfoPage.LoginName, 0, true, true, true, true, false, true, true);
+                                                syncPlayer.SyncPlayerPin(encryptedKey, Convert.ToInt64(Session[DEFAULTPROP]), loginUserId);
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                            }
                                         }
-                                        catch (Exception ex)
-                                        {
-                                            ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
-                                        }
+                                        ).Start();
                                     }
-                                    ).Start();
-                                }
-                                catch (Exception ex)
-                                {
-                                    ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                    catch (Exception ex)
+                                    {
+                                        ErrorLoggerDAL.ErrorLog(SYNCPLAYERPIN, ENROLLNEWPLAYER, ex.Message);
+                                    }
                                 }
                             }
                         }
-                    }
-                    else
-                    {
-                        SyncPlayerAfterEnrollment(objEnrollmentSpyder);
-                    }
+                        else
+                        {
+                            SyncPlayerAfterEnrollment(objEnrollmentSpyder);
+                        }
 
                         //If Spyder returning Universal PlayerID < 9 DIGITS - #9095 - BOYD - WebApp - Enroll New Player: Tier Image is not visible on dashboard
                         //if (UniversalPlayerId.Trim().Length < 9)
@@ -4577,8 +4611,8 @@ namespace HA.HALo.WebApp
                                     else
                                     {
                                         var SelectedValueRandom = (from r in rowCol
-                                                         where r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
-                                                         select r).FirstOrDefault();
+                                                                   where r.Field<Int64>(GlobalConstants.ACCOUNT_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
+                                                                   select r).FirstOrDefault();
                                         if (SelectedValueRandom != null)
                                         {
                                             ddlEnrolType.SelectedValue = dBUtil.Parse<Int64>(SelectedValueRandom[GlobalConstants.ID]).ToString();
@@ -4601,23 +4635,38 @@ namespace HA.HALo.WebApp
         }
 
 
-        public void CheckDuplicateCriteria(string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
+        public void CheckDuplicateCriteria(bool isIdentification = false, string prefferedCity = null, string preferredStateCodeId = null, string sender = null)
         {
             if (OtherCriterias.EnableDuplicateCheck
                 && !Request.QueryString.AllKeys.Contains(MODE)
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollOnly"
                 && hdnCurrentElement.Value != "ctl00_ContentPlaceHolder1_btnEnrollPrint")
             {
-                LoggingManager.WriteInfo("Duplicate criteria check is enabled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate criteria check is enabled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                 bool isDupeCheckDone = Session["IsDupeCheckDone"] != null && Session["IsDupeCheckDone"].ToString() == "True";
                 var playerIdentity = pnlPlayerIdentity.Controls.OfType<ucPlayerIdentity>().FirstOrDefault();
-                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().ToList();
                 var address = pnlAddress.Controls.OfType<ucPlayerAddress>().ToList().OrderByDescending(i => i.Prefered.Checked).ToList();
                 PlayerInfo playerIden = playerIdentity.GetPlayerIdentiy();
                 PlayerAddress playerAdd = address.Count > 0 ? address.FirstOrDefault().GetAddress() : new PlayerAddress();
                 string add = playerAdd.Address1;
                 string firstName = playerIden.FIRSTNAME;
                 string lastName = playerIden.LASTNAME;
+
+                string identificationTypeId = string.Empty;
+                string idNumber = string.Empty;
+                bool isPrimaryChecked = false;
+                string hexValue = string.Empty;
+
+                //Product Backlog Item 574088: Enrollment Duplicate Criteria - Add Identification
+                var identifications = pnlIdentification.Controls.OfType<ucPlayerIdentification>().FirstOrDefault();
+                PlayerIdentification identification = identifications.GetIdentification();
+                identificationTypeId = identification.IdentificationTypeId.ToString();
+                idNumber = identification.IDNumber;
+                isPrimaryChecked = identification.Primary;
+
+                string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
+                hexValue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
+
                 DateTime? birthDate = null;
                 if (playerIden.DATEOFBIRTH != DateTime.MinValue)
                 {
@@ -4630,24 +4679,45 @@ namespace HA.HALo.WebApp
                 if (Convert.ToString(playerAdd.StateCodeID) != NEGONE)
                     state = string.IsNullOrEmpty(preferredStateCodeId) ? Convert.ToString(playerAdd.StateCodeID) : preferredStateCodeId;
 
-                if(sender == "Preferred")
+                #region Check all duplicate creteria first
+
+                if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
+                     || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
+                     || (DuplicateCriterias.IsGender && gender.Contains("Select"))
+                     || (DuplicateCriterias.IsBirthday && birthDate == null)
+                     || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName
+                        && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity
+                        && !DuplicateCriterias.IsIdentification)
+                     || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
+                     || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
+                     || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
+                {
+                    LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    return;
+                }
+
+                #endregion
+
+                if (sender == "Preferred")
                 {
                     if (DuplicateCriterias.IsFirstName && string.IsNullOrEmpty(firstName)
-           || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
-           || (DuplicateCriterias.IsGender && gender.Contains("Select"))
-           || (DuplicateCriterias.IsBirthday && birthDate == null)
-           || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity)
-           || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
-           || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state)))
+                       || (DuplicateCriterias.IsLastName && string.IsNullOrEmpty(lastName))
+                       || (DuplicateCriterias.IsGender && gender.Contains("Select"))
+                       || (DuplicateCriterias.IsBirthday && birthDate == null)
+                       || (!DuplicateCriterias.IsFirstName && !DuplicateCriterias.IsBirthday && !DuplicateCriterias.IsLastName && !DuplicateCriterias.IsGender && !DuplicateCriterias.IsState && !DuplicateCriterias.IsCity && !DuplicateCriterias.IsIdentification)
+                       || (DuplicateCriterias.IsCity && string.IsNullOrEmpty(city))
+                       || (DuplicateCriterias.IsState && string.IsNullOrEmpty(state))
+                       || (DuplicateCriterias.IsIdentification && string.IsNullOrEmpty(idNumber)))
                     {
-                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                        LoggingManager.WriteInfo("Duplicate criteria check required fields criteria is not fulfilled.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
                         return;
                     }
                 }
-                if (!isDupeCheckDone || rescanButtonClicked.Value == "True")
+
+                if ((!isDupeCheckDone || rescanButtonClicked.Value == "True") && !isIdentification)
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since it has not been  done.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
                 }
 
                 if (isDupeCheckDone && (DuplicateCriterias.IsFirstName && Session["FirstNameInput"] != null && firstName != null && Session["FirstNameInput"].ToString().Trim() != firstName.Trim() ||
@@ -4655,17 +4725,41 @@ namespace HA.HALo.WebApp
                         DuplicateCriterias.IsGender && Session["GenderInput"] != null && gender != null && Session["GenderInput"].ToString().Trim() != gender.Trim() ||
                         DuplicateCriterias.IsCity && Session["CityInput"] != null && city != null && Session["CityInput"].ToString().Trim() != city.Trim() ||
                         DuplicateCriterias.IsState && Session["StateInput"] != null && state != null && Session["StateInput"].ToString().Trim() != state.Trim() ||
-                        DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty)
+                        DuplicateCriterias.IsBirthday && Session["BirthdayInput"] != null && Session["BirthdayInput"].ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty) ||
+                        DuplicateCriterias.IsIdentification && Session["IdentificationId"] != null && !string.IsNullOrEmpty(hexValue.ToString()) && Session["IdentificationId"].ToString().Trim() != hexValue.ToString().Trim()
                          ))
                 {
-                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.","CheckDuplicateCriteria", ENROLLNEWPLAYER);
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add);
+                    LoggingManager.WriteInfo("Duplicate criteria check since one/more fields have been changed.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                }
+
+                //Check when identification type changed
+                if (isIdentification && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityTypeCheck", StringComparison.InvariantCulture))
+                {
+                    LoggingManager.WriteInfo("Duplicate criteria checking for Type identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                }
+                //check when Identification ID changed
+                else if (isIdentification && !string.IsNullOrEmpty(sender) && sender.Equals("IdentityCheck", StringComparison.InvariantCulture))
+                {
+                    //duplicate popup close via cross(X)
+                    if (Session["IdentificationId"] != null
+                        && !string.IsNullOrEmpty(hexValue.ToString())
+                        && Session["IdentificationId"].ToString().Trim() == hexValue.ToString().Trim())
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        LoggingManager.WriteInfo("Duplicate criteria checking for identification.", "CheckDuplicateCriteria", ENROLLNEWPLAYER);
+                        DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, add, identificationTypeId, Convert.ToString(hexValue));
+                    }
                 }
             }
         }
 
 
-        public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add)
+        public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string typeId, string identificationId)
         {
 
             EnrollmentManager objEnrollmentManager = new EnrollmentManager();
@@ -4676,14 +4770,16 @@ namespace HA.HALo.WebApp
             Session["GenderInput"] = gender;
             Session["CityInput"] = city;
             Session["StateInput"] = state;
-            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add);
+            Session["IdentificationId"] = identificationId;
+            Session["IdentificationTypeId"] = typeId;
+            DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add, typeId, identificationId);
 
             //Add Account Status Column to Duplicate Account Dataset.
             dsDuplicateAccount = AddAccountStatusColumn(dsDuplicateAccount);
 
             if (dsDuplicateAccount != null && dsDuplicateAccount.Tables.Count > 0 && dsDuplicateAccount.Tables[0].Rows.Count > 0)
             {
-                LoggingManager.WriteInfo("Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
                 ResetPopupPanel();
                 pnlDuplicate.Visible = true;
                 Session["DuplicateAccountData"] = null;
@@ -4694,7 +4790,7 @@ namespace HA.HALo.WebApp
             }
             else
             {
-                LoggingManager.WriteInfo("No Duplicate accounts found.","DoDuplicateCheck", ENROLLNEWPLAYER);
+                LoggingManager.WriteInfo("No Duplicate accounts found.", "DoDuplicateCheck", ENROLLNEWPLAYER);
             }
         }
 
@@ -4702,9 +4798,11 @@ namespace HA.HALo.WebApp
 
         protected void hdnLinkButton_Click(object sender, EventArgs e)
         {
-            LoggingManager.WriteInfo("Entered to check the duplicate criteria.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Entered to check the duplicate criteria.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
             CheckDuplicateCriteria();
-            LoggingManager.WriteInfo("Duplicate criteria check finished.","hdnLinkButton_Click", ENROLLNEWPLAYER);
+            LoggingManager.WriteInfo("Duplicate criteria check finished.", "hdnLinkButton_Click", ENROLLNEWPLAYER);
         }
+
     }
 }
+

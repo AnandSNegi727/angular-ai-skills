@@ -192,11 +192,8 @@
   <data name="PastEndDate" xml:space="preserve">
     <value>End date has to be greater than today's date</value>
   </data>
-  <data name="PlanUpdateConfirmationMessage" xml:space="preserve">
-    <value>Are you sure you want to update &lt;b&gt;{0}&lt;/b&gt; exclusion plan?&lt;br/&gt;Note: All exclusion plans of &lt;b&gt;{0}&lt;/b&gt; type will be updated.</value>
-  </data>
   <data name="PlanRemovalConfirmationMessage" xml:space="preserve">
-    <value>Are you sure you want to remove &lt;b&gt;{0}&lt;/b&gt; exclusion plan?&lt;br/&gt;Note: All exclusion plans of &lt;b&gt;{0}&lt;/b&gt; type will be removed.</value>
+    <value>Are you sure you want to remove exclusion plan?</value>
   </data>
   <data name="RemoveConfigurableExclusion" xml:space="preserve">
     <value>Remove Configurable Exclusion</value>
@@ -224,5 +221,11 @@
   </data>
   <data name="ExcludeProperty" xml:space="preserve">
     <value>Excluded Property</value>
+  </data>
+  <data name="ExclusionReasonHeader" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="ExclusionTransactionDateHeader" xml:space="preserve">
+    <value>Transaction Date</value>
   </data>
 </root>

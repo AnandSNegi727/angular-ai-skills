@@ -24,7 +24,7 @@ using HALo.BulkUpdateUtility.HALoProcessor;
 using HALo.BulkUpdateUtility.Interfaces;
 using HALo.BulkUpdateUtility.Rollback;
 using HALo.BulkUpdateUtility.Uploader;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace HALo.BulkUpdateUtility
 {
@@ -33,7 +33,7 @@ namespace HALo.BulkUpdateUtility
     /// </summary>
     public partial class BulkUpdatePanel : UserControl
     {
-        const string beginBulkUpdateImageInactivePath = "/BulkUpdateUtility;component/Images/buttonBeginBulkUpdateInactive.png";
+        const string beginBulkUpdateImageInactivePath = "/ATI.Loyalty.MassImporter;component/Images/buttonBeginBulkUpdateInactive.png";
         const string XLSXEXTENSION = ".xlsx";
         const string SampleFileName = "SampleFiles";
 

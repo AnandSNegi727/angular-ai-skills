@@ -503,7 +503,7 @@ namespace BUSINESS.DAL
         /// <param name="issuancePropertyId">The issuance property identifier.</param>
         /// <param name="playerID"></param>
         /// <returns></returns>
-        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false)
+        public bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false, bool hasPrivateOfferPermission = false, bool hasPrivateAwardPermission = false)
         {
             int result = -1;
             var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
@@ -512,6 +512,8 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
             db.AddInParameter(dbCommand, "@IssuancePropertyId", DbType.Int64, issuancePropertyId);
             db.AddInParameter(dbCommand, "@IsDapOverride", DbType.Boolean, dapOverride);
+            db.AddInParameter(dbCommand, "@IsPrivateOfferPermission", DbType.Boolean, hasPrivateOfferPermission);
+            db.AddInParameter(dbCommand, "@IsPrivateAwardPermission", DbType.Boolean, hasPrivateAwardPermission);
             if (playerID != null)
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
@@ -606,6 +608,8 @@ namespace BUSINESS.DAL
                         masterOffer.AvailableStartDate = SafeDataUtil.SafeDateTime(offer["AvailableStartDate"]);
                         masterOffer.AvailableEndDate = SafeDataUtil.SafeDateTime(offer["AvailableEndDate"]);
                         masterOffer.IsKiosk = SafeDataUtil.SafeBool(offer["IsKiosk"].ToString());
+                        masterOffer.IsPrivate = SafeDataUtil.SafeBool(offer["IsPrivate"].ToString());
+
                         offers.Add(masterOffer);
                     }
                 }
@@ -629,7 +633,7 @@ namespace BUSINESS.DAL
             {
                 using (var resultSet = db.ExecuteDataSet(dbCommand))
                 {
-                    if(resultSet.HasData(0))
+                    if (resultSet.HasData(0))
                     {
                         foreach (DataRow row in resultSet.Tables[0].Rows)
                         {
@@ -641,7 +645,7 @@ namespace BUSINESS.DAL
                             }
                             else
                             {
-                                compBucketViewsMapping.Add(compId, new List<int>() { bucketViewId});
+                                compBucketViewsMapping.Add(compId, new List<int>() { bucketViewId });
                             }
                         }
                     }

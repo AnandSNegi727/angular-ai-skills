@@ -47,12 +47,12 @@
         }
 
         function printcardEnroll(printQty) {
-            halaunchinie("halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
+            ATILoyaltyAssistInie("ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidplayer.ClientID%>').value + "] [] [" + printQty + "]");
             setTimeout(function () { window.location.replace("PlayerDashBoard.aspx?UPlayerId=" + padZero(document.getElementById('<%= hidplayer.ClientID%>').value) + '&PlayerId=' + document.getElementById('<%= hdnPlayer.ClientID%>').value); }, 5000);
         }
 
         //We have same method inside Utility.js file, but that was not working for this page so added same code here 
-        function halaunchinie(url) {
+        function ATILoyaltyAssistInie(url) {
             var myWindow, success = false;
             myWindow = window.open('', '', 'width=550,height=200');
             myWindow.document.write("<iframe width=10 height=10 style='visibility:hidden;display:none' src='" + url + "'></iframe>");
@@ -185,46 +185,46 @@
         function onTextChange(sender) {
             var checkDuplicate = true;
             var isFirstnameEnabled = document.getElementById('<%=duplicateFirstName.ClientID%>') != null ? document.getElementById('<%=duplicateFirstName.ClientID%>').value : 'False';
-    var isLastnameEnabled = document.getElementById('<%=duplicateLastName.ClientID%>') != null ? document.getElementById('<%=duplicateLastName.ClientID%>').value : 'False';
-    var isDobEnabled = document.getElementById('<%=duplicateDateOfBirth.ClientID%>') != null ? document.getElementById('<%=duplicateDateOfBirth.ClientID%>').value : 'False';
-    var isGenderEnabled = document.getElementById('<%=duplicateGender.ClientID%>') != null ? document.getElementById('<%=duplicateGender.ClientID%>').value : 'False';
-    var isCityEnabled = document.getElementById('<%=duplicateCity.ClientID%>') != null ? document.getElementById('<%=duplicateCity.ClientID%>').value : 'False';
-    var isStateEnabled = document.getElementById('<%=duplicateState.ClientID%>') != null ? document.getElementById('<%=duplicateState.ClientID%>').value : 'False';
+            var isLastnameEnabled = document.getElementById('<%=duplicateLastName.ClientID%>') != null ? document.getElementById('<%=duplicateLastName.ClientID%>').value : 'False';
+            var isDobEnabled = document.getElementById('<%=duplicateDateOfBirth.ClientID%>') != null ? document.getElementById('<%=duplicateDateOfBirth.ClientID%>').value : 'False';
+            var isGenderEnabled = document.getElementById('<%=duplicateGender.ClientID%>') != null ? document.getElementById('<%=duplicateGender.ClientID%>').value : 'False';
+            var isCityEnabled = document.getElementById('<%=duplicateCity.ClientID%>') != null ? document.getElementById('<%=duplicateCity.ClientID%>').value : 'False';
+            var isStateEnabled = document.getElementById('<%=duplicateState.ClientID%>') != null ? document.getElementById('<%=duplicateState.ClientID%>').value : 'False';
 
-    if (sender.id.indexOf('_ucPlayerIdentity_txtFirstName') >= 0) {
-        firstname = $.trim($('#' + sender.id).val());
-    }
-
-
-
-    if (sender.id.indexOf('_ucPlayerIdentity_txtLastName') >= 0) {
-        lastname = $.trim($('#' + sender.id).val());
-    }
+            if (sender.id.indexOf('_ucPlayerIdentity_txtFirstName') >= 0) {
+                firstname = $.trim($('#' + sender.id).val());
+            }
 
 
 
-    if (sender.id.indexOf('_ucPlayerIdentity_txtBirthDate') >= 0) {
-        dateOfBirth = $.trim($('#' + sender.id).val());
-    }
+            if (sender.id.indexOf('_ucPlayerIdentity_txtLastName') >= 0) {
+                lastname = $.trim($('#' + sender.id).val());
+            }
 
 
 
-    if (sender.id.indexOf('_ucPlayerIdentity_ddlGender') >= 0) {
-        gender = $.trim($('#' + sender.id).val());
-    }
+            if (sender.id.indexOf('_ucPlayerIdentity_txtBirthDate') >= 0) {
+                dateOfBirth = $.trim($('#' + sender.id).val());
+            }
 
 
 
-    var isperferredChecked = false;
-    if (sender.id.indexOf('_txtCity') > 0) {
-        isperferredChecked = $('#' + sender.id.replace('_txtCity', '_rbtPerferred'))[0].checked;
-        if (isperferredChecked) {
-            city = $.trim($('#' + sender.id).val());
-        }
-        else {
-            city = '';
-        }
-    }
+            if (sender.id.indexOf('_ucPlayerIdentity_ddlGender') >= 0) {
+                gender = $.trim($('#' + sender.id).val());
+            }
+
+
+
+            var isperferredChecked = false;
+            if (sender.id.indexOf('_txtCity') > 0) {
+                isperferredChecked = $('#' + sender.id.replace('_txtCity', '_rbtPerferred'))[0].checked;
+                if (isperferredChecked) {
+                    city = $.trim($('#' + sender.id).val());
+                }
+                else {
+                    city = '';
+                }
+            }
 
 <%--if (sender.id != null && sender.id == '') {
 if('#' + sender.firstChild.id[0].checked)
@@ -293,6 +293,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="duplicateState" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="rescanButtonClicked" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="hdnIsDuplicateChecked" ClientIDMode="Static" Value="" runat="server" />
+            <asp:HiddenField ID="hdnImagease64" ClientIDMode="Static" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
 
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
 
@@ -323,21 +325,30 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                 <%--Enrollment Type Section--%>
                                 <asp:Panel runat="server" ID="pnlEnrolType" CssClass="clear">
                                     <div class="form-group row">
-                                        <div class="col-6 col-md-6">
+                                        <div class="col-4 col-md-4">
                                             <label class="col-form-label">Enrollment Type</label>
                                             <asp:DropDownList runat="server" ID="ddlEnrolType" CssClass="form-control form-control-sm searchable" onchange="EnrollmentChange(this);" />
                                             <asp:Panel ID="pnlIDScan" runat="server" CssClass="GoRight">
                                                 <input id="btnClearRescan" type="button" value="Scan / Rescan" onclick="ReScanId()"
                                                     class="btn btn-sm btn-info" />
+                                                <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick')"
+                                                    class="btn btn-sm btn-info" />                                                
                                             </asp:Panel>
                                         </div>
-                                        <div class="col-6 col-md-6">
+                                        <div class="col- col-md-4">
                                             <asp:Panel runat="server" ID="EnrollmentPropertyPanel" CssClass="clear">
                                                 <label class="col-form-label">Enrollment Property</label>
                                                 <asp:DropDownList ID="ddlEnrollmentProperty" CssClass="form-control form-control-sm searchable" runat="server" AutoPostBack="true" OnSelectedIndexChanged="EnrollmentPropertyDropDown_SelectedIndexChanged" />
                                                 <asp:Label ID="reqEnrollmentProperty" Text="Required" runat="server" Visible="false" CssClass="error" />
                                             </asp:Panel>
                                         </div>
+
+                                        <div class="col-4 col-md-4 text-center">
+                                            <asp:Panel runat="server" ID="Panel5" CssClass="clear">                                                
+                                                <asp:ImageButton ID="imgCard" ImageUrl="~/Images/NoImageFound.png" OnClientClick="ShowCaptureImagePopUp(); return false;" runat="server" Style="height:80px;width:150px;border-width:0px;"  />                                                
+                                            </asp:Panel>
+                                        </div>
+
                                     </div>
                                 </asp:Panel>
                                 <asp:Panel runat="server" ID="pnlSubSection">
@@ -711,6 +722,43 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 </ig:WebDialogWindow>
             </div>
 
+            <div id="captureImageModalPopup" class="modal fade">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header  bg-info">
+                            <h4 class="modal-title"></h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+
+                        <asp:UpdatePanel runat="server" ID="pnlCaptureImageModalPopup" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="modal-body p-2">
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:Label ID="Label7" runat="server" CssClass="clear" Style="font-weight: bold"></asp:Label>
+                                        </div>
+
+                                    </div>
+                                    <div class="row form-group">
+                                        <div class="col col-md text-center">
+                                            <asp:Image ID="playerImage" runat="server" ImageUrl="~/Images/NoImageFound.png" Style="max-width: 100%; height: 230px;" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="modal-footer text-right">
+
+                                    <input id="btnCaptureImage12" type="button" value="Ok" onclick="ClickOk()"
+                                        class="btn btn-sm btn-info" />
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </div>
+
 
             <script type="text/ecmascript">
                 //Hide Progress Bar
@@ -797,12 +845,12 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     $('#<%= wdwNotification.ClientID%>').center();
                     $(window).resize(function () {
                         $('#<%= wdwNotification.ClientID%>').center();
-            });
+                    });
 
                     $('#<%= wdwNotificationSpyder.ClientID%>').center();
                     $(window).resize(function () {
                         $('#<%= wdwNotificationSpyder.ClientID%>').center();
-            });
+                    });
                 });
 
                 function DeleteControl(controlName, controlId, id) {
@@ -831,21 +879,22 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             data: param,
                             contentType: "application/json; charset=utf-8",
                             dataType: "json",
-                            success: function (data) {
-                                if (data.d != '') {
-                                    infomationfound = true;
-                                    setTimeout(function () {
-                                        processfile(data.d);
+                            success: function (data) {                                
+                                if (data.d != '') {                                                                       
+                                    infomationfound = true;                                   
+                                    setTimeout(function () {                                                                                
+                                        processfile(data.d);                                        
+                                        removeTokeWorksCardSwipe();
                                     }, 500);
                                 }
                             }
                         });
                     }
                     catch (e) {
-                    }
+                    }                   
                 }
 
-                function processfile(data) {
+                function processfile(data) {                    
                     try {
                         $('#btnClearRescan').removeAttr('disabled');
                         //Hide popup
@@ -878,7 +927,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                     processIdentity(data);
                                 }
                                 catch (ex) { }
-                                try {
+                                try {                                   
                                     processIdentification(data);
                                 }
                                 catch (ex) { }
@@ -894,13 +943,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     }
                 }
 
-                function timeout() {
+                function timeout() {                   
                     if (!infomationfound) {
                         setTimeout(function () {
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
                             timeout();
+                            DLCardImageCapture();
                         }, 5000);
-                    }
+                    }                    
                 }
 
                 function startwaiting() {
@@ -910,6 +960,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     var dialog = $find("dialogScanData");
                     dialog.show();
                     timeout();
+
                 }
                 function HideScanDataPopup() {
                     $('#btnClearRescan').removeAttr('disabled');
@@ -921,14 +972,14 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                 function ScanId() {
                     var myWindow, success = false;
-                    var url = "halaunch:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
+                    var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
                     //if (navigator.appName == 'Microsoft Internet Explorer') {                    
                     //myWindow = window.open('', '', 'width=550,height=200');
                     //myWindow.document.write("<iframe src='" + url + "'></iframe>"); 
 
-                    RemoveHaLaunchIframeElement();   //Check whether iFrameHalaunch already exist or not if yes then remove it.
-                    var element = document.createElement("iframe"); //Add the iframe element and set src attribute to HALaunch Url.
-                    element.setAttribute('id', 'iFrameHalaunch');
+                    RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
+                    var element = document.createElement("iframe"); //Add the iframe element and set src attribute to ATI.Loyalty.Assist Url.
+                    element.setAttribute('id', 'iFrameATILoyaltyAssist');
                     element.setAttribute('src', url);
                     document.body.appendChild(element);
                     element.style.display = "none";
@@ -941,13 +992,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         } catch (ex) {
                             console.log(ex);
                         }
-                        if (success) {
+                        if (success) {                          
                             //myWindow.setTimeout('window.close()', 5000);
-                            setTimeout(RemoveHaLaunchIframeElement, 5000);
+                            setTimeout(RemoveATILoyaltyAssistIframeElement, 5000);
                             //window.location.href = url;                            
                         } else {
                             //myWindow.close();
-                            RemoveHaLaunchIframeElement();
+                            RemoveATILoyaltyAssistIframeElement();
                             alert("Protocol not defined");
                         }
                     }, 5000);
@@ -958,10 +1009,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 }
                 //End Scan ID  
 
-                //Remove the iFrameHalaunch element from the page if exists.
-                function RemoveHaLaunchIframeElement() {
+                //Remove the iFrameATILoyaltyAssist element from the page if exists.
+                function RemoveATILoyaltyAssistIframeElement() {
                     try {
-                        var element = document.getElementById("iFrameHalaunch");
+                        var element = document.getElementById("iFrameATILoyaltyAssist");
                         if (element != null) {
                             element.remove();
                         }
@@ -1025,12 +1076,82 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     catch (ex) { }
                 }
 
-        //$('#reservationdate').datetimepicker({
-        //    format: 'L'
-        //});
+                //$('#reservationdate').datetimepicker({
+                //    format: 'L'
+                //});
+                function ScanImage(data) {                   
+                    ShowCaptureImagePopUp();
+                    DLCardImageCapture(data);
+                }
+                function ShowCaptureImagePopUp() {
+                    $("#captureImageModalPopup .modal-title").html('Capture Image');
+                    $("#captureImageModalPopup").modal({ backdrop: 'static', keyboard: false });
+                }
+                function ClickOk() {
+                    parent.hideModalPopup('captureImageModalPopup');
+                }
 
+                function DLCardImageCapture(dataBtn) {                   
+                    var lbl = document.getElementById('<%=Label7.ClientID%>');
+                    if (dataBtn === 'CaptureButtonClick') {
+                        document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
+                        document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
+                        lbl.innerText = "Please wait while we capture identification image....";
+                    }
+                    var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
+                    getCardSwipeCall = true;
+                    $.ajax({
+                        type: "GET",
+                        url: serviceUrl + "/GetCardImageSwipe",
+                        cache: false,
+                        async: true,
+                        crossDomain: true,
+                        success: function (data) {                           
+                            if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
+                                var result = data.childNodes[0].childNodes[0].data;
+                                if (result != '0xFF') {
+                                    lbl.innerText = "";
+                                    $('#hdnImagease64').val(result);
+                                    if (dataBtn === 'CaptureButtonClick') {
+                                        document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
+                                        document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
+                                        removeTokeWorksCardSwipe();
+                                    }                                 
 
+                                }
+                            }
+                            else {
+                                setTimeout(function () {
+                                    if (getCardSwipeCall) {
+                                        DLCardImageCapture(dataBtn);
+                                    }
+                                }, 1000)
+                            }
+                        },
+                        error: function (data) {
+                            setTimeout(function () {
+                                DLCardImageCapture(dataBtn);
+                            }, 1000)
+                        }
+                    });
+                }                
 
+                function removeTokeWorksCardSwipe() {
+                    var serviceUrl = document.getElementById("<%= ServiceURL.ClientID %>").value;
+                    getCardSwipeCall = false;
+                    $.ajax({
+                        type: "GET",
+                        cache: false,
+                        async: true,
+                        crossDomain: true,
+                        url: serviceUrl + "/RemoveCardSwipe",
+                        success: function (data) {
+                        },
+                        error: function () {
+                        }
+                    });
+                }
+                
             </script>
         </ContentTemplate>
 

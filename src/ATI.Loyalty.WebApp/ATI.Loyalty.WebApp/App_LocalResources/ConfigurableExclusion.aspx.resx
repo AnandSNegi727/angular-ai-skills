@@ -174,8 +174,14 @@
   <data name="ExclusionPurgeBalancesHeader" xml:space="preserve">
     <value>Purge Balances</value>
   </data>
+  <data name="ExclusionReasonHeader" xml:space="preserve">
+    <value>Reason</value>
+  </data>
   <data name="ExclusionTimeFrameHeader" xml:space="preserve">
     <value>TimeFrame</value>
+  </data>
+  <data name="ExclusionTransactionDateHeader" xml:space="preserve">
+    <value>Transaction Date</value>
   </data>
   <data name="ExclusionValueHeader" xml:space="preserve">
     <value>Value</value>

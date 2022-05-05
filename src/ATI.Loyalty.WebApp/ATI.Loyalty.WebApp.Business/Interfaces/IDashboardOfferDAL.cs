@@ -38,7 +38,7 @@ namespace BUSINESS.Interfaces
         /// Gets the active offer master.
         /// </summary>
         /// <returns></returns>
-        DataSet GetActiveOfferMaster();
+        DataSet GetActiveOfferMaster(bool? isPrivate = null);
         /// <summary>
         /// Gets the not assigned offer.
         /// </summary>

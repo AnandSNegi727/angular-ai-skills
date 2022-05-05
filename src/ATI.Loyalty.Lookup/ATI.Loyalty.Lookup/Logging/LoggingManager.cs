@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
-using Shared = HA.HALo.Common.Shared;
+using Shared = ATI.Loyalty.Common.Shared;
 
 
 namespace BalanceLookupWidget.Logging

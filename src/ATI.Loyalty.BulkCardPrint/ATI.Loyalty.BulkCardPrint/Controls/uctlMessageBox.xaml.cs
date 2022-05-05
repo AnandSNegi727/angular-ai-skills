@@ -1,4 +1,4 @@
-﻿using BatchEnrollCardPrint.Common;
+using BatchEnrollCardPrint.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;

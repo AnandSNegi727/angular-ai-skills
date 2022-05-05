@@ -1,12 +1,15 @@
-﻿using System;
+using System;
 using System.Configuration;
 using System.Collections.Generic;
-using HA.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Authentication.Factory;
 using System.Data;
 using BatchEnrollCardPrint.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using BatchEnrollCardPrint.Entities;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Data;
 
 namespace BatchEnrollCardPrint.DAL
 {
@@ -55,7 +58,12 @@ namespace BatchEnrollCardPrint.DAL
         /// </summary>
         private const string BATCHCARD_PRINT_PERMISSION = "BATCHCARDPRINTING";
 
+        private IUserLoginDAL _userLoginDAL = null;
 
+        public AuthenticationDAL()
+        {
+            _userLoginDAL = new UserLoginDAL(GlobalConstants.HaloCoreDB);
+        }
         /// <summary>
         /// Authorizes the user.
         /// </summary>
@@ -114,6 +122,21 @@ namespace BatchEnrollCardPrint.DAL
 
             auth.IsValid = authorized;
             return auth;
+        }
+
+        public  UserLoginDataStore GetUserLoginDetail(string domain, string userName)
+        {
+            UserLoginDataStore userLogin = new UserLoginDataStore();
+            try
+            {
+                userLogin = _userLoginDAL.GetLoginDetails(domain, userName);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetUserLoginDetail", "BatchEnrollCardPrint.AuthenticationDAL", ex.Message);
+            }
+
+            return userLogin;
         }
 
         /// <summary>

@@ -10,6 +10,12 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
+using ATI.Loyalty.Common.Utility.Utilities;
+using System.Linq;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -103,10 +109,17 @@ namespace HALo.SideCar.Client.UserControls
                         else
                         {
 
-                            PinCreateUpdate(objPin);
-                            ClientManager.Message = "PIN Inserted Successfully";
-                            App.PinStatus = "RESET PIN";
-                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            if(PinCreateUpdate(objPin))
+                            {
+                                ClientManager.Message = "PIN Inserted Successfully";
+                                App.PinStatus = "RESET PIN";
+                                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            }
+                            else
+                            {
+                                ClientManager.Message = "The process did not complete successfully";
+                                UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                            }
                         }
                     }
                 }
@@ -114,17 +127,25 @@ namespace HALo.SideCar.Client.UserControls
                 else if(string.IsNullOrEmpty(objPin.Pin) && objPin.PinID != 0 && OldPinTextBox.Visibility == Visibility.Visible)
                 {
                     string validateMessage = ValidatePin();
-                    if(!string.IsNullOrEmpty(validateMessage))
+                    if (!string.IsNullOrEmpty(validateMessage))
                     {
                         txtError.Text = validateMessage;
                         lblError.Visibility = Visibility.Visible;
-                    }   
+                    }
                     else
                     {
-                        PinCreateUpdate(objPin);
-                        ClientManager.Message = "PIN Inserted Successfully";
-                        App.PinStatus = "RESET PIN";
-                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        if (PinCreateUpdate(objPin))
+                        {
+                            ClientManager.Message = "PIN Inserted Successfully";
+                            App.PinStatus = "RESET PIN";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                        else
+                        {
+                            ClientManager.Message = "The process did not complete successfully";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                      
                     }             
                 }
                 else
@@ -137,17 +158,24 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        PinCreateUpdate(objPin);                        
-                        ClientManager.Message = "PIN Inserted Successfully";
-                        App.PinStatus = "RESET PIN";
-                        UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                    }
+                        if(PinCreateUpdate(objPin))
+                        {
+                            ClientManager.Message = "PIN Inserted Successfully";
+                            App.PinStatus = "RESET PIN";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }
+                        else
+                        {
+                            ClientManager.Message = "The process did not complete successfully";
+                            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                        }                                           }
                 }              
             }
         }
 
-        private void PinCreateUpdate(PlayerPin objPin)
+        private bool PinCreateUpdate(PlayerPin objPin)
         {
+            bool result = true;
             DataSet dsTransaction = null;      
             ClientManager _clientManager = new ClientManager();
             objPin.PropertyID = ClientManager.PropertyID;
@@ -169,20 +197,45 @@ namespace HALo.SideCar.Client.UserControls
                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                     {
                         dsTransaction = _clientManager.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, objPin.PlayerID, playerMod, "1.0.0", "UNIVERSEPINUPDATE", "Universe", ClientManager.objPlayerSearch.UniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-
-                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                        List<UC_ST_OutboundTransaction> lstTransactions = new List<UC_ST_OutboundTransaction>();
+                        for (int i = 0; i < dsTransaction.Tables[0].Rows.Count; i++)
                         {
-                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
+                            UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
+                            transactionObject.MessageID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["MessageID"]);
+                            transactionObject.PropertyID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["PropertyID"]);
+                            transactionObject.PlayerID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["PlayerID"]);
+                            transactionObject.PlayerMod = Convert.ToInt32(dsTransaction.Tables[0].Rows[i]["PlayerMod"]);
+                            transactionObject.OutboundQueue = dsTransaction.Tables[0].Rows[i]["OutboundQueue"].ToString();
+                            transactionObject.OutboundTransactionTypeID = Convert.ToInt64(dsTransaction.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["TransactionDateTime"])))
                             {
-                                _clientManager.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
+                                transactionObject.TransactionDateTime = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["TransactionDateTime"]);
                             }
-                            //Push Player enrollment
-                            _clientManager.EnrollForeignPlayer(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.objPlayerSearch.UniversalPlayerId, ClientManager.PropertyID);                    
+                            transactionObject.TransactionXML = dsTransaction.Tables[0].Rows[i]["TransactionXML"].ToString();
+                            transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["CreatedDate"])))
+                            {
+                                transactionObject.CreatedDate = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["CreatedDate"]);
+                            }
+                            transactionObject.CreatedBy = dsTransaction.Tables[0].Rows[i]["CreatedBy"].ToString();
+                            if (!string.IsNullOrEmpty(Convert.ToString(dsTransaction.Tables[0].Rows[i]["UpdatedDate"])))
+                            {
+                                transactionObject.UpdatedDate = Convert.ToDateTime(dsTransaction.Tables[0].Rows[i]["UpdatedDate"]);
+                            }
+                            transactionObject.UpdatedBy = dsTransaction.Tables[0].Rows[i]["UpdatedBy"].ToString();
+                            transactionObject.PropertyMod = Convert.ToInt32(dsTransaction.Tables[0].Rows[i]["PropertyMod"]);
+                            lstTransactions.Add(transactionObject);
+                           }
+                        if(lstTransactions != null && lstTransactions.Any())
+                        {
+                            result = _clientManager.PublishRequestToOutbound(lstTransactions);
                         }
+                        
                     }
                 }
 
             }
+            return result;
         }
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {

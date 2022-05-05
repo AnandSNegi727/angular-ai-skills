@@ -1,23 +1,12 @@
+using System;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Client.ViewModel;
 using HALo.SideCar.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -112,7 +101,11 @@ namespace HALo.SideCar.Client.UserControls
                     CreatedPropertyID = ClientManager.PropertyID,
                     Source = GlobalConstants.OasisLoyaltyLiteApp,
                     Operation = ((char)DBAction.DELETE).ToString(),
-                    Authorizer = string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser
+                    Authorizer = string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser,
+                    ExclusionPlanNameId = Convert.ToInt16(vm.ExclusionPlanNameID),
+                    ExclusionPlanNameIds = Convert.ToString(vm.ExclusionPlanNameID),
+                    IsEdit = false,
+                    Comment = ClientManager.ValidateComments
                 };
 
                 plan.ValidateComments = ClientManager.ValidateComments;
@@ -132,7 +125,7 @@ namespace HALo.SideCar.Client.UserControls
                 else
                 {
                     App.getMessage("RmvError");
-                    UIHelper.LoadComponent(App.InnerGrid,UIHelper.MESSAGEBOX);
+                    UIHelper.LoadComponent(App.InnerGrid, UIHelper.MESSAGEBOX);
                 }
             }
             catch (Exception)

@@ -307,9 +307,25 @@ namespace HALo.SideCar.Client.UserControls
                 info.UniversalPlayerId = ClientManager.AccountDetails.UniversalId;
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
-
+                bool _enableDeleteBtn = false;
                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
                 if (function != null)
+                { 
+                    if (selectedOffer.PrivateOffer.Equals("Y",StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
+                        if (function != null)
+                            _enableDeleteBtn = true;
+                        else
+                            _enableDeleteBtn = false;
+                    }
+                    else
+                        _enableDeleteBtn = true;
+                }
+                else
+                    _enableDeleteBtn = false;
+
+                if (_enableDeleteBtn)
                 {
                     btnOfferDelete.IsEnabled = true;
                     btnOfferDelete.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;

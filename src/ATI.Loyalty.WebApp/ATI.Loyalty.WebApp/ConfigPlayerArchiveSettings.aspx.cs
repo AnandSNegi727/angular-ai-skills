@@ -20,6 +20,8 @@ using System.Globalization;
 using System.Collections;
 using HA.HALo.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Timers;
+using System.Diagnostics;
 
 namespace HA.HALo.WebApp
 {
@@ -1420,37 +1422,28 @@ namespace HA.HALo.WebApp
                 string authorizerId = _objGetSessionInfo.LoginName;
                 if (fileUploadBulk.HasFile)
                 {
+                    //TO DO - To be removed
+                    Stopwatch t1 = new Stopwatch();
+                    t1.Start();
                     string filePath = UpLoadFilePath + fileUploadBulk.FileName;
                     string path = Server.MapPath(filePath);
                     fileUploadBulk.SaveAs(path);
                     string[] playerIds = { };
+                    bool lengthValidation;
 
                     if (fileUploadBulk.FileName.EndsWith(FileExtension))
                     {
-                        var response = ValidateFile(path);
+                        var response = ValidateFile(path, out lengthValidation);
                         var message = response.Item1;
                         if (message.Length == 0)
                         {
                             var dsFileContent = response.Item2;
                             DataTable dtPlayerIds = dsFileContent.Tables.Count > 0 ? dsFileContent.Tables[1].DefaultView.ToTable(true, PlayerId) : null;
-                            bool maxlegnth = false;
                             if (dtPlayerIds != null && dtPlayerIds.Rows.Count > 0)
                             {
-
-                                foreach (DataRow row in dtPlayerIds.Rows)
+                                if (!lengthValidation)
                                 {
-                                    string playerId = row.ItemArray[0].ToString();
-                                    int legnth = playerId.Length;
-                                    string[] resstr = playerId.Split('/');
-                                    int strLegnth = playerId.Length;
-                                    if (strLegnth > 12)
-                                    {
-                                        maxlegnth = true;
-                                    }
-                                }
-                                if (!maxlegnth)
-                                {
-                                    ArchiveBulkUploadSave(dtPlayerIds, operationType, dsFileContent.Tables[DuplicateTable], authorizerId, source);
+                                    ArchiveBulkUploadSave(dtPlayerIds, operationType, dsFileContent.Tables[DuplicateTable], authorizerId, source);                                    
                                 }
                                 else
                                 {
@@ -1501,8 +1494,11 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="fileName">Excel File Name</param>
         /// <returns>DataSet</returns>
-        private DataSet ExcelAsDataSet(string fileName)
+        private DataSet ExcelAsDataSet(string fileName, out bool lengthValidation)
         {
+            lengthValidation = false;
+            DataTable dtDuplicateRecords = new DataTable();
+
             Excel.IExcelDataReader excelReader = null;
             if (fileName.ToLower().EndsWith(".xlsx"))
             {
@@ -1517,26 +1513,44 @@ namespace HA.HALo.WebApp
             {
                 excelReader.IsFirstRowAsColumnNames = true;
                 result = excelReader.AsDataSet();
-
             }
 
-            if (result != null)
+            if (result != null && result.Tables.Count > 0)
             {
-                foreach (DataTable table in result.Tables)
-                {
-                    foreach (DataRow row in table.Rows)
-                    {
-                        if (string.IsNullOrEmpty(row.ItemArray[0].ToString()))
-                        {
-                            row.Delete();
-                        }
-                        else
-                        {
-                            if (!string.IsNullOrWhiteSpace(row.ItemArray[0].ToString().Trim()))
-                            {
-                                dt.Rows.Add(row.ItemArray[0].ToString().Trim());
-                            }
+                IList<string> _luniqueIds = new List<string>(); //TODO: check with keyvalue
+                string universalId = string.Empty;
 
+                dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
+                dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
+                DataRow dr = null;
+                foreach (DataRow row in result.Tables[0].Rows)
+                {
+                    universalId = row.ItemArray[0].ToString().Trim();
+                    if (string.IsNullOrEmpty(universalId))
+                    {
+                        row.Delete();
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrWhiteSpace(universalId))
+                        {
+                            if (universalId.Length > 12)
+                            {
+                                lengthValidation = true;
+                                break;
+                            }
+                            if (_luniqueIds.Contains(universalId))
+                            {
+                                dr = dtDuplicateRecords.NewRow();
+                                dr[UniversalPlayerID] = universalId;
+                                dr[ErrorMsg2] = DuplicateRecords;
+                                dtDuplicateRecords.Rows.Add(dr);
+                            }
+                            else
+                            {
+                                _luniqueIds.Add(universalId);
+                                dt.Rows.Add(universalId);
+                            }
                         }
                     }
                 }
@@ -1545,14 +1559,16 @@ namespace HA.HALo.WebApp
                 {
                     result.Tables[i].AcceptChanges();
                 }
-            }
 
+            }
             result.Tables.Add(dt);
+            result.Tables.Add(dtDuplicateRecords);
+
             return result;
         }
 
 
-        private Tuple<StringBuilder, DataSet> ValidateFile(string filePath)
+        private Tuple<StringBuilder, DataSet> ValidateFile(string filePath, out bool lengthValidation)
         {
             string strExtension = string.Empty;
             StringBuilder message = new StringBuilder();
@@ -1565,7 +1581,7 @@ namespace HA.HALo.WebApp
             string completeFilePath = Path.Combine(path, saveFileName + strExtension);
 
             fileUploadBulk.SaveAs(completeFilePath);
-            dsFileContent = ExcelAsDataSet(completeFilePath);
+            dsFileContent = ExcelAsDataSet(completeFilePath, out lengthValidation);
             File.Delete(completeFilePath);
             if (dsFileContent == null || dsFileContent.Tables.Count == 0 || dsFileContent.Tables[0] == null || dsFileContent.Tables[0].Rows.Count == 0)
             {
@@ -1579,43 +1595,6 @@ namespace HA.HALo.WebApp
             {
                 message.Append((string)GetLocalResourceObject(PlayerOfColumnMissed));
             }
-            if (dsFileContent.Tables.Count == 2)
-            {
-
-                ArrayList arrContainer = new ArrayList();
-                ArrayList arrDuplicate = new ArrayList();
-
-                foreach (var item in dsFileContent.Tables[ErrorTable].AsEnumerable())
-                {
-                    if (arrContainer.Contains(Convert.ToString(item[0])))
-                    {
-                        arrDuplicate.Add(Convert.ToString(item[0]));
-                    }
-                    else
-                    {
-                        arrContainer.Add(Convert.ToString(item[0]));
-                    }
-                }
-
-                DataTable dtDuplicateRecords = new DataTable();
-
-                dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
-                dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
-
-                DataRow dr = null;
-
-                foreach (var item in arrDuplicate)
-                {
-
-                    dr = dtDuplicateRecords.NewRow();
-                    dr[UniversalPlayerID] = Convert.ToString(item);
-                    dr[ErrorMsg2] = DuplicateRecords;
-                    dtDuplicateRecords.Rows.Add(dr);
-                }
-                dsFileContent.Tables.Add(dtDuplicateRecords);
-
-            }
-
             return Tuple.Create(message, dsFileContent);
         }
 

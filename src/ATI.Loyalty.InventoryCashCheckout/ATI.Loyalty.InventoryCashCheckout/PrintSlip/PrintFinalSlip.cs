@@ -1,4 +1,4 @@
-﻿using GiftPointsRedemptionClient.Logging;
+using GiftPointsRedemptionClient.Logging;
 using System;
 using System.ComponentModel;
 using System.Data;

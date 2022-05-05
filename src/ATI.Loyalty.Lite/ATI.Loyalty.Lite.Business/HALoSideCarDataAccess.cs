@@ -3268,6 +3268,7 @@ namespace HALo.SideCar.Business
                         duplicateEnrollmentCriteria.IsCityRequired = DataParser.GetSafeBool(reader, "City", false);
                         duplicateEnrollmentCriteria.IsStateRequired = DataParser.GetSafeBool(reader, "State", false);
                         duplicateEnrollmentCriteria.IsAddreddRequired = DataParser.GetSafeBool(reader, "Address", false);
+                        duplicateEnrollmentCriteria.IsIdentificationRequired = DataParser.GetSafeBool(reader, "Identification", false);
                     }
                     reader.Close();
                 }
@@ -3532,7 +3533,7 @@ namespace HALo.SideCar.Business
         public static DataSet adjustplayerStatus(StatusInfo objstatus)
         {
             DataSet ret = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(Constants.SIDECAR_DATABASE_CONNECTION_KEY);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TierManualAdjust_mrg");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, objstatus.PlayerId);
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, objstatus.TierID);
@@ -7707,6 +7708,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwards.Add(award);
                 }
             }
@@ -7929,7 +7931,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public static List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> bucketAwardList = new List<BucketAward>();
             try
@@ -7961,7 +7963,8 @@ namespace HALo.SideCar.Business
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
                     dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
                 }
-
+                if (IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, IsPrivate.Value);
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
@@ -7983,6 +7986,7 @@ namespace HALo.SideCar.Business
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    award.PrivateAward = Convert.ToBoolean(reader["IsPrivate"]) == true ? "Y" : "N";
                     bucketAwardList.Add(award);
                 }
             }
@@ -9457,6 +9461,36 @@ namespace HALo.SideCar.Business
                 LogError(objErr);
             }
             return mresult;
+        }
+
+        public bool RecoverIdVerified(long playerId)
+        {
+            bool idVerified;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = null;
+            dbCommand = db.GetStoredProcCommand("usp_PlayerArchivingRecoverIDVerifiedFlag_Sel");
+
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                db.AddOutParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, 1);
+                db.ExecuteDataSet(dbCommand);
+                idVerified = Convert.ToBoolean(dbCommand.Parameters["@RecoverIDVerifiedFlagValue"].Value);
+            }
+            catch (Exception ex)
+            {
+                idVerified = true;
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return idVerified;
         }
 
         /// <summary>
@@ -14517,7 +14551,7 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public static DataSet GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
             var ds = new DataSet();
             Database db = DatabaseFactory.CreateDatabase();
@@ -14537,6 +14571,10 @@ namespace HALo.SideCar.Business
                 db.AddInParameter(dbCommand, "@State", DbType.String, state);
             if (!string.IsNullOrEmpty(address) && address.Trim() != "")
                 db.AddInParameter(dbCommand, "@Address", DbType.String, address);
+            if (!string.IsNullOrEmpty(identificationType) && identificationType.Trim() != "")
+                db.AddInParameter(dbCommand, "@TypeID", DbType.String, identificationType);
+            if (!string.IsNullOrEmpty(identificationId) && identificationId.Trim() != "")
+                db.AddInParameter(dbCommand, "@IdentificationID", DbType.String, identificationId);
 
             try
             {
@@ -16607,7 +16645,7 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYATIOUTBOUND);
         }
@@ -16623,7 +16661,7 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundAddDeceasedMessage(playerID, propertyID, StatusCode, stopEffectiveDate, stopActive, CreatedBy, CreatedDate, PROC_STOPMODIFYBALLYOUTBOUND);
         }
@@ -16640,10 +16678,10 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase();
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -16656,9 +16694,7 @@ namespace HALo.SideCar.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                ds = database.ExecuteDataSet(dbCommand);               
             }
             catch (Exception ex)
             {
@@ -16670,7 +16706,7 @@ namespace HALo.SideCar.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -16682,7 +16718,7 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEATIOUTBOUND);
         }
@@ -16696,7 +16732,7 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        public long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
+        public DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate)
         {
             return OutboundRemoveDeceasedMessage(playerID, propertyID, StatusCode, CreatedBy, CreatedDate, PROC_STOPREMOVEBALLYOUTBOUND);
         }
@@ -16711,10 +16747,10 @@ namespace HALo.SideCar.Business
         /// <param name="CreatedDate">The created date.</param>
         /// <param name="procName">Name of the proc.</param>
         /// <returns></returns>
-        private long OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
+        private DataSet OutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate, string procName)
         {
+            DataSet ds = null;
             Database database = DatabaseFactory.CreateDatabase();
-            long num = 0;
             DbCommand dbCommand = database.GetStoredProcCommand(procName);
             database.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
             database.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int64, propertyID);
@@ -16725,9 +16761,7 @@ namespace HALo.SideCar.Business
             database.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, CreatedBy);
             try
             {
-                object obj = database.ExecuteScalar(dbCommand);
-                if (obj != null)
-                    num = Convert.ToInt64(obj);
+                 ds = database.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
@@ -16739,7 +16773,7 @@ namespace HALo.SideCar.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return num;
+            return ds;
         }
 
         /// <summary>
@@ -17939,6 +17973,12 @@ namespace HALo.SideCar.Business
             db.AddInParameter(dbCommand, "DefaultPropertyId", DbType.String, exclusionPlan.CreatedPropertyID.Value);
             db.AddInParameter(dbCommand, "IsEdit", DbType.Boolean, exclusionPlan.IsEdit);
             db.AddInParameter(dbCommand, "ExclusionPlanNameIds", DbType.String, exclusionPlan.ExclusionPlanNameIds);
+            db.AddInParameter(dbCommand, "Reason", DbType.String, exclusionPlan.Comment);
+            db.AddInParameter(dbCommand, "TransactionDTO", DbType.DateTimeOffset, ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyTimeZoneDate(exclusionPlan.CreatedPropertyID.Value, DateTimeOffset.Now));
+            if (exclusionPlan.ExclusionPlanNameId != null)
+            {
+                db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
+            }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 1);
             try
             {
@@ -17994,9 +18034,10 @@ namespace HALo.SideCar.Business
                                 IsRemovable = DBUtil.Parse<bool>(row["IsExclusionRemove"], false),
                                 Comment = DBUtil.Parse<string>(row["Comments"], string.Empty),
                                 ExclusionPlanDescription = DBUtil.Parse<string>(row["StatusCodeDesc"], string.Empty),
-                                ExclusionPlanNameId = DBUtil.Parse<int>(row["ExclusionPlanIds"], 0),
+                                ExclusionPlanNameId = DBUtil.Parse<short>(row["ExclusionPlanIds"], 0),
                                 ExclusionPlanNameString = DBUtil.Parse<string>(row["ExclusionPlanName"], string.Empty),
-                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty)
+                                ExcludedPropertyIds = DBUtil.Parse<string>(row["GroupList"], string.Empty),
+                                TransactionDTO = DBUtil.Parse<DateTimeOffset>(row["TransactionDTO"])
                             });
                         }
                     }
@@ -18058,7 +18099,7 @@ namespace HALo.SideCar.Business
                     {
                         using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingDetailsStopCodeStatus_upd"))
                         {
-                            database.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                            database.AddInParameter(dbCommand, "@UniversalPlayerIDs", SqlDbType.Structured, playerArchivalData);
                             database.AddInParameter(dbCommand, "@StopCodeStatus", DbType.String, stopCodeStatus);
                             database.AddInParameter(dbCommand, "@FromStopCodeStatus", DbType.String, fromStopCodeStatus);
                             database.AddInParameter(dbCommand, "@IsUniverse", DbType.Int32, isUniverse);
@@ -18195,6 +18236,43 @@ namespace HALo.SideCar.Business
                 updateNotArchiveStatus = false;
             }
             return updateNotArchiveStatus;
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser)
+        {
+            Database db = DatabaseFactory.CreateDatabase();
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
+            bool success = false;
+            int result = 0;
+            try
+            {
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerArchivingRecoverIDVerifiedFlag_Upd"))
+                    {
+                        database.AddInParameter(dbCommand, "@PlayerID ", DbType.Int64, playerId);
+                        database.AddInParameter(dbCommand, "@RecoverIDVerifiedFlagValue", DbType.Boolean, idVerified);
+                        database.AddInParameter(dbCommand, "@UserID", DbType.Int64, loggedInUser);
+                        result = database.ExecuteNonQuery(dbCommand);
+                        success = result == -1 ? true : false;
+                        scope.Complete();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo()
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+                success = false;
+            }
+            return success;
         }
 
         public List<BucketViewAdGroup> GetAllBucketViewAdGroup(long? adGroupId)

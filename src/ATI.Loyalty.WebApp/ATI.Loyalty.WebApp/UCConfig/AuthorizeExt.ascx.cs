@@ -8,7 +8,7 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.Entity;
 using BUSINESS.Manager;
 using System.Linq;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp.UCConfig
 {
@@ -129,8 +129,8 @@ namespace HA.HALo.WebApp.UCConfig
                                 lblMessage.Text =
                                     string.Format(
                                         objEntity.Active
-                                            ? Resources.Resource.Player_Added_Msg
-                                            : Resources.Resource.Player_Removed_Msg,
+                                            ? Resource.Player_Added_Msg
+                                            : Resource.Player_Removed_Msg,
                                         result.Tables[0].Rows[0]["PlayerName"],
                                         result.Tables[0].Rows[0]["UniversalPlayerId"]);
                                 MsgBox.Visible = true;
@@ -139,16 +139,16 @@ namespace HA.HALo.WebApp.UCConfig
                             else if (Convert.ToInt64(result.Tables[0].Rows[0]["result"]) == -1)
                             {
                                 lblMessage.Text = objEntity.Active
-                                    ? Resources.Resource.Player_Exist_Msg
-                                    : Resources.Resource.Exception_Msg;
+                                    ? Resource.Player_Exist_Msg
+                                    : Resource.Exception_Msg;
                                 MsgBox.Visible = true;
                                 AuthBox.Visible = false;
                             }
                             else if (Convert.ToInt64(result.Tables[0].Rows[0]["result"]) == -2)
                             {
                                 lblMessage.Text = objEntity.Active
-                                    ? Resources.Resource.Player_NotFound_Msg
-                                    : Resources.Resource.Exception_Msg;
+                                    ? Resource.Player_NotFound_Msg
+                                    : Resource.Exception_Msg;
                                 MsgBox.Visible = true;
                                 AuthBox.Visible = false;
                             }

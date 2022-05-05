@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Transactions;
 using GiftPointsRedemptionClient.Common;
 using GiftPointsRedemptionClient.Entities;
-using HA.HALo.Common.Business.Utilities;
+using ATI.Loyalty.Common.Business.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace GiftPointsRedemptionClient.DAL

@@ -1,19 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using BatchEnrollCardPrint.Entities;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using BatchEnrollCardPrint.Common;
-using System.Data.Common;
+using System.Configuration;
 using System.Data;
-using HA.Common.Authentication;
-using BatchEnrollCardPrint.SpyderService;
+using System.Data.Common;
 using System.Net;
 using System.Net.Sockets;
-using HA.Common.Enrollment;
-using System.Configuration;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Enrollment;
+using BatchEnrollCardPrint.Common;
+using BatchEnrollCardPrint.Entities;
 using BatchEnrollCardPrint.SyncPlayer;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using static BatchEnrollCardPrint.Entities.PlayerInfo;
-using Ha.Util.ExclusionControl;
 
 namespace BatchEnrollCardPrint.DAL
 {
@@ -52,20 +50,14 @@ namespace BatchEnrollCardPrint.DAL
 
             string connectionString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
 
-            string spyderServiceUrl;
-            bool isSpyderServiceEnabled = ConfigDAL.GetSpyderConfig(out spyderServiceUrl);
-
             //Get Account Degit Conversion config detail
             bool isAccountDigitConversionEnabled = false;
             string accountDigitConversionConfigValue = ConfigDAL.GetConfigValue("ACCOUNT_DIGIT_CONVERSION");
             if (!string.IsNullOrEmpty(accountDigitConversionConfigValue))
                 isAccountDigitConversionEnabled = accountDigitConversionConfigValue == "Y" ? true : false;
-            if(isAccountDigitConversionEnabled)
-            {
-                isSpyderServiceEnabled = isSpyderServiceEnabled ? CheckIfPropertyHasSypderMode(printBatch.PropertyId) : isSpyderServiceEnabled;
-            }
+            
 
-            IPlayerEnrollment playerEnroll = new EnrollFactory().CreateInstance(isSpyderServiceEnabled, spyderServiceUrl, connectionString);
+            IPlayerEnrollment playerEnroll = new EnrollFactory().CreateInstance(false, string.Empty, connectionString);
             EnrollRequest request = new EnrollRequest();
             request.CreatedBy = App.CurrentUserId.Length > 10 ? App.CurrentUserId.Substring(App.CurrentUserId.Length - 10) : App.CurrentUserId;
             request.DOB = (DateTime)printBatch.ConfigInfo.DOB;
@@ -82,11 +74,6 @@ namespace BatchEnrollCardPrint.DAL
                 if (string.IsNullOrEmpty(request.EnrollmentTypeId) || request.EnrollmentTypeId == "0")
                     throw new Exception("Temporary enrollment type not available");
 
-                if (isSpyderServiceEnabled)//If SpyderService is enabled, Fetch Borrowed property ID for enrolling
-                {
-                    request.PropertyId = FetchEnrollmentPropertyID(printBatch.PropertyId);
-                }
-
                 EnrollResponse resp = playerEnroll.EnrollPlayer(request);
                 if (resp.ResultCode == ResultCode.Success)
                 {
@@ -100,12 +87,9 @@ namespace BatchEnrollCardPrint.DAL
                         response.UniversalPlayerId = response.UniversalPlayerId.PadLeft(9, '0');
                     }
 
-                    string HexValue = new ExclusionHelper(connectionString).Encrypt(response.UniversalPlayerId);
+                    
+                    string HexValue = ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil.Encrypt(response.UniversalPlayerId, App.ConfigValues.EncryptionKey);
                     UpdatePlayerHex(response.PlayerId, HexValue);
-                    if (isSpyderServiceEnabled && request.PropertyId != printBatch.PropertyId) // Spyder service is enabled and borrowed property is not same as hybrid property
-                    {   
-                        UpdatePlayerEnrollmentPropertyId(printBatch.PlayerId, printBatch.PropertyId); //Update EnrollmentPropertyID to Hybrid PropertyID 
-                    }
                     InsertAddress(printBatch, resp.PlayerId);
 
                     SyncPlayerData syncPlayer = new SyncPlayerData(resp.PlayerId, resp.UniversalPlayerID, "", App.CurrentUserId, 0, true, true, true, true, false, true, true);

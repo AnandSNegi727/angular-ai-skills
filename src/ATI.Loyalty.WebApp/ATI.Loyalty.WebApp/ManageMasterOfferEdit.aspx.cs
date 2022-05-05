@@ -13,7 +13,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using NPOI.SS.Formula.Functions;
 using System.Reflection;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -4075,7 +4075,7 @@ namespace HA.HALo.WebApp
 			SegmentID = Convert.ToInt64(hdnSegmentID.Value);
 			string modeValue = hdnMode.Value;
 			List<OfferDetails> list = manager.GetMasterOffersListBySegmentID(SegmentID);
-			isPrivateOfferExists = list.Any(x => x.IsPrivate);
+			isPrivateOfferExists = list.Any(x => x.IsPrivate.Value);
 
 			if ((modeValue.Equals(ADD, StringComparison.InvariantCultureIgnoreCase) || modeValue.Equals(Copy, StringComparison.InvariantCultureIgnoreCase)) && list.Count > 0 && ((chkIsPrivate.Checked && !isPrivateOfferExists) || (!chkIsPrivate.Checked && isPrivateOfferExists)))
 			{

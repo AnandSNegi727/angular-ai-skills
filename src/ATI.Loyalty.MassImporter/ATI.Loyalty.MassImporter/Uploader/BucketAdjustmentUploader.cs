@@ -9,7 +9,7 @@ using HALo.BulkUpdateUtility.API_Helper;
 using System.Linq;
 using ATI.BulkUpdateUtility.Logger;
 using Ati.Buckets.Models.BO.BucketView;
-using Resources;
+using ATI.Loyalty.MassImporter.Resources;
 
 namespace Ati.BulkUpdateUtility.Uploader
 {

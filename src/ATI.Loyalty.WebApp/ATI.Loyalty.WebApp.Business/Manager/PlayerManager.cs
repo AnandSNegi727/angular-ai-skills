@@ -151,7 +151,6 @@ namespace HA.HALo.WebApp.Business
                 return 0;
         }
 
-
         /// <summary>
         /// Gets the universal player identifier by card number.
         /// </summary>
@@ -165,6 +164,27 @@ namespace HA.HALo.WebApp.Business
         public string USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(string ExternalID)
         {
             return PlayerDAL.USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(ExternalID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool GetPlayerRecoveryIDVerifiedFlag(long playerID)
+        {
+            return _playerDal.GetPlayerRecoveryIDVerifiedFlag(playerID);
+        }
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        public bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long playerID, string userID)
+        {
+            return _playerDal.UpdatePlayerArchivingRecoverIDVerifiedFlag(playerID,userID);
         }
 
         /// <summary>
@@ -715,8 +735,10 @@ namespace HA.HALo.WebApp.Business
         /// </summary>
         /// <param name="isPlayerDeceased">if set to <c>true</c> [is player deceased].</param>
         /// <exception cref="System.NotImplementedException"></exception>
-        public void AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerID,bool isPlayerDeceased, string userId)
         {
+
+            DataSet ds = null;
             List<long> otherBallyProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), BALLY);
             List<long> otherATIProperties = _playerDal.GetOtherPlayerProperties(new long?(0L), new long?(playerID), ATI);
 
@@ -724,11 +746,11 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                   ds = _playerDal.BALLYOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                  ds=  _playerDal.BALLYOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
 
@@ -736,14 +758,14 @@ namespace HA.HALo.WebApp.Business
             {
                 if (isPlayerDeceased)
                 {
-                    _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
+                    ds = _playerDal.ATIOutboundAddDeceasedMessage(playerID, PropertyID, DECEASED, DateTime.MaxValue, true, userId, DateTime.Now);
                 }
                 else
                 {
-                    _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
+                   ds = _playerDal.ATIOutboundRemoveDeceasedMessage(playerID, PropertyID, DECEASED, userId, DateTime.Now);
                 }
             }
-
+            return ds;
         }
 
         public string ConvertFromNineDigitPlayerID(string UvPlayerId)

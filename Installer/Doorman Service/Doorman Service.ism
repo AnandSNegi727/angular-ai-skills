@@ -254,6 +254,7 @@
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
 		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
+		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
 		<row><td>NewBinary11</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CustomSetupIco.ibd</td></row>
@@ -341,8 +342,8 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.Doorman.Service</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.doorman.service.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{1E0B3F0B-F57A-4F09-A8CF-8CA82915D57B}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>HA.HALo.Lounge.Service.exe</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ha.halo.lounge.service.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1067,7 +1068,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "HA.HALo.Lounge.Service"
+AppName = "ATI.Loyalty.Doorman.Service"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
@@ -1079,6 +1080,10 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
@@ -1883,8 +1888,8 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>DoormanService</td><td>ATI.Loyalty.Doorman.Service</td></row>
 		<row><td>DoormanService</td><td>AllDlls</td></row>
-		<row><td>DoormanService</td><td>HA.HALo.Lounge.Service.exe</td></row>
 	</table>
 
 	<table name="File">
@@ -1899,8 +1904,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>ha.halo.lounge.service.exe</td><td>HA.HALo.Lounge.Service.exe</td><td>HAHALO~1.EXE|HA.HALo.Lounge.Service.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\HA.HALo.Lounge.Service.exe</td><td>1</td><td/></row>
-		<row><td>ha.halo.lounge.service.exe.c</td><td>HA.HALo.Lounge.Service.exe</td><td>HA.HALo.Lounge.Service.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\HA.HALo.Lounge.Service.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.doorman.service.</td><td>ATI.Loyalty.Doorman.Service</td><td>ATILOY~1.EXE|ATI.Loyalty.Doorman.Service.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\ATI.Loyalty.Doorman.Service.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.doorman.service.1</td><td>ATI.Loyalty.Doorman.Service</td><td>ATILOY~1.CON|ATI.Loyalty.Doorman.Service.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\ATI.Loyalty.Doorman.Service.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2048,8 +2053,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.Doorman.Service</td><td/><td/><td>_617212E5_DDD4_4725_87D2_F5CF0C93E4D2_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_68164C34_9FCB_4539_BAA3_3EFD630C9A4B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>HA.HALo.Lounge.Service.exe</td><td/><td/><td>_617212E5_DDD4_4725_87D2_F5CF0C93E4D2_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2390,7 +2395,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\FlexEngine\HA.HALo.Flex.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES5</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\PushService\Source\HA.HALo.Pushengine.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\Coordinator\Source\HA.HALo.Coordinator.Service\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Lounge\Source\HA.Mohegan.Service\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Doorman\Source\ATI.Loyalty.Doorman.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2679,7 +2684,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>ConnectionStringChange</td><td>HA.HALo.Lounge.Service.exe</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>ConnectionStringChange</td><td>ATI.Loyalty.Doorman.Service</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -6598,6 +6603,10 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td/><td>1502</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
+		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
+		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
+		<row><td>ISSelfRegisterFinalize</td><td/><td>6603</td><td/><td/></row>
+		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -7219,7 +7228,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="I2">Wait</col>
 		<col def="s72">Component_</col>
-		<row><td>NewEvent1</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>160</td><td/><td>1</td><td>HA.HALo.Lounge.Service.exe</td></row>
+		<row><td>NewEvent1</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>160</td><td/><td>1</td><td>ATI.Loyalty.Doorman.Service</td></row>
 	</table>
 
 	<table name="ServiceInstall">
@@ -7236,7 +7245,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="s72">Component_</col>
 		<col def="L255">Description</col>
-		<row><td>Doorman_Service_Instance</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>##ID_STRING934##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td/><td>HA.HALo.Lounge.Service.exe</td><td>##ID_STRING935##</td></row>
+		<row><td>Doorman_Service_Instance</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>##ID_STRING934##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td/><td>ATI.Loyalty.Doorman.Service</td><td>##ID_STRING935##</td></row>
 	</table>
 
 	<table name="Shortcut">

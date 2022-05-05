@@ -1302,6 +1302,11 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MASSRECOVERARCHIVEDACCOUNTS") { ObjGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPRIVATEAWARD") { ObjGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARDBATCHUPLOAD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = true; }
                     }
                 }
             }
@@ -1715,6 +1720,12 @@ namespace HA.HALo.WebApp.BUSINESS
 
             // Permission for Private Offer
             objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
+
+            objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = false;
+            objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
+            objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
+            objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
+            objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 
         }
         #endregion

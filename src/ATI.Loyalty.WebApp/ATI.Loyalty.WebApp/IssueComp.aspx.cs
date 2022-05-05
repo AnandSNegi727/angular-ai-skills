@@ -38,7 +38,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.Reflection.MethodBase;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
@@ -2182,6 +2182,7 @@ namespace HA.HALo.WebApp
                             ddlAuthReason.DataSource = (new PlayerManager()).GetOverrideReasons((Int64)Entity.OverRideType.IssueComp);
                             ddlAuthReason.DataTextField = OVERRIDE_REASON;
                             ddlAuthReason.DataValueField = REASON_ID;
+                            ddlAuthReason.SelectedValue = null;
                             ddlAuthReason.DataBind();
                             ddlAuthReason.Items.Insert(0, new ListItem(SELECT_REASON, Zero));
                             ddlAuthReason.SelectedValue = Zero;
@@ -2262,7 +2263,7 @@ namespace HA.HALo.WebApp
             if (adGroupList != null && adGroupList.Any())
             {
                 var groupsNames = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
             return adGroupIds;
         }
