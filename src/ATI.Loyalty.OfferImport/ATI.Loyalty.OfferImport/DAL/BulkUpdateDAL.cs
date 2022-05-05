@@ -147,7 +147,7 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// </summary>
         static BulkUpdateDal()
         {
-            Db = DatabaseFactory.CreateDatabase(Constants.LoyaltyCoreDb);
+            Db = DatabaseFactory.CreateDatabase(Constants.HALoCoreDB);
             string timeout = ConfigurationManager.AppSettings[BulkConnectionTimeout].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;
         }

@@ -82,7 +82,7 @@ namespace ATI.Loyalty.OfferImport.DAL
 
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings[Constants.LoyaltyCoreDb].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings[Constants.HALoCoreDB].ConnectionString;
 
                 ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connString);
                 PermissionListFactory permissionsFactory = new PermissionListFactory(connString);
@@ -111,7 +111,7 @@ namespace ATI.Loyalty.OfferImport.DAL
                         dv.RowFilter = FILTER;
                         long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
                         bool isRestrictTransaction;
-                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(Constants.LoyaltyCoreDb);
+                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(Constants.HALoCoreDB);
                         string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
                         long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictTransaction, ipAddress);
                         App.UserDefaultPropId = finalPropertyId;
@@ -152,7 +152,7 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// <returns></returns>
         public static DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.LoyaltyCoreDb);
+            Database db = DatabaseFactory.CreateDatabase(Constants.HALoCoreDB);
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");
@@ -180,7 +180,7 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// <param name="ipAddress">The ip address.</param>
         public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
        {
-            Database db = DatabaseFactory.CreateDatabase(Constants.LoyaltyCoreDb);
+            Database db = DatabaseFactory.CreateDatabase(Constants.HALoCoreDB);
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
             try
             {
@@ -207,7 +207,7 @@ namespace ATI.Loyalty.OfferImport.DAL
         {
             try
             {
-                IUserLoginDAL userLoginDAL = new UserLoginDAL(Constants.LoyaltyCoreDb);
+                IUserLoginDAL userLoginDAL = new UserLoginDAL(Constants.HALoCoreDB);
                 List<UserLoginDataStore> userLogins = new List<UserLoginDataStore>();
                 UserLoginDataStore userLogin = new UserLoginDataStore();
                 userLogin.Domain = domain;

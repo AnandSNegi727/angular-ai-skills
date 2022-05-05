@@ -17,8 +17,8 @@ namespace ATI.Loyalty.OfferImport
             InitializeComponent();
         }
 
-        const string DATABASE_CONNECTION_SETUP_KEY = "LOYALTYCORECONNECTION";
-        const string Loyalty_CORE_DB_KEY = "LoyaltyCoreDB";
+        const string DATABASE_CONNECTION_SETUP_KEY = "HALOCORECONNECTION";
+        const string HALO_CORE_DB_KEY = "HaloCoreDB";
         const string TARGET_DIRECTORY_KEY = "targetDir";
         const string LogoImage_Key = "LOGOIMAGE";
         string ApplicationMode = string.Empty;
@@ -46,7 +46,7 @@ namespace ATI.Loyalty.OfferImport
             {
                 string path = Path.Combine(targetDirectory, "ATI.Loyalty.OfferImport.exe");
                 Configuration config = ConfigurationManager.OpenExeConfiguration(path);
-                config.ConnectionStrings.ConnectionStrings[Loyalty_CORE_DB_KEY].ConnectionString = connectionstring;
+                config.ConnectionStrings.ConnectionStrings[HALO_CORE_DB_KEY].ConnectionString = connectionstring;
                 config.AppSettings.Settings["LOGOIMAGE"].Value = LogoImage;
                 ApplicationMode = File.ReadAllText(targetDirectory + "\\ApplicationMode.txt");
                 if (string.IsNullOrEmpty(ApplicationMode))

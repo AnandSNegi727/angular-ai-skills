@@ -130,7 +130,7 @@ namespace ATI.Loyalty.OfferImport.Controls
         {
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings[Constants.LoyaltyCoreDb].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings[Constants.HALoCoreDB].ConnectionString;
 
                 var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
 
@@ -217,7 +217,7 @@ namespace ATI.Loyalty.OfferImport.Controls
                         var ucHeader = (Controls.uctlHeader)parentWindow.FindName(HEADER);
                         string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
                         ucHeader.UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-                        IConfigurationBLL configBll = new ConfigurationBLL(Constants.LoyaltyCoreDb);
+                        IConfigurationBLL configBll = new ConfigurationBLL(Constants.HALoCoreDB);
                         UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
                         ucHeader.UserVerificationBadge.ToolTip = propertyDetail?.PropertyName;
                         Logging.LoggingManager.WriteInfo(LOGGEDIN_SUCCESSFULLY);
