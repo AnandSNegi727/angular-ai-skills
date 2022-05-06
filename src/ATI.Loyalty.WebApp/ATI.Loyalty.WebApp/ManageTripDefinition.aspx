@@ -136,8 +136,9 @@
             }
             var newOptions = $el.data("options").filter(function () {
                 var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
+                text = text.toLowerCase();                
+                var matchedData = text.indexOf(str) >= 0 ? text : null;
+                return matchedData;
             });
             $el.empty().append(newOptions);
         };
