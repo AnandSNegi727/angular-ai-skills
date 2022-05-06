@@ -141,6 +141,9 @@
   <data name="CLOSE_TRIP" xml:space="preserve">
     <value>Close Trip At Checkout</value>
   </data>
+  <data name="COMPARISON_PERIODS" xml:space="preserve">
+    <value>Comparison Periods</value>
+  </data>
   <data name="cssLinkActive" xml:space="preserve">
     <value>nav-link active</value>
   </data>
@@ -149,6 +152,12 @@
   </data>
   <data name="DESCRIPTION" xml:space="preserve">
     <value>Description</value>
+  </data>
+  <data name="DISPLAY" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="DO_NOT_DISPLAY" xml:space="preserve">
+    <value>Do not Display</value>
   </data>
   <data name="DUPLICATE_SORT_ORDER" xml:space="preserve">
     <value>A trip definition with same sort order already exists for selected property</value>
@@ -192,6 +201,24 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="PERIOD_1" xml:space="preserve">
+    <value>Period 1</value>
+  </data>
+  <data name="PERIOD_2" xml:space="preserve">
+    <value>Period 2</value>
+  </data>
+  <data name="PERIOD_3" xml:space="preserve">
+    <value>Period 3</value>
+  </data>
+  <data name="PERIOD_4" xml:space="preserve">
+    <value>Period 4</value>
+  </data>
+  <data name="PERIOD_5" xml:space="preserve">
+    <value>Period 5</value>
+  </data>
+  <data name="PERIOD_6" xml:space="preserve">
+    <value>Period 6</value>
+  </data>
   <data name="PROPERTY" xml:space="preserve">
     <value>Property </value>
   </data>
@@ -227,6 +254,9 @@
   </data>
   <data name="START_TRIP" xml:space="preserve">
     <value>Starts a Trip</value>
+  </data>
+  <data name="TRIP_DATA" xml:space="preserve">
+    <value>Trip Data</value>
   </data>
   <data name="TRIP_DESCRIPTION" xml:space="preserve">
     <value>Trip Description </value>

@@ -742,12 +742,12 @@
                                                 <asp:Panel ID="pnlTripViews" runat="server" Visible="false">
                                                     <div class="row">
                                                         <div class="col-12 col-md-12">
-                                                            <asp:Label ID="lblComparisionPeriods" Font-Bold="true" runat="server" Text="Comparison Periods"></asp:Label>
+                                                            <asp:Label ID="lblComparisionPeriods" Font-Bold="true" runat="server" Text="<%$Resources:COMPARISON_PERIODS %>"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod1" runat="server" Text="Period 1"></asp:Label>
+                                                            <asp:Label ID="lblPeriod1" runat="server" Text="<%$Resources:PERIOD_1 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod1" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -755,7 +755,7 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod2" runat="server" Text="Period 2"></asp:Label>
+                                                            <asp:Label ID="lblPeriod2" runat="server" Text="<%$Resources:PERIOD_2 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod2" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -766,7 +766,7 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod3" runat="server" Text="Period 3"></asp:Label>
+                                                            <asp:Label ID="lblPeriod3" runat="server" Text="<%$Resources:PERIOD_3 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod3" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -777,7 +777,7 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod4" runat="server" Text="Period 4"></asp:Label>
+                                                            <asp:Label ID="lblPeriod4" runat="server" Text="<%$Resources:PERIOD_4 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod4" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -788,7 +788,7 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod5" runat="server" Text="Period 5"></asp:Label>
+                                                            <asp:Label ID="lblPeriod5" runat="server" Text="<%$Resources:PERIOD_5 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod5" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -816,7 +816,7 @@
                                                     </div>
                                                     <div class="row pt-0">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblPeriod6" runat="server" Text="Period 6"></asp:Label>
+                                                            <asp:Label ID="lblPeriod6" runat="server" Text="<%$Resources:PERIOD_6 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod6" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -824,23 +824,23 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-12 col-md-12">
-                                                            <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
+                                                            <asp:Label ID="lblTripData" runat="server" Text="<%$Resources:TRIP_DATA %>" Font-Bold="true"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblDoNotDisplay" runat="server" Text="Do not Display"></asp:Label>
+                                                            <asp:Label ID="lblDoNotDisplay" runat="server" Text="<%$Resources:DO_NOT_DISPLAY %>"></asp:Label>
                                                         </div>
                                                         <div class="form-group col-2 col-md-2">
                                                         </div>
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblDisplay" runat="server" Text="Display"></asp:Label>
+                                                            <asp:Label ID="lblDisplay" runat="server" Text="<%$Resources:DISPLAY %>"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtDoNotDisplay" TextMode="Search" CssClass="form-control form-control-sm"
-                                                                MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="Search"></asp:TextBox>
+                                                                MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstDoNotDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
 
@@ -868,7 +868,7 @@
 
                                                         <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" placeholder="Search"></asp:TextBox>
+                                                                runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                          <div class="col-2 col-md-2">
