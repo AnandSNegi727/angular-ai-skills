@@ -213,9 +213,13 @@ namespace HALo.SideCar.Business.Interface
         /// </summary>     
         DataTable FetchPlayerArchivalStatus(long playerId);
         /// <summary>
-        /// Insert and upadte the archived player.
+        /// Insert into player archiving details mass upload
         /// </summary> 
-        bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        /// <summary>
+        /// Update the player archiving details stop status code
+        /// </summary> 
+        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
         /// <summary>
         /// Update a player as "Not Archived".
         /// </summary>
