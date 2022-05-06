@@ -95,7 +95,7 @@ namespace HA.HALo.WebApp
 
         #endregion
 
-        private bool Dap
+        private bool IsPlayerDap
         {
             get
             {
@@ -118,18 +118,18 @@ namespace HA.HALo.WebApp
                         var playerExclusionDap = exclusionFlagStatus.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
                         if (playerExclusionDap != null)
                         {
-                            Dap = true;
+                            IsPlayerDap = true;
                             return true;
                         }
                         else
                         {
-                            Dap = false;
+                            IsPlayerDap = false;
                             return false;
                         }
                     }
                     else
                     {
-                        Dap = false;
+                        IsPlayerDap = false;
                         return false;
                     }
                 }
@@ -284,7 +284,7 @@ namespace HA.HALo.WebApp
             bool archived = false;
             try
             {
-                if (Dap)
+                if (IsPlayerDap)
                 {
                     ScriptManager.RegisterClientScriptBlock(Page, typeof(Page), DapMsg, "parent.hideModalPopup('lgCommonModalPopup1');parent.showModelPopup('Alert', '', 'warn', '" + (string)GetGlobalResourceObject("Global", NotAllowedAccountStatus).ToString() + "');", true);
                     return;
