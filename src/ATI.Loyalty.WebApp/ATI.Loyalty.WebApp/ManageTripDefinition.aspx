@@ -206,11 +206,11 @@
                                     </div>
                                     <div class="col-3" runat="server" visible="false" id="divPropertyGroupSearch">
                                         <asp:DropDownList ID="ddlPropertyGroupSearch" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="All" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
-                                            <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
-                                        <asp:TextBox ID="txtPropertyGroupSearch" onsearch="SearchMechanism('PropertyGroupSearch')" onkeyup="SearchMechanism('PropertyGroupSearch')" TextMode="Search" runat="server" placeholder="Search"
+                                        <asp:TextBox ID="txtPropertyGroupSearch" onsearch="SearchMechanism('PropertyGroupSearch')" onkeyup="SearchMechanism('PropertyGroupSearch')" TextMode="Search" runat="server" placeholder="<%$Resources:SEARCH %>"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstPropertyGroupSearch" OnSelectedIndexChanged="lstPropertyGroupSearch_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                             Style="height: 92%; border-top: none;"></asp:ListBox>
@@ -237,7 +237,7 @@
 
                                                             </li>
                                                             <li class="nav-item">
-                                                                <asp:LinkButton ID="btnTripPropertyGroup" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Property Group" ToolTip="Trip Property Group" />
+                                                                <asp:LinkButton ID="btnTripPropertyGroup" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="<%$Resources:PROPERTY_GROUPS %>" ToolTip="<%$Resources:PROPERTY_GROUPS %>" />
 
                                                             </li>
                                                             <li class="nav-item">
@@ -676,32 +676,32 @@
                                                 <asp:Panel ID="pnlTripPropertyGroup" runat="server" Visible="false">
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblPropertyGroupName" runat="server" Text="Group Name"></asp:Label>
+                                                            <asp:Label ID="lblPropertyGroupName" runat="server" Text="<%$Resources:GROUP_NAME %>"></asp:Label>
                                                             <asp:TextBox ID="txtPropertyGroupName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblPropertyGroupDescription" runat="server" Text="Description"></asp:Label>
+                                                            <asp:Label ID="lblPropertyGroupDescription" runat="server" Text="<%$Resources:DESCRIPTION %>"></asp:Label>
                                                             <asp:TextBox ID="txtPropertyGroupDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3 p-4">
                                                             <asp:Label ID="lblDummyLabel" runat="server"></asp:Label>
-                                                            <asp:CheckBox ID="chkPropertyGroupActive" runat="server" Text="Active"></asp:CheckBox>
+                                                            <asp:CheckBox ID="chkPropertyGroupActive" runat="server" Text="<%$Resources:ACTIVE %>"></asp:CheckBox>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblPropertyGroupExclude" runat="server" Text="Exclude"></asp:Label>
+                                                            <asp:Label ID="lblPropertyGroupExclude" runat="server" Text="<%$Resources:EXCLUDE %>"></asp:Label>
                                                         </div>
                                                         <div class="form-group col-2 col-md-2">
                                                         </div>
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblPropertyGroupInclude" runat="server" Text="Include"></asp:Label>
+                                                            <asp:Label ID="lblPropertyGroupInclude" runat="server" Text="<%$Resources:INCLUDE %>"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-5 col-md-5">
                                                             <asp:TextBox ID="txtPropertyGroupsExclude" TextMode="Search" onsearch="SearchMechanism('PropertyGroupsNotIncluded')" onkeyup="SearchMechanism('PropertyGroupsNotIncluded')" CssClass="form-control form-control-sm"
-                                                                MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                                MaxLength="80" runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstPropertyGroupsExclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
 
@@ -728,7 +728,7 @@
                                                         </div>
 
                                                         <div class="col-5 col-md-5">
-                                                            <asp:TextBox ID="txtPropertyGroupsInclude" onkeyup="SearchMechanism('PropertyGroupsIncluded')" onsearch="SearchMechanism('PropertyGroupsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                            <asp:TextBox ID="txtPropertyGroupsInclude" onkeyup="SearchMechanism('PropertyGroupsIncluded')" onsearch="SearchMechanism('PropertyGroupsIncluded')" TextMode="<%$Resources:SEARCH %>" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstPropertyGroupsInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
