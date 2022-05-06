@@ -120,7 +120,7 @@ namespace Entity
         /// </value>
         public List<Property> Properties { get; set; }
 
-        public List<AdjustBalanceBuckets> BucketsBalances {get; set;}
+        public List<AdjustBalanceBuckets> BucketsBalances { get; set; }
 
 
         public string EventsIds { get; set; }
@@ -133,5 +133,7 @@ namespace Entity
 
         public bool CloseAtCheckout { get; set; }
         public long MenuId { get; set; }
+
+        public string TripTypeName { get; set; }
     }
 }

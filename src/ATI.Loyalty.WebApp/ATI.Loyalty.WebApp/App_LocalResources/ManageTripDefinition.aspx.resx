@@ -138,6 +138,12 @@
   <data name="CLOSE_TRIP" xml:space="preserve">
     <value>Close Trip At Checkout</value>
   </data>
+  <data name="cssLinkActive" xml:space="preserve">
+    <value>nav-link active</value>
+  </data>
+  <data name="cssLinkInActive" xml:space="preserve">
+    <value>nav-link</value>
+  </data>
   <data name="DUPLICATE_SORT_ORDER" xml:space="preserve">
     <value>A trip definition with same sort order already exists for selected property</value>
   </data>
