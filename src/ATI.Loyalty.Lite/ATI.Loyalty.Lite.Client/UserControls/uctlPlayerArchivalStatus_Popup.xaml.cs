@@ -149,7 +149,6 @@ namespace HALo.SideCar.Client.UserControls
 
                         if (dsPlayerMassUploadIns.HasData())
                         {
-                            operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
                             var noOfError = Convert.ToInt32(dsPlayerMassUploadIns.Tables[0].Rows[0][NoOfErrorRecords]);
                             if (noOfError > 0)
                             {
@@ -158,6 +157,7 @@ namespace HALo.SideCar.Client.UserControls
                             }
                             else
                             {
+                                operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
                                 if (operationSuccess)
                                 {
                                     dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
