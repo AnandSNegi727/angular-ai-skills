@@ -15,11 +15,28 @@ using HA.HALo.WebApp.Business;
 using HA.Lounge.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
+using System.Reflection;
 
 namespace HA.HALo.WebApp
 {
+    [Serializable]
+    public class OverrideReasonDetail
+    {
+        public long ID { get; set; }
+        public long OverrideTypeId { get; set; }
+        public string OverrideReason { get; set; }
+        public bool Active { get; set; }
+    }
     public partial class ManageFunctionAuthorization : System.Web.UI.Page
     {
+        PlayerManager _playerManager = new PlayerManager();
+        private List<OverrideReasonDetail> OverrideReason
+        {
+            get => (ViewState["OverrideReason"] != null) ? (List<OverrideReasonDetail>)ViewState["OverrideReason"] : new List<OverrideReasonDetail>();
+            set => ViewState["OverrideReason"] = value;
+        }
+        enum RowIndex { No = 0, ID = 1, OverrideTypeId = 2, Reason = 3, Active = 4 }
+
         /// <summary>
         /// The object session information
         /// </summary>
@@ -71,7 +88,9 @@ namespace HA.HALo.WebApp
 
                     SearchList();
                 }
-
+                BindCustomGrid(ToDataTable(OverrideReason));
+                ScriptManager.RegisterStartupScript(this, typeof(string), "ActiveTab", "UpdateActiveMenu();", true);
+                
                 if (Session["GROUPPERMISSIONS"] != null)
                 {
                     objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
@@ -122,8 +141,6 @@ namespace HA.HALo.WebApp
                 {
                     EnableDisableBucketSettingsOnPage(false);
                 }
-
-                btnDeleteADGroup.Enabled = true;
             }
             catch (Exception ex)
             {
@@ -265,7 +282,6 @@ namespace HA.HALo.WebApp
             chkShowPassword.Checked = false;
             chkShowPlayerPIN.Checked = false;
             chkShowReason.Checked = false;
-            btnDeleteADGroup.Enabled = false;
             lblSecUserAuth.Visible = false;
             chkSecUserAuth.Visible = false;
             chkSecUserAuth.Checked = false;
@@ -306,8 +322,23 @@ namespace HA.HALo.WebApp
 
         protected void lstADGroup_SelectedIndexChanged(object sender, EventArgs e)
         {
+            //Set Tab 1 Data
             DisplayADGroup(Convert.ToInt64(lstADGroup.SelectedValue));
             btnSave.Visible = true;
+
+            //Set Tab 2 Data
+            txtFunctionAuthName.Text = lstADGroup.SelectedItem.Text;
+            DataSet dsReason = _playerManager.GetOverrideReasons(Convert.ToInt64(lstADGroup.SelectedValue));
+            OverrideReason = (from DataRow dr in dsReason.Tables[0].Rows
+                              select new OverrideReasonDetail()
+                              {
+                                  OverrideReason = dr["OverrideReason"].ToString(),
+                                  OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue),
+                                  Active = (bool)dr["Active"],
+                                  ID = (long)dr["ID"]
+
+                              }).ToList();
+            BindCustomGrid(ToDataTable(OverrideReason));
         }
 
         protected void btnAddADGroup_Click(object sender, EventArgs e)
@@ -318,7 +349,7 @@ namespace HA.HALo.WebApp
             hidADGroupID.Value = "-1";
             btnSave.Visible = true;
         }
-
+        
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             lstADGroup.SelectedIndex = -1;
@@ -415,6 +446,129 @@ namespace HA.HALo.WebApp
                 chkRequireComment.Checked = false;
             }
 
+        }
+
+        private DataTable ToDataTable<T>(List<T> items)
+        {
+            DataTable dataTable = new DataTable(typeof(T).Name);
+            PropertyInfo[] Props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            foreach (PropertyInfo prop in Props)
+            {
+                dataTable.Columns.Add(prop.Name);
+            }
+            foreach (T item in items)
+            {
+                var values = new object[Props.Length];
+                for (int i = 0; i < Props.Length; i++)
+                {
+
+                    values[i] = Props[i].GetValue(item, null);
+                }
+                dataTable.Rows.Add(values);
+            }
+
+            return dataTable;
+        }
+
+        protected void uc_CustomGridview1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                var gridView = (GridView)sender;
+                var row = gridView.SelectedRow;
+                var rowIndex = gridView.SelectedIndex;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void BindCustomGrid(DataTable data)
+        {
+            uc_CustomGridview1.DataSource = data;
+            uc_CustomGridview1.DataKeyNames = new string[] { "ID" };
+            uc_CustomGridview1.DataBind();
+        }
+
+        protected void uc_CustomGridview1_OnPageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            BindCustomGrid(ToDataTable(OverrideReason));
+        }
+
+        protected void uc_CustomGridview1_Deleting(object sender, EventArgs e)
+        {
+            try
+            {
+                DataControlFieldCell data = (DataControlFieldCell)(((System.Web.UI.Control)(sender)).Parent);
+                HiddenField hdnExclusion = (HiddenField)data.FindControl("hdnRowIndex");
+                int.TryParse(hdnExclusion.Value, out int rowIndex);
+
+                if (OverrideReason?.Any() == true)
+                {
+                    OverrideReason.RemoveAt(rowIndex - 1);
+                }
+                BindCustomGrid(ToDataTable(OverrideReason));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// This method is setting up the Grid Header/Column properties.
+        /// This is invoked from the Row Bound event of Grid Control
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void uc_CustomGridview1_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.Header)
+            {
+                //Hiding the ADTLevelId column & Active Column
+                e.Row.Cells[(int)RowIndex.No].Visible = false;
+                e.Row.Cells[(int)RowIndex.OverrideTypeId].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.ID].Visible = false;
+
+                e.Row.Cells[(int)RowIndex.Reason].Width = Unit.Percentage(80);
+                e.Row.Cells[(int)RowIndex.Reason].HorizontalAlign = HorizontalAlign.Left;
+
+                e.Row.Cells[(int)RowIndex.Reason].Text = "Reason";
+
+            }
+            else if (e.Row.RowType == DataControlRowType.Footer)
+            {
+                //Hiding the ADTLevelId column & Active Column
+                e.Row.Cells[(int)RowIndex.No].Visible = false;
+                e.Row.Cells[(int)RowIndex.OverrideTypeId].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.ID].Visible = false;
+
+                e.Row.Cells[(int)RowIndex.Reason].Width = Unit.Percentage(80);
+                e.Row.Cells[(int)RowIndex.Reason].HorizontalAlign = HorizontalAlign.Left;
+            }
+            else if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                //Hiding the ADTLevelId column & Active Column
+                e.Row.Cells[(int)RowIndex.No].Visible = false;
+                e.Row.Cells[(int)RowIndex.OverrideTypeId].Visible = false;
+                e.Row.Cells[(int)RowIndex.Active].Visible = false;
+                e.Row.Cells[(int)RowIndex.ID].Visible = false;
+
+                e.Row.Cells[(int)RowIndex.Reason].Width = Unit.Percentage(80);
+                e.Row.Cells[(int)RowIndex.Reason].HorizontalAlign = HorizontalAlign.Left;
+                e.Row.Cells[(int)RowIndex.Reason].ToolTip = e.Row.Cells[(int)RowIndex.Reason].Text;
+
+                if (e.Row.Cells[(int)RowIndex.Reason].Text.Length > 100)
+                {
+                    e.Row.Cells[(int)RowIndex.Reason].Text = $@"{e.Row.Cells[(int)RowIndex.Reason].Text.Substring(0, 98)}..";
+                }
+
+                CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
+                chkActive.Checked = Convert.ToBoolean(e.Row.Cells[(int)RowIndex.Active].Text);
+            }
         }
     }
 }

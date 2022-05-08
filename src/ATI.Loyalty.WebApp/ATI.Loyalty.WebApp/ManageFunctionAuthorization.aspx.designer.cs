@@ -15,6 +15,15 @@ namespace HA.HALo.WebApp
     {
 
         /// <summary>
+        /// updPanel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPanel;
+
+        /// <summary>
         /// txtFilter control.
         /// </summary>
         /// <remarks>
@@ -33,24 +42,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstADGroup;
 
         /// <summary>
-        /// btnAddADGroup control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnAddADGroup;
-
-        /// <summary>
-        /// btnDeleteADGroup control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnDeleteADGroup;
-
-        /// <summary>
         /// pnlBucketDetail control.
         /// </summary>
         /// <remarks>
@@ -60,13 +51,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlBucketDetail;
 
         /// <summary>
-        /// updPanel control.
+        /// pnlFunctionAuth control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updPanel;
+        protected global::System.Web.UI.WebControls.Panel pnlFunctionAuth;
 
         /// <summary>
         /// lblSecUserAuth control.
@@ -168,6 +159,60 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.CheckBox chkShowPlayerPIN;
 
         /// <summary>
+        /// lblFunctionAuthName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblFunctionAuthName;
+
+        /// <summary>
+        /// txtFunctionAuthName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFunctionAuthName;
+
+        /// <summary>
+        /// lblReason control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblReason;
+
+        /// <summary>
+        /// txtReason control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtReason;
+
+        /// <summary>
+        /// btnAddADTRange control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddADTRange;
+
+        /// <summary>
+        /// uc_CustomGridview1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::HA.HALo.WebApp.UserControls.uc_CustomGridview uc_CustomGridview1;
+
+        /// <summary>
         /// lblMessage control.
         /// </summary>
         /// <remarks>
@@ -202,5 +247,14 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidADGroupID;
+
+        /// <summary>
+        /// hdnActiveMenu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnActiveMenu;
     }
 }
