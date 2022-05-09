@@ -20,6 +20,9 @@ using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
 using HA.HALo.WebApp.Utils;
+using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
+using CommonSharedRef = ATI.Loyalty.Common.Shared;
+using Api.ResponseModel;
 
 
 namespace HA.HALo.WebApp
@@ -99,6 +102,7 @@ namespace HA.HALo.WebApp
         protected void btnAddTripDefinition_Click(object sender, EventArgs e)
         {
             lstTrips.SelectedIndex = -1;
+            lstTripTypeSearch.SelectedIndex = -1;
             if (pnlTrip.Visible)
             {
                 txtTripName.Enabled = true;
@@ -128,14 +132,20 @@ namespace HA.HALo.WebApp
 
         private void BindTripType()
         {
-            DataSet ds = objTripConfigMgr.GetTripTypeList();
-            if (ds != null && ds.Tables.Count > 0)
+            try
             {
-                DataTable dt = ds.Tables[0];
-                ddlTripType.DataSource = dt;
-                ddlTripType.DataTextField = "Name";
-                ddlTripType.DataValueField = "ID";
-                ddlTripType.DataBind();
+                List<TripsModelsRef.TripType> list = ApiHelper.RestApiAccess.GetAllTripTypes();
+                if (list != null)
+                {
+                    ddlTripType.DataSource = list;
+                    ddlTripType.DataTextField = CommonSharedRef.GlobalConstants.NAME;
+                    ddlTripType.DataValueField = CommonSharedRef.GlobalConstants.ID;
+                    ddlTripType.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("BindTripType", "ManageTripDefinition", ex.Message);
             }
         }
 
@@ -411,179 +421,243 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            SessionInfo sessionInfo = null;
-            if (Session[USER_SESSION_DATA] != null)
+            if(ValidateForm())
             {
-                sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-            }
-            if (pnlTrip.Visible)
-            {
-                #region Trip 
-                TripConfiguration tripConfig = new TripConfiguration();
-                tripConfig.Name = txtTripName.Text;
-                tripConfig.Description = txtTripDescription.Text;
-                tripConfig.Active = chkActive.Checked;
-                tripConfig.InactivityDays = Convert.ToInt64(txtInactivity.Text);
-                tripConfig.MaxDays = Convert.ToInt64(txtMaxDays.Text);
-                tripConfig.SortOrder = Convert.ToInt64(txtSortOrder.Text);
-                tripConfig.UseGamingDate = chkGamingDate.Checked;
-                tripConfig.TripTypeID = Convert.ToInt64(ddlTripType.SelectedValue);
-                tripConfig.Properties = new List<Property>();
-                tripConfig.CloseAtCheckout = chkCloseTrip.Checked;
-
+                SessionInfo sessionInfo = null;
                 if (Session[USER_SESSION_DATA] != null)
                 {
                     sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
-                    tripConfig.CreatedBy = sessionInfo.LoginName;
                 }
-
-                InsertUpdateTripDefinition(tripConfig);
-            }
-            if (pnlTripStart.Visible)
-            {
-                TripConfiguration tripConfig = new TripConfiguration();
-                List<TripEvents> configuredTrips = new List<TripEvents>();
-                // getting the configured event ids
-                string eventIds = string.Empty;
-                if (lstEventsIncluded.Items.Count > 0)
+                if (pnlTrip.Visible)
                 {
-                    List<string> selectedEvents = (from ListItem events in lstEventsIncluded.Items
-                                                   select events.Value).ToList();
+                    #region Trip 
+                    TripConfiguration tripConfig = new TripConfiguration();
+                    tripConfig.Name = txtTripName.Text;
+                    tripConfig.Description = txtTripDescription.Text;
+                    tripConfig.Active = chkActive.Checked;
+                    tripConfig.InactivityDays = Convert.ToInt64(txtInactivity.Text);
+                    tripConfig.MaxDays = Convert.ToInt64(txtMaxDays.Text);
+                    tripConfig.SortOrder = Convert.ToInt64(txtSortOrder.Text);
+                    tripConfig.UseGamingDate = chkGamingDate.Checked;
+                    tripConfig.TripTypeID = Convert.ToInt64(ddlTripType.SelectedValue);
+                    tripConfig.Properties = new List<Property>();
+                    tripConfig.CloseAtCheckout = chkCloseTrip.Checked;
 
-                    eventIds = string.Join(COMMA, selectedEvents);
-                    tripConfig.EventsIds = eventIds;
-                }
-
-                bool isBalanceAdjustment = false;
-                for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-                {
-                    if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
+                    if (Session[USER_SESSION_DATA] != null)
                     {
-                        isBalanceAdjustment = true;
-                        break;
+                        sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                        tripConfig.CreatedBy = sessionInfo.LoginName;
                     }
-                }
 
-                string buckets = string.Empty;
-                if (isBalanceAdjustment)
+                    InsertUpdateTripDefinition(tripConfig);
+                    #endregion
+                }
+                if (pnlTripStart.Visible)
                 {
-                    if (lstBucketsIncluded.Items.Count > 0)
+                    TripConfiguration tripConfig = new TripConfiguration();
+                    List<TripEvents> configuredTrips = new List<TripEvents>();
+                    // getting the configured event ids
+                    string eventIds = string.Empty;
+                    if (lstEventsIncluded.Items.Count > 0)
                     {
-                        List<string> selectedBucketViews = (from ListItem events in lstBucketsIncluded.Items
-                                                            select events.Value).ToList();
+                        List<string> selectedEvents = (from ListItem events in lstEventsIncluded.Items
+                                                       select events.Value).ToList();
 
-                        buckets = string.Join(COMMA, selectedBucketViews);
-                        tripConfig.buckets = buckets;
+                        eventIds = string.Join(COMMA, selectedEvents);
+                        tripConfig.EventsIds = eventIds;
                     }
-                }
-                ViewState["TripConfiguration"] = tripConfig;
-                if (string.IsNullOrEmpty(tripConfig.EventsIds))
-                {
-                    lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                    lblMessageGroup.Text = Localize("SELECT_EVENTS");
-                }
-                else
-                {
-                    if (isBalanceAdjustment && string.IsNullOrEmpty(tripConfig.buckets))
+
+                    bool isBalanceAdjustment = false;
+                    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
+                    {
+                        if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
+                        {
+                            isBalanceAdjustment = true;
+                            break;
+                        }
+                    }
+
+                    string buckets = string.Empty;
+                    if (isBalanceAdjustment)
+                    {
+                        if (lstBucketsIncluded.Items.Count > 0)
+                        {
+                            List<string> selectedBucketViews = (from ListItem events in lstBucketsIncluded.Items
+                                                                select events.Value).ToList();
+
+                            buckets = string.Join(COMMA, selectedBucketViews);
+                            tripConfig.buckets = buckets;
+                        }
+                    }
+                    ViewState["TripConfiguration"] = tripConfig;
+                    if (string.IsNullOrEmpty(tripConfig.EventsIds))
                     {
                         lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                        lblMessageGroup.Text = Localize("SELECT_BUCKETS");
+                        lblMessageGroup.Text = Localize("SELECT_EVENTS");
                     }
                     else
                     {
-                        InsertUpdateTripDefinition(tripConfig, true);
+                        if (isBalanceAdjustment && string.IsNullOrEmpty(tripConfig.buckets))
+                        {
+                            lblMessageGroup.ForeColor = System.Drawing.Color.Red;
+                            lblMessageGroup.Text = Localize("SELECT_BUCKETS");
+                        }
+                        else
+                        {
+                            InsertUpdateTripDefinition(tripConfig, true);
+                        }
+                    }
+                }
+                if (pnlTripType.Visible)
+                {
+                    TripsModelsRef.TripType tripTypeEntity = new TripsModelsRef.TripType();
+                    tripTypeEntity.Name = txtTripTypeMain.Text.Trim();
+                    tripTypeEntity.Description = txtTripTypeDescriptionMain.Text.Trim();
+                    InsertUpdateTripType(tripTypeEntity);
+                }
+                if (pnlTripPropertyGroup.Visible)
+                {
+                    Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup = new Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups();
+                    if (lstPropertyGroupSearch.SelectedIndex != -1)
+                    {
+                        tripPropertyGroup.ID = Convert.ToInt64(lstPropertyGroupSearch.SelectedIndex);
+                    }
+                    tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
+                    tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
+                    tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();
+                    List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+
+                    for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
+                    {
+                        lstProperties.Add(new Ati.Buckets.Models.BO.TripConfiguration.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value) });
+                    }
+
+                    tripPropertyGroup.PropertyGroupsProperties = lstProperties;
+                    long result = -1;
+                    if (lstPropertyGroupSearch.SelectedIndex != -1)
+                    {
+                        tripPropertyGroup.UpdatedBy = Session["LoginUserId"].ToString();
+                        tripPropertyGroup.UpdatedDate = DateTime.Now;
+                        ApiHelper.RestApiAccess.UpdatePropertyGroup(tripPropertyGroup.ID, tripPropertyGroup);
+                    }
+                    else
+                    {
+                        tripPropertyGroup.CreatedBy = Session["LoginUserId"].ToString();
+                        tripPropertyGroup.CreatedDate = DateTime.Now;
+                        ApiHelper.RestApiAccess.AddPropertyGroup(tripPropertyGroup);
+                    }
+                    if (result > 0)
+                    {
+                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
+                        SearchTripPropertyGroup();
+                        DisableControls();
+                    }
+                    else if (result == 90059)
+                    {
+                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAME_NAME");
+                    }
+                    else if (result == 90060)
+                    {
+                        lblTripTypeErrorMessage.Text = Localize("SAME_TRIP_PROPERTY_GROUP");
+                    }
+                    else
+                    {
+                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_ERROR");
+                    }
+                }
+                if (pnlTripCriteria.Visible)
+                {
+
+                }
+                if (pnlTripViews.Visible)
+                {
+
+                }
+                if (pnlTripDetailsView.Visible)
+                {
+
+                }
+            }            
+        }
+
+        #region Trip Type Save/Update
+
+        private void InsertUpdateTripType(TripsModelsRef.TripType tripTypeEntity, bool isUpdateOnly = false)
+        {
+            try
+            {
+                long result = -1;
+                if (lstTripTypeSearch.SelectedIndex != -1)
+                {
+                    tripTypeEntity.ID = Convert.ToInt64(lstTripTypeSearch.SelectedValue);
+                    result = ApiHelper.RestApiAccess.UpdateTripType(tripTypeEntity.ID, tripTypeEntity);
+                }
+                else
+                {
+                    result = ApiHelper.RestApiAccess.CreateTripType(tripTypeEntity);
+                }
+
+                if (result > 0)
+                {
+                    DisableControls();
+                    SearchTripType();
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");                    
+                }
+                else
+                {
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripTypeErrorMessage.Text = Localize("ERROR_IN_SAVING_TRIP_TYPE");
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorModel errorModel = null;
+                bool IsSucess = TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                if (IsSucess && errorModel != null)
+                {
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripTypeErrorMessage.Text = errorModel.Detail;
+                }
+                else
+                {
+                    lblTripTypeErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    ErrorLoggerDAL.ErrorLog("InsertUpdateTripType", "ManageTripDefinition", ex.Message);
+                }
+            }
+        }
+
+        private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
+        {
+            bool ParseSucess = false;
+            errorModel = null;
+            try
+            {
+                if (!string.IsNullOrEmpty(ExceptionMessage))
+                {
+                    string[] errors = ExceptionMessage.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+                    if (errors != null && errors.Length == 3)
+                    {
+                        var apiResponseModelInstance = Newtonsoft.Json.JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
+                        if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
+                        {
+                            ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
+                            if (errorModelInstance != null && Convert.ToInt32(errorModelInstance.ErrorCode) == 90058)
+                            {
+                                errorModel = errorModelInstance;
+                                ParseSucess = true;
+                            }
+                        }
                     }
                 }
             }
-            if (pnlTripType.Visible)
-            {
-                TripType tripTypeEntity = new TripType();
-                if (lstTripTypeSearch.SelectedIndex != -1)
-                {
-                    tripTypeEntity.TripTypeID = Convert.ToInt64(lstTripTypeSearch.SelectedIndex);
-                }
-                tripTypeEntity.TripTypeName = txtTripTypeMain.Text.Trim();
-                tripTypeEntity.TripTypeDescription = txtTripTypeDescriptionMain.Text.Trim();
-                tripTypeEntity.UserId = Convert.ToInt32(Session["LoginUserId"]);
-                long result = objTripConfigMgr.InsertTripType(tripTypeEntity);
-                if (result > 0)
-                {
-                    lblTripTypeErrorMessage.Text = "Trip Type saved successfully.";
-                    DisableControls();
-                    SearchTripType();
-                }
-                else if (result == 90058)
-                {
-                    lblTripTypeErrorMessage.Text = "Trip type with same name already exists.";
-                }
-                else
-                {
-                    lblTripTypeErrorMessage.Text = "Error in saving Trip Type";
-                }
-            }
-            if (pnlTripPropertyGroup.Visible)
-            {
-                Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup = new Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups();
-                if (lstPropertyGroupSearch.SelectedIndex != -1)
-                {
-                    tripPropertyGroup.ID = Convert.ToInt64(lstPropertyGroupSearch.SelectedIndex);
-                }
-                tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
-                tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
-                tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();
-                List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
-
-                for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
-                {
-                    lstProperties.Add(new Ati.Buckets.Models.BO.TripConfiguration.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value) });
-                }
-
-                tripPropertyGroup.PropertyGroupsProperties = lstProperties;
-                long result = -1;
-                if (lstPropertyGroupSearch.SelectedIndex != -1)
-                {
-                    tripPropertyGroup.UpdatedBy = Session["LoginUserId"].ToString();
-                    tripPropertyGroup.UpdatedDate = DateTime.Now;
-                    ApiHelper.RestApiAccess.UpdatePropertyGroup(tripPropertyGroup.ID, tripPropertyGroup);
-                }
-                else
-                {
-                    tripPropertyGroup.CreatedBy = Session["LoginUserId"].ToString();
-                    tripPropertyGroup.CreatedDate = DateTime.Now;
-                    ApiHelper.RestApiAccess.AddPropertyGroup(tripPropertyGroup);
-                }
-                if (result > 0)
-                {
-                    lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
-                    SearchTripPropertyGroup();
-                    DisableControls();
-                }
-                else if (result == 90059)
-                {
-                    lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAME_NAME");
-                }
-                else if (result == 90060)
-                {
-                    lblTripTypeErrorMessage.Text = Localize("SAME_TRIP_PROPERTY_GROUP");
-                }
-                else
-                {
-                    lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_ERROR");
-                }
-            }
-            if (pnlTripCriteria.Visible)
-            {
-
-            }
-            if (pnlTripViews.Visible)
-            {
-
-            }
-            if (pnlTripDetailsView.Visible)
-            {
-
-            }
+            catch (Exception ex)
+            { }
+            return ParseSucess;
         }
+
+        #endregion
 
         private void InsertUpdateTripDefinition(TripConfiguration tripConfig, bool isUpdateOnly = false)
         {
@@ -623,6 +697,26 @@ namespace HA.HALo.WebApp
                 hidActiveFilter.Value = ActiveFilter.Active.ToString();
                 SearchTrips();
             }
+        }
+
+        #region Validation
+
+        private bool ValidateForm()
+        {
+            if (pnlTripType.Visible)
+            {
+                if (string.IsNullOrWhiteSpace(txtTripTypeMain.Text))
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK");
+                    return false;
+                }
+                if (string.IsNullOrWhiteSpace(txtTripTypeDescriptionMain.Text))
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK");
+                    return false;
+                }
+            }
+            return true;
         }
 
         #endregion
@@ -707,11 +801,11 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                List<TripType> list = objTripConfigMgr.GetTripTypeById(-1);
-                if (txtTripTypeSearch.Text != "") list = list.FindAll(x => x.TripTypeName.ToLower().Contains(txtTripTypeSearch.Text.ToLower()));
+                List<TripsModelsRef.TripType> list = ApiHelper.RestApiAccess.GetAllTripTypes();
+                if (txtTripTypeSearch.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtTripTypeSearch.Text.ToLower()));
                 lstTripTypeSearch.DataSource = list;
-                lstTripTypeSearch.DataTextField = "TripTypeName";
-                lstTripTypeSearch.DataValueField = "TripTypeID";
+                lstTripTypeSearch.DataTextField = CommonSharedRef.GlobalConstants.NAME;
+                lstTripTypeSearch.DataValueField = CommonSharedRef.GlobalConstants.ID;
                 lstTripTypeSearch.DataBind();
 
                 ResetControls();
@@ -1356,15 +1450,22 @@ namespace HA.HALo.WebApp
 
         protected void lstTripTypeSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
-            long selectedTripTypeId = Convert.ToInt64(lstTripTypeSearch.SelectedValue);
-            if (selectedTripTypeId > 0)
+            try
             {
-                List<TripType> tripTypeEntity = objTripConfigMgr.GetTripTypeById(selectedTripTypeId);
-                if (tripTypeEntity != null && tripTypeEntity.Any())
+                long selectedTripTypeId = Convert.ToInt64(lstTripTypeSearch.SelectedValue);
+                if (selectedTripTypeId > 0)
                 {
-                    ResetControls();
-                    PopulateTripType(tripTypeEntity[0]);
+                    TripsModelsRef.TripType tripTypeEntity = ApiHelper.RestApiAccess.GetTripTypeById(selectedTripTypeId);
+                    if (tripTypeEntity != null)
+                    {
+                        ResetControls();
+                        PopulateTripType(tripTypeEntity);
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("lstTripTypeSearch_SelectedIndexChanged", "ManageTripDefinition", ex.Message);
             }
         }
 
@@ -1379,10 +1480,10 @@ namespace HA.HALo.WebApp
             }
         }
 
-        private void PopulateTripType(TripType tripType)
+        private void PopulateTripType(TripsModelsRef.TripType tripType)
         {
-            txtTripTypeMain.Text = tripType.TripTypeName;
-            txtTripTypeDescriptionMain.Text = tripType.TripTypeDescription;
+            txtTripTypeMain.Text = tripType.Name;
+            txtTripTypeDescriptionMain.Text = tripType.Description;
         }
 
         private void PopulateTripPropertyGroup(Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup)
