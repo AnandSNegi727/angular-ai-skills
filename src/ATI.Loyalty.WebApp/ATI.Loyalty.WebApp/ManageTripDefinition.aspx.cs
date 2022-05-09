@@ -137,7 +137,7 @@ namespace HA.HALo.WebApp
                 List<TripsModelsRef.TripType> list = ApiHelper.RestApiAccess.GetAllTripTypes();
                 if (list != null)
                 {
-                    ddlTripType.DataSource = list;
+                    ddlTripType.DataSource = list.OrderBy(p => p.Name);
                     ddlTripType.DataTextField = CommonSharedRef.GlobalConstants.NAME;
                     ddlTripType.DataValueField = CommonSharedRef.GlobalConstants.ID;
                     ddlTripType.DataBind();
@@ -708,13 +708,9 @@ namespace HA.HALo.WebApp
                 if (string.IsNullOrWhiteSpace(txtTripTypeMain.Text))
                 {
                     lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
-                }
-                if (string.IsNullOrWhiteSpace(txtTripTypeDescriptionMain.Text))
-                {
-                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK");
-                    return false;
-                }
+                }               
             }
             return true;
         }
@@ -803,7 +799,7 @@ namespace HA.HALo.WebApp
             {
                 List<TripsModelsRef.TripType> list = ApiHelper.RestApiAccess.GetAllTripTypes();
                 if (txtTripTypeSearch.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtTripTypeSearch.Text.ToLower()));
-                lstTripTypeSearch.DataSource = list;
+                lstTripTypeSearch.DataSource = list.OrderBy(p => p.Name);
                 lstTripTypeSearch.DataTextField = CommonSharedRef.GlobalConstants.NAME;
                 lstTripTypeSearch.DataValueField = CommonSharedRef.GlobalConstants.ID;
                 lstTripTypeSearch.DataBind();
