@@ -131,12 +131,9 @@ namespace ATI.Loyalty.OfferImport.Controls
             try
             {
                 string connString = ConfigurationManager.ConnectionStrings[Constants.HALoCoreDB].ConnectionString;
-                LoggingManager.WriteError(connString+Environment.NewLine);
 
                 var domainFactory = new ATI.Loyalty.Common.Authentication.Factory.DomainListFactory(connString);
-                LoggingManager.WriteError("domain Factory created"+Environment.NewLine);
                 var domainList = domainFactory.Get();
-                LoggingManager.WriteError("retrived the domain list successfully");
                 List<Domain> domains = new List<Domain>();
                 foreach (var d in domainList)
                 {
@@ -154,7 +151,6 @@ namespace ATI.Loyalty.OfferImport.Controls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError("LoadDomains", ex.Message);
                 ErrorLoggerDal.ErrorLog("LoadDomains", OFFERUPLOADUTILITY, ex.Message);
             }
         }
@@ -255,12 +251,10 @@ namespace ATI.Loyalty.OfferImport.Controls
         {
             try
             {
-                LoggingManager.WriteError("domain list on selection changed"+Environment.NewLine);
                 Properties.Settings.Default.Domain = ((Domain)LstDomainName.SelectedValue).Name;
 
                 foreach (Domain domain in LstDomainName.Items)
                 {
-                    LoggingManager.WriteError(domain.Name+Environment.NewLine);
                     domain.ForColor = "#7B797A";
                     domain.BackColor = "#282828";
                     domain.StarImage = "pack://application:,,,/Images/domaindefault-inactive.png";
