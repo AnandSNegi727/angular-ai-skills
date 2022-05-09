@@ -3,7 +3,7 @@ namespace ATI.Loyalty.OfferImport.Common
     public static class Constants
     {
         #region Database String
-        public const string HALoCoreDB = "HALoCoreDB";
+        public const string LoyaltyCoreDB = "LoyaltyCoreDB";
         #endregion
 
         #region User Control
