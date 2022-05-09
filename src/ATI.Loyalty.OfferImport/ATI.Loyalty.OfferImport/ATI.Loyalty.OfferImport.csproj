@@ -336,12 +336,6 @@
     </Compile>
     <Compile Include="Entities\PlayerBarcode.cs" />
     <Compile Include="Entities\UploadError.cs" />
-    <Compile Include="OfferUploadUtilityInstaller.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="OfferUploadUtilityInstaller.Designer.cs">
-      <DependentUpon>OfferUploadUtilityInstaller.cs</DependentUpon>
-    </Compile>
     <Compile Include="Common\BulkUploadUtlity.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -538,10 +532,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Content Include="Images\Untitled.png" />
-    <Content Include="Setup.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <SubType>Designer</SubType>
-    </Content>
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
