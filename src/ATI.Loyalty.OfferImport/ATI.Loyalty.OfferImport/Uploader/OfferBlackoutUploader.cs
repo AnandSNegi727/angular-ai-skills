@@ -1,18 +1,18 @@
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
 using System.Data;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class OfferBlackoutUploader : BaseUploader
     {
         /// <summary>
@@ -96,7 +96,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UploadOfferBlackout", "OfferUploadUtility.OfferBlackoutUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadOfferBlackout", "ATI.Loyalty.OfferImport.OfferBlackoutUploader", ex.Message);
             }
         }
         private DataTable GetOfferBlackoutDataTable()
@@ -149,7 +149,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Validate", "OfferUploadUtility.OfferBlackoutUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("Validate", "ATI.Loyalty.OfferImport.OfferBlackoutUploader", ex.Message);
             }
             return true;
         }
@@ -166,7 +166,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.OfferBlackoutUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.OfferBlackoutUploader", ex.Message);
             }
         }
 
@@ -243,7 +243,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.OfferBlackoutUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.OfferBlackoutUploader", ex.Message);
             }
         }
 

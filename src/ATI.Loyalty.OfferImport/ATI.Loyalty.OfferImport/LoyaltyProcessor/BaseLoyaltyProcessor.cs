@@ -1,17 +1,17 @@
-using OfferUploadUtility.Interfaces;
+using ATI.Loyalty.OfferImport.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Timers;
 
-namespace OfferUploadUtility.HALoProcessor
+namespace ATI.Loyalty.OfferImport.LoyaltyProcessor
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Interfaces.IHALoProcessor" />
-    public abstract class BaseHALoProcessor : IHALoProcessor
+    /// <seealso cref="ATI.Loyalty.OfferImport.Interfaces.ILoyaltyProcessor" />
+    public abstract class BaseLoyaltyProcessor : ILoyaltyProcessor
     {
         /// <summary>
         /// The upload identifier list
@@ -37,7 +37,7 @@ namespace OfferUploadUtility.HALoProcessor
             _index = 0;
             _complete = false;
 
-            _processThread = new Thread(ProcessHALo);
+            _processThread = new Thread(ProcessLoyalty);
             //Start Thread and Polling Timer
             _processThread.Start();
 
@@ -171,9 +171,9 @@ namespace OfferUploadUtility.HALoProcessor
         }
 
         /// <summary>
-        /// Processes the ha lo.
+        /// Processes the loyalty.
         /// </summary>
-        private void ProcessHALo()
+        private void ProcessLoyalty()
         {
             while (_index < _uploadIdList.Count)
             {
@@ -194,7 +194,7 @@ namespace OfferUploadUtility.HALoProcessor
                 StopTimer();
 
                 //Force Timer Update.
-                PollHALoProgress();
+                PollLoyaltyProgress();
 
                 if (!_complete)
                 {
@@ -205,9 +205,9 @@ namespace OfferUploadUtility.HALoProcessor
         }
 
         /// <summary>
-        /// Polls the ha lo progress.
+        /// Polls the loyalty progress.
         /// </summary>
-        private void PollHALoProgress()
+        private void PollLoyaltyProgress()
         {
             if (_complete)
             {
@@ -243,7 +243,7 @@ namespace OfferUploadUtility.HALoProcessor
         /// <param name="e">The <see cref="ElapsedEventArgs"/> instance containing the event data.</param>
         void pollTimer_Elapsed(object sender, ElapsedEventArgs e)
         {
-            PollHALoProgress();
+            PollLoyaltyProgress();
         }
 
         /// <summary>

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 
-namespace OfferUploadUtility.Interfaces
+namespace ATI.Loyalty.OfferImport.Interfaces
 {
     public interface IUploader
     {
