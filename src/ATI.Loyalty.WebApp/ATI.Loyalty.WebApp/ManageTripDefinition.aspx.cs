@@ -530,7 +530,7 @@ namespace HA.HALo.WebApp
                 }
                 tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
                 tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
-                tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();
+                tripPropertyGroup.Name = txtPropertyGroupName.Text.Trim();
                 List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
 
                 for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
@@ -732,7 +732,7 @@ namespace HA.HALo.WebApp
             try
             {
                 List<Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups> list = ApiHelper.RestApiAccess.GetAllPropertyGroups();
-                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.GroupName.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
+                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
@@ -1387,7 +1387,7 @@ namespace HA.HALo.WebApp
 
         private void PopulateTripPropertyGroup(Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup)
         {
-            txtPropertyGroupName.Text = tripPropertyGroup.GroupName;
+            txtPropertyGroupName.Text = tripPropertyGroup.Name;
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.IsActive;
 

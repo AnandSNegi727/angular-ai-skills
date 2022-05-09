@@ -1,13 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.OfferImport.Entities
 {
-    public enum UpdateType
+    public class UpdateType
     {
-        OfferUpload = 1,
-        PlayerUpload = 2              
+        public long Id { get; set; }
+
+        public string Name { get; set; }
+
+        public string Description { get; set; }
     }
 }

@@ -3,9 +3,9 @@ using System.Configuration;
 using System.Globalization;
 using System.Threading;
 using System.Windows;
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Entities;
 
-namespace OfferUploadUtility
+namespace ATI.Loyalty.OfferImport
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

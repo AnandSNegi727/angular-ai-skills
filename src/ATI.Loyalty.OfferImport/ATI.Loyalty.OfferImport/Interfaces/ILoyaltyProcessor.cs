@@ -1,10 +1,10 @@
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Entities;
 using System;
 using System.Collections.Generic;
 
-namespace OfferUploadUtility.Interfaces
+namespace ATI.Loyalty.OfferImport.Interfaces
 {
-    public interface IHALoProcessor
+    public interface ILoyaltyProcessor
     {
         void BeginProcess(long runId, List<long> uploadIdList, string uploadType);
 
