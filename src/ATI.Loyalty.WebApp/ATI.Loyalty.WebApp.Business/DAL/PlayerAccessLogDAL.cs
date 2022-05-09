@@ -23,7 +23,8 @@ namespace BUSINESS.DAL
         /// <param name="eventPrizeCriterias"></param>
         public static void InsertPlayerAccessLog(string userName, long userProperty, string universalPlayerID)
         {
-            Database db = DatabaseFactory.CreateDatabase(XCCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XCCnnString);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("usp_UC_L_PlayerAccessLog_Insert");

@@ -19,7 +19,8 @@ namespace BUSINESS.DAL
 
         public TransactionDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
             logger = new LogDAL();
         }
 

@@ -25,7 +25,8 @@ namespace BUSINESS.DAL
         {
             DataSet dsCarrierSummary = null;
             DataTable dt = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetCarrierSummary]");
 
             try
@@ -56,7 +57,8 @@ namespace BUSINESS.DAL
         public Carrier GetCarrierDetails(long carrierId)
         {
             Carrier carrierObj = null;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetCarrier]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, carrierId);
             try
@@ -124,7 +126,8 @@ namespace BUSINESS.DAL
         public long InsertCarrierDetails(Carrier carrierObj)
         {
             long carrierId = -1;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertCarrier]");
             PopulateCommandParams(carrierObj, db, dbCommand);
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, carrierObj.CreatedBy);
@@ -146,7 +149,8 @@ namespace BUSINESS.DAL
         /// <param name="carrierObj">The carrier object.</param>
         public void UpdateCarrierDetails(Carrier carrierObj)
         {
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateCarrier]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, carrierObj.ID);
             db.AddInParameter(dbCommand, "@MainAddressID", DbType.Int64, carrierObj.MainAddressID);

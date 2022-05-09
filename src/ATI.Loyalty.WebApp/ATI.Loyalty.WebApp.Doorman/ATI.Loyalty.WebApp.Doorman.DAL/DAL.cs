@@ -269,7 +269,8 @@ namespace HA.Lounge.DAL
             var data = new ScheduleObject();
             try
             {             
-                var  db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);                
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                var  db = factory.Create(GlobalConstants.HALOCoreCnnString);                
                
                 if (one.ScheduleID == 0)               
                     spName = "LNG.usp_UC_X_LoungeSchedule_Insert";                
@@ -752,7 +753,8 @@ namespace HA.Lounge.DAL
 
         public LoungeListDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
 
         public long FindPlayerID(string universalPlayerID)

@@ -15,7 +15,8 @@ namespace BatchEnrollCardPrint.DAL
         {
             string configValue = string.Empty;
 
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)
@@ -44,7 +45,8 @@ namespace BatchEnrollCardPrint.DAL
             spyderServiceUrl = string.Empty;
             bool isSpyderEnabled = false;
 
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             db.AddInParameter(dbCommand, "@ConfigCode", DbType.String, "SpyderService");
@@ -71,7 +73,8 @@ namespace BatchEnrollCardPrint.DAL
         {
             var objInfo = new ConfigInfo();
 
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)
@@ -181,7 +184,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool Save(ConfigInfo configInfo)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
                 //Address
@@ -256,7 +260,8 @@ namespace BatchEnrollCardPrint.DAL
         public static EnrollmentOtherCriteria GetOtherCriteria()
         {
             EnrollmentOtherCriteria otherCriteria = new EnrollmentOtherCriteria();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
@@ -289,7 +294,8 @@ namespace BatchEnrollCardPrint.DAL
         public static List<EnrollmentException> GetEnrollmentException()
         {
             List<EnrollmentException> enrollmentExceptionlst = new List<EnrollmentException>();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
 

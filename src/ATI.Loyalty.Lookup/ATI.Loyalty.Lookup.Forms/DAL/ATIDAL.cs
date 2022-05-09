@@ -21,7 +21,8 @@ namespace BalanceLookupWidgetForms.DAL
         /// </summary>
         static ATIDAL()
         {
-            db = DatabaseFactory.CreateDatabase("WinOasisConnection");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create("WinOasisConnection");
         }
 
         /// <summary>
