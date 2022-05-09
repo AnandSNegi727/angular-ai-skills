@@ -865,12 +865,11 @@
                                 <asp:Button runat="server" CssClass="btn btn-sm btn-info" Text="Pick Up Tickets" ID="PickTickets" OnClick="PickTickets_Click" />
                             </div>
                         </div>
-                    </div>
-                         </ContentTemplate>
-                    </asp:UpdatePanel>
+                    </div>                        
                     <asp:HiddenField ID="PlayerIdentity" Value="0" runat="server" />
                     <asp:HiddenField ID="EventScheduleBlockID" Value="0" runat="server" />
-                      
+                      </ContentTemplate>
+                    </asp:UpdatePanel>
                 </div>
             </div>
         </div>

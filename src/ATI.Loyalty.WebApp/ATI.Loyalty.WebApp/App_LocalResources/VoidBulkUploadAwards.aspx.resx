@@ -147,6 +147,9 @@
   <data name="STOP" xml:space="preserve">
     <value>Stop</value>
   </data>
+  <data name="UNAUTHORIZED_USER" xml:space="preserve">
+    <value>User does not have the permission to void bulk Private Awards.</value>
+  </data>
   <data name="UPLOADED_BY" xml:space="preserve">
     <value>Uploaded By</value>
   </data>

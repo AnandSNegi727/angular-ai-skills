@@ -47,5 +47,12 @@ namespace BUSINESS.Interfaces
         /// </summary>
         /// <returns></returns>
         DataSet GetTripTypeList();
+
+        long InsertTripType(TripType tripType);
+
+        long InsertTripPropertyGroup(TripPropertyGroup tripPropertyGroup);
+
+        List<TripType> GetTripTypeById(long Id);
+        List<TripPropertyGroup> GetTripPropertyGroupById(long Id);
     }
 }
