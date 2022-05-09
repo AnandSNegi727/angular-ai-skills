@@ -345,7 +345,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                                         <div class="col-4 col-md-4 text-center">
                                             <asp:Panel runat="server" ID="Panel5" CssClass="clear">                                                
-                                                <asp:ImageButton ID="imgCard" ImageUrl="~/Images/NoImageFound.png" OnClientClick="ShowCaptureImagePopUp(); return false;" runat="server" Style="height:80px;width:150px;border-width:0px;"  />                                                
+                                                <asp:ImageButton ID="imgCard" ToolTip="Please click to preview the image" ImageUrl="~/Images/NoImageFound.png" OnClientClick="PreviewImagePopUp('Preview Image'); return false;" runat="server" Style="height:80px;width:150px;border-width:0px;"  />
                                             </asp:Panel>
                                         </div>
 
@@ -967,6 +967,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     infomationfound = true;
                     var dialog = $find("dialogScanData");
                     dialog.hide();
+                    stopIdImageScan = true;
                     return false;
                 }
 
@@ -1079,21 +1080,28 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 //$('#reservationdate').datetimepicker({
                 //    format: 'L'
                 //});
+                var stopIdImageScan = false;
                 function ScanImage(data) {                   
-                    ShowCaptureImagePopUp();
+                    PreviewImagePopUp('Capture Image');
+                    stopIdImageScan = false;
                     DLCardImageCapture(data);
-                }
-                function ShowCaptureImagePopUp() {
-                    $("#captureImageModalPopup .modal-title").html('Capture Image');
+                }              
+                function PreviewImagePopUp(title) {
+                    var lbl = document.getElementById('<%=Label7.ClientID%>');                    
+                    lbl.innerText = "";
+                    stopIdImageScan = true;
+                    $("#captureImageModalPopup .modal-title").html(title);
                     $("#captureImageModalPopup").modal({ backdrop: 'static', keyboard: false });
+
                 }
-                function ClickOk() {
-                    parent.hideModalPopup('captureImageModalPopup');
+                function ClickOk() {                   
+                    stopIdImageScan = false;
+                    parent.hideModalPopup('captureImageModalPopup');                   
                 }
 
-                function DLCardImageCapture(dataBtn) {                   
+                function DLCardImageCapture(dataBtn) {                    
                     var lbl = document.getElementById('<%=Label7.ClientID%>');
-                    if (dataBtn === 'CaptureButtonClick') {
+                    if (dataBtn === 'CaptureButtonClick' && !stopIdImageScan ) {
                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
                         lbl.innerText = "Please wait while we capture identification image....";
@@ -1116,21 +1124,23 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
-                                    }                                 
+                                    }                           
 
                                 }
                             }
                             else {
-                                setTimeout(function () {
-                                    if (getCardSwipeCall) {
+                                setTimeout(function () {                                   
+                                    if (getCardSwipeCall && !stopIdImageScan) {
                                         DLCardImageCapture(dataBtn);
                                     }
                                 }, 1000)
                             }
                         },
                         error: function (data) {
-                            setTimeout(function () {
-                                DLCardImageCapture(dataBtn);
+                            setTimeout(function () {                                
+                                if (!stopIdImageScan) {
+                                    DLCardImageCapture(dataBtn);
+                                }
                             }, 1000)
                         }
                     });
