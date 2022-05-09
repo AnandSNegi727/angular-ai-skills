@@ -1,6 +1,6 @@
 using System;
 
-namespace OfferUploadUtility.Entities
+namespace ATI.Loyalty.OfferImport.Entities
 {
     public class Segments
     {

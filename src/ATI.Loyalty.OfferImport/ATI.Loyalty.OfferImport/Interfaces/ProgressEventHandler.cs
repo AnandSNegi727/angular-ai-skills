@@ -1,6 +1,6 @@
 using System;
 
-namespace OfferUploadUtility.Interfaces
+namespace ATI.Loyalty.OfferImport.Interfaces
 {
     public class ProgressEventArgs : EventArgs
     {

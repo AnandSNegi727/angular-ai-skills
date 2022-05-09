@@ -421,7 +421,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if(ValidateForm())
+            if (ValidateForm())
             {
                 SessionInfo sessionInfo = null;
                 if (Session[USER_SESSION_DATA] != null)
@@ -524,7 +524,7 @@ namespace HA.HALo.WebApp
                     }
                     tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
                     tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
-                    tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();
+                    tripPropertyGroup.Name = txtPropertyGroupName.Text.Trim();
                     List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
 
                     for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
@@ -577,7 +577,7 @@ namespace HA.HALo.WebApp
                 {
 
                 }
-            }            
+            }
         }
 
         #region Trip Type Save/Update
@@ -602,7 +602,7 @@ namespace HA.HALo.WebApp
                     DisableControls();
                     SearchTripType();
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Green;
-                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");                    
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");
                 }
                 else
                 {
@@ -826,7 +826,7 @@ namespace HA.HALo.WebApp
             try
             {
                 List<Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups> list = ApiHelper.RestApiAccess.GetAllPropertyGroups();
-                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.GroupName.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
+                if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
@@ -1488,7 +1488,7 @@ namespace HA.HALo.WebApp
 
         private void PopulateTripPropertyGroup(Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup)
         {
-            txtPropertyGroupName.Text = tripPropertyGroup.GroupName;
+            txtPropertyGroupName.Text = tripPropertyGroup.Name;
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.IsActive;
 
@@ -1699,7 +1699,7 @@ namespace HA.HALo.WebApp
             dropDown.Items.Insert(3, "Last Days");
             dropDown.Items.Insert(4, "Last Month");
             dropDown.Items.Insert(5, "Custom Date");
-            
+
             dropDown.SelectedIndex = 0;
         }
         private void GetTripViewForEnterpriseLevel()
@@ -1708,12 +1708,12 @@ namespace HA.HALo.WebApp
             List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
             //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             //{
-                PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
-                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
-                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
-                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
-                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
-                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
             //}
 
             //Setting the period attribute values
@@ -1883,7 +1883,7 @@ namespace HA.HALo.WebApp
                     {
                         divPeriod1.Visible = false;
                         divPeriod11.Visible = false;
-                        divPeriod12.Visible = false;                    
+                        divPeriod12.Visible = false;
                     }
                     else
                     {
@@ -1899,7 +1899,7 @@ namespace HA.HALo.WebApp
                         divPeriod2.Visible = false;
                         divPeriod21.Visible = false;
                         divPeriod22.Visible = false;
-                        
+
                     }
                     else
                     {
@@ -1914,7 +1914,7 @@ namespace HA.HALo.WebApp
                         divPeriod3.Visible = false;
                         divPeriod31.Visible = false;
                         divPeriod32.Visible = false;
-                       
+
                     }
                     else
                     {
@@ -1929,7 +1929,7 @@ namespace HA.HALo.WebApp
                         divPeriod4.Visible = false;
                         divPeriod41.Visible = false;
                         divPeriod42.Visible = false;
-                        
+
                     }
                     else
                     {
@@ -1944,7 +1944,7 @@ namespace HA.HALo.WebApp
                         divPeriod5.Visible = false;
                         divPeriod51.Visible = false;
                         divPeriod52.Visible = false;
-                      
+
                     }
                     else
                     {
@@ -1958,7 +1958,7 @@ namespace HA.HALo.WebApp
                     {
                         divPeriod6.Visible = false;
                         divPeriod61.Visible = false;
-                        divPeriod62.Visible = false;                     
+                        divPeriod62.Visible = false;
                     }
                     else
                     {

@@ -1,19 +1,19 @@
 using ATI.Loyalty.Common.Shared.Utilities;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using ATI.Loyalty.OfferImport.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class PlayerUploader : BaseUploader
     {
 
@@ -100,7 +100,7 @@ namespace OfferUploadUtility.Uploader
             catch (Exception ex)
             {
                 // App.LstError.Add(new ErrorLog { ErrorString = string.Format(Constants.PlayerUploadError, Convert.ToString(rowIndex), ex.Message) });
-                ErrorLoggerDal.ErrorLog("UploadPlayer", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadPlayer", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
         private DataTable GetPlayerOfferDataTable()
@@ -130,7 +130,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
 
@@ -174,7 +174,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.PlayerUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.PlayerUploader", ex.Message);
             }
         }
     }
