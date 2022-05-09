@@ -188,7 +188,7 @@
                                                         </div>
                                                         <div class="row p-1 justify-content-end">
                                                             <div class="col-4 text-right">
-                                                                <asp:Button type="submit" ID="btnAddADTRange" runat="server" ToolTip="Add" Text="Add" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" />
+                                                                <asp:Button type="submit" ID="btnAddReasons" runat="server" ToolTip="Add" Text="Add" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnAddReasons_Click" />
                                                             </div>
                                                         </div>
                                                         <div class="row p-1 m-5">

@@ -90,7 +90,7 @@ namespace HA.HALo.WebApp
                 }
                 BindCustomGrid(ToDataTable(OverrideReason));
                 ScriptManager.RegisterStartupScript(this, typeof(string), "ActiveTab", "UpdateActiveMenu();", true);
-                
+
                 if (Session["GROUPPERMISSIONS"] != null)
                 {
                     objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
@@ -322,34 +322,41 @@ namespace HA.HALo.WebApp
 
         protected void lstADGroup_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //Set Tab 1 Data
-            DisplayADGroup(Convert.ToInt64(lstADGroup.SelectedValue));
-            btnSave.Visible = true;
+            try
+            {
+                //Set Tab 1 Data
+                DisplayADGroup(Convert.ToInt64(lstADGroup.SelectedValue));
+                btnSave.Visible = true;
 
-            //Set Tab 2 Data
-            txtFunctionAuthName.Text = lstADGroup.SelectedItem.Text;
-            DataSet dsReason = _playerManager.GetOverrideReasons(Convert.ToInt64(lstADGroup.SelectedValue));
-            OverrideReason = (from DataRow dr in dsReason.Tables[0].Rows
-                              select new OverrideReasonDetail()
-                              {
-                                  OverrideReason = dr["OverrideReason"].ToString(),
-                                  OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue),
-                                  Active = (bool)dr["Active"],
-                                  ID = (long)dr["ID"]
+                //Set Tab 2 Data
+                txtFunctionAuthName.Text = lstADGroup.SelectedItem.Text;
+                DataSet dsReason = _playerManager.GetOverrideReasons(Convert.ToInt64(lstADGroup.SelectedValue));
+                OverrideReason = (from DataRow dr in dsReason.Tables[0].Rows
+                                  select new OverrideReasonDetail()
+                                  {
+                                      OverrideReason = dr["OverrideReason"].ToString(),
+                                      OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue),
+                                      Active = (bool)dr["Active"],
+                                      ID = (long)dr["ID"]
 
-                              }).ToList();
-            BindCustomGrid(ToDataTable(OverrideReason));
+                                  }).ToList();
+                OverrideReason = OverrideReason.OrderBy(x => x.Active).ThenBy(x => x.OverrideReason).ToList();
+                BindCustomGrid(ToDataTable(OverrideReason));
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
 
         protected void btnAddADGroup_Click(object sender, EventArgs e)
         {
             lstADGroup.SelectedIndex = -1;
             ResetDetail();
-            //checkBoxActive.Checked = true;
             hidADGroupID.Value = "-1";
             btnSave.Visible = true;
         }
-        
+
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             lstADGroup.SelectedIndex = -1;
@@ -568,6 +575,29 @@ namespace HA.HALo.WebApp
 
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = Convert.ToBoolean(e.Row.Cells[(int)RowIndex.Active].Text);
+            }
+        }
+
+        protected void btnAddReasons_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                OverrideReasonDetail reason = new OverrideReasonDetail
+                {
+                    OverrideReason = txtReason.Text,
+                    Active = true,
+                    OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue)
+
+                };
+                List<OverrideReasonDetail> reasons = OverrideReason == null ? new List<OverrideReasonDetail>() : OverrideReason;
+                reasons.Add(reason);
+                OverrideReason = reasons.OrderBy(x => x.Active).ThenBy(x => x.OverrideReason).ToList();
+                BindCustomGrid(ToDataTable(OverrideReason));
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
     }

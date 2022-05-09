@@ -195,13 +195,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtReason;
 
         /// <summary>
-        /// btnAddADTRange control.
+        /// btnAddReasons control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAddADTRange;
+        protected global::System.Web.UI.WebControls.Button btnAddReasons;
 
         /// <summary>
         /// uc_CustomGridview1 control.
