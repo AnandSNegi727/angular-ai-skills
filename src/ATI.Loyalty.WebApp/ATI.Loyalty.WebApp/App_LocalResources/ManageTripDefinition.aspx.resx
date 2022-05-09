@@ -123,6 +123,9 @@
   <data name="ADD_TRIP_DEFINITION" xml:space="preserve">
     <value>Add Trip Definition</value>
   </data>
+  <data name="ALL" xml:space="preserve">
+    <value>All</value>
+  </data>
   <data name="APPLY_FILTER" xml:space="preserve">
     <value>Apply Filter</value>
   </data>
@@ -138,17 +141,38 @@
   <data name="CLOSE_TRIP" xml:space="preserve">
     <value>Close Trip At Checkout</value>
   </data>
+  <data name="COMPARISON_PERIODS" xml:space="preserve">
+    <value>Comparison Periods</value>
+  </data>
   <data name="cssLinkActive" xml:space="preserve">
     <value>nav-link active</value>
   </data>
   <data name="cssLinkInActive" xml:space="preserve">
     <value>nav-link</value>
   </data>
+  <data name="DESCRIPTION" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DISPLAY" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="DO_NOT_DISPLAY" xml:space="preserve">
+    <value>Do not Display</value>
+  </data>
   <data name="DUPLICATE_SORT_ORDER" xml:space="preserve">
     <value>A trip definition with same sort order already exists for selected property</value>
   </data>
   <data name="ERROR_IN_SAVING" xml:space="preserve">
     <value>Error in saving trip definition.Please try again.</value>
+  </data>
+  <data name="EXCLUDE" xml:space="preserve">
+    <value>Exclude</value>
+  </data>
+  <data name="GROUP_NAME" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="INACTIVE" xml:space="preserve">
+    <value>Inactive</value>
   </data>
   <data name="ERROR_IN_SAVING_TRIP_TYPE" xml:space="preserve">
     <value>Error in saving Trip Type.</value>
@@ -158,6 +182,9 @@
   </data>
   <data name="INACTIVITY_DAYS" xml:space="preserve">
     <value>Inactivity Days </value>
+  </data>
+  <data name="INCLUDE" xml:space="preserve">
+    <value>Include</value>
   </data>
   <data name="INCLUDED_BUCKETS" xml:space="preserve">
     <value>Included Adjustment Buckets</value>
@@ -180,11 +207,47 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="PERIOD_1" xml:space="preserve">
+    <value>Period 1</value>
+  </data>
+  <data name="PERIOD_2" xml:space="preserve">
+    <value>Period 2</value>
+  </data>
+  <data name="PERIOD_3" xml:space="preserve">
+    <value>Period 3</value>
+  </data>
+  <data name="PERIOD_4" xml:space="preserve">
+    <value>Period 4</value>
+  </data>
+  <data name="PERIOD_5" xml:space="preserve">
+    <value>Period 5</value>
+  </data>
+  <data name="PERIOD_6" xml:space="preserve">
+    <value>Period 6</value>
+  </data>
   <data name="PROPERTY" xml:space="preserve">
     <value>Property </value>
   </data>
+  <data name="PROPERTY_GROUPS" xml:space="preserve">
+    <value>Property Groups</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAME_NAME" xml:space="preserve">
+    <value>Trip Property Group with same name already exists.</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAVE_ERROR" xml:space="preserve">
+    <value>Error in saving Property Group.</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAVE_SUCCESS" xml:space="preserve">
+    <value>Property Group saved successfully.</value>
+  </data>
+  <data name="SAME_TRIP_PROPERTY_GROUP" xml:space="preserve">
+    <value>Same property can't be part of two different Trip Property Groups.</value>
+  </data>
   <data name="SAVE" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="SEARCH" xml:space="preserve">
+    <value>Search</value>
   </data>
   <data name="SELECT_BUCKETS" xml:space="preserve">
     <value>Trip Definition cannot be saved since it has no configured buckets. Kindly select bucket(s).</value>
@@ -197,6 +260,9 @@
   </data>
   <data name="START_TRIP" xml:space="preserve">
     <value>Starts a Trip</value>
+  </data>
+  <data name="TRIP_DATA" xml:space="preserve">
+    <value>Trip Data</value>
   </data>
   <data name="TRIP_DESCRIPTION" xml:space="preserve">
     <value>Trip Description </value>

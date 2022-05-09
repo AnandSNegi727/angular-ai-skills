@@ -825,12 +825,24 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod3;
         protected global::System.Web.UI.WebControls.TextBox txtPeriod3;
         protected global::System.Web.UI.WebControls.Label lblPeriod4;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod5;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod6;
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod4;
         protected global::System.Web.UI.WebControls.TextBox txtPeriod4;
         protected global::System.Web.UI.WebControls.Label lblPeriod5;
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod5;
-        protected global::System.Web.UI.WebControls.TextBox txtEarningStartDate;
-        protected global::System.Web.UI.WebControls.TextBox txtEndDate;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate1;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate1;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate2;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate2;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate3;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate3;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate4;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate4;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate5;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate5;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate6;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate6;
         protected global::System.Web.UI.WebControls.Label lblPeriod6;
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod6;
         protected global::System.Web.UI.WebControls.Label lblTripData;
@@ -857,7 +869,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstPropertyGroupSearch;
         protected global::System.Web.UI.WebControls.CheckBox chkCloseTrip;
         protected global::System.Web.UI.WebControls.LinkButton btnTripsDetailView;
-
         protected global::System.Web.UI.WebControls.Panel pnlTripDetailsView;
         protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewExclude;
         protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewInclude;
@@ -874,6 +885,24 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryDown;
         protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsUp;
         protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsDown;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod1;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod11;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod12;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod2;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod21;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod22;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod3;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod31;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod32;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod4;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod41;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod42;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod5;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod51;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod52;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod6;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod61;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod62;
 
     }
 }
