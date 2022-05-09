@@ -5,7 +5,9 @@ using System.Linq;
 using System.Reflection;
 using System.Web;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using System.Windows;
 using Ati.Buckets.Models.BO.BucketView;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.Entity;
@@ -528,7 +530,7 @@ namespace HA.HALo.WebApp
                 }
                 tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
                 tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
-                tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();               
+                tripPropertyGroup.GroupName = txtPropertyGroupName.Text.Trim();
                 List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
 
                 for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
@@ -542,7 +544,7 @@ namespace HA.HALo.WebApp
                 {
                     tripPropertyGroup.UpdatedBy = Session["LoginUserId"].ToString();
                     tripPropertyGroup.UpdatedDate = DateTime.Now;
-                    ApiHelper.RestApiAccess.UpdatePropertyGroup(tripPropertyGroup.ID,tripPropertyGroup);
+                    ApiHelper.RestApiAccess.UpdatePropertyGroup(tripPropertyGroup.ID, tripPropertyGroup);
                 }
                 else
                 {
@@ -895,6 +897,28 @@ namespace HA.HALo.WebApp
                 txtNotIncludedTripProperties.Enabled = true;
                 chkCloseTrip.Enabled = true;
                 chkCloseTrip.Checked = false;
+            }
+            if (pnlTripViews.Visible)
+            {
+                divPeriod1.Visible = false;
+                divPeriod11.Visible = false;
+                divPeriod12.Visible = false;
+                divPeriod2.Visible = false;
+                divPeriod21.Visible = false;
+                divPeriod22.Visible = false;
+                divPeriod3.Visible = false;
+                divPeriod31.Visible = false;
+                divPeriod32.Visible = false;
+                divPeriod4.Visible = false;
+                divPeriod41.Visible = false;
+                divPeriod41.Visible = false;
+                divPeriod42.Visible = false;
+                divPeriod5.Visible = false;
+                divPeriod51.Visible = false;
+                divPeriod52.Visible = false;
+                divPeriod6.Visible = false;
+                divPeriod61.Visible = false;
+                divPeriod62.Visible = false;
             }
 
             lblMessageGroup.Text = string.Empty;
@@ -1276,7 +1300,8 @@ namespace HA.HALo.WebApp
                     divTripTypeSearch.Visible = false;
                     divPropertyGroupSearch.Visible = false;
                     btnAddTripDefinition.Visible = false;
-                    PopulateMasterTripSummaryViewData();
+                    ResetControls();
+                    GetTripViewForEnterpriseLevel();
                     break;
                 case BtnTripStart:
                     pnlTripCriteria.Visible = false;
@@ -1348,9 +1373,9 @@ namespace HA.HALo.WebApp
             long selectedPropertyGroupId = Convert.ToInt64(lstPropertyGroupSearch.SelectedValue);
             if (selectedPropertyGroupId > 0)
             {
-               Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroupEntity = ApiHelper.RestApiAccess.GetPropertyGroupById(selectedPropertyGroupId);             
-               ResetControls();
-               PopulateTripPropertyGroup(tripPropertyGroupEntity);
+                Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroupEntity = ApiHelper.RestApiAccess.GetPropertyGroupById(selectedPropertyGroupId);
+                ResetControls();
+                PopulateTripPropertyGroup(tripPropertyGroupEntity);
             }
         }
 
@@ -1560,54 +1585,58 @@ namespace HA.HALo.WebApp
             lstTripsDetailsViewInclude.DataValueField = "ID";
             lstTripsDetailsViewInclude.DataBind();
         }
-        private void PopulateMasterTripSummaryViewData()
+
+        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
-            #region Enable Controls
-            txtPeriod2.Enabled = true;
-            txtPeriod3.Enabled = true;
-            txtPeriod4.Enabled = true;
-            #endregion
+            //dropDown.DataSource = tripPeriodAttributes;
+            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            //dropDown.DataValueField = "TripPeriodAttributeID";
+            //dropDown.DataBind();
+            dropDown.Items.Insert(0, "-Select-");
+            dropDown.Items.Insert(1, "Current Trip");
+            dropDown.Items.Insert(2, "Last Trip");
+            dropDown.Items.Insert(3, "Last Days");
+            dropDown.Items.Insert(4, "Last Month");
+            dropDown.Items.Insert(5, "Custom Date");
+            
+            dropDown.SelectedIndex = 0;
+        }
+        private void GetTripViewForEnterpriseLevel()
+        {
+            //Get the period Attributes
+            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
+            //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
+            //{
+                PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+            //}
 
-            ddlPeriod1.Items.Insert(0, "Current Trip");
-            ddlPeriod1.SelectedIndex = 0;
-            ddlPeriod2.Items.Insert(0, "Last Trip");
-            ddlPeriod2.SelectedIndex = 0;
-            ddlPeriod3.Items.Insert(0, "Last Days");
-            ddlPeriod3.SelectedIndex = 0;
-            ddlPeriod4.Items.Insert(0, "Last Month");
-            ddlPeriod4.SelectedIndex = 0;
-            ddlPeriod5.Items.Insert(0, "Custom Date");
-            ddlPeriod5.SelectedIndex = 0;
-            ddlPeriod6.Items.Insert(0, "-Select-");
-            ddlPeriod6.SelectedIndex = 0;
+            //Setting the period attribute values
+            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping();
+            tripMappingAttributes.AttributeValues = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripMappingAttributeValues>();
+            ddlPeriod1.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod2.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod3.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod4.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod5.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod6.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
 
-            List<TripViewsEntities> lstDonotDisplayEntities = new List<TripViewsEntities>();
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 1, Name = "Average Daily Bet" });
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 2, Name = "Average Time Played" });
-            lstDonotDisplayEntities.Add(new TripViewsEntities { ID = 3, Name = "Universal Promo Redeemed" });
+            //Populating the trip data points
+            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripDataPointUser> tripDataPoints = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripDataPointUser>();
 
-            List<TripViewsEntities> lstDisplayEntities = new List<TripViewsEntities>();
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 4, Name = "Property" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 5, Name = "Rated Days" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 6, Name = "Number of Trips" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 7, Name = "Total Time Played" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 8, Name = "Total Actual Win/Loss" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 9, Name = "Total Theo" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 10, Name = "ADT" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 11, Name = "ADW" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 12, Name = "Comps Used" });
-            lstDisplayEntities.Add(new TripViewsEntities { ID = 13, Name = "Discretionary Comps" });
-
-            lstDoNotDisplay.DataSource = lstDonotDisplayEntities;
-            lstDoNotDisplay.DataTextField = "Name";
-            lstDoNotDisplay.DataValueField = "ID";
+            lstDoNotDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == false).ToList();
+            lstDoNotDisplay.DataTextField = "TripDataPointName";
+            lstDoNotDisplay.DataValueField = "TripDataPointID";
             lstDoNotDisplay.DataBind();
 
-            lstDisplay.DataSource = lstDisplayEntities;
-            lstDisplay.DataTextField = "Name";
-            lstDisplay.DataValueField = "ID";
+            lstDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == true).ToList(); ;
+            lstDisplay.DataTextField = "TripDataPointName";
+            lstDisplay.DataValueField = "TripDataPointID";
             lstDisplay.DataBind();
-
         }
 
         protected void btnExtUp_Click(object sender, EventArgs e)
@@ -1615,7 +1644,7 @@ namespace HA.HALo.WebApp
             try
             {
                 ListBox listBox = new ListBox();
-                if(pnlTripViews.Visible)
+                if (pnlTripViews.Visible)
                 {
                     listBox = lstDisplay;
                 }
@@ -1735,6 +1764,126 @@ namespace HA.HALo.WebApp
             }
         }
 
+        private void EnableTextBox(TextBox textBox, bool enable)
+        {
+            textBox.Visible = enable;
+        }
+        private void EnableDatePickers(HtmlGenericControl div1, HtmlGenericControl div2, bool enable)
+        {
+            div1.Visible = enable;
+            div2.Visible = enable;
+        }
+        private void ControlsToEnableDisable(string control, bool isDatePicker = false, bool isReset = false)
+        {
+            switch (control)
+            {
+                case "ddlPeriod1":
+                    if (isReset)
+                    {
+                        divPeriod1.Visible = false;
+                        divPeriod11.Visible = false;
+                        divPeriod12.Visible = false;                    
+                    }
+                    else
+                    {
+                        divPeriod1.Visible = !isDatePicker;
+                        divPeriod11.Visible = isDatePicker;
+                        divPeriod12.Visible = isDatePicker;
+                    }
+
+                    break;
+                case "ddlPeriod2":
+                    if (isReset)
+                    {
+                        divPeriod2.Visible = false;
+                        divPeriod21.Visible = false;
+                        divPeriod22.Visible = false;
+                        
+                    }
+                    else
+                    {
+                        divPeriod2.Visible = !isDatePicker;
+                        divPeriod21.Visible = isDatePicker;
+                        divPeriod22.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod3":
+                    if (isReset)
+                    {
+                        divPeriod3.Visible = false;
+                        divPeriod31.Visible = false;
+                        divPeriod32.Visible = false;
+                       
+                    }
+                    else
+                    {
+                        divPeriod3.Visible = !isDatePicker;
+                        divPeriod31.Visible = isDatePicker;
+                        divPeriod32.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod4":
+                    if (isReset)
+                    {
+                        divPeriod4.Visible = false;
+                        divPeriod41.Visible = false;
+                        divPeriod42.Visible = false;
+                        
+                    }
+                    else
+                    {
+                        divPeriod4.Visible = !isDatePicker;
+                        divPeriod41.Visible = isDatePicker;
+                        divPeriod42.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod5":
+                    if (isReset)
+                    {
+                        divPeriod5.Visible = false;
+                        divPeriod51.Visible = false;
+                        divPeriod52.Visible = false;
+                      
+                    }
+                    else
+                    {
+                        divPeriod5.Visible = !isDatePicker;
+                        divPeriod51.Visible = isDatePicker;
+                        divPeriod52.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod6":
+                    if (isReset)
+                    {
+                        divPeriod6.Visible = false;
+                        divPeriod61.Visible = false;
+                        divPeriod62.Visible = false;                     
+                    }
+                    else
+                    {
+                        divPeriod6.Visible = !isDatePicker;
+                        divPeriod61.Visible = isDatePicker;
+                        divPeriod62.Visible = isDatePicker;
+                    }
+
+                    break;
+                default:
+
+                    break;
+            }
+        }
+
+        protected void ddlPeriod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (sender != null)
+            {
+                DropDownList selectedControl = (sender as DropDownList);
+                string control = selectedControl.ID;
+                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase);
+                bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
+                ControlsToEnableDisable(control, isDatePicker, isReset);
+            }
+        }
     }
 }
 #endregion
