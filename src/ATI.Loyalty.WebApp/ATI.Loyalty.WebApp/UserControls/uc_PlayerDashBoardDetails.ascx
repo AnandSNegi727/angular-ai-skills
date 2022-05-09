@@ -1606,7 +1606,7 @@
                                 <asp:Label ID="lblAddress" Text="Address:"  runat="server"></asp:Label>                                                
                             </div>
                             <div class="col-6">
-                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server"></asp:TextBox>
+                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server" style="resize: both !important; max-width: 371.92px;"></asp:TextBox>
                             </div>
                         </div>
                         <div id="dvid" class="form-group row text-left" style="margin-top: 4%" runat="server">
