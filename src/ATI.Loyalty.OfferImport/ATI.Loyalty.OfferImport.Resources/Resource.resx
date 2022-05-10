@@ -453,4 +453,7 @@
   <data name="UserDoesNotHavePermissionsPrivateOffer" xml:space="preserve">
     <value>User does not have permission to upload private offer.</value>
   </data>
+  <data name="BonusCanNotPrivate" xml:space="preserve">
+    <value>Bonusing type offer can't be private.</value>
+  </data>
 </root>

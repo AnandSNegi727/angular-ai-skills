@@ -724,6 +724,9 @@ namespace ATI.Loyalty.OfferImport.Uploader
 
                             if (!string.IsNullOrEmpty(Convert.ToString(line[FINAL_DATE])) && !BulkUploadUtlity.IsValidDateTime(Convert.ToString(line[FINAL_DATE].ToString())))
                                 BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Invalid Final Date"));
+                            
+                            if (!string.IsNullOrEmpty(Convert.ToString(line[IsPrivate])) && Convert.ToString(line[IsPrivate]).Equals(Y, StringComparison.InvariantCultureIgnoreCase) && offerType.Equals("Bonusing", StringComparison.InvariantCultureIgnoreCase))
+                                BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), $"{Resource.BonusCanNotPrivate}");
 
                         }
                     }
