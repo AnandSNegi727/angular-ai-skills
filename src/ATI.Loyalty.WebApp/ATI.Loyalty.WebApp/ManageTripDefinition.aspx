@@ -673,8 +673,8 @@
                                                 <asp:Panel ID="pnlTripPropertyGroup" runat="server" Visible="false">
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblPropertyGroupName" runat="server" Text="<%$Resources:GROUP_NAME %>"></asp:Label>
-                                                            <asp:TextBox ID="txtPropertyGroupName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:Label ID="lblPropertyGroupName" runat="server"> <%= Localize("GROUP_NAME") %> <span style="color: red;"> *</span></asp:Label>
+                                                            <asp:TextBox ID="txtPropertyGroupName" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblPropertyGroupDescription" runat="server" Text="<%$Resources:DESCRIPTION %>"></asp:Label>
@@ -692,7 +692,7 @@
                                                         <div class="form-group col-2 col-md-2">
                                                         </div>
                                                         <div class="form-group col-5 col-md-5">
-                                                            <asp:Label ID="lblPropertyGroupInclude" runat="server" Text="<%$Resources:INCLUDE %>"></asp:Label>
+                                                            <asp:Label ID="lblPropertyGroupInclude" runat="server" ><%= Localize("INCLUDE") %> <span style="color: red;"> *</span></asp:Label>
                                                         </div>
                                                     </div>
                                                     <div class="row">

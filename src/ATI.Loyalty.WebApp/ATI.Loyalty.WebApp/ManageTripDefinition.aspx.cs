@@ -25,7 +25,6 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 
-
 namespace HA.HALo.WebApp
 {
     public partial class ManageTripDefinition : BasePage
@@ -872,6 +871,12 @@ namespace HA.HALo.WebApp
                 lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
+
+                //Tooltip for all items of listbox
+                foreach (ListItem lst in lstPropertyGroupSearch.Items)
+                {
+                    lst.Attributes.Add("title", lst.Text);
+                }
                 DisableControls();
             }
             catch (Exception ex)
