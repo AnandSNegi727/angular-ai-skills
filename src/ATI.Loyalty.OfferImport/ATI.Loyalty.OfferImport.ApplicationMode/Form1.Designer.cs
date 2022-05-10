@@ -1,4 +1,4 @@
-namespace OfferBulkUploadApplicationMode
+namespace ATI.Loyalty.OfferImport.ApplicationMode
 {
     partial class frmApplicationMode
     {

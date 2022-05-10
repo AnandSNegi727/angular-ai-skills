@@ -1,9 +1,9 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.DAL;
+using ATI.Loyalty.OfferImport.DAL;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlHeader.xaml
@@ -23,7 +23,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("Window_MouseDown", "OfferUploadUtility.MainWindow", ex.Message);
+                ErrorLoggerDal.ErrorLog("Window_MouseDown", "ATI.Loyalty.OfferImport.MainWindow", ex.Message);
             }
         }
 

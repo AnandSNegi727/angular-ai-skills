@@ -136,8 +136,9 @@
             }
             var newOptions = $el.data("options").filter(function () {
                 var text = $(this).text();
-                text = text.toLowerCase();
-                return text.match(str);
+                text = text.toLowerCase();                
+                var matchedData = text.indexOf(str) >= 0 ? text : null;
+                return matchedData;
             });
             $el.empty().append(newOptions);
         };
@@ -371,15 +372,11 @@
                                                 <asp:Panel ID="pnlTripType" runat="server" Visible="false">
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblTripTypeMain" runat="server" Text='<%$Resources:TRIP_TYPE%>'></asp:Label>
-                                                            <asp:RequiredFieldValidator ValidationGroup="Save" ID="TripTypeMainError" ErrorMessage="*"
-                                                                ControlToValidate="txtTripTypeMain" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
+                                                            <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft" > <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>                                                                                                                 
                                                             <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
-                                                            <asp:RequiredFieldValidator ValidationGroup="Save" ErrorMessage="*" ID="TripTypeDescriptionMainError"
-                                                                ControlToValidate="txtTripDescription" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
+                                                            <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>                                                            
                                                             <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                     </div>
