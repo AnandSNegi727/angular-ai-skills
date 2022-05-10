@@ -22,6 +22,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel updTrips;
+       
+        /// <summary>
+        /// btnExport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnExport;
 
         /// <summary>
         /// divGraph2x control.
@@ -50,6 +59,7 @@ namespace HA.HALo.WebApp
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnTripSave;
 
+
         /// <summary>
         /// tdTripDdlRatingType control.
         /// </summary>
@@ -58,6 +68,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
+
+        /// <summary>
+        /// ddlProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlProperty;
 
         /// <summary>
         /// ddldbTripsDateRange control.
@@ -123,49 +142,22 @@ namespace HA.HALo.WebApp
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar dbTripCalendarTo;
 
         /// <summary>
-        /// chkAllProp control.
+        /// ddlBucket control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAllProp;
+        protected global::System.Web.UI.WebControls.DropDownList ddlBucket;
 
         /// <summary>
-        /// cklProperty control.
+        /// btnTripData control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBoxList cklProperty;
-
-        /// <summary>
-        /// txtSearchBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchBucket;
-
-        /// <summary>
-        /// chkAllBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAllBucket;
-
-        /// <summary>
-        /// cblBucket control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBoxList cblBucket;
+        protected global::System.Web.UI.WebControls.LinkButton btnTripData;
 
         /// <summary>
         /// ckDataNumDays control.

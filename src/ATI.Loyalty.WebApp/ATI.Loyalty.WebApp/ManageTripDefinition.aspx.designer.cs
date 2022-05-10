@@ -24,6 +24,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.UpdatePanel updTrpDfnitn;
 
         /// <summary>
+        /// pnlManageTrip control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlManageTrip;
+
+        /// <summary>
         /// ddlStatus control.
         /// </summary>
         /// <remarks>
@@ -51,6 +60,60 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstTrips;
 
         /// <summary>
+        /// btnTrip control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTrip;
+
+        /// <summary>
+        /// btnTripType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripType;
+
+        /// <summary>
+        /// btnTripCriteria control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripCriteria;
+
+        /// <summary>
+        /// btnTripStart control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripStart;
+
+        /// <summary>
+        /// btnTripPropertyGroup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripPropertyGroup;
+
+        /// <summary>
+        /// btnTripViews control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnTripViews;
+
+        /// <summary>
         /// btnAddTripDefinition control.
         /// </summary>
         /// <remarks>
@@ -58,6 +121,24 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnAddTripDefinition;
+
+        /// <summary>
+        /// pnlManageTripDefinition control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlManageTripDefinition;
+
+        /// <summary>
+        /// pnlTrip control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTrip;
 
         /// <summary>
         /// lblTripName control.
@@ -139,33 +220,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlTripType;
-
-        /// <summary>
-        /// lblProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProperty;
-
-        /// <summary>
-        /// WebPropertiesValidator control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator WebPropertiesValidator;
-
-        /// <summary>
-        /// ddlProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
 
         /// <summary>
         /// lblMaxDays control.
@@ -258,15 +312,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.CheckBox chkActive;
 
         /// <summary>
-        /// chkCloseTrip control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkCloseTrip;
-
-        /// <summary>
         /// chkGamingDate control.
         /// </summary>
         /// <remarks>
@@ -274,6 +319,96 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkGamingDate;
+
+        /// <summary>
+        /// lblMessageGroup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMessageGroup;
+
+        /// <summary>
+        /// pnlTripType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTripType;
+
+        /// <summary>
+        /// lblTripTypeMain control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTripTypeMain;
+
+        /// <summary>
+        /// TripTypeMainError control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator TripTypeMainError;
+
+        /// <summary>
+        /// txtTripTypeMain control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTripTypeMain;
+
+        /// <summary>
+        /// lblTripTypeDescriptionMain control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTripTypeDescriptionMain;
+
+        /// <summary>
+        /// TripTypeDescriptionMainError control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator TripTypeDescriptionMainError;
+
+        /// <summary>
+        /// btnTripTypeDescriptionMain control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTripTypeDescriptionMain;
+
+        /// <summary>
+        /// pnlTripCriteria control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTripCriteria;
+
+        /// <summary>
+        /// pnlTripStart control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTripStart;
 
         /// <summary>
         /// Label2 control.
@@ -294,22 +429,22 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label Label3;
 
         /// <summary>
-        /// pnlTrip control.
+        /// Panel1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTrip;
+        protected global::System.Web.UI.WebControls.Panel Panel1;
 
         /// <summary>
-        /// pnlTripType control.
+        /// Panel2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTripType;
+        protected global::System.Web.UI.WebControls.Panel Panel2;
 
         /// <summary>
         /// txtEventNotIncluded control.
@@ -492,13 +627,22 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstBucketsIncluded;
 
         /// <summary>
-        /// lblMessageGroup control.
+        /// pnlTripPropertyGroup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMessageGroup;
+        protected global::System.Web.UI.WebControls.Panel pnlTripPropertyGroup;
+
+        /// <summary>
+        /// pnlTripViews control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTripViews;
 
         /// <summary>
         /// btnCancel control.
@@ -598,5 +742,168 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label MessageLabel;
+        protected global::System.Web.UI.WebControls.Label lblProperty;
+        protected global::System.Web.UI.WebControls.TextBox txtNotIncludedTripProperties;
+        protected global::System.Web.UI.WebControls.ListBox lstTripPropertiesNotIncluded;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneProperty;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllProperty;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllProperty;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneProperty;
+        protected global::System.Web.UI.WebControls.TextBox txtIncludedTripProperties;
+        protected global::System.Web.UI.WebControls.ListBox lstTripPropertiesIncluded;
+        protected global::System.Web.UI.WebControls.Label lblTripCriteriaTripName;
+        protected global::System.Web.UI.WebControls.TextBox txtTripCriteriaTripName;
+        protected global::System.Web.UI.WebControls.Label lblTripCriteriaTripDescription;
+        protected global::System.Web.UI.WebControls.TextBox txtTripCriteriaTripDescription;
+        protected global::System.Web.UI.WebControls.Label lblTripCriteriaTripType;
+        protected global::System.Web.UI.WebControls.TextBox txtTripCriteriaTripType;
+        protected global::System.Web.UI.WebControls.Label Label5;
+        protected global::System.Web.UI.WebControls.TextBox txtCountryNotIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstCountryNotIncuded;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneCountry;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllCountry;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllCountry;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneCountry;
+        protected global::System.Web.UI.WebControls.TextBox txtCountryIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstCountryIncluded;
+        protected global::System.Web.UI.WebControls.Label Label6;
+        protected global::System.Web.UI.WebControls.TextBox txtStateNotIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstStateNotIncluded;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneState;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllState;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllState;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneState;
+        protected global::System.Web.UI.WebControls.TextBox txtStateIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstStateIncluded;
+        protected global::System.Web.UI.WebControls.Label Label7;
+        protected global::System.Web.UI.WebControls.TextBox txtCountyNotIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstCountyNotIncluded;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneCounty;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllCounty;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllCounty;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneCounty;
+        protected global::System.Web.UI.WebControls.TextBox txtCountyIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstCountyIncluded;
+        protected global::System.Web.UI.WebControls.Label Label8;
+        protected global::System.Web.UI.WebControls.Panel pnlZipCode;
+        protected global::System.Web.UI.WebControls.TextBox txtZipCodeNotIncluded;
+        protected global::System.Web.UI.WebControls.TextBox txtZipCodeIncluded;
+        protected global::System.Web.UI.WebControls.ListBox lstZipCodeIncluded;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneZipCode;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllZipCode;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneZipCode;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllZipCode;
+        protected global::System.Web.UI.WebControls.Label lblTripStartTripName;
+        protected global::System.Web.UI.WebControls.TextBox txtTripStartTripName;
+        protected global::System.Web.UI.WebControls.Label lblTripStartTripDescription;
+        protected global::System.Web.UI.WebControls.TextBox txtTripStartTripDescription;
+        protected global::System.Web.UI.WebControls.Label lblTripStartTripType;
+        protected global::System.Web.UI.WebControls.TextBox txtTripStartTripType;
+        protected global::System.Web.UI.WebControls.Label lblPropertyGroupName;
+        protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupName;
+        protected global::System.Web.UI.WebControls.Label lblPropertyGroupDescription;
+        protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupDescription;
+        protected global::System.Web.UI.WebControls.Label lblDummyLabel;
+        protected global::System.Web.UI.WebControls.CheckBox chkPropertyGroupActive;
+        protected global::System.Web.UI.WebControls.Label lblPropertyGroupExclude;
+        protected global::System.Web.UI.WebControls.Label lblPropertyGroupInclude;
+        protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupsExclude;
+        protected global::System.Web.UI.WebControls.ListBox lstPropertyGroupsExclude;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOnePropertyGroup;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllPropertyGroup;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllPropertyGroup;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOnePropertyGroup;
+        protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupsInclude;
+        protected global::System.Web.UI.WebControls.ListBox lstPropertyGroupsInclude;
+        protected global::System.Web.UI.WebControls.Label lblComparisionPeriods;
+        protected global::System.Web.UI.WebControls.Label lblPeriod1;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod1;
+        protected global::System.Web.UI.WebControls.Label lblPeriod2;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod2;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod2;
+        protected global::System.Web.UI.WebControls.Label lblPeriod3;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod3;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod3;
+        protected global::System.Web.UI.WebControls.Label lblPeriod4;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod5;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod6;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod4;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod4;
+        protected global::System.Web.UI.WebControls.Label lblPeriod5;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod5;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate1;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate1;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate2;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate2;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate3;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate3;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate4;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate4;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate5;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate5;
+        protected global::System.Web.UI.WebControls.TextBox txtStartDate6;
+        protected global::System.Web.UI.WebControls.TextBox txtEndDate6;
+        protected global::System.Web.UI.WebControls.Label lblPeriod6;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPeriod6;
+        protected global::System.Web.UI.WebControls.Label lblTripData;
+        protected global::System.Web.UI.WebControls.Label lblDoNotDisplay;
+        protected global::System.Web.UI.WebControls.Label lblDisplay;
+        protected global::System.Web.UI.WebControls.TextBox txtDoNotDisplay;
+        protected global::System.Web.UI.WebControls.ListBox lstDoNotDisplay;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddOneDisplay;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAllDisplay;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveAllDisplay;
+        protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneDisplay;
+        protected global::System.Web.UI.WebControls.TextBox txtDisplay;
+        protected global::System.Web.UI.WebControls.ListBox lstDisplay;
+        protected global::System.Web.UI.WebControls.ListBox lstZipCodeNotIncluded;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTripsSearch;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTripTypeSearch;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPropertyGroupSearch;
+        protected global::System.Web.UI.WebControls.Label lblTripTypeErrorMessage;
+        protected global::System.Web.UI.WebControls.Label lblTripPropertyGroupErrorMessage;
+        protected global::System.Web.UI.WebControls.ListBox lstTripTypeSearch;
+        protected global::System.Web.UI.WebControls.TextBox txtTripTypeSearch;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPropertyGroupSearch;
+        protected global::System.Web.UI.WebControls.TextBox txtPropertyGroupSearch;
+        protected global::System.Web.UI.WebControls.ListBox lstPropertyGroupSearch;
+        protected global::System.Web.UI.WebControls.CheckBox chkCloseTrip;
+        protected global::System.Web.UI.WebControls.LinkButton btnTripsDetailView;
+        protected global::System.Web.UI.WebControls.Panel pnlTripDetailsView;
+        protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.Label lblTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewExclude;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewAddOne;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewAddAll;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewRemoveAll;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewRemoveOne;
+        protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.Label lblTripDetailsViewError;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryUp;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryDown;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsUp;
+        protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripDetailsDown;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod1;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod11;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod12;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod2;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod21;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod22;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod3;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod31;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod32;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod4;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod41;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod42;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod5;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod51;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod52;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod6;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod61;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPeriod62;
+
     }
 }
+

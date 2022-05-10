@@ -1,17 +1,17 @@
-using OfferUploadUtility.Common;
+using ATI.Loyalty.OfferImport.Common;
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Interfaces;
-using OfferUploadUtility.Uploader;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Interfaces;
+using ATI.Loyalty.OfferImport.Uploader;
 using System.Data;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Threading;
 using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for UcRecordUpload.xaml - Step 5
@@ -41,7 +41,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonCancel_Click", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonCancel_Click", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 
@@ -297,7 +297,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UcRecordUpload_Loaded", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("UcRecordUpload_Loaded", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 
@@ -321,7 +321,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BeginUpload", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("BeginUpload", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 
@@ -349,7 +349,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BeginUpload", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("BeginUpload", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 
@@ -382,7 +382,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UploadProgressComplete", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadProgressComplete", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 
@@ -398,14 +398,14 @@ namespace OfferUploadUtility.Controls
                 Dispatcher.Invoke(new Action(() =>
                 {
                     var progress = args.TotalCount == 0 ? 0 : ((args.UploadCount * 100.0) / args.TotalCount);
-                    UploadToHaLoProgressBar.Value = progress;
+                    UploadToLoyaltyProgressBar.Value = progress;
 
                     UploadProgressLabel.Content = String.Format("{0} / {1}", args.UploadCount, args.TotalCount);
                 }), null);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UploadProgressUpdate", "OfferUploadUtility.UcRecordUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadProgressUpdate", "ATI.Loyalty.OfferImport.UcRecordUpload", ex.Message);
             }
         }
 

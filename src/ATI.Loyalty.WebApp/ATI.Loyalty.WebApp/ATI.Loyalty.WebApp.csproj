@@ -63,7 +63,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-6-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-12-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
@@ -78,7 +78,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-17-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-19-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-10-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -107,9 +107,9 @@
     <Reference Include="ClosedXML, Version=0.95.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ClosedXML.0.95.3\lib\net46\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-		  <HintPath>..\..\..\nugetPackages\CommonServiceLocator.1.0\lib\NET35\Microsoft.Practices.ServiceLocation.dll</HintPath>
-    </Reference>
+	<Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+		<HintPath>..\..\..\nugetPackages\CommonServiceLocator.1.0\lib\NET35\Microsoft.Practices.ServiceLocation.dll</HintPath>
+	</Reference>
     <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
     </Reference>
@@ -543,6 +543,7 @@
     <Content Include="BadProfile_PopUp.aspx" />
     <Content Include="BalanceExpiration.aspx" />
     <Content Include="BulkBalanceExpiration.aspx" />
+    <Content Include="ComparisionPeriods.aspx" />
     <Content Include="ConfigureCompItemExpiration.aspx" />
     <Content Include="CompTerminalGroupMapping.aspx" />
     <Content Include="ConfigurableExclusion.aspx" />
@@ -2855,6 +2856,7 @@
     <Content Include="TourSearch.aspx" />
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
+    <Content Include="TripData.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
     <Content Include="ucOverride.ascx" />
@@ -3591,10 +3593,18 @@
     <Compile Include="BulkBalanceExpiration.aspx.designer.cs">
       <DependentUpon>BulkBalanceExpiration.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Common\ApiHelper.cs" />
     <Compile Include="Common\BasePage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Common\BucketApiHandler.cs" />
+    <Compile Include="ComparisionPeriods.aspx.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComparisionPeriods.aspx.designer.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CompingGroupPermission.aspx.AdjustLimits.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -4922,6 +4932,13 @@
     </Compile>
     <Compile Include="TransportationManagement.aspx.designer.cs">
       <DependentUpon>TransportationManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TripData.aspx.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripData.aspx.designer.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
     </Compile>
     <Compile Include="UCConfig\AuthorizeExt.ascx.cs">
       <DependentUpon>AuthorizeExt.ascx</DependentUpon>
@@ -8268,7 +8285,9 @@
     </Content>
     <Content Include="App_LocalResources\VoidBulkUploadAward_Popup.aspx.resx" />
     <Content Include="App_LocalResources\ManagePeriodicAwards.aspx.resx" />
-    <Content Include="App_LocalResources\ManageTripDefinition.aspx.resx" />
+    <Content Include="App_LocalResources\ManageTripDefinition.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\EVTManageEventsEdit.aspx.resx" />
     <Content Include="App_LocalResources\EVTManageOnetimeSchedule.aspx.resx" />
     <Content Include="App_LocalResources\EVTViewBlock.aspx.resx" />
