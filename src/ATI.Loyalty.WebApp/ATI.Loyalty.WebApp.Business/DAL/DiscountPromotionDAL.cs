@@ -324,7 +324,6 @@ namespace BUSINESS.DAL
                 try
                 {
                     result = db.ExecuteNonQuery(dbCommand);
-                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
                     var db1 = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
                     var dbCriteriaCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_DiscountsCriteriaDiscount_Insert]");
                     foreach (var item in objPromo.DiscountCriteriaValues)

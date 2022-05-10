@@ -3163,7 +3163,6 @@ namespace HALo.SideCar.Business
 
 
                 // Adjust the tier credit
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierCreditAdjust");
                 db.AddInParameter(dbCommand, UNIVPLAYERID, DbType.String, universalPlayerId);
@@ -9391,7 +9390,6 @@ namespace HALo.SideCar.Business
 
 
                 // Adjust the tier credit
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 dbCommand = db.GetStoredProcCommand(USP_UC_PL_TIERCREDITADJUST_SIDECAR);
                 db.AddInParameter(dbCommand, UNIVPLAYERID, DbType.String, universalPlayerId);
