@@ -25,6 +25,7 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 
+
 namespace HA.HALo.WebApp
 {
     public partial class ManageTripDefinition : BasePage
@@ -391,8 +392,7 @@ namespace HA.HALo.WebApp
                     lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
                     includedEvents.Add(new TripEvents() { Name = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
                     lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-                    lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-                }
+               }
             }
             includedBucketViews = new List<AdjustBalanceBuckets>();
             List<BucketViewInfo> buckketViewInfo = ValidateBucketViews();
