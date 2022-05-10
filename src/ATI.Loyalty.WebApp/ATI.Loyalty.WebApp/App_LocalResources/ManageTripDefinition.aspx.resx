@@ -288,4 +288,10 @@
   <data name="USE_GAMING_DATE" xml:space="preserve">
     <value>Use Gaming Date</value>
   </data>
+  <data name="EMPTY_PROPERTY_GROUP" xml:space="preserve">
+    <value>Please select one/more properties to be part of property Group</value>
+  </data>
+  <data name="EMPTY_PROPERTY_GROUP_NAME" xml:space="preserve">
+    <value>Property Group Name cannot be empty</value>
+  </data>
 </root>
