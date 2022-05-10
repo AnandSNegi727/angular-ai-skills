@@ -12,6 +12,7 @@ using System.Data.SqlClient;
 using BUSINESS.PlayerArchiveModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Shared.Interface;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace BUSINESS.DAL
 {
@@ -23,9 +24,6 @@ namespace BUSINESS.DAL
         private readonly ILoggingManagerWrapper _loggerDebug;
 
         #region String Constant
-
-        private const string Archive = "Archive";
-        private const string UnArchive = "UnArchive";
 
         private const string SaveBulkPlayerArchives = "SaveBulkPlayerArchive";
         private const string SaveAndUpdateConfigurationPlayerArchiveDAL = "SaveAndUpdateConfigurationPlayerArchiveDAL";
@@ -122,7 +120,7 @@ namespace BUSINESS.DAL
 
             DataSet ds = new DataSet();
             string procName = string.Empty;
-            if (operationType == Archive || operationType == UnArchive)
+            if (operationType == PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription() || operationType == PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription())
             {
                 procName = UspPlayerArchivingDetailsMassUploadIns;
             }
@@ -130,7 +128,6 @@ namespace BUSINESS.DAL
             {
                 procName = UspPlayerArchivingDoNotArchiveMassUploadIns;
             }
-
 
             Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
@@ -149,7 +146,7 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, Source, DbType.String, source);
                         dbCommand.CommandTimeout = 300;
                         ds = database.ExecuteDataSet(dbCommand);
-
+                        
                         scope.Complete();
 
                     }
