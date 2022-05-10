@@ -23,7 +23,7 @@ using HA.HALo.WebApp.Utils;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
-
+using System.Text.RegularExpressions;
 
 namespace HA.HALo.WebApp
 {
@@ -141,6 +141,12 @@ namespace HA.HALo.WebApp
                     ddlTripType.DataTextField = CommonSharedRef.GlobalConstants.NAME;
                     ddlTripType.DataValueField = CommonSharedRef.GlobalConstants.ID;
                     ddlTripType.DataBind();
+
+                    //Tooltip for all items of listbox
+                    foreach (ListItem lst in lstTripTypeSearch.Items)
+                    {
+                        lst.Attributes.Add("title", lst.Text);
+                    }
                 }
             }
             catch (Exception ex)
@@ -704,16 +710,90 @@ namespace HA.HALo.WebApp
         private bool ValidateForm()
         {
             if (pnlTripType.Visible)
-            {
+            {                
                 if (string.IsNullOrWhiteSpace(txtTripTypeMain.Text))
                 {
                     lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK");
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
-                }               
+                }                                
+                if(CheckStringForSpecialCharacters(txtTripTypeMain.Text.Trim()))
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (txtTripTypeMain.Text.Length > 50)
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CHARACTERS_MAXIMUM_LENGTH");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (txtTripTypeDescriptionMain.Text.Length > 50)
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_DESC_CHARACTERS_MAXIMUM_LENGTH");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (CheckStringForSpecialCharacters(txtTripTypeDescriptionMain.Text.Trim()))
+                {
+                    lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_DESC_CANNOT_CONTAIN_SPECIAL_CHARACTERS");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (!CheckTripTypeTabForContentChanges())
+                {
+                    lblTripTypeErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
+                    lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
             }
             return true;
+        }       
+
+        private bool CheckStringForSpecialCharacters(string InputString)
+        {
+            bool HasSpecialCharacters = false;  
+            if(!string.IsNullOrEmpty(InputString))
+            {
+                var regx = new Regex("[^a-zA-Z0-9_-]");
+                if (!regx.IsMatch(InputString))
+                {
+                    HasSpecialCharacters = true;
+                }
+            }            
+            return HasSpecialCharacters;
         }
+
+        private bool CheckTripTypeTabForContentChanges()
+        {
+            bool hasFormDataChanged = true;
+            try
+            {
+                if (lstTripTypeSearch.SelectedIndex != -1)
+                {
+                    long selectedTripTypeId = Convert.ToInt64(lstTripTypeSearch.SelectedValue);
+                    if (selectedTripTypeId > 0)
+                    {
+                        TripsModelsRef.TripType tripTypeEntity = ApiHelper.RestApiAccess.GetTripTypeById(selectedTripTypeId);
+                        if (tripTypeEntity != null)
+                        {                           
+                            if (string.Equals(tripTypeEntity.Name, txtTripTypeMain.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                                || string.Equals(tripTypeEntity.Description, txtTripTypeDescriptionMain.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+                                {
+                                hasFormDataChanged = false;
+                            }
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.Message);
+            }            
+            return hasFormDataChanged;
+        }
+
 
         #endregion
 
@@ -803,6 +883,12 @@ namespace HA.HALo.WebApp
                 lstTripTypeSearch.DataTextField = CommonSharedRef.GlobalConstants.NAME;
                 lstTripTypeSearch.DataValueField = CommonSharedRef.GlobalConstants.ID;
                 lstTripTypeSearch.DataBind();
+
+                //Tooltip for all items of listbox
+                foreach (ListItem lst in lstTripTypeSearch.Items)
+                {
+                    lst.Attributes.Add("title", lst.Text);
+                }
 
                 ResetControls();
                 DisableControls();
@@ -1051,6 +1137,7 @@ namespace HA.HALo.WebApp
                 txtTripTypeMain.Enabled = false;
                 txtTripTypeDescriptionMain.Text = string.Empty;
                 txtTripTypeDescriptionMain.Enabled = false;
+                lblTripTypeErrorMessage.Text = string.Empty;
             }
             if (pnlTripStart.Visible)
             {
@@ -1479,7 +1566,9 @@ namespace HA.HALo.WebApp
         private void PopulateTripType(TripsModelsRef.TripType tripType)
         {
             txtTripTypeMain.Text = tripType.Name;
+            txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
             txtTripTypeDescriptionMain.Text = tripType.Description;
+            txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
         }
 
         private void PopulateTripPropertyGroup(Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup)
@@ -1980,6 +2069,16 @@ namespace HA.HALo.WebApp
                 bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
                 ControlsToEnableDisable(control, isDatePicker, isReset);
             }
+        }
+
+        protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
+        {
+            txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
+        }
+
+        protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
+        {
+            txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
         }
     }
 }

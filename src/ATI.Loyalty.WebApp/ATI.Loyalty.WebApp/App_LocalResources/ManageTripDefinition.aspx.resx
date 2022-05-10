@@ -288,4 +288,19 @@
   <data name="USE_GAMING_DATE" xml:space="preserve">
     <value>Use Gaming Date</value>
   </data>
+  <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
+  <data name="TRIP_TYPE_DESC_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Trip type desciption cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_TYPE_DESC_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
+    <value>Trip type description character length should be less then 50 characters.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Trip type name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
+    <value>Trip type name character length should be less then 50 characters.</value>
+  </data>
 </root>
