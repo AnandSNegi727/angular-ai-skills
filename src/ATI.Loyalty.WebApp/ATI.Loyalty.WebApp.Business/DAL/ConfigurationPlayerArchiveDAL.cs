@@ -120,7 +120,8 @@ namespace BUSINESS.DAL
 
             DataSet ds = new DataSet();
             string procName = string.Empty;
-            if (operationType == PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription() || operationType == PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription())
+            if (operationType.Equals(PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription(),StringComparison.InvariantCultureIgnoreCase) 
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.Archive.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
             {
                 procName = UspPlayerArchivingDetailsMassUploadIns;
             }
