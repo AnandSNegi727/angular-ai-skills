@@ -174,6 +174,12 @@
   <data name="INACTIVE" xml:space="preserve">
     <value>Inactive</value>
   </data>
+  <data name="ERROR_IN_SAVING_TRIP_TYPE" xml:space="preserve">
+    <value>Error in saving Trip Type.</value>
+  </data>
+  <data name="ERROR_SEE_LOG_FOR_MORE_DETAILS" xml:space="preserve">
+    <value>Error, see log for more details.</value>
+  </data>
   <data name="INACTIVITY_DAYS" xml:space="preserve">
     <value>Inactivity Days </value>
   </data>
@@ -266,6 +272,18 @@
   </data>
   <data name="TRIP_TYPE" xml:space="preserve">
     <value>Trip Type </value>
+  </data>
+  <data name="TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip Type Description cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_DUPLICATE" xml:space="preserve">
+    <value>Trip type with same name already exists.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip Type Name cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Trip Type saved successfully.</value>
   </data>
   <data name="USE_GAMING_DATE" xml:space="preserve">
     <value>Use Gaming Date</value>
