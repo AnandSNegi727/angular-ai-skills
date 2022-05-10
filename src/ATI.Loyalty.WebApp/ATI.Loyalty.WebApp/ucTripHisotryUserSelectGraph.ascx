@@ -113,8 +113,8 @@
                                 <div class="col-3 col-md-3">
                                      <div class="form-group">
 
-                                        Property
-                                         <asp:DropDownList ID="ddlProperty" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                        Property                                        
+                                          <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
                                          </div>
                                 </div>
                                 <div class="col-2 col-md-2">
@@ -152,8 +152,8 @@
                                 </div>
                                 <div class="col-3 col-md-3">
                                         <div class="form-group">
-                                            Bucket
-                                         <asp:DropDownList ID="ddlBucket" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                            Bucket                                        
+                                            <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
                                         </div>
                                 </div>
                                 <div class="col-2 col-md-2 p-3">
@@ -298,6 +298,10 @@
         else {
             $('#divdbTripsCustomDate').hide();
         }
+
+        RenderMultiSelectDropDown();
+        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
+        $("#<%=ddlBucket.ClientID%>").multiselect('updateButtonText');
     });
     function expandChart(showChart) {
         if (showChart) {
@@ -327,6 +331,35 @@
         var Dt = args.get_dates()[0];
         $('#txtdbTripsCustomTo').focus().val(Dt.format("MM/dd/yyyy"));
         $('.calendar').hide();
+    }
+
+    function RenderMultiSelectDropDown() {
+        $('#<%=ddlBucket.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '----Select Bucket----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Buckets',
+            selectAllText: 'Select All'
+        });
+
+
+        $('#<%=ddlProperty.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Properties',
+            selectAllText: 'Select All'
+        });
     }
 
     <%--function SearchBucket() {
@@ -515,5 +548,7 @@
         else {
             $('#divdbTripsCustomDate').hide();
         }
+
+        RenderMultiSelectDropDown();
     }
 </script>
