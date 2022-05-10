@@ -62,7 +62,8 @@ Global
 		{7C06771C-166C-4523-A89E-DCCEBD6632E0} = {B469808D-63EB-4378-A0F0-DD70CC63599E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = 0\lib\NET35;tion.2.1.505.0\lib\NET35;ary.Common.5.0.505.0\lib\NET35;ary.Data.5.0.505.0\lib\NET35;ary.Logging.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = ary.Common.6.0.1304.0\lib\NET45;ary.Logging.6.0.1304.0\lib\NET45;ary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {66E23BAC-7CFB-4047-89DB-779B9D1770DA}
+		EnterpriseLibraryConfigurationToolBinariesPath = 0\lib\NET35;tion.2.1.505.0\lib\NET35;ary.Common.5.0.505.0\lib\NET35;ary.Data.5.0.505.0\lib\NET35;ary.Logging.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal
