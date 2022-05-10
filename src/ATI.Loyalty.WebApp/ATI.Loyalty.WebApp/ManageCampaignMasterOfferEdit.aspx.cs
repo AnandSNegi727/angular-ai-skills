@@ -109,11 +109,13 @@ namespace HA.HALo.WebApp
 
                 lblMessage.Text = "";
 
-                if (_objGroupPermission != null)
-                    chkPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+
 
                 if (!Page.IsPostBack)
                 {
+                    if (_objGroupPermission != null)
+                        chkPrivate.Visible = _objGroupPermission.MANAGEPRIVATEOFFER;
+
                     if (Request.QueryString["oid"] != "" && Request.QueryString["oid"] != null)
                     {
                         ofrMasterId = Convert.ToInt64(Request.QueryString["oid"]);
@@ -1032,7 +1034,7 @@ namespace HA.HALo.WebApp
                 }
                 else if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != privateCount.Value && !chkPrivate.Checked)
                 {
-                    mess = string.Format(Localize("PRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                        
+                    mess = string.Format(Localize("PRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);
                     return false;
                 }
 
@@ -1043,7 +1045,7 @@ namespace HA.HALo.WebApp
 
                 else if (nonPrivateCount.HasValue && nonPrivateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() != nonPrivateCount.Value && chkPrivate.Checked)
                 {
-                    mess = string.Format(Localize("NONPRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);                    
+                    mess = string.Format(Localize("NONPRIVATE_OFFER_VALIDATION_MESSAGE"), offerName);
                     return false;
                 }
 
@@ -1153,7 +1155,7 @@ namespace HA.HALo.WebApp
                             DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
                             objOffer.AvailableEndDateTime = endDateTime;
                         }
-                        objOffer.IsPrivate = chkPrivate.Checked? true : default(bool?);
+                        objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool?);
                         this.UpdateWeekDaySelection(objOffer);
                         objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
                         objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);
@@ -1407,10 +1409,15 @@ namespace HA.HALo.WebApp
             if (ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
             {
                 chkKiosk.Visible = false;
+                chkPrivate.Checked = false;
+                chkPrivate.Enabled = false;
+                chkPrivate.ToolTip = Localize("BONUSING_CANNOT_PRIVATE");
             }
             else
             {
                 chkKiosk.Visible = true;
+                chkPrivate.Enabled = true;
+                chkPrivate.ToolTip = string.Empty;
             }
             masterPanel.Visible = false;
             LoadOfferSubTypeData();

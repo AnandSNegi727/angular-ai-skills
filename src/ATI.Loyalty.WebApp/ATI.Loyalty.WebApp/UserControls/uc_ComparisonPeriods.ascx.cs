@@ -1,0 +1,184 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace ATI.Loyalty.WebApp.UserControls
+{
+    public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if(!IsPostBack)
+            {
+                GetTripViewForEnterpriseLevel();
+            }
+        }
+        private void GetTripViewForEnterpriseLevel()
+        {
+            //Get the period Attributes
+            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
+            //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
+            //{
+            PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+            //}
+
+            //Setting the period attribute values
+            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping();
+            tripMappingAttributes.AttributeValues = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripMappingAttributeValues>();
+            ddlPeriod1.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod2.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod3.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod4.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod5.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            ddlPeriod6.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+
+           }
+
+        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
+        {
+            //dropDown.DataSource = tripPeriodAttributes;
+            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            //dropDown.DataValueField = "TripPeriodAttributeID";
+            //dropDown.DataBind();
+            dropDown.Items.Insert(0, "-Select-");
+            dropDown.Items.Insert(1, "Current Trip");
+            dropDown.Items.Insert(2, "Last Trip");
+            dropDown.Items.Insert(3, "Last Days");
+            dropDown.Items.Insert(4, "Last Month");
+            dropDown.Items.Insert(5, "Custom Date");
+
+            dropDown.SelectedIndex = 0;
+        }
+
+
+        protected void ddlPeriod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (sender != null)
+            {
+                DropDownList selectedControl = (sender as DropDownList);
+                string control = selectedControl.ID;
+                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase);
+                bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
+                ControlsToEnableDisable(control, isDatePicker, isReset);
+            }
+        }
+
+        private void ControlsToEnableDisable(string control, bool isDatePicker = false, bool isReset = false)
+        {
+            switch (control)
+            {
+                case "ddlPeriod1":
+                    if (isReset)
+                    {
+                        divPeriod1.Visible = false;
+                        divPeriod11.Visible = false;
+                        divPeriod12.Visible = false;
+                    }
+                    else
+                    {
+                        divPeriod1.Visible = !isDatePicker;
+                        divPeriod11.Visible = isDatePicker;
+                        divPeriod12.Visible = isDatePicker;
+                    }
+
+                    break;
+                case "ddlPeriod2":
+                    if (isReset)
+                    {
+                        divPeriod2.Visible = false;
+                        divPeriod21.Visible = false;
+                        divPeriod22.Visible = false;
+
+                    }
+                    else
+                    {
+                        divPeriod2.Visible = !isDatePicker;
+                        divPeriod21.Visible = isDatePicker;
+                        divPeriod22.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod3":
+                    if (isReset)
+                    {
+                        divPeriod3.Visible = false;
+                        divPeriod31.Visible = false;
+                        divPeriod32.Visible = false;
+
+                    }
+                    else
+                    {
+                        divPeriod3.Visible = !isDatePicker;
+                        divPeriod31.Visible = isDatePicker;
+                        divPeriod32.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod4":
+                    if (isReset)
+                    {
+                        divPeriod4.Visible = false;
+                        divPeriod41.Visible = false;
+                        divPeriod42.Visible = false;
+
+                    }
+                    else
+                    {
+                        divPeriod4.Visible = !isDatePicker;
+                        divPeriod41.Visible = isDatePicker;
+                        divPeriod42.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod5":
+                    if (isReset)
+                    {
+                        divPeriod5.Visible = false;
+                        divPeriod51.Visible = false;
+                        divPeriod52.Visible = false;
+
+                    }
+                    else
+                    {
+                        divPeriod5.Visible = !isDatePicker;
+                        divPeriod51.Visible = isDatePicker;
+                        divPeriod52.Visible = isDatePicker;
+                    }
+                    break;
+                case "ddlPeriod6":
+                    if (isReset)
+                    {
+                        divPeriod6.Visible = false;
+                        divPeriod61.Visible = false;
+                        divPeriod62.Visible = false;
+                    }
+                    else
+                    {
+                        divPeriod6.Visible = !isDatePicker;
+                        divPeriod61.Visible = isDatePicker;
+                        divPeriod62.Visible = isDatePicker;
+                    }
+
+                    break;
+                default:
+
+                    break;
+            }
+        }
+
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
