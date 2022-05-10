@@ -23,7 +23,7 @@ using HA.HALo.WebApp.Utils;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
-
+using Ati.Buckets.Models.Enums;
 
 namespace HA.HALo.WebApp
 {
@@ -103,6 +103,7 @@ namespace HA.HALo.WebApp
         {
             lstTrips.SelectedIndex = -1;
             lstTripTypeSearch.SelectedIndex = -1;
+            lstPropertyGroupSearch.SelectedIndex = -1;
             if (pnlTrip.Visible)
             {
                 txtTripName.Enabled = true;
@@ -390,6 +391,7 @@ namespace HA.HALo.WebApp
                     lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
                     includedEvents.Add(new TripEvents() { Name = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
                     lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
+                    lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
                 }
             }
             includedBucketViews = new List<AdjustBalanceBuckets>();
@@ -517,53 +519,20 @@ namespace HA.HALo.WebApp
                 }
                 if (pnlTripPropertyGroup.Visible)
                 {
-                    Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup = new Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups();
-                    if (lstPropertyGroupSearch.SelectedIndex != -1)
-                    {
-                        tripPropertyGroup.ID = Convert.ToInt64(lstPropertyGroupSearch.SelectedIndex);
-                    }
-                    tripPropertyGroup.IsActive = chkPropertyGroupActive.Checked;
+                    TripsModelsRef.PropertyGroups tripPropertyGroup = new TripsModelsRef.PropertyGroups();
+                    tripPropertyGroup.Active = chkPropertyGroupActive.Checked;
                     tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
                     tripPropertyGroup.Name = txtPropertyGroupName.Text.Trim();
-                    List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+                    tripPropertyGroup.InterfaceId = (Int16)InterfacesEnum.Trip;
+                    List<TripsModelsRef.Property> lstProperties = new List<TripsModelsRef.Property>();
 
                     for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
                     {
-                        lstProperties.Add(new Ati.Buckets.Models.BO.TripConfiguration.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value) });
+                        lstProperties.Add(new TripsModelsRef.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value) });
                     }
 
                     tripPropertyGroup.PropertyGroupsProperties = lstProperties;
-                    long result = -1;
-                    if (lstPropertyGroupSearch.SelectedIndex != -1)
-                    {
-                        tripPropertyGroup.UpdatedBy = Session["LoginUserId"].ToString();
-                        tripPropertyGroup.UpdatedDate = DateTime.Now;
-                        ApiHelper.RestApiAccess.UpdatePropertyGroup(tripPropertyGroup.ID, tripPropertyGroup);
-                    }
-                    else
-                    {
-                        tripPropertyGroup.CreatedBy = Session["LoginUserId"].ToString();
-                        tripPropertyGroup.CreatedDate = DateTime.Now;
-                        ApiHelper.RestApiAccess.AddPropertyGroup(tripPropertyGroup);
-                    }
-                    if (result > 0)
-                    {
-                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
-                        SearchTripPropertyGroup();
-                        DisableControls();
-                    }
-                    else if (result == 90059)
-                    {
-                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAME_NAME");
-                    }
-                    else if (result == 90060)
-                    {
-                        lblTripTypeErrorMessage.Text = Localize("SAME_TRIP_PROPERTY_GROUP");
-                    }
-                    else
-                    {
-                        lblTripTypeErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_ERROR");
-                    }
+                    InsertUpdatePropertyGroup(tripPropertyGroup,sessionInfo.LoginName);
                 }
                 if (pnlTripCriteria.Visible)
                 {
@@ -579,6 +548,55 @@ namespace HA.HALo.WebApp
                 }
             }
         }
+
+        private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
+        {
+            try
+            {
+                long result = -1;
+                if (lstPropertyGroupSearch.SelectedIndex != -1)
+                {
+                    propertyGroups.UpdatedBy = createdBy;
+                    propertyGroups.ID = Convert.ToInt64(lstPropertyGroupSearch.SelectedValue);
+                    result = ApiHelper.RestApiAccess.UpdatePropertyGroup(propertyGroups.ID, propertyGroups);
+                }
+                else
+                {
+                    propertyGroups.CreatedBy = createdBy;
+                    result = ApiHelper.RestApiAccess.AddPropertyGroup(propertyGroups);
+                }
+
+                if (result > 0)
+                {
+                    DisableControls();
+                    SearchTripPropertyGroup();
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    lblTripPropertyGroupErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
+                }
+                else
+                {
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripPropertyGroupErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_ERROR");
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorModel errorModel = null;
+                bool IsSucess = TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                if (IsSucess && errorModel != null)
+                {
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripPropertyGroupErrorMessage.Text = errorModel.Detail;
+                }
+                else
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    ErrorLoggerDAL.ErrorLog("InsertUpdatePropertyGroup", "ManageTripDefinition", ex.Message);
+                }
+            }
+        }
+
 
         #region Trip Type Save/Update
 
@@ -643,7 +661,7 @@ namespace HA.HALo.WebApp
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
                             ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && Convert.ToInt32(errorModelInstance.ErrorCode) == 90058)
+                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90058 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90059 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90060))
                             {
                                 errorModel = errorModelInstance;
                                 ParseSucess = true;
@@ -711,6 +729,21 @@ namespace HA.HALo.WebApp
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }               
+            }
+            if (pnlTripPropertyGroup.Visible)
+            {
+                if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (lstPropertyGroupsInclude.Items.Count == 0)
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
             }
             return true;
         }
@@ -821,22 +854,22 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                List<Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups> list = ApiHelper.RestApiAccess.GetAllPropertyGroups();
+                List<TripsModelsRef.PropertyGroups> list = ApiHelper.RestApiAccess.GetAllPropertyGroups();
                 if (txtPropertyGroupSearch.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtPropertyGroupSearch.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
-                        list = list.FindAll(x => x.IsActive);
+                        list = list.FindAll(x => x.Active);
                         break;
                     case ActiveFilter.Inactive:
-                        list = list.FindAll(x => !x.IsActive);
+                        list = list.FindAll(x => !x.Active);
                         break;
                     case ActiveFilter.All:
                         break;
                 }
 
                 lstPropertyGroupSearch.DataSource = list;
-                lstPropertyGroupSearch.DataTextField = "GroupName";
+                lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
                 DisableControls();
@@ -959,6 +992,10 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupsInclude.Enabled = true;
                 txtPropertyGroupsInclude.Text = string.Empty;
                 lblTripPropertyGroupErrorMessage.Text = string.Empty;
+                lstPropertyGroupsInclude.Items.Clear();
+                lstPropertyGroupsInclude.DataSource = null;
+                lstPropertyGroupsInclude.DataBind();
+                PopulateProperty(lstPropertyGroupsExclude);
             }
             if (pnlTrip.Visible)
             {
@@ -1152,6 +1189,7 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsInclude.Enabled = false;
+                lstPropertyGroupsInclude.Items.Clear();
                 lstPropertyGroupsInclude.DataSource = null;
                 lstPropertyGroupsInclude.DataBind();
                 PopulateProperty(lstPropertyGroupsExclude);
@@ -1313,7 +1351,14 @@ namespace HA.HALo.WebApp
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
-            SearchTrips();
+            if(pnlTrip.Visible)
+            {
+                SearchTrips();
+            }
+            if(pnlTripPropertyGroup.Visible)
+            {
+                SearchTripPropertyGroup();
+            }
         }
 
         protected void btnTrip_Click(object sender, EventArgs e)
@@ -1470,7 +1515,7 @@ namespace HA.HALo.WebApp
             long selectedPropertyGroupId = Convert.ToInt64(lstPropertyGroupSearch.SelectedValue);
             if (selectedPropertyGroupId > 0)
             {
-                Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroupEntity = ApiHelper.RestApiAccess.GetPropertyGroupById(selectedPropertyGroupId);
+                TripsModelsRef.PropertyGroups tripPropertyGroupEntity = ApiHelper.RestApiAccess.GetPropertyGroupById(selectedPropertyGroupId);
                 ResetControls();
                 PopulateTripPropertyGroup(tripPropertyGroupEntity);
             }
@@ -1482,25 +1527,26 @@ namespace HA.HALo.WebApp
             txtTripTypeDescriptionMain.Text = tripType.Description;
         }
 
-        private void PopulateTripPropertyGroup(Ati.Buckets.Models.BO.TripConfiguration.PropertyGroups tripPropertyGroup)
+        private void PopulateTripPropertyGroup(TripsModelsRef.PropertyGroups tripPropertyGroup)
         {
             txtPropertyGroupName.Text = tripPropertyGroup.Name;
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
-            chkPropertyGroupActive.Checked = tripPropertyGroup.IsActive;
+            chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            List<Ati.Buckets.Models.BO.TripConfiguration.Property> allProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+            List<TripsModelsRef.Property> allProperties = new List<TripsModelsRef.Property>();
             var propertyIds = Session["AssignedProperties"];
             var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
             if (dsProperties != null && dsProperties.Tables.Count > 0)
             {
-                allProperties = dsProperties.Tables[0].AsEnumerable().Select(dataRow => new Ati.Buckets.Models.BO.TripConfiguration.Property
+                allProperties = dsProperties.Tables[0].AsEnumerable().Select(dataRow => new TripsModelsRef.Property
                 {
                     PropertyName = dataRow.Field<string>("PropertyName"),
                     PropertyId = dataRow.Field<long>("PropertyID")
                 }).ToList();
             }
+            var excludedProperties = allProperties.Where(y => !tripPropertyGroup.PropertyGroupsProperties.Any(z => z.PropertyId == y.PropertyId)).ToList();
 
-            lstPropertyGroupsExclude.DataSource = allProperties.Except(tripPropertyGroup.PropertyGroupsProperties).ToList();
+            lstPropertyGroupsExclude.DataSource = excludedProperties;
             lstPropertyGroupsExclude.DataTextField = "PropertyName";
             lstPropertyGroupsExclude.DataValueField = "PropertyId";
             lstPropertyGroupsExclude.DataBind();
@@ -1683,7 +1729,7 @@ namespace HA.HALo.WebApp
             lstTripsDetailsViewInclude.DataBind();
         }
 
-        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
+        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
             //dropDown.DataSource = tripPeriodAttributes;
             //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
@@ -1701,7 +1747,7 @@ namespace HA.HALo.WebApp
         private void GetTripViewForEnterpriseLevel()
         {
             //Get the period Attributes
-            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
+            List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<TripsModelsRef.TripViews.TripPeriodAttributes>();
             //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             //{
             PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
@@ -1713,8 +1759,8 @@ namespace HA.HALo.WebApp
             //}
 
             //Setting the period attribute values
-            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributesMapping();
-            tripMappingAttributes.AttributeValues = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripMappingAttributeValues>();
+            TripsModelsRef.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new TripsModelsRef.TripViews.TripPeriodAttributesMapping();
+            tripMappingAttributes.AttributeValues = new List<TripsModelsRef.TripViews.TripMappingAttributeValues>();
             ddlPeriod1.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
             ddlPeriod2.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
             ddlPeriod3.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
@@ -1723,7 +1769,7 @@ namespace HA.HALo.WebApp
             ddlPeriod6.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
 
             //Populating the trip data points
-            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripDataPointUser> tripDataPoints = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripDataPointUser>();
+            List<TripsModelsRef.TripViews.TripDataPointUser> tripDataPoints = new List<TripsModelsRef.TripViews.TripDataPointUser>();
 
             lstDoNotDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == false).ToList();
             lstDoNotDisplay.DataTextField = "TripDataPointName";
