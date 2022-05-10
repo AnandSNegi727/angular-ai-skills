@@ -274,13 +274,13 @@
     <value>Trip Type </value>
   </data>
   <data name="TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
-    <value>Trip Type Description cannot be left blank.</value>
+    <value>Trip type Description cannot be left blank.</value>
   </data>
   <data name="TRIP_TYPE_DUPLICATE" xml:space="preserve">
     <value>Trip type with same name already exists.</value>
   </data>
   <data name="TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
-    <value>Trip Type Name cannot be left blank.</value>
+    <value>Trip type Name cannot be left blank.</value>
   </data>
   <data name="TRIP_TYPE_SAVED_SUCCESSFULLY" xml:space="preserve">
     <value>Trip Type saved successfully.</value>
@@ -301,12 +301,18 @@
     <value>Trip type desciption cannot contain special characters.</value>
   </data>
   <data name="TRIP_TYPE_DESC_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
-    <value>Trip type description character length should be less then 50 characters.</value>
+    <value>Trip type description should be less then 50 characters.</value>
   </data>
   <data name="TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
     <value>Trip type name cannot contain special characters.</value>
   </data>
   <data name="TRIP_TYPE_NAME_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
-    <value>Trip type name character length should be less then 50 characters.</value>
+    <value>Trip type name should be less then 50 characters.</value>
+  </data>
+  <data name="CONTINUE_TEXT" xml:space="preserve">
+    <value>Are you sure you want to switch to some other tab/screen without saving the changes?</value>
+  </data>
+  <data name="MANAGE_TRIP_DEFINITIONS" xml:space="preserve">
+    <value>Manage Trip Definitions</value>
   </data>
 </root>
