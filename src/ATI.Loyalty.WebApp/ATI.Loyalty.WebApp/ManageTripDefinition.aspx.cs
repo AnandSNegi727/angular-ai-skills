@@ -875,7 +875,7 @@ namespace HA.HALo.WebApp
                         if (string.Equals(propertyGroups.Name, txtPropertyGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                             && string.Equals(propertyGroups.Description, txtPropertyGroupDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                             && propertyGroups.Active == chkPropertyGroupActive.Checked
-                            && HasPropertiesInPropertyGroupChanged(propertyGroups.PropertyGroupsProperties))
+                            && !HasPropertiesInPropertyGroupChanged(propertyGroups.PropertyGroupsProperties))
                         {
                             isUnchanged = true;
                         }
@@ -904,13 +904,25 @@ namespace HA.HALo.WebApp
             {
                 lstProperties.Add(new TripsModelsRef.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value), PropertyName = lstPropertyGroupsInclude.Items[i].Text.Trim() });
             }
-            if (!lstProperties.Equals(properties))
+            foreach(var property in properties)
             {
-                isChanged = true;
+                if(!lstProperties.Where(x => x.PropertyId == property.PropertyId).Any())
+                {
+                    isChanged = true;
+                    break;
+                }
+            }
+
+            foreach (var property in lstProperties)
+            {
+                if (!properties.Where(x => x.PropertyId == property.PropertyId).Any())
+                {
+                    isChanged = true;
+                    break;
+                }
             }
             return isChanged;
         }
-
         #endregion
 
         /// <summary>
