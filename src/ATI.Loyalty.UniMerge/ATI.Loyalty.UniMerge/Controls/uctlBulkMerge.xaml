@@ -27,7 +27,7 @@
                 <TextBox HorizontalAlignment="Left" Text="{Binding Path=FileName,Mode=TwoWay}" Background="{StaticResource WhiteBackground}" IsReadOnly="True" Name="txtCSVPath"  FontSize="18" VerticalAlignment="Center" Height="30" Width="400" Margin="20,5,5,5"></TextBox >
                 <Button Content="Upload" HorizontalAlignment="Left" Command="{Binding Path=BrowseCommand}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="SignInButton" Width="90" Height="30" Style="{StaticResource FlatButton}" >
                     <Button.Background>
-                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                     </Button.Background>
                 </Button>
             </StackPanel>
@@ -58,12 +58,12 @@
                 </Grid.ColumnDefinitions>
                 <Button Content="Download Failed Records As CSV" Command="{Binding Path=DownloadReport}" Margin="30,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="Download" Width="200" Height="30" Style="{StaticResource FlatButton}" >
                     <Button.Background>
-                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                     </Button.Background>
                 </Button>
                 <Button Content="Initiate Merge For Valid Records" Margin="25,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Visibility="{Binding CanInitiateMerge}" Command="{Binding Path=InitiateMerge}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="InitiateMerge" Width="200" Height="30" Style="{StaticResource FlatButton}" >
                     <Button.Background>
-                        <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                        <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                     </Button.Background>
                 </Button>
             </Grid>
@@ -78,12 +78,12 @@
                 <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
                     <Button Content="View Past Merges" Command="{Binding Path=ViewPastMerges}" Margin="25,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="ViewMerges" Width="140" Height="30" Style="{StaticResource FlatButton}" >
                         <Button.Background>
-                            <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                            <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                         </Button.Background>
                     </Button>
                     <Button Content="Cancel Upload" Margin="10,0" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="1" Command="{Binding Path=CancelUpload}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="CancelUpload" Width="140" Height="30" Style="{StaticResource FlatButton}" >
                         <Button.Background>
-                            <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                            <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                         </Button.Background>
                     </Button>
                 </StackPanel>
