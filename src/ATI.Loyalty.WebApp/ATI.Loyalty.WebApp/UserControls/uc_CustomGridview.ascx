@@ -30,6 +30,7 @@
                             <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" Text='Delete' OnClick="btnDelete_Click" />
                             <asp:LinkButton ID="btnPositive" CssClass="btn btn-info" runat="server" Text='Redeem' OnClick="btnPositive_Click" />
                             <asp:LinkButton ID="btnNegetive" CssClass="btn btn-danger" runat="server" Text='Void' OnClick="btnNegetive_Click" />
+                            <asp:CheckBox ID="chkActive" runat="server"/>
                         </div>
                     </div>
                     <asp:HiddenField ID="hdnRowIndex" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
