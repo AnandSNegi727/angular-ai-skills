@@ -41,7 +41,7 @@ namespace Entity
         /// <value>
         /// The end date.
         /// </value>
-        public DateTime EndDate {get ; set ;}
+        public DateTime EndDate { get; set; }
         /// <summary>
         /// Gets or sets the name of the offer.
         /// </summary>
@@ -112,6 +112,10 @@ namespace Entity
         ///   <c>true</c> if this instance is kiosk; otherwise, <c>false</c>.
         /// </value>
         public bool IsKiosk { get; set; }
+        /// <summary>
+        ///  Gets or sets a value indicating whether this offer is private.
+        /// </summary>
+        public bool IsPrivate { get; set; }
 
     }
 }

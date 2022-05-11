@@ -36,6 +36,8 @@ using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.WebApp.Resources;
+using BUSINESS.Manager;
+using ATI.Loyalty.Common.Business.Utilities;
 
 namespace HA.HALo.WebApp
 {
@@ -58,6 +60,8 @@ namespace HA.HALo.WebApp
         SessionInfo objSessionInfo = new SessionInfo();
         GroupPermissionInfo _objGroupPermission;
         List<EventBlocks> _lstBlockDetails;
+        DashBoardOfferManager _objOffer = new DashBoardOfferManager();
+        PropertyGroupManager propGroupManager = null;
         private int SessionUserId
         {
             get
@@ -427,7 +431,7 @@ namespace HA.HALo.WebApp
                                     return;
                                 }
                             }
-                            if(lblerror.Text ==  string.Empty || lblerror.Visible == false)
+                            if (lblerror.Text == string.Empty || lblerror.Visible == false)
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
                         }
                     }
@@ -539,6 +543,34 @@ namespace HA.HALo.WebApp
 
                             _eventBlockManager.InsertBlockAllocation(Convert.ToInt64(Session["PlayerId"]), Scheduleid, statusVal, AllocationCountVal, strUserName, defaultPropertyID);
                         }
+
+                        string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
+                        List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
+                        PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
+
+                        if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                            (statusVal == 1 || statusVal == 2 || statusVal == 7))
+                        {
+
+                            if (patronOffer != null)
+                            {
+                                patronOffer.PlayerId = Convert.ToInt64(playerId);
+                                long rst = _objOffer.AssignOfferToPlayer(patronOffer);
+                            }
+                        }
+                        else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
+                        {
+                            //Remove the assigned offer
+                            DataSet dsOffer = _objOffer.GetOffer(SafeDataUtil.SafeLong(playerId), "1,2,3,4,5,6", defaultPropertyID.ToString(), defaultPropertyID, 0, 1000, "", null, null);
+                            if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[0] != null)
+                            {
+                                List<PlayerOffer> lstPlayerOffers = GetMapPlayerOffer(dsOffer.Tables[0]);
+                                long? playerOfferId = lstPlayerOffers.FirstOrDefault(o => o.OfferMasterId == lstBlockDetails[0].OfferID)?.PlayerOfferId;
+                                if (playerOfferId != null)
+                                    _objOffer.usp_UC_PL_Offer_RemoveOfferFromPlayer(playerOfferId.Value, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName);
+                            }
+                        }
+
                     }
                 }
             }
@@ -548,6 +580,61 @@ namespace HA.HALo.WebApp
             }
             return totalAmountToCharged;
         }
+        private List<PlayerOffer> GetMapPlayerOffer(DataTable dt)
+        {
+            List<PlayerOffer> lstPlayerOffer = new List<PlayerOffer>();
+
+            if (dt != null)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    PlayerOffer playerOffer = new PlayerOffer
+                    {
+                        PlayerOfferId = Convert.ToInt64(row["playerofferid"]),
+                        OfferMasterId = Convert.ToInt64(row["OfferMasterId"]),
+                        OfferTypeId = Convert.ToInt64(row["offertypeid"]),
+                        OfferName = row["offername"].ToString(),
+                        OfferCode = row["OfferCode"].ToString(),
+                        OfferTypeName = row["offertypename"].ToString(),
+                    };
+
+                    lstPlayerOffer.Add(playerOffer);
+                }
+            }
+            return lstPlayerOffer;
+        }
+        private PatronOffer CreatePatronOfferObj(List<EventBlockDetail> lstBlockDetails, long defaultPropertyID)
+        {
+            PatronOffer patronOffer = null;
+
+            DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
+            objSessionInfo = (SessionInfo)Session["UserSessionData"];
+
+            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            {
+                DataRow offer = dsOfferDetail.Tables[0].Rows[0];
+                if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
+                    return null;
+
+                patronOffer = new PatronOffer();
+                propGroupManager = new PropertyGroupManager();
+                patronOffer.OfferName = lstBlockDetails[0].OfferName;
+                patronOffer.OfferType = SafeDataUtil.SafeString(offer["OfferType"]);
+                patronOffer.ExpirationDate = SafeDataUtil.SafeDateTime(offer["Expiration"]);
+                patronOffer.Amount = SafeDataUtil.SafeDecimal(offer["GrossAmount"]);
+                patronOffer.OfferMasterId = lstBlockDetails[0].OfferID;
+                patronOffer.TransactionDate = DateTime.Now;
+                patronOffer.Quantity = SafeDataUtil.SafeLong(offer["Quantity"]);
+                patronOffer.Status = 1;
+                patronOffer.RestrictedProperties = propGroupManager.GetSortedPropertiesForOffer(patronOffer.OfferMasterId);
+                patronOffer.UserId = objSessionInfo.LoginName;
+                patronOffer.AuthorizerId = objSessionInfo.LoginName;
+                patronOffer.SourcePropertyId = defaultPropertyID;
+                patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+            }
+            return patronOffer;
+        }
+
 
         protected void btnProceed_OnClick(object sender, EventArgs e)
         {
