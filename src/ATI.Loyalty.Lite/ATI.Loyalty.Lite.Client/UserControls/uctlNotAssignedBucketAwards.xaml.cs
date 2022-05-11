@@ -415,11 +415,11 @@ namespace HALo.SideCar.Client.UserControls
 
         private void TogglePrivateAwardByPermission()
         {
-            PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Visible; SearchAward.Margin = new Thickness(900, 0, 0, 0);
+            PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Visible; SearchNotAssignedAward.Margin = new Thickness(900, 0, 0, 0);
             if (!IsViewAssignPrivateAwardPermissionExist())
             {
                 PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Collapsed;
-                SearchAward.Margin = new Thickness(630, 0, 0, 0);
+                SearchNotAssignedAward.Margin = new Thickness(630, 0, 0, 0);
                 if (playerAwardsXamlGrid.Rows.Count > 0)
                     playerAwardsXamlGrid.Columns.Where(x => x.HeaderText == ISPRIVATECOLUMNHEADERTEXT).FirstOrDefault().Visibility = Visibility.Collapsed;
             }
