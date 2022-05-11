@@ -21,6 +21,7 @@ using System.Linq;
 using Entity;
 using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HA.HALo.WebApp
 {
@@ -267,7 +268,7 @@ namespace HA.HALo.WebApp
         protected void btnArchivePlayer_Click(object sender, EventArgs e)
         {
             int flag = 0;
-            string operationType = "Archive";
+            string operationType = PlayerArchiveOperationTypeEnum.Archive.GetDisplayName();
             int userID = SessionUserId;     
             string source = AppConstants.APPLICATION_NAME;
             string authorizerID = objSessionInfo.LoginName;

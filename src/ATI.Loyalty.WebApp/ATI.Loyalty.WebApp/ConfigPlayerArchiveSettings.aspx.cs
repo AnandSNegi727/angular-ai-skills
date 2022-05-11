@@ -22,6 +22,7 @@ using HA.HALo.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Timers;
 using System.Diagnostics;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HA.HALo.WebApp
 {
@@ -133,9 +134,9 @@ namespace HA.HALo.WebApp
         private const string Table1 = "Table1";
         private const string Content_Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         private const string Content_Disposition = "content-disposition";
-        private const string Aarchive = "Archive";
+        
         private const string DoNotArchive = "Do Not Archive";
-        private const string Recover = "UnArchive";
+
         private const string NoDataToDownLoad = "No Data to DownLoad";
         private const string PlayerArchiveSheetName = "PlayerArchiveSheetName";
         private const string PlayerArchiveSampleFile = "PlayerArchiveSampleFile";
@@ -1708,7 +1709,7 @@ namespace HA.HALo.WebApp
 
         protected void btnAddArchive_Click(object sender, EventArgs e)
         {
-            PlayerUpload(Aarchive);
+            PlayerUpload(PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription());
         }
 
         protected void btnDonotArchive_Click(object sender, EventArgs e)
@@ -1722,7 +1723,7 @@ namespace HA.HALo.WebApp
         /// <param name="e"></param>
         protected void btnRecover_Click(object sender, EventArgs e)
         {
-            PlayerUpload(Recover);
+            PlayerUpload(PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription());
         }
         protected void lnkError_Click(object sender, EventArgs e)
         {

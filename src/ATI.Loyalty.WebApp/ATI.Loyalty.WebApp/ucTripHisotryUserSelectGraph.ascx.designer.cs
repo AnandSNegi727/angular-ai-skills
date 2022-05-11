@@ -22,15 +22,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel updTrips;
-       
-        /// <summary>
-        /// btnExport control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnExport;
 
         /// <summary>
         /// divGraph2x control.
@@ -59,6 +50,14 @@ namespace HA.HALo.WebApp
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnTripSave;
 
+        /// <summary>
+        /// btnExport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnExport;
 
         /// <summary>
         /// tdTripDdlRatingType control.
@@ -76,7 +75,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlProperty;
+        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
 
         /// <summary>
         /// ddldbTripsDateRange control.
@@ -148,7 +147,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlBucket;
+        protected global::System.Web.UI.WebControls.ListBox ddlBucket;
 
         /// <summary>
         /// btnTripData control.
