@@ -37,6 +37,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Business.Utilities;
+using static ATI.Loyalty.WebApp.Business.Enums.OfferStatus;
 
 namespace HA.HALo.WebApp
 {
@@ -893,14 +894,26 @@ namespace HA.HALo.WebApp
                         else if (eventScheduleWaitList != null && statusWithOffer.Contains(eventScheduleWaitList.AllocationStatus)
                             && (drpStatusList.SelectedValue.Equals("3") || drpStatusList.SelectedValue.Equals("4") || drpStatusList.SelectedValue.Equals("8")))
                         {
-                            //Remove the assigned offer
+                            //void the assigned offer
                             DataSet dsOffer = _objOffer.GetOffer(SafeDataUtil.SafeLong(playerId), "1,2,3,4,5,6", PropertyId.ToString(), PropertyId, 0, 1000, "", null, null);
                             if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[0] != null)
                             {
                                 lstPlayerOffers = GetMapPlayerOffer(dsOffer.Tables[0]);
-                                long? playerOfferId = lstPlayerOffers.FirstOrDefault(o => o.OfferMasterId == OfferSearchId)?.PlayerOfferId;
-                                if (playerOfferId != null)
-                                    _objOffer.usp_UC_PL_Offer_RemoveOfferFromPlayer(playerOfferId.Value, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName);
+
+                                var offer = lstPlayerOffers.OrderByDescending(o=>o.PlayerOfferId).FirstOrDefault(o => o.OfferMasterId == OfferSearchId);
+
+                                if (offer != null)
+                                {
+                                    if (offer.OfferStatus.Equals(enmPlayerOfferStatus.Active.ToString(), StringComparison.InvariantCultureIgnoreCase))
+                                    {
+                                        _objOffer.USP_UC_PL_Offer_Update(OfferSearchId, offer.PlayerOfferId, Convert.ToInt64(playerId), objSessionInfo.LoginName,(int) enmPlayerOfferStatus.Void, DateTime.Now);
+                                    }
+                                    else
+                                    {
+                                        LoggingManager.WriteInfo( string.Format( "For playerid:{0} Offer '{1}' can not be voided as the offer is already {2};",playerId,offer.OfferName,offer.OfferStatus));
+
+                                  }
+                                }
                             }
                         }
                     }
@@ -987,6 +1000,7 @@ namespace HA.HALo.WebApp
                         OfferName = row["offername"].ToString(),
                         OfferCode = row["OfferCode"].ToString(),
                         OfferTypeName = row["offertypename"].ToString(),
+                        OfferStatus = row["Status"].ToString(),
                     };
 
                     lstPlayerOffer.Add(playerOffer);
@@ -1573,7 +1587,7 @@ namespace HA.HALo.WebApp
             {
                 { //Not working with webgriddata may be need to change this  
                   //    ((Infragistics.Web.UI.GridControls.BoundCheckBoxField)e.Row.Items[7].Column).CheckBox.Visible =false;
-                 
+
                 }
 
             }

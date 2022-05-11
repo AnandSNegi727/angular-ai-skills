@@ -137,11 +137,13 @@ namespace HA.HALo.WebApp.Event_Management
                 hdnScheduleId.Value = EventScheduleId.ToString();
                 EventID = lstEventSchedule[0].EventId;
                 long OfferLevelID = lstEventSchedule[0].OfferLevelID;
-
-                if (OfferLevelID != 2)
+                //button add or change should only be active is offer level is shcedule and scheduleS is inactive
+                if (OfferLevelID != 2 || chkActive.Checked)
                 {
                     btnAddChange.Enabled = false;
                 }
+                else if (OfferLevelID == 2 && !chkActive.Checked)
+                    btnAddChange.Enabled = true;
             }
 
         }
