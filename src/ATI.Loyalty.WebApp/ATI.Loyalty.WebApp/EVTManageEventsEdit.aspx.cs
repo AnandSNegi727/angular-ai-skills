@@ -186,6 +186,10 @@ namespace HA.HALo.WebApp.Event_Management
                             rdBlock.Checked = true;
                             rdNone.Checked = false;
                         }
+                        if (EventStatusID == 2)
+                        {
+                            btnAddOffer.Enabled = false;
+                        }
                     }
                     if (dsMasterEventDetails != null)
                     {
