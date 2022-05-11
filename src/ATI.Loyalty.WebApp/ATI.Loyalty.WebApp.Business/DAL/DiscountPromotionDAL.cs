@@ -424,7 +424,8 @@ namespace BUSINESS.DAL
         public static List<Property> USP_UC_X_PropertyDiscountMapping_Get(long DiscountID)
         {
             List<Property> lstProperty = new List<Property>();
-            Database db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XcCnnString);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Get");
@@ -462,7 +463,8 @@ namespace BUSINESS.DAL
         public static string USP_UC_X_PropertyDiscountMapping_Insert(long DiscountID, string propertyIDs)
         {
             string result = string.Empty;
-            Database db = DatabaseFactory.CreateDatabase(XcCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(XcCnnString);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyDiscountMapping_Insert");
 

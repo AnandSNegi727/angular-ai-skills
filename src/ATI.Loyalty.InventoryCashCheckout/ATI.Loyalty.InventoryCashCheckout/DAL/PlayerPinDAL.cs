@@ -15,7 +15,13 @@ namespace GiftPointsRedemptionClient.DAL
 {
     public class PlayerPinDAL
     {
-        static readonly Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+        static readonly Database db = InitializeDatabase();
+
+        private static Database InitializeDatabase()
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            return factory.Create(Constants.HaLoCoreDb);
+        }
         public static List<TypeInfo> GetType(string str_TransactionType)
         {
             List<TypeInfo> lstTypeInfo = new List<TypeInfo>();
