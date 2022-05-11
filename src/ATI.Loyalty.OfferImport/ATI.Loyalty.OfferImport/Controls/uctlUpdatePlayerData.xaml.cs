@@ -1,14 +1,14 @@
 using System;
 using System.Threading;
-using OfferUploadUtility.Common;
+using ATI.Loyalty.OfferImport.Common;
 using System.Windows;
 using System.Windows.Controls;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Collections.Generic;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for UctlUpdatePlayerData.xaml - Step No 6
@@ -39,7 +39,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("btnCancel_Click", "OfferUploadUtility.UctlUpdatePlayerData", ex.Message);
+                ErrorLoggerDal.ErrorLog("btnCancel_Click", "ATI.Loyalty.OfferImport.UctlUpdatePlayerData", ex.Message);
             }
         }
 
@@ -101,7 +101,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UctlUpdatePlayerData_OnLoaded", "OfferUploadUtility.UctlUpdatePlayerData", ex.Message);
+                ErrorLoggerDal.ErrorLog("UctlUpdatePlayerData_OnLoaded", "ATI.Loyalty.OfferImport.UctlUpdatePlayerData", ex.Message);
             }
         }
 
@@ -124,7 +124,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("GetBatchProgress", "OfferUploadUtility.UctlUpdatePlayerData", ex.Message);
+                ErrorLoggerDal.ErrorLog("GetBatchProgress", "ATI.Loyalty.OfferImport.UctlUpdatePlayerData", ex.Message);
             }
         }
 
@@ -166,7 +166,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("RefreshProgress", "OfferUploadUtility.UctlUpdatePlayerData", ex.Message);
+                ErrorLoggerDal.ErrorLog("RefreshProgress", "ATI.Loyalty.OfferImport.UctlUpdatePlayerData", ex.Message);
             }
         }
     }

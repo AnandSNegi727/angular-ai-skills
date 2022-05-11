@@ -195,6 +195,10 @@ namespace HA.HALo.WebApp
                     checkAllParameter();
                 }                
                 DisplayPropertyName();
+                if(Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]) == true)
+                {
+                    tripHistryTab_Click(btnPlyrTrpHstry, null);
+                }
             }
             catch (Exception ex)
             {
@@ -1088,6 +1092,12 @@ namespace HA.HALo.WebApp
             }
         }
 
+        public void ClickLinkTrip(string parameters)
+        {
+            hdnTrip.Value = parameters;
+            lnkTrpNmbr_Click(null, null);
+        }
+
         protected void lnkTrpNmbr_Click(object sender, EventArgs e)
         {
             try
@@ -1096,7 +1106,7 @@ namespace HA.HALo.WebApp
                 hidTripNumber.Value = para[0];
                 hidPropertyID.Value = para[1];
 
-                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(playerID, Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
+                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
                 if (ds != null)
                 {
                     if (ds.Tables.Count > 0)

@@ -702,6 +702,7 @@ namespace HA.HALo.WebApp
                         }
 
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), OPEN_TICKET_PICK_UP_METHOD, OPEN_TICKET_PICK_UP_JSCRIPT, true);
+                        updPickUpTickets.Update();
                     }
                     else
                     {

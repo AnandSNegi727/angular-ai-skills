@@ -21,6 +21,7 @@ using System.Linq;
 using Entity;
 using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HA.HALo.WebApp
 {
@@ -33,6 +34,8 @@ namespace HA.HALo.WebApp
         long playerId = 0;
         private long _overridesessionid;
         PlayerArchivalStatusDAL playerArchival = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
+
+        private readonly ConfigurationPlayerArchiveDAL _configPlayerArchivaldal = new ConfigurationPlayerArchiveDAL(new LoggingManagerWrapper());
         DataTable dtPlayerArchivalStatus = new DataTable();
         long universePropertyId = 0;
         PlayerStatusFlagsDAL objPlayerStatusFlagsDAL = new PlayerStatusFlagsDAL();
@@ -84,8 +87,16 @@ namespace HA.HALo.WebApp
         private const string IdValue = "IdValue";
         private const string DONOTARCHIVEVALUE = "Do Not Archive";
         private ExclusionManagementManager _manager;
+        private const string NoOfErrorRecords = "NoOfErrorRecords";
         #endregion
-        private bool Dap
+
+        #region Integer Constant
+
+        private const int ErrorTable = 1;
+
+        #endregion
+
+        private bool IsPlayerDap
         {
             get
             {
@@ -108,18 +119,18 @@ namespace HA.HALo.WebApp
                         var playerExclusionDap = exclusionFlagStatus.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
                         if (playerExclusionDap != null)
                         {
-                            Dap = true;
+                            IsPlayerDap = true;
                             return true;
                         }
                         else
                         {
-                            Dap = false;
+                            IsPlayerDap = false;
                             return false;
                         }
                     }
                     else
                     {
-                        Dap = false;
+                        IsPlayerDap = false;
                         return false;
                     }
                 }
@@ -257,7 +268,7 @@ namespace HA.HALo.WebApp
         protected void btnArchivePlayer_Click(object sender, EventArgs e)
         {
             int flag = 0;
-            string operationType = "Archive";
+            string operationType = PlayerArchiveOperationTypeEnum.Archive.GetDisplayName();
             int userID = SessionUserId;     
             string source = AppConstants.APPLICATION_NAME;
             string authorizerID = objSessionInfo.LoginName;
@@ -274,7 +285,7 @@ namespace HA.HALo.WebApp
             bool archived = false;
             try
             {
-                if (Dap)
+                if (IsPlayerDap)
                 {
                     ScriptManager.RegisterClientScriptBlock(Page, typeof(Page), DapMsg, "parent.hideModalPopup('lgCommonModalPopup1');parent.showModelPopup('Alert', '', 'warn', '" + (string)GetGlobalResourceObject("Global", NotAllowedAccountStatus).ToString() + "');", true);
                     return;
@@ -302,36 +313,55 @@ namespace HA.HALo.WebApp
                 {
                     if (flagArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);                        
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressUnArchiveMsg) + "');", true);                        
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressUnArchiveMsg) + "');", true);
                     }
                     else
                     {
-                        result = playerArchival.SetPlayerArchive(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
-                        if (result)
+                        DataSet ds = new DataSet();
+                        ds = _configPlayerArchivaldal.SaveBulkPlayerArchive(playerArchiveData, userID, operationType, authorizerID, source);
+                        
+                        if (ds.HasData())
                         {
-                            FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerArchive, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
-                            GetPlayerArchivalStatus(Convert.ToInt64(playerId));
-                            dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
-                            if (dtPlayerArchivalStatus.Rows.Count > 0)
+                            var noOfError = Convert.ToInt32(ds.Tables[0].Rows[0][NoOfErrorRecords]);
+                            if (noOfError > 0)
                             {
-                                archived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
+                                var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                return;
                             }
-                            if (archived)
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            if (result)
                             {
-                                Session[Archived] = true;
-                                btnArchive.Visible = false;
-                                btnRecover.Enabled = true;
-                                btnNotArchive.Enabled = false;
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMsg) + "');", true);                               
+                                FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerArchive, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
+                                GetPlayerArchivalStatus(Convert.ToInt64(playerId));
+                                dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
+                                if (dtPlayerArchivalStatus.Rows.Count > 0)
+                                {
+                                    archived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
+                                }
+                                if (archived)
+                                {
+                                    Session[Archived] = true;
+                                    btnArchive.Visible = false;
+                                    btnRecover.Enabled = true;
+                                    btnNotArchive.Enabled = false;
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(SuccessMsg) + "');", true);
+                                }
+                                else
+                                {
+                                    lbl_Message.Text = (string)Localize(ErrorMsg1);
+                                    lbl_Message.ForeColor = System.Drawing.Color.Red;
+                                }
                             }
                             else
                             {
-                                lbl_Message.Text = (string)Localize(ErrorMsg1);
+                                lbl_Message.Text = (string)Localize(ErrorMsg);
                                 lbl_Message.ForeColor = System.Drawing.Color.Red;
+                                return;
                             }
                         }
                         else
@@ -392,33 +422,52 @@ namespace HA.HALo.WebApp
                 {
                     if (flagUnArchive)
                     {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);                       
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + (string)Localize(InProgressMsg) + "');", true);
                     }
                     else
                     {
-                        result = playerArchival.SetPlayerArchive(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
-                        if (result)
+                        var noOfError = 0;
+                        DataSet ds = new DataSet();
+                        ds = _configPlayerArchivaldal.SaveBulkPlayerArchive(playerArchiveData, userID, operationType, authorizerID, source);
+                        
+                        if (ds.HasData())
                         {
-                            FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerRecovery, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
-                            GetPlayerArchivalStatus(Convert.ToInt64(playerId));
-                            dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
-                            if (dtPlayerArchivalStatus.Rows.Count > 0)
+                            noOfError = Convert.ToInt32(ds.Tables[0].Rows[0][NoOfErrorRecords]);
+                            if (noOfError > 0)
                             {
-                                unArchived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
-                            }                            
-                            if (unArchived)
+                                var errorMessage = Convert.ToString(ds.Tables[ErrorTable].Rows[0][ErrorMessage]);
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
+                                return;
+                            }
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            if (result)
                             {
-                                lbl_Message.Text = (string)Localize(UnarchiveErrorMsg);
-                                lbl_Message.ForeColor = System.Drawing.Color.Red;
+                                FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerRecovery, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
+                                GetPlayerArchivalStatus(Convert.ToInt64(playerId));
+                                dtPlayerArchivalStatus = playerArchival.FetchPlayerArchivalStatus(playerId);
+                                if (dtPlayerArchivalStatus.Rows.Count > 0)
+                                {
+                                    unArchived = dtPlayerArchivalStatus.Rows[0]["Archived"].ToString() != "" ? Convert.ToBoolean(dtPlayerArchivalStatus.Rows[0]["Archived"]) : false;
+                                }
+                                if (unArchived)
+                                {
+                                    lbl_Message.Text = (string)Localize(UnarchiveErrorMsg);
+                                    lbl_Message.ForeColor = System.Drawing.Color.Red;
+                                }
+                                else
+                                {
+                                    Session[Archived] = false;
+                                    btnArchive.Visible = true;
+                                    btnArchive.Enabled = true;
+                                    btnRecover.Visible = false;
+                                    btnNotArchive.Enabled = true;
+                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "RecoverDisplayStatus", "RecoverDisplayStatus();", true);
+                                }
                             }
                             else
                             {
-                                Session[Archived] = false;
-                                btnArchive.Visible = true;
-                                btnArchive.Enabled = true;
-                                btnRecover.Visible = false;
-                                btnNotArchive.Enabled = true;
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "RecoverDisplayStatus", "RecoverDisplayStatus();", true);                               
+                                lbl_Message.Text = (string)Localize(UnarchiveErrorMsg);
+                                lbl_Message.ForeColor = System.Drawing.Color.Red;
                             }
                         }
                         else
@@ -426,7 +475,6 @@ namespace HA.HALo.WebApp
                             lbl_Message.Text = (string)Localize(UnarchiveErrorMsg);
                             lbl_Message.ForeColor = System.Drawing.Color.Red;
                         }
-
                     }
                 }
             }

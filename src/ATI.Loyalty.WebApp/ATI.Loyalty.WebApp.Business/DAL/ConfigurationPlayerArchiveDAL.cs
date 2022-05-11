@@ -12,6 +12,7 @@ using System.Data.SqlClient;
 using BUSINESS.PlayerArchiveModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Shared.Interface;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace BUSINESS.DAL
 {
@@ -23,9 +24,6 @@ namespace BUSINESS.DAL
         private readonly ILoggingManagerWrapper _loggerDebug;
 
         #region String Constant
-
-        private const string Archive = "Archive";
-        private const string UnArchive = "UnArchive";
 
         private const string SaveBulkPlayerArchives = "SaveBulkPlayerArchive";
         private const string SaveAndUpdateConfigurationPlayerArchiveDAL = "SaveAndUpdateConfigurationPlayerArchiveDAL";
@@ -122,7 +120,10 @@ namespace BUSINESS.DAL
 
             DataSet ds = new DataSet();
             string procName = string.Empty;
-            if (operationType == Archive || operationType == UnArchive)
+            if (operationType.Equals(PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription(),StringComparison.InvariantCultureIgnoreCase) 
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.Archive.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription(), StringComparison.InvariantCultureIgnoreCase)
+                || operationType.Equals(PlayerArchiveOperationTypeEnum.UnArchive.GetDescription(), StringComparison.InvariantCultureIgnoreCase))
             {
                 procName = UspPlayerArchivingDetailsMassUploadIns;
             }
@@ -130,7 +131,6 @@ namespace BUSINESS.DAL
             {
                 procName = UspPlayerArchivingDoNotArchiveMassUploadIns;
             }
-
 
             Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
@@ -147,9 +147,9 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, Source, DbType.String, source);
-                        dbCommand.CommandTimeout = 120;
+                        dbCommand.CommandTimeout = 300;
                         ds = database.ExecuteDataSet(dbCommand);
-
+                        
                         scope.Complete();
 
                     }
