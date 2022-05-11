@@ -31,6 +31,14 @@
             spinner.style.display = "none";
         }
 
+        function isSpecialKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            if ((charCode >= 65 && charCode <= 91) || (charCode >= 97 && charCode <= 123) || charCode == 45 || charCode == 95)
+                return true;
+            return false;
+        }
+
+
         function SearchMechanism(sender) {
             var selectionEl;
             var tb;
@@ -373,11 +381,11 @@
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft" > <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>                                                              
-                                                            <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" onkeypress="return isSpecialKey(event)" runat="server"  OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>                                                            
-                                                            <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged" ></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" onkeypress="return isSpecialKey(event)" AutoPostBack="true" runat="server"  OnTextChanged="txtTripTypeDescriptionMain_TextChanged" ></asp:TextBox>
                                                         </div>
                                                     </div>
                                                     <div class="row form-group">
@@ -1232,7 +1240,7 @@
                     }
                 });
             });
-        });
+        });        
 
         function LaunchAlertPopUp() {
             $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
