@@ -785,9 +785,27 @@ namespace HA.HALo.WebApp
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
+                if (CheckStringForSpecialCharacters(txtPropertyGroupName.Text.Trim()))
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("GROUP_NAME_SPECIAL_CHARACTERS");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (CheckStringForSpecialCharacters(txtPropertyGroupDescription.Text.Trim()))
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("GROUP_DESCRIPTION_SPECIAL_CHARACTERS");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (lstPropertyGroupsInclude.Items.Count == 0)
                 {
                     lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if (IsPropertyGroupUnChanged())
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
@@ -842,7 +860,56 @@ namespace HA.HALo.WebApp
                 ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.Message);
             }            
             return isChanged;
-        }       
+        }
+
+        private bool IsPropertyGroupUnChanged()
+        {
+            bool isUnchanged = false;
+            try
+            {
+                if (lstPropertyGroupSearch.SelectedIndex >= 0)
+                {
+                    TripsModelsRef.PropertyGroups propertyGroups = ApiHelper.RestApiAccess.GetPropertyGroupById(Convert.ToInt64(lstPropertyGroupSearch.SelectedValue));
+                    if (propertyGroups != null)
+                    {
+                        if (string.Equals(propertyGroups.Name, txtPropertyGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(propertyGroups.Description, txtPropertyGroupDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            && propertyGroups.Active == chkPropertyGroupActive.Checked
+                            && HasPropertiesInPropertyGroupChanged(propertyGroups.PropertyGroupsProperties))
+                        {
+                            isUnchanged = true;
+                        }
+                    }
+                }
+                else
+                {
+                    isUnchanged = txtPropertyGroupName.Text.Trim() == string.Empty 
+                                && txtPropertyGroupDescription.Text.Trim() == string.Empty 
+                                && chkPropertyGroupActive.Checked == false
+                                && lstPropertyGroupsInclude.Items.Count == 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.Message);
+            }
+            return isUnchanged;
+        }
+
+        private bool HasPropertiesInPropertyGroupChanged(List<TripsModelsRef.Property> properties)
+        {
+            bool isChanged = false;
+            var lstProperties = new List<TripsModelsRef.Property>();
+            for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
+            {
+                lstProperties.Add(new TripsModelsRef.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value), PropertyName = lstPropertyGroupsInclude.Items[i].Text.Trim() });
+            }
+            if (!lstProperties.Equals(properties))
+            {
+                isChanged = true;
+            }
+            return isChanged;
+        }
 
         #endregion
 
@@ -974,6 +1041,12 @@ namespace HA.HALo.WebApp
                 lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
+
+                //Tooltip for all items of listbox
+                foreach (ListItem lst in lstPropertyGroupSearch.Items)
+                {
+                    lst.Attributes.Add("title", lst.Text);
+                }
                 DisableControls();
             }
             catch (Exception ex)
@@ -1624,7 +1697,12 @@ namespace HA.HALo.WebApp
             }
             if(pnlTripPropertyGroup.Visible)
             {
-
+                if(!IsPropertyGroupUnChanged())
+                {
+                    Trip_Action = trip_Action;
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+                    IsWarningPopupOpen = true;
+                }
             }
             if(pnlTripCriteria.Visible)
             {

@@ -315,4 +315,10 @@
   <data name="MANAGE_TRIP_DEFINITIONS" xml:space="preserve">
     <value>Manage Trip Definitions</value>
   </data>
+  <data name="GROUP_DESCRIPTION_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Group Description cannot contain special characters.</value>
+  </data>
+  <data name="GROUP_NAME_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Group Name cannot contain special characters.</value>
+  </data>
 </root>
