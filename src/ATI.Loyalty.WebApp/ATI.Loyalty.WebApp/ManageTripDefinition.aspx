@@ -1080,7 +1080,7 @@
                                     <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
                                 </div>
                             </ProgressTemplate>
-                        </asp:UpdateProgress>
+                        </asp:UpdateProgress>      
 
                     </ContentTemplate>
 
@@ -1093,6 +1093,40 @@
     <asp:PostBackTrigger ControlID="btnTripViews" />
 
 </Triggers>--%>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
+    <div id="ViewWarningModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title"><%= Localize("MANAGE_TRIP_DEFINITIONS") %></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upWarningModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <span> <%=Localize("CONTINUE_TEXT") %></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="Cancel" CssClass="btn small btn-secondary" OnClick="btnDialogCancel_Click" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="OK" CssClass="btn small btn-primary" OnClick="btnDialogOK_Click" />
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
                 </asp:UpdatePanel>
             </div>
         </div>
@@ -1203,6 +1237,14 @@
         function LaunchAlertPopUp() {
             $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
         }
+
+        function ShowWarningModal() {
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+
+        function HideWarningModal() {
+            $('#ViewWarningModal').modal('hide');
+        };
 
     </script>
 </asp:Content>
