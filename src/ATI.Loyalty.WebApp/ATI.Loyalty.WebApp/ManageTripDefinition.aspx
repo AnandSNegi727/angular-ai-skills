@@ -678,7 +678,7 @@
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblPropertyGroupDescription" runat="server" Text="<%$Resources:DESCRIPTION %>"></asp:Label>
-                                                            <asp:TextBox ID="txtPropertyGroupDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtPropertyGroupDescription" MaxLength="50" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3 p-4">
                                                             <asp:Label ID="lblDummyLabel" runat="server"></asp:Label>
