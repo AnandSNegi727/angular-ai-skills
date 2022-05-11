@@ -373,11 +373,11 @@
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft" > <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>                                                              
-                                                            <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>                                                            
-                                                            <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged" ></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged" ></asp:TextBox>
                                                         </div>
                                                     </div>
                                                     <div class="row form-group">
