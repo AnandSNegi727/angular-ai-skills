@@ -16,7 +16,6 @@ namespace GiftPointsRedemptionClient.DAL
     public class PlayerPinDAL
     {
         static readonly Database db = InitializeDatabase();
-
         private static Database InitializeDatabase()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
