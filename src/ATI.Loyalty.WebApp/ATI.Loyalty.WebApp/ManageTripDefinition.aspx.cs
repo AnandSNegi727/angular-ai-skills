@@ -140,7 +140,7 @@ namespace HA.HALo.WebApp
             if (pnlTripType.Visible)
             {
                 txtTripTypeMain.Enabled = true;
-                txtTripTypeDescriptionMain.Enabled = true;
+                txtTripTypeDescriptionMain.Enabled = true;                
             }
             ResetControls();
         }
@@ -993,16 +993,13 @@ namespace HA.HALo.WebApp
             bool HasSpecialCharacters = false;  
             if(!string.IsNullOrEmpty(InputString))
             {
-                if (InputString.All(x => char.IsLetterOrDigit(x) || char.IsWhiteSpace(x)))
+                if (InputString.All(x => char.IsLetterOrDigit(x) || char.IsWhiteSpace(x) || x == 95 || x == 45))
                 {
                     HasSpecialCharacters = false;
                 }   
                 else
                 {
-                    if (!InputString.Contains("-") || !InputString.Contains("_"))
-                    {
-                        HasSpecialCharacters = true;
-                    }
+                    HasSpecialCharacters = true;
                 }
             }            
             return HasSpecialCharacters;
@@ -1333,12 +1330,14 @@ namespace HA.HALo.WebApp
             {
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeDescriptionMain.Text = string.Empty;
+                txtTripTypeMain.ToolTip = string.Empty;
+                txtTripTypeDescriptionMain.ToolTip = string.Empty;
                 txtTripTypeDescriptionMain.Enabled = true;
                 txtTripTypeMain.Enabled = true;
                 btnSave.Visible = true;
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
-                lblTripTypeErrorMessage.Text = string.Empty;
+                lblTripTypeErrorMessage.Text = string.Empty;                
             }
             if (pnlTripPropertyGroup.Visible)
             {

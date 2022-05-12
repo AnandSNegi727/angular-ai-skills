@@ -29,10 +29,13 @@ namespace HA.HALo.WebApp.UserControls
         public delegate void PageIndexChangedEventHandler(object sender, EventArgs e);
         public event PageIndexChangedEventHandler PageIndexChanged;
 
-       
+
         #endregion
 
         #region Properties
+        public bool CheckBoxVisible { get; set; } = false;
+        public bool CheckBoxChecked { get; set; } = false;
+
         public object DataSource { get; set; }
         public string[] DataKeyNames { get; set; }
         public bool ActionVisible { get; set; } = true;
@@ -124,6 +127,10 @@ namespace HA.HALo.WebApp.UserControls
                 e.Row.Cells.Add(cell);
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
+                    CheckBox lblCheckBox = (CheckBox)e.Row.FindControl("chkActive");
+                    lblCheckBox.Visible = CheckBoxVisible;
+                    lblCheckBox.Checked = CheckBoxChecked;
+
                     LinkButton lblAction = (LinkButton)e.Row.FindControl("btnDelete");
                     lblAction.CssClass = ActionCss;
                     lblAction.Visible = ActionVisible;
