@@ -2660,9 +2660,12 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
-		<row><td>Base_URL</td><td>DB_CONNECTIONSTRING_Changeset</td><td>http://localhost:2300/</td><td>http://[EDIT_IP]:[EDIT_PORT]/</td><td>1</td><td>5</td></row>
-		<row><td>DNS_Name</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DNS_NAME**</td><td>[EDIT_IP]</td><td>1</td><td>6</td></row>
-		<row><td>connectionstring</td><td>DB_CONNECTIONSTRING_Changeset</td><td>data source=localhost;initial catalog=HALOCOREDB;user id=*USERID*;password=*PASSWORD*;multipleactiveresultsets=True</td><td>data source=[EDIT_DB_SERVER];initial catalog=[EDIT_DB_NAME];user id=[EDIT_DB_USER];password=[EDIT_DB_PASSWORD];multipleactiveresultsets=True</td><td>0</td><td>1</td></row>
+		<row><td>DBName</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBNAME**</td><td>[EDIT_DB_NAME]</td><td>1</td><td>2</td></row>
+		<row><td>DBPass</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>1</td><td>4</td></row>
+		<row><td>DBServer</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>1</td><td>1</td></row>
+		<row><td>DBUser</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>1</td><td>3</td></row>
+		<row><td>Host</td><td>URLChangeset</td><td>**IPADDRESS**</td><td>[EDIT_IP]</td><td>1</td><td>2</td></row>
+		<row><td>Port</td><td>URLChangeset</td><td>**PORTNO**</td><td>[EDIT_PORT]</td><td>1</td><td>1</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -2675,6 +2678,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
 		<row><td>DB_CONNECTIONSTRING_Changeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>URLChangeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>2</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
