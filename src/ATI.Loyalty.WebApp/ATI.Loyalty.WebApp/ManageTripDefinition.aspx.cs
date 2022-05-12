@@ -42,6 +42,13 @@ namespace HA.HALo.WebApp
         private const string BtnTripPropertyGroup = "btnTripPropertyGroup";
         private const string BtnTripViews = "btnTripViews";
         private const string BtnTripsDetailView = "btnTripsDetailView";
+        private const string DDLPERIOD1 = "ddlPeriod1";
+        private const string DDLPERIOD2 = "ddlPeriod2";
+        private const string DDLPERIOD3 = "ddlPeriod3";
+        private const string DDLPERIOD4 = "ddlPeriod4";
+        private const string DDLPERIOD5 = "ddlPeriod5";
+        private const string DDLPERIOD6 = "ddlPeriod6";
+
         #endregion
 
         #region Private Variables
@@ -861,7 +868,7 @@ namespace HA.HALo.WebApp
             string message = string.Empty;
             switch (control)
             {
-                case "ddlPeriod1":
+                case DDLPERIOD1:
                     if(isDatePicker)
                     {
                         if(string.IsNullOrEmpty(txtStartDate1.Text))
@@ -881,7 +888,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                     break;
-                case "ddlPeriod2":
+                case DDLPERIOD2:
                     if (isDatePicker)
                     {
                         if (string.IsNullOrEmpty(txtStartDate2.Text))
@@ -901,7 +908,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                     break;
-                case "ddlPeriod3":
+                case DDLPERIOD3:
                     if (isDatePicker)
                     {
                         if (string.IsNullOrEmpty(txtStartDate3.Text))
@@ -921,7 +928,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                     break;
-                case "ddlPeriod4":
+                case DDLPERIOD4:
                     if (isDatePicker)
                     {
                         if (string.IsNullOrEmpty(txtStartDate4.Text))
@@ -941,7 +948,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                     break;
-                case "ddlPeriod5":
+                case DDLPERIOD5:
                     if (isDatePicker)
                     {
                         if (string.IsNullOrEmpty(txtStartDate5.Text))
@@ -961,7 +968,7 @@ namespace HA.HALo.WebApp
                         }
                     }
                     break;
-                case "ddlPeriod6":
+                case DDLPERIOD6:
                     if (isDatePicker)
                     {
                         if (string.IsNullOrEmpty(txtStartDate6.Text))
@@ -1590,12 +1597,6 @@ namespace HA.HALo.WebApp
             ManageBaseReinvestmentDal manageDal = new ManageBaseReinvestmentDal();
             List<LookupInfo> stList = manageDal.GetRatingTypeList();
             // Rating type drop down
-            ddlRatingType.DataSource = stList;
-            ddlRatingType.DataTextField = "Name";
-            ddlRatingType.DataValueField = "ID";
-            ddlRatingType.DataBind();
-
-            //Filter drop down
             ddlRatingType.DataSource = stList;
             ddlRatingType.DataTextField = "Name";
             ddlRatingType.DataValueField = "ID";
@@ -2380,7 +2381,7 @@ namespace HA.HALo.WebApp
         {
             switch (control)
             {
-                case "ddlPeriod1":
+                case DDLPERIOD1:
                     if (isReset)
                     {
                         divPeriod1.Visible = false;
@@ -2395,7 +2396,7 @@ namespace HA.HALo.WebApp
                     }
 
                     break;
-                case "ddlPeriod2":
+                case DDLPERIOD2:
                     if (isReset)
                     {
                         divPeriod2.Visible = false;
@@ -2410,7 +2411,7 @@ namespace HA.HALo.WebApp
                         divPeriod22.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod3":
+                case DDLPERIOD3:
                     if (isReset)
                     {
                         divPeriod3.Visible = false;
@@ -2425,7 +2426,7 @@ namespace HA.HALo.WebApp
                         divPeriod32.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod4":
+                case DDLPERIOD4:
                     if (isReset)
                     {
                         divPeriod4.Visible = false;
@@ -2440,7 +2441,7 @@ namespace HA.HALo.WebApp
                         divPeriod42.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod5":
+                case DDLPERIOD5:
                     if (isReset)
                     {
                         divPeriod5.Visible = false;
@@ -2455,7 +2456,7 @@ namespace HA.HALo.WebApp
                         divPeriod52.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod6":
+                case DDLPERIOD6:
                     if (isReset)
                     {
                         divPeriod6.Visible = false;
