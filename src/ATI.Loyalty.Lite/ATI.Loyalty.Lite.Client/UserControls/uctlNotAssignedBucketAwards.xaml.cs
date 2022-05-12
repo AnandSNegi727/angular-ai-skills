@@ -125,12 +125,12 @@ namespace HALo.SideCar.Client.UserControls
                     ClientManager.Message = "No award found.";
 
                 NoPlayerOffers.Content = ClientManager.Message;
-                playerAwardsXamlGrid.Visibility = Visibility.Collapsed;
+                playerNotAssignedAwardsXamlGrid.Visibility = Visibility.Collapsed;
             }
             else
             {
-                playerAwardsXamlGrid.ItemsSource = playerAssignedBucketAward;
-                playerAwardsXamlGrid.Visibility = Visibility.Visible;
+                playerNotAssignedAwardsXamlGrid.ItemsSource = playerAssignedBucketAward;
+                playerNotAssignedAwardsXamlGrid.Visibility = Visibility.Visible;
                 NoPlayerOffers.Content = "";
             }
         }
@@ -225,7 +225,7 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="e">The <see cref="Infragistics.Controls.Grids.CellClickedEventArgs" /> instance containing the event data.</param>
         private void playerAwardsXamlGrid_CellClicked(object sender, CellClickedEventArgs e)
         {
-            BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
+            BucketAward selectedAward = (BucketAward)this.playerNotAssignedAwardsXamlGrid.ActiveItem;
             lblOfferReserve.Content = string.Empty;
             if (selectedAward != null && selectedAward is BucketAward)
             {
@@ -268,7 +268,7 @@ namespace HALo.SideCar.Client.UserControls
             int bucketViewId = 0;
             ConfirmBox.Visibility = Visibility.Hidden;
 
-            BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
+            BucketAward selectedAward = (BucketAward)this.playerNotAssignedAwardsXamlGrid.ActiveItem;
 
             if (selectedAward != null)
             {
@@ -308,7 +308,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-                BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
+                BucketAward selectedAward = (BucketAward)this.playerNotAssignedAwardsXamlGrid.ActiveItem;
                 ClientManager.CurrentSelectedAwardId = selectedAward.ID;
                 UIHelper.LoadComponent(this.Parent, UIHelper.BucketAwardDetail);
             }
@@ -358,7 +358,7 @@ namespace HALo.SideCar.Client.UserControls
                     return;
                 }
 
-                BucketAward selectedAward = (BucketAward)this.playerAwardsXamlGrid.ActiveItem;
+                BucketAward selectedAward = (BucketAward)this.playerNotAssignedAwardsXamlGrid.ActiveItem;
 
                 ClientManager.ConfirmUpdateMessage = string.Format("{3} Add award {0} to player {1} - {2}?"
                     , selectedAward.NAME
@@ -420,8 +420,8 @@ namespace HALo.SideCar.Client.UserControls
             {
                 PrivateCmbBox.Visibility = DialogLabelMessagePrivate.Visibility = Visibility.Collapsed;
                 SearchNotAssignedAward.Margin = new Thickness(630, 0, 0, 0);
-                if (playerAwardsXamlGrid.Rows.Count > 0)
-                    playerAwardsXamlGrid.Columns.Where(x => x.HeaderText == ISPRIVATECOLUMNHEADERTEXT).FirstOrDefault().Visibility = Visibility.Collapsed;
+                if (playerNotAssignedAwardsXamlGrid.Rows.Count > 0)
+                    playerNotAssignedAwardsXamlGrid.Columns.Where(x => x.HeaderText == ISPRIVATECOLUMNHEADERTEXT).FirstOrDefault().Visibility = Visibility.Collapsed;
             }
         }
     }
