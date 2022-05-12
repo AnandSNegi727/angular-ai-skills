@@ -733,7 +733,7 @@
                                                             <asp:ListBox ID="lstPropertyGroupsInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </div>
-                                                    <div class="row form-group">
+                                                    <div class="row">
                                                         <div class="col-12 col-md-12 text-center">
                                                             <asp:Label ID="lblTripPropertyGroupErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                                         </div>
@@ -1009,7 +1009,7 @@
                                                                                     </asp:LinkButton>
                                                                                 </div>
                                                                             </div>
-                                                         <div class="row form-group ml-4">
+                                                         <div class="row ml-4">
                                                         <div class="col-12 col-md-12 text-center">
                                                             <asp:Label ID="lblTripViewsError" ForeColor="Red" runat="server"></asp:Label>
                                                         </div>
