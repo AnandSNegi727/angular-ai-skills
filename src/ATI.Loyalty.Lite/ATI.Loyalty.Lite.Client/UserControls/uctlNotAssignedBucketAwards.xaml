@@ -89,7 +89,7 @@
                 </StackPanel>
                 <StackPanel Grid.Row="3" Name="ViewPlayerOffersStackPanel" Margin="0,0,0,15">
                     <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="995">
-                        <ig:XamGrid Width="995" Height="375" CellClicked="playerAwardsXamlGrid_CellClicked" Background="GhostWhite" IsAlternateRowsEnabled="False" Name="playerAwardsXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="playerAwardsXamlGrid_PreviewMouseLeftButtonUp">
+                        <ig:XamGrid Width="995" Height="375" CellClicked="playerAwardsXamlGrid_CellClicked" Background="GhostWhite" IsAlternateRowsEnabled="False" Name="playerNotAssignedAwardsXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="playerAwardsXamlGrid_PreviewMouseLeftButtonUp">
                             <ig:XamGrid.Columns>
                                 <ig:TextColumn Key="ID" Visibility="Hidden" IsReadOnly="True" TextWrapping="Wrap">
                                     <ig:TextColumn.HeaderTemplate >
