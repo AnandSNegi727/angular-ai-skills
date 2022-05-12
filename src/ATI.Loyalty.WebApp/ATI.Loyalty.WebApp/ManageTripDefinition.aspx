@@ -31,6 +31,7 @@
             spinner.style.display = "none";
         }
 
+
         function SearchMechanism(sender) {
             var selectionEl;
             var tb;
@@ -136,7 +137,7 @@
             }
             var newOptions = $el.data("options").filter(function () {
                 var text = $(this).text();
-                text = text.toLowerCase();                
+                text = text.toLowerCase();
                 var matchedData = text.indexOf(str) >= 0 ? text : null;
                 return matchedData;
             });
@@ -165,7 +166,7 @@
                     $('#expandCard').removeAttr("style");
                 }
             }
-        }        
+        }
 
     </script>
 </asp:Content>
@@ -246,7 +247,7 @@
 
                                                             </li>
                                                             <li class="nav-item">
-                                                                     <asp:LinkButton ID="btnTripsDetailView" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Details Views" ToolTip="Trip Views" />
+                                                                <asp:LinkButton ID="btnTripsDetailView" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Details Views" ToolTip="Trip Views" />
                                                             </li>
                                                         </ul>
                                                     </div>
@@ -311,9 +312,9 @@
                                                                     <div class="col col-md">
                                                                         <div class="form-check">
                                                                             <asp:CheckBox ID="chkCloseTrip" Text='<%$Resources:CLOSE_TRIP%>' runat="server" />
+                                                                        </div>
                                                                     </div>
-                                                                 </div>
-                                                                   
+
                                                                 </div>
 
                                                                 <div class="form-check">
@@ -370,19 +371,21 @@
                                                     </div>
                                                 </asp:Panel>
                                                 <asp:Panel ID="pnlTripType" runat="server" Visible="false">
-                                                    <div class="row">
-                                                        <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft" > <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>                                                              
-                                                            <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
+                                                    <div class="card-body" style="min-height: 120px;">
+                                                        <div class="row">
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft"> <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>
+                                                                <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
+                                                            </div>
+                                                            <div class="form-group col-3 col-md-3">
+                                                                <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
+                                                                <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged"></asp:TextBox>
+                                                            </div>
                                                         </div>
-                                                        <div class="form-group col-3 col-md-3">
-                                                            <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>                                                            
-                                                            <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged" ></asp:TextBox>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row form-group">
-                                                        <div class="col-12 col-md-12 text-center">
-                                                            <asp:Label ID="lblTripTypeErrorMessage" ForeColor="Red" runat="server"></asp:Label>
+                                                        <div class="row">
+                                                            <div class="col-12 col-md-12 text-center">
+                                                                <asp:Label ID="lblTripTypeErrorMessage" ForeColor="Red" runat="server"></asp:Label>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </asp:Panel>
@@ -749,7 +752,7 @@
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                         <div class="col-3 col-md-3" id="divPeriod1" runat="server">
+                                                        <div class="col-3 col-md-3" id="divPeriod1" runat="server">
                                                             <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod11" runat="server">
@@ -772,7 +775,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                       
+
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-2 col-md-2">
@@ -812,7 +815,7 @@
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                        <div class="col-3 col-md-3" id="divPeriod3"  runat="server">
+                                                        <div class="col-3 col-md-3" id="divPeriod3" runat="server">
                                                             <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod31" runat="server">
@@ -844,7 +847,7 @@
                                                             <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="col-3 col-md-3" id="divPeriod4" runat="server">
-                                                            <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" runat="server" ></asp:TextBox>
+                                                            <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod41" runat="server">
                                                             <div class="form-group">
@@ -886,7 +889,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                       </div>
+                                                        </div>
                                                         <div class="col-2 col-md-2" id="divPeriod52" runat="server">
                                                             <div class="form-group">
                                                                 <div class="input-group date datePicker" id="endDate5" data-target-input="nearest">
@@ -905,7 +908,7 @@
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                         <div class="col-3 col-md-3" id="divPeriod6" runat="server">
+                                                        <div class="col-3 col-md-3" id="divPeriod6" runat="server">
                                                             <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod61" runat="server">
@@ -978,22 +981,22 @@
                                                                 runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
-                                                         <div class="col-2 col-md-2">
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
+                                                        <div class="col-2 col-md-2">
+                                                            <div class="row text-center">
+                                                                <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
                                                         <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryDown" CssClass="btn btn-sm" OnClick="btnExtDown_Click">
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                            <div class="row text-center">
+                                                                <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryDown" CssClass="btn btn-sm" OnClick="btnExtDown_Click">
                                                             <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                            </div>
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </asp:Panel>
                                                 <asp:Panel ID="pnlTripDetailsView" runat="server" Visible="false">
-                                                      <div class="row">
+                                                    <div class="row">
                                                         <div class="form-group col-5 col-md-5">
                                                             <asp:Label ID="lblTripsDetailsViewExclude" runat="server" Text="Do Not Display"></asp:Label>
                                                         </div>
@@ -1037,18 +1040,18 @@
                                                                 runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstTripsDetailsViewInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
-                                                         <div class="col-2 col-md-2">
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="lnkMoveTripDetailsUp"  CssClass="btn btn-sm" OnClick="btnExtUp_Click">
+                                                        <div class="col-2 col-md-2">
+                                                            <div class="row text-center">
+                                                                <asp:LinkButton runat="server" ID="lnkMoveTripDetailsUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
                                                         <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="lnkMoveTripDetailsDown"  CssClass="btn btn-sm" OnClick="btnExtDown_Click">
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                            <div class="row text-center">
+                                                                <asp:LinkButton runat="server" ID="lnkMoveTripDetailsDown" CssClass="btn btn-sm" OnClick="btnExtDown_Click">
                                                             <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                            </div>
+                                                                </asp:LinkButton>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="row form-group">
                                                         <div class="col-12 col-md-12 text-center">
@@ -1080,7 +1083,7 @@
                                     <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
                                 </div>
                             </ProgressTemplate>
-                        </asp:UpdateProgress>      
+                        </asp:UpdateProgress>
 
                     </ContentTemplate>
 
@@ -1112,7 +1115,7 @@
                         <div class="modal-body">
                             <div class="row">
                                 <div class="form-group col-12 col-md-12 text-center">
-                                    <span> <%=Localize("CONTINUE_TEXT") %></span>
+                                    <span><%=Localize("CONTINUE_TEXT") %></span>
                                 </div>
                             </div>
 
