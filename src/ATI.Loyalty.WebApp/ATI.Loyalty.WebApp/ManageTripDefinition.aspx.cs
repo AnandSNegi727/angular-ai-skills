@@ -549,7 +549,6 @@ namespace HA.HALo.WebApp
                     tripPropertyGroup.Active = chkPropertyGroupActive.Checked;
                     tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
                     tripPropertyGroup.Name = txtPropertyGroupName.Text.Trim();
-                    tripPropertyGroup.InterfaceId = (Int16)InterfacesEnum.Trip;
                     List<TripsModelsRef.Property> lstProperties = new List<TripsModelsRef.Property>();
 
                     for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
@@ -788,6 +787,12 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripPropertyGroup.Visible)
             {
+                if (IsPropertyGroupUnChanged())
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
                 {
                     lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
@@ -811,13 +816,7 @@ namespace HA.HALo.WebApp
                     lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
-                }
-                if (IsPropertyGroupUnChanged())
-                {
-                    lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
-                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
-                    return false;
-                }
+                }                
             }
             if (pnlTripViews.Visible)
             {
@@ -1064,7 +1063,7 @@ namespace HA.HALo.WebApp
                 {
                     isUnchanged = txtPropertyGroupName.Text.Trim() == string.Empty 
                                 && txtPropertyGroupDescription.Text.Trim() == string.Empty 
-                                && chkPropertyGroupActive.Checked == false
+                                && chkPropertyGroupActive.Checked == true
                                 && lstPropertyGroupsInclude.Items.Count == 0;
                 }
             }
@@ -1352,7 +1351,7 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupName.Enabled = true;
                 txtPropertyGroupDescription.Text = string.Empty;
                 txtPropertyGroupDescription.Enabled = true;
-                chkPropertyGroupActive.Checked = false;
+                chkPropertyGroupActive.Checked = true;
                 chkPropertyGroupActive.Enabled = true;
                 lstPropertyGroupsExclude.Enabled = true;
                 lstPropertyGroupsInclude.Enabled = true;
