@@ -25,6 +25,8 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
+using HA.Flex.DAL;
+using BUSINESS.DAL;
 
 namespace HA.HALo.WebApp
 {
@@ -40,6 +42,13 @@ namespace HA.HALo.WebApp
         private const string BtnTripPropertyGroup = "btnTripPropertyGroup";
         private const string BtnTripViews = "btnTripViews";
         private const string BtnTripsDetailView = "btnTripsDetailView";
+        private const string DDLPERIOD1 = "ddlPeriod1";
+        private const string DDLPERIOD2 = "ddlPeriod2";
+        private const string DDLPERIOD3 = "ddlPeriod3";
+        private const string DDLPERIOD4 = "ddlPeriod4";
+        private const string DDLPERIOD5 = "ddlPeriod5";
+        private const string DDLPERIOD6 = "ddlPeriod6";
+
         #endregion
 
         #region Private Variables
@@ -810,9 +819,182 @@ namespace HA.HALo.WebApp
                     return false;
                 }
             }
+            if (pnlTripViews.Visible)
+            {
+                string errorMessage = string.Empty;
+                if (ddlPeriod1.SelectedIndex == 0 && ddlPeriod2.SelectedIndex == 0
+                    && ddlPeriod3.SelectedIndex == 0 && ddlPeriod4.SelectedIndex == 0
+                    && ddlPeriod5.SelectedIndex == 0 && ddlPeriod6.SelectedIndex == 0)
+                {
+                    lblTripViewsError.Text = "Please select at least one Comparison Period";
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
+                }
+                errorMessage =  ValidateDropDownsForComparisonPeriod(ddlPeriod1);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod2);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod3);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod4);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod5);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod6);
+
+                if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    errorMessage = errorMessage.Substring(1);
+                    lblTripViewsError.Text = "Please provide values for: " + errorMessage ;
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+                if(lstDisplay.Items.Count == 0)
+                {
+                    lblTripViewsError.Text = "Please select at least one Trip Data Point to display.";
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
+                }
+                
+            }
             return true;
         }       
 
+        private string ValidateDropDownsForComparisonPeriod(DropDownList dropDownList)
+        {
+            string message  = string.Empty;
+            if(dropDownList.SelectedIndex != 0)
+            {
+                bool isDatePicker = dropDownList.SelectedItem.Text.Equals("Custom Date", StringComparison.InvariantCultureIgnoreCase);
+                message = ControlsToValidate(dropDownList.ID.ToString(), isDatePicker);
+            }
+            return message;
+        }
+        private string ControlsToValidate(string control, bool isDatePicker)
+        {
+            string message = string.Empty;
+            switch (control)
+            {
+                case DDLPERIOD1:
+                    if(isDatePicker)
+                    {
+                        if(string.IsNullOrEmpty(txtStartDate1.Text))
+                        {
+                            message = ",Start Date for Period 1";
+                        }
+                        if(string.IsNullOrEmpty(txtEndDate1.Text))
+                        {
+                            message += ",End Date for Period 1";
+                        }
+                    }
+                    else
+                    {
+                        if(string.IsNullOrEmpty(txtPeriod1.Text.Trim()))
+                        {
+                            message = ",Period 1";
+                        }
+                    }
+                    break;
+                case DDLPERIOD2:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate2.Text))
+                        {
+                            message = ",Start Date for Period 2";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate2.Text))
+                        {
+                            message += ",End Date for Period 2";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod2.Text.Trim()))
+                        {
+                            message = ",Period 2";
+                        }
+                    }
+                    break;
+                case DDLPERIOD3:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate3.Text))
+                        {
+                            message = ",Start Date for Period 3";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate3.Text))
+                        {
+                            message += ",End Date for Period 3";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod3.Text.Trim()))
+                        {
+                            message = ",Period 3";
+                        }
+                    }
+                    break;
+                case DDLPERIOD4:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate4.Text))
+                        {
+                            message = ",Start Date for Period 4";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate4.Text))
+                        {
+                            message += ",End Date for Period 4";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod4.Text.Trim()))
+                        {
+                            message = ",Period 4";
+                        }
+                    }
+                    break;
+                case DDLPERIOD5:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate5.Text))
+                        {
+                            message = ",Start Date for Period 5";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate5.Text))
+                        {
+                            message += ",End Date for Period 5";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod5.Text.Trim()))
+                        {
+                            message = ",Period 5";
+                        }
+                    }
+                    break;
+                case DDLPERIOD6:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate6.Text))
+                        {
+                            message = ",Start Date for Period 6";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate6.Text))
+                        {
+                            message += ",End Date for Period 6";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod6.Text.Trim()))
+                        {
+                            message = ",Period 6";
+                        }
+                    }
+
+                    break;
+                default:
+
+                    break;
+            }
+            return message;
+        }
         private bool CheckStringForSpecialCharacters(string InputString)
         {
             bool HasSpecialCharacters = false;  
@@ -920,6 +1102,7 @@ namespace HA.HALo.WebApp
             }
             return isChanged;
         }
+
         #endregion
 
         /// <summary>
@@ -1387,7 +1570,7 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// Populates the property.
         /// </summary>
-        private void PopulateProperty(ListBox lstBox)
+        private void PopulateProperty(ListBox lstBox, bool isMultiselect = false)
         {
             var propertyIds = Session["AssignedProperties"];
 
@@ -1398,6 +1581,30 @@ namespace HA.HALo.WebApp
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
+                if(isMultiselect)
+                {
+                    foreach (ListItem property in lstBox.Items)
+                    {
+                        property.Selected = true;
+                    }
+                }
+                
+            }
+        }
+
+        private void PopulateRatingType()
+        {
+            ManageBaseReinvestmentDal manageDal = new ManageBaseReinvestmentDal();
+            List<LookupInfo> stList = manageDal.GetRatingTypeList();
+            // Rating type drop down
+            ddlRatingType.DataSource = stList;
+            ddlRatingType.DataTextField = "Name";
+            ddlRatingType.DataValueField = "ID";
+            ddlRatingType.DataBind();
+
+            foreach (ListItem ratingType in ddlRatingType.Items)
+            {
+                ratingType.Selected = true;
             }
         }
 
@@ -1991,8 +2198,15 @@ namespace HA.HALo.WebApp
 
             dropDown.SelectedIndex = 0;
         }
+
+        private void GetRatingTypes()
+        {
+
+        }
         private void GetTripViewForEnterpriseLevel()
         {
+            PopulateProperty(ddlProperty,true);
+            PopulateRatingType();
             //Get the period Attributes
             List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<TripsModelsRef.TripViews.TripPeriodAttributes>();
             //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
@@ -2167,7 +2381,7 @@ namespace HA.HALo.WebApp
         {
             switch (control)
             {
-                case "ddlPeriod1":
+                case DDLPERIOD1:
                     if (isReset)
                     {
                         divPeriod1.Visible = false;
@@ -2182,7 +2396,7 @@ namespace HA.HALo.WebApp
                     }
 
                     break;
-                case "ddlPeriod2":
+                case DDLPERIOD2:
                     if (isReset)
                     {
                         divPeriod2.Visible = false;
@@ -2197,7 +2411,7 @@ namespace HA.HALo.WebApp
                         divPeriod22.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod3":
+                case DDLPERIOD3:
                     if (isReset)
                     {
                         divPeriod3.Visible = false;
@@ -2212,7 +2426,7 @@ namespace HA.HALo.WebApp
                         divPeriod32.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod4":
+                case DDLPERIOD4:
                     if (isReset)
                     {
                         divPeriod4.Visible = false;
@@ -2227,7 +2441,7 @@ namespace HA.HALo.WebApp
                         divPeriod42.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod5":
+                case DDLPERIOD5:
                     if (isReset)
                     {
                         divPeriod5.Visible = false;
@@ -2242,7 +2456,7 @@ namespace HA.HALo.WebApp
                         divPeriod52.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod6":
+                case DDLPERIOD6:
                     if (isReset)
                     {
                         divPeriod6.Visible = false;

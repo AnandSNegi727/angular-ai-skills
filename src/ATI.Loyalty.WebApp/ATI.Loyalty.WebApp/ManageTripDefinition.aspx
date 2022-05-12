@@ -733,7 +733,7 @@
                                                             <asp:ListBox ID="lstPropertyGroupsInclude" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </div>
-                                                    <div class="row form-group">
+                                                    <div class="row">
                                                         <div class="col-12 col-md-12 text-center">
                                                             <asp:Label ID="lblTripPropertyGroupErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                                         </div>
@@ -747,16 +747,34 @@
                                                     </div>
                                                     <div class="row pt-2">
                                                         <div class="col-2 col-md-2">
+                                                            <asp:Label ID="lblTripViewsProperty" runat="server" Text="Property"></asp:Label>
+                                                        </div>
+                                                        <div class="col-3 col-md-3">
+                                                                <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="row pt-2">
+                                                        <div class="col-2 col-md-2">
+                                                            <asp:Label ID="lblTripViewsRatingType" runat="server" Text="Rating Type"></asp:Label>
+                                                        </div>
+                                                        <div class="col-3 col-md-3">
+                                                                 <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
+                                                       
+                                                        </div>
+                                                    </div>
+                                                    <div class="row pt-2">
+                                                        <div class="col-2 col-md-2">
                                                             <asp:Label ID="lblPeriod1" runat="server" Text="<%$Resources:PERIOD_1 %>"></asp:Label>
                                                         </div>
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                        <div class="col-3 col-md-3" id="divPeriod1" runat="server">
-                                                            <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                         <div class="col-3 col-md-3" id="divPeriod1" runat="server">
+                                                            <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod11" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="startDate1" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate1" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate1" />
                                                                     <div class="input-group-append" data-target="#startDate1" data-toggle="datetimepicker">
@@ -766,7 +784,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod12" runat="server">
-                                                            <div class="form-group">
+                                                            <div >
                                                                 <div class="input-group date datePicker" id="endDate1" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate1" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate1" />
                                                                     <div class="input-group-append" data-target="#endDate1" data-toggle="datetimepicker">
@@ -785,10 +803,10 @@
                                                             <asp:DropDownList ID="ddlPeriod2" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="col-3 col-md-3" id="divPeriod2" runat="server">
-                                                            <asp:TextBox ID="txtPeriod2" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtPeriod2" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod21" runat="server">
-                                                            <div class="form-group">
+                                                            <div >
                                                                 <div class="input-group date datePicker" id="startDate2" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate2" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate2" />
                                                                     <div class="input-group-append" data-target="#startDate2" data-toggle="datetimepicker">
@@ -798,7 +816,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod22" runat="server">
-                                                            <div class="form-group">
+                                                            <div >
                                                                 <div class="input-group date datePicker" id="endDate2" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate2" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate2" />
                                                                     <div class="input-group-append" data-target="#endDate2" data-toggle="datetimepicker">
@@ -815,11 +833,11 @@
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                        <div class="col-3 col-md-3" id="divPeriod3" runat="server">
-                                                            <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                        <div class="col-3 col-md-3" id="divPeriod3"  runat="server">
+                                                            <asp:TextBox ID="txtPeriod3" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod31" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="startDate3" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate3" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate3" />
                                                                     <div class="input-group-append" data-target="#startDate3" data-toggle="datetimepicker">
@@ -829,7 +847,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod32" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="endDate3" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate3" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate3" />
                                                                     <div class="input-group-append" data-target="#endDate3" data-toggle="datetimepicker">
@@ -847,10 +865,10 @@
                                                             <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="col-3 col-md-3" id="divPeriod4" runat="server">
-                                                            <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtPeriod4" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm" runat="server" ></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod41" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="startDate4" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate4" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate4" />
                                                                     <div class="input-group-append" data-target="#startDate4" data-toggle="datetimepicker">
@@ -860,7 +878,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod42" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="endDate4" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate4" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate4" />
                                                                     <div class="input-group-append" data-target="#endDate4" data-toggle="datetimepicker">
@@ -878,10 +896,10 @@
                                                             <asp:DropDownList ID="ddlPeriod5" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="col-3 col-md-3" id="divPeriod5" runat="server">
-                                                            <asp:TextBox ID="txtPeriod5" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtPeriod5" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod51" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="startDate5" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate5" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate5" />
                                                                     <div class="input-group-append" data-target="#startDate5" data-toggle="datetimepicker">
@@ -891,7 +909,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod52" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="endDate5" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate5" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate5" />
                                                                     <div class="input-group-append" data-target="#endDate5" data-toggle="datetimepicker">
@@ -908,11 +926,11 @@
                                                         <div class="col-3 col-md-3">
                                                             <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                         </div>
-                                                        <div class="col-3 col-md-3" id="divPeriod6" runat="server">
-                                                            <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                         <div class="col-3 col-md-3" id="divPeriod6" runat="server">
+                                                            <asp:TextBox ID="txtPeriod6" onkeypress="return isNumberKey(event)" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod61" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="startDate6" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtStartDate6" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate6" />
                                                                     <div class="input-group-append" data-target="#startDate6" data-toggle="datetimepicker">
@@ -922,7 +940,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-2 col-md-2" id="divPeriod62" runat="server">
-                                                            <div class="form-group">
+                                                            <div>
                                                                 <div class="input-group date datePicker" id="endDate6" data-target-input="nearest">
                                                                     <asp:TextBox ID="txtEndDate6" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate6" />
                                                                     <div class="input-group-append" data-target="#endDate6" data-toggle="datetimepicker">
@@ -953,7 +971,6 @@
                                                                 MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstDoNotDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                         </div>
-
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
                                                                 <asp:LinkButton ID="btnAddOneDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgAddOne_Command" CssClass="btn btn-sm">
@@ -975,24 +992,28 @@
                                                                 </asp:LinkButton>
                                                             </div>
                                                         </div>
-
                                                         <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" placeholder="<%$Resources:SEARCH %>"></asp:TextBox>
                                                             <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                         <div class="col-2 col-md-2">
-                                                            <div class="row text-center">
-                                                                <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
+                                                                                <div class="row text-center">
+                                                                                    <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
                                                         <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
                                                                 </asp:LinkButton>
                                                             </div>
                                                             <div class="row text-center">
                                                                 <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryDown" CssClass="btn btn-sm" OnClick="btnExtDown_Click">
                                                             <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
-                                                                </asp:LinkButton>
-                                                            </div>
+                                                                                    </asp:LinkButton>
+                                                                                </div>
+                                                                            </div>
+                                                         <div class="row ml-4">
+                                                        <div class="col-12 col-md-12 text-center">
+                                                            <asp:Label ID="lblTripViewsError" ForeColor="Red" runat="server"></asp:Label>
                                                         </div>
+                                                    </div>
                                                     </div>
                                                 </asp:Panel>
                                                 <asp:Panel ID="pnlTripDetailsView" runat="server" Visible="false">
@@ -1006,7 +1027,7 @@
                                                             <asp:Label ID="lblTripsDetailsViewInclude" runat="server" Text="Display"></asp:Label>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                      <div class="row">
                                                         <div class="col-4 col-md-4">
                                                             <asp:TextBox ID="txtTripsDetailsViewExclude" TextMode="Search" onsearch="SearchMechanism('DetailsViewNotIncluded')" onkeyup="SearchMechanism('DetailsViewNotIncluded')" CssClass="form-control form-control-sm"
                                                                 MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
@@ -1193,7 +1214,7 @@
 
     <script type="text/javascript">
 
-        <%--function RenderMultiSelectDropDown() {
+        function RenderMultiSelectDropDown() {
 
             $('#<%=ddlProperty.ClientID%>').multiselect({
                 buttonClass: 'form-control form-control-sm text-left',
@@ -1201,21 +1222,37 @@
                 maxHeight: 300,
                 numberDisplayed: 1,
                 includeSelectAllOption: true,
+                selectAllNumber: false,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
                 nonSelectedText: '----Select Property----',
                 nSelectedText: 'selected',
-                allSelectedText: 'All selected',
+                allSelectedText: 'All Properties',
                 selectAllText: 'Select all'
             });
-        }--%>
+
+            $('#<%=ddlRatingType.ClientID%>').multiselect({
+                buttonClass: 'form-control form-control-sm text-left',
+                buttonWidth: '100%',
+                maxHeight: 300,
+                numberDisplayed: 1,
+                includeSelectAllOption: true,
+                selectAllNumber: false,
+                enableCaseInsensitiveFiltering: true, /*Searchable dropdown rating*/
+                nonSelectedText: '----Select Rating----',
+                nSelectedText: 'selected',
+                allSelectedText: 'All Rating Types',
+                selectAllText: 'Select all'
+            });
+        }
 
         $(document).ready(function () {
-          <%--  RenderMultiSelectDropDown();
-            $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');--%>
+           RenderMultiSelectDropDown();
+            $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
+            $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
-                //RenderMultiSelectDropDown();
+                RenderMultiSelectDropDown();
                 ToggleCard('true');
             });
         });
