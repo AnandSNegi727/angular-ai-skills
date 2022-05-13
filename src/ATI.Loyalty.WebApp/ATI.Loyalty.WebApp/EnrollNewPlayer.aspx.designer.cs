@@ -159,6 +159,24 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.HiddenField ServiceURL;
 
         /// <summary>
+        /// hdnCardScanRescan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCardScanRescan;
+
+        /// <summary>
+        /// hdnCardImageCapture control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCardImageCapture;
+
+        /// <summary>
         /// hdnLinkButton control.
         /// </summary>
         /// <remarks>
