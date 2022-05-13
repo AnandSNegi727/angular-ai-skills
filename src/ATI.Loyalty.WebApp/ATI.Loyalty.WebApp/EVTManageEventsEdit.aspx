@@ -80,7 +80,8 @@
 
         function ValidateAddOffer() {
             var masterEvent = document.getElementById("<%=rdMasterEvent.ClientID %>").checked;
-            if (masterEvent == true) {
+            var masterEventStatus = document.getElementById("<%=ddlStatus.ClientID %>").value;
+            if (masterEvent == true && masterEventStatus!="2") {
                 document.getElementById("<%=btnAddOffer.ClientID %>").disabled = false;
             }
             else {
