@@ -572,7 +572,7 @@ namespace HA.HALo.WebApp
                 {
 
                 }
-            }           
+            }                 
         }
 
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
@@ -2488,17 +2488,6 @@ namespace HA.HALo.WebApp
                 ControlsToEnableDisable(control, isDatePicker, isReset);
             }
         }
-
-            protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
-            {
-                txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
-            }
-
-            protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
-            {
-                txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
-            }            
-
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);

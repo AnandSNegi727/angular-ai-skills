@@ -31,6 +31,11 @@
             spinner.style.display = "none";
         }
 
+        function setTooltip(ev, obj) {
+            var text = $(obj).val();
+            obj.title = text;            
+        }
+
 
         function SearchMechanism(sender) {
             var selectionEl;
@@ -373,16 +378,16 @@
                                                 <asp:Panel ID="pnlTripType" runat="server" Visible="false">
                                                     <div class="card-body" style="min-height: 120px;">
                                                         <div class="row">
-                                                            <div class="form-group col-3 col-md-3">
+                                                            <div class="form-group col-4 col-md-4">
                                                                 <asp:Label ID="lblTripTypeMain" runat="server" CssClass="GoLeft"> <%= Localize("TRIP_TYPE") %> <span style="color: red;"> *</span></asp:Label>
-                                                                <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeMain_TextChanged"></asp:TextBox>
+                                                               <asp:TextBox ID="txtTripTypeMain" CssClass="form-control form-control-sm" MaxLength="50" onkeyup="return setTooltip(event, this)"  runat="server" ></asp:TextBox>
                                                             </div>
-                                                            <div class="form-group col-3 col-md-3">
+                                                            <div class="form-group col-4 col-md-4">
                                                                 <asp:Label ID="lblTripTypeDescriptionMain" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
-                                                                <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" AutoPostBack="true" runat="server" OnTextChanged="txtTripTypeDescriptionMain_TextChanged"></asp:TextBox>
+                                                                <asp:TextBox ID="txtTripTypeDescriptionMain" CssClass="form-control form-control-sm" MaxLength="50" onkeyup="return setTooltip(event, this)" runat="server" ></asp:TextBox>
                                                             </div>
                                                         </div>
-                                                        <div class="row">
+                                                        <div class="row" >
                                                             <div class="col-12 col-md-12 text-center">
                                                                 <asp:Label ID="lblTripTypeErrorMessage" ForeColor="Red" runat="server"></asp:Label>
                                                             </div>
