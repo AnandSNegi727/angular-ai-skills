@@ -654,6 +654,9 @@ namespace HA.HALo.WebApp
                     ConfigurationBLL configBll = new ConfigurationBLL();
                     UC_X_Config kioskConfig = configBll.LoadConfigurationByName(KIOSK_ENROLLMENT_TYPE);
 
+                    hdnCardScanRescan.Value = ScannerOption.CardScanRescan.ToString();
+                    hdnCardImageCapture.Value = ScannerOption.CardImageCapture.ToString();
+
                     DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
                     if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
                         ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;

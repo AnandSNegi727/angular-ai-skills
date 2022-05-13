@@ -295,6 +295,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="hdnIsDuplicateChecked" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="hdnImagease64" ClientIDMode="Static" runat="server"></asp:HiddenField>
             <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
+            <asp:HiddenField ID="hdnCardScanRescan" Value="" runat="server" />
+            <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />
 
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
 
@@ -331,7 +333,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                             <asp:Panel ID="pnlIDScan" runat="server" CssClass="GoRight">
                                                 <input id="btnClearRescan" type="button" value="Scan / Rescan" onclick="ReScanId()"
                                                     class="btn btn-sm btn-info" />
-                                                <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick','All')"
+                                                <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick')"
                                                     class="btn btn-sm btn-info" />                                                
                                             </asp:Panel>
                                         </div>
@@ -949,7 +951,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
                             timeout();
                             if (!stopIdImageScan) {
-                                DLCardImageCapture(undefined, 'M500');
+                                var scannerOption = document.getElementById('<%= hdnCardScanRescan.ClientID %>').value;
+                                DLCardImageCapture(undefined, scannerOption);
                             }
                         }, 5000);
                     }                    
@@ -1084,10 +1087,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 //    format: 'L'
                 //});
                 var stopIdImageScan = false;
-                function ScanImage(data,scannervalue) {                   
+                function ScanImage(data) {                   
                     PreviewImagePopUp('Capture Image');
                     stopIdImageScan = false;
-                    DLCardImageCapture(data,scannervalue);
+                    var scannerOption = document.getElementById('<%= hdnCardImageCapture.ClientID %>').value;
+                    DLCardImageCapture(data, scannerOption);
                 }              
                 function PreviewImagePopUp(title) {
                     var lbl = document.getElementById('<%=Label7.ClientID%>');                    
