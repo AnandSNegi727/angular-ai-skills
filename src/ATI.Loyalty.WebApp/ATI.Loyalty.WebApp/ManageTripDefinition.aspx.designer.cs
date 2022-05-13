@@ -820,6 +820,7 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod1;
         protected global::System.Web.UI.WebControls.Label lblPeriod2;
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod2;
+        protected global::System.Web.UI.WebControls.TextBox txtPeriod1;
         protected global::System.Web.UI.WebControls.TextBox txtPeriod2;
         protected global::System.Web.UI.WebControls.Label lblPeriod3;
         protected global::System.Web.UI.WebControls.DropDownList ddlPeriod3;
@@ -848,6 +849,7 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label lblTripData;
         protected global::System.Web.UI.WebControls.Label lblDoNotDisplay;
         protected global::System.Web.UI.WebControls.Label lblDisplay;
+        protected global::System.Web.UI.WebControls.Label lblTripViewsError;
         protected global::System.Web.UI.WebControls.TextBox txtDoNotDisplay;
         protected global::System.Web.UI.WebControls.ListBox lstDoNotDisplay;
         protected global::System.Web.UI.WebControls.LinkButton btnAddOneDisplay;
@@ -880,6 +882,8 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lnkTripsDetailsViewRemoveOne;
         protected global::System.Web.UI.WebControls.TextBox txtTripsDetailsViewInclude;
         protected global::System.Web.UI.WebControls.ListBox lstTripsDetailsViewInclude;
+        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
+        protected global::System.Web.UI.WebControls.ListBox ddlRatingType;
         protected global::System.Web.UI.WebControls.Label lblTripDetailsViewError;
         protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryUp;
         protected global::System.Web.UI.WebControls.LinkButton lnkMoveTripsSummaryDown;

@@ -655,6 +655,10 @@ namespace BUSINESS.DAL
                             {
                                 details.IsKiosk = Convert.ToBoolean(dataReader["IsKiosk"]);
                             }
+                            if (dataReader["IsPrivate"] != DBNull.Value)
+                            {
+                                details.IsPrivate = Convert.ToBoolean(dataReader["IsPrivate"]);
+                            }
                             masterSearchDetail.Add(details);
                         }
                     }

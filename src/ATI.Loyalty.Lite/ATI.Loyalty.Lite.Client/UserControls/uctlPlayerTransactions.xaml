@@ -8,7 +8,7 @@
              xmlns:userControls="clr-namespace:HALo.SideCar.Client.UserControls"
              xmlns:converter="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              mc:Ignorable="d" 
-             Height="Auto" Width="950" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
+             Height="Auto" Width="1032" Background="Transparent" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
     <Grid>
         <Grid>
             <Grid.Resources>
@@ -131,7 +131,7 @@
                                 <ig:TextColumn Key="Bucket" TextWrapping="Wrap" IsResizable="False"  HeaderText="Bucket" MinimumWidth="85" Width="85" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionID" TextWrapping="Wrap" IsResizable="False"  HeaderText="TransactionID" MinimumWidth="0" Width="0" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Property" TextWrapping="Wrap" IsResizable="False"  HeaderText="Property" MinimumWidth="85" Width="85" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="False"  HeaderText="Outlet/EGM" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Outlet" TextWrapping="Wrap" IsResizable="False"  HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="182" Width="182" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="UserName" TextWrapping="Wrap" IsResizable="False"  HeaderText="User" MinimumWidth="65" Width="65" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="False"  HeaderText="Compor ID" MinimumWidth="95" Width="95" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionType" TextWrapping="Wrap" IsResizable="False"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="127" Width="127" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
@@ -167,7 +167,7 @@
                                 <ig:TextColumn Key="TransactionID" IsResizable="False"  TextWrapping="Wrap" HeaderText="TransactionID" MinimumWidth="25" Width="25" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="GamingDate" IsResizable="False"  TextWrapping="Wrap" HeaderText="GamingDate" MinimumWidth="25" Width="25" IsReadOnly="True" Visibility="Hidden"  HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="Property" IsResizable="False"  TextWrapping="Wrap" HeaderText="Property" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Outlet" IsResizable="False"  TextWrapping="Wrap" HeaderText="Outlet/EGM" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Outlet" IsResizable="False"  TextWrapping="Wrap" HeaderText="Outlet/EGM (SlotmastID)" MinimumWidth="182" Width="182" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="UserName" IsResizable="False"  TextWrapping="Wrap" HeaderText="User" MinimumWidth="65" Width="65" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="ApprovedBy" TextWrapping="Wrap" IsResizable="true"  HeaderText="Compor ID" MinimumWidth="100" Width="100" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="TransactionType" IsResizable="False" TextWrapping="Wrap"  HeaderText="Transaction Type" IsReadOnly="True" MinimumWidth="127" Width="127" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>

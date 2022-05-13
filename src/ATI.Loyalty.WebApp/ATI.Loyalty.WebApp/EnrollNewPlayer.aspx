@@ -295,6 +295,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="hdnIsDuplicateChecked" ClientIDMode="Static" Value="" runat="server" />
             <asp:HiddenField ID="hdnImagease64" ClientIDMode="Static" runat="server"></asp:HiddenField>
             <asp:HiddenField ID="ServiceURL" Value="" runat="server" />
+            <asp:HiddenField ID="hdnCardScanRescan" Value="" runat="server" />
+            <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />
 
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
 
@@ -948,7 +950,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         setTimeout(function () {
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
                             timeout();
-                            DLCardImageCapture();
+                            if (!stopIdImageScan) {
+                                var scannerOption = document.getElementById('<%= hdnCardScanRescan.ClientID %>').value;
+                                DLCardImageCapture(undefined, scannerOption);
+                            }
                         }, 5000);
                     }                    
                 }
@@ -973,6 +978,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                 function ScanId() {
                     var myWindow, success = false;
+                    stopIdImageScan = false;
                     var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
                     //if (navigator.appName == 'Microsoft Internet Explorer') {                    
                     //myWindow = window.open('', '', 'width=550,height=200');
@@ -1084,7 +1090,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 function ScanImage(data) {                   
                     PreviewImagePopUp('Capture Image');
                     stopIdImageScan = false;
-                    DLCardImageCapture(data);
+                    var scannerOption = document.getElementById('<%= hdnCardImageCapture.ClientID %>').value;
+                    DLCardImageCapture(data, scannerOption);
                 }              
                 function PreviewImagePopUp(title) {
                     var lbl = document.getElementById('<%=Label7.ClientID%>');                    
@@ -1099,7 +1106,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     parent.hideModalPopup('captureImageModalPopup');                   
                 }
 
-                function DLCardImageCapture(dataBtn) {                    
+                function DLCardImageCapture(dataBtn, scanner) {                    
                     var lbl = document.getElementById('<%=Label7.ClientID%>');
                     if (dataBtn === 'CaptureButtonClick' && !stopIdImageScan ) {
                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
@@ -1110,11 +1117,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     getCardSwipeCall = true;
                     $.ajax({
                         type: "GET",
-                        url: serviceUrl + "/GetCardImageSwipe",
+                        url: serviceUrl + "/GetCardImageSwipe/" + scanner + "",
                         cache: false,
                         async: true,
                         crossDomain: true,
-                        success: function (data) {                           
+                        success: function (data) {                            
                             if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
                                 var result = data.childNodes[0].childNodes[0].data;
                                 if (result != '0xFF') {
@@ -1124,22 +1131,21 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
-                                    }                           
-
-                                }
+                                    }                    
+                                }                                
                             }
                             else {
-                                setTimeout(function () {                                   
+                                setTimeout(function () {                                    
                                     if (getCardSwipeCall && !stopIdImageScan) {
-                                        DLCardImageCapture(dataBtn);
+                                        DLCardImageCapture(dataBtn, scanner);
                                     }
                                 }, 1000)
                             }
                         },
                         error: function (data) {
                             setTimeout(function () {                                
-                                if (!stopIdImageScan) {
-                                    DLCardImageCapture(dataBtn);
+                                if (!stopIdImageScan) {                                    
+                                    DLCardImageCapture(dataBtn, scanner);
                                 }
                             }, 1000)
                         }

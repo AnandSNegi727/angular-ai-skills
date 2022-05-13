@@ -61,6 +61,7 @@ namespace HA.HALo.WebApp.Business
         private const string OFR_USP_UC_X_OfferMaster_VoidByOfferMasterId = "OFR.USP_UC_X_OfferMaster_VoidByOfferMasterId";
         private const string USP_UC_X_Property_CurrentDatetime = "dbo.usp_UC_X_Property_CurrentDatetime";
         private const string OFR_USP_UC_PL_AssignedOfferByBarcode = "OFR.USP_UC_PL_AssignedOfferByBarcode";
+        private const string OFR_USP_UC_PL_Offer_Update = "OFR.usp_UC_PL_Offer_Update";
 
         #endregion
         #region GetOfferByPlayerID
@@ -601,6 +602,42 @@ namespace HA.HALo.WebApp.Business
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return dsData;
+        }
+
+        /// <summary>
+        /// update the status of the offer assigned to player
+        /// </summary>
+        /// <param name="offerID"></param>
+        /// <param name="playerOfferId"></param>
+        /// <param name="playerId"></param>
+        /// <param name="userId"></param>
+        /// <param name="status"></param>
+        /// <param name="transactionDate"></param>
+        /// <returns></returns>
+        public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
+        {
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = null;
+
+            dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_Update);
+            db.AddInParameter(dbCommand, "@OfferID", DbType.Int64, offerID);
+            db.AddInParameter(dbCommand, "@ID", DbType.String, playerOfferId);
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, "@userId", DbType.String, userId);
+            db.AddInParameter(dbCommand, "@Status", DbType.Int16, status);
+            db.AddInParameter(dbCommand, "@transactionDate", DbType.DateTime, transactionDate);
+
+            try
+            {
+                int iret = 0;
+                iret = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+                return iret;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                return 0;
+            }
         }
     }
 }
