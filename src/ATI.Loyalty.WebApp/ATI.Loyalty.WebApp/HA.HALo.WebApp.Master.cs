@@ -317,6 +317,9 @@ namespace HA.HALo.WebApp
 
                 lblAppVersion.Text = "Version-" + ConfigurationManager.AppSettings[APP_VERSION].ToString();
                 #endregion
+
+                if (objGroupPermission != null && objGroupPermission.ENROLLPLAYER)
+                    lnkEnrollPlayer.Visible = true;
             }
             catch (Exception ex)
             {
@@ -1148,5 +1151,10 @@ namespace HA.HALo.WebApp
             }
         }
 
+        protected void lnkEnrollPlayer_Click(object sender, EventArgs e)
+        {
+            string url = "EnrollNewPlayer.aspx";
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Open", "window.open('" + url + "');", true);
+        }
     }
 }
