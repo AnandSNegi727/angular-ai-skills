@@ -27,6 +27,7 @@ using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
 using HA.Flex.DAL;
 using BUSINESS.DAL;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {
@@ -541,7 +542,7 @@ namespace HA.HALo.WebApp
                     TripsModelsRef.TripType tripTypeEntity = new TripsModelsRef.TripType();
                     tripTypeEntity.Name = txtTripTypeMain.Text.Trim();
                     tripTypeEntity.Description = txtTripTypeDescriptionMain.Text.Trim();
-                    InsertUpdateTripType(tripTypeEntity);
+                    InsertUpdateTripType(tripTypeEntity);                   
                 }
                 if (pnlTripPropertyGroup.Visible)
                 {
@@ -571,7 +572,7 @@ namespace HA.HALo.WebApp
                 {
 
                 }
-            }
+            }           
         }
 
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
@@ -668,7 +669,7 @@ namespace HA.HALo.WebApp
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     ErrorLoggerDAL.ErrorLog("InsertUpdateTripType", "ManageTripDefinition", ex.Message);
                 }
-            }
+            }            
         }
 
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
@@ -1228,7 +1229,7 @@ namespace HA.HALo.WebApp
                         break;
                 }
 
-                lstPropertyGroupSearch.DataSource = list;
+                lstPropertyGroupSearch.DataSource = list.OrderBy(p => p.Name);
                 lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
@@ -1576,7 +1577,7 @@ namespace HA.HALo.WebApp
             var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
             if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
             {
-                lstBox.DataSource = dsProperties;
+                lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
@@ -2488,15 +2489,15 @@ namespace HA.HALo.WebApp
             }
         }
 
-        protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
-        }
+            protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
+            {
+                txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
+            }
 
-        protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
-        }
+            protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
+            {
+                txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
+            }            
 
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
