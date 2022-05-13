@@ -331,7 +331,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                             <asp:Panel ID="pnlIDScan" runat="server" CssClass="GoRight">
                                                 <input id="btnClearRescan" type="button" value="Scan / Rescan" onclick="ReScanId()"
                                                     class="btn btn-sm btn-info" />
-                                                <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick')"
+                                                <input id="btnCaptureImage" type="button" value="Capture ID Image" onclick="ScanImage('CaptureButtonClick','All')"
                                                     class="btn btn-sm btn-info" />                                                
                                             </asp:Panel>
                                         </div>
@@ -948,7 +948,9 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                         setTimeout(function () {
                             checkfile('EnrollNewPlayer.aspx/GetScanData');
                             timeout();
-                            DLCardImageCapture();
+                            if (!stopIdImageScan) {
+                                DLCardImageCapture(undefined, 'M500');
+                            }
                         }, 5000);
                     }                    
                 }
@@ -973,6 +975,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                 function ScanId() {
                     var myWindow, success = false;
+                    stopIdImageScan = false;
                     var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
                     //if (navigator.appName == 'Microsoft Internet Explorer') {                    
                     //myWindow = window.open('', '', 'width=550,height=200');
@@ -1081,10 +1084,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 //    format: 'L'
                 //});
                 var stopIdImageScan = false;
-                function ScanImage(data) {                   
+                function ScanImage(data,scannervalue) {                   
                     PreviewImagePopUp('Capture Image');
                     stopIdImageScan = false;
-                    DLCardImageCapture(data);
+                    DLCardImageCapture(data,scannervalue);
                 }              
                 function PreviewImagePopUp(title) {
                     var lbl = document.getElementById('<%=Label7.ClientID%>');                    
@@ -1099,7 +1102,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     parent.hideModalPopup('captureImageModalPopup');                   
                 }
 
-                function DLCardImageCapture(dataBtn) {                    
+                function DLCardImageCapture(dataBtn, scanner) {                    
                     var lbl = document.getElementById('<%=Label7.ClientID%>');
                     if (dataBtn === 'CaptureButtonClick' && !stopIdImageScan ) {
                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'Images/NoImageFound.png');
@@ -1110,11 +1113,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     getCardSwipeCall = true;
                     $.ajax({
                         type: "GET",
-                        url: serviceUrl + "/GetCardImageSwipe",
+                        url: serviceUrl + "/GetCardImageSwipe/" + scanner + "",
                         cache: false,
                         async: true,
                         crossDomain: true,
-                        success: function (data) {                           
+                        success: function (data) {                            
                             if (data != undefined && data.childNodes != undefined && data.childNodes.length > 0 && data.childNodes[0].childNodes != undefined && data.childNodes[0].childNodes.length > 0 && data.childNodes[0].childNodes[0].data != undefined) {
                                 var result = data.childNodes[0].childNodes[0].data;
                                 if (result != '0xFF') {
@@ -1124,22 +1127,21 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         document.getElementById('<%=playerImage.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         document.getElementById('<%=imgCard.ClientID%>').setAttribute('src', 'data:image/jpeg;base64,' + result + '');
                                         removeTokeWorksCardSwipe();
-                                    }                           
-
-                                }
+                                    }                    
+                                }                                
                             }
                             else {
-                                setTimeout(function () {                                   
+                                setTimeout(function () {                                    
                                     if (getCardSwipeCall && !stopIdImageScan) {
-                                        DLCardImageCapture(dataBtn);
+                                        DLCardImageCapture(dataBtn, scanner);
                                     }
                                 }, 1000)
                             }
                         },
                         error: function (data) {
                             setTimeout(function () {                                
-                                if (!stopIdImageScan) {
-                                    DLCardImageCapture(dataBtn);
+                                if (!stopIdImageScan) {                                    
+                                    DLCardImageCapture(dataBtn, scanner);
                                 }
                             }, 1000)
                         }
