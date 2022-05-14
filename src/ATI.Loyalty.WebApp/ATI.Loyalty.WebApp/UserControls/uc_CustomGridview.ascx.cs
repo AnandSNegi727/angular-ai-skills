@@ -29,6 +29,8 @@ namespace HA.HALo.WebApp.UserControls
         public delegate void PageIndexChangedEventHandler(object sender, EventArgs e);
         public event PageIndexChangedEventHandler PageIndexChanged;
 
+        public delegate void OnCheckedChangedEventHandler(object sender, EventArgs e);
+        public event OnCheckedChangedEventHandler ChangedEventHandler;
 
         #endregion
 
@@ -163,5 +165,10 @@ namespace HA.HALo.WebApp.UserControls
         {
             uc_GridView.PageIndex = 0;
         }
-    }
+
+		protected void chkActive_CheckedChanged(object sender, EventArgs e)
+		{
+            ChangedEventHandler?.Invoke(sender, e);
+        }
+	}
 }

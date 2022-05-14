@@ -82,7 +82,7 @@
     <Reference Include="CacheManager, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.CacheManager.0.0.0-7\lib\netstandard2.0\CacheManager.dll</HintPath>
     </Reference>
-   <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\CommonServiceLocator.1.0\lib\NET35\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
     <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
@@ -407,6 +407,7 @@
     <Compile Include="OtherCriteria.cs" />
     <Compile Include="OverflowEarning.cs" />
     <Compile Include="OverrideReason.cs" />
+    <Compile Include="OverrideReasonDetail.cs" />
     <Compile Include="PatronOffer.cs" />
     <Compile Include="PeriodicAwardBlackout.cs" />
     <Compile Include="PlayerExclusionData.cs" />
