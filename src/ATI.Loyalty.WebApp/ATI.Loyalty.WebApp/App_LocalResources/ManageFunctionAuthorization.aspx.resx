@@ -126,20 +126,32 @@
   <data name="FUNCTION_DETAIL" xml:space="preserve">
     <value>Function Detail</value>
   </data>
-  <data name="INFO_ERROR" xml:space="preserve">
-    <value>Information not saved. Please try again.</value>
+  <data name="FUNCTION_ERROR" xml:space="preserve">
+    <value>Error while saving function detail. Please try again.</value>
   </data>
-  <data name="INFO_SAVE" xml:space="preserve">
-    <value>Information has been saved.</value>
+  <data name="FUNCTION_SAVE" xml:space="preserve">
+    <value>Function detail saved successfully.</value>
   </data>
   <data name="MANAGE_FUNCTION_AUTHORIZATION" xml:space="preserve">
     <value>Manage Function Authorization</value>
   </data>
+  <data name="PlsSaveChanges" xml:space="preserve">
+    <value>Please save the changes.</value>
+  </data>
   <data name="PWD" xml:space="preserve">
     <value>Password</value>
   </data>
+  <data name="REASON_DUPLICATE" xml:space="preserve">
+    <value>Reason already exists.</value>
+  </data>
+  <data name="REASON_ERROR" xml:space="preserve">
+    <value>Error while saving reason. Please try again.</value>
+  </data>
   <data name="REASON_REQ" xml:space="preserve">
     <value>Reason is required.</value>
+  </data>
+  <data name="REASON_SAVE" xml:space="preserve">
+    <value>Reason saved successfully.</value>
   </data>
   <data name="REQUIRED" xml:space="preserve">
     <value>Required</value>

@@ -4,6 +4,17 @@
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagPrefix="uc1" TagName="ucMessage" %>
 <asp:Content ID="manageFunctionAuth" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" language="javascript">
+        function OnCheckChanged(checkBox) {
+            var id = checkBox.children[0].id;
+            $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+            ShowProgress();
+        }
+
+        function ShowLoadButton() {
+            document.getElementById("authorizing").style.display = "block";
+            document.getElementById("<%=btnSave.ClientID%>").style.display = "none";
+        }
+
         function SearchList() {
 
             var selectionEl = document.getElementById('<%= lstADGroup.ClientID %>');
@@ -60,7 +71,7 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:UpdatePanel ID="updPanel" runat="server">
+    <asp:UpdatePanel ID="updPanel" runat="server">        
         <ContentTemplate>
             <div class="row">
                 <div class="col-12 col-md-12 col-sm-12">
@@ -94,7 +105,7 @@
                                                     </div>
                                                 </nav>
                                             </div>
-                                            <div class="card-body" style="min-height: 500px;">
+                                            <div class="card-body" style="min-height: 480px;">
                                                 <div class="tab-content" id="nav-tabContent">
                                                     <div class="tab-pane fade show" id="nav-function" role="tabpanel" aria-labelledby="nav-function-tab">
                                                         <asp:Panel ID="pnlBucketDetail" runat="server">
@@ -183,7 +194,7 @@
                                                                 <asp:Label ID="lblReason" runat="server" Text="Reason" Width="100%" />
                                                             </div>
                                                             <div class="col">
-                                                                <asp:TextBox ID="txtReason" runat="server" CssClass="form-control form-control-sm" MaxLength="255" />
+                                                                <asp:TextBox ID="txtReason" runat="server" CssClass="form-control form-control-sm" MaxLength="255" ToolTip="Max Length Allowed, 255 characters." />
                                                             </div>
                                                         </div>
                                                         <div class="row p-1 justify-content-end">
@@ -191,9 +202,9 @@
                                                                 <asp:Button type="submit" ID="btnAddReasons" runat="server" ToolTip="Add" Text="Add" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnAddReasons_Click" />
                                                             </div>
                                                         </div>
-                                                        <div class="row p-1 m-5">
+                                                        <div class="row p-1 m-3">
                                                             <div class="col GoLeft">
-                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnCheckBoxClick="uc_CustomGridview1_CheckBoxClick"  OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" />
+                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnCheckBoxClick="uc_CustomGridview1_CheckBoxClick"  OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" OnCheckedChanged="chkActive_CheckedChanged" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -214,8 +225,12 @@
                                         </div>
 
                                         <div class="card-footer text-right">
-                                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary m-1" OnClick="btnCancel_Click" />
+                                            <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            <%= Globalize("Save") %>
+                                        </button>
+                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();ShowLoadButton();" OnClick="btnSave_Click" />
                                         </div>
                                     </div>
                                 </div>

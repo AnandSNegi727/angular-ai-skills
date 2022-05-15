@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using System.Drawing;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -30,7 +31,7 @@ namespace HA.HALo.WebApp.UserControls
         public event PageIndexChangedEventHandler PageIndexChanged;
 
         public delegate void OnCheckedChangedEventHandler(object sender, EventArgs e);
-        public event OnCheckedChangedEventHandler ChangedEventHandler;
+        public event OnCheckedChangedEventHandler CheckedChanged;
 
         #endregion
 
@@ -61,6 +62,13 @@ namespace HA.HALo.WebApp.UserControls
 
         public override void DataBind()
         {
+            DataTable dtGrid = (DataTable)DataSource;
+            if (!dtGrid.Columns.Contains("Active"))
+            {
+                dtGrid.Columns.AddRange(new DataColumn[] {
+                                        new DataColumn("Active", typeof(bool))
+                                     });
+            }
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.DataBind();
@@ -129,9 +137,8 @@ namespace HA.HALo.WebApp.UserControls
                 e.Row.Cells.Add(cell);
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
-                    CheckBox lblCheckBox = (CheckBox)e.Row.FindControl("chkActive");
-                    lblCheckBox.Visible = CheckBoxVisible;
-                    lblCheckBox.Checked = CheckBoxChecked;
+                    CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
+                    chkActive.Visible = CheckBoxVisible;
 
                     LinkButton lblAction = (LinkButton)e.Row.FindControl("btnDelete");
                     lblAction.CssClass = ActionCss;
@@ -166,9 +173,9 @@ namespace HA.HALo.WebApp.UserControls
             uc_GridView.PageIndex = 0;
         }
 
-		protected void chkActive_CheckedChanged(object sender, EventArgs e)
-		{
-            ChangedEventHandler?.Invoke(sender, e);
+        protected void chkActive_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckedChanged?.Invoke(sender, e);
         }
-	}
+    }
 }
