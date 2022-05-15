@@ -8386,6 +8386,7 @@
     <Content Include="App_LocalResources\ConfigurationOffers.aspx.resx" />
     <Content Include="App_LocalResources\uc_ComparisonPeriods.ascx.resx" />
     <Content Include="App_LocalResources\ManageMasterOfferEdit.aspx.resx" />
+    <Content Include="App_LocalResources\ManageFunctionAuthorization.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

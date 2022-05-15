@@ -332,6 +332,10 @@
     <Compile Include="ValidateExpression.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
+      <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
+      <Name>ATI.Loyalty.WebApp.Entity</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49C7-82C3-AB6B9915C8DE}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>

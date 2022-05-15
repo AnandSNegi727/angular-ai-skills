@@ -407,6 +407,7 @@
     <Compile Include="OtherCriteria.cs" />
     <Compile Include="OverflowEarning.cs" />
     <Compile Include="OverrideReason.cs" />
+    <Compile Include="OverrideReasonDetail.cs" />
     <Compile Include="PatronOffer.cs" />
     <Compile Include="PeriodicAwardBlackout.cs" />
     <Compile Include="PlayerExclusionData.cs" />

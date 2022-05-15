@@ -4,6 +4,17 @@
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagPrefix="uc1" TagName="ucMessage" %>
 <asp:Content ID="manageFunctionAuth" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" language="javascript">
+        function OnCheckChanged(checkBox) {
+            var id = checkBox.children[0].id;
+            $('#' + id).closest("tr").find("[id*=lnkActive]")[0].click();
+            ShowProgress();
+        }
+
+        function ShowLoadButton() {
+            document.getElementById("authorizing").style.display = "block";
+            document.getElementById("<%=btnSave.ClientID%>").style.display = "none";
+        }
+
         function SearchList() {
 
             var selectionEl = document.getElementById('<%= lstADGroup.ClientID %>');
@@ -60,13 +71,13 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:UpdatePanel ID="updPanel" runat="server">
+    <asp:UpdatePanel ID="updPanel" runat="server">        
         <ContentTemplate>
             <div class="row">
                 <div class="col-12 col-md-12 col-sm-12">
                     <div class="card card-outline card-info">
                         <div class="card-header">
-                            <h3 class="card-title">Manage Function Authorization</h3>
+                            <h3 class="card-title"><%= Localize("MANAGE_FUNCTION_AUTHORIZATION") %></h3>
                             <div class="card-tools">
                                 <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                     <i class="fas fa-expand"></i>
@@ -89,12 +100,12 @@
                                             <div class="row form-group">
                                                 <nav>
                                                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                                        <a class="nav-item nav-link" id="nav-function-tab" data-toggle="tab" href="#nav-function" role="tab" aria-controls="nav-home" onclick="SetActiveMenu('Function');" aria-selected="true">Function Detail</a>
-                                                        <a class="nav-item nav-link" id="nav-reasons-tab" data-toggle="tab" href="#nav-reasons" role="tab" aria-controls="nav-reasons" aria-selected="false" onclick="SetActiveMenu('Reason');">Configure Reason</a>
+                                                        <a class="nav-item nav-link" id="nav-function-tab" data-toggle="tab" href="#nav-function" role="tab" aria-controls="nav-home" onclick="SetActiveMenu('Function');" aria-selected="true"><%= Localize("FUNCTION_DETAIL") %></a>
+                                                        <a class="nav-item nav-link" id="nav-reasons-tab" data-toggle="tab" href="#nav-reasons" role="tab" aria-controls="nav-reasons" aria-selected="false" onclick="SetActiveMenu('Reason');"><%= Localize("CONFIGURE_REASON") %></a>
                                                     </div>
                                                 </nav>
                                             </div>
-                                            <div class="card-body" style="min-height: 500px;">
+                                            <div class="card-body" style="min-height: 480px;">
                                                 <div class="tab-content" id="nav-tabContent">
                                                     <div class="tab-pane fade show" id="nav-function" role="tabpanel" aria-labelledby="nav-function-tab">
                                                         <asp:Panel ID="pnlBucketDetail" runat="server">
@@ -104,19 +115,19 @@
                                                                     <div class="form-group col-2 col-md-3">
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2">
-                                                                        <span>Required</span>
+                                                                        <span><%= Localize("REQUIRED") %></span>
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2">
-                                                                        <span>Visible</span>
+                                                                        <span><%= Localize("VISIBLE") %></span>
                                                                     </div>
                                                                     <div class="form-group col-3 col-md-3">
-                                                                        <asp:Label ID="lblSecUserAuth" runat="server" Visible="false" Text="Secondary User Authorization"></asp:Label>
+                                                                        <asp:Label ID="lblSecUserAuth" runat="server" Visible="false" Text="<%$Resources:SecondaryUserAuthorization %>"></asp:Label>
                                                                     </div>
                                                                 </div>
 
                                                                 <div class="row">
                                                                     <div class="form-group col-2 col-md-3">
-                                                                        <span>Password</span>
+                                                                        <span><%= Localize("PWD") %></span>
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2 form-check ml-3">
                                                                         <asp:CheckBox ID="chkRequirePassword" runat="server" OnCheckedChanged="checkbox_CheckedChanged" AutoPostBack="true" />
@@ -131,7 +142,7 @@
 
                                                                 <div class="row">
                                                                     <div class="form-group col-2 col-md-3">
-                                                                        <span>Reason</span>
+                                                                        <span><%= Globalize("Reason") %></span>
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2 form-check ml-3">
                                                                         <asp:CheckBox ID="chkRequireReason" runat="server" OnCheckedChanged="checkbox_CheckedChanged" AutoPostBack="true" />
@@ -143,7 +154,7 @@
 
                                                                 <div class="row">
                                                                     <div class="form-group col-2 col-md-3">
-                                                                        <span>Comment</span>
+                                                                        <span><%= Globalize("Reason") %></span>
                                                                     </div>
                                                                     <div class="form-group col-2 col-md-2 form-check ml-3">
                                                                         <asp:CheckBox ID="chkRequireComment" runat="server" OnCheckedChanged="checkbox_CheckedChanged" AutoPostBack="true" />
@@ -183,7 +194,7 @@
                                                                 <asp:Label ID="lblReason" runat="server" Text="Reason" Width="100%" />
                                                             </div>
                                                             <div class="col">
-                                                                <asp:TextBox ID="txtReason" runat="server" CssClass="form-control form-control-sm" MaxLength="255" />
+                                                                <asp:TextBox ID="txtReason" runat="server" CssClass="form-control form-control-sm" MaxLength="255" ToolTip="Max Length Allowed, 255 characters." />
                                                             </div>
                                                         </div>
                                                         <div class="row p-1 justify-content-end">
@@ -191,9 +202,9 @@
                                                                 <asp:Button type="submit" ID="btnAddReasons" runat="server" ToolTip="Add" Text="Add" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();" OnClick="btnAddReasons_Click" />
                                                             </div>
                                                         </div>
-                                                        <div class="row p-1 m-5">
+                                                        <div class="row p-1 m-3">
                                                             <div class="col GoLeft">
-                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnDeleting="uc_CustomGridview1_Deleting" OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" />
+                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnCheckBoxClick="uc_CustomGridview1_CheckBoxClick"  OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" OnCheckedChanged="chkActive_CheckedChanged" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -214,8 +225,12 @@
                                         </div>
 
                                         <div class="card-footer text-right">
-                                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
+                                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary m-1" OnClick="btnCancel_Click" />
+                                            <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
+                                            <span class="spinner-border spinner-border-sm"></span>
+                                            <%= Globalize("Save") %>
+                                        </button>
+                                            <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();ShowLoadButton();" OnClick="btnSave_Click" />
                                         </div>
                                     </div>
                                 </div>
