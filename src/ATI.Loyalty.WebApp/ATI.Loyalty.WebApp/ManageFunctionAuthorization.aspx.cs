@@ -597,7 +597,8 @@ namespace HA.HALo.WebApp
                     {
                         OverrideReason = txtReason.Text,
                         Active = true,
-                        OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue)
+                        OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue),
+                        SortOrder = OverrideReason.Max( x =>  x.SortOrder ) + 1
 
                     };
                     List<OverrideReasonDetail> reasons = OverrideReason == null ? new List<OverrideReasonDetail>() : OverrideReason;
