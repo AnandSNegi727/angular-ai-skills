@@ -1454,6 +1454,7 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripType.Visible)
             {
+                lstTripTypeSearch.SelectedIndex = -1;
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeMain.Enabled = false;
                 txtTripTypeDescriptionMain.Text = string.Empty;

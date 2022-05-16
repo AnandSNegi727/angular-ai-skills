@@ -1571,7 +1571,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
         {
             DataSet ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);            
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TripPropertyGroupAvailableProperties_sel");
             db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
             try
@@ -1588,8 +1589,9 @@ namespace HA.HALo.WebApp.Business
 
         public List<LoyaltyInterface> GetLoyaltyInterfaces()
         {
-            List<LoyaltyInterface> lstLoyaltyInterface = new List<LoyaltyInterface>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            List<LoyaltyInterface> lstLoyaltyInterface = new List<LoyaltyInterface>();           
             DbCommand dbCommand = db.GetStoredProcCommand("usp_Interfaces_sel");
             try
             {
