@@ -140,7 +140,7 @@ namespace BUSINESS.DAL
             //long save = 0;
             try
             {
-                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.RequiresNew, new TimeSpan(0, 2, 0)))
+                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.RequiresNew, new TimeSpan(0, 5, 0)))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(procName))
 
