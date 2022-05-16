@@ -305,8 +305,9 @@ Global
 		{E2658EA6-D9EA-4B5F-87F3-19DF55F224B0} = {25B38701-201F-4463-9ACA-15FAAE7670B8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = .505.0\lib\NET35;erception.2.1.505.0\lib\NET35;eLibrary.Common.5.0.505.0\lib\NET35;eLibrary.Data.5.0.505.0\lib\NET35;eLibrary.Logging.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = eLibrary.Common.6.0.1304.0\lib\NET45;eLibrary.Logging.6.0.1304.0\lib\NET45;eLibrary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {026EEB20-5272-46B5-BF11-3B575CE79FF6}
+		EnterpriseLibraryConfigurationToolBinariesPath = .505.0\lib\NET35;erception.2.1.505.0\lib\NET35;eLibrary.Common.5.0.505.0\lib\NET35;eLibrary.Data.5.0.505.0\lib\NET35;eLibrary.Logging.5.0.505.0\lib\NET35
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = HA.Mohegan.Lounge.vsmdi

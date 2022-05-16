@@ -55,7 +55,8 @@ Global
 		{5CCF2352-B9AC-4BB2-82B9-0A51C0BB288A} = {A1E71EE1-9AAC-4F3B-8C35-FAC3117D783F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = n.2.1.505.0\lib\NET35;.Common.5.0.505.0\lib\NET35;.Data.5.0.505.0\lib\NET35;.Logging.5.0.505.0\lib\NET35;;.Logging.Database.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = .Common.6.0.1304.0\lib\NET45;.Data.6.0.1304.0\lib\NET45;.Logging.6.0.1304.0\lib\NET45;.Logging.Database.6.0.1304.0\lib\NET45
 		SolutionGuid = {C3998FA5-8E46-4925-9FC7-895AACC5354A}
+		EnterpriseLibraryConfigurationToolBinariesPath = n.2.1.505.0\lib\NET35;.Common.5.0.505.0\lib\NET35;.Data.5.0.505.0\lib\NET35;.Logging.5.0.505.0\lib\NET35;;.Logging.Database.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

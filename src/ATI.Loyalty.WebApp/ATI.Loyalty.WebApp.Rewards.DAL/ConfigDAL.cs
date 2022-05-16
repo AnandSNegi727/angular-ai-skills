@@ -20,7 +20,8 @@ namespace HA.Flex.DAL
 
         public ConfigDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
 
         public ActivityServiceConfig GetActivityServiceConfig()

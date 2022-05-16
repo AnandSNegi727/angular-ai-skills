@@ -60,10 +60,10 @@
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Grid x:Name="PinPadCancel" Margin="0" Height="{TemplateBinding Height}" Width="{TemplateBinding Width}">
                         <Grid x:Name="PinPadCancelOff" >
-                            <Image Source="/QuickMerge;component/Images/button_off.png" Stretch="Fill" />
+                            <Image Source="/ATI.Loyalty.UniMerge;component/Images/button_off.png" Stretch="Fill" />
                         </Grid>
                         <Grid x:Name="PinPadCancelON">
-                            <Image Source="/QuickMerge;component/Images/button_on.png" Stretch="Fill" />
+                            <Image Source="/ATI.Loyalty.UniMerge;component/Images/button_on.png" Stretch="Fill" />
                         </Grid>
                         <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{TemplateBinding Content}" FontSize="14" Foreground="#ff7d7d7d"  />
                     </Grid>
@@ -134,16 +134,16 @@
         </Setter>
     </Style>
     <Style x:Key="ImgUniverseMergeStatus" TargetType="Image">
-        <Setter Property="Source" Value="/QuickMerge;component/Images/checked-light_big.png"></Setter>
+        <Setter Property="Source" Value="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"></Setter>
         <Setter Property="HorizontalAlignment" Value="Right"></Setter>
         <Setter Property="Height" Value="25"></Setter>
         <Setter Property="Margin" Value="20 10"></Setter>
     </Style>
     <Style x:Key="ImgUniverseMergeStatusSuccess" TargetType="Image" BasedOn="{StaticResource ImgUniverseMergeStatus}">
-        <Setter Property="Source" Value="/QuickMerge;component/Images/checked-green.png"></Setter>
+        <Setter Property="Source" Value="/ATI.Loyalty.UniMerge;component/Images/checked-green.png"></Setter>
     </Style>
     <Style x:Key="ImgUniverseMergeStatusError" TargetType="Image" BasedOn="{StaticResource ImgUniverseMergeStatus}">
-        <Setter Property="Source" Value="/QuickMerge;component/Images/x-red.png"></Setter>
+        <Setter Property="Source" Value="/ATI.Loyalty.UniMerge;component/Images/x-red.png"></Setter>
     </Style>
 
 </ResourceDictionary>

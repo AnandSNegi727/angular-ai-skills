@@ -152,7 +152,8 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// <returns></returns>
         public static DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.LoyaltyCoreDB);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.LoyaltyCoreDB);
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");
@@ -180,7 +181,8 @@ namespace ATI.Loyalty.OfferImport.DAL
         /// <param name="ipAddress">The ip address.</param>
         public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
        {
-            Database db = DatabaseFactory.CreateDatabase(Constants.LoyaltyCoreDB);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.LoyaltyCoreDB);
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
             try
             {

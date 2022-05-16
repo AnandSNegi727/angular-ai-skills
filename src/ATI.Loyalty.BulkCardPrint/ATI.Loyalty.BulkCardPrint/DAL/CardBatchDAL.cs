@@ -96,7 +96,8 @@ namespace BatchEnrollCardPrint.DAL
                     syncPlayer.SyncPlayer();
                 }
 
-                Database dbTrackInfo = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database dbTrackInfo = factory.Create(Constants.HaLoCoreDb);
                 DbCommand dbCommandTrackInfo = dbTrackInfo.GetStoredProcCommand("usp_UC_PL_CardPrintInfo_GetTrackInfo");
                 dbTrackInfo.AddInParameter(dbCommandTrackInfo, "@PlayerID", DbType.Int64, printBatch.PlayerId);
                 dbTrackInfo.AddInParameter(dbCommandTrackInfo, "@PropertyID", DbType.Int64, printBatch.PropertyId);
@@ -120,7 +121,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static long FetchEnrollmentPropertyID(long EnrollmentPropertyId)
         {
-            var db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(Constants.HaLoCoreDb);
             var dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CheckAltSpyEnrollment_Get");
             long borrowProperty = EnrollmentPropertyId;
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, EnrollmentPropertyId);
@@ -143,7 +145,8 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="hexValue">The hexadecimal value.</param>
         public static void UpdatePlayerHex(long playerId, string hexValue)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update_Hex");
             if (playerId != 0)
             {
@@ -168,7 +171,8 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="EnrollmentPropertyId">The enrollment property identifier.</param>
         public static void UpdatePlayerEnrollmentPropertyId(long playerId, long EnrollmentPropertyId)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentPropertyID_Update");
             if (playerId != 0)
             {
@@ -190,7 +194,8 @@ namespace BatchEnrollCardPrint.DAL
         {
             Dictionary<string, string> result = new Dictionary<string, string>();
 
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_CardPrintFormats_Get");
 
             try
@@ -218,7 +223,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool CreateCardBatchRun(CardBatchRun cardBatchRun)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatchRuns_Insert");
 
             try
@@ -261,7 +267,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool UpdateCardBatchRunStatus(long runID, string status)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatchRuns_Update");
 
             try
@@ -291,7 +298,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool CreateCardBatch(CardBatch cardBatch)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatch_Insert");
 
             try
@@ -324,7 +332,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool UpdateCardBatch(long cardBatchId, long cardsPrinted, string status)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardBatch_Update");
 
             try
@@ -361,7 +370,8 @@ namespace BatchEnrollCardPrint.DAL
         public static List<CardBatchRun> ListCardBatchesForRun(SearchBatch cardBatchRun)
         {
             var objReturnList = new List<CardBatchRun>();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardBatchRuns_Get");
 
             try
@@ -427,7 +437,8 @@ namespace BatchEnrollCardPrint.DAL
 
         public static bool CardPrinted(long batchId, string universalPlayerId, bool isReprint, bool isReissue, long? originalCardPrintId, long playerId)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CardPrint_Insert");
 
             try
@@ -460,7 +471,8 @@ namespace BatchEnrollCardPrint.DAL
         public static List<CardPrint> ListCardsPrintedForBatch(long cardBatchRunId)
         {
             var objReturnList = new List<CardPrint>();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardPrint_Get");
 
             try
@@ -506,7 +518,8 @@ namespace BatchEnrollCardPrint.DAL
         public static DataSet GetCardTrackData(long propertyId, long playerId, bool isReissue = false)
         {
             DataSet dsResult = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_CardPrintInfo_GetTrackInfo");
             try
             {
@@ -527,7 +540,8 @@ namespace BatchEnrollCardPrint.DAL
         public static List<PlayerInfo> getPlayerInfo(string str_UniversalPlayerID)
         {
             List<PlayerInfo> lstObjPlayerInfo = new List<PlayerInfo>();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_Get");
             if (str_UniversalPlayerID != "")
             {
@@ -586,7 +600,8 @@ namespace BatchEnrollCardPrint.DAL
         public static long getEnrollmentType()
         {
             long enrollmentTypeId = 0;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_EnrollmentType_GetTemporary");
             
             try
@@ -604,7 +619,8 @@ namespace BatchEnrollCardPrint.DAL
         public static long InsertAddress(PrintBatch printBatch, long playerId)
         {
             long addressId = 0;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             var dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, GetAddressType(printBatch.PropertyId));
@@ -637,7 +653,8 @@ namespace BatchEnrollCardPrint.DAL
         public static long? GetAddressType(long? propertyId = null)
         {
             long? addressTypeId = null;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             var dbCommand = db.GetStoredProcCommand("usp_UC_X_AddressType_GetAll_ByPropertyID");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -664,7 +681,8 @@ namespace BatchEnrollCardPrint.DAL
             List<PlayerAddress> lstObjPlayerAddressInfo = new List<PlayerAddress>();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(Constants.HaLoCoreDb);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_Get");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, str_UniversalPlayerID);
@@ -732,7 +750,8 @@ namespace BatchEnrollCardPrint.DAL
             {
                 long tierId = 0;
                 DataSet ds = new DataSet();
-                Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(Constants.HaLoCoreDb);
                 DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_Tier_GetFirst");
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, lnPlayerID);
 
@@ -777,7 +796,8 @@ namespace BatchEnrollCardPrint.DAL
         private static DataSet GetTier(long tierId)
         {
             DataSet ds = null;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_Tier_GetAllByFilter");
             db.AddInParameter(Dbcmd, "TierID", DbType.Int64, tierId);
             try
@@ -805,7 +825,8 @@ namespace BatchEnrollCardPrint.DAL
         public static DataSet GetPropertyEnrollmentConfigDetail(long propertyId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentConfig_GetByPropertyID");
@@ -828,7 +849,8 @@ namespace BatchEnrollCardPrint.DAL
         /// <param name="UserName">Name of the user.</param>
         public static void CardPrintAcitvityLog(string CardPrinterType, string PlayerId, string PropertyId, string UserName)
         {         
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_CARD_PRINT_ACTIVITY);

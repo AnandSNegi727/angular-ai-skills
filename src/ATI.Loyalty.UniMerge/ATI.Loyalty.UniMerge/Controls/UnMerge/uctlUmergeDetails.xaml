@@ -111,7 +111,7 @@
                     <StackPanel>
                         <Button Style="{StaticResource FlatButton}" Command="{Binding SearchCommand, Mode = OneWay}" Margin="0, 0, 20, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Center">Search
                             <Button.Background>
-                                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                                <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
                             </Button.Background>
                         </Button>
                     </StackPanel>
@@ -170,12 +170,12 @@
         </StackPanel>
         <Button Style="{StaticResource FlatButton}" Command="{Binding ExportCommand, Mode = OneWay}" Margin="0, 0, 120, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">Export
             <Button.Background>
-                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
             </Button.Background>
         </Button>
         <Button Style="{StaticResource FlatButton}" Command="{Binding CloseCommand, Mode = OneWay}" Margin="0, 0, 20, 0" FontSize="13" Foreground="#C0C0C0" Height="25" Width="80" Cursor="Hand" BorderBrush="Black" BorderThickness="2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">Close
             <Button.Background>
-                <ImageBrush ImageSource="/QuickMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
+                <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"/>
             </Button.Background>
         </Button>
     </Grid>

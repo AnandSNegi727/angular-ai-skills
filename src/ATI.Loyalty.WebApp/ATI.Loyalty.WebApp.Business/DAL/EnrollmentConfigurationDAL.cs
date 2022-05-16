@@ -51,7 +51,8 @@ namespace BUSINESS.DAL
         public static DataSet GetAllActiveProperties()
         {
             DataSet dsProperties = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AllActiveProperty_Get");
             try
             {
@@ -67,7 +68,8 @@ namespace BUSINESS.DAL
         public static DataSet GetAccountTypeMaster(long? AccountTypeMasterID)
         {
             DataSet dsEnrollment = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccountTypeMaster_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, AccountTypeMasterID);
 
@@ -85,7 +87,8 @@ namespace BUSINESS.DAL
         public static List<EnrollmentTypeField> GetEnrollmentTypeField(long? EnrollmentTypeFieldID)
         {
             List<EnrollmentTypeField> lstEnrollmentTypeField = new List<EnrollmentTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeField_Get");
@@ -116,7 +119,8 @@ namespace BUSINESS.DAL
         public static DataSet GetEnrollmentType(long? EnrollmentTypeID, string EnrollmentName, bool? Active, long? PropertyID)
         {
             DataSet dsEnrollment = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Get");
             db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, EnrollmentTypeID);
             db.AddInParameter(dbCommand, "@" + GlobalConstants.NAME, DbType.String, EnrollmentName);
@@ -142,7 +146,8 @@ namespace BUSINESS.DAL
             long saved = 0;
             using (TransactionScope scope = new TransactionScope())
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Insert");
 
                 db.AddOutParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_ID, DbType.Int64, 0);
@@ -180,7 +185,8 @@ namespace BUSINESS.DAL
             long saved = 0;
             using (TransactionScope scope = new TransactionScope())
             {
-                Database db = DatabaseFactory.CreateDatabase();
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Update");
                 db.AddInParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_ID, DbType.Int64, AccountType.ID);
                 db.AddInParameter(dbCommand, "@" + GlobalConstants.ACCOUNT_TYPE_MASTER_ID, DbType.Int64, AccountType.AccountTypeMasterData.ID);
@@ -221,7 +227,8 @@ namespace BUSINESS.DAL
         {
             EnrollmentTypeCriteria enrollCriteria = new EnrollmentTypeCriteria();
             enrollCriteria.EnrollmentTypeFieldList = new List<EnrollmentTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentTypeCriteria_Get");
             db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, AccountTypeID);
             try
@@ -305,7 +312,8 @@ namespace BUSINESS.DAL
         private static long InsertEnrollmentTypeField(long EnrollTypeID, EnrollmentTypeField enrollmentTypeField, string userName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeCriteria_Insert");
 
             db.AddInParameter(dbCommand, "@EnrollmentTypeID", DbType.Int64, EnrollTypeID);
@@ -353,7 +361,8 @@ namespace BUSINESS.DAL
         private static long UpdateEnrollmentTypeField(long accountTypeID, EnrollmentTypeField enrollmentTypeField, string userName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeCriteria_Update");
 
             db.AddInParameter(dbCommand, "@AccountTypeID", DbType.Int64, accountTypeID);
@@ -388,7 +397,8 @@ namespace BUSINESS.DAL
         public static DuplicateCriteria GetDuplicateCriteria()
         {
             DuplicateCriteria duplicateCriteria = new DuplicateCriteria();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentDuplicateCriteria_GET");
@@ -421,7 +431,8 @@ namespace BUSINESS.DAL
             long saved = 0;
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
                 Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
                 using (TransactionScope scope = new TransactionScope())
                 {
@@ -462,7 +473,8 @@ namespace BUSINESS.DAL
         public static List<ExceptionProperty> GetAllProperties()
         {
             List<ExceptionProperty> exceptionPropertylst = new List<ExceptionProperty>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsProperties = new DataSet();
             try
@@ -491,7 +503,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetAddressType()
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -508,7 +521,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetCountryCode()
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCountry = new DataSet();
             try
@@ -526,7 +540,8 @@ namespace BUSINESS.DAL
         public static OtherCriteria GetOtherCriteria()
         {
             OtherCriteria otherCriteria = new OtherCriteria();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
@@ -562,7 +577,8 @@ namespace BUSINESS.DAL
         public static List<EnrollmentException> GetEnrollmentException()
         {
             List<EnrollmentException> enrollmentExceptionlst = new List<EnrollmentException>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
 
@@ -591,7 +607,8 @@ namespace BUSINESS.DAL
         public static long InsertOtherCriteria(OtherCriteria OtherCriteria)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentOtherCriteria_Insert");
             db.AddInParameter(dbCommand, "@EnrollmentOtherCriteriaID", DbType.Boolean, OtherCriteria.EnrollmentOtherCriteriaID);
             db.AddInParameter(dbCommand, "@EnableContactPreference", DbType.Boolean, OtherCriteria.EnableContactPreference);
@@ -626,7 +643,8 @@ namespace BUSINESS.DAL
         private static long ClearException()
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentException_Clear");
 
             try
@@ -662,7 +680,8 @@ namespace BUSINESS.DAL
         private static long InsertExceptionDetails(EnrollmentException EnrollmentException, string strUserName)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentException_Insert");
 
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, EnrollmentException.PropertyID);
@@ -688,7 +707,8 @@ namespace BUSINESS.DAL
         public static long clearPOBoxProperty()
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentDisablePOBoxFor_Clear");
 
             try
@@ -722,7 +742,8 @@ namespace BUSINESS.DAL
         public static long InsertPOBoxAddressTypeDetail(long AddressTypeID)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentDisablePOBoxFor_Insert");
 
             db.AddInParameter(dbCommand, "@AddressTypeID", DbType.Int64, AddressTypeID);
@@ -748,7 +769,8 @@ namespace BUSINESS.DAL
 
         public static DataSet GetIdentificationType(string filterValue)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -767,7 +789,8 @@ namespace BUSINESS.DAL
         public static List<IdentificationTypeField> GetIdentificationFields(long IdentificationMasterID)
         {
             List<IdentificationTypeField> lstIdentificationTypeField = new List<IdentificationTypeField>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_IdentificationType_GET");
@@ -798,7 +821,8 @@ namespace BUSINESS.DAL
         public static long InsertIdentificationCriteria(IdentificationCriteria identificationCriteria)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_IdentificationTypeCriteria_InsUpd");
 
             db.AddInParameter(dbCommand, "@IdentificationTypeMasterID", DbType.Int64, identificationCriteria.IdentificationTypeMasterID);
@@ -845,7 +869,8 @@ namespace BUSINESS.DAL
 
         public DataSet GetTelephoneType()
         {
-            Database db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(_connectionString);
             DbCommand dbCommand = null;
             DataSet dsTelephoneType = new DataSet();
             try
@@ -862,7 +887,8 @@ namespace BUSINESS.DAL
 
         public DataSet GetEmailType()
         {
-            Database db = DatabaseFactory.CreateDatabase(_connectionString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(_connectionString);
             DbCommand dbCommand = null;
             DataSet dsEmailType = new DataSet();
             try
@@ -884,7 +910,8 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    Database db = DatabaseFactory.CreateDatabase(_connectionString);
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(_connectionString);
                     DbCommand dbCommand = db.GetStoredProcCommand("usp_EnrollmentDefaults_mrg");
 
                     if (!enrollmentDefaultList.IsNullOrEmpty())
@@ -914,7 +941,8 @@ namespace BUSINESS.DAL
         public List<EnrollmentDefault> GetEnrollmentDefault()
         {
             List<EnrollmentDefault> enrollmentDefaultList = new List<EnrollmentDefault>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_EnrollmentDefaults_sel");
