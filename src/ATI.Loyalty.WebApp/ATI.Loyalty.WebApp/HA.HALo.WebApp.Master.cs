@@ -81,6 +81,7 @@ namespace HA.HALo.WebApp
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
         private const string BADGE_RED_CSS = "badge bg-danger";
         private const string BADGE_GREEN_CSS = "badge bg-success dark-green";
+        private const string Enroll_New_Player = "Enroll Player";
         #endregion
 
         #region Variables
@@ -318,8 +319,20 @@ namespace HA.HALo.WebApp
                 lblAppVersion.Text = "Version-" + ConfigurationManager.AppSettings[APP_VERSION].ToString();
                 #endregion
 
-                if (objGroupPermission != null && objGroupPermission.ENROLLPLAYER)
-                    lnkEnrollPlayer.Visible = true;
+                #region EnrollPlayerButtonDashboard
+                var menuDetailsInfos = (List<MenuDetailsInfo>)Session["MenuDetails"];
+                var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
+                if(parentMenus != null)
+                {
+                    var menus = parentMenus.Where(m => m.MenuName.Equals("PLAYER", StringComparison.OrdinalIgnoreCase));
+                    if(menus != null)
+                    {
+                        var childMenus = menuDetailsInfos.Where(cmenu => cmenu.ParentAccessMenuId.Equals(menus.FirstOrDefault().AccessMenuId)
+                        && (cmenu.HasAccess.Equals("Y")));
+                        lnkEnrollPlayer.Visible= childMenus.Any(item => item.DisplayName.Equals(Enroll_New_Player, StringComparison.OrdinalIgnoreCase));
+                    }
+                }
+                #endregion
             }
             catch (Exception ex)
             {
@@ -1154,7 +1167,7 @@ namespace HA.HALo.WebApp
         protected void lnkEnrollPlayer_Click(object sender, EventArgs e)
         {
             string url = "EnrollNewPlayer.aspx";
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Open", "window.open('" + url + "');", true);
+            Response.Redirect(url, true);
         }
     }
 }
