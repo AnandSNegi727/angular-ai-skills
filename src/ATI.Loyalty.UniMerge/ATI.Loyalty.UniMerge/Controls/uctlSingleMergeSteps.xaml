@@ -18,7 +18,7 @@
             <ProgressBar Foreground="#74B9C0" Name="StepsProgressBar"  Grid.Row="0" Grid.Column="0"
                          Height="30" VerticalAlignment="Center" Margin="5,0,2,0" Value="{Binding ProgressBarValue, Mode=OneWay}">
                 <ProgressBar.Background>
-                    <ImageBrush ImageSource="/QuickMerge;component/Images/progressbar-base.png"></ImageBrush>
+                    <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/progressbar-base.png"></ImageBrush>
                 </ProgressBar.Background>
             </ProgressBar>
             <Label Name="StepsCompletedLabel" Margin="0,0,10,0" Grid.Row="0" Grid.Column="1" Content="{Binding ParentMessage}"></Label>

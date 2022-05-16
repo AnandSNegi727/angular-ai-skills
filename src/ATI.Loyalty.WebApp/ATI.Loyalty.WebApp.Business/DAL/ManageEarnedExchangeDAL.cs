@@ -22,7 +22,8 @@ namespace BUSINESS.DAL
 
         public ManageEarnedExchangeDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -32,7 +33,8 @@ namespace BUSINESS.DAL
         public static List<ManageEarnedExchangeEntity> GetAllManageEarning()
         {
             var listOverflowEarning = new List<ManageEarnedExchangeEntity>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("Usp_UCXBucketConversion_sel");
             using (IDataReader reader = db.ExecuteReader(dbCommand))
             {

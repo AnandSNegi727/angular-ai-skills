@@ -76,7 +76,8 @@ namespace BUSINESS.DAL
         public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             var updateStatus = false;
-            var db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
             var database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -124,7 +125,8 @@ namespace BUSINESS.DAL
         public bool UpdateNotArchivePlayer(PlayerUnArchive _unarchiveObj)
         {
             _loggerDebug.WriteInfo("PlayerArchivalStatus.UpdateNotArchivePlayer.Start" + "Player Id:" + "" + _unarchiveObj.PlayerID);
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             bool updateNotArchiveStatus = false;
             int result = 0;
@@ -168,7 +170,8 @@ namespace BUSINESS.DAL
 
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -194,7 +197,8 @@ namespace BUSINESS.DAL
 
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {

@@ -46,42 +46,42 @@
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="0" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="TPStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="TPStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="1" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="CPStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="CPStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="2" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="SCStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="SCStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="3" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="PlayStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="PlayStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="4" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="AchiverStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="AchiverStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" Grid.Column="1" Grid.Row="5" Margin="10 5 10 0">
                     <Rectangle RadiusX="100" RadiusY="100" Width="40" Height="40">
                         <Rectangle.Fill>
-                            <ImageBrush x:Name="StatusStatus" ImageSource="/QuickMerge;component/Images/checked-light_big.png"/>
+                            <ImageBrush x:Name="StatusStatus" ImageSource="/ATI.Loyalty.UniMerge;component/Images/checked-light_big.png"/>
                         </Rectangle.Fill>
                     </Rectangle>
                 </StackPanel>

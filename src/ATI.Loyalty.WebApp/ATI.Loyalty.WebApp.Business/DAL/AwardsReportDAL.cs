@@ -41,7 +41,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsReportDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -56,7 +57,8 @@ namespace BUSINESS.DAL
         {
             var ds = new DataSet();
             var lstPrizeRedemptions = new List<PrizeRedemption>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
 
             DbCommand dbCommand = db.GetStoredProcCommand(AWA_USPPLEventRedemptionHistory);
             db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
@@ -107,7 +109,8 @@ namespace BUSINESS.DAL
         public DataSet GetInventoryAdjustments(string eventDefinitionId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_InventoryAdjustments");
@@ -131,7 +134,8 @@ namespace BUSINESS.DAL
         public DataSet GetPrizeDropShipAddress(Int64 prizeId, Int64 playerId, Int64 eventDefinitionId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_PrizeDropShipAddress");
@@ -155,7 +159,8 @@ namespace BUSINESS.DAL
         public DataSet GetRedeemablePrizes(string playerId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_RedeemablePrizes");
@@ -177,7 +182,8 @@ namespace BUSINESS.DAL
         public DataSet GetReturablePrizes(string playerId)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("AWA.Report_ReturablePrizes");

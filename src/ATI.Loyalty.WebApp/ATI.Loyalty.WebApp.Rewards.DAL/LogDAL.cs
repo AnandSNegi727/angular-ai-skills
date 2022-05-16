@@ -26,7 +26,8 @@ namespace HA.Flex.DAL
 
         public LogDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
 
         public void InsertLog(LogType logType, string module, string method, string message)

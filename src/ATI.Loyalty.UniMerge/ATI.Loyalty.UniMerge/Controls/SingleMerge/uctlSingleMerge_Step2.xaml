@@ -38,7 +38,7 @@
 
                     <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="15,0,10,0" VerticalAlignment="Center">
                         <Button VerticalAlignment="Top" Margin="0,1,5,0" Style="{StaticResource FlatButton}" Name="BtnBack" Width="60" Click="BtnBack_OnClick" Visibility="Collapsed">
-                            <Image Source="/QuickMerge;component/Images/button-back.png"></Image>
+                            <Image Source="/ATI.Loyalty.UniMerge;component/Images/button-back.png"></Image>
                         </Button>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" Margin="15,0,25,0" VerticalAlignment="Center">
