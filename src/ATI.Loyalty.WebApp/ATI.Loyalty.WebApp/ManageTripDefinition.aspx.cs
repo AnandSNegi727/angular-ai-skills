@@ -2188,39 +2188,39 @@ namespace HA.HALo.WebApp
             if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             {
                 PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
             }
 
             //Setting the period attribute values
-            TripsModelsRef.TripViews.TripViews tripViewAttributes = new TripsModelsRef.TripViews.TripViews();
-            if(tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
-            {
-                ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            }
+            //TripsModelsRef.TripViews.TripViews tripViewAttributes = new TripsModelsRef.TripViews.TripViews();
+            //if(tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
+            //{
+            //    ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //}
 
 
-            //Populating the trip data points
-            if (tripViewAttributes != null && tripViewAttributes.DataPointAttributeValues != null && tripViewAttributes.DataPointAttributeValues.Count > 0)
-            {
-                lstDoNotDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == false).ToList();
-                lstDoNotDisplay.DataTextField = "TripDataPointName";
-                lstDoNotDisplay.DataValueField = "TripDataPointID";
-                lstDoNotDisplay.DataBind();
+            ////Populating the trip data points
+            //if (tripViewAttributes != null && tripViewAttributes.DataPointAttributeValues != null && tripViewAttributes.DataPointAttributeValues.Count > 0)
+            //{
+            //    lstDoNotDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == false).ToList();
+            //    lstDoNotDisplay.DataTextField = "TripDataPointName";
+            //    lstDoNotDisplay.DataValueField = "TripDataPointID";
+            //    lstDoNotDisplay.DataBind();
 
-                lstDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == true).ToList(); ;
-                lstDisplay.DataTextField = "TripDataPointName";
-                lstDisplay.DataValueField = "TripDataPointID";
-                lstDisplay.DataBind();
-            }
+            //    lstDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == true).ToList(); ;
+            //    lstDisplay.DataTextField = "TripDataPointName";
+            //    lstDisplay.DataValueField = "TripDataPointID";
+            //    lstDisplay.DataBind();
+            //}
         }
 
         protected void btnExtUp_Click(object sender, EventArgs e)

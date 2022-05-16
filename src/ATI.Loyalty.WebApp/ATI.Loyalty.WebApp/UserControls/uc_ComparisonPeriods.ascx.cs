@@ -23,24 +23,24 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             {
                 PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
             }
 
             //Setting the period attribute values
-            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
-            if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
-            {
-                ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-                ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            }
+            //Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
+            //if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
+            //{
+            //    ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //}
            }
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
