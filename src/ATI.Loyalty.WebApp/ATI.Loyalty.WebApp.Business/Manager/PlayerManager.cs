@@ -12,6 +12,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using BusinessObjects =  Ati.Buckets.Models.BO;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -239,6 +240,15 @@ namespace HA.HALo.WebApp.Business
             return _playerDal.GetSyncPropertyByPropertyIdList(PropertyIdList);
         }
 
+        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        {
+            return _playerDal.GetAvailablePropertiesForPropertyGroups(interfaceId);
+        }
+
+        public List<BusinessObjects.LoyaltyInterface> GetLoyaltyInterfaces()
+        {
+            return _playerDal.GetLoyaltyInterfaces();
+        }
         /// <summary>
         /// Adjusts the tier.
         /// </summary>

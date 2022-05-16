@@ -694,12 +694,12 @@
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="form-group col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">
                                                             <asp:Label ID="lblPropertyGroupExclude" runat="server" Text="<%$Resources:EXCLUDE %>"></asp:Label>
                                                         </div>
-                                                        <div class="form-group col-2 col-md-2">
+                                                        <div class="col-2 col-md-2">
                                                         </div>
-                                                        <div class="form-group col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">
                                                             <asp:Label ID="lblPropertyGroupInclude" runat="server" ><%= Localize("INCLUDE") %> <span style="color: red;"> *</span></asp:Label>
                                                         </div>
                                                     </div>
