@@ -13,6 +13,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if(!IsPostBack)
             {
+                ResetControls();
                 GetTripViewForEnterpriseLevel();
             }
         }
@@ -31,17 +32,17 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             //Setting the period attribute values
-            //Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
-            //if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
-            //{
-            //    ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //    ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //    ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //    ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //    ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //    ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            //}
-           }
+            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
+            if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
+            {
+                ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+                ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+                ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+                ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+                ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+                ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            }
+        }
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
@@ -171,6 +172,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
             }
         }
+
+        private void ResetControls()
+        {
+            divPeriod1.Visible = false;
+            divPeriod11.Visible = false;
+            divPeriod12.Visible = false;
+            divPeriod2.Visible = false;
+            divPeriod21.Visible = false;
+            divPeriod22.Visible = false;
+            divPeriod3.Visible = false;
+            divPeriod31.Visible = false;
+            divPeriod32.Visible = false;
+            divPeriod4.Visible = false;
+            divPeriod41.Visible = false;
+            divPeriod41.Visible = false;
+            divPeriod42.Visible = false;
+            divPeriod5.Visible = false;
+            divPeriod51.Visible = false;
+            divPeriod52.Visible = false;
+            divPeriod6.Visible = false;
+            divPeriod61.Visible = false;
+            divPeriod62.Visible = false;
+        }
+
+        
 
         protected void btnSave_Click(object sender, EventArgs e)
         {

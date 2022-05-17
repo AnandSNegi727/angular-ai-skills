@@ -1837,20 +1837,8 @@ namespace HA.HALo.WebApp
                     SearchTrips();
                     break;
                 case BtnTripViews:
-                    pnlTripCriteria.Visible = false;
-                    pnlTripDetailsView.Visible = false;
-                    pnlTripPropertyGroup.Visible = false;
-                    pnlTripStart.Visible = false;
-                    pnlTripType.Visible = false;
-                    pnlTrip.Visible = false;
-                    pnlTripViews.Visible = true;
-                    btnTripViews.AddCssClass("nav-link active");
-                    divTripsSearch.Visible = false;
-                    divTripTypeSearch.Visible = false;
-                    divPropertyGroupSearch.Visible = false;
-                    btnAddTripDefinition.Visible = false;
-                    ResetControls();
-                    GetTripViewForEnterpriseLevel();
+                    var querystringMenuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                    Response.Redirect($"{"TripViewsConfiguration.aspx"}?Child={querystringMenuId ?? string.Empty}");
                     break;
                 case BtnTripStart:
                     pnlTripCriteria.Visible = false;

@@ -2857,6 +2857,7 @@
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
     <Content Include="TripData.aspx" />
+    <Content Include="TripViewsConfiguration.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
     <Content Include="ucOverride.ascx" />
@@ -3202,6 +3203,7 @@
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
     <Content Include="UserControls\uc_PromoTransaction.ascx" />
+    <Content Include="UserControls\uc_TripDataPoints.ascx" />
     <Content Include="UserTransactionLog.aspx" />
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
@@ -4941,6 +4943,13 @@
     <Compile Include="TripData.aspx.designer.cs">
       <DependentUpon>TripData.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.designer.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+    </Compile>
     <Compile Include="UCConfig\AuthorizeExt.ascx.cs">
       <DependentUpon>AuthorizeExt.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5737,6 +5746,13 @@
     </Compile>
     <Compile Include="UserControls\uc_PromoTransaction.ascx.designer.cs">
       <DependentUpon>uc_PromoTransaction.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.designer.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserTransactionLog.aspx.cs">
       <DependentUpon>UserTransactionLog.aspx</DependentUpon>
