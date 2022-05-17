@@ -376,7 +376,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Business\PlayerBLL.cs" />
     <Compile Include="Business\SyncPlayer\ATIAddressScrubber.cs" />
     <Compile Include="Business\SyncPlayer\BallyAddressScrubber.cs" />
     <Compile Include="Common\IMergeUtlityWrapper.cs" />

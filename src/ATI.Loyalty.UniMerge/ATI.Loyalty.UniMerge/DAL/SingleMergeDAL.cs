@@ -39,6 +39,7 @@ namespace QuickMerge.DAL
 
         #region Private Variables
         private IUniMergeWebService _serviceClient = null;
+        private ImageUtility _imageUtility = null;
         #endregion
 
         #region Constructor
@@ -49,7 +50,14 @@ namespace QuickMerge.DAL
         {
             ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>(Common.Constants.IUniMergeService);
             _serviceClient = factory.CreateChannel();
-        } 
+            _imageUtility = new ImageUtility(_serviceClient);
+        }
+
+        public SingleMergeDAL(IUniMergeWebService serviceClient)
+        {
+            _serviceClient = serviceClient;
+            _imageUtility = new ImageUtility(_serviceClient);
+        }
         #endregion
 
         #region Public Methods
@@ -93,7 +101,7 @@ namespace QuickMerge.DAL
                             : String.Empty;
 
                         info.TierImage = dsSurvivors.Tables[FIRST_ELEMENT].Rows[FIRST_ELEMENT][SMALL_IMAGE] != DBNull.Value
-                            ? ImageUtility.GetBitmapImage((byte[])dsSurvivors.Tables[FIRST_ELEMENT].Rows[FIRST_ELEMENT][SMALL_IMAGE])
+                            ? this._imageUtility.GetBitmapImage((byte[])dsSurvivors.Tables[FIRST_ELEMENT].Rows[FIRST_ELEMENT][SMALL_IMAGE])
                             : new BitmapImage(new Uri("pack://application:,,,/Images/player-clubcard-default.png"));
 
                         bool address1Exists = dsSurvivors.Tables[FIRST_ELEMENT].Rows[FIRST_ELEMENT][ADDRESS_1] != DBNull.Value
