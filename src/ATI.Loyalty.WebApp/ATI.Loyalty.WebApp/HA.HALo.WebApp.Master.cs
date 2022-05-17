@@ -321,15 +321,26 @@ namespace HA.HALo.WebApp
 
                 #region EnrollPlayerButtonDashboard
                 var menuDetailsInfos = (List<MenuDetailsInfo>)Session["MenuDetails"];
+                if (menuDetailsInfos == null)
+                {
+                    string _AdGroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _AdGroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+                    
+                    MenuManager ObjMenu = new MenuManager();
+                    menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));  
+                }
                 var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
-                if(parentMenus != null)
+                if (parentMenus != null)
                 {
                     var menus = parentMenus.Where(m => m.MenuName.Equals("PLAYER", StringComparison.OrdinalIgnoreCase));
-                    if(menus != null)
+                    if (menus != null)
                     {
                         var childMenus = menuDetailsInfos.Where(cmenu => cmenu.ParentAccessMenuId.Equals(menus.FirstOrDefault().AccessMenuId)
                         && (cmenu.HasAccess.Equals("Y")));
-                        lnkEnrollPlayer.Visible= childMenus.Any(item => item.DisplayName.Equals(Enroll_New_Player, StringComparison.OrdinalIgnoreCase));
+                        lnkEnrollPlayer.Visible = childMenus.Any(item => item.DisplayName.Equals(Enroll_New_Player, StringComparison.OrdinalIgnoreCase));
                     }
                 }
                 #endregion

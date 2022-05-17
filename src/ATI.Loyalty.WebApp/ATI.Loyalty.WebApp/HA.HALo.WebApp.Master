@@ -76,6 +76,10 @@
             display: inline-block;
             text-align-last: auto;
         }
+
+        .dvEnrollPlayer{
+            margin-left:14px !important;
+        }
     </style>
 
 
@@ -333,7 +337,7 @@
                         </div>                            
                     </div>                     
                 </asp:Panel>
-                <div class="col row" style="margin-left:14px">
+                <div class="col row dvEnrollPlayer">
                      <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="Enroll Player" CssClass="btn btn-info enrollPlayer" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="Enroll Player"></asp:LinkButton>
                 </div>
                 <!-- Right navbar links -->
