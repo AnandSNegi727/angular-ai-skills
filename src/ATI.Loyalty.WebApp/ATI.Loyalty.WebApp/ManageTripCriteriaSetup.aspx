@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripCreteriaSetup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripCreteriaSetup" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripCriteriaSetup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripCreteriaSetup" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 

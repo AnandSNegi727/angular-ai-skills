@@ -713,7 +713,7 @@
     <Content Include="ManagePropertyNetworkRange.aspx" />
     <Content Include="ManageMultiplier.aspx" />
     <Content Include="ManageRestrictedPermissions.aspx" />
-    <Content Include="ManageTripCreteriaSetup.aspx" />
+    <Content Include="ManageTripCriteriaSetup.aspx" />
     <Content Include="ManageTripDefinition.aspx" />
     <Content Include="ManageTripStartSetup.aspx" />
     <Content Include="MasterEvent.aspx" />
@@ -4116,12 +4116,12 @@
       <DependentUpon>ManageRestrictedPermissions.aspx</DependentUpon>
     </Compile>
     <Compile Include="Manager\FunctionAuthorizationManager.cs" />
-    <Compile Include="ManageTripCreteriaSetup.aspx.cs">
-      <DependentUpon>ManageTripCreteriaSetup.aspx</DependentUpon>
+    <Compile Include="ManageTripCriteriaSetup.aspx.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManageTripCreteriaSetup.aspx.designer.cs">
-      <DependentUpon>ManageTripCreteriaSetup.aspx</DependentUpon>
+    <Compile Include="ManageTripCriteriaSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageTripDefinition.aspx.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
