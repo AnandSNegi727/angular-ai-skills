@@ -333,6 +333,7 @@
   <ItemGroup>
     <Compile Include="Business\ATIAddressScrubberTest.cs" />
     <Compile Include="Business\ValidationHelperTest.cs" />
+    <Compile Include="DAL\SingleMergeDALTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="View Models\BulkMergeVMTest.cs" />
     <Compile Include="View Models\MergeActionDetailVMTest.cs" />
@@ -350,6 +351,7 @@
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>

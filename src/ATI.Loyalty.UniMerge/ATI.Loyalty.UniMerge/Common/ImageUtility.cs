@@ -7,18 +7,21 @@ using System.ServiceModel;
 
 namespace QuickMerge.Common
 {
-    public static class ImageUtility
+    public class ImageUtility
     {
+        private readonly IUniMergeWebService _serviceClient;
+        public ImageUtility(IUniMergeWebService serviceClient)
+        {
+            _serviceClient = serviceClient;
+        }
         #region Public Methods
         /// <summary>
         /// Gets the bitmap image.
         /// </summary>
         /// <param name="byteVal">The byte value.</param>
         /// <returns></returns>
-        public static BitmapImage GetBitmapImage(byte[] byteVal)
+        public BitmapImage GetBitmapImage(byte[] byteVal)
         {
-            ChannelFactory<IUniMergeWebService> factory = new ChannelFactory<IUniMergeWebService>(Common.Constants.IUniMergeService);
-            IUniMergeWebService _serviceClient = factory.CreateChannel();
             var myBitmapImage = new BitmapImage();
             try
             {
