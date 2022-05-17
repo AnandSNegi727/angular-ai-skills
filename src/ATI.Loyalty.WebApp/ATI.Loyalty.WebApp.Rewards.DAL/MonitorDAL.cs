@@ -55,7 +55,8 @@ namespace HA.Flex.DAL
 
         public MonitorDAL()
         {
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
         public List<ServiceInfo> GetServiceInfos(string dummy)
         {

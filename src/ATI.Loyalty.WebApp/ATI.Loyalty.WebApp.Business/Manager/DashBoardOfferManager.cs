@@ -291,6 +291,22 @@ namespace HA.HALo.WebApp.Business
             table.Rows.Add(1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
             return table;
         }
+       
+        /// <summary>
+        /// update the status of the offer assigned to player
+        /// </summary>
+        /// <param name="offerID"></param>
+        /// <param name="playerOfferId"></param>
+        /// <param name="playerId"></param>
+        /// <param name="userId"></param>
+        /// <param name="status"></param>
+        /// <param name="transactionDate"></param>
+        /// <returns></returns>
+
+        public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
+        {
+            return _dashboardOfferDAL.USP_UC_PL_Offer_Update(offerID, playerOfferId, playerId, userId, status, transactionDate);
+        }
         #endregion
     }
 }

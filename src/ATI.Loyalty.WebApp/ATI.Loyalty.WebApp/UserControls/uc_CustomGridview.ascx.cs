@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using System.Drawing;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -29,10 +30,15 @@ namespace HA.HALo.WebApp.UserControls
         public delegate void PageIndexChangedEventHandler(object sender, EventArgs e);
         public event PageIndexChangedEventHandler PageIndexChanged;
 
-       
+        public delegate void OnCheckedChangedEventHandler(object sender, EventArgs e);
+        public event OnCheckedChangedEventHandler CheckedChanged;
+
         #endregion
 
         #region Properties
+        public bool CheckBoxVisible { get; set; } = false;
+        public bool CheckBoxChecked { get; set; } = false;
+
         public object DataSource { get; set; }
         public string[] DataKeyNames { get; set; }
         public bool ActionVisible { get; set; } = true;
@@ -56,6 +62,13 @@ namespace HA.HALo.WebApp.UserControls
 
         public override void DataBind()
         {
+            DataTable dtGrid = (DataTable)DataSource;
+            if (!dtGrid.Columns.Contains("Active"))
+            {
+                dtGrid.Columns.AddRange(new DataColumn[] {
+                                        new DataColumn("Active", typeof(bool))
+                                     });
+            }
             uc_GridView.DataSource = DataSource;
             uc_GridView.DataKeyNames = DataKeyNames;
             uc_GridView.DataBind();
@@ -124,6 +137,9 @@ namespace HA.HALo.WebApp.UserControls
                 e.Row.Cells.Add(cell);
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
+                    CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
+                    chkActive.Visible = CheckBoxVisible;
+
                     LinkButton lblAction = (LinkButton)e.Row.FindControl("btnDelete");
                     lblAction.CssClass = ActionCss;
                     lblAction.Visible = ActionVisible;
@@ -155,6 +171,11 @@ namespace HA.HALo.WebApp.UserControls
         public void ResetPageIndex()
         {
             uc_GridView.PageIndex = 0;
+        }
+
+        protected void chkActive_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckedChanged?.Invoke(sender, e);
         }
     }
 }

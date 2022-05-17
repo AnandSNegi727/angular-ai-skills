@@ -20,7 +20,8 @@ namespace HA.Flex.DAL
         public BaseReinvestmentDAL()
         {
             logger = new LogDAL();
-            db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.HALOCoreCnnString);
         }
 
         public List<TheoWinRange> GetTheoWinRangeList(long? ID)

@@ -40,7 +40,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetAllUserAssociatedProperties(string userName)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -66,7 +67,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetCampaignCodes(string CampaignCode, string CampaignName, DateTime? StartDate, DateTime? EndDate, List<long> PropertyList)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strpropertyList = string.Join(",", PropertyList);
@@ -94,7 +96,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetSegmentByCampaign(List<long> CampaignID)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strCampaignIDs = string.Join(",", CampaignID);
@@ -119,7 +122,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetMasterOffersBySegment(List<long> CampaignId, List<long> SegmentIDs)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strSegmentIDs = string.Join(",", SegmentIDs);
@@ -145,7 +149,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetCampaignsData(List<long> CampaignId, List<long> SegmentId, List<long> MasterOfferIDs)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strMasterOfferIDs = string.Join(",", MasterOfferIDs) == string.Empty ? null : string.Join(",", MasterOfferIDs);
@@ -172,7 +177,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetPlyersBySegment(long SegmentID)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DataSet ds = null;
             try
             {
@@ -196,7 +202,8 @@ namespace BUSINESS.DAL
         public List<PlyersOfferByMasterOfferId> GetPlyerOffersByMasterOfferId(long MasterId)
         {
             List<PlyersOfferByMasterOfferId> plyersOfferByMasterOfferId = new List<PlyersOfferByMasterOfferId>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
 
@@ -240,7 +247,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet OfferMasterGetExpiredByAWeek(long propertyId)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -267,7 +275,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetRedemptionsDetails(long? CampaignID, long? SegmentID, long? OfferMasterID)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -292,7 +301,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long GetRedemptionsDetails(string offerType)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -325,7 +335,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet UpdatePlayerOfferStatus(string barCode, DateTime transactionDate, long offerStatus, string updatedBy, long? redeemPropertyId, bool dapOverride)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             DataSet dsPlayerOfferOldData = new DataSet();
             try
@@ -363,7 +374,8 @@ namespace BUSINESS.DAL
         public long UndoPlayerOfferStatus(Decimal OldAmount, string OldRedeemedDate, string OldUserId, string UpdatedBy, string UpdatedDate, long OldStatus, string RedeemOfferId, string OldVoidedDate, long PlayerOfferId, long NewStatus)
         {
             long ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
             try
             {
@@ -403,7 +415,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long InsertCampaign(string CampaignCode, string CampaignName, DateTime? visibleAfterDate, string CreatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Campaign_Ins");
             try
@@ -441,7 +454,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long InsertMasterOffer(long CampaignID, long SegmentId, string OfferCode, string OfferName, string Description, string OfferType, decimal Amount, DateTime? AvailableStartDate, DateTime? AvailableEndDate, bool Printable, string CreatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferMaster_Insert");
             try
@@ -491,7 +505,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool UpdateMasterOffer(long MasterOfferId, string OfferType, string Name, string Description, bool? AutoRedeem, decimal Amount, bool? AllowPartialRedemption, bool Active, bool printable, string UpdatedBy, DateTime? AvailableStartDate, DateTime? AvailableEndDate)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferMaster_Update");
             try
@@ -533,7 +548,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public long InsertSegment(long CampaignID, string SegmentName, string CreatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Segment_Ins");
             try
@@ -563,7 +579,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool UpdateCampaign(long CampaignID, string CampaignCode, string CampaignName, DateTime? visibleAfterDate, string CreatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Campaign_Upd");
             try
@@ -594,7 +611,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool UpdateSegment(long SegmentIdID, string SegmentName, string CreatedBy, bool? active = null)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Segment_Upd");
             try
@@ -621,7 +639,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool ClearPlayersFromSegment(long SegmentIdID, string UpdatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Segment_ClearByID");
             try
@@ -648,7 +667,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool InsertOfferMasterBlackOutDate(long offerMasterId, DateTime startDate, DateTime endDate, string CreatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_OfferMasterBlackOutDate_Ins");
             try
@@ -677,7 +697,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool UpdateOfferMasterBlackOutDate(long blackoutDateId, DateTime startDate, DateTime endDate, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_OfferMasterBlackOutDate_Upd");
             try
@@ -706,7 +727,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool InsertUpdateOfferMasterProperty(long offerMasterId, long propertyId, bool status, string user)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_OfferMasterProperty_IndsUpd");
             try
@@ -732,7 +754,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool DeleteCampaign(long CampaignID, string UpdatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Campaign_Del");
             try
@@ -757,7 +780,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool DeleteSegment(long SegmentID, string UpdatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Segment_Del");
             try
@@ -782,7 +806,8 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public bool DeleteMasterOffer(long OfferMasterID, string UpdatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_OfferMaster_Del");
             try

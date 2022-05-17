@@ -12,7 +12,7 @@
                     <ColumnDefinition Width="40" />
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Image Stretch="None" Grid.Column="0" HorizontalAlignment="Left" Source="/QuickMerge;component/Images/Header.png" Grid.ColumnSpan="4" ></Image>
+                <Image Stretch="None" Grid.Column="0" HorizontalAlignment="Left" Source="/ATI.Loyalty.UniMerge;component/Images/Header.png" Grid.ColumnSpan="4" ></Image>
                 <Image  VerticalAlignment="Top" Grid.Column="1" Name="UserVerificationBadge"/>
 
             </Grid>
@@ -29,10 +29,10 @@
                     <Button Grid.Row="0" Grid.Column="0" Name="BtnHistoryToggle" Style="{StaticResource FlatButton}" Background="Transparent" BorderBrush="Transparent" Click="BtnHistoryToggle_OnClick" Visibility="Hidden">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
-                                <Image Name="image" Source="/QuickMerge;component/Images/history-active.png" Width="48" Height="51" />
+                                <Image Name="image" Source="/ATI.Loyalty.UniMerge;component/Images/history-active.png" Width="48" Height="51" />
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="true">
-                                        <Setter TargetName="image" Property="Source" Value="/QuickMerge;component/Images/history-inactive.png"/>
+                                        <Setter TargetName="image" Property="Source" Value="/ATI.Loyalty.UniMerge;component/Images/history-inactive.png"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -61,10 +61,10 @@
                                         <Image>
                                             <Image.Style>
                                                 <Style>
-                                                    <Setter Property="Image.Source" Value="/QuickMerge;component/Images/arrowdown-light.png" />
+                                                    <Setter Property="Image.Source" Value="/ATI.Loyalty.UniMerge;component/Images/arrowdown-light.png" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}" Value="True">
-                                                            <Setter Property="Image.Source" Value="/QuickMerge;component/Images/arrowdown-gray.png"/>
+                                                            <Setter Property="Image.Source" Value="/ATI.Loyalty.UniMerge;component/Images/arrowdown-gray.png"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -84,7 +84,7 @@
                                         <RowDefinition Height="10"></RowDefinition>
                                         <RowDefinition></RowDefinition>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="imgtopnotch" HorizontalAlignment="Right" Grid.Row="0" Source="/QuickMerge;component/Images/topnotch-ddmenu.png" 
+                                    <Image x:Name="imgtopnotch" HorizontalAlignment="Right" Grid.Row="0" Source="/ATI.Loyalty.UniMerge;component/Images/topnotch-ddmenu.png" 
                                        Width="20" Height="10" VerticalAlignment="Center" Margin="0,0,10,0"></Image>
 
                                     <Border Name="btnLogoutBorder" Grid.Row="1" BorderThickness="1" BorderBrush="#282828" CornerRadius="5" Background="#282828">
@@ -107,19 +107,19 @@
 
                     <Button Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left"  Width="24" Height="18" Margin="0,3,0,0" BorderBrush="Transparent" BorderThickness="0" Name="MinimizeButton" Click="MinimizeButton_Click" Style="{StaticResource FlatButton}">
                         <Button.Background>
-                            <ImageBrush ImageSource="/QuickMerge;component/Images/minimize.png"></ImageBrush>
+                            <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/minimize.png"></ImageBrush>
                         </Button.Background>
                     </Button>
 
                     <!--<Button Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"  Width="24" Height="18" BorderBrush="Transparent" BorderThickness="0" Name="MaximizeButton" Click="MaximizeButton_Click" Style="{StaticResource FlatButton}" Margin="0,5,1,5">
                         <Button.Background>
-                            <ImageBrush ImageSource="/QuickMerge;component/Images/maximize.png"></ImageBrush>
+                            <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/maximize.png"></ImageBrush>
                         </Button.Background>
                     </Button>-->
 
                     <Button Grid.Row="0" Grid.Column="3" VerticalAlignment="Top" HorizontalAlignment="Left"  Width="38" Height="22" Margin="4,0,0,0" BorderBrush="Transparent" BorderThickness="0" Name="CloseButton" Click="CloseButton_Click" Style="{StaticResource FlatButton}">
                         <Button.Background>
-                            <ImageBrush ImageSource="/QuickMerge;component/Images/imgRedX.png"></ImageBrush>
+                            <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/imgRedX.png"></ImageBrush>
                         </Button.Background>
                     </Button>
                 </Grid>

@@ -20,13 +20,13 @@
 
           <Button Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left"  Width="24" Height="18" Margin="0,3,0,0" BorderBrush="Transparent" BorderThickness="0" Name="MinimizeButton" Click="MinimizeButton_Click" Style="{StaticResource FlatButton}">
             <Button.Background>
-              <ImageBrush ImageSource="/QuickMerge;component/Images/minimize.png"></ImageBrush>
+              <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/minimize.png"></ImageBrush>
             </Button.Background>
           </Button>
 
           <Button Grid.Row="0" Grid.Column="3" VerticalAlignment="Top" HorizontalAlignment="Left"  Width="38" Height="22" Margin="4,0,0,0" BorderBrush="Transparent" BorderThickness="0" Name="CloseButton" Click="CloseButton_Click" Style="{StaticResource FlatButton}">
             <Button.Background>
-              <ImageBrush ImageSource="/QuickMerge;component/Images/imgRedX.png"></ImageBrush>
+              <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/imgRedX.png"></ImageBrush>
             </Button.Background>
           </Button>
         </Grid>

@@ -29,7 +29,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public PlayerHostDetailDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #endregion
@@ -44,7 +45,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerHostInfo(string universalPlayerID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_PlayerHostInfo_Get");
@@ -66,7 +68,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerHost(long playerID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_PlayerHost_Get");
@@ -88,7 +91,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerHostByPlayerID(long playerID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_PlayerHost_GetByPlayerID");
@@ -109,7 +113,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerTypeDefinition()
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("usp_UC_X_PlayerTypeDefinition_GetActive");
@@ -215,7 +220,8 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerHostUnassigned(long playerID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_PlayerHostDetail_GetUnassigned");
@@ -232,7 +238,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllPlayerHostHist(long playerID)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_PlayerHostDetailHist_GetAll");
@@ -269,7 +276,8 @@ namespace BUSINESS.DAL
         public List<AutoAssign> getAllAutoAssign(long playerid)
         {
             List<AutoAssign> lstOutlet = new List<AutoAssign>();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_playerhostautoreassignment_List");
             if (playerid != 0)
             {
@@ -291,7 +299,8 @@ namespace BUSINESS.DAL
         }
         public bool CreateAutoAssign(long playerid, string OutletList, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_pl_playerhostautoreassignment_InsAndUpdate");
             int ret = 0;
 

@@ -25,6 +25,9 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
+using HA.Flex.DAL;
+using BUSINESS.DAL;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {
@@ -40,6 +43,13 @@ namespace HA.HALo.WebApp
         private const string BtnTripPropertyGroup = "btnTripPropertyGroup";
         private const string BtnTripViews = "btnTripViews";
         private const string BtnTripsDetailView = "btnTripsDetailView";
+        private const string DDLPERIOD1 = "ddlPeriod1";
+        private const string DDLPERIOD2 = "ddlPeriod2";
+        private const string DDLPERIOD3 = "ddlPeriod3";
+        private const string DDLPERIOD4 = "ddlPeriod4";
+        private const string DDLPERIOD5 = "ddlPeriod5";
+        private const string DDLPERIOD6 = "ddlPeriod6";
+
         #endregion
 
         #region Private Variables
@@ -138,7 +148,7 @@ namespace HA.HALo.WebApp
             if (pnlTripType.Visible)
             {
                 txtTripTypeMain.Enabled = true;
-                txtTripTypeDescriptionMain.Enabled = true;
+                txtTripTypeDescriptionMain.Enabled = true;                
             }
             ResetControls();
         }
@@ -532,7 +542,7 @@ namespace HA.HALo.WebApp
                     TripsModelsRef.TripType tripTypeEntity = new TripsModelsRef.TripType();
                     tripTypeEntity.Name = txtTripTypeMain.Text.Trim();
                     tripTypeEntity.Description = txtTripTypeDescriptionMain.Text.Trim();
-                    InsertUpdateTripType(tripTypeEntity);
+                    InsertUpdateTripType(tripTypeEntity);                   
                 }
                 if (pnlTripPropertyGroup.Visible)
                 {
@@ -540,7 +550,6 @@ namespace HA.HALo.WebApp
                     tripPropertyGroup.Active = chkPropertyGroupActive.Checked;
                     tripPropertyGroup.Description = txtPropertyGroupDescription.Text.Trim();
                     tripPropertyGroup.Name = txtPropertyGroupName.Text.Trim();
-                    tripPropertyGroup.InterfaceId = (Int16)InterfacesEnum.Trip;
                     List<TripsModelsRef.Property> lstProperties = new List<TripsModelsRef.Property>();
 
                     for (int i = 0; i < lstPropertyGroupsInclude.Items.Count; i++)
@@ -563,7 +572,7 @@ namespace HA.HALo.WebApp
                 {
 
                 }
-            }
+            }                 
         }
 
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
@@ -660,7 +669,7 @@ namespace HA.HALo.WebApp
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     ErrorLoggerDAL.ErrorLog("InsertUpdateTripType", "ManageTripDefinition", ex.Message);
                 }
-            }
+            }            
         }
 
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
@@ -779,6 +788,12 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripPropertyGroup.Visible)
             {
+                if (IsPropertyGroupUnChanged())
+                {
+                    lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
+                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
                 if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
                 {
                     lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
@@ -802,32 +817,196 @@ namespace HA.HALo.WebApp
                     lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
-                }
-                if (IsPropertyGroupUnChanged())
+                }                
+            }
+            if (pnlTripViews.Visible)
+            {
+                string errorMessage = string.Empty;
+                if (ddlPeriod1.SelectedIndex == 0 && ddlPeriod2.SelectedIndex == 0
+                    && ddlPeriod3.SelectedIndex == 0 && ddlPeriod4.SelectedIndex == 0
+                    && ddlPeriod5.SelectedIndex == 0 && ddlPeriod6.SelectedIndex == 0)
                 {
-                    lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
-                    lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripViewsError.Text = "Please select at least one Comparison Period";
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
+                }
+                errorMessage =  ValidateDropDownsForComparisonPeriod(ddlPeriod1);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod2);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod3);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod4);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod5);
+                errorMessage += ValidateDropDownsForComparisonPeriod(ddlPeriod6);
+
+                if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    errorMessage = errorMessage.Substring(1);
+                    lblTripViewsError.Text = "Please provide values for: " + errorMessage ;
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
+                if(lstDisplay.Items.Count == 0)
+                {
+                    lblTripViewsError.Text = "Please select at least one Trip Data Point to display.";
+                    lblTripViewsError.ForeColor = System.Drawing.Color.Red;
+                }
+                
             }
             return true;
         }       
 
+        private string ValidateDropDownsForComparisonPeriod(DropDownList dropDownList)
+        {
+            string message  = string.Empty;
+            if(dropDownList.SelectedIndex != 0)
+            {
+                bool isDatePicker = dropDownList.SelectedItem.Text.Equals("Custom Date", StringComparison.InvariantCultureIgnoreCase);
+                message = ControlsToValidate(dropDownList.ID.ToString(), isDatePicker);
+            }
+            return message;
+        }
+        private string ControlsToValidate(string control, bool isDatePicker)
+        {
+            string message = string.Empty;
+            switch (control)
+            {
+                case DDLPERIOD1:
+                    if(isDatePicker)
+                    {
+                        if(string.IsNullOrEmpty(txtStartDate1.Text))
+                        {
+                            message = ",Start Date for Period 1";
+                        }
+                        if(string.IsNullOrEmpty(txtEndDate1.Text))
+                        {
+                            message += ",End Date for Period 1";
+                        }
+                    }
+                    else
+                    {
+                        if(string.IsNullOrEmpty(txtPeriod1.Text.Trim()))
+                        {
+                            message = ",Period 1";
+                        }
+                    }
+                    break;
+                case DDLPERIOD2:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate2.Text))
+                        {
+                            message = ",Start Date for Period 2";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate2.Text))
+                        {
+                            message += ",End Date for Period 2";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod2.Text.Trim()))
+                        {
+                            message = ",Period 2";
+                        }
+                    }
+                    break;
+                case DDLPERIOD3:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate3.Text))
+                        {
+                            message = ",Start Date for Period 3";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate3.Text))
+                        {
+                            message += ",End Date for Period 3";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod3.Text.Trim()))
+                        {
+                            message = ",Period 3";
+                        }
+                    }
+                    break;
+                case DDLPERIOD4:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate4.Text))
+                        {
+                            message = ",Start Date for Period 4";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate4.Text))
+                        {
+                            message += ",End Date for Period 4";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod4.Text.Trim()))
+                        {
+                            message = ",Period 4";
+                        }
+                    }
+                    break;
+                case DDLPERIOD5:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate5.Text))
+                        {
+                            message = ",Start Date for Period 5";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate5.Text))
+                        {
+                            message += ",End Date for Period 5";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod5.Text.Trim()))
+                        {
+                            message = ",Period 5";
+                        }
+                    }
+                    break;
+                case DDLPERIOD6:
+                    if (isDatePicker)
+                    {
+                        if (string.IsNullOrEmpty(txtStartDate6.Text))
+                        {
+                            message = ",Start Date for Period 6";
+                        }
+                        if (string.IsNullOrEmpty(txtEndDate6.Text))
+                        {
+                            message += ",End Date for Period 6";
+                        }
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(txtPeriod6.Text.Trim()))
+                        {
+                            message = ",Period 6";
+                        }
+                    }
+
+                    break;
+                default:
+
+                    break;
+            }
+            return message;
+        }
         private bool CheckStringForSpecialCharacters(string InputString)
         {
             bool HasSpecialCharacters = false;  
             if(!string.IsNullOrEmpty(InputString))
             {
-                if (InputString.All(x => char.IsLetterOrDigit(x) || char.IsWhiteSpace(x)))
+                if (InputString.All(x => char.IsLetterOrDigit(x) || char.IsWhiteSpace(x) || x == 95 || x == 45))
                 {
                     HasSpecialCharacters = false;
                 }   
                 else
                 {
-                    if (!InputString.Contains("-") || !InputString.Contains("_"))
-                    {
-                        HasSpecialCharacters = true;
-                    }
+                    HasSpecialCharacters = true;
                 }
             }            
             return HasSpecialCharacters;
@@ -875,7 +1054,7 @@ namespace HA.HALo.WebApp
                         if (string.Equals(propertyGroups.Name, txtPropertyGroupName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                             && string.Equals(propertyGroups.Description, txtPropertyGroupDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                             && propertyGroups.Active == chkPropertyGroupActive.Checked
-                            && HasPropertiesInPropertyGroupChanged(propertyGroups.PropertyGroupsProperties))
+                            && !HasPropertiesInPropertyGroupChanged(propertyGroups.PropertyGroupsProperties))
                         {
                             isUnchanged = true;
                         }
@@ -885,7 +1064,7 @@ namespace HA.HALo.WebApp
                 {
                     isUnchanged = txtPropertyGroupName.Text.Trim() == string.Empty 
                                 && txtPropertyGroupDescription.Text.Trim() == string.Empty 
-                                && chkPropertyGroupActive.Checked == false
+                                && chkPropertyGroupActive.Checked == true
                                 && lstPropertyGroupsInclude.Items.Count == 0;
                 }
             }
@@ -904,9 +1083,22 @@ namespace HA.HALo.WebApp
             {
                 lstProperties.Add(new TripsModelsRef.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value), PropertyName = lstPropertyGroupsInclude.Items[i].Text.Trim() });
             }
-            if (!lstProperties.Equals(properties))
+            foreach(var property in properties)
             {
-                isChanged = true;
+                if(!lstProperties.Where(x => x.PropertyId == property.PropertyId).Any())
+                {
+                    isChanged = true;
+                    break;
+                }
+            }
+
+            foreach (var property in lstProperties)
+            {
+                if (!properties.Where(x => x.PropertyId == property.PropertyId).Any())
+                {
+                    isChanged = true;
+                    break;
+                }
             }
             return isChanged;
         }
@@ -1037,7 +1229,7 @@ namespace HA.HALo.WebApp
                         break;
                 }
 
-                lstPropertyGroupSearch.DataSource = list;
+                lstPropertyGroupSearch.DataSource = list.OrderBy(p => p.Name);
                 lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
@@ -1145,12 +1337,14 @@ namespace HA.HALo.WebApp
             {
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeDescriptionMain.Text = string.Empty;
+                txtTripTypeMain.ToolTip = string.Empty;
+                txtTripTypeDescriptionMain.ToolTip = string.Empty;
                 txtTripTypeDescriptionMain.Enabled = true;
                 txtTripTypeMain.Enabled = true;
                 btnSave.Visible = true;
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
-                lblTripTypeErrorMessage.Text = string.Empty;
+                lblTripTypeErrorMessage.Text = string.Empty;                
             }
             if (pnlTripPropertyGroup.Visible)
             {
@@ -1158,7 +1352,7 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupName.Enabled = true;
                 txtPropertyGroupDescription.Text = string.Empty;
                 txtPropertyGroupDescription.Enabled = true;
-                chkPropertyGroupActive.Checked = false;
+                chkPropertyGroupActive.Checked = true;
                 chkPropertyGroupActive.Enabled = true;
                 lstPropertyGroupsExclude.Enabled = true;
                 lstPropertyGroupsInclude.Enabled = true;
@@ -1170,6 +1364,7 @@ namespace HA.HALo.WebApp
                 lstPropertyGroupsInclude.Items.Clear();
                 lstPropertyGroupsInclude.DataSource = null;
                 lstPropertyGroupsInclude.DataBind();
+                lblTripPropertyGroupErrorMessage.Text = String.Empty;
                 PopulateProperty(lstPropertyGroupsExclude);
             }
             if (pnlTrip.Visible)
@@ -1259,6 +1454,7 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripType.Visible)
             {
+                lstTripTypeSearch.SelectedIndex = -1;
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeMain.Enabled = false;
                 txtTripTypeDescriptionMain.Text = string.Empty;
@@ -1351,7 +1547,7 @@ namespace HA.HALo.WebApp
             if (pnlTripPropertyGroup.Visible)
             {
                 lstPropertyGroupSearch.SelectedIndex = -1;
-                chkPropertyGroupActive.Checked = false;
+                chkPropertyGroupActive.Checked = true;
                 chkPropertyGroupActive.Enabled = false;
                 txtPropertyGroupName.Text = string.Empty;
                 txtPropertyGroupName.Enabled = false;
@@ -1365,6 +1561,7 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsInclude.Enabled = false;
+                lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 lstPropertyGroupsInclude.Items.Clear();
                 lstPropertyGroupsInclude.DataSource = null;
                 lstPropertyGroupsInclude.DataBind();
@@ -1376,17 +1573,44 @@ namespace HA.HALo.WebApp
         /// <summary>
         /// Populates the property.
         /// </summary>
-        private void PopulateProperty(ListBox lstBox)
+        private void PopulateProperty(ListBox lstBox, bool isMultiselect = false)
         {
-            var propertyIds = Session["AssignedProperties"];
-
-            var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
+            short interfaceId = -1;
+            List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
+            if(lstLoyaltyInterface != null && lstLoyaltyInterface.Any())
+            {
+                interfaceId = (Int16)lstLoyaltyInterface.Where(x => x.InterfaceName == "Trip").FirstOrDefault().InterfaceId;
+            }
+            var dsProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
             if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
             {
-                lstBox.DataSource = dsProperties;
+                lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
+                if(isMultiselect)
+                {
+                    foreach (ListItem property in lstBox.Items)
+                    {
+                        property.Selected = true;
+                    }
+                }
+                
+            }
+        }
+        private void PopulateRatingType()
+        {
+            ManageBaseReinvestmentDal manageDal = new ManageBaseReinvestmentDal();
+            List<LookupInfo> stList = manageDal.GetRatingTypeList();
+            // Rating type drop down
+            ddlRatingType.DataSource = stList;
+            ddlRatingType.DataTextField = "Name";
+            ddlRatingType.DataValueField = "ID";
+            ddlRatingType.DataBind();
+
+            foreach (ListItem ratingType in ddlRatingType.Items)
+            {
+                ratingType.Selected = true;
             }
         }
 
@@ -1770,24 +1994,7 @@ namespace HA.HALo.WebApp
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            List<TripsModelsRef.Property> allProperties = new List<TripsModelsRef.Property>();
-            var propertyIds = Session["AssignedProperties"];
-            var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
-            if (dsProperties != null && dsProperties.Tables.Count > 0)
-            {
-                allProperties = dsProperties.Tables[0].AsEnumerable().Select(dataRow => new TripsModelsRef.Property
-                {
-                    PropertyName = dataRow.Field<string>("PropertyName"),
-                    PropertyId = dataRow.Field<long>("PropertyID")
-                }).ToList();
-            }
-            var excludedProperties = allProperties.Where(y => !tripPropertyGroup.PropertyGroupsProperties.Any(z => z.PropertyId == y.PropertyId)).ToList();
-
-            lstPropertyGroupsExclude.DataSource = excludedProperties;
-            lstPropertyGroupsExclude.DataTextField = "PropertyName";
-            lstPropertyGroupsExclude.DataValueField = "PropertyId";
-            lstPropertyGroupsExclude.DataBind();
-
+            PopulateProperty(lstPropertyGroupsExclude);
             lstPropertyGroupsInclude.DataSource = tripPropertyGroup.PropertyGroupsProperties;
             lstPropertyGroupsInclude.DataTextField = "PropertyName";
             lstPropertyGroupsInclude.DataValueField = "PropertyId";
@@ -1968,55 +2175,55 @@ namespace HA.HALo.WebApp
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
-            //dropDown.DataSource = tripPeriodAttributes;
-            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
-            //dropDown.DataValueField = "TripPeriodAttributeID";
-            //dropDown.DataBind();
-            dropDown.Items.Insert(0, "-Select-");
-            dropDown.Items.Insert(1, "Current Trip");
-            dropDown.Items.Insert(2, "Last Trip");
-            dropDown.Items.Insert(3, "Last Days");
-            dropDown.Items.Insert(4, "Last Month");
-            dropDown.Items.Insert(5, "Custom Date");
-
+            dropDown.DataSource = tripPeriodAttributes;
+            dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            dropDown.DataValueField = "TripPeriodAttributeID";
+            dropDown.DataBind();
             dropDown.SelectedIndex = 0;
         }
+
         private void GetTripViewForEnterpriseLevel()
         {
+            PopulateProperty(ddlProperty,true);
+            PopulateRatingType();
             //Get the period Attributes
             List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<TripsModelsRef.TripViews.TripPeriodAttributes>();
-            //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
-            //{
-            PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
-            //}
+            if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
+            {
+                PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+            }
 
             //Setting the period attribute values
-            TripsModelsRef.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new TripsModelsRef.TripViews.TripPeriodAttributesMapping();
-            tripMappingAttributes.AttributeValues = new List<TripsModelsRef.TripViews.TripMappingAttributeValues>();
-            ddlPeriod1.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod2.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod3.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod4.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod5.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod6.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //TripsModelsRef.TripViews.TripViews tripViewAttributes = new TripsModelsRef.TripViews.TripViews();
+            //if(tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
+            //{
+            //    ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //}
 
-            //Populating the trip data points
-            List<TripsModelsRef.TripViews.TripDataPointUser> tripDataPoints = new List<TripsModelsRef.TripViews.TripDataPointUser>();
 
-            lstDoNotDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == false).ToList();
-            lstDoNotDisplay.DataTextField = "TripDataPointName";
-            lstDoNotDisplay.DataValueField = "TripDataPointID";
-            lstDoNotDisplay.DataBind();
+            ////Populating the trip data points
+            //if (tripViewAttributes != null && tripViewAttributes.DataPointAttributeValues != null && tripViewAttributes.DataPointAttributeValues.Count > 0)
+            //{
+            //    lstDoNotDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == false).ToList();
+            //    lstDoNotDisplay.DataTextField = "TripDataPointName";
+            //    lstDoNotDisplay.DataValueField = "TripDataPointID";
+            //    lstDoNotDisplay.DataBind();
 
-            lstDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == true).ToList(); ;
-            lstDisplay.DataTextField = "TripDataPointName";
-            lstDisplay.DataValueField = "TripDataPointID";
-            lstDisplay.DataBind();
+            //    lstDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == true).ToList(); ;
+            //    lstDisplay.DataTextField = "TripDataPointName";
+            //    lstDisplay.DataValueField = "TripDataPointID";
+            //    lstDisplay.DataBind();
+            //}
         }
 
         protected void btnExtUp_Click(object sender, EventArgs e)
@@ -2157,7 +2364,7 @@ namespace HA.HALo.WebApp
         {
             switch (control)
             {
-                case "ddlPeriod1":
+                case DDLPERIOD1:
                     if (isReset)
                     {
                         divPeriod1.Visible = false;
@@ -2172,7 +2379,7 @@ namespace HA.HALo.WebApp
                     }
 
                     break;
-                case "ddlPeriod2":
+                case DDLPERIOD2:
                     if (isReset)
                     {
                         divPeriod2.Visible = false;
@@ -2187,7 +2394,7 @@ namespace HA.HALo.WebApp
                         divPeriod22.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod3":
+                case DDLPERIOD3:
                     if (isReset)
                     {
                         divPeriod3.Visible = false;
@@ -2202,7 +2409,7 @@ namespace HA.HALo.WebApp
                         divPeriod32.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod4":
+                case DDLPERIOD4:
                     if (isReset)
                     {
                         divPeriod4.Visible = false;
@@ -2217,7 +2424,7 @@ namespace HA.HALo.WebApp
                         divPeriod42.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod5":
+                case DDLPERIOD5:
                     if (isReset)
                     {
                         divPeriod5.Visible = false;
@@ -2232,7 +2439,7 @@ namespace HA.HALo.WebApp
                         divPeriod52.Visible = isDatePicker;
                     }
                     break;
-                case "ddlPeriod6":
+                case DDLPERIOD6:
                     if (isReset)
                     {
                         divPeriod6.Visible = false;
@@ -2264,17 +2471,6 @@ namespace HA.HALo.WebApp
                 ControlsToEnableDisable(control, isDatePicker, isReset);
             }
         }
-
-        protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
-        }
-
-        protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
-        }
-
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);

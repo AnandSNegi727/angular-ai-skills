@@ -194,8 +194,9 @@ Global
 		{E75513A5-FB7A-4609-AC57-DD6E5898E3D9} = {B2405DEC-8CA3-4A98-8D10-F5E4E7051F3C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = es\Unity.2.1.505.0\lib\NET35;es\Unity.Interception.2.1.505.0\lib\NET35;es\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = riseLibrary.Common.6.0.1304.0\lib\NET45;riseLibrary.Logging.6.0.1304.0\lib\NET45;riseLibrary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {239254FA-EAEA-4DEE-A46E-89B85E98470D}
+		EnterpriseLibraryConfigurationToolBinariesPath = es\Unity.2.1.505.0\lib\NET35;es\Unity.Interception.2.1.505.0\lib\NET35;es\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;es\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = HALo.SideCar.vsmdi

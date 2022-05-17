@@ -41,7 +41,8 @@ namespace BUSINESS.DAL
         public DataSet GetOfferTypeListData(string OfferTypeName, bool? Active)
         {
             DataSet dsOffer = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_GetAll");
             db.AddInParameter(dbCommand, "@Name", DbType.String, OfferTypeName);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, Active);
@@ -65,7 +66,8 @@ namespace BUSINESS.DAL
         public long InsertOfferType(OfferType offerType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_Insert");
 
             db.AddInParameter(dbCommand, "@Name", DbType.String, offerType.OfferTypeName);
@@ -98,7 +100,8 @@ namespace BUSINESS.DAL
         public long UpdateOfferType(OfferType offerType)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_Insert");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, offerType.OfferTypeId);
             db.AddInParameter(dbCommand, "@Name", DbType.String, offerType.OfferTypeName);
@@ -130,7 +133,8 @@ namespace BUSINESS.DAL
         public List<OfferType> GetOfferType(OfferType objEntity)
         {
             var objReturn = new List<OfferType>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_GetAll");
 
             if (objEntity.OfferTypeId > 0)
@@ -177,7 +181,8 @@ namespace BUSINESS.DAL
         public List<OfferSubType> GetOfferSubType(OfferSubType objEntity)
         {
             var objReturn = new List<OfferSubType>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferSubType_GetAll");
 
             if (objEntity.OfferSubTypeId > 0)
@@ -226,7 +231,8 @@ namespace BUSINESS.DAL
         public long InsertOfferSubType(OfferSubType objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferSubType_Insert");
             db.AddInParameter(dbCommand, "@OfferTypeID", DbType.String, objEntity.OfferTypeId);
             db.AddInParameter(dbCommand, "@OfferSubTypeName", DbType.String, objEntity.OfferSubTypeName);
@@ -259,7 +265,8 @@ namespace BUSINESS.DAL
         public long UpdateOfferSubType(OfferSubType objEntity)
         {
             long saved = 0;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferSubType_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.String, objEntity.OfferSubTypeId);
             db.AddInParameter(dbCommand, "@OfferTypeID", DbType.String, objEntity.OfferTypeId);

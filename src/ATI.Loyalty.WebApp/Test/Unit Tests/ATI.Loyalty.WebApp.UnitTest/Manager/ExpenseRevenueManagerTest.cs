@@ -1,13 +1,11 @@
-using System;
-using System.Collections.Generic;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared.Entity;
 using BUSINESS.DAL.Interface;
 using BUSINESS.Manager;
-using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Shared.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using System;
+using System.Collections.Generic;
 
 namespace WebApp.UnitTest.Manager
 {

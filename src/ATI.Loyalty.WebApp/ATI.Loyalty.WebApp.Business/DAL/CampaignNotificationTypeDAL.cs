@@ -16,7 +16,8 @@ namespace BUSINESS.DAL
         #endregion End Region for Varaiable Declaration
         public CampaignNotificationTypeDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
         #region Begin Region for Get Notification Type

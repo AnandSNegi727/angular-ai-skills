@@ -26,7 +26,8 @@ namespace BUSINESS.DAL
             Logo logo = default(Logo);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLogo]");
                 db.AddInParameter(dbCommand, "@LogoID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -55,7 +56,8 @@ namespace BUSINESS.DAL
         public List<Logo> GetLogo(Logo objEntity)
         {
             var objReturn = new List<Logo>();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLogo]");
 
             if (objEntity.ID > 0)
@@ -105,7 +107,8 @@ namespace BUSINESS.DAL
             long logoID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertLogo]");
                 //db.AddInParameter(dbCommand, "@ID", DbType.Int64, logo.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, logo.Name);
@@ -136,7 +139,8 @@ namespace BUSINESS.DAL
             long logoID = default(long);
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLogo]");
                 db.AddInParameter(dbCommand, "@LogoID", DbType.Int64, logo.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, logo.Name);
