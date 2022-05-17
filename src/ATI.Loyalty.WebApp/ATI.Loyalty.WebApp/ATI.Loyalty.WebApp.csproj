@@ -713,7 +713,9 @@
     <Content Include="ManagePropertyNetworkRange.aspx" />
     <Content Include="ManageMultiplier.aspx" />
     <Content Include="ManageRestrictedPermissions.aspx" />
+    <Content Include="ManageTripCriteriaSetup.aspx" />
     <Content Include="ManageTripDefinition.aspx" />
+    <Content Include="ManageTripStartSetup.aspx" />
     <Content Include="MasterEvent.aspx" />
     <Content Include="Images\WebHtmlEditorImages\backimagerow.gif" />
     <Content Include="Images\WebHtmlEditorImages\backimagetoolbar.gif" />
@@ -3199,6 +3201,7 @@
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
     <Content Include="UserControls\uc_PromoTransaction.ascx" />
@@ -4113,12 +4116,26 @@
       <DependentUpon>ManageRestrictedPermissions.aspx</DependentUpon>
     </Compile>
     <Compile Include="Manager\FunctionAuthorizationManager.cs" />
+    <Compile Include="ManageTripCriteriaSetup.aspx.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripCriteriaSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="ManageTripDefinition.aspx.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ManageTripDefinition.aspx.designer.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
     </Compile>
     <Compile Include="MasterEvent.aspx.cs">
       <DependentUpon>MasterEvent.aspx</DependentUpon>
@@ -5709,6 +5726,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_PlayerDashBoardDetails.ascx.cs">
       <DependentUpon>uc_PlayerDashBoardDetails.ascx</DependentUpon>
@@ -8244,7 +8268,9 @@
     <Folder Include="Uploads\Campaign\Document\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx" />
+    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_GlobalResources\Global.resx">
       <Generator>GlobalResourceProxyGenerator</Generator>
       <LastGenOutput>Global.designer.cs</LastGenOutput>
