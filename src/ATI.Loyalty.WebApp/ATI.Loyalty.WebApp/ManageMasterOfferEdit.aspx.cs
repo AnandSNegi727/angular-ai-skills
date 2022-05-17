@@ -644,6 +644,11 @@ namespace HA.HALo.WebApp
 						OfferID = Convert.ToInt64(Request.QueryString[OID]);
 						LoadSelectedMasterOfferData(OfferID, campaignStatus);
 						txtOfferMasterID.Text = hdnMode.Value == VIEW ? OfferID.ToString() : string.Empty;
+						if (ddlOfferType.SelectedItem.Text.ToUpper() == BONUSING)
+						{
+							chkIsPrivate.Enabled = false;
+							chkIsPrivate.ToolTip = Localize("BONUSING_CANNOT_PRIVATE");
+						}						
 					}
 					else
 					{
@@ -674,6 +679,7 @@ namespace HA.HALo.WebApp
 						txtBookingPhoneExt.AddCssClass(NUMERIC);
 					}
 					GeneralOfferBarcodeShowHide();
+					
 				}
 				else
 				{
@@ -692,6 +698,8 @@ namespace HA.HALo.WebApp
 					else
 						VisibleExpirationControls(false);
 				}
+
+				
 
 				EnabaleDisableBCOContent(StaticGlobalInfo.objConfigInfo.IsBCOPackageEnabled);
 

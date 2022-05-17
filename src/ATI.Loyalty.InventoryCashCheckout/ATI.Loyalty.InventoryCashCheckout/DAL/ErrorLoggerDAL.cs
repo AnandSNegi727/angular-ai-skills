@@ -25,7 +25,8 @@ namespace GiftPointsRedemptionClient.DAL
         {
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(Constants.HaLoCoreDb);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_L_ErrorLog_Insert");
                 db.AddInParameter(dbCommand, "@LogType", DbType.AnsiString, logType);
                 db.AddInParameter(dbCommand, "@SourceType", DbType.AnsiString, sourceType);

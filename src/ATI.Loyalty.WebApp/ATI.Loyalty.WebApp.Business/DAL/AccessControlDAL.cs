@@ -33,7 +33,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getActiveDirectoryGroups(long GroupId)
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase("MGMMlifeCnnString");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create("MGMMlifeCnnString");
             DbCommand dbCommand = db.GetStoredProcCommand("MAS.ML_X_ADGroup_get");
             if (GroupId > 0)
             {
@@ -57,7 +58,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getActiveDirectoryGroups()
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_U_ADGroup_Get");
             try
             {
@@ -83,7 +85,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getActiveDirectoryGroupsByPropIdList(string PropertyIdList)
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_U_ADGroup_GetByPropIDList");
             if (PropertyIdList != "")
             {
@@ -109,7 +112,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getFunctionsForUserGroup(long GroupId, string SelectedFlag,bool blGlobalPrivilagr)
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetForPermission");
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
             db.AddInParameter(dbCommand, "SelectedFlag", DbType.String, SelectedFlag);
@@ -135,7 +139,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null)
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetAllPermission");
 
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
@@ -160,7 +165,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetRestrictedPermissionAll(long? functionCategoryId = null)
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetRestrictedPermission");
 
             db.AddInParameter(dbCommand, "FunctionCategoryID", DbType.Int64, functionCategoryId);
@@ -177,7 +183,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool createFunctionGroup(long GroupId, string FunctionList, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GroupFunctionXref_InsAndUpdate");
             int ret = 0;
 
@@ -204,7 +211,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool CreateRestrictedPermission(string FunctionList, string updatedBy)
         {
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_RestrictedFunction_InsAndUpdate");
             int ret = 0;
 
@@ -230,7 +238,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetFunctionCategoryList()
         {
             DataSet dsADGroup = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_FunctionCategory_GetAll");
             db.AddInParameter(dbCommand, "Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "Status", DbType.String, "A");
@@ -255,7 +264,8 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int DefualtSiteId)
         {
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
 
@@ -287,7 +297,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getSitesforAdGroup(long GroupId, string SelectedFlag)//SelectedFlag="Y" for Selected Sites And "N" for Non Selected Sites
         {
             DataSet DsSites = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_PropForADGroup_get");
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
             db.AddInParameter(dbCommand, "SelectedFlag", DbType.String, SelectedFlag);
@@ -313,7 +324,8 @@ namespace HA.HALo.WebApp.Business
         public string getSitesforAdGroupAsCSV(String GroupIds, String GroupNames)
         {
             string returnString = "";
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGroupPropXref_Get");
             if (string.IsNullOrEmpty(GroupNames) == false)
             {
@@ -351,7 +363,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet getSitesforAdGroupAsDataset(String GroupIds, String GroupNames)
         {            
             DataSet dsSites = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase("MGMMlifeCnnString");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create("MGMMlifeCnnString");
             DbCommand dbCommand = db.GetStoredProcCommand("MAS.ML_X_ADGroupSiteXref_get");
             if (string.IsNullOrEmpty(GroupNames) == false)
             {
@@ -431,7 +444,8 @@ namespace HA.HALo.WebApp.Business
         public bool insertPlayerAccessLog(DateTime LogDateTime,string UniversalPlayerID,string UserName,long PropertyID,string AccountStatus,bool FailedAttemptFlag,string Comments)
         {
             int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase(HALOCOREDB_CONNECTIONSTRING);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(HALOCOREDB_CONNECTIONSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_AUD_PLAYERACCESSLOG);
             using (DbConnection con = db.CreateConnection())
             {

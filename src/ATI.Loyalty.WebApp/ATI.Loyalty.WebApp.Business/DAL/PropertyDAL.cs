@@ -24,7 +24,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllProperty(int ruleID)
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_ListByRuleID_Get");
             if (ruleID != 0)
             {
@@ -53,7 +54,8 @@ namespace BUSINESS.DAL
         public DataSet GetNonPropPlayProperty(long? playerID, string strPropertyList, bool blGlobal)
         {
             DataSet dssProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_NotPlayed_Properties_Universal_Player_ID_Get");
             if (playerID != null)
             {
@@ -82,7 +84,8 @@ namespace BUSINESS.DAL
         public DataSet GetPropertyByRuleID(int ruleID)
         {
             DataSet dsRightProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRulePropertyXRef_Get");
             if (ruleID != 0)
             {
@@ -106,7 +109,8 @@ namespace BUSINESS.DAL
         {
             List<Property> lstProperties = new List<Property>();
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, global);
 
@@ -144,7 +148,8 @@ namespace BUSINESS.DAL
         public long InsertPropertyImage(PropertyImage objPropertyImage)
         {
             long saved = 1;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyImage_Insert");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, objPropertyImage.PropertyId);
             db.AddInParameter(dbCommand, "@PropertyImage", DbType.Binary, objPropertyImage.PropImage);
@@ -170,7 +175,8 @@ namespace BUSINESS.DAL
         public PropertyImage GetPropertyImageByPropertyID(long propertyId)
         {
             PropertyImage objPropertyImage = null;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_X_PropertyImage_GetByKey");
 
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
@@ -204,7 +210,8 @@ namespace BUSINESS.DAL
         public DataSet GetAllListProperty()
         {
             DataSet dsProperty = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_List_GetAll");
             try
             {

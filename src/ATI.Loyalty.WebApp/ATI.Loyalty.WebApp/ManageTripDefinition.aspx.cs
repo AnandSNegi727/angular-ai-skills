@@ -27,6 +27,7 @@ using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
 using HA.Flex.DAL;
 using BUSINESS.DAL;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace HA.HALo.WebApp
 {
@@ -222,30 +223,30 @@ namespace HA.HALo.WebApp
                     txtTripCriteriaTripType.Text = tripDetails.TripTypeName;
                     txtTripCriteriaTripDescription.Text = tripDetails.Description;
                 }
-                if (pnlTripStart.Visible)
-                {
-                    txtTripStartTripName.Text = tripDetails.Name;
-                    txtTripStartTripType.Text = tripDetails.TripTypeName;
-                    txtTripStartTripDescription.Text = tripDetails.Description;
+                //if (pnlTripStart.Visible)
+                //{
+                //    txtTripStartTripName.Text = tripDetails.Name;
+                //    txtTripStartTripType.Text = tripDetails.TripTypeName;
+                //    txtTripStartTripDescription.Text = tripDetails.Description;
 
-                    includedEvents = tripDetails.TripEvents;
-                    includedBucketViews = tripDetails.BucketsBalances;
-                    this.ApplyEventFilter(tripDetails);
-                    this.ApplyBucketEventFilter(tripDetails);
+                //    includedEvents = tripDetails.TripEvents;
+                //    includedBucketViews = tripDetails.BucketsBalances;
+                //    this.ApplyEventFilter(tripDetails);
+                //    this.ApplyBucketEventFilter(tripDetails);
 
-                    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-                    {
-                        if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
-                        {
-                            EnableDisableBuckets(true);
-                        }
-                    }
-                    if (tripDetails.BucketsBalances != null && tripDetails.BucketsBalances.Count > 0)
-                    {
-                        EnableDisableBuckets(true);
-                        ApplyBucketEventFilter(tripDetails);
-                    }
-                }
+                //    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
+                //    {
+                //        if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
+                //        {
+                //            EnableDisableBuckets(true);
+                //        }
+                //    }
+                //    if (tripDetails.BucketsBalances != null && tripDetails.BucketsBalances.Count > 0)
+                //    {
+                //        EnableDisableBuckets(true);
+                //        ApplyBucketEventFilter(tripDetails);
+                //    }
+                //}
             }
         }
 
@@ -480,68 +481,68 @@ namespace HA.HALo.WebApp
                     InsertUpdateTripDefinition(tripConfig);
                     #endregion
                 }
-                if (pnlTripStart.Visible)
-                {
-                    TripConfiguration tripConfig = new TripConfiguration();
-                    List<TripEvents> configuredTrips = new List<TripEvents>();
-                    // getting the configured event ids
-                    string eventIds = string.Empty;
-                    if (lstEventsIncluded.Items.Count > 0)
-                    {
-                        List<string> selectedEvents = (from ListItem events in lstEventsIncluded.Items
-                                                       select events.Value).ToList();
+                //if (pnlTripStart.Visible)
+                //{
+                //    TripConfiguration tripConfig = new TripConfiguration();
+                //    List<TripEvents> configuredTrips = new List<TripEvents>();
+                //    // getting the configured event ids
+                //    string eventIds = string.Empty;
+                //    if (lstEventsIncluded.Items.Count > 0)
+                //    {
+                //        List<string> selectedEvents = (from ListItem events in lstEventsIncluded.Items
+                //                                       select events.Value).ToList();
 
-                        eventIds = string.Join(COMMA, selectedEvents);
-                        tripConfig.EventsIds = eventIds;
-                    }
+                //        eventIds = string.Join(COMMA, selectedEvents);
+                //        tripConfig.EventsIds = eventIds;
+                //    }
 
-                    bool isBalanceAdjustment = false;
-                    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-                    {
-                        if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
-                        {
-                            isBalanceAdjustment = true;
-                            break;
-                        }
-                    }
+                //    bool isBalanceAdjustment = false;
+                //    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
+                //    {
+                //        if (lstEventsIncluded.Items[i].Text == BALANCE_ADJUSTMENT)
+                //        {
+                //            isBalanceAdjustment = true;
+                //            break;
+                //        }
+                //    }
 
-                    string buckets = string.Empty;
-                    if (isBalanceAdjustment)
-                    {
-                        if (lstBucketsIncluded.Items.Count > 0)
-                        {
-                            List<string> selectedBucketViews = (from ListItem events in lstBucketsIncluded.Items
-                                                                select events.Value).ToList();
+                //    string buckets = string.Empty;
+                //    if (isBalanceAdjustment)
+                //    {
+                //        if (lstBucketsIncluded.Items.Count > 0)
+                //        {
+                //            List<string> selectedBucketViews = (from ListItem events in lstBucketsIncluded.Items
+                //                                                select events.Value).ToList();
 
-                            buckets = string.Join(COMMA, selectedBucketViews);
-                            tripConfig.buckets = buckets;
-                        }
-                    }
-                    ViewState["TripConfiguration"] = tripConfig;
-                    if (string.IsNullOrEmpty(tripConfig.EventsIds))
-                    {
-                        lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                        lblMessageGroup.Text = Localize("SELECT_EVENTS");
-                    }
-                    else
-                    {
-                        if (isBalanceAdjustment && string.IsNullOrEmpty(tripConfig.buckets))
-                        {
-                            lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                            lblMessageGroup.Text = Localize("SELECT_BUCKETS");
-                        }
-                        else
-                        {
-                            InsertUpdateTripDefinition(tripConfig, true);
-                        }
-                    }
-                }
+                //            buckets = string.Join(COMMA, selectedBucketViews);
+                //            tripConfig.buckets = buckets;
+                //        }
+                //    }
+                //    ViewState["TripConfiguration"] = tripConfig;
+                //    if (string.IsNullOrEmpty(tripConfig.EventsIds))
+                //    {
+                //        lblMessageGroup.ForeColor = System.Drawing.Color.Red;
+                //        lblMessageGroup.Text = Localize("SELECT_EVENTS");
+                //    }
+                //    else
+                //    {
+                //        if (isBalanceAdjustment && string.IsNullOrEmpty(tripConfig.buckets))
+                //        {
+                //            lblMessageGroup.ForeColor = System.Drawing.Color.Red;
+                //            lblMessageGroup.Text = Localize("SELECT_BUCKETS");
+                //        }
+                //        else
+                //        {
+                //            InsertUpdateTripDefinition(tripConfig, true);
+                //        }
+                //    }
+                //}
                 if (pnlTripType.Visible)
                 {
                     TripsModelsRef.TripType tripTypeEntity = new TripsModelsRef.TripType();
                     tripTypeEntity.Name = txtTripTypeMain.Text.Trim();
                     tripTypeEntity.Description = txtTripTypeDescriptionMain.Text.Trim();
-                    InsertUpdateTripType(tripTypeEntity);
+                    InsertUpdateTripType(tripTypeEntity);                   
                 }
                 if (pnlTripPropertyGroup.Visible)
                 {
@@ -571,7 +572,7 @@ namespace HA.HALo.WebApp
                 {
 
                 }
-            }
+            }                 
         }
 
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
@@ -668,7 +669,7 @@ namespace HA.HALo.WebApp
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Red;
                     ErrorLoggerDAL.ErrorLog("InsertUpdateTripType", "ManageTripDefinition", ex.Message);
                 }
-            }
+            }            
         }
 
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
@@ -1228,7 +1229,7 @@ namespace HA.HALo.WebApp
                         break;
                 }
 
-                lstPropertyGroupSearch.DataSource = list;
+                lstPropertyGroupSearch.DataSource = list.OrderBy(p => p.Name);
                 lstPropertyGroupSearch.DataTextField = "Name";
                 lstPropertyGroupSearch.DataValueField = "ID";
                 lstPropertyGroupSearch.DataBind();
@@ -1252,57 +1253,57 @@ namespace HA.HALo.WebApp
 
         private void ResetControls()
         {
-            if (pnlTripStart.Visible)
-            {
-                includedEvents = new List<TripEvents>();
-                includedBucketViews = new List<AdjustBalanceBuckets>();
-                txtEventIncluded.Text = string.Empty;
-                txtEventNotIncluded.Text = string.Empty;
-                txtNotIncludedBuckets.Text = string.Empty;
-                txtIncludedBuckets.Text = string.Empty;
-                txtEventIncluded.Text = string.Empty;
-                txtEventIncluded.Enabled = true;
-                txtEventNotIncluded.Text = string.Empty;
-                txtEventNotIncluded.Enabled = true;
-                lstEventsIncluded.Enabled = true;
-                lstEventsNotIncluded.Enabled = true;
-                btnSave.Enabled = true;
-                btnCancel.Enabled = true;
-                btnAddOne.Enabled = true;
-                btnAddAll.Enabled = true;
-                btnRemoveAll.Enabled = true;
-                btnRemoveOne.Enabled = true;
-                lstEventsIncluded.Enabled = true;
-                lstEventsNotIncluded.Enabled = true;
-                EnableDisableBuckets(false);
+            //if (pnlTripStart.Visible)
+            //{
+            //    includedEvents = new List<TripEvents>();
+            //    includedBucketViews = new List<AdjustBalanceBuckets>();
+            //    txtEventIncluded.Text = string.Empty;
+            //    txtEventNotIncluded.Text = string.Empty;
+            //    txtNotIncludedBuckets.Text = string.Empty;
+            //    txtIncludedBuckets.Text = string.Empty;
+            //    txtEventIncluded.Text = string.Empty;
+            //    txtEventIncluded.Enabled = true;
+            //    txtEventNotIncluded.Text = string.Empty;
+            //    txtEventNotIncluded.Enabled = true;
+            //    lstEventsIncluded.Enabled = true;
+            //    lstEventsNotIncluded.Enabled = true;
+            //    btnSave.Enabled = true;
+            //    btnCancel.Enabled = true;
+            //    btnAddOne.Enabled = true;
+            //    btnAddAll.Enabled = true;
+            //    btnRemoveAll.Enabled = true;
+            //    btnRemoveOne.Enabled = true;
+            //    lstEventsIncluded.Enabled = true;
+            //    lstEventsNotIncluded.Enabled = true;
+            //    EnableDisableBuckets(false);
 
-                List<TripEvents> tripEvents = new List<TripEvents>();
-                tripEvents = objTripConfigMgr.GetEvents();
+            //    List<TripEvents> tripEvents = new List<TripEvents>();
+            //    tripEvents = objTripConfigMgr.GetEvents();
 
-                lstEventsNotIncluded.DataSource = tripEvents.OrderBy(x => x.Name).ToList();
-                lstEventsNotIncluded.DataTextField = "DisplayName";
-                lstEventsNotIncluded.DataValueField = "TripEventID";
-                lstEventsNotIncluded.DataBind();
+            //    lstEventsNotIncluded.DataSource = tripEvents.OrderBy(x => x.Name).ToList();
+            //    lstEventsNotIncluded.DataTextField = "DisplayName";
+            //    lstEventsNotIncluded.DataValueField = "TripEventID";
+            //    lstEventsNotIncluded.DataBind();
 
-                //Remove the Selected Events
-                lstEventsIncluded.DataSource = new List<TripEvents>();
-                lstEventsIncluded.DataBind();
+            //    //Remove the Selected Events
+            //    lstEventsIncluded.DataSource = new List<TripEvents>();
+            //    lstEventsIncluded.DataBind();
 
-                List<BucketViewInfo> bucketViewInfos = ValidateBucketViews();
+            //    List<BucketViewInfo> bucketViewInfos = ValidateBucketViews();
 
-                lstBucketsNotIncluded.DataSource = bucketViewInfos.OrderBy(x => x.DisplayName).ToList();
-                lstBucketsNotIncluded.DataTextField = "DisplayName";
-                lstBucketsNotIncluded.DataValueField = "Id";
-                lstBucketsNotIncluded.DataBind();
+            //    lstBucketsNotIncluded.DataSource = bucketViewInfos.OrderBy(x => x.DisplayName).ToList();
+            //    lstBucketsNotIncluded.DataTextField = "DisplayName";
+            //    lstBucketsNotIncluded.DataValueField = "Id";
+            //    lstBucketsNotIncluded.DataBind();
 
-                //Remove the Selected Events
-                lstBucketsIncluded.DataSource = new List<AdjustBalanceBuckets>();
-                lstBucketsIncluded.DataBind();
+            //    //Remove the Selected Events
+            //    lstBucketsIncluded.DataSource = new List<AdjustBalanceBuckets>();
+            //    lstBucketsIncluded.DataBind();
 
 
-                //Removing the Properties from DropDown.
-                hdnSelectedBucket.Value = string.Empty;
-            }
+            //    //Removing the Properties from DropDown.
+            //    hdnSelectedBucket.Value = string.Empty;
+            //}
             if (pnlTripCriteria.Visible)
             {
                 txtCountryIncluded.Text = string.Empty;
@@ -1453,62 +1454,63 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripType.Visible)
             {
+                lstTripTypeSearch.SelectedIndex = -1;
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeMain.Enabled = false;
                 txtTripTypeDescriptionMain.Text = string.Empty;
                 txtTripTypeDescriptionMain.Enabled = false;
                 lblTripTypeErrorMessage.Text = string.Empty;
             }
-            if (pnlTripStart.Visible)
-            {
-                includedEvents = new List<TripEvents>();
-                includedBucketViews = new List<AdjustBalanceBuckets>();
+            //if (pnlTripStart.Visible)
+            //{
+            //    includedEvents = new List<TripEvents>();
+            //    includedBucketViews = new List<AdjustBalanceBuckets>();
 
-                btnAddOne.Enabled = false;
-                btnAddAll.Enabled = false;
-                btnRemoveAll.Enabled = false;
-                btnRemoveOne.Enabled = false;
-                lstEventsIncluded.Enabled = false;
-                lstEventsNotIncluded.Enabled = false;
-                btnSave.Visible = false;
-                EnableDisableBuckets(false);
-                List<TripEvents> tripEvents = new List<TripEvents>();
-                tripEvents = objTripConfigMgr.GetEvents();
+            //    btnAddOne.Enabled = false;
+            //    btnAddAll.Enabled = false;
+            //    btnRemoveAll.Enabled = false;
+            //    btnRemoveOne.Enabled = false;
+            //    lstEventsIncluded.Enabled = false;
+            //    lstEventsNotIncluded.Enabled = false;
+            //    btnSave.Visible = false;
+            //    EnableDisableBuckets(false);
+            //    List<TripEvents> tripEvents = new List<TripEvents>();
+            //    tripEvents = objTripConfigMgr.GetEvents();
 
-                lstEventsNotIncluded.DataSource = tripEvents.OrderBy(x => x.Name).ToList();
-                lstEventsNotIncluded.DataTextField = "DisplayName";
-                lstEventsNotIncluded.DataValueField = "TripEventID";
-                lstEventsNotIncluded.DataBind();
+            //    lstEventsNotIncluded.DataSource = tripEvents.OrderBy(x => x.Name).ToList();
+            //    lstEventsNotIncluded.DataTextField = "DisplayName";
+            //    lstEventsNotIncluded.DataValueField = "TripEventID";
+            //    lstEventsNotIncluded.DataBind();
 
-                if (lstEventsIncluded.Items.Count > 0)
-                {
-                    for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-                    {
-                        lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
-                    }
-                }
+            //    if (lstEventsIncluded.Items.Count > 0)
+            //    {
+            //        for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
+            //        {
+            //            lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
+            //        }
+            //    }
 
-                List<BucketViewInfo> bucketInfo = ValidateBucketViews();
-                lstBucketsNotIncluded.DataSource = bucketInfo.OrderBy(x => x.DisplayName).ToList();
-                lstBucketsNotIncluded.DataTextField = "DisplayName";
-                lstBucketsNotIncluded.DataValueField = "Id";
-                lstBucketsNotIncluded.DataBind();
+            //    List<BucketViewInfo> bucketInfo = ValidateBucketViews();
+            //    lstBucketsNotIncluded.DataSource = bucketInfo.OrderBy(x => x.DisplayName).ToList();
+            //    lstBucketsNotIncluded.DataTextField = "DisplayName";
+            //    lstBucketsNotIncluded.DataValueField = "Id";
+            //    lstBucketsNotIncluded.DataBind();
 
-                if (lstBucketsIncluded.Items.Count > 0)
-                {
-                    for (int i = 0; i < lstBucketsIncluded.Items.Count; i++)
-                    {
-                        lstBucketsIncluded.Items.Remove(lstBucketsIncluded.Items[i]);
-                    }
-                }
-                ddlTripType.DataSource = new DataTable();
-                ddlTripType.DataBind();
+            //    if (lstBucketsIncluded.Items.Count > 0)
+            //    {
+            //        for (int i = 0; i < lstBucketsIncluded.Items.Count; i++)
+            //        {
+            //            lstBucketsIncluded.Items.Remove(lstBucketsIncluded.Items[i]);
+            //        }
+            //    }
+            //    ddlTripType.DataSource = new DataTable();
+            //    ddlTripType.DataBind();
 
-                txtEventIncluded.Text = string.Empty;
-                txtEventNotIncluded.Text = string.Empty;
-                txtIncludedBuckets.Text = string.Empty;
-                txtNotIncludedBuckets.Text = string.Empty;
-            }
+            //    txtEventIncluded.Text = string.Empty;
+            //    txtEventNotIncluded.Text = string.Empty;
+            //    txtIncludedBuckets.Text = string.Empty;
+            //    txtNotIncludedBuckets.Text = string.Empty;
+            //}
             if (pnlTripCriteria.Visible)
             {
                 txtTripCriteriaTripType.Text = string.Empty;
@@ -1582,7 +1584,7 @@ namespace HA.HALo.WebApp
             var dsProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
             if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
             {
-                lstBox.DataSource = dsProperties;
+                lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
@@ -1792,7 +1794,7 @@ namespace HA.HALo.WebApp
                 case BtnTrip:
                     pnlTripCriteria.Visible = false;
                     pnlTripPropertyGroup.Visible = false;
-                    pnlTripStart.Visible = false;
+                    //pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
                     pnlTrip.Visible = true;
@@ -1808,7 +1810,7 @@ namespace HA.HALo.WebApp
                 case BtnTripType:
                     pnlTripCriteria.Visible = false;
                     pnlTripPropertyGroup.Visible = false;
-                    pnlTripStart.Visible = false;
+                    //pnlTripStart.Visible = false;
                     pnlTripViews.Visible = false;
                     pnlTrip.Visible = false;
                     pnlTripType.Visible = true;
@@ -1824,7 +1826,7 @@ namespace HA.HALo.WebApp
                 case BtnTripCriteria:
                     pnlTripPropertyGroup.Visible = false;
                     pnlTripDetailsView.Visible = false;
-                    pnlTripStart.Visible = false;
+                    //pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
                     pnlTrip.Visible = false;
@@ -1847,7 +1849,7 @@ namespace HA.HALo.WebApp
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
                     pnlTrip.Visible = false;
-                    pnlTripStart.Visible = true;
+                    //pnlTripStart.Visible = true;
                     btnTripStart.AddCssClass("nav-link active");
                     divTripsSearch.Visible = true;
                     divTripTypeSearch.Visible = false;
@@ -1855,11 +1857,12 @@ namespace HA.HALo.WebApp
                     btnAddTripDefinition.Visible = false;
                     btnAddTripDefinition.Visible = false;
                     SearchTrips();
+
                     break;
                 case BtnTripPropertyGroup:
                     pnlTripCriteria.Visible = false;
                     pnlTripDetailsView.Visible = false;
-                    pnlTripStart.Visible = false;
+                    //pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTripViews.Visible = false;
                     pnlTrip.Visible = false;
@@ -1874,7 +1877,7 @@ namespace HA.HALo.WebApp
                 case BtnTripsDetailView:
                     pnlTripCriteria.Visible = false;
                     pnlTripPropertyGroup.Visible = false;
-                    pnlTripStart.Visible = false;
+                    //pnlTripStart.Visible = false;
                     pnlTripType.Visible = false;
                     pnlTrip.Visible = false;
                     pnlTripViews.Visible = false;
@@ -1922,10 +1925,10 @@ namespace HA.HALo.WebApp
             {
 
             }
-            if(pnlTripStart.Visible)
-            {
+            //if(pnlTripStart.Visible)
+            //{
 
-            }
+            //}
             if(pnlTripDetailsView.Visible)
             {
 
@@ -2456,17 +2459,6 @@ namespace HA.HALo.WebApp
                 ControlsToEnableDisable(control, isDatePicker, isReset);
             }
         }
-
-        protected void txtTripTypeMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeMain.ToolTip = txtTripTypeMain.Text;
-        }
-
-        protected void txtTripTypeDescriptionMain_TextChanged(object sender, EventArgs e)
-        {
-            txtTripTypeDescriptionMain.ToolTip = txtTripTypeDescriptionMain.Text;
-        }
-
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);

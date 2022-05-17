@@ -78,7 +78,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-24-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-27-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-11-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -107,8 +107,8 @@
     <Reference Include="ClosedXML, Version=0.95.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ClosedXML.0.95.3\lib\net46\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.1.0\lib\NET35\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
     </Reference>
     <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
@@ -336,14 +336,14 @@
     <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.Tokens.6.9.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
@@ -713,7 +713,9 @@
     <Content Include="ManagePropertyNetworkRange.aspx" />
     <Content Include="ManageMultiplier.aspx" />
     <Content Include="ManageRestrictedPermissions.aspx" />
+    <Content Include="ManageTripCriteriaSetup.aspx" />
     <Content Include="ManageTripDefinition.aspx" />
+    <Content Include="ManageTripStartSetup.aspx" />
     <Content Include="MasterEvent.aspx" />
     <Content Include="Images\WebHtmlEditorImages\backimagerow.gif" />
     <Content Include="Images\WebHtmlEditorImages\backimagetoolbar.gif" />
@@ -3200,6 +3202,7 @@
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
     <Content Include="UserControls\uc_PromoTransaction.ascx" />
@@ -4115,12 +4118,26 @@
       <DependentUpon>ManageRestrictedPermissions.aspx</DependentUpon>
     </Compile>
     <Compile Include="Manager\FunctionAuthorizationManager.cs" />
+    <Compile Include="ManageTripCriteriaSetup.aspx.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripCriteriaSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="ManageTripDefinition.aspx.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ManageTripDefinition.aspx.designer.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
     </Compile>
     <Compile Include="MasterEvent.aspx.cs">
       <DependentUpon>MasterEvent.aspx</DependentUpon>
@@ -5718,6 +5735,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_PlayerDashBoardDetails.ascx.cs">
       <DependentUpon>uc_PlayerDashBoardDetails.ascx</DependentUpon>
@@ -8260,7 +8284,9 @@
     <Folder Include="Uploads\Campaign\Document\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx" />
+    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_GlobalResources\Global.resx">
       <Generator>GlobalResourceProxyGenerator</Generator>
       <LastGenOutput>Global.designer.cs</LastGenOutput>
@@ -8402,6 +8428,7 @@
     <Content Include="App_LocalResources\ConfigurationOffers.aspx.resx" />
     <Content Include="App_LocalResources\uc_ComparisonPeriods.ascx.resx" />
     <Content Include="App_LocalResources\ManageMasterOfferEdit.aspx.resx" />
+    <Content Include="App_LocalResources\ManageFunctionAuthorization.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

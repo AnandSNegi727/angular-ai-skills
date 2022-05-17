@@ -77,7 +77,8 @@ namespace BUSINESS.DAL
         /// <summary>Initializes a new instance of the <see cref="ConfigurationPlayerArchiveDAL" /> class.</summary>
         public ConfigurationPlayerArchiveDAL(ILoggingManagerWrapper logger)
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _loggerDebug = logger;
 
 
@@ -132,12 +133,14 @@ namespace BUSINESS.DAL
                 procName = UspPlayerArchivingDoNotArchiveMassUploadIns;
             }
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             //long save = 0;
             try
             {
-                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.RequiresNew, new TimeSpan(0, 2, 0)))
+                using (TransactionScope scope = new TransactionScope(TransactionScopeOption.RequiresNew, new TimeSpan(0, 5, 0)))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(procName))
 
@@ -172,7 +175,8 @@ namespace BUSINESS.DAL
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdatePlayerArchiveConfiguration.Start");
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             long save = 0;
             try
@@ -227,7 +231,8 @@ namespace BUSINESS.DAL
         {
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdateSchedule.Start");
 
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             int playerArchivingScheduleID = 0;
 

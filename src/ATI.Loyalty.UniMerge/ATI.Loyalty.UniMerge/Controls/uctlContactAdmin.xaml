@@ -8,7 +8,7 @@
     <Border BorderBrush="DarkGray" BorderThickness="2 0 2 2">
         <Grid Background="{StaticResource WindowBackground}">
             <Border  HorizontalAlignment="Center" VerticalAlignment="Center"  BorderBrush="#BCBCBC" BorderThickness="1,1,1,1"/>
-            <Image Source="/QuickMerge;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
+            <Image Source="/ATI.Loyalty.UniMerge;component/Images/houseadv-badge.png" Height="60" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20"></Image>
             <Label Content="Database could not be reached. Please contact the IT department." FontWeight="Bold"  RenderTransformOrigin="0.495,0.631"  
                Foreground="{StaticResource ErrorMessage}" FontSize="14" VerticalContentAlignment="Top" HorizontalContentAlignment="Center" Margin="0,120,0,0"/>
             <Button Content="Close" HorizontalAlignment="Left" Margin="311,191,0,0" VerticalAlignment="Top" Width="144" Height="48" Style="{StaticResource ButtonStyle}" Click="Button_Click"/>

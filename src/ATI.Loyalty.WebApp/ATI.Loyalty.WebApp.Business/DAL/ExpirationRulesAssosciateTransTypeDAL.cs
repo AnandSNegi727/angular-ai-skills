@@ -29,7 +29,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAllTransactionsWithoutExpRule(long ExpirationRuleID)
         {
             DataSet dsTrans = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TransactionTypesWithoutExpirationRules_Get");
             if (ExpirationRuleID != 0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64);
@@ -49,7 +50,8 @@ namespace HA.HALo.WebApp.Business
         public DataSet GetAllTransactionsByExpRuleId(long ExpirationRuleID)
         {
             DataSet dsTrans = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRuleTransactionTypeXRef_Get");
             if(ExpirationRuleID!=0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, ExpirationRuleID);
