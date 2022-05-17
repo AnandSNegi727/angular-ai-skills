@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using Ati.Buckets.Models.BO;
 
 namespace BUSINESS.Interfaces
 {
@@ -137,6 +138,8 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet GetSyncPropertyByPropertyIdList(string PropertyIdList);
 
+        DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId);
+        List<LoyaltyInterface> GetLoyaltyInterfaces();
         /// <summary>
         /// Adjusts the tier.
         /// </summary>

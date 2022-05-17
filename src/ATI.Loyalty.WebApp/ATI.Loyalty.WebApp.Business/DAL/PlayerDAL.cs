@@ -21,6 +21,7 @@ using System.Text.RegularExpressions;
 using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
+using Ati.Buckets.Models.BO;
 
 
 namespace HA.HALo.WebApp.Business
@@ -1565,6 +1566,55 @@ namespace HA.HALo.WebApp.Business
             }
 
             return dsSysnc;
+        }
+
+        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        {
+            DataSet ds = new DataSet();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);            
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TripPropertyGroupAvailableProperties_sel");
+            db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
+            try
+            {
+                ds = db.ExecuteDataSet(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
+            }
+
+            return ds;
+        }
+
+        public List<LoyaltyInterface> GetLoyaltyInterfaces()
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            List<LoyaltyInterface> lstLoyaltyInterface = new List<LoyaltyInterface>();           
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_Interfaces_sel");
+            try
+            {
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    if (dataReader != null)
+                    {
+                        while (dataReader.Read())
+                        {
+                            LoyaltyInterface loyaltyInterface = new LoyaltyInterface();
+                            loyaltyInterface.InterfaceId = DataParser.GetSafeInt16(dataReader, "InterfaceID", 0);
+                            loyaltyInterface.InterfaceName = DataParser.GetSafeString(dataReader, "InterfaceName", string.Empty);
+                            lstLoyaltyInterface.Add(loyaltyInterface);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
+            }
+
+            return lstLoyaltyInterface;
         }
         /// <summary>
         /// Adjusts the tier.

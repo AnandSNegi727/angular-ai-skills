@@ -1364,6 +1364,7 @@ namespace HA.HALo.WebApp
                 lstPropertyGroupsInclude.Items.Clear();
                 lstPropertyGroupsInclude.DataSource = null;
                 lstPropertyGroupsInclude.DataBind();
+                lblTripPropertyGroupErrorMessage.Text = String.Empty;
                 PopulateProperty(lstPropertyGroupsExclude);
             }
             if (pnlTrip.Visible)
@@ -1453,6 +1454,7 @@ namespace HA.HALo.WebApp
             }
             if (pnlTripType.Visible)
             {
+                lstTripTypeSearch.SelectedIndex = -1;
                 txtTripTypeMain.Text = string.Empty;
                 txtTripTypeMain.Enabled = false;
                 txtTripTypeDescriptionMain.Text = string.Empty;
@@ -1545,7 +1547,7 @@ namespace HA.HALo.WebApp
             if (pnlTripPropertyGroup.Visible)
             {
                 lstPropertyGroupSearch.SelectedIndex = -1;
-                chkPropertyGroupActive.Checked = false;
+                chkPropertyGroupActive.Checked = true;
                 chkPropertyGroupActive.Enabled = false;
                 txtPropertyGroupName.Text = string.Empty;
                 txtPropertyGroupName.Enabled = false;
@@ -1559,6 +1561,7 @@ namespace HA.HALo.WebApp
                 txtPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsExclude.Enabled = false;
                 lstPropertyGroupsInclude.Enabled = false;
+                lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 lstPropertyGroupsInclude.Items.Clear();
                 lstPropertyGroupsInclude.DataSource = null;
                 lstPropertyGroupsInclude.DataBind();
@@ -1572,9 +1575,13 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void PopulateProperty(ListBox lstBox, bool isMultiselect = false)
         {
-            var propertyIds = Session["AssignedProperties"];
-
-            var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
+            short interfaceId = -1;
+            List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
+            if(lstLoyaltyInterface != null && lstLoyaltyInterface.Any())
+            {
+                interfaceId = (Int16)lstLoyaltyInterface.Where(x => x.InterfaceName == "Trip").FirstOrDefault().InterfaceId;
+            }
+            var dsProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
             if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
             {
                 lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
@@ -1591,7 +1598,6 @@ namespace HA.HALo.WebApp
                 
             }
         }
-
         private void PopulateRatingType()
         {
             ManageBaseReinvestmentDal manageDal = new ManageBaseReinvestmentDal();
@@ -1987,24 +1993,7 @@ namespace HA.HALo.WebApp
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            List<TripsModelsRef.Property> allProperties = new List<TripsModelsRef.Property>();
-            var propertyIds = Session["AssignedProperties"];
-            var dsProperties = objPlayerManager.GetSyncPropertyByPropertyIdList(Convert.ToString(propertyIds));
-            if (dsProperties != null && dsProperties.Tables.Count > 0)
-            {
-                allProperties = dsProperties.Tables[0].AsEnumerable().Select(dataRow => new TripsModelsRef.Property
-                {
-                    PropertyName = dataRow.Field<string>("PropertyName"),
-                    PropertyId = dataRow.Field<long>("PropertyID")
-                }).ToList();
-            }
-            var excludedProperties = allProperties.Where(y => !tripPropertyGroup.PropertyGroupsProperties.Any(z => z.PropertyId == y.PropertyId)).ToList();
-
-            lstPropertyGroupsExclude.DataSource = excludedProperties;
-            lstPropertyGroupsExclude.DataTextField = "PropertyName";
-            lstPropertyGroupsExclude.DataValueField = "PropertyId";
-            lstPropertyGroupsExclude.DataBind();
-
+            PopulateProperty(lstPropertyGroupsExclude);
             lstPropertyGroupsInclude.DataSource = tripPropertyGroup.PropertyGroupsProperties;
             lstPropertyGroupsInclude.DataTextField = "PropertyName";
             lstPropertyGroupsInclude.DataValueField = "PropertyId";
@@ -2185,62 +2174,55 @@ namespace HA.HALo.WebApp
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
-            //dropDown.DataSource = tripPeriodAttributes;
-            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
-            //dropDown.DataValueField = "TripPeriodAttributeID";
-            //dropDown.DataBind();
-            dropDown.Items.Insert(0, "-Select-");
-            dropDown.Items.Insert(1, "Current Trip");
-            dropDown.Items.Insert(2, "Last Trip");
-            dropDown.Items.Insert(3, "Last Days");
-            dropDown.Items.Insert(4, "Last Month");
-            dropDown.Items.Insert(5, "Custom Date");
-
+            dropDown.DataSource = tripPeriodAttributes;
+            dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            dropDown.DataValueField = "TripPeriodAttributeID";
+            dropDown.DataBind();
             dropDown.SelectedIndex = 0;
         }
 
-        private void GetRatingTypes()
-        {
-
-        }
         private void GetTripViewForEnterpriseLevel()
         {
             PopulateProperty(ddlProperty,true);
             PopulateRatingType();
             //Get the period Attributes
             List<TripsModelsRef.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<TripsModelsRef.TripViews.TripPeriodAttributes>();
-            //if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
-            //{
-            PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
-            PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
-            //}
+            if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
+            {
+                PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod2, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod3, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod4, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod5, tripPeriodAttributes);
+                PopulateDropDownsForPeriodAttributes(ddlPeriod6, tripPeriodAttributes);
+            }
 
             //Setting the period attribute values
-            TripsModelsRef.TripViews.TripPeriodAttributesMapping tripMappingAttributes = new TripsModelsRef.TripViews.TripPeriodAttributesMapping();
-            tripMappingAttributes.AttributeValues = new List<TripsModelsRef.TripViews.TripMappingAttributeValues>();
-            ddlPeriod1.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod2.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod3.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod4.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod5.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
-            ddlPeriod6.SelectedValue = (tripMappingAttributes.AttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //TripsModelsRef.TripViews.TripViews tripViewAttributes = new TripsModelsRef.TripViews.TripViews();
+            //if(tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
+            //{
+            //    ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod2.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 2)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod3.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 3)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod4.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 4)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //    ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
+            //}
 
-            //Populating the trip data points
-            List<TripsModelsRef.TripViews.TripDataPointUser> tripDataPoints = new List<TripsModelsRef.TripViews.TripDataPointUser>();
 
-            lstDoNotDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == false).ToList();
-            lstDoNotDisplay.DataTextField = "TripDataPointName";
-            lstDoNotDisplay.DataValueField = "TripDataPointID";
-            lstDoNotDisplay.DataBind();
+            ////Populating the trip data points
+            //if (tripViewAttributes != null && tripViewAttributes.DataPointAttributeValues != null && tripViewAttributes.DataPointAttributeValues.Count > 0)
+            //{
+            //    lstDoNotDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == false).ToList();
+            //    lstDoNotDisplay.DataTextField = "TripDataPointName";
+            //    lstDoNotDisplay.DataValueField = "TripDataPointID";
+            //    lstDoNotDisplay.DataBind();
 
-            lstDisplay.DataSource = tripDataPoints.Where(x => x.IsVisibleOnUI == true).ToList(); ;
-            lstDisplay.DataTextField = "TripDataPointName";
-            lstDisplay.DataValueField = "TripDataPointID";
-            lstDisplay.DataBind();
+            //    lstDisplay.DataSource = tripViewAttributes.DataPointAttributeValues.Where(x => x.IsVisibleOnUI == true).ToList(); ;
+            //    lstDisplay.DataTextField = "TripDataPointName";
+            //    lstDisplay.DataValueField = "TripDataPointID";
+            //    lstDisplay.DataBind();
+            //}
         }
 
         protected void btnExtUp_Click(object sender, EventArgs e)
