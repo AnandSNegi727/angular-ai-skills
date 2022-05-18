@@ -10,9 +10,11 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            HighlightTab();
+            if(!IsPostBack)
+            {
+                HighlightTab();
+            }          
         }
-
         private void HighlightTab()
         {
             int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 0;

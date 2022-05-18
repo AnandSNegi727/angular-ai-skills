@@ -15,7 +15,7 @@
             <asp:LinkButton ID="btnTripStart" runat="server"  PostBackUrl="~/ManageTripStartSetup.aspx?tab=4" CssClass="nav-link" Text="Trip Start" ToolTip="Trip Start" />
         </li>
         <li class="nav-item">
-            <asp:LinkButton ID="btnTripPropertyGroup" runat="server" PostBackUrl="~/ManageTripStartSetup.aspx?tab=5" CssClass="nav-link" Text="Property Groups" ToolTip="Property Groups" />
+            <asp:LinkButton ID="btnTripPropertyGroup" runat="server" PostBackUrl="~/TripPropertyGroup.aspx?tab=5" CssClass="nav-link" Text="Property Groups" ToolTip="Property Groups" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnTripViews" runat="server"  PostBackUrl="~/ManageTripStartSetup.aspx?tab=6" CssClass="nav-link" Text="Trip Views" ToolTip="Trip Summary Views" />

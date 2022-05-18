@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ComparisionPeriods.aspx.cs" Inherits="ATI.Loyalty.WebApp.ComparisionPeriods" %>
-
+<%@ Register Src="~/UserControls/uc_ComparisonPeriods.ascx" TagName="ucComparisonPeriods" TagPrefix="uc1" %>
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -93,106 +93,23 @@
         </div>
           <asp:ScriptManager ID="ScriptManager1" runat="server">
         </asp:ScriptManager>
-          <div id="dvContent" class="modal-body text-sm scroll-y">
-            <asp:UpdatePanel ID="updComparisionPeriods" runat="server" UpdateMode="Conditional">
-                <ContentTemplate>                   
-                                    <div class="modal-body">
-                                    <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                            Period 1
-                                        </div>
-                                        <div class="col-4 col-md-4">                                           
-                                           <asp:DropDownList ID="ddlPeriod1" Enabled="false"  runat="server" CssClass="form-control form-control-sm" />
-
-                                        </div>
-                                    </div>
-
-                                    <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                           Period 2
-                                        </div>
-                                        <div class="col-4 col-md-4">
-
-                                                <asp:DropDownList ID="ddlPeriod2" Enabled="false"  runat="server" CssClass="form-control form-control-sm" />
-                                        </div>
-                                        <div class="col-4 col-md-4">
-                                            <asp:TextBox ID="txtPeriod2" runat="server" Height="30px" Text="1" Enabled="false"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                        <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                           Period 3
-                                        </div>
-                                        <div class="col-4 col-md-4">
-
-                                                <asp:DropDownList ID="ddlPeriod3" Enabled="false"  runat="server" CssClass="form-control form-control-sm" />
-                                        </div>
-                                            <div class="col-4 col-md-4">
-                                            <asp:TextBox ID="txtPeriod3" runat="server" Height="30px" Text="30" Enabled="false"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                     <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                           Period 4
-                                        </div>
-                                        <div class="col-4 col-md-4">
-                                                <asp:DropDownList ID="ddlPeriod4" Enabled="false"   runat="server" CssClass="form-control form-control-sm" />
-                                        </div>
-                                         <div class="col-4 col-md-4">
-                                            <asp:TextBox ID="txtPeriod4" runat="server" Height="30px" Text="12" Enabled="false"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                     <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                           Period 5
-                                        </div>
-                                        <div class="col-4 col-md-4">
-                                                <asp:DropDownList ID="ddlPeriod5" Enabled="false" runat="server" CssClass="form-control form-control-sm" />
-                                        </div>
-                                         <div class="col-3 col-md-3">
-                                                            <div class="form-group">
-                                                                <div class="input-group date datePicker" id="startDate" data-target-input="nearest">
-                                                                    <asp:TextBox ID="txtEarningStartDate" Text="01/01/2021" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#startDate" />
-                                                                    <div class="input-group-append" data-target="#startDate" data-toggle="datetimepicker">
-                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                         <div class="col-3 col-md-3">
-                                                            <div class="form-group">
-                                                                <div class="input-group date datePicker" id="endDate" data-target-input="nearest">
-                                                                    <asp:TextBox ID="txtEndDate" runat="server" Text="03/01/2021" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#endDate" />
-                                                                    <div class="input-group-append" data-target="#endDate" data-toggle="datetimepicker">
-                                                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                    </div>
-                                     <div class="row form-group">
-                                        <div class="col-2 col-md-2">
-                                           Period 6
-                                        </div>
-                                        <div class="col-4 col-md-4">
-
-                                                <asp:DropDownList ID="ddlPeriod6" Enabled="false" runat="server" CssClass="form-control form-control-sm" />
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col col-md text-center">
-                                            <asp:Label ID="lblStatus" runat="server"></asp:Label>
-                                        </div>
-                                    </div>
-                                    </div>
-                                    <div class="modal-footer text-right" id="divCommand">
-                                        <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info"  Text="Save" OnClick="btnSave_Click" />
-                                        <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancel_Click" />                                                                         
-                                    </div>
-                </ContentTemplate>
-            </asp:UpdatePanel>
-            <%-- For Searching by Comp Item Modal --%>
-        </div>
+        <div id="dvContent" class="modal-body text-sm">
+            <div class="row">
+                <div class="col-12 col-md-12">
+                    <div id="divPeriods" runat="server">
+                        <uc1:ucComparisonPeriods ID="ucComparisonPeriods" runat="server" />
+                    </div>
+                </div>              
+            </div>
+            <div class="row">
+                <div class="col-col-12 col-md-12">
+                    <div class="p-4 text-right">
+                    <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel"  />
+                    <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info" Text="Save"/>
+                </div>  
+                </div>
+            </div>            
+        </div>           
     </form>
 
      <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>

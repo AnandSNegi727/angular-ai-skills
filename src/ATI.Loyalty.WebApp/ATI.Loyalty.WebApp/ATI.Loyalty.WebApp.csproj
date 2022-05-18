@@ -63,7 +63,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-14-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-17-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
@@ -2859,6 +2859,8 @@
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
     <Content Include="TripData.aspx" />
+    <Content Include="TripPropertyGroup.aspx" />
+    <Content Include="TripViewsConfiguration.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
     <Content Include="ucOverride.ascx" />
@@ -3205,6 +3207,7 @@
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
     <Content Include="UserControls\uc_PromoTransaction.ascx" />
+    <Content Include="UserControls\uc_TripDataPoints.ascx" />
     <Content Include="UserTransactionLog.aspx" />
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
@@ -4958,6 +4961,20 @@
     <Compile Include="TripData.aspx.designer.cs">
       <DependentUpon>TripData.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TripPropertyGroup.aspx.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripPropertyGroup.aspx.designer.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.designer.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+    </Compile>
     <Compile Include="UCConfig\AuthorizeExt.ascx.cs">
       <DependentUpon>AuthorizeExt.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5762,6 +5779,13 @@
     <Compile Include="UserControls\uc_PromoTransaction.ascx.designer.cs">
       <DependentUpon>uc_PromoTransaction.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.designer.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserTransactionLog.aspx.cs">
       <DependentUpon>UserTransactionLog.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5777,6 +5801,7 @@
       <DependentUpon>UtFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="Utility\ExcelHandler.cs" />
+    <Compile Include="Utility\ValidationsHelper.cs" />
     <Compile Include="Utility\WebAppPageHelper.cs" />
     <Compile Include="EVTViewBlock.aspx.cs">
       <DependentUpon>EVTViewBlock.aspx</DependentUpon>
@@ -8413,6 +8438,7 @@
     <Content Include="App_LocalResources\uc_ComparisonPeriods.ascx.resx" />
     <Content Include="App_LocalResources\ManageMasterOfferEdit.aspx.resx" />
     <Content Include="App_LocalResources\ManageFunctionAuthorization.aspx.resx" />
+    <Content Include="App_LocalResources\TripPropertyGroup.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
