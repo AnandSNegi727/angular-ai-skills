@@ -64,10 +64,6 @@
                 selectionEl = document.getElementById('<%= lstTripTypeSearch.ClientID %>');
                 tb = document.getElementById('<%= txtTripTypeSearch.ClientID %>');
             }
-            else if (sender == 'PropertyGroupSearch') {
-                selectionEl = document.getElementById('<%= lstPropertyGroupSearch.ClientID %>');
-                tb = document.getElementById('<%= txtPropertyGroupSearch.ClientID %>');
-            }
             else if (sender == 'IncludedTripProperties') {
                 selectionEl = document.getElementById('<%= lstTripPropertiesIncluded.ClientID %>');
                 tb = document.getElementById('<%= txtIncludedTripProperties.ClientID %>');
@@ -202,17 +198,6 @@
                                         <asp:TextBox ID="txtTripTypeSearch" onkeyup="SearchMechanism('TripTypeSearch')" onsearch="SearchMechanism('TripTypeSearch')" TextMode="Search" runat="server" placeholder="Search"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstTripTypeSearch" OnSelectedIndexChanged="lstTripTypeSearch_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
-                                            Style="height: 92%; border-top: none;"></asp:ListBox>
-                                    </div>
-                                    <div class="col-3" runat="server" visible="false" id="divPropertyGroupSearch">
-                                        <asp:DropDownList ID="ddlPropertyGroupSearch" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
-                                        </asp:DropDownList>
-                                        <asp:TextBox ID="txtPropertyGroupSearch" onsearch="SearchMechanism('PropertyGroupSearch')" onkeyup="SearchMechanism('PropertyGroupSearch')" TextMode="Search" runat="server" placeholder="<%$Resources:SEARCH %>"
-                                            CssClass="form-control form-control-sm mt-1"></asp:TextBox>
-                                        <asp:ListBox ID="lstPropertyGroupSearch" OnSelectedIndexChanged="lstPropertyGroupSearch_SelectedIndexChanged" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
                                             Style="height: 92%; border-top: none;"></asp:ListBox>
                                     </div>
 
