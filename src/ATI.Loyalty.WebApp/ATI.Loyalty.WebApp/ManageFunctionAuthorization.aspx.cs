@@ -44,6 +44,8 @@ namespace HA.HALo.WebApp
         private const string bucketActivation = "Bucket Activation";
         private const string OVERRIDE_REASON = "OverrideReason";
         private const string MANAGE_REDEEMED_PRIZES = "Manage Redeemed Prizes";
+        private const string REASON = "Reason";
+        private const string FUNCTION = "Function";
 
         #region PUBLIC DECLARATIONS
 
@@ -87,7 +89,6 @@ namespace HA.HALo.WebApp
                     BindCustomGrid(ToDataTable(OverrideReason));
                 }
 
-                ScriptManager.RegisterStartupScript(this, typeof(string), "ActiveTab", "UpdateActiveMenu();", true);
                 if (Session[GlobalConstants.GROUP_PERMISSION] != null)
                 {
                     objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
@@ -241,7 +242,7 @@ namespace HA.HALo.WebApp
 
                 if (ValidADGroup())
                 {
-                    if (hdnActiveMenu.Value.Equals("Function", StringComparison.InvariantCultureIgnoreCase))
+                    if (hdnActiveMenu.Value.Equals(FUNCTION, StringComparison.InvariantCultureIgnoreCase))
                     {
                         long savedId = dal.UpdateUC_X_OverrideType(adGroupId, UserName, true, null, null, chkShowPassword.Checked, chkRequirePassword.Checked, chkShowReason.Checked, chkRequireReason.Checked, chkShowComment.Checked, chkRequireComment.Checked, chkShowPlayerPIN.Checked, chkRequirePlayerPIN.Checked, chkSecUserAuth.Checked);
                         SearchList();
@@ -280,7 +281,7 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
@@ -308,7 +309,7 @@ namespace HA.HALo.WebApp
             lblSecUserAuth.Visible = false;
             chkSecUserAuth.Visible = false;
             chkSecUserAuth.Checked = false;
-            EnableDisableBucketSettingsOnPage(true);            
+            EnableDisableBucketSettingsOnPage(true);
         }
 
         private void SearchList()
@@ -370,13 +371,24 @@ namespace HA.HALo.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            lstADGroup.SelectedIndex = -1;
-            hidADGroupID.Value = "-1";
-            ResetDetail();
-            btnSave.Visible = false;
-            txtReason.Text = string.Empty;
-            txtFunctionAuthName.Text = string.Empty;
-            BindCustomGrid(ToDataTable(new List<OverrideReasonDetail>()));
+            if (hdnActiveMenu.Value.Equals(FUNCTION, StringComparison.InvariantCultureIgnoreCase))
+            {
+                lstADGroup.SelectedIndex = -1;
+                hidADGroupID.Value = "-1";
+                ResetDetail();
+                btnSave.Visible = false;
+                txtReason.Text = string.Empty;
+                txtFunctionAuthName.Text = string.Empty;
+                BindCustomGrid(ToDataTable(new List<OverrideReasonDetail>()));
+            }
+            else
+            {
+                pnlReason.Visible = false;
+                pnlFunctionAuth.Visible = true;
+                lnkFunctionDetails.AddCssClass("active");
+                lnkFunctionReason.RemoveCssClass("active");
+            }
+
         }
 
         protected void btnDeleteADGroup_Click(object sender, EventArgs e)
@@ -497,7 +509,7 @@ namespace HA.HALo.WebApp
             {
                 var gridView = (GridView)sender;
                 var row = gridView.SelectedRow;
-                var rowIndex = gridView.SelectedIndex;                
+                var rowIndex = gridView.SelectedIndex;
                 BindCustomGrid(ToDataTable(OverrideReason));
             }
             catch (Exception ex)
@@ -514,7 +526,7 @@ namespace HA.HALo.WebApp
         }
 
         protected void uc_CustomGridview1_OnPageIndexChanging(object sender, GridViewPageEventArgs e)
-        {            
+        {
             BindCustomGrid(ToDataTable(OverrideReason));
         }
 
@@ -538,7 +550,7 @@ namespace HA.HALo.WebApp
                 e.Row.Cells[(int)RowIndex.Reason].Width = Unit.Percentage(80);
                 e.Row.Cells[(int)RowIndex.Reason].CssClass = "text-left";
 
-                e.Row.Cells[(int)RowIndex.Reason].Text = "Reason";
+                e.Row.Cells[(int)RowIndex.Reason].Text = REASON;
 
             }
             else if (e.Row.RowType == DataControlRowType.Footer)
@@ -598,9 +610,10 @@ namespace HA.HALo.WebApp
                         OverrideReason = txtReason.Text,
                         Active = true,
                         OverrideTypeId = Convert.ToInt64(lstADGroup.SelectedValue),
-                        SortOrder = OverrideReason.Max( x =>  x.SortOrder ) + 1
+                        SortOrder = (OverrideReason.Count > 0) ? (OverrideReason.Max(x => x.SortOrder)) + 1 : 1
 
                     };
+                    //OverrideReason = null;
                     List<OverrideReasonDetail> reasons = OverrideReason == null ? new List<OverrideReasonDetail>() : OverrideReason;
                     reasons.Add(reason);
                     OverrideReason = reasons.OrderByDescending(x => x.Active).ThenBy(x => x.OverrideReason).ToList();
@@ -658,5 +671,44 @@ namespace HA.HALo.WebApp
             }
         }
 
+
+        protected void lnkFunctionReason_Click(object sender, EventArgs e)
+        {
+
+            long.TryParse(hidADGroupID.Value, out long functionId);
+            if (functionId > 0)
+            {
+                pnlReason.Visible = true;
+                pnlFunctionAuth.Visible = false;
+                lnkFunctionReason.AddCssClass("active");
+                lnkFunctionDetails.RemoveCssClass("active");
+                lblMessage.Text = String.Empty;
+                hdnActiveMenu.Value = REASON;
+                BindCustomGrid(ToDataTable(OverrideReason));
+            }
+            else
+            {
+                pnlReason.Visible = false;
+                pnlFunctionAuth.Visible = true;
+                lnkFunctionDetails.AddCssClass("active");
+                lnkFunctionReason.RemoveCssClass("active");
+                lblMessage.Text = Localize("SELECT_FUNCTION_FIRST");
+            }
+        }
+
+        protected void lnkFunctionDetails_Click(object sender, EventArgs e)
+        {
+            hdnActiveMenu.Value = FUNCTION;
+            long.TryParse(hidADGroupID.Value, out long functionId);
+            pnlReason.Visible = false;
+            pnlFunctionAuth.Visible = true;
+
+            if (functionId > 0)
+            {
+                lnkFunctionDetails.AddCssClass("active");
+                lnkFunctionReason.RemoveCssClass("active");
+                lblMessage.Text = String.Empty;
+            }
+        }
     }
 }
