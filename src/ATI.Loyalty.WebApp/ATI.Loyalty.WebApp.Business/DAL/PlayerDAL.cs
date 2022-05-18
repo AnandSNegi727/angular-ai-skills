@@ -98,8 +98,12 @@ namespace HA.HALo.WebApp.Business
         /// <summary>
         /// The player wallet account procedure
         /// </summary>
-        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_UC_PL_Player_CheckWalletFlag";  
-        
+        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_PlayerWalletFlagValidate_sel";
+        /// <summary>
+        /// The parameter player wallet
+        /// </summary>
+        private const string PARAM_PLAYER_WALLET = "WalletFlagValue";
+
         /// <summary>
         /// The has scheduled tours procedure
         /// </summary>
@@ -1829,7 +1833,10 @@ namespace HA.HALo.WebApp.Business
                 if (playerID != 0)
                 {
                     db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
-                    result = Convert.ToBoolean((db.ExecuteDataSet(dbCommand).Tables[0]).Rows[0][0]);
+                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
+                    db.ExecuteNonQuery(dbCommand);
+                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
+                    result = Convert.ToBoolean(output);
                 }
             }
             catch (Exception ex)
