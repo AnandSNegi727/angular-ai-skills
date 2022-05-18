@@ -51,7 +51,7 @@
                         </button>
                     </div>
                 </div>
-                 <asp:UpdatePanel ID="updTrpPropertyGroup" runat="server">
+                <asp:UpdatePanel ID="updTrpPropertyGroup" runat="server">
                     <ContentTemplate>
                         <asp:Panel ID="pnlManageTrip" runat="server">
                             <div class="card-body" id="expandCard">
@@ -72,14 +72,14 @@
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row form-group">
                                                     <div class="col-10 col-md-10">
-                                                         <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
+                                                        <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                     </div>
                                                     <div class="col-2 col-md-2 txtAlignRT" style="margin-top: 10PX; position: relative">
                                                         <asp:LinkButton ID="btnAddTripDefinition" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add" OnClick="btnAddTripDefinition_Click">
                                                       <i class="fa fa-plus"></i>     
                                                         </asp:LinkButton>
                                                     </div>
-                                                </div>                                              
+                                                </div>
                                             </div>
                                             <div class="card-body">
                                                 <asp:Panel ID="pnlTripPropertyGroup" runat="server">
@@ -150,8 +150,8 @@
                                                 </asp:Panel>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info"/>
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>
                                     </div>
@@ -165,8 +165,8 @@
                                 </div>
                             </ProgressTemplate>
                         </asp:UpdateProgress>
-                        </ContentTemplate>
-                        </asp:UpdatePanel>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
     </div>

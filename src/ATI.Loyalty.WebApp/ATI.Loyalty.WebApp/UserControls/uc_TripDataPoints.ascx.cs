@@ -16,16 +16,6 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        protected void btnSave_Click(object sender, EventArgs e)
-        {
-
-        }
-
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
         {
 
