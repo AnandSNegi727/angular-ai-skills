@@ -2859,6 +2859,7 @@
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
     <Content Include="TripData.aspx" />
+    <Content Include="TripPropertyGroup.aspx" />
     <Content Include="TripViewsConfiguration.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
@@ -4960,6 +4961,13 @@
     <Compile Include="TripData.aspx.designer.cs">
       <DependentUpon>TripData.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TripPropertyGroup.aspx.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripPropertyGroup.aspx.designer.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="TripViewsConfiguration.aspx.cs">
       <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5793,6 +5801,7 @@
       <DependentUpon>UtFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="Utility\ExcelHandler.cs" />
+    <Compile Include="Utility\ValidationsHelper.cs" />
     <Compile Include="Utility\WebAppPageHelper.cs" />
     <Compile Include="EVTViewBlock.aspx.cs">
       <DependentUpon>EVTViewBlock.aspx</DependentUpon>
@@ -8429,6 +8438,7 @@
     <Content Include="App_LocalResources\uc_ComparisonPeriods.ascx.resx" />
     <Content Include="App_LocalResources\ManageMasterOfferEdit.aspx.resx" />
     <Content Include="App_LocalResources\ManageFunctionAuthorization.aspx.resx" />
+    <Content Include="App_LocalResources\TripPropertyGroup.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
