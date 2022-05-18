@@ -1,6 +1,4 @@
-using ATI.Loyalty.Common.Business.System.Configuration.Global;
-using ATI.Loyalty.Common.Business.System.Configuration.Patron.Logix;
-using HALo.SideCar.Client.CardService;
+using ATI.Loyalty.Lite.Client.CardService;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
 using System;
@@ -8,7 +6,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace HALo.SideCar.Client.ViewModel
@@ -135,7 +132,7 @@ namespace HALo.SideCar.Client.ViewModel
                 {
                     cardReaderServiceUrl = configuration.FirstOrDefault().ConfigValue1;
                 }
-                client = new CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
 
                 //Need to listen to the port until a successfull card swipe is regietered either from MagTek Or TokenWorks.
                 while (!PlayerFound)
