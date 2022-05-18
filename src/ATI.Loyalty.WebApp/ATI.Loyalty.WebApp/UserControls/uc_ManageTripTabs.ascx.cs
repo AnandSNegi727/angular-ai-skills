@@ -10,10 +10,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
-            {
-                HighlightTab();
-            }          
+            HighlightTab();         
         }
         private void HighlightTab()
         {
