@@ -8506,6 +8506,35 @@ namespace HALo.SideCar.Service
             }
             return result;
         }
+
+        /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        [OperationBehavior]
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = _dataAccessLayer.GetPlayer_WalletAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                HALoSideCarDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
         /// <summary>
         /// Gets all properties.
         /// </summary>

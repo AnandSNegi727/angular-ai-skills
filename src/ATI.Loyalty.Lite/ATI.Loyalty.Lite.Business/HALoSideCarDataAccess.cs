@@ -16970,6 +16970,38 @@ namespace HALo.SideCar.Business
             return result;
         }
 
+        /// <summary>
+        /// Gets the player wallet account.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_CheckWalletFlag");
+            try
+            {
+                if (playerID != 0)
+                {
+                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
+                    result = Convert.ToBoolean((db.ExecuteDataSet(dbCommand).Tables[0]).Rows[0][0]);
+                }
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return result;
+        }
 
         /// <summary>
         /// Gets the event block details.
