@@ -69,6 +69,17 @@
             border-bottom-left-radius: .25rem;
             border-bottom-right-radius: .25rem;
         }
+
+        .enrollPlayer{
+            height: 31px;
+            text-align: center !important;
+            display: inline-block;
+            text-align-last: auto;
+        }
+
+        .dvEnrollPlayer{
+            margin-left:14px !important;
+        }
     </style>
 
 
@@ -323,10 +334,12 @@
                             <button type="button" class="btn btn-secondary" onclick="toggleSearchPlayer()">
                                 <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                             </button>
-                        </div>
-                    </div>
+                        </div>                            
+                    </div>                     
                 </asp:Panel>
-                
+                <div class="col row dvEnrollPlayer">
+                     <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="Enroll Player" CssClass="btn btn-info enrollPlayer" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="Enroll Player"></asp:LinkButton>
+                </div>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
 
