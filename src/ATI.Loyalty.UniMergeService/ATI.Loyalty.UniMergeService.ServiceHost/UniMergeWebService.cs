@@ -2144,8 +2144,21 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
 
             return finalPropertyId;
         }
-
-
+        public bool PlayerWalletAccountExists(long playerId)
+        {
+            bool playerWalletAccountExists = false;
+            _logger.Info("UniMergeWebService - PlayerWalletAccountExists - Start");
+            try
+            {
+                playerWalletAccountExists = _uniMergeServiceDAL.PlayerWalletAccountExists(playerId);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            _logger.Info("UniMergeWebService - PlayerWalletAccountExists - End");
+            return playerWalletAccountExists;
+        }
         #endregion
 
         #region Private Methods
