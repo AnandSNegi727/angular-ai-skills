@@ -74,12 +74,26 @@
             height: 31px;
             text-align: center !important;
             display: inline-block;
-            text-align-last: auto;
+            padding-top: 6px;
         }
 
-        .dvEnrollPlayer{
-            margin-left:14px !important;
+        .dvEnrollPlayer{    
+            height: auto;
+            z-index: 5;
+            text-align: center;
         }
+
+        @media (max-width:1400px){
+        .dvEnrollPlayer {
+            margin-left: 60px !important;
+            }
+         }
+
+          @media (min-width:1500px){
+        .dvEnrollPlayer {
+            margin-left: 40px !important;
+            }
+         }
     </style>
 
 
@@ -337,8 +351,8 @@
                         </div>                            
                     </div>                     
                 </asp:Panel>
-                <div class="col row dvEnrollPlayer">
-                     <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="btn btn-info enrollPlayer" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
+                <div class="dvEnrollPlayer">
+                     <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Font-Underline="true" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="enrollPlayer" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
                 </div>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
