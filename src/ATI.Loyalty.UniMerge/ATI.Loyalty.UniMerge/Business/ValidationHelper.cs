@@ -496,8 +496,8 @@ namespace QuickMerge.Business
             }
             if(!playerWalletAccountExists)
             {
-                playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(survivorPlayerId);
-                if (playerWalletAccountExists && !App.IsWalletMergeAllowed)
+                playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(survivorPlayerId) && !App.IsWalletMergeAllowed;
+                if (playerWalletAccountExists)
                 {
                     errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.WalletNoPermissionErrorMessage;
                     _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
