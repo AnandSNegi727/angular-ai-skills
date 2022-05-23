@@ -69,6 +69,31 @@
             border-bottom-left-radius: .25rem;
             border-bottom-right-radius: .25rem;
         }
+
+        .enrollPlayer{
+            height: 31px;
+            text-align: center !important;
+            display: inline-block;
+            padding-top: 6px;
+        }
+
+        .dvEnrollPlayer{    
+            height: auto;
+            z-index: 5;
+            text-align: center;
+        }
+
+        @media (max-width:1400px){
+        .dvEnrollPlayer {
+            margin-left: 60px !important;
+            }
+         }
+
+          @media (min-width:1500px){
+        .dvEnrollPlayer {
+            margin-left: 40px !important;
+            }
+         }
     </style>
 
 
@@ -323,10 +348,12 @@
                             <button type="button" class="btn btn-secondary" onclick="toggleSearchPlayer()">
                                 <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                             </button>
-                        </div>
-                    </div>
+                        </div>                            
+                    </div>                     
                 </asp:Panel>
-                
+                <div class="dvEnrollPlayer">
+                     <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Font-Underline="true" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="enrollPlayer" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
+                </div>
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
 

@@ -170,5 +170,7 @@ namespace QuickMerge
         ///   <c>true</c> if this instance is unmerge transaction; otherwise, <c>false</c>.
         /// </value>
         public static bool IsUnmergeTransaction { get; set; }
+
+        public static bool IsWalletMergeAllowed { get; set; }
     }
 }

@@ -627,15 +627,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstBucketsIncluded;
 
         /// <summary>
-        /// pnlTripPropertyGroup control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTripPropertyGroup;
-
-        /// <summary>
         /// pnlTripViews control.
         /// </summary>
         /// <remarks>

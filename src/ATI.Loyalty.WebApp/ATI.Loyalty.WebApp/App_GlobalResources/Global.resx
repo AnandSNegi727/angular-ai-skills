@@ -391,58 +391,61 @@
   <data name="Account" xml:space="preserve">
     <value>Account#</value>
   </data>
-	<data name="AccountStatus" xml:space="preserve">
+  <data name="AccountStatus" xml:space="preserve">
     <value>Account Status</value>
   </data>
-	<data name="Address" xml:space="preserve">
+  <data name="Address" xml:space="preserve">
     <value>Address</value>
   </data>
-	<data name="DOB" xml:space="preserve">
+  <data name="DOB" xml:space="preserve">
     <value>DOB</value>
   </data>
-	<data name="Email" xml:space="preserve">
+  <data name="Email" xml:space="preserve">
     <value>Email</value>
   </data>
-	<data name="Gender" xml:space="preserve">
+  <data name="Gender" xml:space="preserve">
     <value>Gender</value>
   </data>
-	<data name="Identification" xml:space="preserve">
+  <data name="Identification" xml:space="preserve">
     <value>Identification</value>
   </data>
-	<data name="PlayerIdentity" xml:space="preserve">
+  <data name="PlayerIdentity" xml:space="preserve">
     <value>Player Identity</value>
   </data>
-	<data name="SMS" xml:space="preserve">
+  <data name="SMS" xml:space="preserve">
     <value>SMS</value>
   </data>
-	<data name="SocialNetwork" xml:space="preserve">
+  <data name="SocialNetwork" xml:space="preserve">
     <value>Social Network</value>
   </data>
-	<data name="Telephone" xml:space="preserve">
+  <data name="Telephone" xml:space="preserve">
     <value>Telephone</value>
   </data>
-	<data name="TierLevel" xml:space="preserve">
+  <data name="TierLevel" xml:space="preserve">
     <value>Tier Level</value>
   </data>
-	<data name="CancelAndOpen" xml:space="preserve">
+  <data name="CancelAndOpen" xml:space="preserve">
     <value>Cancel &amp; Open</value>
   </data>
-	<data name="City" xml:space="preserve">
+  <data name="City" xml:space="preserve">
     <value>City</value>
   </data>
-	<data name="State" xml:space="preserve">
+  <data name="State" xml:space="preserve">
     <value>State</value>
   </data>
-	<data name="Ignore" xml:space="preserve">
+  <data name="Ignore" xml:space="preserve">
     <value>Ignore</value>
   </data>
-	<data name="MatchPercent" xml:space="preserve">
+  <data name="MatchPercent" xml:space="preserve">
     <value>Match %</value>
   </data>
-	<data name="TierName" xml:space="preserve">
+  <data name="TierName" xml:space="preserve">
     <value>Tier Name</value>
   </data>
   <data name="PlayerIdNameToolTip" xml:space="preserve">
     <value>Enter the Player ID or the Player name. Enter the full name or a part of name like: John M Smith or John Smith or Smith or John.</value>
+  </data>
+  <data name="EnrollPlayerButtonText" xml:space="preserve">
+    <value>Enroll Player</value>
   </data>
 </root>

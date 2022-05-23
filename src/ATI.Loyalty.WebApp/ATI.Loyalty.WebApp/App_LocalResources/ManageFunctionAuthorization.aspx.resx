@@ -159,6 +159,9 @@
   <data name="SecondaryUserAuthorization" xml:space="preserve">
     <value>Secondary User Authorization</value>
   </data>
+  <data name="SELECT_FUNCTION_FIRST" xml:space="preserve">
+    <value>Please select any function first.</value>
+  </data>
   <data name="VISIBLE" xml:space="preserve">
     <value>Visible</value>
   </data>
