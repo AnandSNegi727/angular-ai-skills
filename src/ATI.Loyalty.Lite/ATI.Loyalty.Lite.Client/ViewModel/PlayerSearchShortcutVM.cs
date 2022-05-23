@@ -168,6 +168,23 @@ namespace HALo.SideCar.Client.ViewModel
             }
         }
 
+        public string GetImageData(string scannerOptionValue)
+        {
+            string base64Value = string.Empty;
+            CardServiceClient client = null;
+
+            client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+
+            base64Value = client.GetCardImageSwipe(scannerOptionValue);
+
+            if (!string.IsNullOrWhiteSpace(base64Value))
+            {
+                client.RemoveCardSwipe();
+            }
+
+            return base64Value;
+        }
+
         /// <summary>
         /// Called when [property changed].
         /// </summary>
