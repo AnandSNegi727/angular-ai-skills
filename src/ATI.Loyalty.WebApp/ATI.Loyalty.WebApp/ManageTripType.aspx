@@ -10,7 +10,7 @@
             if (sender == 'TripTypeSearch') {
                 selectionEl = document.getElementById('<%= lstTripTypeSearch.ClientID %>');
                 tb = document.getElementById('<%= txtTripTypeSearch.ClientID %>');
-
+            }
             var str = tb.value;
             str = str.toLowerCase();
             // cache the jQuery object of the <select> element
