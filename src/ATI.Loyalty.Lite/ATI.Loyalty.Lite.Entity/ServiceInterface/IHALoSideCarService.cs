@@ -3103,5 +3103,8 @@ namespace HALo.SideCar.Entity.ServiceInterface
 
         [OperationContract]
         void PublishMessageToOutbound(DataSet ds, long? sessionUserId);
+
+        [OperationContract]
+        int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage);
     }
 }
