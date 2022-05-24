@@ -130,7 +130,7 @@
     <value>OK</value>
   </data>
   <data name="PROPERTY_GROUPS" xml:space="preserve">
-    <value>Property Groups</value>
+    <value>Trip Property Groups</value>
   </data>
   <data name="TRIP" xml:space="preserve">
     <value>Trip</value>

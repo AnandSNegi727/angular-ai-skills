@@ -229,7 +229,7 @@
     <value>Property </value>
   </data>
   <data name="PROPERTY_GROUPS" xml:space="preserve">
-    <value>Property Groups</value>
+    <value>Trip Property Groups</value>
   </data>
   <data name="PROPERTY_GROUP_SAME_NAME" xml:space="preserve">
     <value>Trip Property Group with same name already exists.</value>
