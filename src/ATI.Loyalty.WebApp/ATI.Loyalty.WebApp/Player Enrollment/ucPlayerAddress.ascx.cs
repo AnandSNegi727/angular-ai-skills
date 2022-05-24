@@ -645,7 +645,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
-                btnDelete.Attributes.Add("disabled", "false");
+                btnDelete.Attributes.Add("enabled", "true");
                 if (Session["CrLtPermission"] != null 
                     && Session["IsCreditOrLimited"] != null 
                     && !Convert.ToBoolean(Session["CrLtPermission"]) 
