@@ -41,6 +41,7 @@ namespace HALo.SideCar.Client.UserControls
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
+        private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -147,6 +148,13 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsDupeCheckDone = false;
             App.EnrollmentDefaultList = clientManager.GetEnrollmentDefaultList();
             ClientManager.IsEnrollClicked = false;
+
+            //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
+            List<LoyaltyConfiguration> displayCaputreImgBtnCongig = clientManager.SearchConfiguration(new LoyaltyConfiguration() { Code = DISPLAYCAPTUREIDIMAGE });
+            if (displayCaputreImgBtnCongig != null && displayCaputreImgBtnCongig.Any() &&
+                displayCaputreImgBtnCongig.First().ConfigValue1.Equals("N", StringComparison.InvariantCultureIgnoreCase))
+                BtnCaptureIDImage.Visibility = Visibility.Hidden;
+
             if (ClientManager.EnrollmentMode == EditMode)
             {
                 PlayerId = ClientManager.AccountDetails.PlayerId;
@@ -695,7 +703,7 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 if (stkpnlPIN.IsVisible)
                     pin.Save(PlayerId);
-             
+
                 if (IsUpdate)
                 {
                     SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
@@ -2317,7 +2325,7 @@ namespace HALo.SideCar.Client.UserControls
             if (EnrollmentTypeComboBox.SelectedIndex != 0)
             {
                 TotalPanel.Visibility = Visibility.Visible;
-                BtnClearRescan.Visibility = Visibility.Visible;                
+                BtnClearRescan.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
                     if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
@@ -2661,7 +2669,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();
 
-            this.DataContext = _viewModel;            
+            this.DataContext = _viewModel;
 
             string base64value = _viewModel.GetImageData(ScannerOption.CardScanRescan.ToString());
 
@@ -2676,7 +2684,7 @@ namespace HALo.SideCar.Client.UserControls
                 PlayerImage.Source = img;
                 ImagePopup.PlayerEnrollmentImage.Source = img;
                 ImagePopup.messageTextCaptureImage.Text = String.Empty;
-                PlayerImage.Visibility = Visibility.Visible;                
+                PlayerImage.Visibility = Visibility.Visible;
             }
             else
             {
@@ -2688,9 +2696,9 @@ namespace HALo.SideCar.Client.UserControls
                         new Action(() => CaptureIDImageScanProcess()));
                 }
             }
-           
+
         }
-        
+
         #endregion
 
         /// <summary>
@@ -2947,7 +2955,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             ImagePopup.Visibility = Visibility.Visible;
             ClientManager.IsIdImageScanEnabled = true;
-            ImagePopup.DialogTitleLabel.Text= CAPTUREIMAGEPREVIEW;
+            ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
 
             //ID Image scan process
