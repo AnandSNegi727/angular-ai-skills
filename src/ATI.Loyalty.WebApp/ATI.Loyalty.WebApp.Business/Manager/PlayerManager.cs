@@ -482,6 +482,18 @@ namespace HA.HALo.WebApp.Business
         }
 
         /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_WalletAccountInfo(long PlayerID)
+        {
+            return PlayerDAL.GetPlayer_WalletAccountInfo(PlayerID);
+        }
+
+        /// <summary>
         /// Determines whether [is player logged in hotel] [the specified player identifier].
         /// </summary>
         /// <param name="PlayerID">The player identifier.</param>

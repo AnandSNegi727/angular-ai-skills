@@ -126,7 +126,6 @@
         </asp:Panel>
     </div>
 </div>
-<asp:Label ID="lblMsg" runat="server" Text="" Visible="false" CssClass="CrLtAdMsg"></asp:Label>
 
 <script type="text/javascript" data-tag='EnrollmentScript'>  
     // for Perferred radio button

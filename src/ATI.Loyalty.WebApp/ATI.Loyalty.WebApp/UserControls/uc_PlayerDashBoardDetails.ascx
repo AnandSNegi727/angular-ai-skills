@@ -247,6 +247,7 @@
                                                     <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
                                                     <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Text="FZ" ToolTip="Frozen Account" />
                                                     <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
+                                                    <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
                                                     <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
                                                     <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
                                                     <%--Done--%>

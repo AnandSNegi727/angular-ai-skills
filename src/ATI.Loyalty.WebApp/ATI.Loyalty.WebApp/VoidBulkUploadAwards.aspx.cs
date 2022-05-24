@@ -34,6 +34,19 @@ namespace HA.HALo.WebApp
 			set => ViewState[VOIDBULKUPLOADAWARDSSTORE] = value;
 		}
 
+		/// <summary>
+		/// The object group permission
+		/// </summary>
+		GroupPermissionInfo objGroupPermission;
+		/// <summary>
+		/// The object session information
+		/// </summary>
+		SessionInfo objSessionInfo;
+		/// <summary>
+		/// The user name
+		/// </summary>
+		string UserName = string.Empty;
+
 		private int SessionUserId => Convert.ToInt32(Session[LOGINUSERID]);
 		/// <summary>
 		/// Handles the Load event of the Page control.
@@ -62,6 +75,13 @@ namespace HA.HALo.WebApp
 				{
 					btnVoidBatchupload.Enabled = false;
 				}
+			}
+
+			if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+			{
+				objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+				objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+				UserName = objSessionInfo.LoginName;
 			}
 		}
 
@@ -257,7 +277,12 @@ namespace HA.HALo.WebApp
 				!_objGroupPermission.VOIDPRIVATEAWARDBATCHUPLOAD)
 			{
 				btnVoidBatchupload.Enabled = false;
-				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_USER");
+				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_PRIVATE");
+			}
+			else if(!IsPrivate && !_objGroupPermission.VOIDAWARDBATCH)
+			{
+				btnVoidBatchupload.Enabled = false;
+				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_NONPRIVATE");
 			}
 		}
 

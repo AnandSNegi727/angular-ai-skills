@@ -299,6 +299,9 @@
                                                     <Border Height="25" Width="25" Background="#FFF59D" Margin="5" Name="bdrInHouse" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Ih</TextBlock>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#42A5F5" Margin="5" Name="bdrWallet" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">WT</TextBlock>
+                                                    </Border>
                                                     <Border Height="25" Width="25" Background="#ABEBC6" Margin="5" Name="brdCommentCount" Visibility="Collapsed" MouseLeftButtonUp="brdCommentCount_MouseLeftButtonUp">
                                                         <TextBlock Name="CommentCount"  HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold"></TextBlock>
                                                     </Border>

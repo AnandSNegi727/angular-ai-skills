@@ -96,16 +96,19 @@ namespace HALo.SideCar.Client.ViewModel
         {
             try
             {
-                Task.Factory.StartNew(() => StartReadingFromCardService());
-                if(App.CardSwipeMode == ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT)
+                if (!ClientManager.IsIdImageScanEnabled)
                 {
-                    CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.TICKET_PICKUP_MESSAGE;
-                    CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT;
-                }
-                else
-                {
-                    CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
-                    CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_HEADER;
+                    Task.Factory.StartNew(() => StartReadingFromCardService());
+                    if (App.CardSwipeMode == ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT)
+                    {
+                        CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.TICKET_PICKUP_MESSAGE;
+                        CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.EVENT_MANAGEMENT;
+                    }
+                    else
+                    {
+                        CardSwipeMessage = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_MESSAGE;
+                        CardSwipeHeader = ATI.Loyalty.Lite.Client.Resources.Resource.PLAYER_ACCOUNT_HEADER;
+                    }
                 }
             }
             catch (Exception ex)
@@ -173,14 +176,23 @@ namespace HALo.SideCar.Client.ViewModel
             string base64Value = string.Empty;
             CardServiceClient client = null;
 
-            client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
-
-            base64Value = client.GetCardImageSwipe(scannerOptionValue);
-
-            if (!string.IsNullOrWhiteSpace(base64Value))
+            try
             {
-                client.RemoveCardSwipe();
+                client = new ATI.Loyalty.Lite.Client.CardService.CardServiceClient(ConfigurationManager.AppSettings["CardServiceEndpoint"]);
+
+                base64Value = client.GetCardImageSwipe(scannerOptionValue);
+
+                if (!string.IsNullOrWhiteSpace(base64Value))
+                {
+                    client.RemoveCardSwipe();
+                }
             }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in GetImageData -->" + ex.ToString());
+            }
+
+          
 
             return base64Value;
         }
