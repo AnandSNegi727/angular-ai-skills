@@ -89,7 +89,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             var selected = sender as LinkButton;
 
-            if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripType.aspx", StringComparison.OrdinalIgnoreCase))
+            if (this.Page.AppRelativeVirtualPath.Equals("/ManageTripType.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var tripTypePage = this.Page as ManageTripType;
                 if(tripTypePage != null && !tripTypePage.IsTripTypesUnChanged())
