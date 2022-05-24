@@ -636,6 +636,7 @@
 																				<ItemTemplate>
 																					<asp:Label ID="lblBucketAwardStartDate" runat="server" ToolTip='<%# DataBinder.Eval(Container.DataItem, "StartDate").ToString()%>'
 																						Text='<%# FormatDate(DataBinder.Eval(Container.DataItem, "StartDate").ToString())%>'></asp:Label>
+																					<asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container.DataItem, "IsPrivate").ToString()%>' />
 																				</ItemTemplate>
 																			</asp:TemplateField>
 
@@ -711,7 +712,7 @@
 														<asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
 																						ToolTip='<%# Eval("IsPrivate").ToString() == "Y" ? Globalize("Y") : Globalize("N") %>'>
                                     <%# Eval("IsPrivate").ToString()  == "Y" ? Globalize("Y") : Globalize("N")%>                                                            
-																					</asp:Label>
+																					</asp:Label>													
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
 																		</Columns>
@@ -719,6 +720,7 @@
 																</div>
 															</div>														
 										 <div class="card-footer text-right">
+											 
 															<asp:Button Text="<%$Resources:CANCELANDRETURNTOPLAYERBUCKETAWARD %>" OnClick="btnCancel_Click" ID="btnCancel" CssClass="btn btn-sm btn-secondary" runat="server" />
 															<asp:Button Text="<%$Resources:Export %>" OnClick="btnExportBucketAward_Click" ID="btnExportBucketAward" CssClass="btn btn-sm btn-success" runat="server" />
 															<asp:Button Text="<%$Resources:ADDBUCKETAWARDTOPLAYER %>" OnClick="btnAddBucketAward_Click" ID="btnAddBucketAward" CssClass="btn btn-info" runat="server" />
