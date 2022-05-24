@@ -106,12 +106,7 @@
                     </div>
                 </div>
             </div>                                      
-        </div>
-
-         <div class="card-footer text-right">
-                <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancel_Click" />
-                <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info" Text="Save" OnClientClick="DisplayProgressBar();" ValidationGroup="Save" OnClick="btnSave_Click" />
-            </div>       
+        </div>  
     </div>
 </div>
 

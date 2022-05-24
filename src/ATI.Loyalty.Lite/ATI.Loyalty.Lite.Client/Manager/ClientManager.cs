@@ -1442,7 +1442,9 @@ namespace HALo.SideCar.Client.Manager
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
-        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
+        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();        
+
+        public static bool IsIdImageScanEnabled { get; set; } = false;
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -11181,6 +11183,11 @@ namespace HALo.SideCar.Client.Manager
         public void PublishMessageToOutbound(DataSet ds)
         {
             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+        }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HAloService.ImageToDatabase(playerID, playerImage, IDimage);
         }
     }
 

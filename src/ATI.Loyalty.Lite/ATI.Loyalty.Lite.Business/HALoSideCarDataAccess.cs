@@ -2478,22 +2478,27 @@ namespace HALo.SideCar.Business
         /// System.Byte[].
         /// </returns>
         private static byte[] getImage(string playerId)
-        {
-            long playerID;
+        {            
             byte[] img = null;
+            string imageType = "I";           
+            
             try
             {
-                playerID = Convert.ToInt64(playerId);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Get");
 
-                string imageType = "P";
-                SideCarTableAdapters.Patronimages_GetTableAdapter imgAdptr = new SideCarTableAdapters.Patronimages_GetTableAdapter();
-                SideCar.Patronimages_GetDataTable objImgTbl = new SideCar.Patronimages_GetDataTable();
-                imgAdptr.Fill(objImgTbl, playerID, imageType);
-                foreach (var item in objImgTbl)
+                db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerId);
+                db.AddInParameter(dbCommand, "@ImageType", DbType.String, imageType);
+
+                using (IDataReader dbRead = db.ExecuteReader(dbCommand))
                 {
-                    if (!item.IsPlayerImageNull())
+                    if (dbRead.Read())
                     {
-                        img = item.PlayerImage;
+                        if (imageType == "P")
+                            img = dbRead["PlayerImage"] != System.DBNull.Value ? (byte[])dbRead["PlayerImage"] : null;
+                        else
+                            img = dbRead["IDImage"] != System.DBNull.Value ? (byte[])dbRead["IDImage"] : null;
                     }
                 }
             }
@@ -19233,6 +19238,41 @@ namespace HALo.SideCar.Business
           
         }
 
+        public static int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Insert");
+            int result = 0;
+
+            db.AddInParameter(dbCommand, "@Createdby", DbType.String, LOYALTY_LITE);
+            db.AddInParameter(dbCommand, "@Updatedby", DbType.String, LOYALTY_LITE);
+            db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);
+
+            if (playerImage.Length > 0)
+                db.AddInParameter(dbCommand, "@PlayerImage", DbType.Binary, playerImage);
+
+            if (IDimage.Length > 0)
+                db.AddInParameter(dbCommand, "@IDImage", DbType.Binary, IDimage);
+            dbCommand.CommandTimeout = 120;
+            try
+            {
+                result = db.ExecuteNonQuery(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);                
+            }
+            return result;
+
+        }
 
         private static IEnumerable<SqlDataRecord> CreateSqlDataRecords(IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetails)
         {
