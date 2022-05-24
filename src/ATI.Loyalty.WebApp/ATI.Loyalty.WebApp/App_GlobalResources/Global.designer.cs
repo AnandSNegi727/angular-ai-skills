@@ -19,7 +19,7 @@ namespace Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option or rebuild the Visual Studio project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Global {
@@ -187,7 +187,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to AUTHORIZATION!.
+        ///    Looks up a localized string similar to AUTHORIZATION.
         /// </summary>
         internal static string Authorization {
             get {
@@ -354,6 +354,15 @@ namespace Resources {
         internal static string Email {
             get {
                 return ResourceManager.GetString("Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///    Looks up a localized string similar to Enroll Player.
+        /// </summary>
+        internal static string EnrollPlayerButtonText {
+            get {
+                return ResourceManager.GetString("EnrollPlayerButtonText", resourceCulture);
             }
         }
         
@@ -691,7 +700,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to Player ID/First/Middle/Last Name.
+        ///    Looks up a localized string similar to Player ID/Name.
         /// </summary>
         internal static string PlayerIdName {
             get {
@@ -700,7 +709,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter the Player ID or the Player name. Enter the full name or a part of name like: John M Smith or John Smith or Smith or John..
+        ///    Looks up a localized string similar to Enter the Player ID or the Player name. Enter the full name or a part of name like: John M Smith or John Smith or Smith or John..
         /// </summary>
         internal static string PlayerIdNameToolTip {
             get {
@@ -709,7 +718,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Phone Number.
+        ///    Looks up a localized string similar to Phone Number.
         /// </summary>
         internal static string PlayerPhone {
             get {

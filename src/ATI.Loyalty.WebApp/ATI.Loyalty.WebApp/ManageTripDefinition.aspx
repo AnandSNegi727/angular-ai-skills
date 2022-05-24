@@ -211,7 +211,7 @@
                                                                 <asp:LinkButton ID="btnTrip" runat="server" OnClick="btnTrip_Click" CssClass="nav-link active" Text="Trip" ToolTip="Trip" />
                                                             </li>
                                                             <li class="nav-item">
-                                                                <asp:LinkButton ID="btnTripType" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Type" ToolTip="Trip Type" />
+                                                                <asp:LinkButton ID="btnTripType" runat="server" PostBackUrl="~/ManageTripType.aspx" CssClass="nav-link" Text="Trip Type" ToolTip="Trip Type" />
                                                             </li>
                                                             <li class="nav-item">
                                                                 <asp:LinkButton ID="btnTripCriteria" runat="server" OnClick="btnTrip_Click" CssClass="nav-link" Text="Trip Criteria" ToolTip="Trip Criteria" />

@@ -39,39 +39,13 @@
             var spinner = document.getElementById("page-spinner");
             spinner.style.display = "block";
         }
-
-        function SetActiveMenu(control)
-        {
-            $('#<%=hdnActiveMenu.ClientID %>').val(control);
-        }
-
-        function UpdateActiveMenu() {
-            var functionTab = document.getElementById("nav-function-tab");
-            var functionDetail = document.getElementById("nav-function");
-            var reasonTab = document.getElementById("nav-reasons-tab");
-            var reasonDetail = document.getElementById("nav-reasons");
-            var id = $('#<%=hdnActiveMenu.ClientID %>').val();
-            if (id == "Function")
-            {
-                functionTab.classList.add("active");
-                functionDetail.classList.add("active", "show");
-                reasonTab.classList.remove("active");
-                reasonDetail.classList.remove("active", "show");                
-            }
-            else if (id == "Reason")
-            {
-                functionTab.classList.remove("active");
-                functionDetail.classList.remove("active", "show");
-                reasonTab.classList.add("active");
-                reasonDetail.classList.add("active", "show");
-            }
-        }
+        
     </script>
 
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:UpdatePanel ID="updPanel" runat="server">        
+    <asp:UpdatePanel ID="updPanel" runat="server">
         <ContentTemplate>
             <div class="row">
                 <div class="col-12 col-md-12 col-sm-12">
@@ -97,20 +71,21 @@
                                 <div class="col-9">
                                     <div class="card">
                                         <div class="card-header">
-                                            <div class="row form-group">
-                                                <nav>
-                                                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                                        <a class="nav-item nav-link" id="nav-function-tab" data-toggle="tab" href="#nav-function" role="tab" aria-controls="nav-home" onclick="SetActiveMenu('Function');" aria-selected="true"><%= Localize("FUNCTION_DETAIL") %></a>
-                                                        <a class="nav-item nav-link" id="nav-reasons-tab" data-toggle="tab" href="#nav-reasons" role="tab" aria-controls="nav-reasons" aria-selected="false" onclick="SetActiveMenu('Reason');"><%= Localize("CONFIGURE_REASON") %></a>
-                                                    </div>
-                                                </nav>
-                                            </div>
+                                            <ul class="card-title nav nav-pills">
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="lnkFunctionDetails" runat="server" Text="<%$Resources:FUNCTION_DETAIL %>" CssClass="nav-link active" OnClick="lnkFunctionDetails_Click" ></asp:LinkButton>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="lnkFunctionReason" runat="server" Text="<%$Resources:CONFIGURE_REASON %>" CssClass="nav-link" OnClick="lnkFunctionReason_Click"></asp:LinkButton>
+                                                </li>
+                                            </ul>
+                                           </div> 
                                             <div class="card-body" style="min-height: 480px;">
-                                                <div class="tab-content" id="nav-tabContent">
-                                                    <div class="tab-pane fade show" id="nav-function" role="tabpanel" aria-labelledby="nav-function-tab">
-                                                        <asp:Panel ID="pnlBucketDetail" runat="server">
+                                               
+                                                      
 
-                                                            <asp:Panel ID="pnlFunctionAuth" runat="server">
+                                                      <asp:Panel ID="pnlFunctionAuth" runat="server">
+                                                          
                                                                 <div class="row">
                                                                     <div class="form-group col-2 col-md-3">
                                                                     </div>
@@ -175,12 +150,12 @@
                                                                         <asp:CheckBox ID="chkShowPlayerPIN" runat="server" Visible="false" />
                                                                     </div>
                                                                 </div>
+                                                             
                                                             </asp:Panel>
 
-                                                        </asp:Panel>
-                                                    </div>
-                                                    <div class="tab-pane fade" id="nav-reasons" role="tabpanel" aria-labelledby="nav-reasons-tab">
-                                                        <div class="row p-1">
+                                                        
+                                                      <asp:Panel ID="pnlReason" runat ="server" Visible="false">
+                                                       <div class="row p-1">
                                                             <div class="col">
                                                                 <asp:Label ID="lblFunctionAuthName" runat="server" Text="Function" Width="100%" />
                                                             </div>
@@ -204,32 +179,32 @@
                                                         </div>
                                                         <div class="row p-1 m-3">
                                                             <div class="col GoLeft">
-                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnCheckBoxClick="uc_CustomGridview1_CheckBoxClick"  OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" OnCheckedChanged="chkActive_CheckedChanged" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" />
+                                                                <uc1:uc_CustomGridview ID="uc_CustomGridview1" runat="server" OnPageIndexChanging="uc_CustomGridview1_OnPageIndexChanging" OnCheckBoxClick="uc_CustomGridview1_CheckBoxClick" OnRowDataBound="uc_CustomGridview1_RowDataBound" ActionVisible="false" CheckBoxVisible="true" OnCheckedChanged="chkActive_CheckedChanged" OnSelectedIndexChanged="uc_CustomGridview1_SelectedIndexChanged" />
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="row justify-content-center">
+                                                                                                      <div class="row justify-content-center">
                                                         <div class="col-1 align-self-center">
                                                             <div class="spinner-border text-info" style="display: none;" id="page-spinner" role="status">
                                                                 <span class="sr-only"></span>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
+                                                   </asp:Panel>
+                                                          <div class="row">
                                                         <div class="form-group col-12 col-md-12 text-center">
-                                                            <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
+                                                            <asp:Label ID="lblMessage" runat="server" ForeColor="Red" ClientIDMode="Static"></asp:Label>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                
                                             </div>
-                                        </div>
+                                       
 
                                         <div class="card-footer text-right">
                                             <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary m-1" OnClick="btnCancel_Click" />
                                             <button class="btn btn-info w-auto h-auto pull-right" id="authorizing" style="display: none" disabled>
-                                            <span class="spinner-border spinner-border-sm"></span>
-                                            <%= Globalize("Save") %>
-                                        </button>
+                                                <span class="spinner-border spinner-border-sm"></span>
+                                                <%= Globalize("Save") %>
+                                            </button>
                                             <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClientClick="ShowProgress();ShowLoadButton();" OnClick="btnSave_Click" />
                                         </div>
                                     </div>

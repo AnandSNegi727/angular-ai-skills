@@ -116,16 +116,16 @@ namespace QuickMerge.Wrappers
             {
                 if (Directory.Exists(@DirectoryPath))
                 {
-                    if (File.Exists(Path.Combine(@DirectoryPath + "\\" + fileName) + ".csv"))
+                    if (File.Exists(Path.Combine(@DirectoryPath + "\\" + fileName)))
                     {
-                        File.WriteAllLines(@DirectoryPath + "\\" + fileName + ".csv", csvData);
+                        File.WriteAllLines(@DirectoryPath + "\\" + fileName, csvData);
                     }
                     else
                     {
-                        using (var fileStream = File.Open(@DirectoryPath + "\\" + fileName + ".csv", FileMode.OpenOrCreate, FileAccess.ReadWrite))
+                        using (var fileStream = File.Open(@DirectoryPath + "\\" + fileName, FileMode.OpenOrCreate, FileAccess.ReadWrite))
                         {
                         }
-                        File.WriteAllLines(@DirectoryPath + "\\" + fileName + ".csv", csvData);
+                        File.WriteAllLines(@DirectoryPath + "\\" + fileName, csvData);
 
                     }
                 }
@@ -133,10 +133,10 @@ namespace QuickMerge.Wrappers
                 {
                     string path = @DirectoryPath;
                     DirectoryInfo di = Directory.CreateDirectory(path);
-                    using (var fileStream = File.Open(@DirectoryPath + "\\" + fileName + ".csv", FileMode.Create, FileAccess.ReadWrite))
+                    using (var fileStream = File.Open(@DirectoryPath + "\\" + fileName, FileMode.Create, FileAccess.ReadWrite))
                     {
                     }
-                    File.WriteAllLines(@DirectoryPath + "\\" + fileName + ".csv", csvData);
+                    File.WriteAllLines(@DirectoryPath + "\\" + fileName, csvData);
                 }
             }
             catch (Exception ex)
