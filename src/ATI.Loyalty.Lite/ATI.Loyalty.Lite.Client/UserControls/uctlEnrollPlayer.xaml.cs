@@ -2659,7 +2659,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 //ID image scan
                 ClientManager.IsIdImageScanEnabled = true;
-                CaptureIDImageScanProcess();
+                CaptureIDImageScanProcess(ScannerOption.CardScanRescan.ToString());
             }
             else
             {
@@ -2677,13 +2677,11 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void CaptureIDImageScanProcess()
+        private void CaptureIDImageScanProcess(string scannerOption)
         {
-            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();
+            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();          
 
-            this.DataContext = _viewModel;
-
-            string base64value = _viewModel.GetImageData(ScannerOption.CardScanRescan.ToString());
+            string base64value = _viewModel.GetImageData(scannerOption);
 
             if (!string.IsNullOrWhiteSpace(base64value))
             {
@@ -2696,7 +2694,7 @@ namespace HALo.SideCar.Client.UserControls
                     Thread.Sleep(5000);
                     Application.Current.Dispatcher.BeginInvoke(
                         DispatcherPriority.Background,
-                        new Action(() => CaptureIDImageScanProcess()));
+                        new Action(() => CaptureIDImageScanProcess(scannerOption)));
                 }
             }
 
@@ -2975,11 +2973,12 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsIdImageScanEnabled = true;
             ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
+            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
             ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
-                    new Action(() => CaptureIDImageScanProcess()));
+                    new Action(() => CaptureIDImageScanProcess(ScannerOption.CardImageCapture.ToString())));
 
         }
 

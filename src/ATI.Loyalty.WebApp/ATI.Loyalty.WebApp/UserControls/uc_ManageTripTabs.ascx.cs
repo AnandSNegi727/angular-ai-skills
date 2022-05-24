@@ -121,41 +121,41 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case BtnTrip:
                     btnTrip.AddCssClass("active");
-                    Response.Redirect($"/ManageTripDefinition.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:
                     btnTripType.AddCssClass("active");
-                    Response.Redirect($"/ManageTripType.aspx?tab=2");
+                    Response.Redirect($"ManageTripType.aspx?tab=2");
                     break;
 
                 case BtnTripCriteria:
                     btnTripCriteria.AddCssClass("active");
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=3");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=3");
                     break;
 
                 case BtnTripStart:
                     btnTripStart.AddCssClass("active");
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=4");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4");
                     break;
 
                 case BtnTripPropertyGroup:
                     btnTripPropertyGroup.AddCssClass("active");
-                    Response.Redirect($"/TripPropertyGroup.aspx?tab=5");                    
+                    Response.Redirect($"TripPropertyGroup.aspx?tab=5");                    
                     break;
 
                 case BtnTripViews:
                     btnTripViews.AddCssClass("active");
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
                     btnTripsDetailView.AddCssClass("active");
                     break;
 
                 default:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
                     btnTrip.AddCssClass("active");
                     break;
             }
@@ -166,35 +166,35 @@ namespace ATI.Loyalty.WebApp.UserControls
             switch (Trip_Action)
             {
                 case BtnTrip:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
                     break;
 
                 case BtnTripType:
-                    Response.Redirect($"/ManageTripType.aspx?tab=2");
+                    Response.Redirect($"ManageTripType.aspx?tab=2");
                     break;
 
                 case BtnTripCriteria:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=3");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=3");
                     break;
 
                 case BtnTripStart:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=4");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4");
                     break;
 
                 case BtnTripPropertyGroup:
-                    Response.Redirect($"/TripPropertyGroup.aspx?tab=5");
+                    Response.Redirect($"TripPropertyGroup.aspx?tab=5");
                     break;
 
                 case BtnTripViews:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
                     break;
 
                 default:
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
                     break;
 
             }
