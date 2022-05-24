@@ -34,7 +34,7 @@
                                    TextWrapping="WrapWithOverflow">
                         </TextBlock>
                         <Image Height="180" Source="/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG" Name="PlayerEnrollmentImage" VerticalAlignment="Top" 
-                                Margin="5,0,0,20"></Image>
+                                Margin="5,0,5,20"></Image>
                     </StackPanel>
                     <!--<StackPanel Orientation="Horizontal" >-->
                     <Button Click="Button_Click" Name="YesButton" ToolTip="OK" Style="{StaticResource OKButtonStyle}" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="0,0,0,25">
