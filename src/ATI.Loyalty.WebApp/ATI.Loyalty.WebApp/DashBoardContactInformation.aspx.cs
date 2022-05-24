@@ -126,10 +126,6 @@ namespace HA.HALo.WebApp
                         {
                             btnAdd.Enabled = false;
                         }
-                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
-                        {
-                            ValidateCreditCrLimitedPermissions();
-                        }
                         if (Session[CONTACT_ACTIVE_TAB] != null)
                         {
                             LinkButton cssender = new LinkButton();
@@ -138,7 +134,10 @@ namespace HA.HALo.WebApp
                             Session.Remove(CONTACT_ACTIVE_TAB);
                         }
                     }
-
+                }
+                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
+                {
+                    ValidateCreditCrLimitedPermissions();
                 }
             }
             else
@@ -538,6 +537,8 @@ namespace HA.HALo.WebApp
                 optPhone.Enabled = false;
                 optSocial.Enabled = false;
                 optSMS.Enabled = false;
+
+                chkPlayerStatus.Enabled = false;
 
                 lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
 
@@ -1086,18 +1087,34 @@ namespace HA.HALo.WebApp
 
         protected void wdgPhysicalAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
         protected void WdgEmailAddress_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+               ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
+            
         }
 
         protected void wdgPhone_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Visible = objGroupPermissionInfo.EDITCONTACTINFORMATION;
             btnDelete.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
@@ -1105,11 +1122,21 @@ namespace HA.HALo.WebApp
 
         protected void wdgSocial_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
         protected void wdgSMS_RowSelectionChanged(object sender, SelectedRowEventArgs e)
         {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                ValidateCreditCrLimitedPermissions();
+                return;
+            }
             btnEdit.Enabled = objGroupPermissionInfo.EDITCONTACTINFORMATION;
         }
 
