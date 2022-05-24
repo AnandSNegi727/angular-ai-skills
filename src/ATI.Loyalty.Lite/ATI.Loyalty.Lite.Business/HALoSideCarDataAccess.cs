@@ -690,6 +690,16 @@ namespace HALo.SideCar.Business
 
         private const string RESULT = "RESULT";
         private const string OUTPUT_PARAM = "@Success";
+
+        /// <summary>
+        /// The player wallet account procedure
+        /// </summary>
+        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_PlayerWalletFlagValidate_sel";
+        /// <summary>
+        /// The parameter player wallet
+        /// </summary>
+        private const string PARAM_PLAYER_WALLET = "WalletFlagValue";
+
         #region DataAccess
 
         #region Public Variables
@@ -17195,6 +17205,41 @@ namespace HALo.SideCar.Business
             return result;
         }
 
+        /// <summary>
+        /// Gets the player wallet account.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            Database db = DatabaseFactory.CreateDatabase();
+            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
+            try
+            {
+                if (playerID != 0)
+                {
+                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
+                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
+                    db.ExecuteNonQuery(dbCommand);
+                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
+                    result = Convert.ToBoolean(output);
+                }
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return result;
+        }
 
         /// <summary>
         /// Gets the event block details.
