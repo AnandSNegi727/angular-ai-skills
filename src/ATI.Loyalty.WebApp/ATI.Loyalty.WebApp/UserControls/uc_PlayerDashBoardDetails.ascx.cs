@@ -1146,6 +1146,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     #endregion                    
                     BindMasterData();
+
+                    #region PlayerWallet_Flag
+                    btnWT.Visible = objPlayerManager.GetPlayer_WalletAccountInfo(playerID);
+                    #endregion
                 }
 
                 catch (Exception ex)

@@ -121,7 +121,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case BtnTrip:
                     btnTrip.AddCssClass("active");
-                    Response.Redirect($"/ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"/ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:

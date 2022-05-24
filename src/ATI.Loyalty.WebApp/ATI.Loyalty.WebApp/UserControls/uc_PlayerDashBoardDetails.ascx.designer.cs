@@ -393,6 +393,15 @@ namespace HA.HALo.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Button btnAR;
 
         /// <summary>
+        /// btnWT control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnWT;
+
+        /// <summary>
         /// btnNA control.
         /// </summary>
         /// <remarks>

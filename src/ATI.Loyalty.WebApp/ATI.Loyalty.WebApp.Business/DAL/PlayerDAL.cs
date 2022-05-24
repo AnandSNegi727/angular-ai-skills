@@ -95,6 +95,16 @@ namespace HA.HALo.WebApp.Business
         /// The player archived procedure
         /// </summary>
         private const string PLAYER_ARCHIVED_PROCEDURE = "usp_PlayerLastActivity_sel";
+
+        /// <summary>
+        /// The player wallet account procedure
+        /// </summary>
+        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_PlayerWalletFlagValidate_sel";
+        /// <summary>
+        /// The parameter player wallet
+        /// </summary>
+        private const string PARAM_PLAYER_WALLET = "WalletFlagValue";
+
         /// <summary>
         /// The has scheduled tours procedure
         /// </summary>
@@ -1893,6 +1903,35 @@ namespace HA.HALo.WebApp.Business
 
             return result;
 
+        }
+
+        /// <summary>
+        /// Gets the player wallet account.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public static bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
+            try
+            {
+                if (playerID != 0)
+                {
+                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
+                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
+                    db.ExecuteNonQuery(dbCommand);
+                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
+                    result = Convert.ToBoolean(output);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(PLAYER_WALLET_ACCOUNT_PROCEDURE, CLASS_NAME, ex.ToString());
+            }
+
+            return result;
         }
 
         /// <summary>

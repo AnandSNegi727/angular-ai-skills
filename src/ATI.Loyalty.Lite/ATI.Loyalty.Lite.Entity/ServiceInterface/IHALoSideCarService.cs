@@ -2654,6 +2654,9 @@ namespace HALo.SideCar.Entity.ServiceInterface
         [OperationContract]
         bool IsPlayerInHouse(long playerID, long propertyID);
 
+        [OperationContract]
+        bool GetPlayer_WalletAccountInfo(long playerID);
+
 
         /// <summary>
         /// Gets all properties.
