@@ -236,7 +236,18 @@ namespace HA.HALo.WebApp
                     Session["CIEmailList"] = listPlayerEmail;
                     WdgEmailAddress.ClearDataSource();
                     WdgEmailAddress.DataSource = listPlayerEmail;
-                    WdgEmailAddress.DataBind();
+                    WdgEmailAddress.DataBind(); 
+                    
+                    foreach (GridRecord rec in WdgEmailAddress.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -257,6 +268,17 @@ namespace HA.HALo.WebApp
                     wdgPhone.ClearDataSource();
                     wdgPhone.DataSource = listPlayerPhone;
                     wdgPhone.DataBind();
+
+                    foreach (GridRecord rec in wdgPhone.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -278,6 +300,16 @@ namespace HA.HALo.WebApp
                     wdgSocial.ClearDataSource();
                     wdgSocial.DataSource = listPlayerSocial;
                     wdgSocial.DataBind();
+                    foreach (GridRecord rec in wdgSocial.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -299,6 +331,16 @@ namespace HA.HALo.WebApp
                     wdgSMS.ClearDataSource();
                     wdgSMS.DataSource = listPlayerSms;
                     wdgSMS.DataBind();
+                    foreach (GridRecord rec in wdgSMS.Rows)
+                    {
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        {
+                            var chkOptIn = (CheckBox)rec.Items[2].FindControl("chkOpt");
+                            chkOptIn.Enabled = false;
+                            var chkPreferred = (RadioButton)rec.Items[3].FindControl("rdbPreferred");
+                            chkPreferred.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
