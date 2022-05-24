@@ -22,7 +22,7 @@ using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
 using Ati.Buckets.Models.BO;
-
+using ATI.Loyalty.WebApp.Business.Enums;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -454,14 +454,14 @@ namespace HA.HALo.WebApp.Business
 
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
-                    DataSet ds = GetPlayerExternalFlags(objPlayerInfo.PlayerId, "ACCOUNTTYPE");
+                    DataSet ds = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
                     if (ds != null && ds.Tables[0].Rows.Count > 0)
                     {
                         foreach (DataRow row in ds.Tables[0].Rows)
                         {
-                            if (row["ExternalFlagValue"].ToString() == "C")
+                            if (row["FlagTypeName"].ToString() == PlayerFlagType.Credit.GetDescription())
                                 objPlayerInfo.IsCredit = true;
-                            if (row["ExternalFlagValue"].ToString() == "L")
+                            if (row["FlagTypeName"].ToString() == PlayerFlagType.CreditLimited.GetDescription())
                                 objPlayerInfo.IsLimited = true;
                         }
                     }
@@ -481,23 +481,21 @@ namespace HA.HALo.WebApp.Business
         /// Gets the player external flags.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
-        /// <param name="flagType">Type of the flag.</param>
         /// <returns></returns>
-        public static DataSet GetPlayerExternalFlags(long playerId, string flagType)
+        public static DataSet GetPlayerFlagTypes(long playerId)
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            Database db = factory.Create(GlobalConstants.PennDB);
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ExternalFlags_GetByType");
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLPlayerFlag_sel ");
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, "@ExternalFlagType", DbType.String, flagType);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerExternalFlags", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetPlayerFlagTypes", "EnrollmentDAL", ex.Message);
             }
             return ds;
         }

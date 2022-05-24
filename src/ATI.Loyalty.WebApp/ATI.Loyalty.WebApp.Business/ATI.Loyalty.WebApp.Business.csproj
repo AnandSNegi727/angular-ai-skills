@@ -515,6 +515,7 @@
     <Compile Include="Enums\BucketStatus.cs" />
     <Compile Include="Enums\EBucketSystemSettings.cs" />
     <Compile Include="Enums\OfferStatus.cs" />
+    <Compile Include="Enums\PlayerFlagType.cs" />
     <Compile Include="Enums\ReportCommon.cs" />
     <Compile Include="ExpirationRuleDAL.cs" />
     <Compile Include="ExtendedBucketModels\BucketViewDefaultInfo.cs" />

@@ -112,8 +112,8 @@ namespace HA.HALo.WebApp
                     _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
 
                 hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
-            hdnEditCMSInfoPermission.Value = objGroupPermissionInfo.EDITCMSCREDITACCOUNT.ToString();
-            hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
+                hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
+                hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
                 Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session["PlayerId"]));
                 if (!IsPostBack)
                 {
@@ -126,9 +126,14 @@ namespace HA.HALo.WebApp
                         {
                             btnAdd.Enabled = false;
                         }
-                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[AppConstants.ISCREDIT_OR_LIMITED]))
                         {
                             optPhysicalAddress.Enabled = false;
+                            btnSave.Enabled = false;
+                            btnEdit.Enabled = false;
+                            btnAdd.Enabled = false;
+                            btnCancel.Enabled = false;
+                            chkPlayerStatus.Enabled = false;
                         }
                         if (Session[CONTACT_ACTIVE_TAB] != null)
                         {
@@ -197,7 +202,7 @@ namespace HA.HALo.WebApp
 
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             var chkOptIn = (CheckBox)rec.Items[7].FindControl("chkOpt");
                             chkOptIn.Enabled = false;
@@ -434,20 +439,7 @@ namespace HA.HALo.WebApp
                     btnPhysicalAddress.AddCssClass("btn-info");
                     btnPhysicalAddress.RemoveCssClass("btn-outline-info");
                     Session["ContactActiveTab"] = "lnkPhysicalAddress";
-                    if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
-                    {
-                        btnSave.Enabled = false;
-                        btnEdit.Enabled = false;
-                        btnAdd.Enabled = false;
-                        lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-
-                        if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                            lblCrLtMsg.Text = "Credit Account. Update allowed with Permission only";
-                        else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                            lblCrLtMsg.Text = "Limited Account. Update allowed with Permission only";
-                        else
-                            lblCrLtMsg.Text = string.Empty;
-                    }
+                    ValidatebtnCommonPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -466,6 +458,7 @@ namespace HA.HALo.WebApp
                     BindEmailAddress();
                     btnEmailAddress.AddCssClass("btn-info");
                     btnEmailAddress.RemoveCssClass("btn-outline-info");
+                    ValidatebtnCommonPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -486,7 +479,7 @@ namespace HA.HALo.WebApp
                     BindPhone();
                     btnPhone.AddCssClass("btn-info");
                     btnPhone.RemoveCssClass("btn-outline-info");
-
+                    ValidatebtnCommonPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -507,7 +500,7 @@ namespace HA.HALo.WebApp
                     BindSocial();
                     btnSocial.AddCssClass("btn-info");
                     btnSocial.RemoveCssClass("btn-outline-info");
-
+                    ValidatebtnCommonPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
@@ -526,13 +519,31 @@ namespace HA.HALo.WebApp
                     BindSms();
                     btnSMS.AddCssClass("btn-info");
                     btnSMS.RemoveCssClass("btn-outline-info");
-
+                    ValidatebtnCommonPermissions();
                     if (!objGroupPermissionInfo.EDITCONTACTINFORMATION)
                     {
                         btnAdd.Enabled = false;
                     }
                     Session["ContactActiveTab"] = "lnkSMS";
                     break;
+            }
+        }
+
+        private void ValidatebtnCommonPermissions()
+        {
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            {
+                btnSave.Enabled = false;
+                btnEdit.Enabled = false;
+                btnAdd.Enabled = false;
+                lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
+
+                if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
+                else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
+                else
+                    lblCrLtMsg.Text = string.Empty;
             }
         }
 
@@ -818,7 +829,7 @@ namespace HA.HALo.WebApp
                 BindPerferedContactInfo();
                 BindPlayerFlags();
 
-                if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                 {
                     optPhysicalAddress.Enabled = false;
                 }
@@ -869,7 +880,7 @@ namespace HA.HALo.WebApp
             BindPerferedContactInfo();
             BindPlayerFlags();
             pnlTabSection.Visible = false;
-            if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
             {
                 optPhysicalAddress.Enabled = false;
             }
