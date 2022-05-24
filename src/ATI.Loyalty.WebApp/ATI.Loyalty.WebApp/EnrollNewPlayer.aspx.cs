@@ -34,6 +34,7 @@ using System.Web;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -1905,9 +1906,9 @@ namespace HA.HALo.WebApp
                         if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && (!_objGroupPermission.EDITCREDITACCOUNT))
                         {
                             if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                                lblMsgIdentity.Text = "Update Allowed with Permission Only for Credit/Limited Player";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                                lblMsgIdentity.Text = "Update Allowed with Permission Only for Credit/Limited Player";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else
                                 lblMsgIdentity.Text = "";
                         }

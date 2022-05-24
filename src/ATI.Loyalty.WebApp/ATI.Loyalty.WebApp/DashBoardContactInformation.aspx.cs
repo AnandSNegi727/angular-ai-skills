@@ -112,7 +112,7 @@ namespace HA.HALo.WebApp
                     _universalPlayerId = Convert.ToString(Session[AppConstants.Str_UniversalPlayerID]);
 
                 hdnEditContactPermission.Value = objGroupPermissionInfo.EDITCONTACTINFORMATION.ToString();
-                hdnEditCMSInfoPermission.Value = objGroupPermissionInfo.EDITCMSCREDITACCOUNT.ToString();
+                hdnEditInfoPermission.Value = objGroupPermissionInfo.EDITCREDITACCOUNT.ToString();
                 hdnIsCredit.Value = Convert.ToString(Session["IsCreditOrLimited"]);
                 Session[ISPLAYERDECEASED] = objPlayerManager.PlayerDeceased(Convert.ToInt64(Session["PlayerId"]));
                 if (!IsPostBack)
@@ -202,7 +202,7 @@ namespace HA.HALo.WebApp
 
                     foreach (GridRecord rec in wdgPhysicalAddress.Rows)
                     {
-                        if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             var chkOptIn = (CheckBox)rec.Items[7].FindControl("chkOpt");
                             chkOptIn.Enabled = false;
@@ -539,9 +539,9 @@ namespace HA.HALo.WebApp
                 lblCrLtMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
 
                 if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                    lblCrLtMsg.Text = "Update Allowed with Permission Only for Credit/Limited Player";
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
                 else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                    lblCrLtMsg.Text = "Update Allowed with Permission Only for Credit/Limited Player";
+                    lblCrLtMsg.Text = Resource.CrLtPermissionDeniedErrMsg;
                 else
                     lblCrLtMsg.Text = string.Empty;
             }
@@ -829,7 +829,7 @@ namespace HA.HALo.WebApp
                 BindPerferedContactInfo();
                 BindPlayerFlags();
 
-                if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
+                if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session[CREDIT_LIMITED]))
                 {
                     optPhysicalAddress.Enabled = false;
                 }
@@ -880,7 +880,7 @@ namespace HA.HALo.WebApp
             BindPerferedContactInfo();
             BindPlayerFlags();
             pnlTabSection.Visible = false;
-            if (!objGroupPermissionInfo.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+            if (!objGroupPermissionInfo.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
             {
                 optPhysicalAddress.Enabled = false;
             }

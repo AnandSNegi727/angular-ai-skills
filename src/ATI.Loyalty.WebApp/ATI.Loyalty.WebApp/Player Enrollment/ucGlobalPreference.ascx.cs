@@ -62,7 +62,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 rb.Checked = true;
 
                 var _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !_objGroupPermission.EDITCMSCREDITACCOUNT)
+                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !_objGroupPermission.EDITCREDITACCOUNT)
                     rbAddress.Enabled = false;
             }
             catch (Exception ex)

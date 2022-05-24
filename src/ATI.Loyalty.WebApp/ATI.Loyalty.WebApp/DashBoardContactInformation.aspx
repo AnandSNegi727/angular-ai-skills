@@ -149,7 +149,7 @@
 
         function Validate() {
             var objPermission = $('#<%=hdnEditContactPermission.ClientID %>').val();
-            var objEditCmsPermission = $('#<%=hdnEditCMSInfoPermission.ClientID %>').val();
+            var objEditCmsPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
             var objIsCredit = $('#<%=hdnIsCredit.ClientID %>').val();
             if (objPermission.toUpperCase() == "FALSE") {
                 $('#<%=btnEdit.ClientID%>').prop('disabled', true);
@@ -189,7 +189,7 @@
 </asp:Content>
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnEditContactPermission" runat="server" />
-    <asp:HiddenField ID="hdnEditCMSInfoPermission" runat="server" />
+    <asp:HiddenField ID="hdnEditInfoPermission" runat="server" />
     <asp:HiddenField ID="hdnIsCredit" runat="server" />
 
     <div class="row">
@@ -456,7 +456,7 @@
                         </asp:Panel>
                         <div class="row form-group">
                             <div class="col col-md text-center">
-                                <asp:Label ID="lblCrLtMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"  style="text-align: center"></asp:Label>
+                                <asp:Label ID="lblCrLtMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
                             </div>
                         </div>
                         <asp:Panel ID="pnlActionButtons" runat="server" CssClass="row form-group">
