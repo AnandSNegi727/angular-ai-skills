@@ -10654,6 +10654,12 @@ namespace HALo.SideCar.Service
             }
         }
 
+        [OperationBehavior]
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HALoSideCarDataAccess.ImageToDatabase(playerID, playerImage, IDimage);
+        }
+
         #endregion
     }
 }

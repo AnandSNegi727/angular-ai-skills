@@ -11184,6 +11184,11 @@ namespace HALo.SideCar.Client.Manager
         {
             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
         }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HAloService.ImageToDatabase(playerID, playerImage, IDimage);
+        }
     }
 
     /// <summary>
