@@ -456,7 +456,7 @@
                         </asp:Panel>
                         <div class="row form-group">
                             <div class="col col-md text-center">
-                                <asp:Label ID="lblCrLtMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
+                                <asp:Label ID="lblCrLtMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"  style="text-align: center"></asp:Label>
                             </div>
                         </div>
                         <asp:Panel ID="pnlActionButtons" runat="server" CssClass="row form-group">

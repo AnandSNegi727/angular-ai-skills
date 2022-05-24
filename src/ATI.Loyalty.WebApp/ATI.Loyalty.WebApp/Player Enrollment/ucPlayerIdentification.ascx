@@ -35,7 +35,6 @@
             </div>
         </div>
         <div class="card-body">
-            <asp:Label ID="lblMsg" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
             <div style="margin-left: 20%;">
                 <asp:Label ID="lblTypeChangeError" Text="Identification Type cannot be changed" runat="server" CssClass="error" Visible="false" />
             </div>
