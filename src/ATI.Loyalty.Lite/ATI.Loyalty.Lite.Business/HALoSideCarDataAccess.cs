@@ -2480,8 +2480,7 @@ namespace HALo.SideCar.Business
         private static byte[] getImage(string playerId)
         {            
             byte[] img = null;
-            string imageType = "I";           
-            
+            string imageType = "I";          
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -2495,10 +2494,7 @@ namespace HALo.SideCar.Business
                 {
                     if (dbRead.Read())
                     {
-                        if (imageType == "P")
-                            img = dbRead["PlayerImage"] != System.DBNull.Value ? (byte[])dbRead["PlayerImage"] : null;
-                        else
-                            img = dbRead["IDImage"] != System.DBNull.Value ? (byte[])dbRead["IDImage"] : null;
+                        img = dbRead["IDImage"] != System.DBNull.Value ? (byte[])dbRead["IDImage"] : null;
                     }
                 }
             }
