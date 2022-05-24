@@ -145,15 +145,22 @@
                 $('#<%= btnDelete.ClientID%>').show();
                 $('#<%= btnDelete.ClientID%>').prop('disabled', false);
             }
+            var objEditCrPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
+            var objIsCredit = $('#<%=hdnIsCredit.ClientID %>').val();
+            if (objIsCredit.toUpperCase() == "TRUE" && objEditCrPermission.toUpperCase() == "FALSE")
+            {
+                $('#<%= btnEdit.ClientID%>').prop('disabled', true);
+                $('#<%= btnDelete.ClientID%>').prop('disabled', true);
+            }
         }
 
         function Validate() {
             var objPermission = $('#<%=hdnEditContactPermission.ClientID %>').val();
-            var objEditCmsPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
+            var objEditCrPermission = $('#<%=hdnEditInfoPermission.ClientID %>').val();
             var objIsCredit = $('#<%=hdnIsCredit.ClientID %>').val();
             if (objPermission.toUpperCase() == "FALSE") {
                 $('#<%=btnEdit.ClientID%>').prop('disabled', true);
-            } else if (objIsCredit.toUpperCase() == "TRUE" && objEditCmsPermission.toUpperCase() == "FALSE") {
+            } else if (objIsCredit.toUpperCase() == "TRUE" && objEditCrPermission.toUpperCase() == "FALSE") {
                 $('#<%= btnEdit.ClientID%>').prop('disabled', true);
             } else
                 $('#<%= btnEdit.ClientID%>').prop('disabled', false);
