@@ -825,6 +825,11 @@ namespace HA.HALo.WebApp.Business
                                 string decimalScalingValue = DataParser.GetSafeString(dataReader, "ConfigValue1", "4");
                                 objInfo.DecimalScalingValue = Convert.ToInt32(decimalScalingValue);
                             }
+                            if (strConfigCode.Equals("USEGAMINGDATE", StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                string useGamingDate = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.UseGamingDateForTrips = useGamingDate.Equals("Y");
+                            }
                         }
                     }
                 }
