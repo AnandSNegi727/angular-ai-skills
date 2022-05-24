@@ -209,7 +209,6 @@ namespace HA.HALo.WebApp
         private const string CARD_SWIPE_SERVICE_URL = "TokenworksCardReaderServiceUrl";
         private const string CARD_SWIPE_SERVICE_URL_EXTENSION = "/CardService";
         private const char BACKSLASH = '/';
-        private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         #endregion
 
         #region ""      Variable        ""
@@ -828,18 +827,11 @@ namespace HA.HALo.WebApp
 
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                     EnrollmentDefaultList = manager.GetEnrollmentDefault();
-
-                    DataSet dsImageBtnConfig = ConfigDetailsDAL.GetConfigInfoByCode(DISPLAYCAPTUREIDIMAGE);
-
-                    if (dsImageBtnConfig != null && dsImageBtnConfig.Tables[0].Rows.Count > 0)
+                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
                     {
-                        string configValue1 = dsImageBtnConfig.Tables[0].Rows[0]["ConfigValue1"].ToString();
-                        bool displayCaptureImageBtn = SafeDataUtil.SafeBool(configValue1);
-                        if (configValue1 != null && !displayCaptureImageBtn)
-                        {
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
-                        }
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
                     }
+
                 }
                 if (pnlSubSection.Visible)
                 {

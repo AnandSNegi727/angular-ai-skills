@@ -152,9 +152,8 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsEnrollClicked = false;
 
             //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
-            List<LoyaltyConfiguration> displayCaputreImgBtnConfig = clientManager.SearchConfiguration(new LoyaltyConfiguration() { Code = DISPLAYCAPTUREIDIMAGE });
-            if (displayCaputreImgBtnConfig != null && displayCaputreImgBtnConfig.Any() &&
-                displayCaputreImgBtnConfig.First().ConfigValue1.Equals("N", StringComparison.InvariantCultureIgnoreCase))
+            var DisplayCaptureIdImageConfig = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(DISPLAYCAPTUREIDIMAGE));
+            if (DisplayCaptureIdImageConfig != null && !DisplayCaptureIdImageConfig.ConfigValue1.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
                 BtnCaptureIDImage.Visibility = Visibility.Hidden;
 
             if (ClientManager.EnrollmentMode == EditMode)
