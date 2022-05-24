@@ -19,7 +19,7 @@ namespace ATI.Loyalty.UniMerge.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -147,6 +147,24 @@ namespace ATI.Loyalty.UniMerge.Properties {
         internal static string PromoAccountFrozenMessage {
             get {
                 return ResourceManager.GetString("PromoAccountFrozenMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Wallet.
+        /// </summary>
+        internal static string WalletErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to merge player having Wallet Account.
+        /// </summary>
+        internal static string WalletNoPermissionErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletNoPermissionErrorMessage", resourceCulture);
             }
         }
     }

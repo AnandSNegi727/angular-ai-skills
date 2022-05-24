@@ -94,6 +94,11 @@ namespace QuickMerge.Controls
         /// The unmergeoperation
         /// </summary>
         private const string UNMERGEOPERATION = "UNMERGEOPERATION";
+        
+        /// <summary>
+        /// The walletmerge
+        /// </summary>
+        private const string WALLETMERGE = "WALLETMERGE";
 
         /// <summary>
         /// The service client
@@ -227,6 +232,7 @@ namespace QuickMerge.Controls
                             App.CanMergeViewAllOperations = permissions.Contains(MERGEVIEWALLOPERATIONS);
                             App.CanMergeInquiry = permissions.Contains(MERGEINQUIRY);
                             App.CanUnmerge = permissions.Contains(UNMERGEOPERATION);
+                            App.IsWalletMergeAllowed = permissions.Contains(WALLETMERGE);
                         }
                         catch (Exception ex)
                         {

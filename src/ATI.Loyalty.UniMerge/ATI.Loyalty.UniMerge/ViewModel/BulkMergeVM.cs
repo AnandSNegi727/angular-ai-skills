@@ -583,7 +583,7 @@ namespace QuickMerge.ViewModel
                     Microsoft.Win32.SaveFileDialog fileDialog = new Microsoft.Win32.SaveFileDialog();
                     fileDialog.DefaultExt = ".csv";
                     fileDialog.Filter = "CSV files (*.csv)|*.csv";
-                    fileDialog.FileName = MERGEFAILREPORT + "_" + DateTime.Now.Date.ToString();
+                    fileDialog.FileName = $"{MERGEFAILREPORT}{DateTime.Now.ToString("_ddMMyyyy_hhmmtt")}";
                     Nullable<bool> result = fileDialog.ShowDialog();
                     string fileName = fileDialog.SafeFileName;
                     string directoryPath = fileDialog.FileName.Replace(fileName, ""); ;
@@ -824,6 +824,13 @@ namespace QuickMerge.ViewModel
 
                             #region Merge Vlaidate
                             else if (!helper.IsMergeValidate(mergeDetail, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
+                            #region Player Has Wallet Account
+                            if (helper.PlayerWalletAccountExists(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
                             {
                                 result = false;
                             }
