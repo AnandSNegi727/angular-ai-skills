@@ -378,6 +378,18 @@ namespace HA.HALo.WebApp
 
         private bool ValidateForm()
         {
+            if(txtTripName.Text.ContainsSpecialCharacters())
+            {
+                lblMessageGroup.Text = Localize("TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                lblMessageGroup.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if(txtTripDescription.Text.ContainsSpecialCharacters())
+            {
+                lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
+                lblMessageGroup.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             return true;
         }
 

@@ -251,7 +251,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
-                                                            <div class="col-12 col-md-12 text-center">
+                                                            <div class="col-12 col-md-12 text-center" style="margin-top: 15px">
                                                                 <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
                                                             </div>
                                                         </div>
