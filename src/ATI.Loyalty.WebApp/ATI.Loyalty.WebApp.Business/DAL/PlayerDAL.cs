@@ -1911,7 +1911,8 @@ namespace HA.HALo.WebApp.Business
         public static bool GetPlayer_WalletAccountInfo(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
