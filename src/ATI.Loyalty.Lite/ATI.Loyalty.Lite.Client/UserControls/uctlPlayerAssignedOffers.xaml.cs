@@ -308,22 +308,16 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
                 bool _enableDeleteBtn = false;
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
-                if (function != null)
-                { 
-                    if (selectedOffer.PrivateOffer.Equals("Y",StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
-                        if (function != null)
-                            _enableDeleteBtn = true;
-                        else
-                            _enableDeleteBtn = false;
-                    }
-                    else
-                        _enableDeleteBtn = true;
+
+                if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");                  
                 }
                 else
-                    _enableDeleteBtn = false;
+				{
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");                    
+                }
+                _enableDeleteBtn = function != null;
 
                 if (_enableDeleteBtn)
                 {
