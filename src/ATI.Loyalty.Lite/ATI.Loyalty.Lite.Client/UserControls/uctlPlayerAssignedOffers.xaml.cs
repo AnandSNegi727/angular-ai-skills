@@ -309,7 +309,7 @@ namespace HALo.SideCar.Client.UserControls
                 ADGroupFunctions function = null;
                 bool _enableDeleteBtn = false;
 
-                if (selectedOffer.PrivateOffer.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
+                if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
                 {
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");                  
                 }

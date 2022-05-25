@@ -304,9 +304,9 @@ namespace HALo.SideCar.Client.UserControls
                 }  
             }
 
-            if (selectedOffer.PrivateOffer.Equals("N"))            
+            if (selectedOffer.PrivateOffer.Equals(GlobalConstants.No))            
                  function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
-            else if (selectedOffer.PrivateOffer.Equals("Y"))            
+            else if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes))            
                  function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION);                
             
             if (function != null)

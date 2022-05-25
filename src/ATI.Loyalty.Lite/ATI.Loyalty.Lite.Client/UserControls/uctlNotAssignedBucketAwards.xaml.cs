@@ -229,7 +229,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (((BucketAward)((XamGrid)sender).ActiveItem).STATUS.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) && string.IsNullOrEmpty(selectedAward.IsKiosk))
                 {
                     ADGroupFunctions function = null;
-                    if (((BucketAward)((XamGrid)sender).ActiveItem).PrivateAward.Equals("Y"))
+                    if (((BucketAward)((XamGrid)sender).ActiveItem).PrivateAward.Equals(GlobalConstants.Yes))
 					{
                          function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.Equals(SC_VIEWASSIGNPRIVATEAWARD, StringComparison.InvariantCultureIgnoreCase));
                     }
