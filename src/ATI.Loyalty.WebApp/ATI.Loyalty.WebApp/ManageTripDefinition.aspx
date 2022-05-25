@@ -219,7 +219,7 @@
                                                         <div class="row m-n3">
 
                                                             <div class="col-5 col-md-5">
-                                                                <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
+                                                                <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
                                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstTripPropertiesNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                             </div>
@@ -245,9 +245,9 @@
                                                                 </div>
                                                             </div>
                                                             <div class="col-5 col-md-5">
-                                                                <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                     runat="server" placeholder="Search"></asp:TextBox>
-                                                                <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                                <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id" ></asp:ListBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
