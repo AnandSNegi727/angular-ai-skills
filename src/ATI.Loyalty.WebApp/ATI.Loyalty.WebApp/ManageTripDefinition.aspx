@@ -157,7 +157,7 @@
                                                     <div class="card-body" style="min-height: 500px;">
                                                         <div class="row">
                                                             <div class="form-group col-3 col-md-3">
-                                                                <asp:Label ID="lblTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'></asp:Label>
+                                                                <asp:Label ID="lblTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'><span class="error"> *</span></asp:Label>
                                                                 <asp:RequiredFieldValidator ValidationGroup="Save" ID="TrinNameError" ErrorMessage="*"
                                                                     ControlToValidate="txtTripName" ForeColor="Red" runat="server"></asp:RequiredFieldValidator>
                                                                 <asp:TextBox ID="txtTripName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
@@ -213,12 +213,11 @@
                                                         </div>
                                                         <div class="row">
                                                             <div class="form-group col-12 col-md-12">
-                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY%>'></asp:Label>
                                                             </div>
                                                         </div>
-                                                        <div class="row m-n3">
-
+                                                        <div class="row">
                                                             <div class="col-5 col-md-5">
+                                                                <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY%>'></asp:Label>
                                                                 <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
                                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstTripPropertiesNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -245,13 +244,14 @@
                                                                 </div>
                                                             </div>
                                                             <div class="col-5 col-md-5">
+                                                                <asp:Label ID="Label1" runat="server" Text='&nbsp;'></asp:Label>
                                                                 <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                     runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id" ></asp:ListBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
-                                                            <div class="col-12 col-md-12 m-1 text-center">
+                                                            <div class="col-12 col-md-12 mt-3 text-center">
                                                                 <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
                                                             </div>
                                                         </div>

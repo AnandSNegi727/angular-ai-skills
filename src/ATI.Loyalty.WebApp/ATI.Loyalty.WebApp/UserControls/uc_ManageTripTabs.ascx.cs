@@ -166,7 +166,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             switch (Trip_Action)
             {
                 case BtnTrip:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:

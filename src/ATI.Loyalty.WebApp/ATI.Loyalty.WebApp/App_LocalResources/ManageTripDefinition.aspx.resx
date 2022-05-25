@@ -327,4 +327,7 @@
   <data name="TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
     <value>Trip name cannot contain special characters.</value>
   </data>
+  <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Trip Definition saved successfully.</value>
+  </data>
 </root>
