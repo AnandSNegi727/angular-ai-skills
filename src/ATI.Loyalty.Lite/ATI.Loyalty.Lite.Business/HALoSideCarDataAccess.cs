@@ -17209,7 +17209,8 @@ namespace HALo.SideCar.Business
         public bool GetPlayer_WalletAccountInfo(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
