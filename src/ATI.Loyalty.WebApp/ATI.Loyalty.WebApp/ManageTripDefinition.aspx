@@ -218,7 +218,7 @@
                                                         <div class="row">
                                                             <div class="col-5 col-md-5">
                                                                 <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY%>'></asp:Label>
-                                                                <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
+                                                                <asp:TextBox ID="txtNotIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm"
                                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstTripPropertiesNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
                                                             </div>
@@ -245,7 +245,7 @@
                                                             </div>
                                                             <div class="col-5 col-md-5">
                                                                 <asp:Label ID="Label1" runat="server" Text='&nbsp;'></asp:Label>
-                                                                <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
+                                                                <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('IncludedTripProperties')" onkeyup="SearchMechanism('IncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                     runat="server" placeholder="Search"></asp:TextBox>
                                                                 <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id" ></asp:ListBox>
                                                             </div>
