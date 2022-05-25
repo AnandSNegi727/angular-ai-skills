@@ -324,7 +324,10 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 else
                     _enableDeleteBtn = false;
-
+                if (selectedOffer.Status.ToUpper() == "REDEEMED")
+                {
+                    _enableDeleteBtn = false;
+                }
                 if (_enableDeleteBtn)
                 {
                     btnOfferDelete.IsEnabled = true;
@@ -362,7 +365,7 @@ namespace HALo.SideCar.Client.UserControls
                     btnOfferReserve.IsEnabled = false;
                     btnOfferReserve.Background = Brushes.Silver;
                 }
-
+             
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {
