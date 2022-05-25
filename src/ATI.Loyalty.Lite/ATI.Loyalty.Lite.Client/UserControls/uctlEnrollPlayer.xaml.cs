@@ -41,6 +41,7 @@ namespace HALo.SideCar.Client.UserControls
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
+        private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -149,6 +150,12 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsDupeCheckDone = false;
             App.EnrollmentDefaultList = clientManager.GetEnrollmentDefaultList();
             ClientManager.IsEnrollClicked = false;
+
+            //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
+            var DisplayCaptureIdImageConfig = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(DISPLAYCAPTUREIDIMAGE));
+            if (DisplayCaptureIdImageConfig != null && !DisplayCaptureIdImageConfig.ConfigValue1.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
+                BtnCaptureIDImage.Visibility = Visibility.Hidden;
+
             if (ClientManager.EnrollmentMode == EditMode)
             {
                 PlayerId = ClientManager.AccountDetails.PlayerId;

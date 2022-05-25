@@ -830,6 +830,11 @@ namespace HA.HALo.WebApp.Business
                                 string useGamingDate = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
                                 objInfo.UseGamingDateForTrips = useGamingDate.Equals("Y");
                             }
+                            if (strConfigCode.ToUpper() == "DISPLAYCAPTUREIDIMAGE")
+                            {
+                                string IsDisplayCaptureIdImage = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.DisplayCaptureIdImage = IsDisplayCaptureIdImage.Equals("Y", StringComparison.InvariantCultureIgnoreCase);
+                            }
                         }
                     }
                 }

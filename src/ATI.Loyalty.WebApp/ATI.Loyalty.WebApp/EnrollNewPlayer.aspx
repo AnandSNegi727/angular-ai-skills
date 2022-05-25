@@ -266,7 +266,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             }
         }
 
-
+        function hideCaptureImageBtn()
+        {
+            document.getElementById('btnCaptureImage').style.display = "none";
+        }
 
 
 

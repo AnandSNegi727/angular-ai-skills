@@ -354,6 +354,7 @@ namespace HA.HALo.WebApp.Entity
         public bool UseGamingDateForTrips { get; set; }
 
 
+        public bool DisplayCaptureIdImage { get; set; }
         #endregion
     }
 
