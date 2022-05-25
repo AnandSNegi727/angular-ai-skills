@@ -370,7 +370,7 @@ namespace HA.HALo.WebApp
                 else
                 {
                     lblMessageGroup.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
-                    CommonSharedRef.LoggingManager.WriteError(ex.Message);
+                    CommonSharedRef.LoggingManager.WriteError(ex);
                 }
             }
         }
@@ -579,7 +579,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -625,8 +625,10 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
-            catch (Exception)
-            { }
+            catch (Exception ex)
+            { 
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
             return ParseSucess;
         }
         #endregion
