@@ -2690,8 +2690,7 @@ namespace HALo.SideCar.Client.UserControls
             else
             {
                 if (ClientManager.IsIdImageScanEnabled)
-                {
-                    Thread.Sleep(5000);
+                {                    
                     Application.Current.Dispatcher.BeginInvoke(
                         DispatcherPriority.Background,
                         new Action(() => CaptureIDImageScanProcess(scannerOption)));

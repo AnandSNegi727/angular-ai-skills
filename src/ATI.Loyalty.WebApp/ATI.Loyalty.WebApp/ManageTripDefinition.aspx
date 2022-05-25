@@ -247,11 +247,11 @@
                                                                 <asp:Label ID="Label1" runat="server" Text='&nbsp;'></asp:Label>
                                                                 <asp:TextBox ID="txtIncludedTripProperties" onsearch="SearchMechanism('NotIncludedTripProperties')" onkeyup="SearchMechanism('NotIncludedTripProperties')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                     runat="server" placeholder="Search"></asp:TextBox>
-                                                                <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                                <asp:ListBox ID="lstTripPropertiesIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id" ></asp:ListBox>
                                                             </div>
                                                         </div>
                                                         <div class="row form-group">
-                                                            <div class="col-12 col-md-12 text-center">
+                                                            <div class="col-12 col-md-12 m-1 text-center">
                                                                 <asp:Label ID="lblMessageGroup" ForeColor="Red" runat="server"></asp:Label>
                                                             </div>
                                                         </div>

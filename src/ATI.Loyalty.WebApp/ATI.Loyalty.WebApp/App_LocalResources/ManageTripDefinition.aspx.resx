@@ -321,6 +321,12 @@
   <data name="GROUP_NAME_SPECIAL_CHARACTERS" xml:space="preserve">
     <value>Group Name cannot contain special characters.</value>
   </data>
+  <data name="TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip description cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip name cannot contain special characters.</value>
+  </data>
   <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
     <value>Trip Definition saved successfully.</value>
   </data>
