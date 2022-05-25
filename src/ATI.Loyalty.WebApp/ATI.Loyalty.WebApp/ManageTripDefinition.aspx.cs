@@ -379,13 +379,13 @@ namespace HA.HALo.WebApp
 
         private bool ValidateForm()
         {
-            if(txtTripName.Text.ContainsSpecialCharacters())
+            if (txtTripName.Text.ContainsSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 lblMessageGroup.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if(txtTripDescription.Text.ContainsSpecialCharacters())
+            if (txtTripDescription.Text.ContainsSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 lblMessageGroup.ForeColor = System.Drawing.Color.Red;
@@ -404,6 +404,7 @@ namespace HA.HALo.WebApp
                     TripsModelsRef.TripType tripTypeEntity = ApiHelper.RestApiAccess.GetTripTypeById(Convert.ToInt64(lstTripSearch.SelectedValue));
                     if (tripTypeEntity != null)
                     {
+                        // TODO :
                         //if (string.Equals(tripTypeEntity.Name, txtTripTypeMain.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                         //    && string.Equals(tripTypeEntity.Description, txtTripTypeDescriptionMain.Text.Trim(), StringComparison.OrdinalIgnoreCase))
                         //{
@@ -618,12 +619,8 @@ namespace HA.HALo.WebApp
                         var apiResponseModelInstance = Newtonsoft.Json.JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
                         if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
                         {
-                            ErrorModel errorModelInstance = apiResponseModelInstance.Errors[0];
-                            if (errorModelInstance != null && (Convert.ToInt32(errorModelInstance.ErrorCode) == 90061 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90059 || Convert.ToInt32(errorModelInstance.ErrorCode) == 90060))
-                            {
-                                errorModel = errorModelInstance;
-                                ParseSucess = true;
-                            }
+                            errorModel = apiResponseModelInstance.Errors[0];
+                            ParseSucess = true;
                         }
                     }
                 }
