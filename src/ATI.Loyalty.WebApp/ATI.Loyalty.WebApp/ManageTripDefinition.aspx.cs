@@ -333,44 +333,45 @@ namespace HA.HALo.WebApp
 
         #endregion
 
-        private void InsertUpdateTripDefinition(TripsModelsRef.TripDefinition tripDefinition, bool isUpdateOnly = false)
+        private void InsertUpdateTripDefinition(TripsModelsRef.TripDefinition tripDefinition)
         {
-            long result = -1;
-            if (lstTrips.SelectedIndex != -1)
+            try
             {
-                tripDefinition.ID = Convert.ToInt64(lstTrips.SelectedValue);
-                result = ApiHelper.RestApiAccess.UpdateTrip(tripDefinition.ID, tripDefinition);
-            }
-            else
-            {
-                if (isUpdateOnly)
+                long result = -1;
+                if (lstTrips.SelectedIndex != -1)
                 {
-                    lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                    lblMessageGroup.Text = "Please select a trip definition before saving.";
-                    return;
+                    tripDefinition.ID = Convert.ToInt64(lstTrips.SelectedValue);
+                    result = ApiHelper.RestApiAccess.UpdateTrip(tripDefinition.ID, tripDefinition);
                 }
                 else
                 {
                     result = ApiHelper.RestApiAccess.CreateTrip(tripDefinition);
                 }
-            }
 
-
-            if (result == -1)
-            {
-                lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                lblMessageGroup.Text = Localize("ERROR_IN_SAVING");
+                if (result > 0)
+                {
+                    DisableControls();
+                    SearchTrips();
+                    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
+                    lblMessageGroup.Text = Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
+                }
+                else
+                {
+                    lblMessageGroup.Text = Localize("ERROR_IN_SAVING");
+                }
             }
-            else if (result == 90036)
+            catch (Exception ex)
             {
-                lblMessageGroup.ForeColor = System.Drawing.Color.Red;
-                lblMessageGroup.Text = Localize("DUPLICATE_SORT_ORDER");
-            }
-            else
-            {
-                DisableControls();
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                SearchTrips();
+                bool IsSucess = TryParseHttpResponseExceptionMessage(ex.Message, out ErrorModel errorModel);
+                if (IsSucess && errorModel != null)
+                {
+                    lblMessageGroup.Text = errorModel.Detail;
+                }
+                else
+                {
+                    lblMessageGroup.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                    CommonSharedRef.LoggingManager.WriteError(ex);
+                }
             }
         }
 
@@ -378,13 +379,13 @@ namespace HA.HALo.WebApp
 
         private bool ValidateForm()
         {
-            if(txtTripName.Text.ContainsSpecialCharacters())
+            if (txtTripName.Text.ContainsSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 lblMessageGroup.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
-            if(txtTripDescription.Text.ContainsSpecialCharacters())
+            if (txtTripDescription.Text.ContainsSpecialCharacters())
             {
                 lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 lblMessageGroup.ForeColor = System.Drawing.Color.Red;
@@ -403,6 +404,7 @@ namespace HA.HALo.WebApp
                     TripsModelsRef.TripType tripTypeEntity = ApiHelper.RestApiAccess.GetTripTypeById(Convert.ToInt64(lstTripSearch.SelectedValue));
                     if (tripTypeEntity != null)
                     {
+                        // TODO :
                         //if (string.Equals(tripTypeEntity.Name, txtTripTypeMain.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                         //    && string.Equals(tripTypeEntity.Description, txtTripTypeDescriptionMain.Text.Trim(), StringComparison.OrdinalIgnoreCase))
                         //{
@@ -577,7 +579,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -603,6 +605,32 @@ namespace HA.HALo.WebApp
 
         }
 
+        private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
+        {
+            bool ParseSucess = false;
+            errorModel = null;
+            try
+            {
+                if (!string.IsNullOrEmpty(ExceptionMessage))
+                {
+                    string[] errors = ExceptionMessage.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+                    if (errors != null && errors.Length == 3)
+                    {
+                        var apiResponseModelInstance = Newtonsoft.Json.JsonConvert.DeserializeObject<ApiResponseModel<string>>(errors[2]);
+                        if (apiResponseModelInstance != null && !apiResponseModelInstance.Success && apiResponseModelInstance.Errors.Count > 0)
+                        {
+                            errorModel = apiResponseModelInstance.Errors[0];
+                            ParseSucess = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            { 
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ParseSucess;
+        }
         #endregion
     }
 }

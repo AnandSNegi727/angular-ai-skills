@@ -49,8 +49,8 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn small btn-secondary" OnClick="btnDialogCancel_Click" />
-                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:OK %>" CssClass="btn small btn-primary" OnClick="btnDialogOK_Click" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" />
+                                    <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:OK %>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>
                         </div>
@@ -68,5 +68,6 @@
 
         function HideWarningModal() {
             $('#ViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
         };
 </script>
