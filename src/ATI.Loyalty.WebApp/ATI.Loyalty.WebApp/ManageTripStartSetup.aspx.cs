@@ -110,36 +110,43 @@ namespace ATI.Loyalty.WebApp
 
         protected void lstTrips_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //Reset All the Controls
-            ResetAndBindControls();
-
-            //Get the Selected Trip Details
-            long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
-            TripsModelsRef.TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
-            if (tripDetails != null)
+            try
             {
-                txtTripStartTripName.Text = txtTripStartTripName.ToolTip = tripDetails.Name;
-                txtTripStartTripDescription.Text = txtTripStartTripDescription.ToolTip = tripDetails.Description;
-                txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
-                chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
-                IsTripStartCreate = true;
+                //Reset All the Controls
+                ResetAndBindControls();
 
-                //Bind Events
-                if (tripDetails.TripsEvents.Count > 0)
+                //Get the Selected Trip Details
+                long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
+                TripsModelsRef.TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
+                if (tripDetails != null)
                 {
-                    IsTripStartCreate = false;
-                    ApplyEventFilter(tripDetails);
+                    txtTripStartTripName.Text = txtTripStartTripName.ToolTip = tripDetails.Name;
+                    txtTripStartTripDescription.Text = txtTripStartTripDescription.ToolTip = tripDetails.Description;
+                    txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
+                    chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
+                    IsTripStartCreate = true;
+
+                    //Bind Events
+                    if (tripDetails.TripsEvents.Count > 0)
+                    {
+                        IsTripStartCreate = false;
+                        ApplyEventFilter(tripDetails);
+                    }
+
+                    //Bind Bucketfilter
+                    if (tripDetails.BucketEvents.Count > 0)
+                    {
+                        ApplyBucketEventFilter(tripDetails);
+                        EnableDisableBuckets(true);
+                    }
                 }
 
-                //Bind Bucketfilter
-                if (tripDetails.BucketEvents.Count > 0)
-                {
-                    ApplyBucketEventFilter(tripDetails);
-                    EnableDisableBuckets(true);
-                }
+                btnSave.Enabled = true;
             }
-
-            btnSave.Enabled = true;
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -189,7 +196,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BindTripData", "ManageTripStartSetup", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -597,18 +604,26 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            string errorMsg = string.Empty;
-            if (!ValidateTripStartSetup(out errorMsg))
+            try
             {
-                lblErrorMsg.Text = errorMsg;
-                lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                return;
+                string errorMsg = string.Empty;
+                if (!ValidateTripStartSetup(out errorMsg))
+                {
+                    lblErrorMsg.Text = errorMsg;
+                    lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                    return;
+                }
+                else
+                {
+                    long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
+                    InsertUpdateTripStartData(GetTripStartModelData(), selectedTripID, IsTripStartCreate);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
-                InsertUpdateTripStartData(GetTripStartModelData(), selectedTripID, IsTripStartCreate);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+
         }
 
         private TripsModelsRef.TripStart GetTripStartModelData()
