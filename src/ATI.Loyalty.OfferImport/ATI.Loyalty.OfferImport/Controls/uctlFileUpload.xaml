@@ -6,8 +6,8 @@
              xmlns:lang="clr-namespace:ATI.Loyalty.OfferImport.Resources;assembly=ATI.Loyalty.OfferImport.Resources"
              mc:Ignorable="d">
     <Grid>
-        <StackPanel>           
-            <Grid>
+        <StackPanel Name="stkPanelUploadFile">           
+            <Grid Name="grdUploadFile">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"></RowDefinition>
                     <RowDefinition></RowDefinition>
