@@ -31,14 +31,8 @@ namespace HALo.SideCar.Client.UserControls
             try
             {
                 long PlayerID = ClientManager.AccountDetails.PlayerId;
-                // bool result = ClientManager.CheckDeceasedFlag(PlayerID);
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") != null)
-                {
-                    lblCR.Visibility = Visibility.Collapsed;
-                    lblCR2.Visibility = Visibility.Collapsed;
-                    txtBlockOpenContactInfo.Visibility = Visibility.Visible;
-                    lblCR3.Visibility = Visibility.Visible;
-                }
+                txtBlockOpenContactInfo.Visibility = Visibility.Visible;
+                lblCR3.Visibility = Visibility.Visible;
             }
             catch (Exception ex)
             {
@@ -66,6 +60,12 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlafIncompleteProfilePopUp CloseButton_Click -->" + ex.Message);
             }
+        }
+
+        private void Editbutton_Click(object sender, RoutedEventArgs e)
+        {
+            ClientManager.EnrollmentMode = "edit";
+            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
         }
     }
 }

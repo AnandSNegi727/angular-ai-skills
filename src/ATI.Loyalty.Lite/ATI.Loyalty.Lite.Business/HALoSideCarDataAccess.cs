@@ -26,6 +26,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Business.Enums;
 using ATI.Loyalty.PlayerPin;
 using HALo.ScreenScraper;
 using HALo.SideCar.Business.Interface;
@@ -484,7 +485,7 @@ namespace HALo.SideCar.Business
         /// <summary>
         /// The external flag value
         /// </summary>
-        private const string EXTERNAL_FLAG_VALUE = "ExternalFlagValue";
+        private const string FLAG_TYPE_NAME = "FlagTypeName";
         /// <summary>
         /// The external flag l
         /// </summary>
@@ -2306,9 +2307,9 @@ namespace HALo.SideCar.Business
                 {
                     foreach (DataRow row in ds.Tables[0].Rows)
                     {
-                        if (row[EXTERNAL_FLAG_VALUE].ToString() == EXTERNAL_FLAG_C)
+                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.Credit.GetDescription())
                             objAcc.IsCredit = true;
-                        if (row[EXTERNAL_FLAG_VALUE].ToString() == EXTERNAL_FLAG_L)
+                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.CreditLimited.GetDescription())
                             objAcc.IsLimited = true;
                     }
                 }
@@ -13101,9 +13102,9 @@ namespace HALo.SideCar.Business
                 {
                     foreach (DataRow row in ds.Tables[0].Rows)
                     {
-                        if (row["ExternalFlagValue"].ToString() == "C")
+                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.Credit.GetDescription())
                             objPlayerInfo.IsCredit = true;
-                        if (row["ExternalFlagValue"].ToString() == "L")
+                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.CreditLimited.GetDescription())
                             objPlayerInfo.IsLimited = true;
                     }
                 }
@@ -13137,9 +13138,8 @@ namespace HALo.SideCar.Business
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ExternalFlags_GetByType");
+                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLPlayerFlag_sel");
                 db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, playerId);
-                db.AddInParameter(dbCommand, "@ExternalFlagType", DbType.String, flagType);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
@@ -17209,7 +17209,8 @@ namespace HALo.SideCar.Business
         public bool GetPlayer_WalletAccountInfo(long playerID)
         {
             bool result = false;
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
