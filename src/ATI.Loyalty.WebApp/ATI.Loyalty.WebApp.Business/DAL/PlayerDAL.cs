@@ -1573,7 +1573,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.HALOCoreCnnString);            
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TripPropertyGroupAvailableProperties_sel");
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PropertyGroupsNonOverlappingProperties_sel");
             db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
             try
             {
