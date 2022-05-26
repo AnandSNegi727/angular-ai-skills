@@ -194,6 +194,15 @@ namespace HALo.SideCar.Business.Interface
         /// </returns>
         bool IsPlayerInHouse(long playerID, long propertyID);
 
+        /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        bool GetPlayer_WalletAccountInfo(long PlayerID);
+
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);

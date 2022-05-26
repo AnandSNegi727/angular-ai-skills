@@ -16,6 +16,7 @@ using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business.Enums;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -689,14 +690,14 @@ namespace HA.HALo.WebApp.Business
 
                 if (objPlayerInfo.EnrollmentTypeId > 0)
                 {
-                    DataSet ds = PlayerDAL.GetPlayerExternalFlags(objPlayerInfo.PlayerId, "ACCOUNTTYPE");
+                    DataSet ds = PlayerDAL.GetPlayerFlagTypes(objPlayerInfo.PlayerId);
                     if (ds != null && ds.Tables[0].Rows.Count > 0)
                     {
                         foreach (DataRow row in ds.Tables[0].Rows)
                         {
-                            if (row["ExternalFlagValue"].ToString() == "C")
+                            if (row["FlagTypeName"].ToString() == PlayerFlagType.Credit.GetDescription())
                                 objPlayerInfo.IsCredit = true;
-                            if (row["ExternalFlagValue"].ToString() == "L")
+                            if (row["FlagTypeName"].ToString() == PlayerFlagType.CreditLimited.GetDescription())
                                 objPlayerInfo.IsLimited = true;
                         }
                     }

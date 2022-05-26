@@ -195,6 +195,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl headerTitle;
 
         /// <summary>
+        /// lblMsgIdentity control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
+
+        /// <summary>
         /// pnlEnrolType control.
         /// </summary>
         /// <remarks>
@@ -283,15 +292,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlPlayerIdentity;
-
-        /// <summary>
-        /// lblMsgIdentity control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
 
         /// <summary>
         /// ucPlayerIdentity control.

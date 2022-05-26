@@ -617,16 +617,6 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
                 chkBad.Checked = objIdentification.Bad;
                 chkBad.Visible = true;
-                lblMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !Convert.ToBoolean(Session["CrLtPermission"]))
-                {
-                    if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                        lblMsg.Text = "Credit Account. Update allowed with Permission only";
-                    else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                        lblMsg.Text = "Limited Account. Update allowed with Permission only";
-                    else
-                        lblMsg.Text = string.Empty;
-                }
             }
             catch (Exception ex)
             {
@@ -883,6 +873,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {

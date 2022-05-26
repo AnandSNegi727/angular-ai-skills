@@ -38,8 +38,7 @@ namespace HALo.SideCar.Client.UserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             try
-            {
-                ManageDisplayAddActiveOfferButton();
+            {                
                 if (IsViewAssignPrivateOfferPermissionExist())
                     BindPrivateComboBox();
                 DialogTitleLabel.Text = string.Format("{0}                     {1}", ClientManager.AccountDetails.PlayerName, ClientManager.AccountDetails.UniversalId);
@@ -76,14 +75,7 @@ namespace HALo.SideCar.Client.UserControls
             PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXALL);
             PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXYES);
             PrivateCmbBox.Items.Add(PRIVATEOFFERCMBOXNO);
-        }
-
-        private void ManageDisplayAddActiveOfferButton()
-        {
-            lbAddPlayerToOffer.Visibility = Visibility.Visible;
-            var addOfferToPlayerPermission = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
-            if (addOfferToPlayerPermission == null) { lbAddPlayerToOffer.Visibility = Visibility.Collapsed; }
-        }
+        }        
 
         private void BindUnAssignedOffers()
         {
@@ -300,16 +292,27 @@ namespace HALo.SideCar.Client.UserControls
 
         private void allOffersXamGrid_CellClicked(object sender, CellClickedEventArgs e)
         {
+            Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+            ADGroupFunctions function = null;
             if (e.Cell.Column.HeaderText.Equals("Restricted"))
-            {
-                Offer selectedOffer = (Offer)this.allOffersXamGrid.ActiveItem;
+            {                
                 if (selectedOffer.Restricted.Equals("R"))
                 {
                     ClientManager.CurrentSelectedOfferMasterId = selectedOffer.OfferMasterId;
                     ClientManager.CurrentSelectedPlayerOfferId = selectedOffer.PlayerOfferID;
                     this.OfferRestrictions.Visibility = Visibility.Visible;
-                }
+                }  
             }
+
+            if (selectedOffer.PrivateOffer.Equals(GlobalConstants.No))            
+                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ADDPLAYERTOOFFER");
+            else if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes))            
+                 function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == VIEWASSIGNPLAYERPRIVATEOFFERPERMISSION);                
+            
+            if (function != null)
+                lbAddPlayerToOffer.Visibility = Visibility.Visible;
+            else
+                lbAddPlayerToOffer.Visibility = Visibility.Collapsed;
         }
 
         private void OfferRestrictions_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)

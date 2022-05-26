@@ -98,6 +98,8 @@
 
         function DisableScanButtons() {
             document.getElementById("btnClearRescan").disabled = true;
+            document.getElementById("btnCaptureImage").disabled = true;
+            document.getElementById("imgCard").disabled = true;
             $("#btnClearRescan").addClass('hidePrint');
         }
 
@@ -264,7 +266,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             }
         }
 
-
+        function hideCaptureImageBtn()
+        {
+            document.getElementById('btnCaptureImage').style.display = "none";
+        }
 
 
 
@@ -305,10 +310,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     <div class="card card-outline card-info">
                         <div class="card-header">
                             <h3 class="card-title" id="headerTitle" runat="server">Enroll New Player</h3>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                    <i class="fas fa-expand"></i>
-                                </button>
+                            <div class="row form-group">
+                                <div class="col text-center"><asp:Label ID="lblMsgIdentity" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label></div>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -362,7 +370,6 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                 <h5 class="card-title m-0">Player Identity</h5>
                                             </div>
                                             <div class="card-body">
-                                                <asp:Label ID="lblMsgIdentity" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
                                                 <div class="clear GoLeft">
                                                     <uc1:ucPlayerIdentity runat="server" ID="ucPlayerIdentity" />
                                                 </div>

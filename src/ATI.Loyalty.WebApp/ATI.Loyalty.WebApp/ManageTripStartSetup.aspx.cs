@@ -1,6 +1,5 @@
 ﻿using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Manager;
-using Entity;
 using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using System;
@@ -14,6 +13,8 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Utils;
 using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.Common;
+using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -25,18 +26,20 @@ namespace ATI.Loyalty.WebApp
         string checkIn_Value = "5";
         const string BUCKET_VIEWS = "BucketsViews";
         const string BUCKET_INFO_KEY = "BucketInfo";
+        const string USER_SESSION_DATA = "UserSessionData";
+        public static bool IsTripStartCreate { get; set; }
 
         enum ActiveFilter { Active, Inactive, All }
-        private List<TripEvents> includedEvents
+        private List<TripsModelsRef.TripEvents> includedEvents
         {
-            get { return (List<TripEvents>)ViewState["includedEvents"]; }
-            set { ViewState["includedEvents"] = value; }
+            get { return (List<TripsModelsRef.TripEvents>)Session["includedEvents"]; }
+            set { Session["includedEvents"] = value; }
         }
 
-        private List<AdjustBalanceBuckets> includedBucketViews
+        private List<TripsModelsRef.BucketEvents> includedBucketViews
         {
-            get { return (List<AdjustBalanceBuckets>)ViewState["includedBuckets"]; }
-            set { ViewState["includedBuckets"] = value; }
+            get { return (List<TripsModelsRef.BucketEvents>)Session["includedBuckets"]; }
+            set { Session["includedBuckets"] = value; }
         }
 
         private List<EBBucketViewInfo> _bucketViewCollection
@@ -107,15 +110,42 @@ namespace ATI.Loyalty.WebApp
 
         protected void lstTrips_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //Reset All the Controls
-            ResetAndBindControls();
-
-            //Get the Selected Trip Details
-            long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
-            TripConfiguration tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
-            if (tripDetails != null)
+            try
             {
+                //Reset All the Controls
+                ResetAndBindControls();
 
+                //Get the Selected Trip Details
+                long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
+                TripsModelsRef.TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
+                if (tripDetails != null)
+                {
+                    txtTripStartTripName.Text = txtTripStartTripName.ToolTip = tripDetails.Name;
+                    txtTripStartTripDescription.Text = txtTripStartTripDescription.ToolTip = tripDetails.Description;
+                    txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
+                    chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
+                    IsTripStartCreate = true;
+
+                    //Bind Events
+                    if (tripDetails.TripsEvents.Count > 0)
+                    {
+                        IsTripStartCreate = false;
+                        ApplyEventFilter(tripDetails);
+                    }
+
+                    //Bind Bucketfilter
+                    if (tripDetails.BucketEvents.Count > 0)
+                    {
+                        ApplyBucketEventFilter(tripDetails);
+                        EnableDisableBuckets(true);
+                    }
+                }
+
+                btnSave.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -132,29 +162,41 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripConfiguration> list = objTripConfigMgr.GetTripsConfiguration();
-                if (txtFilter.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
+                var trips = ApiHelper.RestApiAccess.GetAllTrips();
+                List<TripsModelsRef.TripDefinition> tripDefinitions = new List<TripsModelsRef.TripDefinition>();
+
+                if (!string.IsNullOrEmpty(txtFilter.Text)) trips = trips.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
-                        list = list.FindAll(x => x.Active);
+                        trips = trips.FindAll(x => x.Active);
                         break;
                     case ActiveFilter.Inactive:
-                        list = list.FindAll(x => !x.Active);
+                        trips = trips.FindAll(x => !x.Active);
                         break;
                     case ActiveFilter.All:
                         break;
                 }
-                lstTrips.DataSource = list;
+
+                if (trips != null && trips.Count > 0)
+                {
+                    foreach (var trip in trips)
+                    {
+                        trip.Name = $"{trip.Name} ({trip.SortOrder})";
+                        tripDefinitions.Add(trip);
+                    }
+                }
+
+                lstTrips.DataSource = tripDefinitions.OrderBy(t => t.SortOrder);
                 lstTrips.DataTextField = "Name";
-                lstTrips.DataValueField = "TripID";
+                lstTrips.DataValueField = "ID";
                 lstTrips.DataBind();
 
                 ResetAndBindControls();
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("SearchTrips", "ManageTripStartSetup", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -187,25 +229,39 @@ namespace ATI.Loyalty.WebApp
 
         private void ResetAndBindControls()
         {
-            includedEvents = new List<TripEvents>();
-            includedBucketViews = new List<AdjustBalanceBuckets>();
+            includedEvents = new List<TripsModelsRef.TripEvents>();
+            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
 
             txtEventNotIncluded.Text = string.Empty;
             txtEventIncluded.Text = string.Empty;
             txtNotIncludedBuckets.Text = string.Empty;
             txtIncludedBuckets.Text = string.Empty;
+            lblErrorMsg.Text = String.Empty;
 
-            btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+            //to do need to create API for this
+            var tripEvents = objTripConfigMgr.GetEvents();
 
-            List<TripEvents> tripEvents = new List<TripEvents>();
-            tripEvents = objTripConfigMgr.GetEvents();
+            if (tripEvents != null)
+            {
+                List<LookupInfo> lookupInfos = new List<LookupInfo>();
 
-            lstEventsNotIncluded.DataSource = tripEvents.OrderBy(x => x.Name).ToList();
-            lstEventsNotIncluded.DataTextField = "DisplayName";
-            lstEventsNotIncluded.DataValueField = "TripEventID";
-            lstEventsNotIncluded.DataBind();
-            SetFieldValue(tripEvents);
+                tripEvents.ForEach(a =>
+                {
+                    lookupInfos.Add(
+                         new LookupInfo()
+                         {
+                             ID = a.TripEventID,
+                             Name = a.Name
+                         });
+                });
+
+                lstEventsNotIncluded.DataSource = lookupInfos.OrderBy(x => x.Name).ToList();
+                lstEventsNotIncluded.DataTextField = "Name";
+                lstEventsNotIncluded.DataValueField = "ID";
+                lstEventsNotIncluded.DataBind();
+                balance_AdjustmentValue = lookupInfos.FirstOrDefault(x => x.Name.Equals("Balance Adjustment"))?.ID.ToString();
+                checkIn_Value = lookupInfos.FirstOrDefault(x => x.Name.Equals("Check In"))?.ID.ToString();
+            }
 
             //Remove the Selected Events
             lstEventsIncluded.Items.Clear();
@@ -221,15 +277,7 @@ namespace ATI.Loyalty.WebApp
             lstBucketsNotIncluded.DataValueField = "Id";
             lstBucketsNotIncluded.DataBind();
 
-        }
-
-        private void SetFieldValue(List<TripEvents> tripEvents)
-        {
-            if (tripEvents.Count > 0)
-            {
-                balance_AdjustmentValue = tripEvents.FirstOrDefault(x => x.DisplayName.Equals("Balance Adjustment"))?.TripEventID.ToString();
-                checkIn_Value = tripEvents.FirstOrDefault(x => x.DisplayName.Equals("Check In"))?.TripEventID.ToString();
-            }
+            btnSave.Enabled = false;
         }
 
         private void EnableDisableBuckets(bool enable)
@@ -237,15 +285,15 @@ namespace ATI.Loyalty.WebApp
             pnlFltrBuckts.Enabled = enable;
         }
 
-        private void ApplyEventFilter(TripConfiguration tripDetails)
+        private void ApplyEventFilter(TripsModelsRef.TripStart tripDetails)
         {
-            List<TripEvents> configuredTripEvents = new List<TripEvents>();
+            List<TripsModelsRef.TripEvents> configuredTripEvents = new List<TripsModelsRef.TripEvents>();
 
             //Get all the Trip Events from Master Table.
-            List<TripEvents> tripEvents = objTripConfigMgr.GetEvents();
-            if (tripDetails.TripEvents != null)
+            var tripEvents = objTripConfigMgr.GetEvents();
+            if (tripDetails.TripsEvents != null)
             {
-                configuredTripEvents = tripDetails.TripEvents;
+                configuredTripEvents = tripDetails.TripsEvents;
             }
 
             configuredTripEvents.ForEach(x =>
@@ -255,13 +303,24 @@ namespace ATI.Loyalty.WebApp
 
             //Filtering the Non Linked Events.
             tripEvents.RemoveAll(x => configuredTripEvents.Any(y => y.TripEventID == x.TripEventID));
-            List<TripEvents> lstEventsNotLinked = tripEvents.FindAll(x => x.DisplayName.ToLower().Contains(txtEventNotIncluded.Text.ToLower()));
+            var lstEventsNotLinked = tripEvents.FindAll(x => x.DisplayName.ToLower().Contains(txtEventNotIncluded.Text.ToLower()));
 
             //Filtering the Linked Events
-            List<TripEvents> lstEventsLinked = configuredTripEvents.FindAll(x => x.Name.ToLower().Contains(txtEventIncluded.Text.ToLower()));
+            List<TripsModelsRef.TripEvents> lstEventsLinked = configuredTripEvents.FindAll(x => x.TripEventName.ToLower().Contains(txtEventIncluded.Text.ToLower()));
+
+            //Hide and Visible Closetripchecout
+            string checkInValue = lstEventsLinked.FirstOrDefault(x => x.DisplayName.Equals("Check In"))?.TripEventID.ToString();
+            if (!string.IsNullOrEmpty(checkInValue) && checkInValue.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
+            {
+                chkCloseTrip.Visible = true;
+            }
+            else
+            {
+                chkCloseTrip.Visible = false;
+            }
 
             //Binding the Linked Events
-            lstEventsIncluded.DataSource = lstEventsLinked.OrderBy(x => x.Name).ToList();
+            lstEventsIncluded.DataSource = lstEventsLinked.OrderBy(x => x.TripEventName).ToList();
             lstEventsIncluded.DataTextField = "DisplayName";
             lstEventsIncluded.DataValueField = "TripEventID";
             lstEventsIncluded.DataBind();
@@ -273,15 +332,15 @@ namespace ATI.Loyalty.WebApp
             lstEventsNotIncluded.DataBind();
         }
 
-        private void ApplyBucketEventFilter(TripConfiguration tripDetails)
+        private void ApplyBucketEventFilter(TripsModelsRef.TripStart tripDetails)
         {
-            List<AdjustBalanceBuckets> mappedBuckets = new List<AdjustBalanceBuckets>();
+            List<TripsModelsRef.BucketEvents> mappedBuckets = new List<TripsModelsRef.BucketEvents>();
 
             //Get all the Trip Events from Master Table.
             List<BucketViewInfo> bucketViews = _bucketViewCollection ?? new List<EBBucketViewInfo>();
-            if (tripDetails.BucketsBalances != null)
+            if (tripDetails.BucketEvents != null)
             {
-                mappedBuckets = tripDetails.BucketsBalances;
+                mappedBuckets = tripDetails.BucketEvents;
             }
             else
             {
@@ -292,11 +351,11 @@ namespace ATI.Loyalty.WebApp
             List<BucketViewInfo> bucketNotIncluded = bucketViews.FindAll(x => x.Name.ToLower().Contains(txtNotIncludedBuckets.Text.ToLower()));
 
             //Filtering the Linked Events
-            List<AdjustBalanceBuckets> mappedLstBucketsIncluded = mappedBuckets.FindAll(x => x.Name.ToLower().Contains(txtIncludedBuckets.Text.ToLower()));
+            List<TripsModelsRef.BucketEvents> mappedLstBucketsIncluded = mappedBuckets.FindAll(x => x.TripBucketViewName.ToLower().Contains(txtIncludedBuckets.Text.ToLower()));
 
             //Binding the Linked Events
-            lstBucketsIncluded.DataSource = mappedLstBucketsIncluded.OrderBy(x => x.Name).ToList();
-            lstBucketsIncluded.DataTextField = "Name";
+            lstBucketsIncluded.DataSource = mappedLstBucketsIncluded.OrderBy(x => x.TripBucketViewName).ToList();
+            lstBucketsIncluded.DataTextField = "TripBucketViewName";
             lstBucketsIncluded.DataValueField = "BucketViewID";
             lstBucketsIncluded.DataBind();
 
@@ -371,14 +430,14 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstEventsNotIncluded.Items.Add(lstEventsIncluded.Items[i]);
                     lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
-                    includedEvents = new List<TripEvents>();
+                    includedEvents = new List<TripsModelsRef.TripEvents>();
                 }
             }
-            includedBucketViews = new List<AdjustBalanceBuckets>();
+            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
             chkCloseTrip.Checked = false;
             chkCloseTrip.Visible = false;
             EnableDisableBuckets(false);
-            ApplyBucketEventFilter(new TripConfiguration());
+            ApplyBucketEventFilter(new TripsModelsRef.TripStart());
         }
 
         /// <summary>
@@ -394,9 +453,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (lstEventsIncluded.Items[i].Value == balance_AdjustmentValue)
                     {
-                        includedBucketViews = new List<AdjustBalanceBuckets>();
+                        includedBucketViews = new List<TripsModelsRef.BucketEvents>();
                         EnableDisableBuckets(false);
-                        ApplyBucketEventFilter(new TripConfiguration());
+                        ApplyBucketEventFilter(new TripsModelsRef.TripStart());
                     }
                     if (lstEventsIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
                     {
@@ -427,21 +486,21 @@ namespace ATI.Loyalty.WebApp
                     lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
                     if (lstEventsNotIncluded.Items[i].Value.Equals(balance_AdjustmentValue))
                     {
-                        includedBucketViews = new List<AdjustBalanceBuckets>();
+                        includedBucketViews = new List<TripsModelsRef.BucketEvents>();
                         List<BucketViewInfo> buckketViewInfo = _bucketViewCollection ?? new List<EBBucketViewInfo>();
                         foreach (var bucketView in buckketViewInfo)
                         {
-                            includedBucketViews.Add(new AdjustBalanceBuckets { BucketViewID = bucketView.Id, Name = bucketView.DisplayName });
+                            includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
                         }
                         EnableDisableBuckets(true);
-                        ApplyBucketEventFilter(new TripConfiguration());
+                        ApplyBucketEventFilter(new TripsModelsRef.TripStart());
                     }
                     if (lstEventsNotIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
                     {
                         chkCloseTrip.Checked = true;
                         chkCloseTrip.Visible = true;
                     }
-                    includedEvents.Add(new TripEvents() { Name = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
+                    includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
                     lstEventsIncluded.ClearSelection();
                     lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
                 }
@@ -461,20 +520,20 @@ namespace ATI.Loyalty.WebApp
                 for (int i = 0; i < lstEventsNotIncluded.Items.Count; i++)
                 {
                     lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
-                    includedEvents.Add(new TripEvents() { Name = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
+                    includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
                     lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
                 }
             }
-            includedBucketViews = new List<AdjustBalanceBuckets>();
+            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
             List<BucketViewInfo> buckketViewInfo = _bucketViewCollection ?? new List<EBBucketViewInfo>();
             foreach (var bucketView in buckketViewInfo)
             {
-                includedBucketViews.Add(new AdjustBalanceBuckets { BucketViewID = bucketView.Id, Name = bucketView.DisplayName });
+                includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
             }
             chkCloseTrip.Checked = true;
             chkCloseTrip.Visible = true;
             EnableDisableBuckets(true);
-            ApplyBucketEventFilter(new TripConfiguration());
+            ApplyBucketEventFilter(new TripsModelsRef.TripStart());
         }
         #endregion
 
@@ -487,7 +546,7 @@ namespace ATI.Loyalty.WebApp
                 if (lstBucketsNotIncluded.Items[i].Selected)
                 {
                     lstBucketsIncluded.Items.Add(lstBucketsNotIncluded.Items[i]);
-                    includedBucketViews.Add(new AdjustBalanceBuckets() { Name = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt64(lstBucketsNotIncluded.Items[i].Value) });
+                    includedBucketViews.Add(new TripsModelsRef.BucketEvents() { TripBucketViewName = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt32(lstBucketsNotIncluded.Items[i].Value) });
                     lstBucketsIncluded.ClearSelection();
                     lstBucketsNotIncluded.Items.Remove(lstBucketsNotIncluded.Items[i]);
                 }
@@ -502,7 +561,7 @@ namespace ATI.Loyalty.WebApp
                 for (int i = 0; i < lstBucketsNotIncluded.Items.Count; i++)
                 {
                     lstBucketsIncluded.Items.Add(lstBucketsNotIncluded.Items[i]);
-                    includedBucketViews.Add(new AdjustBalanceBuckets() { Name = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt64(lstBucketsNotIncluded.Items[i].Value) });
+                    includedBucketViews.Add(new TripsModelsRef.BucketEvents() { TripBucketViewName = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt32(lstBucketsNotIncluded.Items[i].Value) });
                     lstBucketsNotIncluded.Items.Remove(lstBucketsNotIncluded.Items[i]);
                 }
             }
@@ -533,7 +592,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstBucketsNotIncluded.Items.Add(lstBucketsIncluded.Items[i]);
                     lstBucketsIncluded.Items.Remove(lstBucketsIncluded.Items[i]);
-                    includedBucketViews = new List<AdjustBalanceBuckets>();
+                    includedBucketViews = new List<TripsModelsRef.BucketEvents>();
                 }
             }
         }
@@ -545,27 +604,111 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            string errorMsg = string.Empty;
-            if (!ValidateTripStartSetup(out errorMsg))
+            try
             {
-                lblErrorMsg.Text = errorMsg;
-                lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                return;
+                string errorMsg = string.Empty;
+                if (!ValidateTripStartSetup(out errorMsg))
+                {
+                    lblErrorMsg.Text = errorMsg;
+                    lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                    return;
+                }
+                else
+                {
+                    long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
+                    InsertUpdateTripStartData(GetTripStartModelData(), selectedTripID, IsTripStartCreate);
+                }
             }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
         }
 
+        private TripsModelsRef.TripStart GetTripStartModelData()
+        {
+            HA.HALo.WebApp.Entity.SessionInfo sessionInfo = null;
+            if (Session[USER_SESSION_DATA] != null)
+            {
+                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+            }
+
+            TripsModelsRef.TripStart tripStart = new TripsModelsRef.TripStart();
+
+
+            if (Session[USER_SESSION_DATA] != null)
+            {
+                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                tripStart.CreatedBy = sessionInfo.LoginName;
+                tripStart.CreatedDate = DateTime.Now.ToString();
+            }
+
+            //Get selected event list
+            var tripEventsList = new List<TripsModelsRef.TripEvents>();
+            foreach (ListItem item in lstEventsIncluded.Items)
+            {
+                if (long.TryParse(item.Value, out long tripEventId))
+                {
+                    if (tripEventId.ToString().Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        tripStart.CloseAtCheckout = chkCloseTrip.Checked;
+                    }
+                    tripEventsList.Add(new TripsModelsRef.TripEvents() { TripEventID = tripEventId });
+                }
+            }
+
+            //Get selected bucket list
+            var tripBucketList = new List<TripsModelsRef.BucketEvents>();
+            foreach (ListItem item in lstBucketsIncluded.Items)
+            {
+                if (int.TryParse(item.Value, out int tripBucketId))
+                {
+                    tripBucketList.Add(new TripsModelsRef.BucketEvents() { BucketViewID = tripBucketId });
+                }
+            }
+
+            tripStart.TripsEvents = tripEventsList;
+            tripStart.BucketEvents = tripBucketList;
+
+            return tripStart;
+        }
         #endregion
 
         #region " API Functions "
 
-        private TripConfiguration GetTripStartDetailsFromAPIById(long selectedTripID)
+        private TripsModelsRef.TripStart GetTripStartDetailsFromAPIById(long selectedTripID)
         {
-            throw new NotImplementedException();
+            TripsModelsRef.TripStart tripStart;
+            return tripStart = ApiHelper.RestApiAccess.GetTripStartById(selectedTripID);
         }
 
-        private int InsertUpdateTripStartData(TripConfiguration tripConfiguration, long selectedTripID)
+        private long InsertUpdateTripStartData(TripsModelsRef.TripStart tripStart, long selectedTripID, bool isCreateOnly)
         {
-            throw new NotImplementedException();
+            long result = -1;
+            tripStart.TripId = selectedTripID;
+            if (isCreateOnly)
+            {
+                result = ApiHelper.RestApiAccess.CreateTripStart(tripStart);
+            }
+            else if (!isCreateOnly)
+            {
+                result = ApiHelper.RestApiAccess.UpdateTripStart(selectedTripID, tripStart);
+            }
+
+            if (result == -1)
+            {
+                lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                lblErrorMsg.Text = "Please check log.Some error occurred.";
+            }
+            else
+            {
+                lstTrips.SelectedItem.Value = result.ToString();
+                lstTrips_SelectedIndexChanged(null, null);
+                lblErrorMsg.Text = "Trip Start saved Successfully.";
+                lblErrorMsg.ForeColor = System.Drawing.Color.Green;
+            }
+            return result;
         }
 
         #endregion

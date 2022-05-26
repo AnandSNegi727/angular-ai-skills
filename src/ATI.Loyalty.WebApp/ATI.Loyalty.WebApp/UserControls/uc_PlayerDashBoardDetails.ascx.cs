@@ -1146,6 +1146,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     #endregion                    
                     BindMasterData();
+
+                    #region PlayerWallet_Flag
+                    btnWT.Visible = objPlayerManager.GetPlayer_WalletAccountInfo(playerID);
+                    #endregion
                 }
 
                 catch (Exception ex)
@@ -3540,8 +3544,6 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnCr_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
                 //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                 //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
                 string popupHeaderTitle = "Credit";
@@ -3552,10 +3554,6 @@ namespace HA.HALo.WebApp.UserControls
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
-
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Credit", "parent.PumaMessage('Account is Credit - ID and Address Updates Allowed Only with Permission','Credit');", true);
         }
 
         protected void btnLinkAccount_Click(object sender, EventArgs e)
@@ -3643,23 +3641,18 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnLt_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
 
-                string popupHeaderTitle = "Limited";
-                string pageName = "LtFlagPopUp";
-                string popupHeight = "280px";
+            string popupHeaderTitle = "Limited";
+            string pageName = "LtFlagPopUp";
+            string popupHeight = "280px";
 
-                StringBuilder jsScriptBuilder = new StringBuilder();
-                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Limited", "parent.PumaMessage('Account is Limited - ID and Address Updates Allowed Only with Permission','Limited');", true);
         }
 
         protected void btnAddPin_Click(object sender, EventArgs e)

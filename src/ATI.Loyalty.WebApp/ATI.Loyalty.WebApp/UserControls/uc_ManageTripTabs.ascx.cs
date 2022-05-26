@@ -89,7 +89,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             var selected = sender as LinkButton;
 
-            if (this.Page.AppRelativeVirtualPath.Equals("ManageTripType.aspx", StringComparison.OrdinalIgnoreCase))
+            if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripType.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var tripTypePage = this.Page as ManageTripType;
                 if(tripTypePage != null && !tripTypePage.IsTripTypesUnChanged())
@@ -121,7 +121,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case BtnTrip:
                     btnTrip.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:
@@ -166,7 +166,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             switch (Trip_Action)
             {
                 case BtnTrip:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:

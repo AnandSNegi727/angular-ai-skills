@@ -10,6 +10,7 @@
 
 <asp:Content ID="ConfigTiersSlice" runat="server" ContentPlaceHolderID="ContentPlaceHolder1">
     <asp:HiddenField ID="hdnPrivateDelete" runat="server" />
+    <asp:HiddenField ID="hdnNonPrivateDelPermission" runat="server" />
      <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
@@ -34,10 +35,17 @@
             window.location.reload();
         }
 
-        function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {           
+        function wdgOffer_RowSelectionChanged(webDataGrid, evntArgs) {
+            
             var column = evntArgs.getSelectedRows().getItem(0).get_cell(5).get_element().innerText;
-            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val();
+            var objPermission = $('#<%=hdnPrivateDelete.ClientID %>').val(); 
+            var objNonPrivatePermission = $('#<%=hdnNonPrivateDelPermission.ClientID %>').val();
+
             if (column.toUpperCase() == "Y" && objPermission.toUpperCase() == "N") {
+                $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
+            }
+            else if (column.toUpperCase() == "N" && objNonPrivatePermission.toUpperCase() == "N")
+            {
                 $('#<%=btnVoidOffer.ClientID%>').prop('disabled', true);
             }
             else { $('#<%=btnVoidOffer.ClientID%>').prop('disabled', false); }

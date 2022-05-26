@@ -9210,6 +9210,27 @@ namespace HALo.SideCar.Client.Manager
         }
 
         /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = HAloService.GetPlayer_WalletAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_WalletAccountInfo :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Logs the information.
         /// </summary>
         /// <param name="logLevel">The log level.</param>
@@ -11183,6 +11204,11 @@ namespace HALo.SideCar.Client.Manager
         public void PublishMessageToOutbound(DataSet ds)
         {
             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+        }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HAloService.ImageToDatabase(playerID, playerImage, IDimage);
         }
     }
 

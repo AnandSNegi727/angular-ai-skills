@@ -690,6 +690,16 @@ namespace HALo.SideCar.Business
 
         private const string RESULT = "RESULT";
         private const string OUTPUT_PARAM = "@Success";
+
+        /// <summary>
+        /// The player wallet account procedure
+        /// </summary>
+        private const string PLAYER_WALLET_ACCOUNT_PROCEDURE = "usp_PlayerWalletFlagValidate_sel";
+        /// <summary>
+        /// The parameter player wallet
+        /// </summary>
+        private const string PARAM_PLAYER_WALLET = "WalletFlagValue";
+
         #region DataAccess
 
         #region Public Variables
@@ -2478,22 +2488,23 @@ namespace HALo.SideCar.Business
         /// System.Byte[].
         /// </returns>
         private static byte[] getImage(string playerId)
-        {
-            long playerID;
+        {            
             byte[] img = null;
+            string imageType = "I";          
             try
             {
-                playerID = Convert.ToInt64(playerId);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Get");
 
-                string imageType = "P";
-                SideCarTableAdapters.Patronimages_GetTableAdapter imgAdptr = new SideCarTableAdapters.Patronimages_GetTableAdapter();
-                SideCar.Patronimages_GetDataTable objImgTbl = new SideCar.Patronimages_GetDataTable();
-                imgAdptr.Fill(objImgTbl, playerID, imageType);
-                foreach (var item in objImgTbl)
+                db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerId);
+                db.AddInParameter(dbCommand, "@ImageType", DbType.String, imageType);
+
+                using (IDataReader dbRead = db.ExecuteReader(dbCommand))
                 {
-                    if (!item.IsPlayerImageNull())
+                    if (dbRead.Read())
                     {
-                        img = item.PlayerImage;
+                        img = dbRead["IDImage"] != System.DBNull.Value ? (byte[])dbRead["IDImage"] : null;
                     }
                 }
             }
@@ -17190,6 +17201,42 @@ namespace HALo.SideCar.Business
             return result;
         }
 
+        /// <summary>
+        /// Gets the player wallet account.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
+            try
+            {
+                if (playerID != 0)
+                {
+                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
+                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
+                    db.ExecuteNonQuery(dbCommand);
+                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
+                    result = Convert.ToBoolean(output);
+                }
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return result;
+        }
 
         /// <summary>
         /// Gets the event block details.
@@ -19233,6 +19280,41 @@ namespace HALo.SideCar.Business
           
         }
 
+        public static int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Insert");
+            int result = 0;
+
+            db.AddInParameter(dbCommand, "@Createdby", DbType.String, LOYALTY_LITE);
+            db.AddInParameter(dbCommand, "@Updatedby", DbType.String, LOYALTY_LITE);
+            db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);
+
+            if (playerImage.Length > 0)
+                db.AddInParameter(dbCommand, "@PlayerImage", DbType.Binary, playerImage);
+
+            if (IDimage.Length > 0)
+                db.AddInParameter(dbCommand, "@IDImage", DbType.Binary, IDimage);
+            dbCommand.CommandTimeout = 120;
+            try
+            {
+                result = db.ExecuteNonQuery(dbCommand);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);                
+            }
+            return result;
+
+        }
 
         private static IEnumerable<SqlDataRecord> CreateSqlDataRecords(IEnumerable<Ati.Buckets.Models.TVParameters.UserTransactionLogDetail> userTransactionLogDetails)
         {

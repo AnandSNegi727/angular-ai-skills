@@ -41,6 +41,7 @@ namespace HALo.SideCar.Client.UserControls
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
+        private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -104,6 +105,8 @@ namespace HALo.SideCar.Client.UserControls
         }
         #endregion
 
+        public string IDImageBase64Value { get; set; }
+
         public uctlEnrollPlayer()
         {
             InitializeComponent();
@@ -147,6 +150,12 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsDupeCheckDone = false;
             App.EnrollmentDefaultList = clientManager.GetEnrollmentDefaultList();
             ClientManager.IsEnrollClicked = false;
+
+            //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
+            var DisplayCaptureIdImageConfig = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(DISPLAYCAPTUREIDIMAGE));
+            if (DisplayCaptureIdImageConfig != null && !DisplayCaptureIdImageConfig.ConfigValue1.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
+                BtnCaptureIDImage.Visibility = Visibility.Hidden;
+
             if (ClientManager.EnrollmentMode == EditMode)
             {
                 PlayerId = ClientManager.AccountDetails.PlayerId;
@@ -156,6 +165,15 @@ namespace HALo.SideCar.Client.UserControls
                 BindEnrollmentTypeList();
                 BindSuffix(ClientManager.PropertyID);
                 BindPrefixType(ClientManager.PropertyID);
+
+                #region ID Image Scan
+                if (ClientManager.AccountDetails.Image != null && ClientManager.AccountDetails.Image.Length > 0)
+                {
+                    IDImageBase64Value = Convert.ToBase64String(ClientManager.AccountDetails.Image, 0, ClientManager.AccountDetails.Image.Length);
+                    SetIdImageScan(IDImageBase64Value);
+                }
+
+                #endregion
 
                 if (Info.EnrollmentTypeId != 0)
                 {
@@ -265,11 +283,6 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlEnrollPlayer CloseButton_Click -->" + ex.Message);
             }
-        }
-
-        private void BtnClearRescan_Click(object sender, RoutedEventArgs e)
-        {
-
         }
 
         private void btnEnrollandPrint_Click(object sender, RoutedEventArgs e)
@@ -695,7 +708,14 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 if (stkpnlPIN.IsVisible)
                     pin.Save(PlayerId);
-             
+
+                if (!string.IsNullOrEmpty(IDImageBase64Value))
+                {
+                    byte[] playerIDImage = new byte[0];
+                    byte[] CardIDImageBytes = System.Convert.FromBase64String(IDImageBase64Value);
+                    int resultInsert = clientManager.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
+                }
+
                 if (IsUpdate)
                 {
                     SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
@@ -2080,7 +2100,7 @@ namespace HALo.SideCar.Client.UserControls
             }
             btnEnrollandPrint.Visibility = Visibility.Collapsed;
             btnEnrollOnly.Content = "Save";
-            #endregion
+            #endregion            
         }
 
         public void GetEnrollmentRequiredField(long SelectedValues)
@@ -2317,7 +2337,7 @@ namespace HALo.SideCar.Client.UserControls
             if (EnrollmentTypeComboBox.SelectedIndex != 0)
             {
                 TotalPanel.Visibility = Visibility.Visible;
-                BtnClearRescan.Visibility = Visibility.Visible;                
+                BtnClearRescan.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
                     if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
@@ -2639,7 +2659,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 //ID image scan
                 ClientManager.IsIdImageScanEnabled = true;
-                CaptureIDImageScanProcess();
+                CaptureIDImageScanProcess(ScannerOption.CardScanRescan.ToString());
             }
             else
             {
@@ -2657,40 +2677,43 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void CaptureIDImageScanProcess()
+        private void CaptureIDImageScanProcess(string scannerOption)
         {
-            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();
+            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();          
 
-            this.DataContext = _viewModel;            
-
-            string base64value = _viewModel.GetImageData(ScannerOption.CardScanRescan.ToString());
+            string base64value = _viewModel.GetImageData(scannerOption);
 
             if (!string.IsNullOrWhiteSpace(base64value))
             {
-                ClientManager.IsIdImageScanEnabled = false;
-                BitmapImage img = new BitmapImage();
-                img.BeginInit();
-                img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
-                img.CacheOption = BitmapCacheOption.OnLoad;
-                img.EndInit();
-                PlayerImage.Source = img;
-                ImagePopup.PlayerEnrollmentImage.Source = img;
-                ImagePopup.messageTextCaptureImage.Text = String.Empty;
-                PlayerImage.Visibility = Visibility.Visible;                
+                SetIdImageScan(base64value);
             }
             else
             {
                 if (ClientManager.IsIdImageScanEnabled)
-                {
-                    Thread.Sleep(5000);
+                {                    
                     Application.Current.Dispatcher.BeginInvoke(
                         DispatcherPriority.Background,
-                        new Action(() => CaptureIDImageScanProcess()));
+                        new Action(() => CaptureIDImageScanProcess(scannerOption)));
                 }
             }
-           
+
         }
-        
+
+        private void SetIdImageScan(string base64value)
+        {
+            IDImageBase64Value = base64value;
+            ClientManager.IsIdImageScanEnabled = false;
+            BitmapImage img = new BitmapImage();
+            img.BeginInit();
+            img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
+            img.CacheOption = BitmapCacheOption.OnLoad;
+            img.EndInit();
+            PlayerImage.Source = img;
+            ImagePopup.PlayerEnrollmentImage.Source = img;
+            ImagePopup.messageTextCaptureImage.Text = String.Empty;
+            PlayerImage.Visibility = Visibility.Visible;
+        }
+
         #endregion
 
         /// <summary>
@@ -2947,13 +2970,14 @@ namespace HALo.SideCar.Client.UserControls
         {
             ImagePopup.Visibility = Visibility.Visible;
             ClientManager.IsIdImageScanEnabled = true;
-            ImagePopup.DialogTitleLabel.Text= CAPTUREIMAGEPREVIEW;
+            ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
-
+            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
             //ID Image scan process
             Application.Current.Dispatcher.BeginInvoke(
                     DispatcherPriority.Background,
-                    new Action(() => CaptureIDImageScanProcess()));
+                    new Action(() => CaptureIDImageScanProcess(ScannerOption.CardImageCapture.ToString())));
 
         }
 
@@ -2962,6 +2986,8 @@ namespace HALo.SideCar.Client.UserControls
             ImagePopup.Visibility = Visibility.Visible;
             ImagePopup.DialogTitleLabel.Text = IMAGEPREVIEW;
             ImagePopup.messageTextCaptureImage.Text = String.Empty;
+
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
         }
     }
 }
