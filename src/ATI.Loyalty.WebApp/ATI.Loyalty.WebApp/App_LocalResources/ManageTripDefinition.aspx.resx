@@ -346,7 +346,7 @@
     <value>At least one property need to be selected.</value>
   </data>
 	<data name="SORT_ORDER_SHOULD_NOT_BE_ZERO" xml:space="preserve">
-    <value>Sort order should be greater than 0..</value>
+    <value>Sort order should be greater than 0.</value>
   </data>
 
 </root>
