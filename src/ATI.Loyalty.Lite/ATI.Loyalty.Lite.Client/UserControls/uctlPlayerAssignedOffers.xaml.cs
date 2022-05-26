@@ -318,6 +318,10 @@ namespace HALo.SideCar.Client.UserControls
                     function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");                    
                 }
                 _enableDeleteBtn = function != null;
+                if (selectedOffer.Status.ToUpper() == "REDEEMED")
+                {
+                    _enableDeleteBtn = false;
+                }
 
                 if (_enableDeleteBtn)
                 {
@@ -356,7 +360,7 @@ namespace HALo.SideCar.Client.UserControls
                     btnOfferReserve.IsEnabled = false;
                     btnOfferReserve.Background = Brushes.Silver;
                 }
-
+             
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {
