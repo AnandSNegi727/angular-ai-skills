@@ -110,9 +110,9 @@ namespace HA.HALo.WebApp
         protected void BtnAddTripDefinition_Click(object sender, EventArgs e)
         {
             lstTrips.SelectedIndex = -1;
-            lstTripSearch.SelectedIndex = -1;
             if (pnlTrip.Visible)
             {
+                pnlTrip.Enabled = true;
                 txtTripName.Enabled = true;
                 txtTripDescription.Enabled = true;
                 txtInactivity.Enabled = true;
@@ -146,6 +146,7 @@ namespace HA.HALo.WebApp
             TripDefinition tripDetails = ApiHelper.RestApiAccess.GetTripById(selectedTripID);
             if (tripDetails != null && pnlTrip.Visible)
             {
+                pnlTrip.Enabled = true;
                 txtTripName.Text = tripDetails.Name;
                 txtTripDescription.Text = tripDetails.Description;
                 txtInactivity.Text = tripDetails.InactivityDays.ToString();
@@ -168,6 +169,7 @@ namespace HA.HALo.WebApp
             DisableControls();
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
+            ResetControls();
         }
 
         /// <summary>
@@ -377,6 +379,12 @@ namespace HA.HALo.WebApp
                 lblMessageGroup.Text = Localize("PROPERTY_SHOULD_NOT_BE_EMPTY");
                 return false;
             }
+            int.TryParse(txtSortOrder.Text, out int sortOrder);
+            if (sortOrder <= 0)
+            {
+                lblMessageGroup.Text = Localize("SORT_ORDER_SHOULD_NOT_BE_ZERO");
+                return false;
+            }
 
             return true;
         }
@@ -386,19 +394,19 @@ namespace HA.HALo.WebApp
             bool isChanged = false;
             try
             {
-                if (lstTripSearch.SelectedIndex >= 0)
+                if (lstTrips.SelectedIndex >= 0)
                 {
-                    TripsModelsRef.TripDefinition tripDefinition = ApiHelper.RestApiAccess.GetTripById(Convert.ToInt64(lstTripSearch.SelectedValue));
+                    TripsModelsRef.TripDefinition tripDefinition = ApiHelper.RestApiAccess.GetTripById(Convert.ToInt64(lstTrips.SelectedValue));
                     if (tripDefinition != null)
                     {
                         if (!string.Equals(tripDefinition.Name, txtTripName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
-                            && string.Equals(tripDefinition.Description, txtTripDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
-                            && tripDefinition.TripTypeMasterID.Equals(Convert.ToInt64(ddlTripType.SelectedValue))
-                            && tripDefinition.MaxDays.Equals(Convert.ToInt32(txtMaxDays.Text))
-                            && tripDefinition.InactivityDays.Equals(Convert.ToInt32(txtInactivity.Text))
-                            && tripDefinition.SortOrder.Equals(Convert.ToInt32(txtSortOrder.Text))
-                            && tripDefinition.Active.Equals(chkActive.Checked)
-                            && IsPropertyChanged(tripDefinition.PropertyGroups))
+                            || !string.Equals(tripDefinition.Description, txtTripDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !tripDefinition.TripTypeMasterID.Equals(Convert.ToInt64(ddlTripType.SelectedValue))
+                            || !tripDefinition.MaxDays.Equals(Convert.ToInt32(txtMaxDays.Text))
+                            || !tripDefinition.InactivityDays.Equals(Convert.ToInt32(txtInactivity.Text))
+                            || !tripDefinition.SortOrder.Equals(Convert.ToInt32(txtSortOrder.Text))
+                            || !tripDefinition.Active.Equals(chkActive.Checked)
+                            || IsPropertyChanged(tripDefinition.PropertyGroups))
                         {
                             isChanged = true;
                         }
@@ -543,6 +551,8 @@ namespace HA.HALo.WebApp
                 txtIncludedTripProperties.Enabled = false;
                 txtNotIncludedTripProperties.Text = string.Empty;
                 txtNotIncludedTripProperties.Enabled = false;
+
+                pnlTrip.Enabled = false;
             }
         }
 
@@ -572,6 +582,7 @@ namespace HA.HALo.WebApp
                     }
                 }
 
+                lstTripPropertiesIncluded.Items.Clear();
                 if (propertiesIncluded != null && propertiesIncluded.Count != 0)
                 {
                     lstTripPropertiesIncluded.DataSource = propertiesIncluded.OrderBy(p => p.Name);
@@ -580,6 +591,7 @@ namespace HA.HALo.WebApp
                     lstTripPropertiesIncluded.DataBind();
                 }
 
+                lstTripPropertiesNotIncluded.Items.Clear();
                 if (propertiesNotIncluded != null && propertiesNotIncluded.Count != 0)
                 {
                     lstTripPropertiesNotIncluded.DataSource = propertiesNotIncluded.OrderBy(p => p.Name);

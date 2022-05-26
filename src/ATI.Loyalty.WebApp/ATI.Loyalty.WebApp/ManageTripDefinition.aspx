@@ -45,10 +45,6 @@
                 selectionEl = document.getElementById('<%= lstTrips.ClientID %>');
                 tb = document.getElementById('<%= txtFilter.ClientID %>');
             }
-            else if (sender == 'TripTypeSearch') {
-                selectionEl = document.getElementById('<%= lstTripSearch.ClientID %>');
-                tb = document.getElementById('<%= txtTripTypeSearch.ClientID %>');
-            }
             else if (sender == 'IncludedTripProperties') {
                 selectionEl = document.getElementById('<%= lstTripPropertiesIncluded.ClientID %>');
                 tb = document.getElementById('<%= txtIncludedTripProperties.ClientID %>');
@@ -129,7 +125,7 @@
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstTrips" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True"
-                                            Style="height: 92%; border-top: none;" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"></asp:ListBox>
+                                            Style="height: 87%; border-top: none;" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"></asp:ListBox>
                                     </div>
                                     <div class="col-3" runat="server" visible="false" id="divTripTypeSearch">
                                         <asp:TextBox ID="txtTripTypeSearch" onkeyup="SearchMechanism('TripTypeSearch')" onsearch="SearchMechanism('TripTypeSearch')" TextMode="Search" runat="server" placeholder="Search"
@@ -174,15 +170,15 @@
                                                         <div class="row">
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblMaxDays" runat="server" Text='<%$Resources:MAX_DAYS %>'></asp:Label> <span class="error">*</span>
-                                                                <asp:TextBox ID="txtMaxDays" MaxLength="3" CssClass="form-control form-control-sm" ClientIDMode="Static" TextMode="SingleLine" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                                <asp:TextBox ID="txtMaxDays" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" ClientIDMode="Static" TextMode="SingleLine" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-3 col-md-3">
                                                                 <asp:Label ID="lblInactivity" runat="server" Text='<%$Resources:INACTIVITY_DAYS%>'></asp:Label><span class="error">*</span>
-                                                                <asp:TextBox ID="txtInactivity" MaxLength="3" CssClass="form-control form-control-sm" ClientIDMode="Static" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                                <asp:TextBox ID="txtInactivity" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" ClientIDMode="Static" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-2 col-md-2">
-                                                                <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>'></asp:Label>
-                                                                <asp:TextBox ID="txtSortOrder" MaxLength="3" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
+                                                                <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>'></asp:Label><span class="error">*</span>
+                                                                <asp:TextBox ID="txtSortOrder" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server" ToolTip="Defines the order of Trip Definitions that will be checked for trip rules. If no match is found, the Trip Definition that has the lowest Sort Order will be used."></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-4 col-md-4 mt-3">
                                                                 <div class="row">
@@ -199,10 +195,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="row">
-                                                            <div class="form-group col-12 col-md-12">
-                                                            </div>
-                                                        </div>
+                                                     
                                                         <div class="row">
                                                             <div class="col-5 col-md-5">
                                                                 <asp:Label ID="lblProperty" runat="server" Text='<%$Resources:PROPERTY%>'></asp:Label>
@@ -366,10 +359,6 @@
         function ShowWarningModal() {
             setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
         };
-
-        function HideWarningModal() {
-            $('#ViewWarningModal').modal('hide');
-        };
-
+       
     </script>
 </asp:Content>
