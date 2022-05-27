@@ -63,11 +63,11 @@
 
 <script type="text/javascript">
     function ShowWarningModal() {
-            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
-        };
+        setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+    };
 
-        function HideWarningModal() {
-            $('#ViewWarningModal').modal('hide');
-            $('.modal-backdrop').hide();
-        };
+    function HideWarningModal() {
+        $('#ViewWarningModal').modal('hide');
+        $('.modal-backdrop').hide();
+    };
 </script>
