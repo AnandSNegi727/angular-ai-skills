@@ -132,15 +132,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label lblTripName;
 
         /// <summary>
-        /// TrinNameError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator TrinNameError;
-
-        /// <summary>
         /// txtTripName control.
         /// </summary>
         /// <remarks>
@@ -157,15 +148,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTripDescription;
-
-        /// <summary>
-        /// TripDescriptionError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator TripDescriptionError;
 
         /// <summary>
         /// txtTripDescription control.
@@ -186,15 +168,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label lblTripType;
 
         /// <summary>
-        /// RequiredFieldValidator2 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator2;
-
-        /// <summary>
         /// ddlTripType control.
         /// </summary>
         /// <remarks>
@@ -211,15 +184,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMaxDays;
-
-        /// <summary>
-        /// MaxDaysError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator MaxDaysError;
 
         /// <summary>
         /// txtMaxDays control.
@@ -240,15 +204,6 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Label lblInactivity;
 
         /// <summary>
-        /// InactivityError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator InactivityError;
-
-        /// <summary>
         /// txtInactivity control.
         /// </summary>
         /// <remarks>
@@ -265,15 +220,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSortOrder;
-
-        /// <summary>
-        /// SortError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator SortError;
 
         /// <summary>
         /// txtSortOrder control.
@@ -364,6 +310,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnRemoveOneProperty;
+
+        /// <summary>
+        /// Label1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label Label1;
 
         /// <summary>
         /// txtIncludedTripProperties control.
@@ -463,33 +418,6 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdateProgress updateProgress;
-
-        /// <summary>
-        /// upWarningModal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel upWarningModal;
-
-        /// <summary>
-        /// btnDialogCancel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDialogCancel;
-
-        /// <summary>
-        /// btnDialogOK control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDialogOK;
 
         /// <summary>
         /// lblMessage control.

@@ -52,7 +52,7 @@
                             <div class="col-12 col-md-12">
                                 <table>
                                     <tr>
-                                        <td>Credit </td>
+                                        <td>Credit Limited </td>
                                     </tr>
                                     <tr>
                                         <td></td>

@@ -2129,8 +2129,11 @@ namespace HA.HALo.WebApp
                 {
                     btnReserveOffer.Enabled = Archived ? false : true;
                 }
-                btnViewPlayerOffer.Enabled = true;  
-
+                btnViewPlayerOffer.Enabled = true;
+                if (IsActive.Text.ToUpper() == "REDEEMED")
+                {
+                    btnRemovePlayerOffer.Enabled = false;
+                }
             }
             else
             {

@@ -39,6 +39,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             HighlightTab();         
         }
+
         public void HighlightTab()
         {
             int? tabId = Request.QueryString["tab"] != null ? Convert.ToInt16(Request.QueryString["tab"].ToString()) : 0;
@@ -91,11 +92,24 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripType.aspx", StringComparison.OrdinalIgnoreCase))
             {
-                var tripTypePage = this.Page as ManageTripType;
-                if(tripTypePage != null && !tripTypePage.IsTripTypesUnChanged())
+                ManageTripType tripTypePage = this.Page as ManageTripType;
+                if (tripTypePage != null && !tripTypePage.IsTripTypesUnChanged())
                 {
                     Trip_Action = selected.ID;
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripDefinition.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                ManageTripDefinition tripTypePage = this.Page as ManageTripDefinition;
+                if (tripTypePage != null && tripTypePage.IsTripDefinitionChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
                 }
                 else
                 {
@@ -179,7 +193,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             switch (Trip_Action)
             {
                 case BtnTrip:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
                 case BtnTripType:
@@ -217,6 +231,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnDialogCancel_Click(object sender, EventArgs e)
         {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
+        }
+
+        private void ShowWarningModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
         }
 
     }

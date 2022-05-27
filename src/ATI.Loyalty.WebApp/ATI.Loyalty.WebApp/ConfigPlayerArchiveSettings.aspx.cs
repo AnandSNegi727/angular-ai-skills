@@ -1572,7 +1572,7 @@ namespace HA.HALo.WebApp
             {
                 message.Append((string)GetLocalResourceObject(NumberOfColumnAreInvalid));
             }
-            else if (dsFileContent.Tables[0].Columns[0].ColumnName.Trim() != PlayerId)
+            else if (!dsFileContent.Tables[0].Columns[0].ColumnName.Trim().Equals(PlayerId,StringComparison.InvariantCultureIgnoreCase))
             {
                 message.Append((string)GetLocalResourceObject(PlayerOfColumnMissed));
             }

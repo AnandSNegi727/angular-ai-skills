@@ -46,8 +46,46 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        /// <summary>
+        /// Handles the OnLoaded event of the UserControl_Loaded control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    SetRequiredLabelVisibility(Visibility.Collapsed);
+                }
+            }
+            catch (Exception)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPlayerAddress UctlPlayerAddress_OnLoaded");
+            }
+        }
+
+        private void SetRequiredLabelVisibility(Visibility visibility)
+        {
+            lblTypeRequired.Visibility = visibility;
+            lblIDRequired.Visibility = visibility;
+            lblDOBRequired.Visibility = visibility;
+            lblExpiryRequired.Visibility = visibility;
+            lblCountryRequired.Visibility = visibility;
+            lblStateRequired.Visibility = visibility;
+            lblNationalityRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+        }
+
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if (objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
+            {
+                IsCreditOrLimited = true;
+            }
+
             BindIdentificationType(ClientManager.PropertyID);
             BindCountry(ClientManager.PropertyID, null);
             BindGender();
@@ -55,23 +93,8 @@ namespace HALo.SideCar.Client.UserControls
             SetDefaultIntificationType();
             if (ClientManager.EnrollmentMode == "edit")
             {
-                PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
-                if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    IsCreditOrLimited = true;
-                }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                {
-                    if (objEnrollmentInfo.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (objEnrollmentInfo.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
                     stkpnl.IsEnabled = false;
                     txtIDNumber.IsEnabled = false;
                     txtDOBDate.IsEnabled = false;
@@ -83,7 +106,6 @@ namespace HALo.SideCar.Client.UserControls
                     txtIDNumber.IsEnabled = true;
                     txtDOBDate.IsEnabled = true;
                     GenderComboBox.IsEnabled = true;
-                    lblHeaderMessage.Visibility = Visibility.Collapsed;
                 }
             }
         }

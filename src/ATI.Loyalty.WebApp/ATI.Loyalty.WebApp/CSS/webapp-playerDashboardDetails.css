@@ -265,7 +265,8 @@ input.playerFlag
 
 /* Player Wallet Account */
 .playerFlagWT {
-    background-color: #42A5F5;
+    background-color: #42A5F5 !important;
+    color: #000000 !important;
 }
 
 .playerFlagCmt {

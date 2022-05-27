@@ -4,10 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:lang="clr-namespace:ATI.Loyalty.OfferImport.Resources;assembly=ATI.Loyalty.OfferImport.Resources"
-             mc:Ignorable="d">
-    <Grid>
-        <StackPanel>           
-            <Grid>
+             mc:Ignorable="d" Name="uctUploadFile">
+    <Grid Name="mainGriductUploadFile">
+        <StackPanel Name="stkPanelUploadFile">           
+            <Grid Name="grdUploadFile">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"></RowDefinition>
                     <RowDefinition></RowDefinition>
