@@ -32,7 +32,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 string decryptionKey = ClientManager.EncryptionKey;
                 DataSet ds = clientManager.GetDuplicateAccountDetail(playerID);
-                if (ds.HasData())
+                if (ds.HasData() && ds.Tables[0].Rows.Count > 0)
                 {
                     txtAccount.Text = DBUtil.Parse<string>(ds.Tables[0].Rows[0][GlobalConstants.UNIVERSAL_PLAYER_ID], string.Empty);
                     txtName.Text = DBUtil.Parse<string>(ds.Tables[0].Rows[0][GlobalConstants.PLAYER_NAME], string.Empty);

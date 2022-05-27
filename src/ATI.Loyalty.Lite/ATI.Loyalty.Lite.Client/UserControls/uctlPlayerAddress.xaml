@@ -21,7 +21,6 @@
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <Label x:Name="labelHeader" Grid.Row="0" Grid.Column="0" FontWeight="Bold" FontSize="15px" Content="Address" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                        <Label x:Name="lblHeaderMessage" Grid.Row="0" FontWeight="Bold" Foreground="#ff0000" Visibility="Collapsed"  FontSize="12px"  HorizontalAlignment="Left" Grid.ColumnSpan="2" Margin="121,3,0,-3" Grid.RowSpan="2" />
                     </Grid>
                 </StackPanel>
                 <StackPanel Name="stkpnl" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="0 0 0 0">

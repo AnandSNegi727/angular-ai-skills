@@ -49,6 +49,7 @@ namespace HALo.SideCar.Client.UserControls
         /// 
 
         private bool IsOldTempAddress = false;
+
         public uctlPlayerAddress()
         {
             InitializeComponent();
@@ -63,12 +64,26 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
+                }
+                else
+                {
+                    stkpnl.IsEnabled = true;
+                }
 
             }
             catch (Exception)
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPlayerAddress UctlPlayerAddress_OnLoaded");
             }
+        }
+
+        private void SetRequiredMessageVisibility(Visibility visibility)
+        {
+            lblTypeRequired.Visibility = lblAddress1Required.Visibility = lblAddress2Required.Visibility = lblCityRequired.Visibility = lblCountryRequired.Visibility = lblStateRequired.Visibility = lblZipRequired.Visibility = labelMessage.Visibility = visibility;
         }
 
         /// <summary>
@@ -417,25 +432,6 @@ namespace HALo.SideCar.Client.UserControls
                 if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
                 {
                     IsCreditOrLimited = true;
-                }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                {
-                    if (objEnrollmentInfo.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (objEnrollmentInfo.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    stkpnl.IsEnabled = false;
-                }
-                else
-                {
-                    stkpnl.IsEnabled = true;
-                    lblHeaderMessage.Visibility = Visibility.Collapsed;
                 }
 
                 chkTempAddress.IsEnabled = txtDOBDate.IsEnabled = txtExpiryDate.IsEnabled = !UIHelper.IsRestrictedAction(Restrictions.AddTemporaryAddress, out exclusionPlanName);

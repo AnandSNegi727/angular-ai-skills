@@ -330,4 +330,25 @@
   <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
     <value>Trip Definition saved successfully.</value>
   </data>
+  <data name="TRIP_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip Name cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip type must be selected.</value>
+  </data>
+  <data name="MAXDAYS_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Max # of days in a Trip should be greater than 0.</value>
+  </data>
+  <data name="INACTIVITY_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Inactivity days should be greater than 0.</value>
+  </data>
+  <data name="PROPERTY_SHOULD_NOT_BE_EMPTY" xml:space="preserve">
+    <value>At least one property need to be selected.</value>
+  </data>
+  <data name="SORT_ORDER_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Sort order should be greater than 0.</value>
+  </data>
+  <data name="SELECT_TRIP_TYPE" xml:space="preserve">
+    <value>Select Trip Type</value>
+  </data>
 </root>
