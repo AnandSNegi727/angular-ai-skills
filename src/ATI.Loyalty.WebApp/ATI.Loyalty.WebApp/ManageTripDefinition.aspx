@@ -255,6 +255,7 @@
                         <asp:HiddenField ID="hidGroupName" runat="server" />
                         <asp:HiddenField ID="hidbtnAdd" runat="server" />
                         <asp:HiddenField ID="hdnSelectedBucket" runat="server" Value="" />
+                        <asp:HiddenField ID="hdnSelectedTripId" Value="" runat="server" ClientIDMode="Static" />
 
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
@@ -311,7 +312,8 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="form-group col-12 col-md-12 text-center">
-                            <asp:Label ID="MessageLabel" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblInactivityDays" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblTripNotSelected" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Please select a trip definition to proceed." CssClass="displayNone"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -346,14 +348,26 @@
 
                     if (parseInt(InactivityDays) > parseInt(maxDays)) {
                         $("#txtInactivity").val("");
-                        LaunchAlertPopUp();
+                        LaunchAlertPopUp(null);
                     }
                 });
             });
         });
 
-        function LaunchAlertPopUp() {
-            $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+        function LaunchAlertPopUp(sender) {
+            var isTripSelected = $("#hdnSelectedTripId").val() != "0" ? true : false;
+            if (sender != null && !isTripSelected) {
+                $('#lblInactivityDays').hide();
+                $('#lblTripNotSelected').show();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+                return false;
+            }
+            else if (sender == null) {
+                $('#lblInactivityDays').show();
+                $('#lblTripNotSelected').hide();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            return true;
         }
 
         function ShowWarningModal() {

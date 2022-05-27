@@ -105,8 +105,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripDefinition.aspx", StringComparison.OrdinalIgnoreCase))
             {
-                ManageTripDefinition tripTypePage = this.Page as ManageTripDefinition;
-                if (tripTypePage != null && tripTypePage.IsTripDefinitionChanged())
+                ManageTripDefinition tripDefinition = this.Page as ManageTripDefinition;
+                if (tripDefinition != null && tripDefinition.IsTripDefinitionChanged())
                 {
                     Trip_Action = selected.ID;
                     ShowWarningModal();
@@ -150,7 +150,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripStart:
                     btnTripStart.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4&trpId={(this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value}");
                     break;
 
                 case BtnTripPropertyGroup:

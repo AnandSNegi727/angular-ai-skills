@@ -411,6 +411,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.HiddenField hdnSelectedBucket;
 
         /// <summary>
+        /// hdnSelectedTripId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnSelectedTripId;
+
+        /// <summary>
         /// updateProgress control.
         /// </summary>
         /// <remarks>
@@ -438,12 +447,21 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Button btnCancelMessage;
 
         /// <summary>
-        /// MessageLabel control.
+        /// lblInactivityDays control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label MessageLabel;
+        protected global::System.Web.UI.WebControls.Label lblInactivityDays;
+
+        /// <summary>
+        /// lblTripNotSelected control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTripNotSelected;
     }
 }
