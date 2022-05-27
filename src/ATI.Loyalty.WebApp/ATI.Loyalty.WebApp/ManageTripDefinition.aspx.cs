@@ -91,6 +91,7 @@ namespace HA.HALo.WebApp
 
                     BindTripTypes();
                     BindPropertyGroup();
+                    ddlTripType.SelectedIndex = 0;
 
                     chkGamingDate.Checked = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                     chkGamingDate.Enabled = false;
@@ -356,7 +357,7 @@ namespace HA.HALo.WebApp
                 lblMessageGroup.Text = Localize("TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER");
                 return false;
             }
-            if (ddlTripType.SelectedIndex < 0)
+            if (ddlTripType.SelectedIndex <= 0)
             {
                 lblMessageGroup.Text = Localize("TRIP_TYPE_CANNOT_BE_LEFT_BLANK");
                 return false;
@@ -618,6 +619,7 @@ namespace HA.HALo.WebApp
                     ddlTripType.DataValueField = "ID";
                     ddlTripType.DataBind();
                 }
+                ddlTripType.Items.Insert(0, new ListItem() { Text = Localize("SELECT_TRIP_TYPE"), Value = "0" });
 
                 if (!tripTypeId.Equals(0)) { ddlTripType.SelectedValue = tripTypeId.ToString(); }
             }
