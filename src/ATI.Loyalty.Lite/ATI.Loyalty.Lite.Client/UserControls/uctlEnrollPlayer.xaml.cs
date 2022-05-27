@@ -207,7 +207,7 @@ namespace HALo.SideCar.Client.UserControls
                     lblHeaderMessage.Content = "Update Allowed with Permission Only for Credit/Limited Player";
                     lblHeaderMessage.Visibility = Visibility.Visible;
                     SetControlsEnable(false);
-                    UpdateIdentityControlsVisiblity(Visibility.Collapsed);
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
                 }
                 else
                 {
@@ -232,7 +232,7 @@ namespace HALo.SideCar.Client.UserControls
             this.addPlayerAuthPopUp.AuthorizationConfirmed += new uctlAuthorizationBox.authorizationconfirmed(addPlayerAuthPopUp_AuthorizationConfirmed);
         }
 
-        private void UpdateIdentityControlsVisiblity(Visibility visibility)
+        private void SetRequiredMessageVisibility(Visibility visibility)
         {
             lblPrefixRequired.Visibility = visibility;
             lblFirstRequired.Visibility = visibility;
