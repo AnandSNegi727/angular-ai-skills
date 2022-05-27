@@ -99,5 +99,51 @@ namespace HA.HALo.WebApp
             }
         }
 
+        /// <summary>
+        /// Binds the listbox.
+        /// </summary>
+        /// <param name="lstObject">The list box object.</param>
+        /// <param name="dataBinder">The data binder.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="text">The text.</param>       
+        public static void BindListBox(ListBox lstObject, object dataBinder, string text, string value)
+        {
+            try
+            {
+                lstObject.DataSource = dataBinder;
+                lstObject.DataTextField = text;
+                lstObject.DataValueField = value;
+                lstObject.DataBind();               
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        /// <summary>
+        /// Add tool tip to the listbox items.
+        /// </summary>
+        /// <param name="lstObject">The list box object.</param>        
+        public static void AddTooltipOnListboxItems(ListBox lstObject)
+        {
+            try
+            {
+                if(lstObject != null)
+                {
+                    //Tooltip for all items of listbox
+                    foreach (ListItem lst in lstObject.Items)
+                    {
+                        lst.Attributes.Add("title", lst.Text);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+
     }
 }
