@@ -3,6 +3,7 @@ using HALo.SideCar.Client.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,14 +32,8 @@ namespace HALo.SideCar.Client.UserControls
             try
             {
                 long PlayerID = ClientManager.AccountDetails.PlayerId;
-                // bool result = ClientManager.CheckDeceasedFlag(PlayerID);
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") != null)
-                {
-                    lblLT.Visibility = Visibility.Collapsed;
-                    lblLT2.Visibility = Visibility.Collapsed;
-                    lblLT3.Visibility = Visibility.Visible;
-                    txtBlockOpenContactInfo.Visibility = Visibility.Visible;
-                }
+                lblLT3.Visibility = Visibility.Visible;
+                txtBlockOpenContactInfo.Visibility = Visibility.Visible;
             }
             catch (Exception ex)
             {
@@ -66,6 +61,12 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlagPlayerLT CloseButton_Click -->" + ex.Message);
             }
+        }
+
+        private void Editbutton_Click(object sender, RoutedEventArgs e)
+        {
+            ClientManager.EnrollmentMode = "edit";
+            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
         }
     }
 }

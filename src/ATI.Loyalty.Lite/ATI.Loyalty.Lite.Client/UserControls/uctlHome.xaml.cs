@@ -2112,24 +2112,10 @@ namespace HALo.SideCar.Client.UserControls
                             ADGroupFunctions function2 =
                                     ClientManager.allowedPermissions.Find(
                                         a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITSTANDARDACCOUNT);
-                            if (objEnrollmentInfo != null && function1 != null && function2 != null)
+                            if ((objEnrollmentInfo != null && function1 != null && function2 != null) || objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
                             {
                                 ClientManager.EnrollmentMode = "edit";
                                 Show_UserControl(UIHelper.EnrollPlayer);
-                            }
-                            else if (objEnrollmentInfo.IsCredit)
-                            {
-                                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITCREDITACCOUNT);
-                                if (function == null)
-                                {
-                                    ClientManager.Message = "Player not authorized";
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                }
-                                else
-                                {
-                                    ClientManager.EnrollmentMode = "edit";
-                                    Show_UserControl(UIHelper.EnrollPlayer);
-                                }
                             }
                             else if (objEnrollmentInfo.EnrollmentName.ToUpper() == "STANDARD")
                             {

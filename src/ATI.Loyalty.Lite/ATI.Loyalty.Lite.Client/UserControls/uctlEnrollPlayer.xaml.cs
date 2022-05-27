@@ -177,7 +177,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (Info.EnrollmentTypeId != 0)
                 {
-                    if ((Info.IsCredit) || (Info.IsLimited))
+                    if (Info.IsCredit || Info.IsLimited)
                     {
                         IsCreditOrLimited = true;
                     }
@@ -202,31 +202,12 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     EnrollmentTypeComboBox.IsEnabled = false;
                 }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    if (Info.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (Info.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    labelIdentification.IsEnabled = false;
-                    labelAddress.IsEnabled = false;
-                    PrefixTypeComboBox.IsEnabled = false;
-                    EnrollmentPropertyComboBox.IsEnabled = false;
-                    txtFirstName.IsEnabled = false;
-                    txtInitialName.IsEnabled = false;
-                    txtLastName.IsEnabled = false;
-                    SuffixComboBox.IsEnabled = false;
-                    txtBirthDateEditor.IsEnabled = false;
-                    GenderComboBox.IsEnabled = false;
-                    txtSocialSecurity.IsEnabled = false;
-                    chkNonUsCitizen.IsEnabled = false;
-                    txtOccupation.IsEnabled = false;
+                    lblHeaderMessage.Content = "Update Allowed with Permission Only for Credit/Limited Player";
+                    lblHeaderMessage.Visibility = Visibility.Visible;
+                    SetControlsEnable(false);
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
                 }
                 else
                 {
@@ -249,6 +230,44 @@ namespace HALo.SideCar.Client.UserControls
                 BindEnrollmentTypeList();
             }
             this.addPlayerAuthPopUp.AuthorizationConfirmed += new uctlAuthorizationBox.authorizationconfirmed(addPlayerAuthPopUp_AuthorizationConfirmed);
+        }
+
+        private void SetRequiredMessageVisibility(Visibility visibility)
+        {
+            lblPrefixRequired.Visibility = visibility;
+            lblFirstRequired.Visibility = visibility;
+            lblMiddleRequired.Visibility = visibility;
+            lblLastRequired.Visibility = visibility;
+            lblSuffixRequired.Visibility = visibility;
+            lblBirthDateRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+            lblOccupationRequired.Visibility = visibility;
+        }
+
+        private void SetControlsEnable(bool isEnabled)
+        {
+            labelIdentification.IsEnabled = isEnabled;
+            labelAddress.IsEnabled = isEnabled;
+            labelTelephone.IsEnabled = isEnabled;
+            labelHeaderSMS.IsEnabled = isEnabled;
+            labelSocialNetwork.IsEnabled = isEnabled;
+            labelEmailAddress.IsEnabled = isEnabled;
+            PrefixTypeComboBox.IsEnabled = isEnabled;
+            EnrollmentPropertyComboBox.IsEnabled = isEnabled;
+            txtFirstName.IsEnabled = isEnabled;
+            txtInitialName.IsEnabled = isEnabled;
+            txtLastName.IsEnabled = isEnabled;
+            SuffixComboBox.IsEnabled = isEnabled;
+            txtBirthDateEditor.IsEnabled = isEnabled;
+            GenderComboBox.IsEnabled = isEnabled;
+            txtSocialSecurity.IsEnabled = isEnabled;
+            chkNonUsCitizen.IsEnabled = isEnabled;
+            txtOccupation.IsEnabled = isEnabled;
+            PlayerImage.IsEnabled = isEnabled;
+            BtnClearRescan.IsEnabled = isEnabled;
+            BtnCaptureIDImage.IsEnabled = isEnabled;
+            EnrollmentTypeComboBox.IsEnabled = isEnabled;
+            stkpnlButttons.IsEnabled = isEnabled;
         }
 
         protected void GetMaxLenghtForFnLName()
@@ -1916,7 +1935,7 @@ namespace HALo.SideCar.Client.UserControls
                         string decryptionKey = ClientManager.EncryptionKey;
                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
                         this.ExistingSSN = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : this.FormatNumberToSSN(Originalvalue.Replace("-", string.Empty));
-                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                         {
                             txtSocialSecurity.IsEnabled = false;
                             chkNonUsCitizen.IsEnabled = false;
@@ -2340,7 +2359,7 @@ namespace HALo.SideCar.Client.UserControls
                 BtnClearRescan.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
-                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                     {
                         BtnClearRescan.IsEnabled = false;
                     }

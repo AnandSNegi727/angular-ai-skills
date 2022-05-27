@@ -326,6 +326,7 @@
     <Compile Include="DAL\Interfaces\IPlayerDAL.cs" />
     <Compile Include="DAL\PlayerDAL.cs" />
     <Compile Include="Enums\BucketStatus.cs" />
+    <Compile Include="Enums\PlayerFlagType.cs" />
     <Compile Include="Interface\IPlayerManager.cs" />
     <Compile Include="Managers\PlayerManager.cs" />
     <Compile Include="DBNullChecker.cs" />
