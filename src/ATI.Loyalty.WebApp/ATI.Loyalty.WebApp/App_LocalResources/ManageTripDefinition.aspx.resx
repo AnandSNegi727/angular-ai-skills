@@ -328,8 +328,12 @@
     <value>Trip name cannot contain special characters.</value>
   </data>
   <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
-    <value>Trip Definition saved successfully.</value>
+    <value>The new trip definition is saved and will be applied to player's ongoing/future trips.</value>
   </data>
+	<data name="TRIP_DEFINITION_UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value>The trip definition changes will be applied to the player's ongoing/future trips.</value>
+  </data>
+	
   <data name="TRIP_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
     <value>Trip Name cannot be left blank.</value>
   </data>

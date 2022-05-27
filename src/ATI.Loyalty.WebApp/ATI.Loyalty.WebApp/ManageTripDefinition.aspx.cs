@@ -313,7 +313,7 @@ namespace HA.HALo.WebApp
                     DisableControls();
                     SearchTrips();
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
-                    lblMessageGroup.Text = Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
+                    lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
                 }
                 else
                 {
@@ -467,7 +467,7 @@ namespace HA.HALo.WebApp
                 {
                     foreach (var trip in trips)
                     {
-                        trip.Name = $"{trip.Name} ({trip.SortOrder})";
+                        trip.Name = trip.Active ? $"{trip.Name} ({trip.SortOrder})" : trip.Name;
                         tripDefinitions.Add(trip);
                     }
                 }
