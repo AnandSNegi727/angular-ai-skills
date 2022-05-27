@@ -90,6 +90,8 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        public long SelectedTripId { get; set; }
+
         TripConfigManager objTripConfigMgr = new TripConfigManager();
         #endregion
 
@@ -99,7 +101,14 @@ namespace ATI.Loyalty.WebApp
         {
             if (!IsPostBack)
             {
+                if (Request.QueryString["trpId"] != null
+                    && long.TryParse(Request.QueryString["trpId"], out long tripId))
+                {
+                    SelectedTripId = tripId;
+                }
                 BindTripData();
+                lstTrips.SelectedValue = SelectedTripId.ToString();
+                lstTrips_SelectedIndexChanged(null, null);
             }
         }
 
@@ -162,6 +171,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+
+
                 var trips = ApiHelper.RestApiAccess.GetAllTrips();
                 List<TripsModelsRef.TripDefinition> tripDefinitions = new List<TripsModelsRef.TripDefinition>();
 

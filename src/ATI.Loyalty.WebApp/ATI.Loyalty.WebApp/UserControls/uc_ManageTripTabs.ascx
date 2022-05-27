@@ -12,7 +12,7 @@
             <asp:LinkButton ID="btnTripCriteria" runat="server"  CssClass="nav-link" Text="<%$Resources:TRIP_CRITERIA %>" ToolTip="<%$Resources:TRIP_CRITERIA %>" OnClick="btnTrip_Click" />
         </li>
         <li class="nav-item">
-            <asp:LinkButton ID="btnTripStart" runat="server"  CssClass="nav-link" Text="<%$Resources:TRIP_START %>" ToolTip="<%$Resources:TRIP_START %>" OnClick="btnTrip_Click" />
+            <asp:LinkButton ID="btnTripStart" runat="server"  CssClass="nav-link" Text="<%$Resources:TRIP_START %>" ToolTip="<%$Resources:TRIP_START %>" OnClick="btnTrip_Click" OnClientClick="return LaunchAlertPopUp(this)" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnTripPropertyGroup" runat="server"  CssClass="nav-link" Text="<%$Resources:PROPERTY_GROUPS %>" ToolTip="<%$Resources:PROPERTY_GROUPS %>" OnClick="btnTrip_Click" />
@@ -63,11 +63,11 @@
 
 <script type="text/javascript">
     function ShowWarningModal() {
-        setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
-    };
+            setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
 
-    function HideWarningModal() {
-        $('#ViewWarningModal').modal('hide');
-        $('.modal-backdrop').hide();
-    };
+        function HideWarningModal() {
+            $('#ViewWarningModal').modal('hide');
+            $('.modal-backdrop').hide();
+        };
 </script>

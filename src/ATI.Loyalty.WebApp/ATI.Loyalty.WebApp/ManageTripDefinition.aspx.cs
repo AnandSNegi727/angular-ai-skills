@@ -95,6 +95,7 @@ namespace HA.HALo.WebApp
 
                     chkGamingDate.Checked = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                     chkGamingDate.Enabled = false;
+                    hdnSelectedTripId.Value = "0";
                 }
             }
             else
@@ -153,10 +154,11 @@ namespace HA.HALo.WebApp
                 txtInactivity.Text = tripDetails.InactivityDays.ToString();
                 txtMaxDays.Text = tripDetails.MaxDays.ToString();
                 chkActive.Checked = tripDetails.Active;
-                txtSortOrder.Text = tripDetails.SortOrder.ToString();
+                txtSortOrder.Text = tripDetails.Active ? tripDetails.SortOrder.ToString() : String.Empty;
                 chkGamingDate.Checked = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                 BindTripTypes(tripDetails.TripTypeMasterID);
                 BindPropertyGroup(tripDetails.PropertyGroups);
+                hdnSelectedTripId.Value = $"{selectedTripID}";
             }
         }
 
