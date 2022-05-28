@@ -69,8 +69,8 @@
                                 <div class="row form-group">
                                     <div class="col-3" id="divTripsSearch" runat="server">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
-                                            <asp:ListItem Text="All" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="All" Value="All" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="Active" Value="Active" ></asp:ListItem>
                                             <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripStart')" onsearch="SearchMechanism('TripStart')" runat="server" placeholder="Search"
