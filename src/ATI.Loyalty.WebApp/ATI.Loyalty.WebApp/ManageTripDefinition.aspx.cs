@@ -519,6 +519,7 @@ namespace HA.HALo.WebApp
                 txtIncludedTripProperties.Enabled = true;
                 txtNotIncludedTripProperties.Text = string.Empty;
                 txtNotIncludedTripProperties.Enabled = true;
+                hdnSelectedTripId.Value = "0";
             }
             lblMessageGroup.Text = string.Empty;
             btnSave.Visible = true;
