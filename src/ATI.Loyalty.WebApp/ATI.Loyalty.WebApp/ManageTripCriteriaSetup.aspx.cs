@@ -22,7 +22,14 @@ namespace ATI.Loyalty.WebApp
     {
         #region Declarations
         private GroupPermissionInfo groupPermission = null;
-        enum ActiveFilter { Active, Inactive, All }     
+        enum ActiveFilter { Active, Inactive, All }
+        public enum ListBoxOperationType
+        {
+            AddOne,
+            AddAll,
+            RemoveOne,
+            RemoveAll
+        }
 
         private const string COUNTRY = "Country";
         private const string STATE = "State";
@@ -81,8 +88,25 @@ namespace ATI.Loyalty.WebApp
             txtTripCriteriaTripType.Text = string.Empty;
             txtTripCriteriaTripName.Text = string.Empty;
             txtTripCriteriaTripDescription.Text = string.Empty;
-            lblTripCriteriaErrorMessage.Text = string.Empty;
+            lblTripCriteriaErrorMessage.Text = string.Empty;                       
 
+            ddlcountry.Enabled = Enabled;
+            foreach(ListItem item in ddlcountry.Items)
+            {
+                if(item.Text.Equals(COUNTRY_UNITED_STATES, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    ddlcountry.SelectedValue = item.Value;
+                    FillStatesNotIncluded(Convert.ToInt64(item.Value));                    
+                    break;
+                }
+            }
+
+            SetControlStatePanel(Enabled);
+            SetControlCityPanel(Enabled);
+        }
+
+        private void SetControlStatePanel(bool Enabled)
+        {
             txtStateIncluded.Enabled = Enabled;
             txtStateIncluded.Text = string.Empty;
             lstStateIncluded.Enabled = Enabled;
@@ -91,6 +115,17 @@ namespace ATI.Loyalty.WebApp
             txtStateNotIncluded.Text = string.Empty;
             lstStateNotIncluded.Enabled = Enabled;
 
+            lstStateIncluded.Items.Clear();
+            lstStateIncluded.DataSource = null;
+            lstStateIncluded.DataBind();
+
+            lstStateNotIncluded.Items.Clear();
+            lstStateNotIncluded.DataSource = null;
+            lstStateNotIncluded.DataBind();
+        }
+
+        private void SetControlCityPanel(bool Enabled)
+        {
             txtCityIncluded.Text = string.Empty;
             txtCityIncluded.Enabled = Enabled;
             lstCityIncluded.Enabled = Enabled;
@@ -99,18 +134,10 @@ namespace ATI.Loyalty.WebApp
             txtCityNotIncluded.Enabled = Enabled;
             lstCityNotIncluded.Enabled = Enabled;
 
-            ddlcountry.Enabled = Enabled;
-            ddlcountry.SelectedIndex = -1;
-
-            lstStateIncluded.Items.Clear();
-            lstStateIncluded.DataSource = null;
-            lstStateIncluded.DataBind();
             lstCityIncluded.Items.Clear();
             lstCityIncluded.DataSource = null;
             lstCityIncluded.DataBind();
-            lstStateNotIncluded.Items.Clear();
-            lstStateNotIncluded.DataSource = null;
-            lstStateNotIncluded.DataBind();
+
             lstCityNotIncluded.Items.Clear();
             lstCityNotIncluded.DataSource = null;
             lstCityNotIncluded.DataBind();
@@ -191,11 +218,7 @@ namespace ATI.Loyalty.WebApp
                         ddlcountry.SelectedValue = tripDetails.Country.CountryCodeMasterID.ToString();
                         FillStatesNotIncluded(tripDetails.Country.CountryCodeMasterID);
                         pnlState.Enabled = true;
-                    }       
-                    else
-                    {
-                        pnlState.Enabled = false;
-                    }
+                    }                                               
 
                     if(tripDetails.States != null && tripDetails.States.Count > 0)
                     {
@@ -268,27 +291,21 @@ namespace ATI.Loyalty.WebApp
                         {
                             IncludedCityCodeIds.Add(Convert.ToInt64(item.Value));
                         }
-                        UIUtility.RemoveAlreadyExistingItemsFromListbox(IncludedCityCodeIds, lstCityNotIncluded);
+                        UIUtility.RemoveAlreadyExistingItemsFromListbox(IncludedCityCodeIds, lstCityNotIncluded);                        
+
                     }
                 }   
                 else
                 {
                     pnlCity.Enabled = false;
+                    SetControlCityPanel(false);
                 }
             }
             catch(Exception ex)
             {
                 LoggingManager.WriteError(ex);
             }
-        }
-
-        public enum ListBoxOperationType
-        {
-            AddOne,
-            AddAll,
-            RemoveOne,
-            RemoveAll
-        }
+        }        
         
         private void DoListboxItemsMoveOperation(ListBox first, ListBox Second, ListBoxOperationType listBoxOperationType)
         {
@@ -334,23 +351,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void imgAddAll_Command(object sender, CommandEventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();
-            ListBox listBox1;
-            ListBox listBox2;
+            string parameter = e.CommandArgument.ToString();            
             List<ListBox> lstBox = GetListBox(parameter);
             if (lstBox != null && lstBox.Any())
             {
-                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddAll);
-                //listBox1 = lstBox[0];
-                //listBox2 = lstBox[1];
-                //while (listBox1.Items.Count != 0)
-                //{
-                //    for (int i = 0; i < listBox1.Items.Count; i++)
-                //    {
-                //        listBox2.Items.Add(listBox1.Items[i]);
-                //        listBox1.Items.Remove(listBox1.Items[i]);
-                //    }
-                //}
+                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddAll);                
                 if (parameter == STATE)
                 {
                     FillCityNotIncludedBasedOnStateIncluded();
@@ -360,24 +365,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();
-            ListBox listBox1;
-            ListBox listBox2;
+            string parameter = e.CommandArgument.ToString();            
             List<ListBox> lstBox = GetListBox(parameter);
             if (lstBox != null && lstBox.Any())
             {
-                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddOne);
-                //listBox1 = lstBox[0];
-                //listBox2 = lstBox[1];
-                //for (int i = listBox1.Items.Count - 1; i >= 0; i--)
-                //{
-                //    if (listBox1.Items[i].Selected)
-                //    {
-                //        listBox2.Items.Add(listBox1.Items[i]);
-                //        listBox2.ClearSelection();
-                //        listBox1.Items.Remove(listBox1.Items[i]);
-                //    }
-                //}
+                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddOne);                
                 if (parameter == STATE)
                 {
                     FillCityNotIncludedBasedOnStateIncluded();
@@ -387,23 +379,11 @@ namespace ATI.Loyalty.WebApp
 
         protected void imgRemoveAll_Command(object sender, CommandEventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();
-            ListBox listBox1;
-            ListBox listBox2;
+            string parameter = e.CommandArgument.ToString();            
             List<ListBox> lstBox = GetListBox(parameter);
             if (lstBox != null && lstBox.Any())
             {
-                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveAll);
-                //listBox1 = lstBox[0];
-                //listBox2 = lstBox[1];
-                //while (listBox2.Items.Count != 0)
-                //{
-                //    for (int i = 0; i < listBox2.Items.Count; i++)
-                //    {
-                //        listBox1.Items.Add(listBox2.Items[i]);
-                //        listBox2.Items.Remove(listBox2.Items[i]);
-                //    }
-                //}
+                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveAll);                
                 if (parameter == STATE)
                 {
                     FillCityNotIncludedBasedOnStateIncluded();
@@ -413,30 +393,15 @@ namespace ATI.Loyalty.WebApp
 
         protected void imgRemoveOne_Command(object sender, CommandEventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();
-            ListBox listBox1;
-            ListBox listBox2;
+            string parameter = e.CommandArgument.ToString();            
             List<ListBox> lstBox = GetListBox(parameter);
             if (lstBox != null && lstBox.Any())
             {
-                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveOne);
-                //listBox1 = lstBox[0];
-                //listBox2 = lstBox[1];
-                //for (int i = listBox2.Items.Count - 1; i >= 0; i--)
-                //{
-                //    if (listBox2.Items[i].Selected)
-                //    {
-                //        ListItem item = listBox2.Items[i];
-                //        listBox1.Items.Add(item);
-                //        listBox1.ClearSelection();
-                //        listBox2.Items.Remove(item);
-                //    }
-                //}
+                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveOne);                
                 if (parameter == STATE)
                 {
                     FillCityNotIncludedBasedOnStateIncluded();
                 }
-
             }
         }        
 
@@ -453,7 +418,7 @@ namespace ATI.Loyalty.WebApp
         private List<ListBox> GetListBox(string paramterName)
         {
             List<ListBox> lstBox = new List<ListBox>();                        
-            if (paramterName == "State")
+            if (paramterName == STATE)
             {
                 lstBox.Insert(0, lstStateNotIncluded);
                 lstBox.Insert(1, lstStateIncluded);                
@@ -603,9 +568,9 @@ namespace ATI.Loyalty.WebApp
         {
             bool isChanged = false;
             var lstCities = new List<City>();
-            for (int i = 0; i < lstStateIncluded.Items.Count; i++)
+            for (int i = 0; i < lstCityIncluded.Items.Count; i++)
             {
-                lstCities.Add(new City { CityCodeID = Convert.ToInt64(lstStateIncluded.Items[i].Value), CityCode = lstStateIncluded.Items[i].Text.Trim() });
+                lstCities.Add(new City { CityCodeID = Convert.ToInt64(lstCityIncluded.Items[i].Value), CityCode = lstCityIncluded.Items[i].Text.Trim() });
             }
             foreach (var city in cities)
             {

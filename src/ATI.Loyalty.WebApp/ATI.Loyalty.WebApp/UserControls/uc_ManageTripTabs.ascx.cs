@@ -132,10 +132,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if(this.Page.AppRelativeVirtualPath.Equals("~/ManageTripCriteriaSetup.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var tripCriteriaPage = this.Page as ManageTripCriteriaSetup;
-                if (tripCriteriaPage != null && !tripCriteriaPage.HasTripCriteriaChanged())
+                if (tripCriteriaPage != null && tripCriteriaPage.HasTripCriteriaChanged())
                 {
                     Trip_Action = selected.ID;
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "ShowWarningModal();", true);
+                    ShowWarningModal();
                 }
                 else
                 {
