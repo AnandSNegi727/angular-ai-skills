@@ -47,6 +47,31 @@
             });
             $el.empty().append(newOptions);
         };
+
+        function ToggleCard(postback) {
+            var className = $('#toggleButton')[0].children[0].className;
+            if (postback == 'false') {
+                if (className == 'fas fa-compress') {
+                    //Remove Style
+                    $('#expandCard').removeAttr("style");
+                }
+                else {
+                    //Add Style
+                    $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
+                }
+            }
+            else {
+                if (className == 'fas fa-compress') {
+                    //Remove Style
+                    $('#expandCard').attr('style', 'overflow-y:auto;height:90vh;overflow-x:hidden');
+                }
+                else {
+                    //Add Style
+                    $('#expandCard').removeAttr("style");
+                }
+            }
+        }
+
     </script>
 </asp:Content>
 
@@ -89,15 +114,15 @@
                                                 <asp:Panel ID="pnlTripStart" runat="server">
                                                     <div class="row form-group">
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblTripStartTripName" runat="server" Text="Trip Name"></asp:Label>
+                                                            <asp:Label ID="lblTripStartTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'>></asp:Label>
                                                             <asp:TextBox ID="txtTripStartTripName" MaxLength="50" CssClass="form-control form-control-sm" Enabled="false" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblTripStartTripDescription" runat="server" Text="Trip Description"></asp:Label>
+                                                            <asp:Label ID="lblTripStartTripDescription" runat="server" Text='<%$Resources:TRIP_DESCRIPTION %>'></asp:Label>
                                                             <asp:TextBox ID="txtTripStartTripDescription" MaxLength="50" CssClass="form-control form-control-sm" Enabled="false" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-3 col-md-3">
-                                                            <asp:Label ID="lblTripStartTripType" runat="server" Text="Trip Type"></asp:Label>
+                                                            <asp:Label ID="lblTripStartTripType" runat="server" Text='<%$Resources:TRIP_TYPE %>'></asp:Label>
                                                             <asp:TextBox ID="txtTripStartTripType" MaxLength="50"  CssClass="form-control form-control-sm" Enabled="false" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="col-3 col-md-3">
@@ -108,12 +133,12 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label2" runat="server" Text="Does not start a Trip"></asp:Label>
+                                                            <asp:Label ID="Label2" runat="server" Text='<%$Resources:EVENT_NOTINCLUDED_TEXT %>'></asp:Label>
                                                         </div>
                                                         <div class="col-2 col-md-2">
                                                         </div>
                                                         <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label3" runat="server" Text="Starts a Trip"></asp:Label>
+                                                            <asp:Label ID="Label3" runat="server" Text='<%$Resources:EVENT_INCLUDED_TEXT %>'></asp:Label>
                                                         </div>
                                                     </div>
                                                     <asp:Panel ID="Panel2" runat="server" CssClass="row">
@@ -153,12 +178,12 @@
                                                     </asp:Panel>
                                                     <div class="row">
                                                         <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label1" runat="server" Text="Not included adjustment Buckets"></asp:Label>
+                                                            <asp:Label ID="Label1" runat="server" Text='<%$Resources:BUCKET_NOTINCLUDED_TEXT %>'></asp:Label>
                                                         </div>
                                                         <div class="col-2 col-md-2">
                                                         </div>
                                                         <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label4" runat="server" Text="Included adjustment Buckets"></asp:Label>
+                                                            <asp:Label ID="Label4" runat="server" Text='<%$Resources:BUCKET_INCLUDED_TEXT %>'></asp:Label>
                                                         </div>
                                                     </div>
                                                     <asp:Panel runat="server" ID="pnlBuckets">
@@ -206,8 +231,8 @@
                                                 </div>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info"/>
+                                                <asp:Button ID="btnCancel" runat="server" Text='<%$Resources:CANCEL %>' CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click"/>
+                                                <asp:Button ID="btnSave" runat="server" Text='<%$Resources:SAVE %>' ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info"/>
                                             </div>
                                         </div>
                                     </div>

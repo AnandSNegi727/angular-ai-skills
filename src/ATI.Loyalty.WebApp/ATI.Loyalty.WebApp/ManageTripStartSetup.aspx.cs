@@ -32,19 +32,24 @@ namespace ATI.Loyalty.WebApp
         const string BUCKET_VIEWS = "BucketsViews";
         const string BUCKET_INFO_KEY = "BucketInfo";
         const string USER_SESSION_DATA = "UserSessionData";
+
+        const string TRIP_SESSION_EVENTS = "includedEvents";
+        const string TRIP_SESSION_BUCKETS = "includedBuckets";
+        const string BALANCE_ADJUSTMENT_KEY = "Balance Adjustment";
+        const string CHECK_IN_KEY = "Check In";
         public static bool IsTripStartCreate { get; set; }
 
         enum ActiveFilter { Active, Inactive, All }
         private List<TripsModelsRef.TripEvents> includedEvents
         {
-            get { return (List<TripsModelsRef.TripEvents>)Session["includedEvents"]; }
-            set { Session["includedEvents"] = value; }
+            get { return (List<TripsModelsRef.TripEvents>)Session[TRIP_SESSION_EVENTS]; }
+            set { Session[TRIP_SESSION_EVENTS] = value; }
         }
 
         private List<TripsModelsRef.BucketEvents> includedBucketViews
         {
-            get { return (List<TripsModelsRef.BucketEvents>)Session["includedBuckets"]; }
-            set { Session["includedBuckets"] = value; }
+            get { return (List<TripsModelsRef.BucketEvents>)Session[TRIP_SESSION_BUCKETS]; }
+            set { Session[TRIP_SESSION_BUCKETS] = value; }
         }
 
         public List<EBBucketViewInfo> _bucketViewCollection
@@ -103,6 +108,7 @@ namespace ATI.Loyalty.WebApp
                 lstTrips.SelectedValue = SelectedTripId.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
             }
+            ClearSearchText();
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -182,7 +188,8 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+
             }
             return isChanged;
         }
@@ -271,19 +278,19 @@ namespace ATI.Loyalty.WebApp
                 string.IsNullOrEmpty(txtTripStartTripType.Text))
             {
                 isValidated = false;
-                errorMsg = "Please select trip to save trip start.";
+                errorMsg = Localize("Trip_Select_Validation");
             }
             else if (lstEventsIncluded.Items.Count == 0)
             {
                 isValidated = false;
-                errorMsg = "Trip Start cannot be saved since it has no configured events. Kindly select event(s).";
+                errorMsg = Localize("Event_Select_Validation");
             }
             else if (lstEventsIncluded.Items.Count > 0)
             {
                 if (lstEventsIncluded.Items.Cast<ListItem>().Any(x => x.Value.Equals(balance_AdjustmentValue, StringComparison.InvariantCultureIgnoreCase)) && lstBucketsIncluded.Items.Count == 0)
                 {
                     isValidated = false;
-                    errorMsg = "Trip Start cannot be saved since it has no configured buckets. Kindly select bucket(s).";
+                    errorMsg = Localize("Bucket_Select_Validation"); 
                 }
             }
             return isValidated;
@@ -315,8 +322,8 @@ namespace ATI.Loyalty.WebApp
                 lstEventsNotIncluded.DataTextField = "Name";
                 lstEventsNotIncluded.DataValueField = "ID";
                 lstEventsNotIncluded.DataBind();
-                balance_AdjustmentValue = lookupInfos.FirstOrDefault(x => x.Name.Equals("Balance Adjustment"))?.ID.ToString();
-                checkIn_Value = lookupInfos.FirstOrDefault(x => x.Name.Equals("Check In"))?.ID.ToString();
+                balance_AdjustmentValue = lookupInfos.FirstOrDefault(x => x.Name.Equals(BALANCE_ADJUSTMENT_KEY))?.ID.ToString();
+                checkIn_Value = lookupInfos.FirstOrDefault(x => x.Name.Equals(CHECK_IN_KEY))?.ID.ToString();
             }
 
             //Remove the Selected Events
@@ -338,6 +345,7 @@ namespace ATI.Loyalty.WebApp
 
         private void ClearSearchText()
         {
+            txtFilter.Text = String.Empty;
             txtEventNotIncluded.Text = string.Empty;
             txtEventIncluded.Text = string.Empty;
             txtNotIncludedBuckets.Text = string.Empty;
@@ -374,7 +382,7 @@ namespace ATI.Loyalty.WebApp
             List<TripsModelsRef.TripEvents> lstEventsLinked = configuredTripEvents.FindAll(x => x.TripEventName.ToLower().Contains(txtEventIncluded.Text.ToLower()));
 
             //Hide and Visible Closetripchecout
-            string checkInValue = lstEventsLinked.FirstOrDefault(x => x.DisplayName.Equals("Check In"))?.TripEventID.ToString();
+            string checkInValue = lstEventsLinked.FirstOrDefault(x => x.DisplayName.Equals(CHECK_IN_KEY))?.TripEventID.ToString();
             if (!string.IsNullOrEmpty(checkInValue) && checkInValue.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
             {
                 chkCloseTrip.Visible = true;
@@ -885,13 +893,13 @@ namespace ATI.Loyalty.WebApp
             if (result == -1)
             {
                 lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                lblErrorMsg.Text = "Please check log.Some error occurred.";
+                lblErrorMsg.Text = Localize("Error_InSaving"); 
             }
             else
             {
                 lstTrips.SelectedItem.Value = result.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
-                lblErrorMsg.Text = "Trip Start saved Successfully.";
+                lblErrorMsg.Text = Localize("TripStart_Save_Msg");
                 lblErrorMsg.ForeColor = System.Drawing.Color.Green;
             }
             return result;
