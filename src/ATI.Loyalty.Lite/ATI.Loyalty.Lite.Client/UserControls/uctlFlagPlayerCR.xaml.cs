@@ -1,4 +1,7 @@
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Client.Resources;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
@@ -70,8 +73,10 @@ namespace HALo.SideCar.Client.UserControls
                 if (isPlayerDapDeceasedMergedArchived)
                 {
                     Editbutton.IsEnabled = false;
-                    lblMessage.Content = isDap ? Resource.DapPlayer_ErrorMessage : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    string message = GetRestrictionMessage();
+                    lblMessage.Content = isDap ? message : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
                     lblMessage.Visibility = Visibility.Visible;
+                    lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                 }
             }
             catch (Exception ex)
@@ -116,6 +121,13 @@ namespace HALo.SideCar.Client.UserControls
             isArchived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
 
             return isDap || isDeceased || isVictim || isArchived;
+        }
+
+        private string GetRestrictionMessage()
+        {
+            PlayerRestriction playerRestricted = clientmanger.GetPlayerRestriction(ClientManager.PropertyID, ClientManager.objPlayerSearch.UniversalPlayerId, Restrictions.EditPatronData, ClientManager.HasDapOverridePermissionGranted);
+            string message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestricted.ExclusionPlan != null ? playerRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
+            return message;
         }
     }
 }

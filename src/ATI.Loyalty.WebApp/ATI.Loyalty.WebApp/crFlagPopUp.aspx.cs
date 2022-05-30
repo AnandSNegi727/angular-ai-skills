@@ -12,6 +12,7 @@ using System.Data;
 using System.Reflection;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Resources;
+using System.Drawing;
 
 namespace HA.HALo.WebApp
 {
@@ -33,12 +34,13 @@ namespace HA.HALo.WebApp
             try
             {
                 Initialize();
-                var isPlayerDapDeceasedMergedArchived = IsDapDeceasedMergedArchived();
+                var isPlayerDapDeceasedMergedArchived = IsDapDeceasedMergedArchived(out var message);
                 if (isPlayerDapDeceasedMergedArchived)
                 {
                     BtnEditCr.Enabled = false;
-                    lblMessage.Text = isDap ? Resource.DapPlayer_ErrorMessage : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    lblMessage.Text = isDap ? message : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
                     lblMessage.Visible = true;
+                    lblMessage.ForeColor = Color.Red;
                 }
             }
             catch (Exception ex)
@@ -78,11 +80,11 @@ namespace HA.HALo.WebApp
         /// <returns>
         ///   <c>true</c> if [is dap deceased merge]; otherwise, <c>false</c>.
         /// </returns>
-        private bool IsDapDeceasedMergedArchived()
+        private bool IsDapDeceasedMergedArchived(out string message)
         {
             PlayerManager _objPlayerManager = new PlayerManager();
             MergeAccountInquiryManager _objMergeAccountInquiryManager = new MergeAccountInquiryManager();
-            PlayerRestriction playerRestriction = GetPlayerRestriction(playerId, _propertyID, Restrictions.EditPatronData, objGroupPermissionInfo.DAPOVERRIDE);
+            PlayerRestriction playerRestriction = GetPlayerRestriction(playerId, _propertyID, Restrictions.EditPatronData, objGroupPermissionInfo.DAPOVERRIDE, out message);
             if (playerId != 0)
             {
                 isDeceased = _objPlayerManager.PlayerDeceased(playerId);
@@ -94,10 +96,11 @@ namespace HA.HALo.WebApp
             return isDap || isDeceased || isMergeVictim || isArchived;
         }
 
-        private PlayerRestriction GetPlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
+        private PlayerRestriction GetPlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction, out string message)
         {
             _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
+            message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestricted.ExclusionPlan != null ? playerRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
             return playerRestricted;
         }
     }

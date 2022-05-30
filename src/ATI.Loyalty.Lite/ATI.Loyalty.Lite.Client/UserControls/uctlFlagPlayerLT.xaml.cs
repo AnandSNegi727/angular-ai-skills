@@ -1,21 +1,14 @@
-using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Client.Resources;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
+using System.Drawing;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -71,8 +64,10 @@ namespace HALo.SideCar.Client.UserControls
                 if (isPlayerDapDeceasedMergedArchived)
                 {
                     Editbutton.IsEnabled = false;
-                    lblMessage.Content = isDap ? Resource.DapPlayer_ErrorMessage : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    string message = GetRestrictionMessage();
+                    lblMessage.Content = isDap ? message : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
                     lblMessage.Visibility = Visibility.Visible;
+                    lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                 }
 
             }
@@ -81,6 +76,7 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.logEvent(LogLevel.ERROR, "Error in UserControl_Loaded -->" + ex.Message);
             }
         }
+
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -116,8 +112,15 @@ namespace HALo.SideCar.Client.UserControls
             isVictim = ClientManager.objPlayerSearch.IsPlayerMerged;
             isDeceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
             isArchived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
-            
+
             return isDap || isDeceased || isVictim || isArchived;
+        }
+
+        private string GetRestrictionMessage()
+        {
+            PlayerRestriction playerRestricted = clientmanger.GetPlayerRestriction(ClientManager.PropertyID, ClientManager.objPlayerSearch.UniversalPlayerId, Restrictions.EditPatronData, ClientManager.HasDapOverridePermissionGranted);
+            string message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestricted.ExclusionPlan != null ? playerRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
+            return message;
         }
     }
 }
