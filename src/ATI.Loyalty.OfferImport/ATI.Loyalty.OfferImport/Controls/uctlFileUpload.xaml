@@ -38,7 +38,7 @@
                         <Button Name="ButtonBack" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.Back}" Click="ButtonBack_Click" ></Button>
                     </StackPanel>                    
                     <StackPanel  Grid.Row="0" Grid.Column="2">
-                            <Button Name="ButtonNext" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.NextStep}" Click="ButtonNext_Click" ></Button>
+                            <Button Name="uploadButtonNext" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.NextStep}" Click="ButtonNext_Click" ></Button>
                     </StackPanel>
                     </Grid>
                 </StackPanel>

@@ -177,8 +177,8 @@
                                                                 <asp:TextBox ID="txtInactivity" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" ClientIDMode="Static" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-2 col-md-2">
-                                                                <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>'></asp:Label><span class="error">*</span>
-                                                                <asp:TextBox ID="txtSortOrder" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server" ToolTip="Defines the order of Trip Definitions that will be checked for trip rules. If no match is found, the Trip Definition that has the lowest Sort Order will be used."></asp:TextBox>
+                                                                <asp:Label ID="lblSortOrder" runat="server" Text='<%$Resources:SORT_ORDER %>' ToolTip='<%$Resources:SORT_TOOL_TIP%>'></asp:Label><span class="error">*</span>
+                                                                <asp:TextBox ID="txtSortOrder" MaxLength="3" autocomplete="off" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                                                             </div>
                                                             <div class="form-group col-4 col-md-4 mt-3">
                                                                 <div class="row">
@@ -189,7 +189,7 @@
                                                                     </div>
                                                                     <div class="col col-md">
                                                                         <div class="form-check">
-                                                                            <asp:CheckBox ID="chkGamingDate" runat="server" Text='<%$Resources:USE_GAMING_DATE %>'></asp:CheckBox>
+                                                                            <asp:CheckBox ID="chkGamingDate" runat="server" /><asp:Label runat="server" class="rbSpace" Text='<%$Resources:USE_GAMING_DATE %>'></asp:Label>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -255,6 +255,7 @@
                         <asp:HiddenField ID="hidGroupName" runat="server" />
                         <asp:HiddenField ID="hidbtnAdd" runat="server" />
                         <asp:HiddenField ID="hdnSelectedBucket" runat="server" Value="" />
+                        <asp:HiddenField ID="hdnSelectedTripId" Value="" runat="server" ClientIDMode="Static" />
 
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
@@ -311,7 +312,8 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="form-group col-12 col-md-12 text-center">
-                            <asp:Label ID="MessageLabel" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblInactivityDays" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Inactivity Days value should not be greater than Max # of days in a Trip."></asp:Label>
+                            <asp:Label ID="lblTripNotSelected" ClientIDMode="Static" runat="server" ForeColor="Red" Text="Please select a trip definition to proceed." CssClass="displayNone"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -346,14 +348,26 @@
 
                     if (parseInt(InactivityDays) > parseInt(maxDays)) {
                         $("#txtInactivity").val("");
-                        LaunchAlertPopUp();
+                        LaunchAlertPopUp(null);
                     }
                 });
             });
         });
 
-        function LaunchAlertPopUp() {
-            $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+        function LaunchAlertPopUp(sender) {
+            var isTripSelected = $("#hdnSelectedTripId").val() != "0" ? true : false;
+            if (sender != null && !isTripSelected) {
+                $('#lblInactivityDays').hide();
+                $('#lblTripNotSelected').show();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+                return false;
+            }
+            else if (sender == null) {
+                $('#lblInactivityDays').show();
+                $('#lblTripNotSelected').hide();
+                $("#divAlertPopup").modal({ backdrop: 'static', keyboard: false });
+            }
+            return true;
         }
 
         function ShowWarningModal() {

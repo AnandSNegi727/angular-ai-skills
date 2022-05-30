@@ -95,6 +95,7 @@ namespace HA.HALo.WebApp
 
                     chkGamingDate.Checked = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                     chkGamingDate.Enabled = false;
+                    hdnSelectedTripId.Value = "0";
                 }
             }
             else
@@ -153,10 +154,11 @@ namespace HA.HALo.WebApp
                 txtInactivity.Text = tripDetails.InactivityDays.ToString();
                 txtMaxDays.Text = tripDetails.MaxDays.ToString();
                 chkActive.Checked = tripDetails.Active;
-                txtSortOrder.Text = tripDetails.SortOrder.ToString();
+                txtSortOrder.Text = tripDetails.Active ? tripDetails.SortOrder.ToString() : String.Empty;
                 chkGamingDate.Checked = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips;
                 BindTripTypes(tripDetails.TripTypeMasterID);
                 BindPropertyGroup(tripDetails.PropertyGroups);
+                hdnSelectedTripId.Value = $"{selectedTripID}";
             }
         }
 
@@ -310,7 +312,6 @@ namespace HA.HALo.WebApp
 
                 if (result > 0)
                 {
-                    DisableControls();
                     SearchTrips();
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
@@ -413,6 +414,19 @@ namespace HA.HALo.WebApp
                         }
                     }
                 }
+                else
+                {
+                    if (!string.IsNullOrEmpty(txtTripName.Text.Trim())
+                        || !string.IsNullOrEmpty(txtTripDescription.Text.Trim())
+                        || !string.IsNullOrEmpty(txtMaxDays.Text)
+                        || !string.IsNullOrEmpty(txtInactivity.Text)
+                        || !string.IsNullOrEmpty(txtSortOrder.Text)
+                        || ddlTripType.SelectedIndex != 0
+                        || lstTripPropertiesIncluded.Items.Count > 0)
+                    {
+                        isChanged = true;
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -476,9 +490,6 @@ namespace HA.HALo.WebApp
                 lstTrips.DataTextField = "Name";
                 lstTrips.DataValueField = "ID";
                 lstTrips.DataBind();
-
-                ResetControls();
-                DisableControls();
             }
             catch (Exception ex)
             {
@@ -487,7 +498,6 @@ namespace HA.HALo.WebApp
             finally
             {
             }
-            btnSave.Visible = false;
         }
 
         private void ResetControls()
@@ -517,6 +527,7 @@ namespace HA.HALo.WebApp
                 txtIncludedTripProperties.Enabled = true;
                 txtNotIncludedTripProperties.Text = string.Empty;
                 txtNotIncludedTripProperties.Enabled = true;
+                hdnSelectedTripId.Value = "0";
             }
             lblMessageGroup.Text = string.Empty;
             btnSave.Visible = true;
