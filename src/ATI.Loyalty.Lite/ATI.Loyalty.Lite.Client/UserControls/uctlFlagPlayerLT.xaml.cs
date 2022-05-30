@@ -1,3 +1,5 @@
+using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Lite.Client.Resources;
 using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System;
@@ -22,6 +24,35 @@ namespace HALo.SideCar.Client.UserControls
     /// </summary>
     public partial class uctlFlagPlayerLT : UserControl
     {
+
+        #region Variable Declaration
+        /// <summary>
+        /// Stores the value indicating whether the player is deceased or not
+        /// </summary>
+        bool isDeceased = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is merged victim or not
+        /// </summary>
+        bool isVictim = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is archived or not
+        /// </summary>
+        bool isArchived = false;
+
+        /// <summary>
+        /// Stores the value indicating whether the player is dap or not
+        /// </summary>
+        bool isDap = false;
+
+        /// <summary>
+        /// The clientmanger
+        /// </summary>
+        ClientManager clientmanger = new ClientManager();
+
+        #endregion
+
         public uctlFlagPlayerLT()
         {
             InitializeComponent();
@@ -34,6 +65,16 @@ namespace HALo.SideCar.Client.UserControls
                 long PlayerID = ClientManager.AccountDetails.PlayerId;
                 lblLT3.Visibility = Visibility.Visible;
                 txtBlockOpenContactInfo.Visibility = Visibility.Visible;
+                Editbutton.IsEnabled = true;
+                lblMessage.Visibility = Visibility.Collapsed;
+                var isPlayerDapDeceasedMergedArchived = IsPlayerDapDeceasedMergedArchived();
+                if (isPlayerDapDeceasedMergedArchived)
+                {
+                    Editbutton.IsEnabled = false;
+                    lblMessage.Content = isDap ? Resource.DapPlayer_ErrorMessage : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    lblMessage.Visibility = Visibility.Visible;
+                }
+
             }
             catch (Exception ex)
             {
@@ -67,6 +108,16 @@ namespace HALo.SideCar.Client.UserControls
         {
             ClientManager.EnrollmentMode = "edit";
             UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
+        }
+
+        private bool IsPlayerDapDeceasedMergedArchived()
+        {
+            isDap = ClientManager.objPlayerSearch.HasDAPPlan && !ClientManager.HasDapOverridePermissionGranted;
+            isVictim = ClientManager.objPlayerSearch.IsPlayerMerged;
+            isDeceased = ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId);
+            isArchived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
+            
+            return isDap || isDeceased || isVictim || isArchived;
         }
     }
 }

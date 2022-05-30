@@ -120,6 +120,12 @@
   <data name="COMP_VALUE_REQUIRED" xml:space="preserve">
     <value>Comp Value required.</value>
   </data>
+  <data name="DapPlayer_ErrorMessage" xml:space="preserve">
+    <value>Action restricted for patron. Exclusion Plan 'DAP' assigned to patron</value>
+  </data>
+  <data name="DeceasedArchivedMergeVictimPlayer_ErrorMessage" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
   <data name="ERROR_MESSAGE" xml:space="preserve">
     <value>Error while processing the request. Check logs for more detail.</value>
   </data>

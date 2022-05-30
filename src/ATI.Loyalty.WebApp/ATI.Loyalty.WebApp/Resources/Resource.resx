@@ -531,4 +531,10 @@
   <data name="CrLtPermissionDeniedErrMsg" xml:space="preserve">
     <value>Update Allowed with Permission Only for Credit/Limited Player</value>
   </data>
+  <data name="DapPlayer_ErrorMessage" xml:space="preserve">
+    <value>Action restricted for patron. Exclusion Plan 'DAP' assigned to patron.</value>
+  </data>
+  <data name="DeceasedArchivedMergeVictimPlayer_ErrorMessage" xml:space="preserve">
+    <value>Function not allowed due to account status</value>
+  </data>
 </root>
