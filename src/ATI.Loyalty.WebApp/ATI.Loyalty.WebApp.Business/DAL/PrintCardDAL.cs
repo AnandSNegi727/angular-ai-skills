@@ -91,42 +91,7 @@ namespace HA.HALo.WebApp.Business
         #endregion
 
         #region InsertPrintCardDetails
-        /// <summary>
-        /// Insert print card Details
-        /// </summary>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <param name="PropertyId">The property identifier.</param>
-        /// <param name="PlayerId">The player identifier.</param>
-        /// <param name="PrintCount">The print count.</param>
-        /// <returns></returns>
-        public int InsertPrintCardDetails(string CreatedBy, long PropertyId, long PlayerId, int PrintCount)
-        {
-            int ret = 0;
-            Database db = DatabaseFactory.CreateDatabase();
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_CardReprint_Ins");
-            if (string.IsNullOrEmpty(CreatedBy) == false)
-            {
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
-            }
-            db.AddInParameter(dbCommand, "CardPrintDate", DbType.DateTime, DateTime.Now);
-            db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, PropertyId);
-            db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, PlayerId);
-            if (PrintCount > 0)
-            {
-                db.AddInParameter(dbCommand, "PrintCount", DbType.Int32, PrintCount);
-            }
-
-            try
-            {
-                ret = db.ExecuteNonQuery(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("InsertPrintCardDetails", PRINTCARDDAL, ex.Message);
-            }
-            return ret;
-        }
-
+        
         /// <summary>
         /// Checks the player daily print limit.
         /// </summary>

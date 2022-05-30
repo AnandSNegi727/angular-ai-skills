@@ -36,7 +36,7 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetAllProperty", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return dsProperty;
@@ -52,7 +52,7 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         public DataSet GetNonPropPlayProperty(long? playerID, string strPropertyList, bool blGlobal)
         {
-            DataSet dssProperty = new DataSet();
+            DataSet dsProperty = new DataSet();
             Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_NotPlayed_Properties_Universal_Player_ID_Get");
             if (playerID != null)
@@ -63,14 +63,20 @@ namespace BUSINESS.DAL
             db.AddInParameter(dbCommand, "Global", DbType.Boolean, blGlobal);
             try
             {
-                dssProperty = db.ExecuteDataSet(dbCommand);
+                dsProperty = db.ExecuteDataSet(dbCommand);
+                if (dsProperty != null && dsProperty.Tables.Count > 0 && dsProperty.Tables[0] != null)
+                {
+                    DataView dvProperty = dsProperty.Tables[0].DefaultView;
+                    dvProperty.Sort = "PropertyName ASC";
+                    dsProperty = new DataSet();
+                    dsProperty.Tables.Add(dvProperty.ToTable());
+                }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetActiveProperty", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-
-            return dssProperty;
+            return dsProperty;
 
         }
 
@@ -95,7 +101,7 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPropertyByRuleID", "PropertyDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return dsRightProperty;
