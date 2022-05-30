@@ -266,11 +266,6 @@ namespace HALo.SideCar.Client.UserControls
                 AddressxamGrid.ItemsSource = objplayeraddress;
                 AddressxamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = "";
-
-                if (CreditOrLimited_Block && SC_EDITCREDITACCOUNT == null)
-                {
-                    AddressxamGrid.IsEnabled = false;
-                }
             }
             else
             {
@@ -294,10 +289,6 @@ namespace HALo.SideCar.Client.UserControls
                 EmailxamGrid.ItemsSource = objplayeremail;
                 EmailxamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = String.Empty;
-                if(CreditOrLimited_Block && SC_EDITCREDITACCOUNT == null)
-                {
-                    EmailxamGrid.IsEnabled = false;
-                }
             }
             else
             {
@@ -317,10 +308,6 @@ namespace HALo.SideCar.Client.UserControls
                 PhonexamGrid.ItemsSource = objplayerphone;
                 PhonexamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = String.Empty;
-                if (CreditOrLimited_Block && SC_EDITCREDITACCOUNT == null)
-                {
-                    PhonexamGrid.IsEnabled = false;
-                }
             }
             else
             {
@@ -339,10 +326,6 @@ namespace HALo.SideCar.Client.UserControls
                 SocialxamGrid.ItemsSource = objplayersocial;
                 SocialxamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = String.Empty;
-                if (CreditOrLimited_Block && SC_EDITCREDITACCOUNT == null)
-                {
-                    SocialxamGrid.IsEnabled = false;
-                }
             }
             else
             {
@@ -362,10 +345,6 @@ namespace HALo.SideCar.Client.UserControls
                 SMSxamGrid.ItemsSource = objplayersms;
                 SMSxamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = String.Empty;
-                if (CreditOrLimited_Block && SC_EDITCREDITACCOUNT == null)
-                {
-                    SMSxamGrid.IsEnabled = false;
-                }
             }
             else
             {
@@ -1418,6 +1397,12 @@ namespace HALo.SideCar.Client.UserControls
         }
 
         private void chkPlayerFlag_Initialized(object sender, EventArgs e)
+        {
+            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+                ((UIElement)sender).IsEnabled = false;
+        }
+
+        private void GridControl_Loaded(object sender, RoutedEventArgs e)
         {
             if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
                 ((UIElement)sender).IsEnabled = false;
