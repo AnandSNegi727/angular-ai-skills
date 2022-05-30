@@ -144,6 +144,35 @@ namespace HA.HALo.WebApp
             }
         }
 
+        /// <summary>
+        /// This method removes already existing items from the listbox based upon list box value.
+        /// </summary>
+        /// <param name="itemsToRemoveIds"></param>
+        /// <param name="lbox"></param>
+        public static void RemoveAlreadyExistingItemsFromListbox(List<long> itemsToRemoveIds, ListBox lbox)
+        {
+            try
+            {
+                if (lbox != null && lbox.Items != null)
+                {
+                    List<ListItem> itemsToRemove = new List<ListItem>();
+                    foreach (ListItem listItem in lbox.Items)
+                    {
+                        if (itemsToRemoveIds.Any(x => x == Convert.ToInt64(listItem.Value)))
+                            itemsToRemove.Add(listItem);
+                    }
+                    foreach (ListItem listItem in itemsToRemove)
+                    {
+                        lbox.Items.Remove(listItem);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
 
     }
 }

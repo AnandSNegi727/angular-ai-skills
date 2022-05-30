@@ -23,9 +23,9 @@
                                 <div class="row form-group">
                                     <div class="col-3" id="divTripsSearch" runat="server">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="<%$Resources:ALL%>" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:ACTIVE%>" Value="Active" Selected="true"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:INACTIVE%>" Value="Inactive"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:Global, All%>" Value="All"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:Global, Active%>" Value="Active" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:Global, InActive%>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
@@ -44,15 +44,15 @@
                                                     <div class="row">
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripCriteriaTripName" runat="server" Text='<%$Resources:TRIP_NAME%>'></asp:Label>
-                                                            <asp:TextBox ID="txtTripCriteriaTripName" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripCriteriaTripName" Readonly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripCriteriaTripDescription" runat="server" Text='<%$Resources:TRIP_DESCRIPTION%>'></asp:Label>
-                                                            <asp:TextBox ID="txtTripCriteriaTripDescription" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripCriteriaTripDescription" Readonly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-3 col-md-3">
                                                             <asp:Label ID="lblTripCriteriaTripType" runat="server" Text='<%$Resources:TRIP_TYPE%>'></asp:Label>
-                                                            <asp:TextBox ID="txtTripCriteriaTripType" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtTripCriteriaTripType" Readonly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
                                                     </div>                                                    
                                                     <asp:Panel ID="pnlCountry" runat="server" CssClass="row">
