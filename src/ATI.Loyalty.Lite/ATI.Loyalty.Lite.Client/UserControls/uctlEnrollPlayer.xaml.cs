@@ -42,6 +42,7 @@ namespace HALo.SideCar.Client.UserControls
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
+        private const string DUMMYBAS64VALUE = "0xFF";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -2564,8 +2565,7 @@ namespace HALo.SideCar.Client.UserControls
                     //identification.ComboState.SelectedValue
                     //address.ComboState.SelectedValue
                     SuffixComboBox.SelectedIndex = 0;
-                    PrefixTypeComboBox.SelectedValue = "0";
-                    EnrollmentPropertyComboBox.SelectedValue = "0";
+                    PrefixTypeComboBox.SelectedValue = "0";                    
                     txtSocialSecurity.Text = string.Empty;
                     //txtBirthDateEditor.Text = string.Empty;
                     identification.txtDOBDate.Text = string.Empty;
@@ -2698,39 +2698,62 @@ namespace HALo.SideCar.Client.UserControls
 
         private void CaptureIDImageScanProcess(string scannerOption)
         {
-            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();          
-
-            string base64value = _viewModel.GetImageData(scannerOption);
-
-            if (!string.IsNullOrWhiteSpace(base64value))
+            try
             {
-                SetIdImageScan(base64value);
-            }
-            else
-            {
-                if (ClientManager.IsIdImageScanEnabled)
-                {                    
-                    Application.Current.Dispatcher.BeginInvoke(
-                        DispatcherPriority.Background,
-                        new Action(() => CaptureIDImageScanProcess(scannerOption)));
+                PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();
+
+                string base64value = _viewModel.GetImageData(scannerOption);
+
+                if (!string.IsNullOrWhiteSpace(base64value))
+                {
+                    SetIdImageScan(base64value);
+                }
+                else
+                {
+                    if (ClientManager.IsIdImageScanEnabled)
+                    {
+                        Application.Current.Dispatcher.BeginInvoke(
+                            DispatcherPriority.Background,
+                            new Action(() => CaptureIDImageScanProcess(scannerOption)));
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  CaptureIDImageScanProcess OkButton_Click -->" + ex.Message);
+            }
+            
 
         }
 
         private void SetIdImageScan(string base64value)
         {
-            IDImageBase64Value = base64value;
-            ClientManager.IsIdImageScanEnabled = false;
-            BitmapImage img = new BitmapImage();
-            img.BeginInit();
-            img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
-            img.CacheOption = BitmapCacheOption.OnLoad;
-            img.EndInit();
-            PlayerImage.Source = img;
-            ImagePopup.PlayerEnrollmentImage.Source = img;
-            ImagePopup.messageTextCaptureImage.Text = String.Empty;
-            PlayerImage.Visibility = Visibility.Visible;
+            try
+            {
+                if (!base64value.Equals(DUMMYBAS64VALUE))
+                {
+                    IDImageBase64Value = base64value;
+                    ClientManager.IsIdImageScanEnabled = false;
+                    BitmapImage img = new BitmapImage();
+                    img.BeginInit();
+                    img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
+                    img.CacheOption = BitmapCacheOption.OnLoad;
+                    img.EndInit();
+                    PlayerImage.Source = img;
+                    ImagePopup.PlayerEnrollmentImage.Source = img;
+                    ImagePopup.messageTextCaptureImage.Text = String.Empty;
+                    PlayerImage.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    ClientManager.IsIdImageScanEnabled = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  SetIdImageScan OkButton_Click -->" + ex.Message);
+            }
+           
         }
 
         #endregion
