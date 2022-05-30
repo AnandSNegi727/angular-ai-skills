@@ -30,15 +30,7 @@ namespace BUSINESS.Interfaces
         /// <param name="lnPlayerID">The ln player identifier.</param>
         /// <returns></returns>
         DataSet GetCardSuffix(long lnPlayerID);
-        /// <summary>
-        /// Inserts the print card details.
-        /// </summary>
-        /// <param name="CreatedBy">The created by.</param>
-        /// <param name="PropertyId">The property identifier.</param>
-        /// <param name="PlayerId">The player identifier.</param>
-        /// <param name="PrintCount">The print count.</param>
-        /// <returns></returns>
-        int InsertPrintCardDetails(string CreatedBy, long PropertyId, long PlayerId, int PrintCount);
+
         /// <summary>
         /// Checks the player daily print limit.
         /// </summary>
