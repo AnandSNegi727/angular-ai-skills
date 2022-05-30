@@ -99,13 +99,15 @@ namespace HA.HALo.WebApp.Business
             return _dashboardOfferDAL.GetOfferReason();
         }
 
+
         /// <summary>
         /// Gets the active offer master.
         /// </summary>
+        /// <param name="isPrivate"></param>
         /// <returns></returns>
-        public DataSet GetActiveOfferMaster()
+        public DataSet GetActiveOfferMaster(bool? isPrivate = null)
         {
-            return _dashboardOfferDAL.GetActiveOfferMaster();
+            return _dashboardOfferDAL.GetActiveOfferMaster(isPrivate);
         }
 
         /// <summary>
@@ -154,7 +156,7 @@ namespace HA.HALo.WebApp.Business
         public long AssignOfferToPlayer(PatronOffer patronOffer)
         {
             long playerOfferId = 0;
-            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate.ToString(), patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
+            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate?.ToString("MM/dd/yyyy"), patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
             return playerOfferId;
         }
 
@@ -288,6 +290,22 @@ namespace HA.HALo.WebApp.Business
             // Here we add five DataRows.
             table.Rows.Add(1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
             return table;
+        }
+       
+        /// <summary>
+        /// update the status of the offer assigned to player
+        /// </summary>
+        /// <param name="offerID"></param>
+        /// <param name="playerOfferId"></param>
+        /// <param name="playerId"></param>
+        /// <param name="userId"></param>
+        /// <param name="status"></param>
+        /// <param name="transactionDate"></param>
+        /// <returns></returns>
+
+        public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
+        {
+            return _dashboardOfferDAL.USP_UC_PL_Offer_Update(offerID, playerOfferId, playerId, userId, status, transactionDate);
         }
         #endregion
     }

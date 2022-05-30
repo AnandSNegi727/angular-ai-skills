@@ -117,7 +117,7 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound add deceased message.
@@ -130,7 +130,7 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Atis the outbound remove deceased message.
@@ -141,7 +141,7 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound remove deceased message.
@@ -152,7 +152,7 @@ namespace HALo.SideCar.Business.Interface
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Gets the other player properties.
@@ -194,6 +194,15 @@ namespace HALo.SideCar.Business.Interface
         /// </returns>
         bool IsPlayerInHouse(long playerID, long propertyID);
 
+        /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        bool GetPlayer_WalletAccountInfo(long PlayerID);
+
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);
@@ -213,9 +222,13 @@ namespace HALo.SideCar.Business.Interface
         /// </summary>     
         DataTable FetchPlayerArchivalStatus(long playerId);
         /// <summary>
-        /// Insert and upadte the archived player.
+        /// Insert into player archiving details mass upload
         /// </summary> 
-        bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        /// <summary>
+        /// Update the player archiving details stop status code
+        /// </summary> 
+        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
         /// <summary>
         /// Update a player as "Not Archived".
         /// </summary>
@@ -249,5 +262,18 @@ namespace HALo.SideCar.Business.Interface
         /// <returns></returns>
         DataSet GetEnrollmentDefaultList();
 
+        /// <summary>
+        /// Id Verified after Player UnArchive.
+        /// </summary>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        bool RecoverIdVerified(long playerId);
+        /// <summary>
+        /// Update Id verification status.
+        /// </summary>
+        /// <param name="idVerified"></param>
+        /// <param name="playerId"></param>
+        /// <returns></returns>
+        bool UpdateIdVerificationStatus(bool idVerified, long playerId, long loggedInUser);
     }
 }

@@ -15,7 +15,7 @@ using System.Reflection;
 using System.Web.UI.WebControls;
 using System.Data;
 using System.Text;
-using static HA.HALo.WebApp.Resources.Resource;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using HA.HALo.WebApp.CommonHelper;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 

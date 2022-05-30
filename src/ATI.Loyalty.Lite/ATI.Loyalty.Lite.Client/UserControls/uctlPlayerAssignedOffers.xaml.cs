@@ -307,9 +307,23 @@ namespace HALo.SideCar.Client.UserControls
                 info.UniversalPlayerId = ClientManager.AccountDetails.UniversalId;
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
+                bool _enableDeleteBtn = false;
 
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
-                if (function != null)
+                if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");                  
+                }
+                else
+				{
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");                    
+                }
+                _enableDeleteBtn = function != null;
+                if (selectedOffer.Status.ToUpper() == "REDEEMED")
+                {
+                    _enableDeleteBtn = false;
+                }
+
+                if (_enableDeleteBtn)
                 {
                     btnOfferDelete.IsEnabled = true;
                     btnOfferDelete.Background = Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
@@ -346,7 +360,7 @@ namespace HALo.SideCar.Client.UserControls
                     btnOfferReserve.IsEnabled = false;
                     btnOfferReserve.Background = Brushes.Silver;
                 }
-
+             
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {

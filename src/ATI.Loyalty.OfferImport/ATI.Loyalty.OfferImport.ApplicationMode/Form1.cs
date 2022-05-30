@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Windows.Forms;
 
-namespace OfferBulkUploadApplicationMode
+namespace ATI.Loyalty.OfferImport.ApplicationMode
 {
     /// <summary>
     /// 

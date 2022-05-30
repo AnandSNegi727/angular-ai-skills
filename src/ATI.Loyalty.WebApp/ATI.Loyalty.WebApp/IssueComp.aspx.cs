@@ -1,3 +1,30 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.Cache.Limits;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Outlet;
+using Ati.Buckets.Models.BO.Transactions;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.System.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using HA.Flex.Data;
+using HA.HALo.WebApp.Business;
+using HA.HALo.WebApp.BUSINESS;
+using HA.HALo.WebApp.CommonBase;
+using HA.HALo.WebApp.CommonHelper;
+using HA.HALo.WebApp.Entity;
+using HA.HALo.WebApp.Utils;
+using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -8,39 +35,11 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using Ati.Buckets.Models.BO.Cache.Limits;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Outlet;
-using Ati.Buckets.Models.BO.Transactions;
-using Ati.Buckets.Models.Enums;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.Data;
-using ATI.Loyalty.Common.Business.System.Common;
-using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
-using static System.Reflection.MethodBase;
+using static ATI.Loyalty.WebApp.Resources.Resource;
 using static HA.HALo.WebApp.App_Constants.AppConstants;
-using static HA.HALo.WebApp.Resources.Resource;
-using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
+using static System.Reflection.MethodBase;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
 
 namespace HA.HALo.WebApp
 {
@@ -2182,6 +2181,7 @@ namespace HA.HALo.WebApp
                             ddlAuthReason.DataSource = (new PlayerManager()).GetOverrideReasons((Int64)Entity.OverRideType.IssueComp);
                             ddlAuthReason.DataTextField = OVERRIDE_REASON;
                             ddlAuthReason.DataValueField = REASON_ID;
+                            ddlAuthReason.SelectedValue = null;
                             ddlAuthReason.DataBind();
                             ddlAuthReason.Items.Insert(0, new ListItem(SELECT_REASON, Zero));
                             ddlAuthReason.SelectedValue = Zero;
@@ -2262,7 +2262,7 @@ namespace HA.HALo.WebApp
             if (adGroupList != null && adGroupList.Any())
             {
                 var groupsNames = objSessionInfo.ADGroups.TrimEnd(',').Split(',');
-                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.Equals(x.GroupName))).Select(z => z.GroupId).ToList<long>());
+                adGroupIds.AddRange(adGroupList.Where(x => groupsNames.Any(y => y.ToLowerInvariant().Equals(x.GroupName.ToLowerInvariant()))).Select(z => z.GroupId).ToList<long>());
             }
             return adGroupIds;
         }

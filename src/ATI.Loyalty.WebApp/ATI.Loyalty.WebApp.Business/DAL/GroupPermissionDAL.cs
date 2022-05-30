@@ -102,7 +102,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
             setPermissionsDefault(objGroupPermissionInfo);
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_lst");
             db.AddInParameter(dbCommand, "UserGroupList", DbType.String, groupList);
             try
@@ -124,7 +125,8 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             GroupPermissionInfo objGroupPermissionInfo = new GroupPermissionInfo();
             setPermissionsDefault(objGroupPermissionInfo);
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_Restrcitedlst");
             db.AddInParameter(dbCommand, "UserGroupList", DbType.String, groupList);
             try
@@ -1302,6 +1304,11 @@ namespace HA.HALo.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "MASSRECOVERARCHIVEDACCOUNTS") { ObjGroupPermissionInfo.MASSRECOVERARCHIVEDACCOUNTS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "SEARCHADDPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.SEARCHADDPLAYERPRIVATEOFFER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWASSIGNPRIVATEAWARD") { ObjGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPLAYERPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "DELETEPRIVATEOFFER") { ObjGroupPermissionInfo.DELETEPRIVATEOFFER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VOIDPRIVATEAWARDBATCHUPLOAD") { ObjGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = true; }
                     }
                 }
             }
@@ -1716,6 +1723,12 @@ namespace HA.HALo.WebApp.BUSINESS
             // Permission for Private Offer
             objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER = false;
 
+            objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD = false;
+            objGroupPermissionInfo.DELETEPRIVATEOFFER = false;
+            objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER = false;
+            objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
+            objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
+
         }
         #endregion
 
@@ -1728,7 +1741,8 @@ namespace HA.HALo.WebApp.BUSINESS
         public DataSet GetFunctionPermissionswithPwdComments(string adgroups)
         {
             DataSet dspermissions = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_FunctionGroups_Authorisation");
 
             db.AddInParameter(dbCommand, "@UserGroupList", DbType.String, adgroups);

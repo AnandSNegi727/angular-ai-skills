@@ -123,6 +123,9 @@
   <data name="ADD_TRIP_DEFINITION" xml:space="preserve">
     <value>Add Trip Definition</value>
   </data>
+  <data name="ALL" xml:space="preserve">
+    <value>All</value>
+  </data>
   <data name="APPLY_FILTER" xml:space="preserve">
     <value>Apply Filter</value>
   </data>
@@ -138,14 +141,50 @@
   <data name="CLOSE_TRIP" xml:space="preserve">
     <value>Close Trip At Checkout</value>
   </data>
+  <data name="COMPARISON_PERIODS" xml:space="preserve">
+    <value>Comparison Periods</value>
+  </data>
+  <data name="cssLinkActive" xml:space="preserve">
+    <value>nav-link active</value>
+  </data>
+  <data name="cssLinkInActive" xml:space="preserve">
+    <value>nav-link</value>
+  </data>
+  <data name="DESCRIPTION" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DISPLAY" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="DO_NOT_DISPLAY" xml:space="preserve">
+    <value>Do not Display</value>
+  </data>
   <data name="DUPLICATE_SORT_ORDER" xml:space="preserve">
     <value>A trip definition with same sort order already exists for selected property</value>
   </data>
   <data name="ERROR_IN_SAVING" xml:space="preserve">
     <value>Error in saving trip definition.Please try again.</value>
   </data>
+  <data name="EXCLUDE" xml:space="preserve">
+    <value>Exclude</value>
+  </data>
+  <data name="GROUP_NAME" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="INACTIVE" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="ERROR_IN_SAVING_TRIP_TYPE" xml:space="preserve">
+    <value>Error in saving Trip Type.</value>
+  </data>
+  <data name="ERROR_SEE_LOG_FOR_MORE_DETAILS" xml:space="preserve">
+    <value>Error, see log for more details.</value>
+  </data>
   <data name="INACTIVITY_DAYS" xml:space="preserve">
     <value>Inactivity Days </value>
+  </data>
+  <data name="INCLUDE" xml:space="preserve">
+    <value>Include</value>
   </data>
   <data name="INCLUDED_BUCKETS" xml:space="preserve">
     <value>Included Adjustment Buckets</value>
@@ -168,11 +207,47 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="PERIOD_1" xml:space="preserve">
+    <value>Period 1</value>
+  </data>
+  <data name="PERIOD_2" xml:space="preserve">
+    <value>Period 2</value>
+  </data>
+  <data name="PERIOD_3" xml:space="preserve">
+    <value>Period 3</value>
+  </data>
+  <data name="PERIOD_4" xml:space="preserve">
+    <value>Period 4</value>
+  </data>
+  <data name="PERIOD_5" xml:space="preserve">
+    <value>Period 5</value>
+  </data>
+  <data name="PERIOD_6" xml:space="preserve">
+    <value>Period 6</value>
+  </data>
   <data name="PROPERTY" xml:space="preserve">
     <value>Property </value>
   </data>
+  <data name="PROPERTY_GROUPS" xml:space="preserve">
+    <value>Trip Property Groups</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAME_NAME" xml:space="preserve">
+    <value>Trip Property Group with same name already exists.</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAVE_ERROR" xml:space="preserve">
+    <value>Error in saving Property Group.</value>
+  </data>
+  <data name="PROPERTY_GROUP_SAVE_SUCCESS" xml:space="preserve">
+    <value>Property Group saved successfully.</value>
+  </data>
+  <data name="SAME_TRIP_PROPERTY_GROUP" xml:space="preserve">
+    <value>Same property can't be part of two different Trip Property Groups.</value>
+  </data>
   <data name="SAVE" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="SEARCH" xml:space="preserve">
+    <value>Search</value>
   </data>
   <data name="SELECT_BUCKETS" xml:space="preserve">
     <value>Trip Definition cannot be saved since it has no configured buckets. Kindly select bucket(s).</value>
@@ -186,6 +261,9 @@
   <data name="START_TRIP" xml:space="preserve">
     <value>Starts a Trip</value>
   </data>
+  <data name="TRIP_DATA" xml:space="preserve">
+    <value>Trip Data</value>
+  </data>
   <data name="TRIP_DESCRIPTION" xml:space="preserve">
     <value>Trip Description </value>
   </data>
@@ -195,7 +273,85 @@
   <data name="TRIP_TYPE" xml:space="preserve">
     <value>Trip Type </value>
   </data>
+  <data name="TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip type Description cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_DUPLICATE" xml:space="preserve">
+    <value>Trip type with same name already exists.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip type Name cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Trip Type saved successfully.</value>
+  </data>
   <data name="USE_GAMING_DATE" xml:space="preserve">
     <value>Use Gaming Date</value>
+  </data>
+  <data name="EMPTY_PROPERTY_GROUP" xml:space="preserve">
+    <value>Please select one/more properties to be part of property Group</value>
+  </data>
+  <data name="EMPTY_PROPERTY_GROUP_NAME" xml:space="preserve">
+    <value>Property Group Name cannot be empty</value>
+  </data>
+  <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
+  <data name="TRIP_TYPE_DESC_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Trip type desciption cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_TYPE_DESC_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
+    <value>Trip type description should be less then 50 characters.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Trip type name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_TYPE_NAME_CHARACTERS_MAXIMUM_LENGTH" xml:space="preserve">
+    <value>Trip type name should be less then 50 characters.</value>
+  </data>
+  <data name="CONTINUE_TEXT" xml:space="preserve">
+    <value>Are you sure you want to switch to some other tab/screen without saving the changes?</value>
+  </data>
+  <data name="MANAGE_TRIP_DEFINITIONS" xml:space="preserve">
+    <value>Manage Trip Definitions</value>
+  </data>
+  <data name="GROUP_DESCRIPTION_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Group Description cannot contain special characters.</value>
+  </data>
+  <data name="GROUP_NAME_SPECIAL_CHARACTERS" xml:space="preserve">
+    <value>Group Name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip description cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>The new trip definition is saved and will be applied to player's ongoing/future trips.</value>
+  </data>
+	<data name="TRIP_DEFINITION_UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value>The trip definition changes will be applied to the player's ongoing/future trips.</value>
+  </data>
+  <data name="TRIP_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip Name cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip type must be selected.</value>
+  </data>
+  <data name="MAXDAYS_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Max # of days in a Trip should be greater than 0.</value>
+  </data>
+  <data name="INACTIVITY_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Inactivity days should be greater than 0.</value>
+  </data>
+  <data name="PROPERTY_SHOULD_NOT_BE_EMPTY" xml:space="preserve">
+    <value>At least one property need to be selected.</value>
+  </data>
+  <data name="SORT_ORDER_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Sort order should be greater than 0.</value>
+  </data>
+  <data name="SELECT_TRIP_TYPE" xml:space="preserve">
+    <value>Select Trip Type</value>
   </data>
 </root>

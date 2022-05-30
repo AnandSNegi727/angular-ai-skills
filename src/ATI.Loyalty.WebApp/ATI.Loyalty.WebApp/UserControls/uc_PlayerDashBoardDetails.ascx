@@ -247,6 +247,7 @@
                                                     <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
                                                     <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Text="FZ" ToolTip="Frozen Account" />
                                                     <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
+                                                    <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
                                                     <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
                                                     <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
                                                     <%--Done--%>
@@ -462,8 +463,84 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="row">
+                            <div class="col-12 col-md-12">
+                                <div class="card card-widget">
+                                    <div class="card-header">
+                                           <h3 class="card-title" style="font-size:small;font-weight:bold;">Player Trip Summary</h3>
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                                <i class="fas fa-expand"></i>
+                                            </button>
+                                        </div>
+                                        </div>
+                                    <asp:UpdatePanel ID="updPlayerTripSummary" runat="server">
+                                        <ContentTemplate>
+                                            <div class="row form-group ml-2" style="font-size:small">
+                                                <div class="col-2 col-md-2">
+                                                    <asp:Label ID="lblRatingType" runat="server" Text="Rating Type" />
+                                                    <asp:DropDownList ID="ddlRatingType" CssClass="form-control form-control-sm" runat="server" ></asp:DropDownList>
+                                                </div>
+                                                <div class="col-2 col-md-2">
+                                                    <asp:Label ID="lblProperty" runat="server" Text="Property" />
+                                                    <asp:DropDownList ID="ddlPropertyTrip" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                                                </div>
+                                                <div class="col-2 col-md-2 p-3">
+                                                  <div class="btn-group btn-group-sm ml-5">
+                                                        <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                                        <button type="button" class="btn btn-secondary">
+                                                            <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                                        </button>
+                                                </div>
+                                                </div>
+                                                <div class="col-2 col-md-2 p-3">
+                                                   <div class="btn-group btn-group-sm">
+                                                        <asp:LinkButton runat="server" ID="btnComparisionPeriod" Text="Comparison Period" CssClass="btn btn-info" OnClick="btnComparisionPeriod_Click" ></asp:LinkButton>
+                                                        <button type="button" class="btn btn-secondary">
+                                                            <i id="btnSearchIcon1" class="fa fa-chevron-circle-right"></i>
+                                                        </button>
+                                                </div>
+                                                </div>
+                                                <div class="col-2 col-md-2 ml-5">
+                                                    <asp:Label ID="lblPredominantActivity" runat="server" Text="Predominant Activity"></asp:Label>
+                                                    <asp:TextBox ID="txtPredominantActivity" runat="server" CssClass="form-control form-control-sm" Text="Table Games" Enabled="false"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-md-12">
+                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                   <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
+                                   <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
+                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
+                                        NextPageText="Next" LastPageText="Last" />
+                                    <EmptyDataTemplate>
+                                        No Criteria Exist.
+                                    </EmptyDataTemplate>
+                                </asp:GridView>
+                                            </div>
+                                                                                             </div>
+                                            <div class="row form-group">
+                                                <div class="col-9 col-md-9">
+
+                                                </div>
+                                                <div class="col-2 col-md-2">
+                                                  <div class="btn-group btn-group-sm ml-5">
+                                                        <asp:LinkButton runat="server" ID="lnkSaveSearchSettings" Text="Save Search Settings" Width="150px" CssClass="btn btn-info"></asp:LinkButton>
+                                                      
+                                                </div>
+                                                </div>
+                                                <div class="col-1 col-md-1">
+                                                   <div class="btn-group btn-group-sm">
+                                                        <asp:LinkButton runat="server" ID="lnkExportData" Text="Export Data" CssClass="btn btn-info"></asp:LinkButton>                                                        
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </ContentTemplate>
+                                    </asp:UpdatePanel>
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="row" style="display:none">
                             <div class="col-md-6 col-6">
                                 <div class="card card-widget">
                                     <div class="card-header">
@@ -1510,6 +1587,49 @@
     </div>
 </div>
 
+<%--player verification pop up--%>
+<div id="dvVerificationPopUp" class="modal fade">
+     <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h4 class="modal-title"></h4>
+            </div>
+            <asp:UpdatePanel runat="server" ID="UpdatePanel1" UpdateMode="Conditional" RenderMode="Block">
+                <ContentTemplate>
+                    <div class="modal-body" id="div3" runat="server">
+                        <div class="form-group row text-left">
+                            <div class="col-8">
+                                <asp:Label ID="lbltitle" runat="server" Text="Verify the Player Address and ID for account recovery:"></asp:Label>
+                            </div>
+                        </div>
+                        <div id="dvaddress" class="form-group row text-left" style="margin-top: 4%" runat="server">
+                            <div class="col-3">
+                                <asp:Label ID="lblAddress" Text="Address:"  runat="server"></asp:Label>                                                
+                            </div>
+                            <div class="col-6">
+                                <asp:TextBox ID="txtAddress" TextMode="MultiLine" Rows="1" CssClass="form-control form-control-sm" Width="135%" ReadOnly="true" runat="server" style="resize: both !important; max-width: 371.92px;"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div id="dvid" class="form-group row text-left" style="margin-top: 4%" runat="server">
+                            <div class="col-3">
+                                <asp:Label ID="lblID" runat="server" Text="ID:"></asp:Label>
+                            </div>
+                            <div class="col-6">
+                                <asp:TextBox ID="txtID" CssClass="form-control form-control-sm" width="135%" ReadOnly="true" runat="server" ></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <asp:Button ID="btnEdit" runat="server" Text="Edit" CssClass="btn btn-sm btn-info" OnClick="btnEditSuccess_Click"/>
+                            <asp:Button ID="btnConfirm" runat="server" Text="Confirm" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
+                            <asp:Button ID="btnSkip" runat="server" Text="Skip" CssClass="btn btn-sm btn-secondary" OnClick="btnConfirmSuccess_Click"/>
+                        </div>
+                    </div>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+        </div>
+     </div>
+</div>    
+
 <%-- Balance expiration model --%>
 <div id="divbalanceExpModalPopup" class="modal fade">
     <div class="modal-dialog">
@@ -2034,11 +2154,17 @@
 
     $(document).ready(function () {
         var isTrue = $('#hdnIsCommentEnabled').val();
-        if (isTrue=="true") {
+        if (isTrue == "true") {
             $("#hdnIsCommentEnabled").val("false");
             $('#btnCmntCount').click();
         }
     });
+
+    function ShowVerificationPopup() {
+        $("#dvVerificationPopUp .modal-title").html('ID Address Verification');
+        $("#dvVerificationPopUp").modal({ backdrop: 'static', keyboard: false });
+        document.getElementById('dvVerificationPopUp').style.display = "block";
+    }
 
     function LoadPlayerDashBoard() {
         var PlayerDashBoardUrl = parent.document.URL;
@@ -2110,6 +2236,20 @@
         return false;
     }
 
+    function ToggleGridView(sender) {
+        if ($('#' + sender.id).hasClass("fa-caret-down")) {
+            $($('#' + sender.id).closest('tr').next()).hide();
+            $($('#' + sender.id).closest('tr').next().next()).hide();
+            $($('#' + sender.id).closest('tr').next().next().next()).hide();
+            $('#' + sender.id).attr("class", "fa fa-caret-right");
+        }
+        else {
+            $($('#' + sender.id).closest('tr').next()).show();
+            $($('#' + sender.id).closest('tr').next().next()).show();
+            $($('#' + sender.id).closest('tr').next().next().next()).show();
+            $('#' + sender.id).attr("class", "fa fa-caret-down");
+        }
+    }
 
     function pinBucket(bucketId) {
         setBucketToCookie(bucketId, false, '');

@@ -78,7 +78,8 @@ namespace BUSINESS.DAL
         /// </summary>
         public AwardsPrizeDetailDAL()
         {
-            _db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
             _logger = new LogDAL();
         }
 
@@ -279,7 +280,8 @@ namespace BUSINESS.DAL
         public DataSet GetPrizeTypeInfo(long? prizeTypeId = null, string prizeTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_USP_UC_X_PrizeType_GetAll);
@@ -307,7 +309,8 @@ namespace BUSINESS.DAL
             string fulfillmentTypeName = null, bool? isActive = null)
         {
             var ds = new DataSet();
-            Database db = DatabaseFactory.CreateDatabase();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand(AWA_usp_UC_X_PrizeFulfillmentType_GetAll);

@@ -1,4 +1,4 @@
-﻿using BatchEnrollCardPrint.Common;
+using BatchEnrollCardPrint.Common;
 using BatchEnrollCardPrint.DAL;
 using BatchEnrollCardPrint.Entities;
 using System;

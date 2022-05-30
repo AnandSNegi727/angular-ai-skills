@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="OfferUploadUtility.Controls.uctlLoginPanel"
+﻿<UserControl x:Class="ATI.Loyalty.OfferImport.Controls.uctlLoginPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -14,7 +14,7 @@
                     <RowDefinition Height="auto"></RowDefinition>
                 </Grid.RowDefinitions>
                 <StackPanel Grid.Row="0" VerticalAlignment="Center" >
-                    <Image Name="imglogo"  Source="/ATI.Loyalty.OfferImport;component/Images/HALo_Header.png" Height="250" Width="300" />
+                    <Image Name="imglogo"  Source="/ATI.Loyalty.OfferImport;component/Images/Loyalty_Header.png" Height="250" Width="300" />
                 </StackPanel>
                 <Grid Grid.Row="1" Width="300" VerticalAlignment="Top">
                     <Grid.RowDefinitions>

@@ -10,6 +10,7 @@ using HALo.SideCar.Client.Manager;
 using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using System.Windows.Media;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -45,8 +46,46 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        /// <summary>
+        /// Handles the OnLoaded event of the UserControl_Loaded control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    SetRequiredLabelVisibility(Visibility.Collapsed);
+                }
+            }
+            catch (Exception)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlPlayerAddress UctlPlayerAddress_OnLoaded");
+            }
+        }
+
+        private void SetRequiredLabelVisibility(Visibility visibility)
+        {
+            lblTypeRequired.Visibility = visibility;
+            lblIDRequired.Visibility = visibility;
+            lblDOBRequired.Visibility = visibility;
+            lblExpiryRequired.Visibility = visibility;
+            lblCountryRequired.Visibility = visibility;
+            lblStateRequired.Visibility = visibility;
+            lblNationalityRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+        }
+
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if (objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
+            {
+                IsCreditOrLimited = true;
+            }
+
             BindIdentificationType(ClientManager.PropertyID);
             BindCountry(ClientManager.PropertyID, null);
             BindGender();
@@ -54,23 +93,8 @@ namespace HALo.SideCar.Client.UserControls
             SetDefaultIntificationType();
             if (ClientManager.EnrollmentMode == "edit")
             {
-                PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
-                if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    IsCreditOrLimited = true;
-                }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                {
-                    if (objEnrollmentInfo.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (objEnrollmentInfo.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
                     stkpnl.IsEnabled = false;
                     txtIDNumber.IsEnabled = false;
                     txtDOBDate.IsEnabled = false;
@@ -82,7 +106,6 @@ namespace HALo.SideCar.Client.UserControls
                     txtIDNumber.IsEnabled = true;
                     txtDOBDate.IsEnabled = true;
                     GenderComboBox.IsEnabled = true;
-                    lblHeaderMessage.Visibility = Visibility.Collapsed;
                 }
             }
         }
@@ -132,7 +155,7 @@ namespace HALo.SideCar.Client.UserControls
                     lst.Insert(0, new CountryCode { CountryName = "-- Select One --" });
                     CountryComboBox.ItemsSource = lst;
                     CountryComboBox.DisplayMemberPath = "CountryName";
-                    CountryComboBox.SelectedValuePath = "CountryCodeID";                    
+                    CountryComboBox.SelectedValuePath = "CountryCodeID";
                     CountryComboBox.SelectedIndex = 0;
                 }
             }
@@ -387,7 +410,7 @@ namespace HALo.SideCar.Client.UserControls
                 IdentificationCriteria criteria = App.IdentificationCriteria;
                 bool ExpiredateIsRequired = criteria.ExpirationDateRequired;
 
-                if(!criteria.ExpirationDateVisible)
+                if (!criteria.ExpirationDateVisible)
                 {
                     if (!string.IsNullOrEmpty(txtExpiryDate.Text) && Convert.ToDateTime(txtExpiryDate.Text) < DateTime.Today)
                         sb.Append(string.Format("{0}", ",ID Expired"));
@@ -837,6 +860,10 @@ namespace HALo.SideCar.Client.UserControls
             ResetControlsToGray();
             lblExpiryRequired.Content = "Required";
             lblDOBRequired.Content = "Required";
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                txtIDNumber_LostFocus(null, null);
+            }
         }
 
         public void GetIdentificationRequiredField(long SelectedValues)
@@ -1019,6 +1046,54 @@ namespace HALo.SideCar.Client.UserControls
                     else
                         lblExpiryRequired.Visibility = Visibility.Collapsed;
                 }
+            }
+        }
+
+        public PlayerIdentification GetIdentification()
+        {
+            PlayerIdentification identification = new PlayerIdentification();
+
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                identification.IdentificationTypeId = Convert.ToInt32(TypeComboBox.SelectedValue); ;
+                identification.IDNumber = txtIDNumber.Text;
+            }
+
+            return identification;
+        }
+
+        public static FrameworkElement GetDescendantFromName(DependencyObject parent, string name)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+
+            if (count < 1)
+                return null;
+
+            FrameworkElement fe;
+
+            for (int i = 0; i < count; i++)
+            {
+                fe = VisualTreeHelper.GetChild(parent, i) as FrameworkElement;
+                if (fe != null)
+                {
+                    if (fe.Name == name)
+                        return fe;
+
+                    fe = GetDescendantFromName(fe, name);
+                    if (fe != null)
+                        return fe;
+                }
+            }
+
+            return null;
+        }
+
+        private void txtIDNumber_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
+            {
+                var home1 = (uctlEnrollPlayer)GetDescendantFromName(App.Current.MainWindow, "uctlEnrollCtrl");
+                home1.txtBox_LostFocus(null, null);
             }
         }
     }

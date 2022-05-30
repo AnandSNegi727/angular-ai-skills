@@ -11,7 +11,8 @@ namespace HALo.BulkUpdateUtility.DAL
 
         static RollOutDAL()
         {
-            Db = DatabaseFactory.CreateDatabase("HALoCoreDB");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Db = factory.Create("HALoCoreDB");
         }
 
         public static long RollBackAddress(long runId)

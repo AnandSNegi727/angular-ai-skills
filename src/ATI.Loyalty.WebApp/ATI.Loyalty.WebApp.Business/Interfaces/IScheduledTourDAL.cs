@@ -25,7 +25,7 @@ namespace BUSINESS.Interfaces
         /// <param name="issuancePropertyId">The issuance property identifier.</param>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false);
+        bool MarkTourAsArrived(long tourId, string createdBy, long restrictedPropertyId, long issuancePropertyId, long? playerID, bool dapOverride = false, bool IsPrivateOfferPermission = false, bool hasPrivateAwardPermission = false);
 
         /// <summary>
         /// Get player detail by UniversalPlayerID

@@ -20,6 +20,9 @@ using System.Globalization;
 using System.Collections;
 using HA.HALo.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Timers;
+using System.Diagnostics;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HA.HALo.WebApp
 {
@@ -131,9 +134,9 @@ namespace HA.HALo.WebApp
         private const string Table1 = "Table1";
         private const string Content_Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         private const string Content_Disposition = "content-disposition";
-        private const string Aarchive = "Archive";
+
         private const string DoNotArchive = "Do Not Archive";
-        private const string Recover = "UnArchive";
+
         private const string NoDataToDownLoad = "No Data to DownLoad";
         private const string PlayerArchiveSheetName = "PlayerArchiveSheetName";
         private const string PlayerArchiveSampleFile = "PlayerArchiveSampleFile";
@@ -1412,8 +1415,8 @@ namespace HA.HALo.WebApp
         /// <param name="OperationType"></param>
         private void PlayerUpload(string operationType)
         {
+            LoggingManager.WriteInfo("PlayerUpload method start...");
             ClearArchiveData();
-
             try
             {
                 string source = AppConstants.APPLICATION_NAME;
@@ -1422,33 +1425,21 @@ namespace HA.HALo.WebApp
                 {
                     string filePath = UpLoadFilePath + fileUploadBulk.FileName;
                     string path = Server.MapPath(filePath);
-                    fileUploadBulk.SaveAs(path);
                     string[] playerIds = { };
+                    bool lengthValidation;
 
                     if (fileUploadBulk.FileName.EndsWith(FileExtension))
                     {
-                        var response = ValidateFile(path);
+                        var response = ValidateFile(path, out lengthValidation);
                         var message = response.Item1;
                         if (message.Length == 0)
                         {
                             var dsFileContent = response.Item2;
-                            DataTable dtPlayerIds = dsFileContent.Tables.Count > 0 ? dsFileContent.Tables[1].DefaultView.ToTable(true, PlayerId) : null;
-                            bool maxlegnth = false;
+                            DataTable dtPlayerIds = dsFileContent.Tables.Count > 0 ? dsFileContent.Tables[1] : null;
+
                             if (dtPlayerIds != null && dtPlayerIds.Rows.Count > 0)
                             {
-
-                                foreach (DataRow row in dtPlayerIds.Rows)
-                                {
-                                    string playerId = row.ItemArray[0].ToString();
-                                    int legnth = playerId.Length;
-                                    string[] resstr = playerId.Split('/');
-                                    int strLegnth = playerId.Length;
-                                    if (strLegnth > 12)
-                                    {
-                                        maxlegnth = true;
-                                    }
-                                }
-                                if (!maxlegnth)
+                                if (!lengthValidation)
                                 {
                                     ArchiveBulkUploadSave(dtPlayerIds, operationType, dsFileContent.Tables[DuplicateTable], authorizerId, source);
                                 }
@@ -1494,6 +1485,8 @@ namespace HA.HALo.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 
             }
+
+            LoggingManager.WriteInfo("PlayerUpload method end...");
         }
 
         /// <summary>
@@ -1501,8 +1494,12 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="fileName">Excel File Name</param>
         /// <returns>DataSet</returns>
-        private DataSet ExcelAsDataSet(string fileName)
+        private DataSet ExcelAsDataSet(string fileName, out bool lengthValidation)
         {
+            LoggingManager.WriteInfo("ExcelAsDataSet method start...");
+            lengthValidation = false;
+            DataTable dtDuplicateRecords = new DataTable();
+
             Excel.IExcelDataReader excelReader = null;
             if (fileName.ToLower().EndsWith(".xlsx"))
             {
@@ -1517,55 +1514,55 @@ namespace HA.HALo.WebApp
             {
                 excelReader.IsFirstRowAsColumnNames = true;
                 result = excelReader.AsDataSet();
-
             }
 
-            if (result != null)
+            if (result != null && result.Tables.Count > 0)
             {
-                foreach (DataTable table in result.Tables)
-                {
-                    foreach (DataRow row in table.Rows)
-                    {
-                        if (string.IsNullOrEmpty(row.ItemArray[0].ToString()))
-                        {
-                            row.Delete();
-                        }
-                        else
-                        {
-                            if (!string.IsNullOrWhiteSpace(row.ItemArray[0].ToString().Trim()))
-                            {
-                                dt.Rows.Add(row.ItemArray[0].ToString().Trim());
-                            }
+                dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
+                dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
 
-                        }
-                    }
+                IEnumerable<DataRow> allDataRowResult = result.Tables[0].Rows.OfType<DataRow>();
+
+                IEnumerable<DataRow> distinctDataRowResult = allDataRowResult.DistinctBy(x => x.Field<string>(PlayerId));
+
+                if (distinctDataRowResult.Count() > 0)
+                    dt = distinctDataRowResult.CopyToDataTable<DataRow>();
+
+                var duplicates = allDataRowResult.AsEnumerable().GroupBy(r => r[0]).Where(gr => gr.Count() > 1).ToList();
+
+                if (duplicates.Count() > 0)
+                {
+                    dtDuplicateRecords = allDataRowResult.Except(distinctDataRowResult).CopyToDataTable<DataRow>();
+                    dtDuplicateRecords.Columns[PlayerId].ColumnName = UniversalPlayerID;
+                    dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
                 }
 
-                for (int i = 0; i < result.Tables.Count; i++)
+                foreach (DataRow dRow in dtDuplicateRecords.Rows)
                 {
-                    result.Tables[i].AcceptChanges();
+                    dRow[ErrorMsg2] = DuplicateRecords;
                 }
+
             }
-
             result.Tables.Add(dt);
+            result.Tables.Add(dtDuplicateRecords);
+            LoggingManager.WriteInfo("ExcelAsDataSet method end...");
             return result;
         }
 
 
-        private Tuple<StringBuilder, DataSet> ValidateFile(string filePath)
+        private Tuple<StringBuilder, DataSet> ValidateFile(string filePath, out bool lengthValidation)
         {
             string strExtension = string.Empty;
             StringBuilder message = new StringBuilder();
             DataSet dsFileContent = new DataSet();
             strExtension = Path.GetExtension(filePath);
 
-            string path = Server.MapPath(@"Uploads");
-            string actualFileName = Path.GetFileName(filePath);
+            string path = Server.MapPath(@"Uploads");            
             string saveFileName = Guid.NewGuid().ToString();
             string completeFilePath = Path.Combine(path, saveFileName + strExtension);
 
             fileUploadBulk.SaveAs(completeFilePath);
-            dsFileContent = ExcelAsDataSet(completeFilePath);
+            dsFileContent = ExcelAsDataSet(completeFilePath, out lengthValidation);
             File.Delete(completeFilePath);
             if (dsFileContent == null || dsFileContent.Tables.Count == 0 || dsFileContent.Tables[0] == null || dsFileContent.Tables[0].Rows.Count == 0)
             {
@@ -1575,47 +1572,10 @@ namespace HA.HALo.WebApp
             {
                 message.Append((string)GetLocalResourceObject(NumberOfColumnAreInvalid));
             }
-            else if (dsFileContent.Tables[0].Columns[0].ColumnName.Trim() != PlayerId)
+            else if (!dsFileContent.Tables[0].Columns[0].ColumnName.Trim().Equals(PlayerId,StringComparison.InvariantCultureIgnoreCase))
             {
                 message.Append((string)GetLocalResourceObject(PlayerOfColumnMissed));
             }
-            if (dsFileContent.Tables.Count == 2)
-            {
-
-                ArrayList arrContainer = new ArrayList();
-                ArrayList arrDuplicate = new ArrayList();
-
-                foreach (var item in dsFileContent.Tables[ErrorTable].AsEnumerable())
-                {
-                    if (arrContainer.Contains(Convert.ToString(item[0])))
-                    {
-                        arrDuplicate.Add(Convert.ToString(item[0]));
-                    }
-                    else
-                    {
-                        arrContainer.Add(Convert.ToString(item[0]));
-                    }
-                }
-
-                DataTable dtDuplicateRecords = new DataTable();
-
-                dtDuplicateRecords.Columns.Add(UniversalPlayerID, typeof(string));
-                dtDuplicateRecords.Columns.Add(ErrorMsg2, typeof(string));
-
-                DataRow dr = null;
-
-                foreach (var item in arrDuplicate)
-                {
-
-                    dr = dtDuplicateRecords.NewRow();
-                    dr[UniversalPlayerID] = Convert.ToString(item);
-                    dr[ErrorMsg2] = DuplicateRecords;
-                    dtDuplicateRecords.Rows.Add(dr);
-                }
-                dsFileContent.Tables.Add(dtDuplicateRecords);
-
-            }
-
             return Tuple.Create(message, dsFileContent);
         }
 
@@ -1627,6 +1587,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         public void ArchiveBulkUploadSave(DataTable dtPlayerData, string operationType, DataTable dtDistinctRecords, string authorizerId, string source)
         {
+            LoggingManager.WriteInfo("ArchiveBulkUploadSave process start");
             DataSet ds = new DataSet();
             try
             {
@@ -1666,6 +1627,7 @@ namespace HA.HALo.WebApp
                 lblarchiveMessage.ForeColor = System.Drawing.Color.Red;
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+            LoggingManager.WriteInfo("ArchiveBulkUploadSave process end");
         }
 
 
@@ -1729,7 +1691,7 @@ namespace HA.HALo.WebApp
 
         protected void btnAddArchive_Click(object sender, EventArgs e)
         {
-            PlayerUpload(Aarchive);
+            PlayerUpload(PlayerArchiveOperationTypeEnum.ArchiveBulk.GetDescription());
         }
 
         protected void btnDonotArchive_Click(object sender, EventArgs e)
@@ -1743,7 +1705,7 @@ namespace HA.HALo.WebApp
         /// <param name="e"></param>
         protected void btnRecover_Click(object sender, EventArgs e)
         {
-            PlayerUpload(Recover);
+            PlayerUpload(PlayerArchiveOperationTypeEnum.UnArchiveBulk.GetDescription());
         }
         protected void lnkError_Click(object sender, EventArgs e)
         {

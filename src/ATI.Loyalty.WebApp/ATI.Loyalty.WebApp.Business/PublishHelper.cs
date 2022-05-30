@@ -83,6 +83,7 @@ namespace BUSINESS
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.PropertyID = Convert.ToInt64(ds.Tables[0].Rows[i]["PropertyID"]);
@@ -90,14 +91,25 @@ namespace BUSINESS
                 transactionObject.PlayerMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PlayerMod"]);
                 transactionObject.OutboundQueue = ds.Tables[0].Rows[i]["OutboundQueue"].ToString();
                 transactionObject.OutboundTransactionTypeID = Convert.ToInt64(ds.Tables[0].Rows[i]["OutboundTransactionTypeID"]);
-                transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["TransactionDateTime"])))
+                {
+                    transactionObject.TransactionDateTime = Convert.ToDateTime(ds.Tables[0].Rows[i]["TransactionDateTime"]);
+                }
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
-                transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                transactionObject.TransactionXML = transactionObject.TransactionXML.Replace("{OUTBOUNDTRANSACTIONID}", IdGenerator.Next().ToString());
+                if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["CreatedDate"])))
+                {
+                    transactionObject.CreatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["CreatedDate"]);
+                }
                 transactionObject.CreatedBy = ds.Tables[0].Rows[i]["CreatedBy"].ToString();
-                transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
+                {
+                    transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }               
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.OutboundMessage, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
+                bucketApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
         }
 

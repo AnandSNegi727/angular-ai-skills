@@ -159,6 +159,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lnkSearchPlayer;
 
         /// <summary>
+        /// lnkEnrollPlayer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkEnrollPlayer;
+
+        /// <summary>
         /// userProperty1 control.
         /// </summary>
         /// <remarks>
@@ -571,6 +580,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField IsPlayerSearch;
+
+        /// <summary>
+        /// updPickUpTickets control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPickUpTickets;
 
         /// <summary>
         /// lblCardSwipeName control.

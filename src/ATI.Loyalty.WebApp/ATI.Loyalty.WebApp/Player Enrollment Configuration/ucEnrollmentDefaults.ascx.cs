@@ -123,7 +123,8 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetAccountTypeMaster(null);
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlDefaultEnrollmentType, ds.Tables[0], GlobalConstants.ID, GlobalConstants.NAME);
+                    DataSet updDataSet = ds.SortDataSetByColumn("Name");
+                    UIUtility.BindDropDown(ddlDefaultEnrollmentType, updDataSet.Tables[0], GlobalConstants.NAME, GlobalConstants.ID);
                 }
             }
             catch (Exception ex)
@@ -141,13 +142,13 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 {
                     //Removing SSN from identification type drop down.
                     foreach (DataRow row in ds.Tables[0].Rows)
-                    {                        
+                    {
                         if (Convert.ToBoolean(row["IsSSN"] == DBNull.Value ? false : row["IsSSN"]))
                             row.Delete();
                     }
                     ds.AcceptChanges();
 
-                    BindDropDown(ddlIdentificationType, ds.Tables[0], GlobalConstants.IDENTIFICATION_MASTER_TYPE_ID, GlobalConstants.IDENTIFICATION_TYPE_TYPE);
+                    UIUtility.BindDropDown(ddlIdentificationType, ds.Tables[0], GlobalConstants.IDENTIFICATION_TYPE_TYPE, GlobalConstants.IDENTIFICATION_MASTER_TYPE_ID);
                 }
             }
             catch (Exception ex)
@@ -163,7 +164,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetAddressType();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlAddressType, ds.Tables[0], GlobalConstants.ADDRESS_TYPE_MASTER_ID, GlobalConstants.ADDRESS_TYPE_MASTER);
+                    UIUtility.BindDropDown(ddlAddressType, ds.Tables[0], GlobalConstants.ADDRESS_TYPE_MASTER, GlobalConstants.ADDRESS_TYPE_MASTER_ID);
                 }
             }
             catch (Exception ex)
@@ -179,7 +180,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetCountryCode();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlCountry, ds.Tables[0], GlobalConstants.COUNTRY_CODE_MASTER_ID, GlobalConstants.COUNTRY_NAME);
+                    UIUtility.BindDropDown(ddlCountry, ds.Tables[0], GlobalConstants.COUNTRY_NAME, GlobalConstants.COUNTRY_CODE_MASTER_ID);
                 }
             }
             catch (Exception ex)
@@ -195,7 +196,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = EnrollmentDAL.GetSmsTypeList();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlSMSType, ds.Tables[0], GlobalConstants.SMS_TYPE_ID, GlobalConstants.SMS_TYPE);
+                    UIUtility.BindDropDown(ddlSMSType, ds.Tables[0], GlobalConstants.SMS_TYPE, GlobalConstants.SMS_TYPE_ID);
                 }
             }
             catch (Exception ex)
@@ -211,7 +212,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetTelephoneType();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlTelephoneType, ds.Tables[0], GlobalConstants.PHONE_TYPE_MASTER_ID, GlobalConstants.PHONE_TYPE_MASTER);
+                    UIUtility.BindDropDown(ddlTelephoneType, ds.Tables[0], GlobalConstants.PHONE_TYPE_MASTER, GlobalConstants.PHONE_TYPE_MASTER_ID);
                 }
             }
             catch (Exception ex)
@@ -227,7 +228,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = EnrollmentDAL.GetSocialTypeList();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlSocialNetworkType, ds.Tables[0], GlobalConstants.SOCIAL_TYPE_ID, GlobalConstants.SOCIAL_TYPE);
+                    UIUtility.BindDropDown(ddlSocialNetworkType, ds.Tables[0], GlobalConstants.SOCIAL_TYPE, GlobalConstants.SOCIAL_TYPE_ID);
                 }
             }
             catch (Exception ex)
@@ -243,35 +244,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
                 DataSet ds = manager.GetEmailType();
                 if (ds.HasData())
                 {
-                    BindDropDown(ddlEmailType, ds.Tables[0], GlobalConstants.EMAIL_TYPE_MASTER_ID, GlobalConstants.EMAIL_TYPE_MASTER);
-                }
-            }
-            catch (Exception ex)
-            {
-                LoggingManager.WriteError(ex);
-            }
-        }
-
-        /// <summary>
-        /// Binds the drop down.
-        /// </summary>
-        /// <param name="drpObject">The DRP object.</param>
-        /// <param name="dataBinder">The data binder.</param>
-        /// <param name="value">The value.</param>
-        /// <param name="text">The text.</param>
-        /// <param name="customSelectText">The custom select text.</param>
-        private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
-        {
-            try
-            {
-                drpObject.DataSource = dataBinder;
-                drpObject.DataTextField = text;
-                drpObject.DataValueField = value;
-                drpObject.DataBind();
-                if (!string.IsNullOrWhiteSpace(customSelectText))
-                {
-                    var li = new ListItem { Text = customSelectText, Value = GlobalConstants.NEGONE };
-                    drpObject.Items.Insert(0, li);
+                    UIUtility.BindDropDown(ddlEmailType, ds.Tables[0], GlobalConstants.EMAIL_TYPE_MASTER, GlobalConstants.EMAIL_TYPE_MASTER_ID);
                 }
             }
             catch (Exception ex)

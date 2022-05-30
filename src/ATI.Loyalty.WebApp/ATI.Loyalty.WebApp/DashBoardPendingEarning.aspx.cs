@@ -31,7 +31,7 @@ using HA.HALo.WebApp.Business;
 using HA.HALo.WebApp.CommonBase;
 using HA.HALo.WebApp.CommonHelper;
 using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 using HA.HALo.WebApp.Utils;
 using DAL = BUSINESS.DAL;
 using BUSINESSEXT = BUSINESS.ExtendedBucketModels;

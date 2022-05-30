@@ -341,7 +341,7 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>AllFiles</td><td>{BF84063B-3B6E-4593-9EC3-C5AED252CED8}</td><td>INSTALLDIR</td><td>264</td><td/><td>quickmerge.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>AllFilesandExe</td><td>{87CC95FC-6A82-4E8C-87D7-1C6FA98BC096}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.unimerge.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1857,7 +1857,7 @@
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>UniMerge</td><td>AllFiles</td></row>
+		<row><td>UniMerge</td><td>AllFilesandExe</td></row>
 	</table>
 
 	<table name="File">
@@ -1872,8 +1872,8 @@
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>quickmerge.exe</td><td>AllFiles</td><td>QuickMerge.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>1</td><td/></row>
-		<row><td>quickmerge.exe.config</td><td>AllFiles</td><td>QuickMerge.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimerge.exe</td><td>AllFilesandExe</td><td>ATILOY~1.EXE|ATI.Loyalty.UniMerge.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.UniMerge.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimerge.exe.con</td><td>AllFilesandExe</td><td>ATILOY~1.CON|ATI.Loyalty.UniMerge.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.UniMerge.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2021,7 +2021,7 @@
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
-		<row><td>AllFiles</td><td/><td/><td>_57B189A8_6042_463D_9240_5C2EA8CA598C_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>AllFilesandExe</td><td/><td/><td>_D9DCAB70_AD7D_489E_8994_AD1B492AD77E_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2114,7 +2114,7 @@
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>AllFiles</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;</td><td>4</td><td>*.dll</td><td/><td>10</td></row>
+		<row><td>AllFilesandExe</td><td>&lt;PATH_TO_RELEASE_FILES2&gt;</td><td>4</td><td>*.dll</td><td/><td>2</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2352,8 +2352,8 @@
 		<row><td>ISProductFolder2014</td><td>C:\Program Files (x86)\InstallShield\2014 SAB\Redist\Language Independent</td><td/><td>2</td></row>
 		<row><td>ISProjectDataFolder</td><td/><td/><td>1</td></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
-		<row><td>PATH_TO_QUICKMERGE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\UI\QuickMerge\QuickMerge</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES2</td><td>&lt;ISProjectFolder&gt;\..\..\UI\QuickMerge\QuickMerge\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_QUICKMERGE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMerge\ATI.Loyalty.UniMerge</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES2</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMerge\ATI.Loyalty.UniMerge\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2639,7 +2639,7 @@
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>Unimerge_Service_URL</td><td>AllFiles</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>Unimerge_Service_URL</td><td>AllFilesandExe</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -6193,12 +6193,12 @@
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I2">ISIconIndex</col>
 		<row><td>ARPPRODUCTICON.exe</td><td/><td>&lt;PATH_TO_QUICKMERGE_FILES&gt;\logo.ico</td><td>0</td></row>
-		<row><td>NewShortcut1_0EE76B032191426C9EE0D1CFFF33CBF1.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_5247E688530146A1A5E7B20285CA1881.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_92672AD811FE4A30AEE1A920B9598936.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.UniMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_ED93097EAE344340B9D379849BF3375B.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\OasisLoyaltyUnimerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_1BB01CBD0C9C43AEB20278F32E5D0D91.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\OasisLoyaltyUnimerge.exe</td><td>0</td></row>
-		<row><td>NewShortcut2_3071117490994366B1FB93FC1BF2C2A5.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_456C6EB7C6634DF3A3EA509C0CCB3430.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\QuickMerge.exe</td><td>0</td></row>
+		<row><td>NewShortcut2_69A4A4B7F6C5449787ED8FACCD070BF8.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\ATI.Loyalty.UniMerge.exe</td><td>0</td></row>
 	</table>
 
 	<table name="IniFile">
@@ -6817,7 +6817,6 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="L255">FileName</col>
 		<col def="s72">DirProperty</col>
 		<col def="i2">InstallMode</col>
-		<row><td>NewShortcut1</td><td>AllFiles</td><td/><td>newfolder1</td><td>2</td></row>
 	</table>
 
 	<table name="RemoveIniFile">
@@ -6903,8 +6902,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1617##</td><td>AllFiles</td><td>[INSTALLDIR]QuickMerge.exe</td><td/><td/><td/><td>NewShortcut1_0EE76B032191426C9EE0D1CFFF33CBF1.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING1618##</td><td>AllFiles</td><td>[INSTALLDIR]QuickMerge.exe</td><td/><td/><td/><td>NewShortcut2_3071117490994366B1FB93FC1BF2C2A5.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING1617##</td><td>AllFilesandExe</td><td>[INSTALLDIR]ATI.Loyalty.UniMerge.exe</td><td/><td/><td/><td>NewShortcut1_92672AD811FE4A30AEE1A920B9598936.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING1618##</td><td>AllFilesandExe</td><td>[INSTALLDIR]ATI.Loyalty.UniMerge.exe</td><td/><td/><td/><td>NewShortcut2_69A4A4B7F6C5449787ED8FACCD070BF8.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">

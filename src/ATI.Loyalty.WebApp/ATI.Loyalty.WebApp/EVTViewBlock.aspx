@@ -495,7 +495,7 @@
                                                         ShowHeader="true" cellpadding="0" StyleSetName="Default" initialdatabinddepth="-1"
                                                         DataKeyFields="BlockAllocationID" key="BlockAllocationID" autogeneratebands="False"
                                                         AutoGenerateColumns="False" EnableDataViewState="True" ViewStateMode="Enabled"
-                                                        OnDataFiltering="grdPatronGrid_DataFiltering">
+                                                        OnDataFiltering="grdPatronGrid_DataFiltering" OnInitializeRow="grdPatronGrid_OnInitializeRow">
                                                         <Columns>
                                                             <ig:BoundDataField DataFieldName="PlayerID" Key="PlayerID" CssClass="displayNone"
                                                                 Width="0">
@@ -521,9 +521,9 @@
                                                             <ig:BoundDataField DataFieldName="AllocationStatus" Key="AllocationStatus">
                                                                 <Header Text="Status"></Header>
                                                             </ig:BoundDataField>
-                                                            <ig:BoundCheckBoxField Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
+                                                            <ig:BoundCheckBoxField  Key="Check" Header-Text="<input type='checkbox' Style='margin-left:-5px;' onchange='headerCheckedChangedHandlerPatron(this);'"
                                                                 CssClass="wdgEditBlockCheck" />
-                                                        </Columns>
+                                                           </Columns>
                                                         <Behaviors>
                                                             <ig:EditingCore>
                                                                 <Behaviors>

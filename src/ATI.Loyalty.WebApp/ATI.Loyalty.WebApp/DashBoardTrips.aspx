@@ -1102,7 +1102,7 @@
                                     </div>
 
 
-                                    <div class="col-9 col-md-9">
+                                    <div class="col-9 col-md-9 displayNone">
                                         <asp:UpdatePanel runat="server" ID="upd3">
                                             <ContentTemplate>
 
@@ -1237,7 +1237,9 @@
             <div class="modal-content">
                 <div class="modal-header bg-info">
                     <h4 class="modal-title">Total no. of ratings :
-                        <asp:Label ID="lblRatingsCnt" Style="font-weight: bolder;" runat="server"></asp:Label></h4>
+                        <asp:Label ID="lblRatingsCnt" Style="font-weight: bolder;" runat="server">
+                        </asp:Label>
+                    </h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

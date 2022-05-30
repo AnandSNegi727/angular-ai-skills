@@ -1,4 +1,4 @@
-﻿using HA.HALo.Lounge.Data;
+using HA.HALo.Lounge.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 
@@ -66,15 +66,15 @@ namespace HA.Test.HALo.Lounge.Data
         /// <summary>
         ///A test for RedeemLoungeEntry
         ///</summary>
-        [TestMethod()]
-        public void GetNumberFormat()
-        {
-            HALoLoungeDBDB db = new HALoLoungeDBDB();
-            var format = db.GetNumberFormat();
+        //[TestMethod()]
+        //public void GetNumberFormat()
+        //{
+        //    HALoLoungeDBDB db = new HALoLoungeDBDB();
+        //    var format = db.GetNumberFormat();
 
-            Assert.AreEqual(format.Presentation, 'P');
-            Assert.AreEqual(format.Rounding, 'T');
-            Assert.AreEqual(format.Precision, 0);
-        }
+        //    Assert.AreEqual(format.Presentation, 'P');
+        //    Assert.AreEqual(format.Rounding, 'T');
+        //    Assert.AreEqual(format.Precision, 0);
+        //}
     }
 }

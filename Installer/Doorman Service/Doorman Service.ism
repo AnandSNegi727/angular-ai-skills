@@ -341,8 +341,8 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.Doorman.Service</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.doorman.service.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{1E0B3F0B-F57A-4F09-A8CF-8CA82915D57B}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>HA.HALo.Lounge.Service.exe</td><td>{7A221972-BE18-40A3-8DFC-AE9958F54A2A}</td><td>INSTALLDIR</td><td>264</td><td/><td>ha.halo.lounge.service.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1067,7 +1067,7 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "HA.HALo.Lounge.Service"
+AppName = "ATI.Loyalty.Doorman.Service"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
@@ -1883,8 +1883,8 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>DoormanService</td><td>ATI.Loyalty.Doorman.Service</td></row>
 		<row><td>DoormanService</td><td>AllDlls</td></row>
-		<row><td>DoormanService</td><td>HA.HALo.Lounge.Service.exe</td></row>
 	</table>
 
 	<table name="File">
@@ -1899,8 +1899,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>ha.halo.lounge.service.exe</td><td>HA.HALo.Lounge.Service.exe</td><td>HAHALO~1.EXE|HA.HALo.Lounge.Service.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\HA.HALo.Lounge.Service.exe</td><td>1</td><td/></row>
-		<row><td>ha.halo.lounge.service.exe.c</td><td>HA.HALo.Lounge.Service.exe</td><td>HA.HALo.Lounge.Service.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\HA.HALo.Lounge.Service.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.doorman.service.</td><td>ATI.Loyalty.Doorman.Service</td><td>ATILOY~1.EXE|ATI.Loyalty.Doorman.Service.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\ATI.Loyalty.Doorman.Service.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.doorman.service.1</td><td>ATI.Loyalty.Doorman.Service</td><td>ATILOY~1.CON|ATI.Loyalty.Doorman.Service.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;\ATI.Loyalty.Doorman.Service.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2048,8 +2048,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.Doorman.Service</td><td/><td/><td>_617212E5_DDD4_4725_87D2_F5CF0C93E4D2_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_68164C34_9FCB_4539_BAA3_3EFD630C9A4B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>HA.HALo.Lounge.Service.exe</td><td/><td/><td>_617212E5_DDD4_4725_87D2_F5CF0C93E4D2_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2142,7 +2142,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;</td><td>4</td><td>*.dll</td><td/><td>8</td></row>
+		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES7&gt;</td><td>4</td><td>*.dll</td><td/><td>0</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2390,7 +2390,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\FlexEngine\HA.HALo.Flex.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES5</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\PushService\Source\HA.HALo.Pushengine.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES6</td><td>&lt;ISProjectFolder&gt;\..\..\..\Core\Coordinator\Source\HA.HALo.Coordinator.Service\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\Lounge\Source\HA.Mohegan.Service\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES7</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Doorman\Source\ATI.Loyalty.Doorman.Service\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2679,7 +2679,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>ConnectionStringChange</td><td>HA.HALo.Lounge.Service.exe</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>ConnectionStringChange</td><td>ATI.Loyalty.Doorman.Service</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -7219,7 +7219,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="I2">Wait</col>
 		<col def="s72">Component_</col>
-		<row><td>NewEvent1</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>160</td><td/><td>1</td><td>HA.HALo.Lounge.Service.exe</td></row>
+		<row><td>NewEvent1</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>160</td><td/><td>1</td><td>ATI.Loyalty.Doorman.Service</td></row>
 	</table>
 
 	<table name="ServiceInstall">
@@ -7236,7 +7236,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="s72">Component_</col>
 		<col def="L255">Description</col>
-		<row><td>Doorman_Service_Instance</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>##ID_STRING934##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td/><td>HA.HALo.Lounge.Service.exe</td><td>##ID_STRING935##</td></row>
+		<row><td>Doorman_Service_Instance</td><td>OASIS_LOYALTY_Doorman_Service_Instance</td><td>##ID_STRING934##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td/><td>ATI.Loyalty.Doorman.Service</td><td>##ID_STRING935##</td></row>
 	</table>
 
 	<table name="Shortcut">

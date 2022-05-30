@@ -263,6 +263,12 @@ input.playerFlag
     background-color: #5D4037;
 }
 
+/* Player Wallet Account */
+.playerFlagWT {
+    background-color: #42A5F5 !important;
+    color: #000000 !important;
+}
+
 .playerFlagCmt {
     background-color: #ABEBC6;
     color: #000000 !important;

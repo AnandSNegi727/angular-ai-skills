@@ -184,7 +184,7 @@
     <value>Issued Amount</value>
   </data>
   <data name="KIOSK" xml:space="preserve">
-    <value>Is Kiosk</value>
+    <value>Kiosk</value>
   </data>
   <data name="MEMO" xml:space="preserve">
     <value>Memo</value>
@@ -293,5 +293,14 @@
   </data>
   <data name="SERVICE_ERROR_MESSAGE" xml:space="preserve">
     <value>Transaction is still in progress, Please check logs for more details.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="PRIVATE" xml:space="preserve">
+    <value>Private</value>
   </data>
 </root>

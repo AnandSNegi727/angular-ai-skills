@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.Common;
 using BalanceLookupWidget.Common;
@@ -11,8 +11,15 @@ namespace BalanceLookupWidget.DAL
     public static class RedeemCouponDAL
     {
         #region Variables, Properties & Objects
-        static readonly Database Db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+
+        static readonly Database Db = InitializeDB();
         #endregion
+
+        private static Database InitializeDB()
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            return factory.Create(Constants.HaLoCoreDb);
+        }
 
         /// <summary>
         /// Redeem Coupon

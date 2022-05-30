@@ -754,6 +754,8 @@ namespace HALo.SideCar.Client.UserControls
             {
                 this.Dispatcher.Invoke(new System.Windows.Forms.MethodInvoker(delegate ()
                 {
+                    long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                    LoadIdVerificationPopup(playerId);
                     LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                     LoadCommentPopup(ClientManager.objPlayerSearch, false);
                     DashBoardLoading(ClientManager.objPlayerSearch);
@@ -2110,24 +2112,10 @@ namespace HALo.SideCar.Client.UserControls
                             ADGroupFunctions function2 =
                                     ClientManager.allowedPermissions.Find(
                                         a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITSTANDARDACCOUNT);
-                            if (objEnrollmentInfo != null && function1 != null && function2 != null)
+                            if ((objEnrollmentInfo != null && function1 != null && function2 != null) || objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
                             {
                                 ClientManager.EnrollmentMode = "edit";
                                 Show_UserControl(UIHelper.EnrollPlayer);
-                            }
-                            else if (objEnrollmentInfo.IsCredit)
-                            {
-                                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITCREDITACCOUNT);
-                                if (function == null)
-                                {
-                                    ClientManager.Message = "Player not authorized";
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                }
-                                else
-                                {
-                                    ClientManager.EnrollmentMode = "edit";
-                                    Show_UserControl(UIHelper.EnrollPlayer);
-                                }
                             }
                             else if (objEnrollmentInfo.EnrollmentName.ToUpper() == "STANDARD")
                             {
@@ -2482,6 +2470,8 @@ namespace HALo.SideCar.Client.UserControls
                             ClientManager.logEvent(LogLevel.INFO, "One Player found.");
                             ModalPopUpHolder.Visibility = Visibility.Hidden;
                             ClientManager.objPlayerSearch = searchPlayer.FirstOrDefault();
+                            long.TryParse(ClientManager.objPlayerSearch.PlayerId, out long playerId);
+                            LoadIdVerificationPopup(playerId);
                             LoadExpiredIDPopup(ClientManager.objPlayerSearch);
                             LoadCommentPopup(ClientManager.objPlayerSearch);
                             DashBoardLoading(ClientManager.objPlayerSearch, true);
@@ -2602,6 +2592,15 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
+        private void LoadIdVerificationPopup(long playerId)
+        {
+            if (!_clientManager.RecoverIdVerified(playerId))
+            {
+                ModalPopUpHolder.Visibility = Visibility.Visible;
+                UIHelper.LoadComponent(ModalPopUpHolderInner, UIHelper.IdVerification);
+            }
+                
+        }
         /// <summary>
         /// Loads the comment popup.
         /// </summary>
@@ -2869,6 +2868,8 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
+
+                        bdrWallet.Visibility = ClientManager.GetPlayer_WalletAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())

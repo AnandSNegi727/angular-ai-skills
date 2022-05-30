@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common.Enums;

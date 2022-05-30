@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel;
 
-namespace OfferUploadUtility.Entities
+namespace ATI.Loyalty.OfferImport.Entities
 {
     public class ErrorLog
     {

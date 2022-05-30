@@ -1,4 +1,4 @@
-namespace OfferUploadUtility.Interfaces
+namespace ATI.Loyalty.OfferImport.Interfaces
 {
     public interface IRollBack
     {

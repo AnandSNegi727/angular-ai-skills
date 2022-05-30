@@ -586,7 +586,7 @@ namespace HALo.SideCar.Client.Manager
         ///   <c>true</c> if [view discreet player enabled]; otherwise, <c>false</c>.
         /// </value>
         public static bool ViewDiscreetPlayerEnabled { get; set; } = false;
-        
+
         /// <summary>
         /// Gets or sets a value indicating whether this instance is application locked.
         /// </summary>
@@ -1442,7 +1442,9 @@ namespace HALo.SideCar.Client.Manager
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
-        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
+        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();        
+
+        public static bool IsIdImageScanEnabled { get; set; } = false;
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -3199,6 +3201,32 @@ namespace HALo.SideCar.Client.Manager
             return data;
         }
 
+        public bool RecoverIdVerified(long playerId)
+        {
+            try
+            {
+                return HAloService.RecoverIdVerified(playerId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return true;
+            }
+        }
+
+        public bool UpdateIdVerificationStatus(bool idVerified, long playerId)
+        {
+            try
+            {
+                return HAloService.UpdateIdVerificationStatus(idVerified, playerId, LoggedInUserId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, $"{MethodBase.GetCurrentMethod().Name}:{ex.ToString()}");
+                return false;
+            }
+        }
+
         /// <summary>
         /// Gets the comment.
         /// </summary>
@@ -3490,7 +3518,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged,LoggedInUserId);
+                HAloService.SyncPlayerPin(PlayerPin, DefaultPropId, playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerPin execution successful.");
             }
             catch (Exception ex)
@@ -3518,7 +3546,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerAfterUpdate(playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged,LoggedInUserId);
+                HAloService.SyncPlayerAfterUpdate(playerId, universalPlayerId, transStation, transEmployee, propertyId, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged, LoggedInUserId);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerAfterUpdate execution successful.");
             }
             catch (Exception ex)
@@ -4204,7 +4232,7 @@ namespace HALo.SideCar.Client.Manager
                             ofr.Details.ForEach(ofrD =>
                             {
                                 ofrD.RedemptionAmountPresentation = this.GetFormatedOfferBalance(ofr.OfferType, ofrD.RedemptionAmount.GetValueOrDefault());
-                                ofrD.RedemptionDateTime = (ofrD.RedemptionDateTime == DateTime.MinValue)? ofrD.RedemptionDateTime : Convert.ToDateTime(BusinessLogics.CommonBusiness.ConvertToLocalDateTime(ofrD.RedemptionDateTime));
+                                ofrD.RedemptionDateTime = (ofrD.RedemptionDateTime == DateTime.MinValue) ? ofrD.RedemptionDateTime : Convert.ToDateTime(BusinessLogics.CommonBusiness.ConvertToLocalDateTime(ofrD.RedemptionDateTime));
                             });
                         }
                     });
@@ -4542,7 +4570,7 @@ namespace HALo.SideCar.Client.Manager
             return result;
         }
 
-        public string AddPlayerAward(long playerId, long bucketAwardId, int bucketViewId = 0 )
+        public string AddPlayerAward(long playerId, long bucketAwardId, int bucketViewId = 0)
         {
             string result = string.Empty;
             try
@@ -4610,12 +4638,12 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;BucketAward&gt;.
         /// </returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long playerId, string statusList = "A", List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null, bool? IsPrivate = null)
         {
             List<BucketAward> playerBucketAwardList = new List<BucketAward>();
             try
             {
-                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName);
+                playerBucketAwardList = HAloService.GetNotAssignedBucketAward(playerId, statusList, bucketViewId, propertyIds, bucketAwardName, IsPrivate);
             }
             catch (Exception ex)
             {
@@ -7816,29 +7844,29 @@ namespace HALo.SideCar.Client.Manager
         /// <returns>
         /// List&lt;PlayerDuplicateAccount&gt;.
         /// </returns>
-        public List<PlayerDuplicateAccount> GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address)
+        public List<PlayerDuplicateAccount> GetDuplicateAccount(string firstName, string lastName, DateTime? birthDate, string gender, string city, string state, string address, string identificationType, string identificationId)
         {
-            DataSet ds; 
+            DataSet ds;
             List<PlayerDuplicateAccount> duplicate = new List<PlayerDuplicateAccount>();
             try
             {
-                ds = HAloService.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address);
+                ds = HAloService.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, address, identificationType, identificationId);
                 if (ds.HasData())
                 {
                     foreach (DataRow row in ds.Tables[0].Rows)
-                    {                        
+                    {
                         duplicate.Add(new PlayerDuplicateAccount
-                        {                                                                                   
+                        {
                             AccountNumber = DBUtil.Parse<string>(row[GlobalConstants.UNIVERSAL_PLAYER_ID], string.Empty),
                             Name = DBUtil.Parse<string>(row[GlobalConstants.PLAYER_NAME], string.Empty),
                             DOB = DBUtil.Parse<DateTime>(row[GlobalConstants.BIRTHDATE], DateTime.MinValue),
-                            Gender = DBUtil.Parse<string>(row[GlobalConstants.GENDER], string.Empty), 
-                            State = DBUtil.Parse<string>(row[GlobalConstants.STATE_CODE], string.Empty), 
-                            City = DBUtil.Parse<string>(row[GlobalConstants.CITY], string.Empty), 
+                            Gender = DBUtil.Parse<string>(row[GlobalConstants.GENDER], string.Empty),
+                            State = DBUtil.Parse<string>(row[GlobalConstants.STATE_CODE], string.Empty),
+                            City = DBUtil.Parse<string>(row[GlobalConstants.CITY], string.Empty),
                             Tier = DBUtil.Parse<string>(row[GlobalConstants.TIER_NAME], string.Empty),
                             Matches = DBUtil.Parse<string>(row[GlobalConstants.MATCH], string.Empty),
                             IsDAP = DBUtil.Parse<bool>(row[GlobalConstants.IS_DAP], false),
-                            IsMergedVictim = DBUtil.Parse<bool>(row[GlobalConstants.IS_MEREGED_VICTIM], false),                                                        
+                            IsMergedVictim = DBUtil.Parse<bool>(row[GlobalConstants.IS_MEREGED_VICTIM], false),
                             IsDeceased = DBUtil.Parse<bool>(row[GlobalConstants.IS_DECEASED], false),
                             IsConfigurableExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_CONFIGURABLE_EXCLUSION], false),
                             IsSelfExclusion = DBUtil.Parse<bool>(row[GlobalConstants.IS_SELF_EXCLUSION], false),
@@ -9036,9 +9064,11 @@ namespace HALo.SideCar.Client.Manager
         {
             return HAloService.SearchConfiguration(searchCriteria);
         }
-        public void AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
+        public DataSet AddRemoveDeaceasedFlag(long playerId, bool isPlayerDeceased, string userId)
         {
-            HAloService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            DataSet ds;
+            ds = HAloService.AddRemoveDeaceasedFlag(playerId, isPlayerDeceased, userId);
+            return ds;
         }
 
         /// <summary>
@@ -9180,6 +9210,27 @@ namespace HALo.SideCar.Client.Manager
         }
 
         /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = HAloService.GetPlayer_WalletAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_WalletAccountInfo :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Logs the information.
         /// </summary>
         /// <param name="logLevel">The log level.</param>
@@ -9283,16 +9334,25 @@ namespace HALo.SideCar.Client.Manager
             }
             return dtPlayerArchival;
         }
-
-        /// <summary>
-        /// Insert and update the player Archival Status.
-        /// </summary>
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public DataSet InsertIntoPlayerArchivingDetailsMassUpload(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        {
+            DataSet dsPlayerMassUploadIns = new DataSet();
+            try
+            {
+                dsPlayerMassUploadIns = HAloService.InsertIntoPlayerArchivingDetailsMassUpload(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager SetPlayerArchive: " + ex.ToString());
+            }
+            return dsPlayerMassUploadIns;
+        }
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = HAloService.SetPlayerArchive(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = HAloService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
             }
             catch (Exception ex)
             {
@@ -9729,6 +9789,22 @@ namespace HALo.SideCar.Client.Manager
             return isPlayerPinValid;
         }
 
+        public bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data)
+        {
+            bool isPublishSuccessful  = false;
+            try
+            {
+                isPublishSuccessful = HAloService.PublishRequestToOutbound(data,LoggedInUserId);
+                logEvent(LogLevel.INFO, "Client Manager PublishRequestToOutbound execution successful.");
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager PublishRequestToOutbound :: " + ex.ToString());
+            }
+            return isPublishSuccessful;
+
+        }
+
         /// <summary>
         /// Gets the profitability time frames.
         /// </summary>
@@ -9892,7 +9968,7 @@ namespace HALo.SideCar.Client.Manager
         {
             try
             {
-                HAloService.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId,LoggedInUserId, transEmployee, sourceProperty);
+                HAloService.SyncPlayerAfterEnrollment(playerID, universalPlayerID, propertyId, LoggedInUserId, transEmployee, sourceProperty);
                 logEvent(LogLevel.INFO, "Client Manager SyncPlayerAfterEnrollment execution successful.");
             }
             catch (Exception ex)
@@ -10378,7 +10454,7 @@ namespace HALo.SideCar.Client.Manager
             return status;
         }
         private (bool, BucketStatus) GetMatchedBucketStatus(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, BucketStatus[] bucketStatusesEnumArray, bool? isIssue = false)
-        {          
+        {
             BucketStatus bucketStatus;
             if (!bucketInfo.IsActive)
             {
@@ -11127,7 +11203,12 @@ namespace HALo.SideCar.Client.Manager
 
         public void PublishMessageToOutbound(DataSet ds)
         {
-             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+            HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+        }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HAloService.ImageToDatabase(playerID, playerImage, IDimage);
         }
     }
 

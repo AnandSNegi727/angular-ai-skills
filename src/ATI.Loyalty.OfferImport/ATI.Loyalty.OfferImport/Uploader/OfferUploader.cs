@@ -1,21 +1,21 @@
 using ATI.Loyalty.Common.Shared.Utilities;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
-using OfferUploadUtility.Properties;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
+using ATI.Loyalty.OfferImport.Properties;
 using ATI.Loyalty.OfferImport.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class OfferUploader : BaseUploader
     {
         #region Private Constant
@@ -89,7 +89,7 @@ namespace OfferUploadUtility.Uploader
         private const string EXPIRATION_TIME = "Expiration Time";
         private const string OFFER_UPLOAD_END = "End - uploaded offer data.";
         private const string UPLOAD_OFFER = "UploadOffer";
-        private const string OFFER_UPLOADER = "OfferUploadUtility.OfferUploader";
+        private const string OFFER_UPLOADER = "ATI.Loyalty.OfferImport.OfferUploader";
         private const string EXPIRATION_DAYS = "Expiry Days/Hours";
         private const string EXPIRATION_TYPE = "Expiry Type (D/H)";
         private const string VISIBLE_BEFORE_DAYS = "Visible Before Days";
@@ -693,6 +693,10 @@ namespace OfferUploadUtility.Uploader
                         if (!string.IsNullOrEmpty(Convert.ToString(line[IsPrivate])) && Convert.ToString(line[IsPrivate]).Equals(Y, StringComparison.InvariantCultureIgnoreCase) && !App.IsPrivateOfferGranted)
                             BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), $"{Resource.UserDoesNotHavePermissionsPrivateOffer}");
 
+                        if (!string.IsNullOrEmpty(Convert.ToString(line[IsPrivate])) && Convert.ToString(line[IsPrivate]).Equals(Y, StringComparison.InvariantCultureIgnoreCase) && offerType.Equals("Bonusing", StringComparison.InvariantCultureIgnoreCase))
+                            BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), $"{Resource.BonusCanNotPrivate}");
+
+
                         if (App.ApplicationMode == BOYD)
                         {
                             if (!string.IsNullOrEmpty(Convert.ToString(line[ENTRIES])) && !BulkUploadUtlity.IsNumeric(Convert.ToString(line[ENTRIES].ToString())))
@@ -723,8 +727,8 @@ namespace OfferUploadUtility.Uploader
                                 BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Invalid Posting Date"));
 
                             if (!string.IsNullOrEmpty(Convert.ToString(line[FINAL_DATE])) && !BulkUploadUtlity.IsValidDateTime(Convert.ToString(line[FINAL_DATE].ToString())))
-                                BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Invalid Final Date"));
-
+                                BulkUploadUtlity.UploadValidationLog(Constants.UpdateTypesOffers, rowIndex.ToString(), String.Format("Invalid Final Date"));                            
+                            
                         }
                     }
                     LoggingManager.WriteInfo("End - validating Offer data.");

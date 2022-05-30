@@ -411,8 +411,6 @@ namespace HA.HALo.WebApp
                     objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
                     btnAddActiveOffer.Visible = objGroupPermissionInfo.VIEWALLOFFERS;
-                    btnAddToOffer.Visible = objGroupPermissionInfo.ADDPLAYERTOOFFER;
-                    btnRemovePlayerOffer.Visible = objGroupPermissionInfo.DELETEPLAYEROFFER;
                     btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER;
                     btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER;
                     btnScanBarcode.Visible = objGroupPermissionInfo.OFFERPLAYERSCANBARCODE;
@@ -1087,8 +1085,7 @@ namespace HA.HALo.WebApp
             if (viewRow != null)
             {
                 one = dal.GetUC_X_OverrideTypeList(15)[0];
-                hdnAction.Value = "Add";
-                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                hdnAction.Value = "Add";               
 
                 if (one.ShowPassword || one.ShowComment || one.ShowReason)
                 {
@@ -1401,10 +1398,8 @@ namespace HA.HALo.WebApp
                 Label lblOfferName = viewRow.FindControl("lblOfferName") as Label;
                 Label lblExpirationDate = viewRow.FindControl("lblAvailableStartDate") as Label;
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
-                Label lblAmount = viewRow.FindControl("lblAmount") as Label;
-                HiddenField hdnAmountVal = viewRow.FindControl("hdnAmountVal") as HiddenField;
-                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);
-                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                Label lblAmount = viewRow.FindControl("lblAmount") as Label;               
+                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);               
 
                 patronOffer.OfferName = lblOfferName.Text.Trim();
                 string format = "MM/dd/yyyy";
@@ -1442,8 +1437,6 @@ namespace HA.HALo.WebApp
                 {
                     selectedValue = Convert.ToInt64(ddlReason.SelectedValue);
                 }
-
-
 
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
                 patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
@@ -2123,17 +2116,24 @@ namespace HA.HALo.WebApp
                     btnReserveOffer.Enabled = false;
                     btnReserveOffer.Text = AppConstants.Reserve_Offer;
                 }
-
-                if (objGroupPermissionInfo.DELETEPLAYEROFFER)
-                {
-                    btnRemovePlayerOffer.Enabled = true;
-                }
+                bool isPrivate = false;
+                Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
+                isPrivate = lblPrivate.ToolTip == GlobalConstants.Yes ? true : false;
+                
+                if(isPrivate)				
+                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER;                
+				else
+                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYEROFFER;
+                
                 if (btnReserveOffer.Enabled)
                 {
                     btnReserveOffer.Enabled = Archived ? false : true;
                 }
                 btnViewPlayerOffer.Enabled = true;
-
+                if (IsActive.Text.ToUpper() == "REDEEMED")
+                {
+                    btnRemovePlayerOffer.Enabled = false;
+                }
             }
             else
             {
@@ -2164,6 +2164,23 @@ namespace HA.HALo.WebApp
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
             }
+            CtrlVisibiltyForNewOffers();
+        }
+
+        private void CtrlVisibiltyForNewOffers()
+        {
+            GridViewRow viewRow = grdNewOffers.SelectedRow;
+            if (viewRow != null)
+            {
+                HiddenField lblPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                bool.TryParse(lblPrivate.Value, out bool isPrivate); 
+                
+                if(isPrivate)
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
+				else
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.ADDPLAYERTOOFFER;                
+
+            }           
         }
 
         protected void lnkExpandCllpse_Click(object sender, EventArgs e)

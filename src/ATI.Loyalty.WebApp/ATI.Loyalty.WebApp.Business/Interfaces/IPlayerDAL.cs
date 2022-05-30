@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using Ati.Buckets.Models.BO;
 
 namespace BUSINESS.Interfaces
 {
@@ -137,6 +138,8 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet GetSyncPropertyByPropertyIdList(string PropertyIdList);
 
+        DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId);
+        List<LoyaltyInterface> GetLoyaltyInterfaces();
         /// <summary>
         /// Adjusts the tier.
         /// </summary>
@@ -212,7 +215,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound add deceased message.
@@ -225,7 +228,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundAddDeceasedMessage(long playerID, long propertyID, string StatusCode, DateTime stopEffectiveDate, bool stopActive, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Atis the outbound remove deceased message.
@@ -236,7 +239,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet ATIOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Ballies the outbound remove deceased message.
@@ -247,7 +250,7 @@ namespace BUSINESS.Interfaces
         /// <param name="CreatedBy">The created by.</param>
         /// <param name="CreatedDate">The created date.</param>
         /// <returns></returns>
-        long BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
+        DataSet BALLYOutboundRemoveDeceasedMessage(long playerID, long propertyID, string StatusCode, string CreatedBy, DateTime CreatedDate);
 
         /// <summary>
         /// Gets the other player properties.
@@ -259,5 +262,19 @@ namespace BUSINESS.Interfaces
         List<long> GetOtherPlayerProperties(long? PropertyID = null, long? PlayerID = null, string SysSupportedName = null);
 
         KioskUrl GetKioskUrl(string userName, string domainName);
+
+        /// <summary>
+        /// Gets the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <returns>An integer value indicating whether the player is newly recovered one or not <c>0<c>player is recovered; <c>1<c>otherwise</c></returns>
+        bool GetPlayerRecoveryIDVerifiedFlag(long playerID);
+
+        /// <summary>
+        /// Updates the Player ID Recovery Verified Flag.
+        /// </summary>
+        /// <param name="Playerid">The id of player</param>
+        /// <param name="userID">The id of user performing the action</param>
+        bool UpdatePlayerArchivingRecoverIDVerifiedFlag(long Playerid, string userID);
     }
 }

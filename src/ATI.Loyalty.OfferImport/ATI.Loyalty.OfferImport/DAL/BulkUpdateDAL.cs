@@ -3,9 +3,9 @@ using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -17,7 +17,7 @@ using System.Reflection;
 using System.Transactions;
 using System.Windows.Documents;
 
-namespace OfferUploadUtility.DAL
+namespace ATI.Loyalty.OfferImport.DAL
 {
     public class BulkUpdateDal
     {
@@ -96,7 +96,7 @@ namespace OfferUploadUtility.DAL
         private const string ADD_PLAYERS_TO_SEGMENT_PROC = "[OFR].[USP_UC_BU_Players_Insert]";
         private const string RESULT = "RESULT";
         private const string INSERT_OFFER_MASTER = "InsertOfferMaster";
-        private const string BULK_UPDATE_DAL = "OfferUploadUtility.BulkUpdateDal";
+        private const string BULK_UPDATE_DAL = "ATI.Loyalty.OfferImport.BulkUpdateDal";
         private const string RunID = "@RunID";
         private const string UserPropertyId = "@UserPropertyId";
         private const string IsDapOverrideGranted = "@IsDapOverrideGranted";
@@ -147,7 +147,8 @@ namespace OfferUploadUtility.DAL
         /// </summary>
         static BulkUpdateDal()
         {
-            Db = DatabaseFactory.CreateDatabase("HALoCoreDB");
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Db = factory.Create(Constants.LoyaltyCoreDB);
             string timeout = ConfigurationManager.AppSettings[BulkConnectionTimeout].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;
         }
@@ -672,7 +673,7 @@ namespace OfferUploadUtility.DAL
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "OfferUploadUtility.InsertPlayerUpload", ex.Message);
+                        ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "ATI.Loyalty.OfferImport.InsertPlayerUpload", ex.Message);
                     }
                     // Perform a final count on the destination 
                     // table to see how many rows were added.
@@ -682,7 +683,7 @@ namespace OfferUploadUtility.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "OfferUploadUtility.InsertPlayerUpload", ex.Message);
+                ErrorLoggerDal.ErrorLog("InsertPlayerUpload", "ATI.Loyalty.OfferImport.InsertPlayerUpload", ex.Message);
                 patronPlayerUploadId = -1;
             }
             return patronPlayerUploadId;
@@ -1004,7 +1005,7 @@ namespace OfferUploadUtility.DAL
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDal.ErrorLog("ProcessPlayerUploadUpdate", "OfferUploadUtility.BulkUpdateDal", ex.Message);
+                        ErrorLoggerDal.ErrorLog("ProcessPlayerUploadUpdate", "ATI.Loyalty.OfferImport.BulkUpdateDal", ex.Message);
                         result = false;
                     }
                 }

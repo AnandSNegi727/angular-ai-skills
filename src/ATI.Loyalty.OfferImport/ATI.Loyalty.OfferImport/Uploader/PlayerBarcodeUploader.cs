@@ -1,20 +1,20 @@
 using ATI.Loyalty.Common.Shared.Utilities;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
 
-namespace OfferUploadUtility.Uploader
+namespace ATI.Loyalty.OfferImport.Uploader
 {
     /// <summary>
     /// 
     /// </summary>
-    /// <seealso cref="OfferUploadUtility.Uploader.BaseUploader" />
+    /// <seealso cref="ATI.Loyalty.OfferImport.Uploader.BaseUploader" />
     public class PlayerBarcodeUploader : BaseUploader
     {
         /// <summary>
@@ -89,7 +89,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UploadPlayerBarcode", "OfferUploadUtility.PlayerBarcodeUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("UploadPlayerBarcode", "ATI.Loyalty.OfferImport.PlayerBarcodeUploader", ex.Message);
             }
         }
 
@@ -121,7 +121,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "OfferUploadUtility.PlayerBarcodeUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ShowOldUpdate", "ATI.Loyalty.OfferImport.PlayerBarcodeUploader", ex.Message);
             }
         }
 
@@ -166,7 +166,7 @@ namespace OfferUploadUtility.Uploader
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ValidateUpload", "OfferUploadUtility.PlayerBarcodeUploader", ex.Message);
+                ErrorLoggerDal.ErrorLog("ValidateUpload", "ATI.Loyalty.OfferImport.PlayerBarcodeUploader", ex.Message);
             }
         }
     }

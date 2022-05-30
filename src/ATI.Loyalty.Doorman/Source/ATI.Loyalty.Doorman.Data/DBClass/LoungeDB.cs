@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HA.HALo.Lounge.Common.Interfaces;
-using HA.Common.Container;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Utilities;
 using System.Data;
 using System.Data.Common;
 using System.Data.Sql;
@@ -36,7 +36,8 @@ namespace HA.HALo.Lounge.Data
             {
                 Connect();
 
-                Database db = DatabaseFactory.CreateDatabase("MoheganLoungeDB");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create("MoheganLoungeDB");
                 DbCommand cmd = db.GetStoredProcCommand("lng.usp_UC_X_LoungeMessageGet");
 
                 db.AddInParameter(cmd, "loungeMessageTypeID", DbType.Int64, messageType);
@@ -71,7 +72,8 @@ namespace HA.HALo.Lounge.Data
             {
                 Connect();
 
-                Database db = DatabaseFactory.CreateDatabase("MoheganLoungeDB");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create("MoheganLoungeDB");
                 DbCommand cmd = db.GetStoredProcCommand("lng.USP_UC_PL_LoungeListAccessCheck");
 
                 db.AddInParameter(cmd, "loungeId", DbType.Int64, loungeId);

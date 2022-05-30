@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI;
+using ATI.Loyalty.WebApp.Resources;
 
 namespace HA.HALo.WebApp
 {
@@ -66,7 +67,7 @@ namespace HA.HALo.WebApp
                     // Restriction for Merge Player
                     lblError.Visible = true;
                     lblError.ForeColor = System.Drawing.Color.Red;
-                    lblError.Text = Resources.Resource.Function_Permission_For_Status;
+                    lblError.Text = Resource.Function_Permission_For_Status;
                 }
                 else if (searchPlayer.Any() && Session[DEFAULT_PROP] != null && restriction != null && restriction.IsRestricted)
                 {

@@ -81,6 +81,7 @@ namespace HA.HALo.WebApp
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
         private const string BADGE_RED_CSS = "badge bg-danger";
         private const string BADGE_GREEN_CSS = "badge bg-success dark-green";
+        private const string Enroll_New_Player = "Enroll Player";
         #endregion
 
         #region Variables
@@ -317,6 +318,32 @@ namespace HA.HALo.WebApp
 
                 lblAppVersion.Text = "Version-" + ConfigurationManager.AppSettings[APP_VERSION].ToString();
                 #endregion
+
+                #region EnrollPlayerButtonDashboard
+                var menuDetailsInfos = (List<MenuDetailsInfo>)Session["MenuDetails"];
+                if (menuDetailsInfos == null)
+                {
+                    string _AdGroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _AdGroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+                    
+                    MenuManager ObjMenu = new MenuManager();
+                    menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));  
+                }
+                var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
+                if (parentMenus != null)
+                {
+                    var menus = parentMenus.Where(m => m.MenuName.Equals("PLAYER", StringComparison.OrdinalIgnoreCase));
+                    if (menus != null)
+                    {
+                        var childMenus = menuDetailsInfos.Where(cmenu => cmenu.ParentAccessMenuId.Equals(menus.FirstOrDefault().AccessMenuId)
+                        && (cmenu.HasAccess.Equals("Y")));
+                        lnkEnrollPlayer.Visible = childMenus.Any(item => item.DisplayName.Equals(Enroll_New_Player, StringComparison.OrdinalIgnoreCase));
+                    }
+                }
+                #endregion
             }
             catch (Exception ex)
             {
@@ -348,6 +375,7 @@ namespace HA.HALo.WebApp
             Session[PLAYER_ID] = null;
             Session[Universal_Player_Session] = null;
             Session["PlayerInfo"] = null;
+            Session["IdVerified"] = string.Empty;
 
             PlayerManager objPlayer = new PlayerManager();
             DateTime dt = DateTime.MinValue;
@@ -701,6 +729,7 @@ namespace HA.HALo.WebApp
                         }
 
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), OPEN_TICKET_PICK_UP_METHOD, OPEN_TICKET_PICK_UP_JSCRIPT, true);
+                        updPickUpTickets.Update();
                     }
                     else
                     {
@@ -1146,5 +1175,10 @@ namespace HA.HALo.WebApp
             }
         }
 
+        protected void lnkEnrollPlayer_Click(object sender, EventArgs e)
+        {
+            string url = "EnrollNewPlayer.aspx";
+            Response.Redirect(url, true);
+        }
     }
 }

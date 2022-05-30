@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using GiftPointsRedemptionClient.Entities;
-using HA.Common.Authentication;
+using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using GiftPointsRedemptionClient.Common;
 using System.Data.Common;
@@ -21,7 +21,8 @@ namespace GiftPointsRedemptionClient.DAL
         public static ConfigInfo Get(string strConfigCode)
         {
             ConfigInfo objInfo = null;
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.HaLoCoreDb);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
 
             if (string.IsNullOrEmpty(strConfigCode) == false)

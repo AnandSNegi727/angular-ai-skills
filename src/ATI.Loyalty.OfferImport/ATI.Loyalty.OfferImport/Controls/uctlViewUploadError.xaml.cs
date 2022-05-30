@@ -1,17 +1,17 @@
 using System.IO;
 using System.Threading;
 using Microsoft.Win32;
-using OfferUploadUtility.DAL;
+using ATI.Loyalty.OfferImport.DAL;
 using System.Windows.Controls;
 using System.Windows;
-using OfferUploadUtility.Common;
+using ATI.Loyalty.OfferImport.Common;
 using System;
-using OfferUploadUtility.Entities;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Entities;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Collections.Generic;
 using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlViewError.xaml
@@ -29,7 +29,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("uctlViewError", "OfferUploadUtility.uctlViewUploadError", ex.Message);
+                ErrorLoggerDal.ErrorLog("uctlViewError", "ATI.Loyalty.OfferImport.uctlViewUploadError", ex.Message);
             }
         }
 
@@ -43,7 +43,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("BindErrors", "OfferUploadUtility.uctlViewUploadError", ex.Message);
+                ErrorLoggerDal.ErrorLog("BindErrors", "ATI.Loyalty.OfferImport.uctlViewUploadError", ex.Message);
             }
         }
 
@@ -71,7 +71,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonStartOver_Click", "OfferUploadUtility.uctlViewUploadError", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonStartOver_Click", "ATI.Loyalty.OfferImport.uctlViewUploadError", ex.Message);
             }
         }
 

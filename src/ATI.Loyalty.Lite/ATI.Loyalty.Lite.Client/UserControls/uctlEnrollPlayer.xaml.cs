@@ -20,6 +20,8 @@ using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Shared.Enum;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using HALo.SideCar.Client.ViewModel;
+using System.Windows.Media.Imaging;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -33,10 +35,13 @@ namespace HALo.SideCar.Client.UserControls
         private const string EditMode = "edit";
         private const string ONEPRIMARYALLOWED = ",More than one primary id checked.";
         private int ONERECORD = 1;
+        private const string CAPTUREIMAGEPREVIEW = "Capture Image";
+        private const string IMAGEPREVIEW = "Image Preview";
 
         ClientManager clientManager = new ClientManager();
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
+        private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -100,6 +105,8 @@ namespace HALo.SideCar.Client.UserControls
         }
         #endregion
 
+        public string IDImageBase64Value { get; set; }
+
         public uctlEnrollPlayer()
         {
             InitializeComponent();
@@ -133,7 +140,7 @@ namespace HALo.SideCar.Client.UserControls
         /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-           this.ViewSSNfunction = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWSSN");
+            this.ViewSSNfunction = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_VIEWSSN");
             this.ExistingSSN = ssnMaskedValue;
             this.IsSSN_Required = false;
             GetMaxLenghtForFnLName();
@@ -143,6 +150,12 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.IsDupeCheckDone = false;
             App.EnrollmentDefaultList = clientManager.GetEnrollmentDefaultList();
             ClientManager.IsEnrollClicked = false;
+
+            //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
+            var DisplayCaptureIdImageConfig = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(DISPLAYCAPTUREIDIMAGE));
+            if (DisplayCaptureIdImageConfig != null && !DisplayCaptureIdImageConfig.ConfigValue1.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
+                BtnCaptureIDImage.Visibility = Visibility.Hidden;
+
             if (ClientManager.EnrollmentMode == EditMode)
             {
                 PlayerId = ClientManager.AccountDetails.PlayerId;
@@ -153,9 +166,18 @@ namespace HALo.SideCar.Client.UserControls
                 BindSuffix(ClientManager.PropertyID);
                 BindPrefixType(ClientManager.PropertyID);
 
+                #region ID Image Scan
+                if (ClientManager.AccountDetails.Image != null && ClientManager.AccountDetails.Image.Length > 0)
+                {
+                    IDImageBase64Value = Convert.ToBase64String(ClientManager.AccountDetails.Image, 0, ClientManager.AccountDetails.Image.Length);
+                    SetIdImageScan(IDImageBase64Value);
+                }
+
+                #endregion
+
                 if (Info.EnrollmentTypeId != 0)
                 {
-                    if ((Info.IsCredit) || (Info.IsLimited))
+                    if (Info.IsCredit || Info.IsLimited)
                     {
                         IsCreditOrLimited = true;
                     }
@@ -180,31 +202,12 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     EnrollmentTypeComboBox.IsEnabled = false;
                 }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    if (Info.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (Info.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    labelIdentification.IsEnabled = false;
-                    labelAddress.IsEnabled = false;
-                    PrefixTypeComboBox.IsEnabled = false;
-                    EnrollmentPropertyComboBox.IsEnabled = false;
-                    txtFirstName.IsEnabled = false;
-                    txtInitialName.IsEnabled = false;
-                    txtLastName.IsEnabled = false;
-                    SuffixComboBox.IsEnabled = false;
-                    txtBirthDateEditor.IsEnabled = false;
-                    GenderComboBox.IsEnabled = false;
-                    txtSocialSecurity.IsEnabled = false;
-                    chkNonUsCitizen.IsEnabled = false;
-                    txtOccupation.IsEnabled = false;
+                    lblHeaderMessage.Content = "Update Allowed with Permission Only for Credit/Limited Player";
+                    lblHeaderMessage.Visibility = Visibility.Visible;
+                    SetControlsEnable(false);
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
                 }
                 else
                 {
@@ -227,6 +230,44 @@ namespace HALo.SideCar.Client.UserControls
                 BindEnrollmentTypeList();
             }
             this.addPlayerAuthPopUp.AuthorizationConfirmed += new uctlAuthorizationBox.authorizationconfirmed(addPlayerAuthPopUp_AuthorizationConfirmed);
+        }
+
+        private void SetRequiredMessageVisibility(Visibility visibility)
+        {
+            lblPrefixRequired.Visibility = visibility;
+            lblFirstRequired.Visibility = visibility;
+            lblMiddleRequired.Visibility = visibility;
+            lblLastRequired.Visibility = visibility;
+            lblSuffixRequired.Visibility = visibility;
+            lblBirthDateRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+            lblOccupationRequired.Visibility = visibility;
+        }
+
+        private void SetControlsEnable(bool isEnabled)
+        {
+            labelIdentification.IsEnabled = isEnabled;
+            labelAddress.IsEnabled = isEnabled;
+            labelTelephone.IsEnabled = isEnabled;
+            labelHeaderSMS.IsEnabled = isEnabled;
+            labelSocialNetwork.IsEnabled = isEnabled;
+            labelEmailAddress.IsEnabled = isEnabled;
+            PrefixTypeComboBox.IsEnabled = isEnabled;
+            EnrollmentPropertyComboBox.IsEnabled = isEnabled;
+            txtFirstName.IsEnabled = isEnabled;
+            txtInitialName.IsEnabled = isEnabled;
+            txtLastName.IsEnabled = isEnabled;
+            SuffixComboBox.IsEnabled = isEnabled;
+            txtBirthDateEditor.IsEnabled = isEnabled;
+            GenderComboBox.IsEnabled = isEnabled;
+            txtSocialSecurity.IsEnabled = isEnabled;
+            chkNonUsCitizen.IsEnabled = isEnabled;
+            txtOccupation.IsEnabled = isEnabled;
+            PlayerImage.IsEnabled = isEnabled;
+            BtnClearRescan.IsEnabled = isEnabled;
+            BtnCaptureIDImage.IsEnabled = isEnabled;
+            EnrollmentTypeComboBox.IsEnabled = isEnabled;
+            stkpnlButttons.IsEnabled = isEnabled;
         }
 
         protected void GetMaxLenghtForFnLName()
@@ -261,11 +302,6 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlEnrollPlayer CloseButton_Click -->" + ex.Message);
             }
-        }       
-
-        private void BtnClearRescan_Click(object sender, RoutedEventArgs e)
-        {
-
         }
 
         private void btnEnrollandPrint_Click(object sender, RoutedEventArgs e)
@@ -597,116 +633,123 @@ namespace HALo.SideCar.Client.UserControls
 
             if (string.IsNullOrEmpty(errorMessages))
             {
-                    EnrollmentSpyder objEnrollmentSpyder = Save(PlayerId, out IsUpdate);
-                    PlayerId = objEnrollmentSpyder.PlayerId;
-                    ClientManager.EnrollmentnewPlayerId = PlayerId;
-                    UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId;
+                EnrollmentSpyder objEnrollmentSpyder = Save(PlayerId, out IsUpdate);
+                PlayerId = objEnrollmentSpyder.PlayerId;
+                ClientManager.EnrollmentnewPlayerId = PlayerId;
+                UniversalPlayerId = ClientManager.EnrollmentnewUniversalPlayerId;
 
-                    if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
+                if (PlayerId == 0 && string.IsNullOrEmpty(UniversalPlayerId))
+                {
+                    bool spiderConfigValue = clientManager.ReadSpiderConfig();
+                    if (spiderConfigValue)
+                        errorMessages = objEnrollmentSpyder.ErrorDescription ?? "The Spyder service has returned an error. Please  contact IT.";  //errorMessages = "The Spyder service has returned PlayerID is 0. Please contact IT.";
+                    else
+                        errorMessages = "Something went wrong.";
+
+                    ClientManager.EnrollmentErrorMessages = errorMessages;
+                    PIN.ResetPin();
+                    EnrollPlayerNotificationSpyder.Visibility = Visibility.Visible;
+                    ValidateControlsToRed();
+                    identifications.ForEach(x => x.ValidateControlsToRed());
+                    address.ForEach(x => x.ValidateControlsToRed());
+                    telephones.ForEach(x => x.ValidateControlsToRed());
+                    emails.ForEach(x => x.ValidateControlsToRed());
+                    socials.ForEach(x => x.ValidateControlsToRed());
+                    sms.ForEach(x => x.ValidateControlsToRed());
+                    return false;
+                }
+                if (stkpnlIdentification.IsVisible)
+                    identifications.ForEach(x => x.Save(PlayerId));
+
+                #region ""      SSN Save        ""
+
+                if (!string.IsNullOrEmpty(txtSocialSecurity.Text))
+                {
+                    if (identificationType != null && identificationType.Count > 0)
                     {
-                        bool spiderConfigValue = clientManager.ReadSpiderConfig();
-                        if (spiderConfigValue)
-                            errorMessages = objEnrollmentSpyder.ErrorDescription ?? "The Spyder service has returned an error. Please  contact IT.";  //errorMessages = "The Spyder service has returned PlayerID is 0. Please contact IT.";
+                        var IdentificationTypeId = identificationType.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN) == true).IdentificationTypeID;
+                        string encryptionKey = ClientManager.EncryptionKey;
+                        string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text.Trim());
+                        string hexvalue = EncryptionUtil.Encrypt(actualSSN, encryptionKey);
+                        PlayerIdentification playerIdentification = new PlayerIdentification();
+                        playerIdentification.PlayerId = PlayerId;
+                        playerIdentification.IdentificationTypeId = IdentificationTypeId;
+                        playerIdentification.IDNumber = Convert.ToString(hexvalue);
+                        playerIdentification.Primary = false;
+                        playerIdentification.ExpireDate = (DateTime)SqlDateTime.MaxValue;
+                        playerIdentification.PropertyId = ClientManager.PropertyID;
+                        playerIdentification.Source = ClientManager.Source;
+                        playerIdentification.UserID = ClientManager.LogedInUser;
+                        playerIdentification.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
+                        playerIdentification.TransactionDate = DateTime.Now;
+                        playerIdentification.NonUSCitizen = chkNonUsCitizen.IsChecked.GetValueOrDefault();
+                        if (hdnSSNId > 0)
+                        {
+                            playerIdentification.ID = Convert.ToInt64(hdnSSNId);
+                            playerIdentification.UpdatedBy = ClientManager.LogedInUser;
+                            playerIdentification.UpdatedDate = DateTime.Now;
+                            result = Convert.ToBoolean(clientManager.UpdateIdentification(playerIdentification));
+                        }
+                        else if (!string.IsNullOrEmpty(hexvalue))
+                        {
+                            playerIdentification.CreatedBy = ClientManager.LogedInUser;
+                            playerIdentification.CreatedDate = DateTime.Now;
+                            result = Convert.ToBoolean(clientManager.InsertIdentification(playerIdentification));
+                        }
                         else
-                            errorMessages = "Something went wrong.";
-
-                        ClientManager.EnrollmentErrorMessages = errorMessages;
-                        PIN.ResetPin();
-                        EnrollPlayerNotificationSpyder.Visibility = Visibility.Visible;
-                        ValidateControlsToRed();
-                        identifications.ForEach(x => x.ValidateControlsToRed());
-                        address.ForEach(x => x.ValidateControlsToRed());
-                        telephones.ForEach(x => x.ValidateControlsToRed());
-                        emails.ForEach(x => x.ValidateControlsToRed());
-                        socials.ForEach(x => x.ValidateControlsToRed());
-                        sms.ForEach(x => x.ValidateControlsToRed());
-                        return false;
-                    }
-                    if (stkpnlIdentification.IsVisible)
-                        identifications.ForEach(x => x.Save(PlayerId));
-
-                    #region ""      SSN Save        ""
-
-                    if (!string.IsNullOrEmpty(txtSocialSecurity.Text))
-                    {
-                        if (identificationType != null && identificationType.Count > 0)
                         {
-                            var IdentificationTypeId = identificationType.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN) == true).IdentificationTypeID;
-                            string encryptionKey = ClientManager.EncryptionKey;
-                            string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text.Trim());
-                            string hexvalue = EncryptionUtil.Encrypt(actualSSN, encryptionKey);
-                            PlayerIdentification playerIdentification = new PlayerIdentification();
-                            playerIdentification.PlayerId = PlayerId;
-                            playerIdentification.IdentificationTypeId = IdentificationTypeId;
-                            playerIdentification.IDNumber = Convert.ToString(hexvalue);
-                            playerIdentification.Primary = false;
-                            playerIdentification.ExpireDate = (DateTime)SqlDateTime.MaxValue;
-                            playerIdentification.PropertyId = ClientManager.PropertyID;
-                            playerIdentification.Source = ClientManager.Source;
-                            playerIdentification.UserID = ClientManager.LogedInUser;
-                            playerIdentification.AuthorizerID = (ClientManager.objPlayerSearch.HasDAPPlan) ? (string.IsNullOrEmpty(ClientManager.SecondaryAuthUser) ? ClientManager.LogedInUser : ClientManager.SecondaryAuthUser) : null;
-                            playerIdentification.TransactionDate = DateTime.Now;
-                            playerIdentification.NonUSCitizen = chkNonUsCitizen.IsChecked.GetValueOrDefault();
-                            if (hdnSSNId > 0)
-                            {
-                                playerIdentification.ID = Convert.ToInt64(hdnSSNId);
-                                playerIdentification.UpdatedBy = ClientManager.LogedInUser;
-                                playerIdentification.UpdatedDate = DateTime.Now;
-                                result = Convert.ToBoolean(clientManager.UpdateIdentification(playerIdentification));
-                            }
-                            else if (!string.IsNullOrEmpty(hexvalue))
-                            {
-                                playerIdentification.CreatedBy = ClientManager.LogedInUser;
-                                playerIdentification.CreatedDate = DateTime.Now;
-                                result = Convert.ToBoolean(clientManager.InsertIdentification(playerIdentification));
-                            }
-                            else
-                            {
-                                // if ssn is not set, don't create an empty ID record.
-                                result = true;
-                            }
+                            // if ssn is not set, don't create an empty ID record.
+                            result = true;
                         }
                     }
-                    else
-                    {
-                        result = true;
-                    }
+                }
+                else
+                {
+                    result = true;
+                }
 
-                    #endregion
-                    
-                    if (!UIHelper.ValidatePlayerRestriction(Restrictions.EditContactPreferences, this.Parent, showError: false))
-                    {
-                        if (stkpnlAddress.IsVisible)
-                            address.ForEach(x => x.Save(PlayerId));
-                        if (stkpnlTelephone.IsVisible)
-                            telephones.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
-                        if (stkpnlEmailAddress.IsVisible)
-                            emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
-                        if (stkpnlSocialNetwork.IsVisible)
-                            socials.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
-                        if (stkpnlSMS.IsVisible)
-                            sms.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
-                        if (stkpnlGlobalPreference.IsVisible)
-                            global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
-                    }
+                #endregion
+
+                if (!UIHelper.ValidatePlayerRestriction(Restrictions.EditContactPreferences, this.Parent, showError: false))
+                {
+                    if (stkpnlAddress.IsVisible)
+                        address.ForEach(x => x.Save(PlayerId));
+                    if (stkpnlTelephone.IsVisible)
+                        telephones.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                    if (stkpnlEmailAddress.IsVisible)
+                        emails.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                    if (stkpnlSocialNetwork.IsVisible)
+                        socials.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                    if (stkpnlSMS.IsVisible)
+                        sms.OrderByDescending(x => x.Preferred.IsChecked == false).ToList().ForEach(x => x.Save(PlayerId));
+                    if (stkpnlGlobalPreference.IsVisible)
+                        global.Save(PlayerId, AddressId, EmailId, TelephoneId, SocialId, SMSId);
+                }
+                if (stkpnlPIN.IsVisible)
+                    pin.Save(PlayerId);
+
+                if (!string.IsNullOrEmpty(IDImageBase64Value))
+                {
+                    byte[] playerIDImage = new byte[0];
+                    byte[] CardIDImageBytes = System.Convert.FromBase64String(IDImageBase64Value);
+                    int resultInsert = clientManager.ImageToDatabase(PlayerId, playerIDImage, CardIDImageBytes);
+                }
+
+                if (IsUpdate)
+                {
+                    SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
+                }
+                else
+                {
+                    SyncPlayerAfterEnrollment(objEnrollmentSpyder);
                     if (stkpnlPIN.IsVisible)
-                        pin.Save(PlayerId);
-                    
-                    if (IsUpdate)
                     {
-                        SyncPlayerAfterUpdate(PlayerId, UniversalPlayerId);
-                    }
-                    else
-                    {
-                        SyncPlayerAfterEnrollment(objEnrollmentSpyder);
-                        if (stkpnlPIN.IsVisible)
+                        if (!string.IsNullOrEmpty(pin.PlayerPin))
                         {
-                            if (!string.IsNullOrEmpty(pin.PlayerPin))
-                            {
-                                SyncPlayerPin(pin.PlayerPin, ClientManager.PropertyID, PlayerId, UniversalPlayerId);
-                            }
+                            SyncPlayerPin(pin.PlayerPin, ClientManager.PropertyID, PlayerId, UniversalPlayerId);
                         }
                     }
+                }
             }
 
             else
@@ -917,7 +960,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
             PlayerPossibleDuplicateAccount.Visibility = Visibility.Hidden;
-            if(ClientManager.IsEnrollClicked)
+            if (ClientManager.IsEnrollClicked)
             {
                 bool IsUpdate = false;
                 List<IdentificationType> identificationType = new List<IdentificationType>();
@@ -1892,7 +1935,7 @@ namespace HALo.SideCar.Client.UserControls
                         string decryptionKey = ClientManager.EncryptionKey;
                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
                         this.ExistingSSN = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : this.FormatNumberToSSN(Originalvalue.Replace("-", string.Empty));
-                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                         {
                             txtSocialSecurity.IsEnabled = false;
                             chkNonUsCitizen.IsEnabled = false;
@@ -2076,7 +2119,7 @@ namespace HALo.SideCar.Client.UserControls
             }
             btnEnrollandPrint.Visibility = Visibility.Collapsed;
             btnEnrollOnly.Content = "Save";
-            #endregion
+            #endregion            
         }
 
         public void GetEnrollmentRequiredField(long SelectedValues)
@@ -2312,23 +2355,23 @@ namespace HALo.SideCar.Client.UserControls
 
             if (EnrollmentTypeComboBox.SelectedIndex != 0)
             {
-                TotalPanel.Visibility = Visibility.Visible;               
+                TotalPanel.Visibility = Visibility.Visible;
                 BtnClearRescan.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
-                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
-                    {                       
+                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                    {
                         BtnClearRescan.IsEnabled = false;
                     }
                     else
-                    {                       
+                    {
                         BtnClearRescan.IsEnabled = true;
                     }
                 }
             }
             else
             {
-                TotalPanel.Visibility = Visibility.Collapsed;               
+                TotalPanel.Visibility = Visibility.Collapsed;
                 BtnClearRescan.Visibility = Visibility.Collapsed;
             }
 
@@ -2453,7 +2496,7 @@ namespace HALo.SideCar.Client.UserControls
         private void btnScanId_Click(object sender, MouseButtonEventArgs e)
         {
             ScandataKey = Guid.NewGuid().ToString();
-            ClientManager.IsScanningEnabled = true;            
+            ClientManager.IsScanningEnabled = true;
             BtnClearRescan.IsEnabled = false;
             ScanPopup.Visibility = Visibility.Visible;
             try
@@ -2483,21 +2526,21 @@ namespace HALo.SideCar.Client.UserControls
             catch (Exception ex)
             {
                 ResetClearRescanBtAndPopup();
-                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUploadPlayerDocument OkButton_Click -->" + ex.Message);                                
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlUploadPlayerDocument OkButton_Click -->" + ex.Message);
             }
-        }   
-        
+        }
+
         public void ResetClearRescanBtAndPopup()
         {
             ScanPopup.Visibility = Visibility.Hidden;
-            ClientManager.IsScanningEnabled = false;            
+            ClientManager.IsScanningEnabled = false;
             BtnClearRescan.IsEnabled = true;
         }
 
         private void btnReScanId_Click(object sender, MouseButtonEventArgs e)
         {
             if (!_rescanButtonWasClicked || (_rescanButtonWasClicked && MessageBox.Show(RESCAN_BUTTON_MULTPLE_TIME_CLICK_WARNING_POPUP, "Warning", MessageBoxButton.YesNo) == MessageBoxResult.Yes))
-            {               
+            {
                 if (_rescanButtonWasClicked)
                 {
                     ClientManager.IsRescanClicked = true;
@@ -2517,7 +2560,7 @@ namespace HALo.SideCar.Client.UserControls
                     }
 
                     //identification.TypeComboBox.SelectedValue
-                    
+
                     //identification.ComboState.SelectedValue
                     //address.ComboState.SelectedValue
                     SuffixComboBox.SelectedIndex = 0;
@@ -2567,7 +2610,7 @@ namespace HALo.SideCar.Client.UserControls
             if (ds != null && ds.Tables[0].Rows.Count > 0)
             {
                 ScanPopup.Visibility = Visibility.Hidden;
-                ClientManager.IsScanningEnabled = false;              
+                ClientManager.IsScanningEnabled = false;
                 BtnClearRescan.IsEnabled = true;
                 try
                 {
@@ -2603,6 +2646,7 @@ namespace HALo.SideCar.Client.UserControls
                         identification.txtDOBDate.Text = Convert.ToString(row["BirthDay"]);
                         address.txtAddressLine1.Text = Convert.ToString(row["Address"]);
                         address.txtCity.Text = Convert.ToString(row["City"]);
+                        identification.txtIDNumber.Text = Convert.ToString(row["IDNumber"]);
                         txtOccupation.Text = ds.Tables[0].Columns["Occupation"] != null && row["Occupation"] != null ? Convert.ToString(row["Occupation"]) : null;
                         if (identification.ComboState.ItemsSource != null && row["State"] != null)
                             identification.ComboState.SelectedItem = ((List<StateCodeList>)identification.ComboState.ItemsSource).Where(X => X.StateCodeId == Convert.ToInt64(row["State"])).FirstOrDefault();
@@ -2623,7 +2667,6 @@ namespace HALo.SideCar.Client.UserControls
                         else
                             address.txtZip.Text = Convert.ToString(row["Zip"]);
 
-                        identification.txtIDNumber.Text = Convert.ToString(row["IDNumber"]);
                         identification.txtExpiryDate.Text = Convert.ToString(row["ExpireDate"]);
                         status = Convert.ToString(row["Status"]);
                     }
@@ -2632,6 +2675,10 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     ClientManager.logEvent(LogLevel.ERROR, "Error in reading Identification: " + ex.Message);
                 }
+
+                //ID image scan
+                ClientManager.IsIdImageScanEnabled = true;
+                CaptureIDImageScanProcess(ScannerOption.CardScanRescan.ToString());
             }
             else
             {
@@ -2643,11 +2690,49 @@ namespace HALo.SideCar.Client.UserControls
                         new Action(() => WaitForScan()));
                 }
                 else
-                {                    
+                {
                     BtnClearRescan.IsEnabled = true;
                 }
             }
         }
+
+        private void CaptureIDImageScanProcess(string scannerOption)
+        {
+            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();          
+
+            string base64value = _viewModel.GetImageData(scannerOption);
+
+            if (!string.IsNullOrWhiteSpace(base64value))
+            {
+                SetIdImageScan(base64value);
+            }
+            else
+            {
+                if (ClientManager.IsIdImageScanEnabled)
+                {                    
+                    Application.Current.Dispatcher.BeginInvoke(
+                        DispatcherPriority.Background,
+                        new Action(() => CaptureIDImageScanProcess(scannerOption)));
+                }
+            }
+
+        }
+
+        private void SetIdImageScan(string base64value)
+        {
+            IDImageBase64Value = base64value;
+            ClientManager.IsIdImageScanEnabled = false;
+            BitmapImage img = new BitmapImage();
+            img.BeginInit();
+            img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
+            img.CacheOption = BitmapCacheOption.OnLoad;
+            img.EndInit();
+            PlayerImage.Source = img;
+            ImagePopup.PlayerEnrollmentImage.Source = img;
+            ImagePopup.messageTextCaptureImage.Text = String.Empty;
+            PlayerImage.Visibility = Visibility.Visible;
+        }
+
         #endregion
 
         /// <summary>
@@ -2757,22 +2842,23 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add)
-            {
+        private void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string identificationType, string identificationId)
+        {
             DuplicateEnrollmentCriteria enrollmentCriteria = ClientManager.DuplicateEnrollmentCriteria;
             if (enrollmentCriteria.IsFirstNameRequired && string.IsNullOrEmpty(txtFirstName.Text)
                || (enrollmentCriteria.IsLastNameRequired && string.IsNullOrEmpty(txtLastName.Text))
                || (enrollmentCriteria.IsGenderRequired && GenderComboBox.SelectedIndex == 0)
                || (enrollmentCriteria.IsDOBRequired && string.IsNullOrEmpty(txtBirthDateEditor.Text))
                || (!enrollmentCriteria.IsFirstNameRequired && !enrollmentCriteria.IsLastNameRequired && !enrollmentCriteria.IsGenderRequired
-               && !enrollmentCriteria.IsStateRequired && !enrollmentCriteria.IsCityRequired && !enrollmentCriteria.IsDOBRequired)
+               && !enrollmentCriteria.IsStateRequired && !enrollmentCriteria.IsCityRequired && !enrollmentCriteria.IsDOBRequired && !enrollmentCriteria.IsIdentificationRequired)
                || (enrollmentCriteria.IsCityRequired && string.IsNullOrEmpty(city))
-               || (enrollmentCriteria.IsStateRequired && (string.IsNullOrEmpty(state) || state == "0")))
+               || (enrollmentCriteria.IsStateRequired && (string.IsNullOrEmpty(state) || state == "0"))
+               || (enrollmentCriteria.IsIdentificationRequired && string.IsNullOrEmpty(identificationId)))
             {
                 Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
                 return;
             }
-            
+
             ClientManager.IsDupeCheckDone = true;
             ClientManager.LatestDuplicatePlayerInfo.FirstName = firstName;
             ClientManager.LatestDuplicatePlayerInfo.LastName = lastName;
@@ -2780,9 +2866,12 @@ namespace HALo.SideCar.Client.UserControls
             ClientManager.LatestDuplicatePlayerInfo.Gender = gender;
             ClientManager.LatestDuplicatePlayerInfo.City = city;
             ClientManager.LatestDuplicatePlayerInfo.State = state;
+            ClientManager.LatestDuplicatePlayerInfo.IdentificationId = identificationId;
+            ClientManager.LatestDuplicatePlayerInfo.IdentificationType = identificationType;
+
 
             List<PlayerDuplicateAccount> dsDuplicateAccount = new List<PlayerDuplicateAccount>();
-            dsDuplicateAccount = clientManager.GetDuplicateAccount(txtFirstName.Text, txtLastName.Text, birthDate, gender, city, state, null);
+            dsDuplicateAccount = clientManager.GetDuplicateAccount(txtFirstName.Text, txtLastName.Text, birthDate, gender, city, state, null, identificationType, identificationId);
             if (dsDuplicateAccount != null && dsDuplicateAccount.Count > 0)
             {
                 ClientManager.duplicateAccountList = dsDuplicateAccount;
@@ -2804,10 +2893,25 @@ namespace HALo.SideCar.Client.UserControls
                 bool isDupeCheckDone = ClientManager.IsDupeCheckDone;
                 Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
 
-                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList().OrderByDescending(i => i.Preferred.IsChecked.Value == true).ToList(); 
+                var address = stkpnlAddress.Children.OfType<uctlPlayerAddress>().ToList().OrderByDescending(i => i.Preferred.IsChecked.Value == true).ToList();
                 PlayerAddress playerAddess = address.Count > 0 ? address.FirstOrDefault().GetAddress() : new PlayerAddress();
                 string city = playerAddess.City;
                 string state = Convert.ToString(playerAddess.StateCodeID);
+
+                string identificationTypeId = string.Empty;
+                string idNumber = string.Empty;
+                string hexValue = string.Empty;
+
+                //Product Backlog Item 587503: Enrollment Duplicate Criteria - Add Identification- Loyalty Lite
+
+                var identification = stkpnlIdentification.Children.OfType<uctlPlayerIdentification>().FirstOrDefault();
+                if (identification == null) return;
+                PlayerIdentification plyrIdentification = identification?.GetIdentification();
+                identificationTypeId = plyrIdentification?.IdentificationTypeId.ToString();
+                idNumber = plyrIdentification?.IDNumber;
+
+                string encryptionKey = ClientManager.EncryptionKey;
+                hexValue = EncryptionUtil.Encrypt(idNumber, encryptionKey);
 
                 //Call Duplicate procedure 
                 string firstName = NormalizeLength(Convert.ToString(txtFirstName.Text), ClientManager.PlayerFirstNameMaxLength);
@@ -2821,18 +2925,20 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (!isDupeCheckDone)
                 {
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, null);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, null, identificationTypeId, Convert.ToString(hexValue));
                 }
 
-                 if (isDupeCheckDone && (enrollmentCriteria.IsFirstNameRequired && firstName != null && ClientManager.LatestDuplicatePlayerInfo.FirstName.ToString().Trim() != firstName.Trim() ||
-                        enrollmentCriteria.IsLastNameRequired && lastName != null && ClientManager.LatestDuplicatePlayerInfo.LastName.ToString().Trim() != lastName.Trim() ||
-                        enrollmentCriteria.IsGenderRequired && gender != null && ClientManager.LatestDuplicatePlayerInfo.Gender.ToString().Trim() != gender.Trim() ||
-                        enrollmentCriteria.IsCityRequired && city != null && ClientManager.LatestDuplicatePlayerInfo.City.ToString().Trim() != city.Trim() ||
-                        enrollmentCriteria.IsStateRequired && state != null && ClientManager.LatestDuplicatePlayerInfo.State.ToString().Trim() != state.Trim() ||
-                        enrollmentCriteria.IsDOBRequired && ClientManager.LatestDuplicatePlayerInfo.BirthDate.ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty)
-                         ))
+                if (isDupeCheckDone && (enrollmentCriteria.IsFirstNameRequired && firstName != null && ClientManager.LatestDuplicatePlayerInfo.FirstName.ToString().Trim() != firstName.Trim() ||
+                       enrollmentCriteria.IsLastNameRequired && lastName != null && ClientManager.LatestDuplicatePlayerInfo.LastName.ToString().Trim() != lastName.Trim() ||
+                       enrollmentCriteria.IsGenderRequired && gender != null && ClientManager.LatestDuplicatePlayerInfo.Gender.ToString().Trim() != gender.Trim() ||
+                       enrollmentCriteria.IsCityRequired && city != null && ClientManager.LatestDuplicatePlayerInfo.City.ToString().Trim() != city.Trim() ||
+                       enrollmentCriteria.IsStateRequired && state != null && ClientManager.LatestDuplicatePlayerInfo.State.ToString().Trim() != state.Trim() ||
+                       enrollmentCriteria.IsDOBRequired && ClientManager.LatestDuplicatePlayerInfo.BirthDate.ToString() != (birthDate.HasValue ? birthDate.Value.ToString() : string.Empty) ||
+                       enrollmentCriteria.IsIdentificationRequired && hexValue != null && ClientManager.LatestDuplicatePlayerInfo.IdentificationId.ToString().Trim() != hexValue.Trim() ||
+                       enrollmentCriteria.IsIdentificationRequired && identificationTypeId != null && ClientManager.LatestDuplicatePlayerInfo.IdentificationType.ToString().Trim() != identificationTypeId.Trim()
+                        ))
                 {
-                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, null);
+                    DoDuplicateCheck(firstName, lastName, gender, birthDate, city, state, null, identificationTypeId, Convert.ToString(hexValue));
                 }
                 Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
             }
@@ -2877,6 +2983,30 @@ namespace HALo.SideCar.Client.UserControls
         private void btnEnrollOnly_GotFocus(object sender, RoutedEventArgs e)
         {
             ClientManager.IsEnrollClicked = true;
+        }
+
+        private void BtnCaptureIDImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ImagePopup.Visibility = Visibility.Visible;
+            ClientManager.IsIdImageScanEnabled = true;
+            ImagePopup.DialogTitleLabel.Text = CAPTUREIMAGEPREVIEW;
+            ImagePopup.messageTextCaptureImage.Text = "Please wait while we capture identification image...";
+            ImagePopup.PlayerEnrollmentImage.Source = new BitmapImage(new Uri("/ATI.Loyalty.Lite.Client;component/Images/iconPerson.PNG", UriKind.Relative));
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 20);
+            //ID Image scan process
+            Application.Current.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Background,
+                    new Action(() => CaptureIDImageScanProcess(ScannerOption.CardImageCapture.ToString())));
+
+        }
+
+        private void PlayerImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ImagePopup.Visibility = Visibility.Visible;
+            ImagePopup.DialogTitleLabel.Text = IMAGEPREVIEW;
+            ImagePopup.messageTextCaptureImage.Text = String.Empty;
+
+            ImagePopup.PlayerEnrollmentImage.Margin = new Thickness(5, 0, 5, 60);
         }
     }
 }

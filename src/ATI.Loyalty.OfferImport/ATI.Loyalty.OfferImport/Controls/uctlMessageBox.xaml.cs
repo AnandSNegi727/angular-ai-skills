@@ -1,9 +1,9 @@
-using OfferUploadUtility.Common;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.Logging;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for uctlMessageBox.xaml

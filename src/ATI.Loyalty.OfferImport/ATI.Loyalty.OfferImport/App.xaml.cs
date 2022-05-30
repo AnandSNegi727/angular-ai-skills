@@ -1,11 +1,11 @@
-using OfferUploadUtility.Entities;
+using ATI.Loyalty.OfferImport.Entities;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Threading;
 using System.Windows;
 
-namespace OfferUploadUtility
+namespace ATI.Loyalty.OfferImport
 {
     /// <summary>
     /// Interaction logic for App.xaml

@@ -44,7 +44,7 @@ namespace HA.HALo.WebApp
                     _propertyID = Convert.ToInt64(Session["DefaultProp"]);
                 }
 
-                if (objGroupPermissionInfo.EDITCMSCREDITACCOUNT == true && !IsDapDeceasedMerge())
+                if ((objGroupPermissionInfo.EDITCREDITACCOUNT == true && !IsDapDeceasedMerge()) || Convert.ToBoolean(Session["IsCredit"]))
                 {
                     BtnEditCr.Visible = true;
                 }

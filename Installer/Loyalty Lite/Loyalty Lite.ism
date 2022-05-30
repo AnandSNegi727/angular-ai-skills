@@ -255,7 +255,6 @@
 		<col def="S255">ISBuildSourcePath</col>
 		<row><td>ISLockPermissions.dll</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\ISLockPermissions.dll</td></row>
 		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
-		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
 		<row><td>NewBinary11</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CustomSetupIco.ibd</td></row>
@@ -1092,10 +1091,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>OnProtocalChange</td><td>38</td><td/><td>Err.clear
 On error resume next
 
@@ -2192,8 +2187,8 @@ if Protocol="https" then
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>AllAutoUpdaterDlls</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;</td><td>4</td><td>*.dll</td><td/><td>10</td></row>
-		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.txt</td><td/><td>10</td></row>
+		<row><td>AllAutoUpdaterDlls</td><td>&lt;PATH_TO_RELEASE_FILES5&gt;</td><td>4</td><td>*.dll</td><td/><td>2</td></row>
+		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.txt</td><td/><td>2</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -7054,14 +7049,14 @@ if Protocol="https" then
 		<row><td>AppSearch</td><td/><td>400</td><td>AppSearch</td><td/></row>
 		<row><td>BindImage</td><td/><td>4300</td><td>BindImage</td><td/></row>
 		<row><td>CCPSearch</td><td>CCP_TEST</td><td>500</td><td>CCPSearch</td><td/></row>
-		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
+		<row><td>CorrectINSTALLDIR</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
 		<row><td>CostFinalize</td><td/><td>1000</td><td>CostFinalize</td><td/></row>
 		<row><td>CostInitialize</td><td/><td>800</td><td>CostInitialize</td><td/></row>
 		<row><td>CreateFolders</td><td/><td>3700</td><td>CreateFolders</td><td/></row>
 		<row><td>CreateShortcuts</td><td/><td>4500</td><td>CreateShortcuts</td><td/></row>
 		<row><td>DeleteServices</td><td>VersionNT</td><td>2000</td><td>DeleteServices</td><td/></row>
 		<row><td>DuplicateFiles</td><td/><td>4210</td><td>DuplicateFiles</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6602</td><td/><td/></row>
+		<row><td>EncryptConnectionString</td><td>NOT REMOVE</td><td>6603</td><td/><td/></row>
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISLockPermissionsCost</td><td/><td>1401</td><td/><td/></row>
@@ -7072,10 +7067,6 @@ if Protocol="https" then
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td/><td>1502</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6603</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -7089,6 +7080,7 @@ if Protocol="https" then
 		<row><td>MsiConfigureServices</td><td>VersionMsi &gt;= "5.00"</td><td>5850</td><td>MSI5 MsiConfigureServices</td><td/></row>
 		<row><td>MsiPublishAssemblies</td><td/><td>6250</td><td>MsiPublishAssemblies</td><td/></row>
 		<row><td>MsiUnpublishAssemblies</td><td/><td>1750</td><td>MsiUnpublishAssemblies</td><td/></row>
+		<row><td>OnProtocalChange</td><td>NOT REMOVE</td><td>6601</td><td/><td/></row>
 		<row><td>PatchFiles</td><td/><td>4090</td><td>PatchFiles</td><td/></row>
 		<row><td>ProcessComponents</td><td/><td>1600</td><td>ProcessComponents</td><td/></row>
 		<row><td>PublishComponents</td><td/><td>6200</td><td>PublishComponents</td><td/></row>

@@ -46,7 +46,7 @@ namespace BUSINESS.DAL
         private const string TransactionDate = "@transactionDate";
         private const string ResultSet = "@ResultSet";
         private const string PlayerArchivalData = "@PlayerArchivalData";
-        private const string UniversalPlayerID = "@UniversalPlayerID";
+        private const string UniversalPlayerID = "@UniversalPlayerIDs";
         private const string StopCodeStatus = "@StopCodeStatus";
         private const string IsUniverse = "@IsUniverse";
         private const string ArchiveFlag = "@ArchiveFlag";
@@ -60,7 +60,7 @@ namespace BUSINESS.DAL
                _loggerDebug = logger;
         }
 
-        /// <summary>Insert and upadte the archived player.</summary>       
+        /// <summary>Update player archiving details stop status code</summary>       
         /// <param name="playerArchivalData">The Player Archival data.</param>
         /// <param name="operationType">The Operation Type identifier.</param>
         /// <param name="userId">The user identifier.</param>
@@ -72,67 +72,44 @@ namespace BUSINESS.DAL
         /// <param name="isUniverse">universe identifier.</param>
         /// <param name="archiveFlag">The achive flag identifier.</param>
         /// <param name="propertyId">The property identifier.</param>
-        /// <returns></returns>
 
-        public bool SetPlayerArchive(DataTable playerArchivalData, string operationType,int userId,string source,string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag,long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
         {
-            _loggerDebug.WriteInfo("PlayerArchivalStatus.SetPlayerArchive.Start"+ "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
-            int result = 0;
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-            Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
-            bool updateStatus= false;
+            var updateStatus = false;
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
-                _loggerDebug.WriteInfo("UspPlayerArchivingDetailsIns.Start" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
-                using (TransactionScope scope = new TransactionScope())
+                _loggerDebug.WriteInfo("uspPlayerArchivingDetailsStopCodeStatusUpd.Start" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
+                using (TransactionScope transScope = new TransactionScope())
                 {
-                    using (DbCommand dbCommand = db.GetStoredProcCommand(UspPlayerArchivingDetailsIns))
+                    using (DbCommand dbCommand = db.GetStoredProcCommand(uspPlayerArchivingDetailsStopCodeStatusUpd))
                     {
-                        database.AddInParameter(dbCommand, PlayerArchivalData, SqlDbType.Structured, playerArchivalData);
-                        database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
-                        database.AddInParameter(dbCommand, UserIDS, DbType.Int32, userId);
+                        database.AddInParameter(dbCommand, UniversalPlayerID, SqlDbType.Structured, playerArchivalData);
+                        database.AddInParameter(dbCommand, StopCodeStatus, DbType.String, stopCodeStatus);
+                        database.AddInParameter(dbCommand, FromStopCodeStatus, DbType.String, fromStopCodeStatus);
+                        database.AddInParameter(dbCommand, IsUniverse, DbType.Int32, isUniverse);
+                        database.AddInParameter(dbCommand, ArchiveFlag, DbType.Int32, archiveFlag);
+                        database.AddInParameter(dbCommand, PropertyID, DbType.Int64, propertyId);
                         database.AddInParameter(dbCommand, Source, DbType.String, source);
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
-                        database.AddInParameter(dbCommand, ResultSet, DbType.Int32, 0);
-                        result = database.ExecuteNonQuery(dbCommand);
-                        scope.Complete();
+                        database.AddInParameter(dbCommand, UserIDS, DbType.Int32, userId);
+                        database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
+                        var result = database.ExecuteNonQuery(dbCommand);
+                        updateStatus = result == -1 ? true : false;
+                        transScope.Complete();
+                        transScope.Dispose();
                     }
-                }
-                _loggerDebug.WriteInfo("UspPlayerArchivingDetailsIns.End" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
-                 updateStatus = result == -1 ? true: false;
-                if (updateStatus)
-                {
-                    _loggerDebug.WriteInfo("uspPlayerArchivingDetailsStopCodeStatusUpd.Start" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
-                    using (TransactionScope transScope = new TransactionScope())
-                    {
-                        using (DbCommand dbCommand = db.GetStoredProcCommand(uspPlayerArchivingDetailsStopCodeStatusUpd))
-                        {
-                            database.AddInParameter(dbCommand, UniversalPlayerID, DbType.String, playerArchivalData.Rows[0]["UniversalPlayerID"]);
-                            database.AddInParameter(dbCommand, StopCodeStatus, DbType.String, stopCodeStatus);
-                            database.AddInParameter(dbCommand, FromStopCodeStatus, DbType.String, fromStopCodeStatus);
-                            database.AddInParameter(dbCommand, IsUniverse, DbType.Int32, isUniverse);
-                            database.AddInParameter(dbCommand, ArchiveFlag, DbType.Int32, archiveFlag);
-                            database.AddInParameter(dbCommand, PropertyID, DbType.Int64, propertyId);
-                            database.AddInParameter(dbCommand, Source, DbType.String, source);
-                            database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
-                            database.AddInParameter(dbCommand, UserIDS, DbType.Int32, userId);
-                            database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
-                            result = database.ExecuteNonQuery(dbCommand);
-                            updateStatus = result == -1 ? true : false;
-                            transScope.Complete();
-                            transScope.Dispose();
-                        }
-                    }
-                    _loggerDebug.WriteInfo("uspPlayerArchivingDetailsStopCodeStatusUpd.End" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
                 }
             }
+
             catch (Exception ex)
             {
-
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, SetPlayerArchives, ex.ToString());                
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, SetPlayerArchives, ex.ToString());
                 updateStatus = false;
             }
-            _loggerDebug.WriteInfo("PlayerArchivalStatus.SetPlayerArchive.End" + "UniversalPlayerId:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
+            _loggerDebug.WriteInfo("uspPlayerArchivingDetailsStopCodeStatusUpd.End" + "UniversalPlayer Id:" + "" + playerArchivalData.Rows[0]["UniversalPlayerID"]);
             return updateStatus;
         }
 
@@ -148,7 +125,8 @@ namespace BUSINESS.DAL
         public bool UpdateNotArchivePlayer(PlayerUnArchive _unarchiveObj)
         {
             _loggerDebug.WriteInfo("PlayerArchivalStatus.UpdateNotArchivePlayer.Start" + "Player Id:" + "" + _unarchiveObj.PlayerID);
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             bool updateNotArchiveStatus = false;
             int result = 0;
@@ -192,7 +170,8 @@ namespace BUSINESS.DAL
 
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -218,7 +197,8 @@ namespace BUSINESS.DAL
 
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {

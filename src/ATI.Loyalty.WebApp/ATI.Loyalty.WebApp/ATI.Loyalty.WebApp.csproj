@@ -63,7 +63,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-21\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-27-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
@@ -72,16 +72,16 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Bus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-36-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-12-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -107,8 +107,8 @@
     <Reference Include="ClosedXML, Version=0.95.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ClosedXML.0.95.3\lib\net46\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.1.0\lib\NET35\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    <Reference Include="CommonServiceLocator, Version=2.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\CommonServiceLocator.2.0.4\lib\net46\CommonServiceLocator.dll</HintPath>
     </Reference>
     <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Dapper.2.0.30\lib\net461\Dapper.dll</HintPath>
@@ -336,14 +336,14 @@
     <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.9.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Microsoft.IdentityModel.Tokens.6.9.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\nugetPackages\EnterpriseLibrary.Logging.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity, Version=2.1.505.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\Unity.2.1.505.0\lib\NET35\Microsoft.Practices.Unity.dll</HintPath>
@@ -533,6 +533,10 @@
     <Content Include="AdministrationReportDynamic.aspx" />
     <Content Include="AdministrationTransport.aspx" />
     <Content Include="Agreements.aspx" />
+    <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
     <Content Include="AwardEventDetail.aspx" />
@@ -543,6 +547,7 @@
     <Content Include="BadProfile_PopUp.aspx" />
     <Content Include="BalanceExpiration.aspx" />
     <Content Include="BulkBalanceExpiration.aspx" />
+    <Content Include="ComparisionPeriods.aspx" />
     <Content Include="ConfigureCompItemExpiration.aspx" />
     <Content Include="CompTerminalGroupMapping.aspx" />
     <Content Include="ConfigurableExclusion.aspx" />
@@ -712,7 +717,10 @@
     <Content Include="ManagePropertyNetworkRange.aspx" />
     <Content Include="ManageMultiplier.aspx" />
     <Content Include="ManageRestrictedPermissions.aspx" />
+    <Content Include="ManageTripCriteriaSetup.aspx" />
     <Content Include="ManageTripDefinition.aspx" />
+    <Content Include="ManageTripType.aspx" />
+    <Content Include="ManageTripStartSetup.aspx" />
     <Content Include="MasterEvent.aspx" />
     <Content Include="Images\WebHtmlEditorImages\backimagerow.gif" />
     <Content Include="Images\WebHtmlEditorImages\backimagetoolbar.gif" />
@@ -2855,6 +2863,9 @@
     <Content Include="TourSearch.aspx" />
     <Content Include="TransportationGroupPopup.aspx" />
     <Content Include="TransportationManagement.aspx" />
+    <Content Include="TripData.aspx" />
+    <Content Include="TripPropertyGroup.aspx" />
+    <Content Include="TripViewsConfiguration.aspx" />
     <Content Include="UCConfig\AuthorizeExt.ascx" />
     <Content Include="UCConfig\ucHtmlEditor.ascx" />
     <Content Include="ucOverride.ascx" />
@@ -3193,12 +3204,15 @@
     <Content Include="UserControls\Filters\uc_SingleDate.ascx" />
     <Content Include="UserControls\Filters\uc_Textbox.ascx" />
     <Content Include="UserControls\uc_AddEditCorporateReward.ascx" />
+    <Content Include="UserControls\uc_ComparisonPeriods.ascx" />
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
     <Content Include="UserControls\uc_PromoTransaction.ascx" />
+    <Content Include="UserControls\uc_TripDataPoints.ascx" />
     <Content Include="UserTransactionLog.aspx" />
     <Content Include="UtFlagPopUp.aspx" />
     <Content Include="EVTViewBlock.aspx" />
@@ -3521,6 +3535,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Global.resx</DependentUpon>
     </Compile>
+    <Compile Include="App_LocalResources\Error.aspx.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Error.aspx.resx</DependentUpon>
+    </Compile>
     <Compile Include="Authorization_Popup.aspx.cs">
       <DependentUpon>Authorization_Popup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -3591,10 +3610,18 @@
     <Compile Include="BulkBalanceExpiration.aspx.designer.cs">
       <DependentUpon>BulkBalanceExpiration.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Common\ApiHelper.cs" />
     <Compile Include="Common\BasePage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Common\BucketApiHandler.cs" />
+    <Compile Include="ComparisionPeriods.aspx.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComparisionPeriods.aspx.designer.cs">
+      <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CompingGroupPermission.aspx.AdjustLimits.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -4102,12 +4129,33 @@
       <DependentUpon>ManageRestrictedPermissions.aspx</DependentUpon>
     </Compile>
     <Compile Include="Manager\FunctionAuthorizationManager.cs" />
+    <Compile Include="ManageTripCriteriaSetup.aspx.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripCriteriaSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripCriteriaSetup.aspx</DependentUpon>
+    </Compile>
     <Compile Include="ManageTripDefinition.aspx.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="ManageTripDefinition.aspx.designer.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTripType.aspx.cs">
+      <DependentUpon>ManageTripType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripType.aspx.designer.cs">
+      <DependentUpon>ManageTripType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripStartSetup.aspx.designer.cs">
+      <DependentUpon>ManageTripStartSetup.aspx</DependentUpon>
     </Compile>
     <Compile Include="MasterEvent.aspx.cs">
       <DependentUpon>MasterEvent.aspx</DependentUpon>
@@ -4923,6 +4971,27 @@
     <Compile Include="TransportationManagement.aspx.designer.cs">
       <DependentUpon>TransportationManagement.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TripData.aspx.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripData.aspx.designer.cs">
+      <DependentUpon>TripData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TripPropertyGroup.aspx.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripPropertyGroup.aspx.designer.cs">
+      <DependentUpon>TripPropertyGroup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TripViewsConfiguration.aspx.designer.cs">
+      <DependentUpon>TripViewsConfiguration.aspx</DependentUpon>
+    </Compile>
     <Compile Include="UCConfig\AuthorizeExt.ascx.cs">
       <DependentUpon>AuthorizeExt.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5671,6 +5740,13 @@
     <Compile Include="UserControls\uc_AddEditCorporateReward.ascx.designer.cs">
       <DependentUpon>uc_AddEditCorporateReward.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uc_ComparisonPeriods.ascx.cs">
+      <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ComparisonPeriods.ascx.designer.cs">
+      <DependentUpon>uc_ComparisonPeriods.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uc_MainHeaderControl.ascx.cs">
       <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5684,6 +5760,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_ManageTripTabs.ascx.designer.cs">
+      <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_PlayerDashBoardDetails.ascx.cs">
       <DependentUpon>uc_PlayerDashBoardDetails.ascx</DependentUpon>
@@ -5713,6 +5796,13 @@
     <Compile Include="UserControls\uc_PromoTransaction.ascx.designer.cs">
       <DependentUpon>uc_PromoTransaction.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_TripDataPoints.ascx.designer.cs">
+      <DependentUpon>uc_TripDataPoints.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserTransactionLog.aspx.cs">
       <DependentUpon>UserTransactionLog.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -5728,6 +5818,7 @@
       <DependentUpon>UtFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="Utility\ExcelHandler.cs" />
+    <Compile Include="Utility\ValidationsHelper.cs" />
     <Compile Include="Utility\WebAppPageHelper.cs" />
     <Compile Include="EVTViewBlock.aspx.cs">
       <DependentUpon>EVTViewBlock.aspx</DependentUpon>
@@ -8219,7 +8310,9 @@
     <Folder Include="Uploads\Campaign\Document\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx" />
+    <Content Include="App_LocalResources\BucketVerticalSlice.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_GlobalResources\Global.resx">
       <Generator>GlobalResourceProxyGenerator</Generator>
       <LastGenOutput>Global.designer.cs</LastGenOutput>
@@ -8236,7 +8329,9 @@
     <Content Include="App_LocalResources\DashboardPlayerTransaction.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\AdjustBucketValue_Popup.aspx.resx" />
+    <Content Include="App_LocalResources\AdjustBucketValue_Popup.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageGroups.aspx.resx" />
     <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx" />
     <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx" />
@@ -8268,16 +8363,22 @@
     </Content>
     <Content Include="App_LocalResources\VoidBulkUploadAward_Popup.aspx.resx" />
     <Content Include="App_LocalResources\ManagePeriodicAwards.aspx.resx" />
-    <Content Include="App_LocalResources\ManageTripDefinition.aspx.resx" />
+    <Content Include="App_LocalResources\ManageTripDefinition.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\EVTManageEventsEdit.aspx.resx" />
     <Content Include="App_LocalResources\EVTManageOnetimeSchedule.aspx.resx" />
-    <Content Include="App_LocalResources\EVTViewBlock.aspx.resx" />
+    <Content Include="App_LocalResources\EVTViewBlock.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ViewPatronDetails.aspx.resx" />
     <Content Include="App_LocalResources\ConfigurationTiersSlice.aspx.resx" />
     <Content Include="App_LocalResources\AddAgreement.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\ViewTourDetails.aspx.resx" />
+    <Content Include="App_LocalResources\ViewTourDetails.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ManageBucketAwardBlackouts.aspx.resx" />
     <Content Include="App_LocalResources\DashboardOffer.aspx.resx" />
     <Content Include="App_LocalResources\AwardPrizeDetail.aspx.resx" />
@@ -8300,7 +8401,9 @@
     <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx" />
     <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx" />
     <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx" />
-    <Content Include="App_LocalResources\PlayerArchivalStatus_Popup.aspx.resx" />
+    <Content Include="App_LocalResources\PlayerArchivalStatus_Popup.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\PlayerDashBoardDetails.aspx.resx" />
     <Content Include="App_LocalResources\AwardReturnPrizes.aspx.resx" />
     <Content Include="App_LocalResources\ManageLoungeCalendar.aspx.resx" />
@@ -8346,9 +8449,20 @@
     <Content Include="App_LocalResources\ManageSegmentPlayers.aspx.resx" />
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucEnrollmentDefaults.ascx.resx" />
     <Content Include="App_LocalResources\BadProfile_PopUp.aspx.resx" />
+    <Content Include="Player Enrollment Configuration\App_LocalResources\ucEnrollmentType.ascx.resx" />
+    <Content Include="App_LocalResources\ManageCampaignMasterOfferEdit.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigurationOffers.aspx.resx" />
+    <Content Include="App_LocalResources\uc_ComparisonPeriods.ascx.resx" />
+    <Content Include="App_LocalResources\ManageMasterOfferEdit.aspx.resx" />
+    <Content Include="App_LocalResources\ManageFunctionAuthorization.aspx.resx" />
+    <Content Include="App_LocalResources\TripPropertyGroup.aspx.resx" />
+    <Content Include="App_LocalResources\ManageTripType.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <Content Include="UserControls\Filters\App_LocalResources\uc_Calender.ascx.resx">
       <SubType>Designer</SubType>
@@ -8366,6 +8480,7 @@
     <Content Include="UserControls\Filters\App_LocalResources\uc_SingleDate.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="UserControls\App_LocalResources\uc_ManageTripTabs.ascx.resx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -8403,6 +8518,10 @@
     </VisualStudio>
   </ProjectExtensions>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\OLF\src\ATI.Loyalty.Framework\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data.csproj">
+      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
+      <Name>ATI.Loyalty.Common.Data</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ATI.Loyalty.WebApp.Rewards.DAL\ATI.Loyalty.WebApp.Rewards.DAL.csproj">
       <Project>{EC895CD9-2EFD-49A2-9A3A-33DA57870D8A}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.DAL</Name>

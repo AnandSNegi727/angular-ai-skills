@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Common.Authentication;
-using HA.Common.Container;
-using HA.Common.Utilities;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Utilities;
 using HA.HALo.Lounge.Common.Constants;
 using HA.HALo.Lounge.Common.Entity;
 using HA.HALo.Lounge.Common.Enums;

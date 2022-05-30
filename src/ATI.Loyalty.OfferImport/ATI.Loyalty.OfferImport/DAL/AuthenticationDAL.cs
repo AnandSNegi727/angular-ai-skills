@@ -11,9 +11,9 @@ using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using OfferUploadUtility.Common;
+using ATI.Loyalty.OfferImport.Common;
 
-namespace OfferUploadUtility.DAL
+namespace ATI.Loyalty.OfferImport.DAL
 {
     public class AuthenticationDAL
     {
@@ -65,7 +65,7 @@ namespace OfferUploadUtility.DAL
         /// <summary>
         /// The utclloginpanel
         /// </summary>
-        private const string OFFERUPLOADUTILITY = "OfferUploadUtility.uctlLoginPanel";
+        private const string OFFERUPLOADUTILITY = "ATI.Loyalty.OfferImport.uctlLoginPanel";
 
         /// <summary>
         /// Authorizes the user.
@@ -82,7 +82,7 @@ namespace OfferUploadUtility.DAL
 
             try
             {
-                string connString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
+                string connString = ConfigurationManager.ConnectionStrings[Constants.LoyaltyCoreDB].ConnectionString;
 
                 ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connString);
                 PermissionListFactory permissionsFactory = new PermissionListFactory(connString);
@@ -111,7 +111,7 @@ namespace OfferUploadUtility.DAL
                         dv.RowFilter = FILTER;
                         long userDirectoryDefaultPropertyId = Convert.ToInt64(dv.Table.Rows.Count > 0 ? dv[0][0] : dsProperty.Tables[0].Rows[0][0]);
                         bool isRestrictTransaction;
-                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(Constants.HaLoCoreDb);
+                        NetworkSubnetBLL networkSubnetObj = new NetworkSubnetBLL(Constants.LoyaltyCoreDB);
                         string ipAddress = NetworkSubnetHelper.GetVisitorIpAddress();
                         long finalPropertyId = networkSubnetObj.ValidateDefaultProperty(userDirectoryDefaultPropertyId, out isRestrictTransaction, ipAddress);
                         App.UserDefaultPropId = finalPropertyId;
@@ -136,7 +136,7 @@ namespace OfferUploadUtility.DAL
             }
             catch(Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("AuthorizeUser", "OfferUploadUtility.AuthenticationDAL", ex.Message);
+                ErrorLoggerDal.ErrorLog("AuthorizeUser", "ATI.Loyalty.OfferImport.AuthenticationDAL", ex.Message);
                 authorized = false;
             }
 
@@ -152,7 +152,8 @@ namespace OfferUploadUtility.DAL
         /// <returns></returns>
         public static DataSet ADGroupUserPropertyAccess(string groupList)
         {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.LoyaltyCoreDB);
             DbCommand dbCommand = null;
             DataSet DSProperty = new DataSet();
             dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGROUP_USERPROPACCESS");
@@ -164,7 +165,7 @@ namespace OfferUploadUtility.DAL
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ADGroupUserPropertyAccess", "OfferUploadUtility.AuthenticationDAL", ex.Message);
+                ErrorLoggerDal.ErrorLog("ADGroupUserPropertyAccess", "ATI.Loyalty.OfferImport.AuthenticationDAL", ex.Message);
             }
 
             return DSProperty;
@@ -179,8 +180,9 @@ namespace OfferUploadUtility.DAL
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="ipAddress">The ip address.</param>
         public static void USP_UC_L_OverrideLog_LoginResult(string userId, string applicationName, string result, long propertyId, string ipAddress)
-        {
-            Database db = DatabaseFactory.CreateDatabase(Constants.HaLoCoreDb);
+       {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(Constants.LoyaltyCoreDB);
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
             try
             {
@@ -207,7 +209,7 @@ namespace OfferUploadUtility.DAL
         {
             try
             {
-                IUserLoginDAL userLoginDAL = new UserLoginDAL(Constants.HaLoCoreDb);
+                IUserLoginDAL userLoginDAL = new UserLoginDAL(Constants.LoyaltyCoreDB);
                 List<UserLoginDataStore> userLogins = new List<UserLoginDataStore>();
                 UserLoginDataStore userLogin = new UserLoginDataStore();
                 userLogin.Domain = domain;

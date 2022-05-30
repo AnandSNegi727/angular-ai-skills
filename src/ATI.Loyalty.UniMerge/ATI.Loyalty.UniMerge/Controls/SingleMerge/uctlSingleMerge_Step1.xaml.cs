@@ -403,7 +403,6 @@ namespace QuickMerge.Controls.SingleMerge
                 }
                 #endregion              
 
-
                 #region Player Tier Expired
                 if (helper.IsPlayerTierExpired(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
                 {
@@ -419,15 +418,26 @@ namespace QuickMerge.Controls.SingleMerge
                     LoggingManager.WriteError($" {errorMessage}.");
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
-                } 
+                }
                 #endregion
 
+                #region Validate Merge
                 if (!helper.IsMergeValidate(mergeDetail, out errorMessage))
                 {
                     LoggingManager.WriteError($" {errorMessage}.");
                     MergeUtlity.ShowMessage(errorMessage);
                     return false;
                 }
+                #endregion
+
+                #region Player Has Wallet Account
+                if (helper.PlayerWalletAccountExists(App.victimPlayerId,App.survivorPlayerId, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
             }
             else
             {

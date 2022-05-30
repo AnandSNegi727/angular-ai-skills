@@ -350,6 +350,11 @@ namespace HA.HALo.WebApp.Entity
         public string TodaysTierPoint { get; set; }
         public bool TodaysTierPointEnables { get; set; }
         public int DecimalScalingValue { get; set; }
+
+        public bool UseGamingDateForTrips { get; set; }
+
+
+        public bool DisplayCaptureIdImage { get; set; }
         #endregion
     }
 

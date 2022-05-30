@@ -1,10 +1,8 @@
 using ATI.Loyalty.Common.Data.TVPs;
+using ATI.Loyalty.Common.Shared;
 using BUSINESS.Interfaces;
 using Entity;
-using ATI.Loyalty.Common.Data.TVPs;
-using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -17,6 +15,45 @@ namespace HA.HALo.WebApp.Business
 {
     public class DashBoardBucketAwardDAL : IDashboardBucketAwardDAL
     {
+
+        #region Constant values
+
+        // SQL Parameters
+        private const string Player_ID = "PlayerID";
+        private const string RecordSeed = "iRecordSeed";
+        private const string RecordCount = "iRecordCount";
+        private const string Status_List = "StatusList";
+        private const string DAP_OverRide_Permission = "DAPOverRidePermission";
+        private const string SortDesc = "iSortDesc";
+        private const string Bucket_Award_Name = "BucketAwardName";
+        private const string TBucketViewIDs = "@tBucketViewIDs";
+		private const string TProperties = "tProperties";
+        private const string Start_Date = "StartDate";
+        private const string End_Date = "EndDate";
+        private const string STATUS = "Status";
+        private const string AMOUNT = "Amount";
+        private const string BUCKET_VIEW = "BucketView";
+        private const string Bucket_Award_Type_ID = "BucketAwardTypeID";
+        private const string Bucket_Award_ID = "BucketAwardID";
+        private const string Bucket_Award_Id_PARAM = "@BucketAwardId";
+        private const string Is_Private = "IsPrivate";
+        private const string Is_Kiosk = "IsKiosk";
+        private const string BucketViewID = "BucketViewID";
+        private const string Bucket_Award_Transaction_ID = "BucketAwardTransactionID";
+
+        // Stored Procedures
+        private const string USP_UC_X_BucketAwardReason_Get = "dbo.usp_UC_X_BucketAwardReason_Get";
+        private const string USP_UC_PL_BucketAward_Get_ActiveByPlayer = "dbo.USP_UC_PL_BucketAward_Get_ActiveByPlayer";
+        private const string USP_UC_PL_BucketAward_Get_NotAssignedByPlayer = "dbo.USP_UC_PL_BucketAward_Get_NotAssignedByPlayer";
+        private const string USP_UC_PL_BucketAwardTransaction_Get = "dbo.USP_UC_PL_BucketAwardTransaction_Get";
+        private const string USP_UC_PL_BucketAward_Insert = "dbo.usp_UC_PL_BucketAward_Insert";
+        private const string USP_UC_PL_BucketAward_GetByBucketAward_ID = "dbo.USP_UC_PL_BucketAward_GetByBucketAwardID";
+        private const string USP_UC_X_Property_CurrentDatetime = "dbo.usp_UC_X_Property_CurrentDatetime";
+        private const string USP_UC_PL_PlayerAward_Batch_Active = "USP_UC_PL_PlayerAward_Batch_Active";
+        private const string USP_UC_PL_PlayerAward_Void = "dbo.USP_UC_PL_PlayerAward_Void";
+        private const string UC_X_BucketAwardExclusion_GetByBucketAwardTypeId = "dbo.UC_X_BucketAwardExclusion_GetByBucketAwardTypeId";
+        
+        #endregion
         #region GetBucketAwardByPlayerID
         /// <summary>
         /// Gets the bucket award reason.
@@ -27,13 +64,14 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_BucketAwardReason_Get");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_X_BucketAwardReason_Get);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetBucketAwardReason", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());              
             }
 
             return ds;
@@ -55,18 +93,19 @@ namespace HA.HALo.WebApp.Business
 
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_Get_ActiveByPlayer");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_ActiveByPlayer);
                 if (PlayerID != 0)
-                    db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
-                db.AddInParameter(dbCommand, "iRecordSeed", DbType.Int32, recordSkip);
-                db.AddInParameter(dbCommand, "iRecordCount", DbType.Int32, recordCount);
-                db.AddInParameter(dbCommand, "StatusList", DbType.AnsiString, Status);
-                db.AddInParameter(dbCommand, "DAPOverRidePermission", DbType.Boolean, DAPOverRidePermission);
-                db.AddInParameter(dbCommand, "iSortDesc", DbType.Boolean, 0);
+                    db.AddInParameter(dbCommand, Player_ID, DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, Status_List, DbType.AnsiString, Status);
+                db.AddInParameter(dbCommand, DAP_OverRide_Permission, DbType.Boolean, DAPOverRidePermission);
+                db.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
 
                 if (!string.IsNullOrWhiteSpace(bucketAwardName))
-                    db.AddInParameter(dbCommand, "BucketAwardName", DbType.AnsiString, bucketAwardName);
+                    db.AddInParameter(dbCommand, Bucket_Award_Name, DbType.AnsiString, bucketAwardName);
 
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
@@ -79,41 +118,46 @@ namespace HA.HALo.WebApp.Business
                 if (propertyIds != null && propertyIds.Count > 0)
                 {
                     var itemsToPassProp = propertyIds.Select(b => new PropertyIdDetail() { PropertyId = b });
-                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId("tProperties");
+                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId(TProperties);
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
-                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
+                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>(TProperties, itemsToPassProp));
                 }
 
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
                     BucketAward award = new BucketAward();
-                    award.ID = Convert.ToInt64(reader["ID"]);
-                    award.Name = reader["NAME"].ToString();
-                    award.StartDate = Convert.ToDateTime(reader["StartDate"]);
-                    award.EndDate = Convert.ToDateTime(reader["EndDate"]);
-                    award.Status = reader["Status"].ToString();
-                    award.Amount = Convert.ToDecimal(reader["Amount"]);
+                    award.ID = Convert.ToInt64(reader[GlobalConstants.ID]);
+                    award.Name = reader[GlobalConstants.NAME].ToString();
+                    award.StartDate = Convert.ToDateTime(reader[Start_Date]);
+                    award.EndDate = Convert.ToDateTime(reader[End_Date]);
+                    award.Status = reader[STATUS].ToString();
+                    award.Amount = Convert.ToDecimal(reader[AMOUNT]);
                     award.Remaining = Convert.ToDecimal(reader["Remaining"]);
                     award.PropertyName = reader["PropertyName"].ToString();
                     award.BlackOut = Convert.ToInt32(reader["BlackOut"]);
-                    award.BucketAwardTypeId = Convert.ToInt64(reader["BucketAwardTypeId"]);
-                    award.BucketView = reader["BucketView"].ToString();
+                    award.BucketAwardTypeId = Convert.ToInt64(reader[Bucket_Award_Type_ID]);
+                    award.BucketView = reader[BUCKET_VIEW].ToString();
                     award.SourceTransactionId = reader["SourceTransactionID"] == DBNull.Value ? 0 : Convert.ToInt64(reader["SourceTransactionID"]);
-                    if (Convert.ToBoolean(reader["IsKiosk"]) == true)
+                    if (Convert.ToBoolean(reader[Is_Kiosk]) == true)
                     {
-                        award.IsKiosk = "Y";
+                        award.IsKiosk = GlobalConstants.Yes;
                     }
                     else
                     {
                         award.IsKiosk = string.Empty;
                     }
+                    if (Convert.ToBoolean(reader[Is_Private]) == true)
+                        award.IsPrivate = GlobalConstants.Yes;
+                    else
+                        award.IsPrivate = GlobalConstants.No;
+
                     bucketAwards.Add(award);                    
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetBucketAward", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return bucketAwards;
@@ -126,61 +170,69 @@ namespace HA.HALo.WebApp.Business
         /// <param name="PlayerID">The player identifier.</param>
         /// <param name="status">The status.</param>
         /// <returns>List of bucket wards</returns>
-        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
+        public List<BucketAward> GetNotAssignedBucketAward(long PlayerID, string status, int recordSkip, int recordCount, bool? IsPrivate, List<short> bucketViewId = null, List<int> propertyIds = null, string bucketAwardName = null)
         {
             List<BucketAward> bucketAwards = new List<BucketAward>();
 
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_Get_NotAssignedByPlayer");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Get_NotAssignedByPlayer);
                 if (PlayerID != 0)
-                    db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);
-                db.AddInParameter(dbCommand, "StatusList", DbType.String, status);
-                db.AddInParameter(dbCommand, "iRecordSeed", DbType.Int32, recordSkip);
-                db.AddInParameter(dbCommand, "iRecordCount", DbType.Int32, recordCount);
-                db.AddInParameter(dbCommand, "iSortDesc", DbType.Boolean, 0);
+                    db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, PlayerID);
+                db.AddInParameter(dbCommand, Status_List, DbType.String, status);
+                db.AddInParameter(dbCommand, RecordSeed, DbType.Int32, recordSkip);
+                db.AddInParameter(dbCommand, RecordCount, DbType.Int32, recordCount);
+                db.AddInParameter(dbCommand, SortDesc, DbType.Boolean, 0);
 
                 if (!string.IsNullOrWhiteSpace(bucketAwardName))
-                    db.AddInParameter(dbCommand, "BucketAwardName", DbType.AnsiString, bucketAwardName);
+                    db.AddInParameter(dbCommand, Bucket_Award_Name , DbType.AnsiString, bucketAwardName);
+                if(IsPrivate.HasValue)
+                    db.AddInParameter(dbCommand, Is_Private, DbType.Boolean, IsPrivate);
 
                 if (bucketViewId != null && bucketViewId.Count > 0)
                 {
                     var itemsToPass = bucketViewId.Select(b => new BucketViewIdDetail() { BucketViewId = b });
                     TVP_BucketViewId dataPointStatusTvp = new TVP_BucketViewId(ATI.Loyalty.Common.Shared.GlobalConstants.BucketViewId_TVP);
                     dataPointStatusTvp.AddRange(itemsToPass);
-                    dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>("@tBucketViewIDs", itemsToPass));
+                    dbCommand.Parameters.Add(dataPointStatusTvp.GetInputParameter<BucketViewIdDetail>( TBucketViewIDs, itemsToPass));
                 }
 
                 if (propertyIds != null && propertyIds.Count > 0)
                 {
                     var itemsToPassProp = propertyIds.Select(b => new PropertyIdDetail() { PropertyId = b });
-                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId("tProperties");
+                    TVP_PropertyId dataPointStatusTvpProp = new TVP_PropertyId(TProperties);
                     dataPointStatusTvpProp.AddRange(itemsToPassProp);
-                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>("@tProperties", itemsToPassProp));
+                    dbCommand.Parameters.Add(dataPointStatusTvpProp.GetInputParameter<PropertyIdDetail>(TProperties, itemsToPassProp));
                 }
 
                 var reader = db.ExecuteReader(dbCommand);
                 while (reader.Read())
                 {
                     BucketAward award = new BucketAward();
-                    award.ID = Convert.ToInt64(reader["ID"]);
-                    award.Name = reader["NAME"].ToString();
-                    award.StartDate = Convert.ToDateTime(reader["StartDate"]);
-                    award.EndDate = Convert.ToDateTime(reader["EndDate"]);
-                    award.Amount = Convert.ToDecimal(reader["Amount"]);
-                    award.PropertyName = reader["PropertyName"].ToString();
-                    award.BucketView = reader["BucketView"].ToString();
-                    if (Convert.ToBoolean(reader["IsKiosk"]) == true)
+                    award.ID = Convert.ToInt64(reader[GlobalConstants.ID]);
+                    award.Name = reader[GlobalConstants.NAME].ToString();
+                    award.StartDate = Convert.ToDateTime(reader[Start_Date]);
+                    award.EndDate = Convert.ToDateTime(reader[End_Date]);
+                    award.Amount = Convert.ToDecimal(reader[AMOUNT]);
+                    award.PropertyName = reader[GlobalConstants.PROPERTY_NAME].ToString();
+                    award.BucketView = reader[BUCKET_VIEW].ToString();
+                    if (Convert.ToBoolean(reader[Is_Kiosk]) == true)
                     {
-                        award.IsKiosk = "Y";
+                        award.IsKiosk = GlobalConstants.Yes;
                     }
                     else
                     {
                         award.IsKiosk = string.Empty;
                     }
 
-                    award.BucketViewId = Convert.ToInt32(reader["BucketViewID"]);
+                    if (Convert.ToBoolean(reader[Is_Private]) == true)
+                        award.IsPrivate = GlobalConstants.Yes;
+                    else
+                        award.IsPrivate = GlobalConstants.No;
+
+                    award.BucketViewId = Convert.ToInt32(reader[BucketViewID]);
                     bucketAwards.Add(award);                    
                 }
             }
@@ -203,10 +255,11 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAwardTransaction_Get");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAwardTransaction_Get);
                 if (bucketAwardId != 0)
-                    db.AddInParameter(dbCommand, "BucketAwardID", DbType.Int64, bucketAwardId);
+                    db.AddInParameter(dbCommand, Bucket_Award_ID, DbType.Int64, bucketAwardId);
                 ds = db.ExecuteDataSet(dbCommand);
                 if (ds != null && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
                 {
@@ -215,7 +268,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetBucketAwardTransaction", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return ds;
@@ -235,24 +288,25 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public long usp_UC_PL_BucketAward_Insert(long bucketAwardTypeId, long playerId, int createdBy, long defaultProperty, DateTime startDate, DateTime endDate)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
 
-            dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_BucketAward_Insert");
+            dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_Insert);
             try
             {
-                db.AddInParameter(dbCommand, "@BucketAwardTypeID ", DbType.Int64, bucketAwardTypeId);
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                db.AddInParameter(dbCommand, Bucket_Award_Type_ID, DbType.Int64, bucketAwardTypeId);
+                db.AddInParameter(dbCommand, Player_ID , DbType.Int64, playerId);
                 db.AddInParameter(dbCommand, "@CreatedBy", DbType.Int32, createdBy);
                 db.AddInParameter(dbCommand, "@DefaultPropertyID", DbType.Int64, defaultProperty);
-                db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, startDate);
-                db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, endDate);
+                db.AddInParameter(dbCommand, Start_Date, DbType.DateTime, startDate);
+                db.AddInParameter(dbCommand, End_Date, DbType.DateTime, endDate);
 
                 return Convert.ToInt64(db.ExecuteScalar(dbCommand));
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("usp_UC_PL_BucketAward_Insert", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return 0;
             }
         }
@@ -268,17 +322,18 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BucketAward_GetByBucketAwardID");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_BucketAward_GetByBucketAward_ID);
                 if (BucketAwardId != null)
-                    db.AddInParameter(dbCommand, "@BucketAwardId", DbType.Int64, BucketAwardId);
+                    db.AddInParameter(dbCommand, Bucket_Award_Id_PARAM, DbType.Int64, BucketAwardId);
                 if (bucketTransId != null)
-                    db.AddInParameter(dbCommand, "@BucketAwardTransactionID", DbType.Int64, bucketTransId);
+                    db.AddInParameter(dbCommand, Bucket_Award_Transaction_ID, DbType.Int64, bucketTransId);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("USP_UC_PL_BucketAward_GetByBucketAwardID", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return ds;
         }
@@ -290,10 +345,11 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public DateTime usp_UC_X_Property_CurrentDatetime(long propertyID)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = null;
 
-            dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Property_CurrentDatetime");
+            dbCommand = db.GetStoredProcCommand(USP_UC_X_Property_CurrentDatetime);
             try
             {
                 db.AddInParameter(dbCommand, "@propertyID", DbType.Int64, propertyID);
@@ -302,7 +358,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("usp_UC_X_Property_CurrentDatetime", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return DateTime.Now;
             }
         }
@@ -317,8 +373,9 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerAward_Batch_Active");
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PlayerAward_Batch_Active);
                 db.AddInParameter(dbCommand, "@BatchId", DbType.Int64, BatchId);
                 db.AddInParameter(dbCommand, "@Top", DbType.Int32, Top);
                 db.AddInParameter(dbCommand, "@Skip", DbType.Int64, Skip);
@@ -326,7 +383,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetVoidUploadedAwardBatch", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return ds;
 
@@ -348,14 +405,15 @@ namespace HA.HALo.WebApp.Business
             {
                 using (TransactionScope scope = new TransactionScope())
                 {
-                    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_PlayerAward_Void"))
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                    using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PlayerAward_Void))
                     {
                         if (batchId.HasValue)
                             db.AddInParameter(dbCommand, "@BatchID", DbType.Int64, batchId);
                         db.AddInParameter(dbCommand, "@UpdatedBy", DbType.Int32, UpdatedBy);
                         if (bucketAwardID.HasValue)
-                            db.AddInParameter(dbCommand, "@BucketAwardID", DbType.Int64, bucketAwardID);
+                            db.AddInParameter(dbCommand, Bucket_Award_ID, DbType.Int64, bucketAwardID);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, userPropertyId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, isDapOverrideGranted);
                         db.AddOutParameter(dbCommand, "@ProcessedPlayerCount ", DbType.Int64, 0);
@@ -371,7 +429,7 @@ namespace HA.HALo.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BucketAward_VoidBatch", "DashBoardBucketAwardDAL", ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return processedCount;
         }
@@ -387,15 +445,16 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
             try
             {
-                Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.UC_X_BucketAwardExclusion_GetByBucketAwardTypeId");
-                db.AddInParameter(dbCommand, "BucketAwardTypeID", DbType.Int64, BucketAwardTypeID);
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                DbCommand dbCommand = db.GetStoredProcCommand(UC_X_BucketAwardExclusion_GetByBucketAwardTypeId);
+                db.AddInParameter(dbCommand, Bucket_Award_Type_ID, DbType.Int64, BucketAwardTypeID);
+                db.AddInParameter(dbCommand, GlobalConstants.PLAYER_ID, DbType.Int64, playerId);
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BucketAwardExculsion", "DashBoardBucketAwardDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
             return ds;

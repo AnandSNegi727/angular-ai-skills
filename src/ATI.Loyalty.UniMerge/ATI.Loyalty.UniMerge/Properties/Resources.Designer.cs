@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace QuickMerge.Properties {
+namespace ATI.Loyalty.UniMerge.Properties {
     using System;
     
     
@@ -19,7 +19,7 @@ namespace QuickMerge.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -39,7 +39,7 @@ namespace QuickMerge.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("QuickMerge.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ATI.Loyalty.UniMerge.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -124,7 +124,7 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is deceased..
+        ///   Looks up a localized string similar to Player is deceased..
         /// </summary>
         internal static string PlayerDeceasedMessage {
             get {
@@ -133,7 +133,7 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is already a victim.
+        ///   Looks up a localized string similar to {0} is already a victim.
         /// </summary>
         internal static string PlayerVictimMessage {
             get {
@@ -142,11 +142,29 @@ namespace QuickMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to is in Frozen Promo Account status..
+        ///   Looks up a localized string similar to {0} is in Frozen Promo Account status..
         /// </summary>
         internal static string PromoAccountFrozenMessage {
             get {
                 return ResourceManager.GetString("PromoAccountFrozenMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action not allowed due to Account Status - Wallet.
+        /// </summary>
+        internal static string WalletErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to merge player having Wallet Account.
+        /// </summary>
+        internal static string WalletNoPermissionErrorMessage {
+            get {
+                return ResourceManager.GetString("WalletNoPermissionErrorMessage", resourceCulture);
             }
         }
     }

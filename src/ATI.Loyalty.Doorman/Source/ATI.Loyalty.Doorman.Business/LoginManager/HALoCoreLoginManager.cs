@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using HA.HALo.Lounge.Common.Interfaces;
 using HA.HALo.Lounge.Common.Entity;
-using HA.Common.Authentication.Factory;
+using ATI.Loyalty.Common.Authentication.Factory;
 using HA.HALo.Lounge.Data;
 
 namespace HA.HALo.Lounge.Business.LoginManager

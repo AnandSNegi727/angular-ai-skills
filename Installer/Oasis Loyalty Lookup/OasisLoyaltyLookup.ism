@@ -254,7 +254,6 @@
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
 		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
-		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
 		<row><td>ISSetup.dll</td><td/><td>&lt;ISProductFolder&gt;\redist\language independent\i386\ISSetup.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
@@ -343,8 +342,8 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
-		<row><td>AllFiles</td><td>{6304FB0D-95C3-4F60-B9A3-D79B6CB571D8}</td><td>INSTALLDIR</td><td>264</td><td/><td>oasisloyaltylookup.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>Dlls</td><td>{1A272026-C763-41CC-8507-8CB27B0A00E8}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>Dlls</td><td>{1A272026-C763-41CC-8507-8CB27B0A00E8}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.common.shared.dl</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ExecutableandConfig</td><td>{FD5F7BB2-988F-49C2-9D64-9417EE8074C9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.lookup.exe</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1100,7 +1099,7 @@ CorrectedValue = Mid(CorrectedValue, 1,Len(CorrectedValue) - 1)
 
 Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 </td><td>0</td><td/></row>
-		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\OasisLoyaltyLookup.exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "OasisLoyaltyLookup.exe.config"</td><td>0</td><td/></row>
+		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\ATI.Loyalty.Lookup.exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "ATI.Loyalty.Lookup.exe.config"</td><td>0</td><td/></row>
 		<row><td>EncryptIGSessionPassword</td><td>1</td><td>EncryptIGSessionPassword.clr</td><td/><td>0</td><td>Encrypts Integration Gateway Session Password</td></row>
 		<row><td>GetEncryptionKeyFromDB</td><td>38</td><td/><td>'Script Purpose : Get EncryptionKey From DB
 Err.Clear
@@ -1152,10 +1151,6 @@ Set Connection=nothing
 		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
 		<row><td>ModifyFinalConfigFile</td><td>38</td><td/><td>'Script Purpose : Modify config file for password
 
 Err.Clear
@@ -1165,7 +1160,7 @@ Dim strFileName
 Dim strText
 Dim strUpdatedText
 
-strFileName = Session.Property("INSTALLDIR") &amp; "OasisLoyaltyLookup.exe.config"
+strFileName = Session.Property("INSTALLDIR") &amp; "ATI.Loyalty.Lookup.exe.config"
 
 Dim objFSO
 Set objFSO = CreateObject("Scripting.FileSystemObject")
@@ -1995,8 +1990,8 @@ Set objFSO = nothing
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
-		<row><td>OasisLoyaltyLookup</td><td>AllFiles</td></row>
 		<row><td>OasisLoyaltyLookup</td><td>Dlls</td></row>
+		<row><td>OasisLoyaltyLookup</td><td>ExecutableandConfig</td></row>
 	</table>
 
 	<table name="File">
@@ -2011,9 +2006,9 @@ Set objFSO = nothing
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>ha.halo.common.shared.dll</td><td>Dlls</td><td>HA.HALo.Common.Shared.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\HA.HALo.Common.Shared.dll</td><td>1</td><td/></row>
-		<row><td>oasisloyaltylookup.exe</td><td>AllFiles</td><td>OasisLoyaltyLookup.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\OasisLoyaltyLookup.exe</td><td>1</td><td/></row>
-		<row><td>oasisloyaltylookup.exe.confi</td><td>AllFiles</td><td>OasisLoyaltyLookup.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\OasisLoyaltyLookup.exe.config</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.common.shared.dl</td><td>Dlls</td><td>ATI.Loyalty.Common.Shared.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Common.Shared.dll</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lookup.exe</td><td>ExecutableandConfig</td><td>ATILOY~1.EXE|ATI.Loyalty.Lookup.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.lookup.exe.confi</td><td>ExecutableandConfig</td><td>ATILOY~1.CON|ATI.Loyalty.Lookup.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2080,8 +2075,8 @@ Set objFSO = nothing
 		<col key="yes" def="s72">Action_</col>
 		<col key="yes" def="s72">Name</col>
 		<col def="S0">Value</col>
-		<row><td>EncryptIGSessionPassword</td><td>Assembly</td><td>[#ha.halo.common.shared.dll]</td></row>
-		<row><td>EncryptIGSessionPassword</td><td>Class</td><td>HA.HALo.Common.Shared.Utilities.EncryptionUtil</td></row>
+		<row><td>EncryptIGSessionPassword</td><td>Assembly</td><td>[#ati.loyalty.common.shared.dl]</td></row>
+		<row><td>EncryptIGSessionPassword</td><td>Class</td><td>ATI.Loyalty.Common.Shared.Utilities.EncryptionUtil</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Method</td><td>Encrypt</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Param1</td><td>[INTEGRATION_GATEWAY_SESSION_PASSWORD]</td></row>
 		<row><td>EncryptIGSessionPassword</td><td>Param2</td><td>[ENCRYPTION_KEY]</td></row>
@@ -2168,8 +2163,8 @@ Set objFSO = nothing
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
-		<row><td>AllFiles</td><td/><td/><td>_89561E6B_856E_4596_8B6F_6CD38E2114EF_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>Dlls</td><td/><td/><td>_6684F7CB_E0F6_4337_837D_E3EDCE54B28E_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ExecutableandConfig</td><td/><td/><td>_05AEC1E0_4D6B_4A0B_BC3C_25F1741AE904_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2262,7 +2257,7 @@ Set objFSO = nothing
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES&gt;</td><td>4</td><td>*.dll</td><td>HA.HALo.Common.Shared.dll</td><td>8</td></row>
+		<row><td>Dlls</td><td>&lt;PATH_TO_RELEASE_FILES&gt;</td><td>4</td><td>*.dll</td><td>ATI.Loyalty.Common.Shared.dll</td><td>0</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2505,8 +2500,8 @@ Set objFSO = nothing
 		<row><td>ISProductFolder2014</td><td>C:\Program Files (x86)\InstallShield\2014 SAB\Redist\Language Independent</td><td/><td>2</td></row>
 		<row><td>ISProjectDataFolder</td><td/><td/><td>1</td></row>
 		<row><td>ISProjectFolder</td><td/><td/><td>1</td></row>
-		<row><td>PATH_TO_BALANCELOOKUPWI_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Tools\BalanceLookupWidget\BalanceLookupWidget</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\Tools\BalanceLookupWidget\BalanceLookupWidget\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_BALANCELOOKUPWI_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lookup\ATI.Loyalty.Lookup</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.Lookup\ATI.Loyalty.Lookup\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2802,7 +2797,7 @@ Set objFSO = nothing
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
-		<row><td>LookupConfiguration</td><td>AllFiles</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>LookupConfiguration</td><td>ExecutableandConfig</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -9539,6 +9534,7 @@ Set objFSO = nothing
 		<col def="I2">ISIconIndex</col>
 		<row><td>ARPPRODUCTICON.exe</td><td/><td>&lt;PATH_TO_BALANCELOOKUPWI_FILES&gt;\logo.ico</td><td>0</td></row>
 		<row><td>NewShortcut1_3EB8C7BA2A35494CA41F5BD278F5AECB.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\BalanceLookupWidgetForms.exe</td><td>0</td></row>
+		<row><td>NewShortcut1_4767447903724D2C910750CFC541CD7F.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_513FAB9FAE0A4577B02AB52959C09742.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_55C2056114CA4AA6A8ABD63071DC3328.exe</td><td/><td>&lt;PATH_TO_BALANCELOOKUPWI_FILES&gt;\logo.ico</td><td>0</td></row>
 		<row><td>NewShortcut1_7F547DDC100E44B0B6FB56171345055D.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
@@ -9547,11 +9543,10 @@ Set objFSO = nothing
 		<row><td>NewShortcut1_A3371A51BC3740249A71E268F6113E32.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES2&gt;\BulkUpdateUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_AA994EAA906A4F1D9BE60850339940CE.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES3&gt;\BulkUpdateUtility.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_AD52AC55097A4EFA8CF64C7CD6E9ACEF.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
-		<row><td>NewShortcut1_B4C458E0982E4F6D8C6D7A3A129F134D.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES&gt;\OasisLoyaltyLookup.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_B796B9F8756644EB86C6863A88624E14.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
 		<row><td>NewShortcut1_BCDE84A6404448AD8FE4606874ACA7C8.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_00DFFEC1538D48A88C236DF929BF5B56.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
-		<row><td>NewShortcut2_0850E083B6FB432789E5E2530428D72F.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES&gt;\OasisLoyaltyLookup.exe</td><td>0</td></row>
+		<row><td>NewShortcut2_0A86B53316E4413CBC834A8D136F79C3.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lookup.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_2589ABFFB1F54476BB26BCA84B778863.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_5DF7C7F58C9C410DA2E50A13D9A793B8.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES4&gt;\BalanceLookupWidget.exe</td><td>0</td></row>
 		<row><td>NewShortcut2_9222F7F683FD4A7DB3E2E53B6543FAFB.exe</td><td/><td>&lt;PATH_TO_RELEASE_FILES5&gt;\BalanceLookupWidgetForms.exe</td><td>0</td></row>
@@ -9610,10 +9605,6 @@ Set objFSO = nothing
 		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
 		<row><td>ISSearchReplaceRollback</td><td/><td>1504</td><td/><td/></row>
 		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6609</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -10311,8 +10302,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">ISComments</col>
 		<col def="S255">ISShortcutName</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING3728##</td><td>AllFiles</td><td>[INSTALLDIR]OasisLoyaltyLookup.exe</td><td/><td/><td/><td>NewShortcut1_B4C458E0982E4F6D8C6D7A3A129F134D.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
-		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING3729##</td><td>AllFiles</td><td>[INSTALLDIR]OasisLoyaltyLookup.exe</td><td/><td/><td/><td>NewShortcut2_0850E083B6FB432789E5E2530428D72F.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut1</td><td>newfolder1</td><td>##ID_STRING3728##</td><td>ExecutableandConfig</td><td>[INSTALLDIR]ATI.Loyalty.Lookup.exe</td><td/><td/><td/><td>NewShortcut1_4767447903724D2C910750CFC541CD7F.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
+		<row><td>NewShortcut2</td><td>DesktopFolder</td><td>##ID_STRING3729##</td><td>ExecutableandConfig</td><td>[INSTALLDIR]ATI.Loyalty.Lookup.exe</td><td/><td/><td/><td>NewShortcut2_0A86B53316E4413CBC834A8D136F79C3.exe</td><td>1</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="Signature">

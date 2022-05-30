@@ -253,8 +253,7 @@
 		<col key="yes" def="s72">Name</col>
 		<col def="V0">Data</col>
 		<col def="S255">ISBuildSourcePath</col>
-		<row><td>ISSELFREG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isregsvr.dll</td></row>
-		<row><td>ISXMLCFG.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isxmlcfg.dll</td></row>
+		<row><td>ISSCHRPL.DLL</td><td/><td>&lt;ISRedistPlatformDependentFolder&gt;\isschrpl.dll</td></row>
 		<row><td>NewBinary1</td><td/><td>&lt;ISProductFolder&gt;\Support\Themes\InstallShield Blue Theme\banner.jpg</td></row>
 		<row><td>NewBinary10</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CompleteSetupIco.ibd</td></row>
 		<row><td>NewBinary11</td><td/><td>&lt;ISProductFolder&gt;\Redist\Language Independent\OS Independent\CustomSetupIco.ibd</td></row>
@@ -342,13 +341,9 @@
 		<col def="S0">ISDotNetInstallerArgsCommit</col>
 		<col def="S0">ISDotNetInstallerArgsUninstall</col>
 		<col def="S0">ISDotNetInstallerArgsRollback</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>ati.loyalty.unimergeservice.</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>{8C46A7F9-4077-4615-8959-83408C932EE2}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 		<row><td>AllDlls</td><td>{FE07A27B-49AB-4E83-A091-FBD2DF411B33}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>{10C9E32B-E9B7-462B-8B61-EC0EC6755FC9}</td><td>INSTALLDIR</td><td>264</td><td/><td>oasisloyalty.unimergeservice</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>{A5CBBE40-FADA-4FC7-8978-8A2EE08F6F4A}</td><td>INSTALLDIR</td><td>264</td><td/><td/><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>System.Reactive.Core.dll</td><td>{083850F7-8179-4071-9995-F4BFCCFA6D77}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.core.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>System.Reactive.Interfaces.dll</td><td>{6F0C5C9E-484A-4CC8-A544-3F7455A0C47C}</td><td>INSTALLDIR</td><td>264</td><td/><td>system.reactive.interfaces.d</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>prometheus_net.dll</td><td>{6C069A7E-C2DA-4583-ADDC-E3ACE1517DC8}</td><td>INSTALLDIR</td><td>264</td><td/><td>prometheus_net.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
-		<row><td>protobuf_net.dll</td><td>{DC5EFC81-90EE-409A-9795-E2F47D55CC5F}</td><td>INSTALLDIR</td><td>264</td><td/><td>protobuf_net.dll</td><td>17</td><td/><td/><td/><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td><td>/LogFile=</td></row>
 	</table>
 
 	<table name="Condition">
@@ -1075,22 +1070,18 @@ Session.Property("INSTALLDIR_MODIFIED") = CorrectedValue
 
 Dim AppName
 
-AppName = "OasisLoyalty.UniMergeService.ServiceHost"
+AppName = "ATI.Loyalty.UniMergeService.ServiceHost"
 
 Session.Property("ApplicationName") = AppName
 </td><td>0</td><td/></row>
 		<row><td>EncryptConnectionString</td><td>50</td><td>CMD_PATH</td><td>/C REN "[INSTALLDIR_MODIFIED]\[ApplicationName].exe.config" "Web.config" &amp; %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -pef "connectionStrings" "[INSTALLDIR_MODIFIED]" &amp; REN "[INSTALLDIR_MODIFIED]\Web.config" "[ApplicationName].exe.config"</td><td>0</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>19</td><td/><td>[IS_PREVENT_DOWNGRADE_EXIT]</td><td/><td>Exits install when a newer version of this product is found</td></row>
 		<row><td>ISPrint</td><td>1</td><td>SetAllUsers.dll</td><td>PrintScrollableText</td><td/><td>Prints the contents of a ScrollableText control on a dialog.</td></row>
-		<row><td>ISSelfRegisterCosting</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterCosting</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td>1</td><td>ISSELFREG.DLL</td><td>ISSelfRegisterFinalize</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td>3073</td><td>ISSELFREG.DLL</td><td>ISUnSelfRegisterFiles</td><td/><td/></row>
-		<row><td>ISXmlCosting</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlCosting</td><td/><td/></row>
-		<row><td>ISXmlFinalize</td><td>1</td><td>ISXMLCFG.DLL</td><td>ISXmlFinalize</td><td/><td/></row>
-		<row><td>ISXmlInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlInstall</td><td/><td/></row>
-		<row><td>ISXmlRollback</td><td>3329</td><td>ISXMLCFG.DLL</td><td>ISXmlRollback</td><td/><td/></row>
-		<row><td>ISXmlUnInstall</td><td>3073</td><td>ISXMLCFG.DLL</td><td>ISXmlUnInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceCosting</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td>1</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceFinalize</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceInstall</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td>3329</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceRollback</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td>3073</td><td>ISSCHRPL.DLL</td><td>ISSearchReplaceUninstall</td><td/><td/></row>
 		<row><td>SetARPINSTALLLOCATION</td><td>51</td><td>ARPINSTALLLOCATION</td><td>[INSTALLDIR]</td><td/><td/></row>
 		<row><td>SetAllUsersProfileNT</td><td>51</td><td>ALLUSERSPROFILE</td><td>[%SystemRoot]\Profiles\All Users</td><td/><td/></row>
 		<row><td>ShowMsiLog</td><td>226</td><td>SystemFolder</td><td>[SystemFolder]notepad.exe "[MsiLogFileLocation]"</td><td/><td>Shows Property-driven MSI Log</td></row>
@@ -1892,13 +1883,9 @@ Session.Property("ApplicationName") = AppName
 	<table name="FeatureComponents">
 		<col key="yes" def="s38">Feature_</col>
 		<col key="yes" def="s72">Component_</col>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>UniMergeService</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td></row>
 		<row><td>UniMergeService</td><td>AllDlls</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
-		<row><td>UniMergeService</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td></row>
-		<row><td>UniMergeService</td><td>System.Reactive.Core.dll</td></row>
-		<row><td>UniMergeService</td><td>System.Reactive.Interfaces.dll</td></row>
-		<row><td>UniMergeService</td><td>prometheus_net.dll</td></row>
-		<row><td>UniMergeService</td><td>protobuf_net.dll</td></row>
 	</table>
 
 	<table name="File">
@@ -1913,12 +1900,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="S255">ISBuildSourcePath</col>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
-		<row><td>oasisloyalty.unimergeservice</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>OASISL~1.EXE|OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
-		<row><td>oasisloyalty.unimergeservice1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>OASISL~1.CON|OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
-		<row><td>prometheus_net.dll</td><td>prometheus_net.dll</td><td>PROMET~1.DLL|prometheus-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\prometheus-net.dll</td><td>1</td><td/></row>
-		<row><td>protobuf_net.dll</td><td>protobuf_net.dll</td><td>PROTOB~1.DLL|protobuf-net.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\protobuf-net.dll</td><td>1</td><td/></row>
-		<row><td>system.reactive.core.dll</td><td>System.Reactive.Core.dll</td><td>SYSTEM~1.DLL|System.Reactive.Core.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\System.Reactive.Core.dll</td><td>1</td><td/></row>
-		<row><td>system.reactive.interfaces.d</td><td>System.Reactive.Interfaces.dll</td><td>SYSTEM~1.DLL|System.Reactive.Interfaces.dll</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES1&gt;\System.Reactive.Interfaces.dll</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>ATILOY~1.EXE|ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>1</td><td/></row>
+		<row><td>ati.loyalty.unimergeservice.2</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>ATILOY~1.CON|ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;\ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>1</td><td/></row>
 	</table>
 
 	<table name="FileSFPCatalog">
@@ -2066,13 +2049,9 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">FTPLocation</col>
 		<col def="S0">HTTPLocation</col>
 		<col def="S0">Miscellaneous</col>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
+		<row><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_5A252849_43E2_422F_BEE8_C536A6D90634_FILTER</td><td/><td/><td/><td/></row>
 		<row><td>AllDlls</td><td/><td/><td>_AF6F0E75_9347_4E4D_A77F_359F4A76D10B_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td/><td/><td>_0047FEA8_E9C7_4025_BEEC_6C73FE113EDC_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td/><td/><td>_12AD906D_8041_4FBD_86D0_82E73D5B7FC3_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>System.Reactive.Core.dll</td><td/><td/><td>_218D811E_0DA7_4A31_B840_E51CA1879CAC_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>System.Reactive.Interfaces.dll</td><td/><td/><td>_4BD7ED45_CDDA_40FB_B3BC_3B518E3FA787_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>prometheus_net.dll</td><td/><td/><td>_1F6DE88A_1B55_41CC_ACFE_D9C81EF0CDD2_FILTER</td><td/><td/><td/><td/></row>
-		<row><td>protobuf_net.dll</td><td/><td/><td>_0BD08992_4A4F_44C5_A8F5_8A6E66211459_FILTER</td><td/><td/><td/><td/></row>
 	</table>
 
 	<table name="ISCustomActionReference">
@@ -2165,7 +2144,7 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">IncludeFiles</col>
 		<col def="S0">ExcludeFiles</col>
 		<col def="I4">ISAttributes</col>
-		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.config, *.json</td><td/><td>10</td></row>
+		<row><td>AllDlls</td><td>&lt;PATH_TO_RELEASE_FILES4&gt;</td><td>4</td><td>*.dll, *.config, *.json</td><td/><td>2</td></row>
 	</table>
 
 	<table name="ISFeatureDIMReferences">
@@ -2407,8 +2386,8 @@ Session.Property("ApplicationName") = AppName
 		<row><td>PATH_TO_ENTERPRISELIBRA_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\EnterpriseLibrary</td><td/><td>2</td></row>
 		<row><td>PATH_TO_NTRIGHTS_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\NTRights</td><td/><td>2</td></row>
 		<row><td>PATH_TO_RELEASE_FILES</td><td>&lt;ISProjectFolder&gt;\..\..\..\Libraries\Packages\Encryption1.1\release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
-		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\..\Products\UniMerge Service\OasisLoyalty.UniMergeService\OasisLoyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES1</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.Business\bin\Release</td><td/><td>2</td></row>
+		<row><td>PATH_TO_RELEASE_FILES4</td><td>&lt;ISProjectFolder&gt;\..\..\src\ATI.Loyalty.UniMergeService\ATI.Loyalty.UniMergeService.ServiceHost\bin\Release</td><td/><td>2</td></row>
 		<row><td>ProgramFilesFolder</td><td/><td/><td>1</td></row>
 		<row><td>SystemFolder</td><td/><td/><td>1</td></row>
 		<row><td>WindowsFolder</td><td/><td/><td>1</td></row>
@@ -2681,6 +2660,12 @@ Session.Property("ApplicationName") = AppName
 		<col def="S0">Replace</col>
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
+		<row><td>DBName</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBNAME**</td><td>[EDIT_DB_NAME]</td><td>1</td><td>2</td></row>
+		<row><td>DBPass</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBPASSWORD**</td><td>[EDIT_DB_PASSWORD]</td><td>1</td><td>4</td></row>
+		<row><td>DBServer</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBSERVER**</td><td>[EDIT_DB_SERVER]</td><td>1</td><td>1</td></row>
+		<row><td>DBUser</td><td>DB_CONNECTIONSTRING_Changeset</td><td>**DBUSER**</td><td>[EDIT_DB_USER]</td><td>1</td><td>3</td></row>
+		<row><td>Host</td><td>URLChangeset</td><td>**IPADDRESS**</td><td>[EDIT_IP]</td><td>1</td><td>2</td></row>
+		<row><td>Port</td><td>URLChangeset</td><td>**PORTNO**</td><td>[EDIT_PORT]</td><td>1</td><td>1</td></row>
 	</table>
 
 	<table name="ISSearchReplaceSet">
@@ -2692,6 +2677,8 @@ Session.Property("ApplicationName") = AppName
 		<col def="i2">Attributes</col>
 		<col def="i2">Order</col>
 		<col def="i2">CodePage</col>
+		<row><td>DB_CONNECTIONSTRING_Changeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>1</td><td>0</td></row>
+		<row><td>URLChangeset</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>*.config</td><td/><td>22</td><td>2</td><td>0</td></row>
 	</table>
 
 	<table name="ISSelfReg">
@@ -4586,7 +4573,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING764</td><td>1033</td><td>value</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING765</td><td>1033</td><td>3020</td><td>0</td><td/><td>-198791762</td></row>
 		<row><td>ID_STRING766</td><td>1033</td><td>add[@key="Port" and @value="3020"]</td><td>0</td><td/><td>-198791762</td></row>
-		<row><td>ID_STRING767</td><td>1033</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1713817774</td></row>
+		<row><td>ID_STRING767</td><td>1033</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe.config</td><td>0</td><td/><td>1646940279</td></row>
 		<row><td>ID_STRING768</td><td>1033</td><td>configuration</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING769</td><td>1033</td><td>configSections</td><td>0</td><td/><td>1713817774</td></row>
 		<row><td>ID_STRING77</td><td>1033</td><td>name</td><td>0</td><td/><td>581280814</td></row>
@@ -4596,7 +4583,7 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ID_STRING773</td><td>1033</td><td>true</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING774</td><td>1033</td><td>type</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING775</td><td>1033</td><td>Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35</td><td>0</td><td/><td>1713819822</td></row>
-		<row><td>ID_STRING776</td><td>1033</td><td>section[@name="loggingConfiguration" and @requirePermission="true" and @type="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"]</td><td>0</td><td/><td>1713819822</td></row>
+		<row><td>ID_STRING776</td><td>1033</td><td>section[@name="loggingConfiguration" and @requirePermission="true" and @type="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.LoggingSettings, Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf38</td><td>0</td><td/><td>581624841</td></row>
 		<row><td>ID_STRING777</td><td>1033</td><td>connectionStrings</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING778</td><td>1033</td><td>connectionString</td><td>0</td><td/><td>1713819822</td></row>
 		<row><td>ID_STRING779</td><td>1033</td><td>data source=[EDIT_DB_SERVER];initial catalog=[EDIT_DB_NAME];user id=[EDIT_DB_USER];password=[EDIT_DB_PASSWORD];multipleactiveresultsets=True</td><td>0</td><td/><td>1713826030</td></row>
@@ -4876,12 +4863,6 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<row><td>ISXmlElement1</td><td>NoISXmlFile</td><td/><td>##ID_STRING11##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement10</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING68##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement100</td><td>ISXmlFile1</td><td>ISXmlElement98</td><td>##ID_STRING911##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement101</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING912##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement102</td><td>ISXmlFile1</td><td>ISXmlElement101</td><td>##ID_STRING917##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement103</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING918##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement104</td><td>ISXmlFile1</td><td>ISXmlElement103</td><td>##ID_STRING923##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement105</td><td>ISXmlFile1</td><td>ISXmlElement103</td><td>##ID_STRING928##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement11</td><td>NoISXmlFile</td><td>ISXmlElement10</td><td>##ID_STRING75##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement12</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING76##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement13</td><td>NoISXmlFile</td><td>ISXmlElement12</td><td>##ID_STRING81##</td><td/><td>9</td></row>
@@ -4939,46 +4920,9 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElement60</td><td>NoISXmlFile</td><td>ISXmlElement59</td><td>##ID_STRING396##</td><td>##ID_STRING397##</td><td>25</td></row>
 		<row><td>ISXmlElement61</td><td>NoISXmlFile</td><td>ISXmlElement32</td><td>##ID_STRING398##</td><td/><td>9</td></row>
 		<row><td>ISXmlElement62</td><td>NoISXmlFile</td><td>ISXmlElement61</td><td>##ID_STRING403##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement63</td><td>ISXmlFile1</td><td/><td>##ID_STRING768##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement64</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING769##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement65</td><td>ISXmlFile1</td><td>ISXmlElement64</td><td>##ID_STRING776##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement66</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING777##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement67</td><td>ISXmlFile1</td><td>ISXmlElement66</td><td>##ID_STRING784##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement68</td><td>ISXmlFile1</td><td>ISXmlElement66</td><td>##ID_STRING791##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement69</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING798##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement7</td><td>NoISXmlFile</td><td>ISXmlElement1</td><td>##ID_STRING43##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement70</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING799##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement71</td><td>ISXmlFile1</td><td>ISXmlElement70</td><td>##ID_STRING818##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement72</td><td>ISXmlFile1</td><td>ISXmlElement70</td><td>##ID_STRING837##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement73</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING838##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement74</td><td>ISXmlFile1</td><td>ISXmlElement73</td><td>##ID_STRING845##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement75</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING846##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement76</td><td>ISXmlFile1</td><td>ISXmlElement75</td><td>##ID_STRING851##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement77</td><td>ISXmlFile1</td><td>ISXmlElement76</td><td>##ID_STRING852##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement78</td><td>ISXmlFile1</td><td>ISXmlElement77</td><td>##ID_STRING855##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement79</td><td>ISXmlFile1</td><td>ISXmlElement77</td><td>##ID_STRING858##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement8</td><td>NoISXmlFile</td><td>ISXmlElement7</td><td>##ID_STRING44##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement80</td><td>ISXmlFile1</td><td>ISXmlElement69</td><td>##ID_STRING859##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement81</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING864##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement82</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING869##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement83</td><td>ISXmlFile1</td><td>ISXmlElement80</td><td>##ID_STRING874##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement84</td><td>ISXmlFile1</td><td>ISXmlElement83</td><td>##ID_STRING875##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement85</td><td>ISXmlFile1</td><td>ISXmlElement84</td><td>##ID_STRING878##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement86</td><td>ISXmlFile1</td><td>ISXmlElement84</td><td>##ID_STRING881##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement87</td><td>ISXmlFile1</td><td>ISXmlElement63</td><td>##ID_STRING882##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement88</td><td>ISXmlFile1</td><td>ISXmlElement87</td><td>##ID_STRING883##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement89</td><td>ISXmlFile1</td><td>ISXmlElement88</td><td>##ID_STRING886##</td><td/><td>128</td></row>
 		<row><td>ISXmlElement9</td><td>NoISXmlFile</td><td>ISXmlElement8</td><td>##ID_STRING67##</td><td/><td>9</td></row>
-		<row><td>ISXmlElement90</td><td>ISXmlFile1</td><td>ISXmlElement89</td><td>##ID_STRING887##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement91</td><td>ISXmlFile1</td><td>ISXmlElement90</td><td>##ID_STRING888##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement92</td><td>ISXmlFile1</td><td>ISXmlElement91</td><td>##ID_STRING891##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement93</td><td>ISXmlFile1</td><td>ISXmlElement89</td><td>##ID_STRING898##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement94</td><td>ISXmlFile1</td><td>ISXmlElement93</td><td>##ID_STRING899##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement95</td><td>ISXmlFile1</td><td>ISXmlElement94</td><td>##ID_STRING902##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement96</td><td>ISXmlFile1</td><td>ISXmlElement87</td><td>##ID_STRING903##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement97</td><td>ISXmlFile1</td><td>ISXmlElement96</td><td>##ID_STRING904##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement98</td><td>ISXmlFile1</td><td>ISXmlElement97</td><td>##ID_STRING905##</td><td/><td>128</td></row>
-		<row><td>ISXmlElement99</td><td>ISXmlFile1</td><td>ISXmlElement98</td><td>##ID_STRING908##</td><td/><td>128</td></row>
 	</table>
 
 	<table name="ISXmlElementAttrib">
@@ -4989,64 +4933,11 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<row><td>ISXmlElementAttrib1</td><td>ISXmlElement3</td><td>##ID_STRING13##</td><td>##ID_STRING14##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib10</td><td>ISXmlElement7</td><td>##ID_STRING35##</td><td>##ID_STRING36##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib100</td><td>ISXmlElement68</td><td>##ID_STRING785##</td><td>##ID_STRING786##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib101</td><td>ISXmlElement68</td><td>##ID_STRING787##</td><td>##ID_STRING788##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib102</td><td>ISXmlElement68</td><td>##ID_STRING789##</td><td>##ID_STRING790##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib103</td><td>ISXmlElement69</td><td>##ID_STRING792##</td><td>##ID_STRING793##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib104</td><td>ISXmlElement69</td><td>##ID_STRING794##</td><td>##ID_STRING795##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib105</td><td>ISXmlElement69</td><td>##ID_STRING796##</td><td>##ID_STRING797##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib106</td><td>ISXmlElement71</td><td>##ID_STRING800##</td><td>##ID_STRING801##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib107</td><td>ISXmlElement71</td><td>##ID_STRING802##</td><td>##ID_STRING803##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib108</td><td>ISXmlElement71</td><td>##ID_STRING804##</td><td>##ID_STRING805##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib109</td><td>ISXmlElement71</td><td>##ID_STRING806##</td><td>##ID_STRING807##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib11</td><td>ISXmlElement7</td><td>##ID_STRING37##</td><td>##ID_STRING38##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib110</td><td>ISXmlElement71</td><td>##ID_STRING808##</td><td>##ID_STRING809##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib111</td><td>ISXmlElement71</td><td>##ID_STRING810##</td><td>##ID_STRING811##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib112</td><td>ISXmlElement71</td><td>##ID_STRING812##</td><td>##ID_STRING813##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib113</td><td>ISXmlElement71</td><td>##ID_STRING814##</td><td>##ID_STRING815##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib114</td><td>ISXmlElement71</td><td>##ID_STRING816##</td><td>##ID_STRING817##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib115</td><td>ISXmlElement72</td><td>##ID_STRING819##</td><td>##ID_STRING820##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib116</td><td>ISXmlElement72</td><td>##ID_STRING821##</td><td>##ID_STRING822##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib117</td><td>ISXmlElement72</td><td>##ID_STRING823##</td><td>##ID_STRING824##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib118</td><td>ISXmlElement72</td><td>##ID_STRING825##</td><td>##ID_STRING826##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib119</td><td>ISXmlElement72</td><td>##ID_STRING827##</td><td>##ID_STRING828##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib12</td><td>ISXmlElement7</td><td>##ID_STRING39##</td><td>##ID_STRING40##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib120</td><td>ISXmlElement72</td><td>##ID_STRING829##</td><td>##ID_STRING830##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib121</td><td>ISXmlElement72</td><td>##ID_STRING831##</td><td>##ID_STRING832##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib122</td><td>ISXmlElement72</td><td>##ID_STRING833##</td><td>##ID_STRING834##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib123</td><td>ISXmlElement72</td><td>##ID_STRING835##</td><td>##ID_STRING836##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib124</td><td>ISXmlElement74</td><td>##ID_STRING839##</td><td>##ID_STRING840##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib125</td><td>ISXmlElement74</td><td>##ID_STRING841##</td><td>##ID_STRING842##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib126</td><td>ISXmlElement74</td><td>##ID_STRING843##</td><td>##ID_STRING844##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib127</td><td>ISXmlElement76</td><td>##ID_STRING847##</td><td>##ID_STRING848##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib128</td><td>ISXmlElement76</td><td>##ID_STRING849##</td><td>##ID_STRING850##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib129</td><td>ISXmlElement78</td><td>##ID_STRING853##</td><td>##ID_STRING854##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib13</td><td>ISXmlElement7</td><td>##ID_STRING41##</td><td>##ID_STRING42##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib130</td><td>ISXmlElement79</td><td>##ID_STRING856##</td><td>##ID_STRING857##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib131</td><td>ISXmlElement81</td><td>##ID_STRING860##</td><td>##ID_STRING861##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib132</td><td>ISXmlElement81</td><td>##ID_STRING862##</td><td>##ID_STRING863##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib133</td><td>ISXmlElement82</td><td>##ID_STRING865##</td><td>##ID_STRING866##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib134</td><td>ISXmlElement82</td><td>##ID_STRING867##</td><td>##ID_STRING868##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib135</td><td>ISXmlElement83</td><td>##ID_STRING870##</td><td>##ID_STRING871##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib136</td><td>ISXmlElement83</td><td>##ID_STRING872##</td><td>##ID_STRING873##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib137</td><td>ISXmlElement85</td><td>##ID_STRING876##</td><td>##ID_STRING877##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib138</td><td>ISXmlElement86</td><td>##ID_STRING879##</td><td>##ID_STRING880##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib139</td><td>ISXmlElement89</td><td>##ID_STRING884##</td><td>##ID_STRING885##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib14</td><td>ISXmlElement9</td><td>##ID_STRING45##</td><td>##ID_STRING46##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib140</td><td>ISXmlElement92</td><td>##ID_STRING889##</td><td>##ID_STRING890##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib141</td><td>ISXmlElement93</td><td>##ID_STRING892##</td><td>##ID_STRING893##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib142</td><td>ISXmlElement93</td><td>##ID_STRING894##</td><td>##ID_STRING895##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib143</td><td>ISXmlElement93</td><td>##ID_STRING896##</td><td>##ID_STRING897##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib144</td><td>ISXmlElement95</td><td>##ID_STRING900##</td><td>##ID_STRING901##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib145</td><td>ISXmlElement99</td><td>##ID_STRING906##</td><td>##ID_STRING907##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib146</td><td>ISXmlElement100</td><td>##ID_STRING909##</td><td>##ID_STRING910##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib147</td><td>ISXmlElement102</td><td>##ID_STRING913##</td><td>##ID_STRING914##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib148</td><td>ISXmlElement102</td><td>##ID_STRING915##</td><td>##ID_STRING916##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib149</td><td>ISXmlElement104</td><td>##ID_STRING919##</td><td>##ID_STRING920##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib15</td><td>ISXmlElement9</td><td>##ID_STRING47##</td><td>##ID_STRING48##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib150</td><td>ISXmlElement104</td><td>##ID_STRING921##</td><td>##ID_STRING922##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib151</td><td>ISXmlElement105</td><td>##ID_STRING924##</td><td>##ID_STRING925##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib152</td><td>ISXmlElement105</td><td>##ID_STRING926##</td><td>##ID_STRING927##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib16</td><td>ISXmlElement9</td><td>##ID_STRING49##</td><td>##ID_STRING50##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib17</td><td>ISXmlElement9</td><td>##ID_STRING51##</td><td>##ID_STRING52##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib18</td><td>ISXmlElement9</td><td>##ID_STRING53##</td><td>##ID_STRING54##</td><td>5</td></row>
@@ -5133,12 +5024,6 @@ Session.Property("ApplicationName") = AppName
 		<row><td>ISXmlElementAttrib91</td><td>ISXmlElement59</td><td>##ID_STRING393##</td><td>##ID_STRING394##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib92</td><td>ISXmlElement62</td><td>##ID_STRING399##</td><td>##ID_STRING400##</td><td>5</td></row>
 		<row><td>ISXmlElementAttrib93</td><td>ISXmlElement62</td><td>##ID_STRING401##</td><td>##ID_STRING402##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib94</td><td>ISXmlElement65</td><td>##ID_STRING770##</td><td>##ID_STRING771##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib95</td><td>ISXmlElement65</td><td>##ID_STRING772##</td><td>##ID_STRING773##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib96</td><td>ISXmlElement65</td><td>##ID_STRING774##</td><td>##ID_STRING775##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib97</td><td>ISXmlElement67</td><td>##ID_STRING778##</td><td>##ID_STRING779##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib98</td><td>ISXmlElement67</td><td>##ID_STRING780##</td><td>##ID_STRING781##</td><td>5</td></row>
-		<row><td>ISXmlElementAttrib99</td><td>ISXmlElement67</td><td>##ID_STRING782##</td><td>##ID_STRING783##</td><td>5</td></row>
 	</table>
 
 	<table name="ISXmlFile">
@@ -5149,7 +5034,6 @@ Session.Property("ApplicationName") = AppName
 		<col def="I4">ISAttributes</col>
 		<col def="S0">SelectionNamespaces</col>
 		<col def="S255">Encoding</col>
-		<row><td>ISXmlFile1</td><td>##ID_STRING767##</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe.config</td><td>INSTALLDIR</td><td>4</td><td/><td/></row>
 	</table>
 
 	<table name="ISXmlLocator">
@@ -5209,15 +5093,11 @@ Session.Property("ApplicationName") = AppName
 		<row><td>FileCost</td><td/><td>900</td><td>FileCost</td><td/></row>
 		<row><td>FindRelatedProducts</td><td>NOT ISSETUPDRIVEN</td><td>420</td><td>FindRelatedProducts</td><td/></row>
 		<row><td>ISPreventDowngrade</td><td>ISFOUNDNEWERPRODUCTVERSION</td><td>450</td><td>ISPreventDowngrade</td><td/></row>
-		<row><td>ISSelfRegisterCosting</td><td/><td>2201</td><td/><td/></row>
-		<row><td>ISSelfRegisterFiles</td><td/><td>5601</td><td/><td/></row>
-		<row><td>ISSelfRegisterFinalize</td><td/><td>6604</td><td/><td/></row>
-		<row><td>ISUnSelfRegisterFiles</td><td/><td>2202</td><td/><td/></row>
-		<row><td>ISXmlCosting</td><td/><td>1502</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlFinalize</td><td/><td>6603</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlInstall</td><td/><td>4001</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlRollback</td><td/><td>1503</td><td>This action is required for XML configuration to function properly.</td><td/></row>
-		<row><td>ISXmlUnInstall</td><td/><td>3501</td><td>This action is required for XML configuration to function properly.</td><td/></row>
+		<row><td>ISSearchReplaceCosting</td><td/><td>1500</td><td/><td/></row>
+		<row><td>ISSearchReplaceFinalize</td><td/><td>6605</td><td/><td/></row>
+		<row><td>ISSearchReplaceInstall</td><td/><td>5201</td><td/><td/></row>
+		<row><td>ISSearchReplaceRollback</td><td/><td>1504</td><td/><td/></row>
+		<row><td>ISSearchReplaceUninstall</td><td/><td>3499</td><td/><td/></row>
 		<row><td>InstallFiles</td><td/><td>4000</td><td>InstallFiles</td><td/></row>
 		<row><td>InstallFinalize</td><td/><td>6600</td><td>InstallFinalize</td><td/></row>
 		<row><td>InstallInitialize</td><td/><td>1501</td><td>InstallInitialize</td><td/></row>
@@ -5844,7 +5724,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="I2">Wait</col>
 		<col def="s72">Component_</col>
-		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td></row>
+		<row><td>NewEvent1</td><td>UniMerge_Service_Instance</td><td>160</td><td/><td>1</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td></row>
 	</table>
 
 	<table name="ServiceInstall">
@@ -5861,7 +5741,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<col def="S255">Arguments</col>
 		<col def="s72">Component_</col>
 		<col def="L255">Description</col>
-		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>OasisLoyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
+		<row><td>UniMerge_Service_Instance</td><td>UniMerge_Service_Instance</td><td>##ID_STRING406##</td><td>16</td><td>2</td><td>1</td><td/><td/><td>[EDIT_SERVICE_USER]</td><td>[EDIT_SERVICE_PASSWORD]</td><td>UniMerge_Service_Instance</td><td>ATI.Loyalty.UniMergeService.ServiceHost.exe</td><td>##ID_STRING405##</td></row>
 	</table>
 
 	<table name="Shortcut">

@@ -1,13 +1,13 @@
 using System.Data;
-using OfferUploadUtility.Common;
-using OfferUploadUtility.DAL;
+using ATI.Loyalty.OfferImport.Common;
+using ATI.Loyalty.OfferImport.DAL;
 using System.Windows;
 using System.Windows.Controls;
 using System;
-using OfferUploadUtility.Logging;
+using ATI.Loyalty.OfferImport.Logging;
 using ATI.Loyalty.OfferImport.Resources;
 
-namespace OfferUploadUtility.Controls
+namespace ATI.Loyalty.OfferImport.Controls
 {
     /// <summary>
     /// Interaction logic for UcVerify.xaml - Step 4
@@ -29,7 +29,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "OfferUploadUtility.UcVerify", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonBack_Click", "ATI.Loyalty.OfferImport.UcVerify", ex.Message);
             }
         }
 
@@ -65,7 +65,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("ButtonBeginUpload_Click", "OfferUploadUtility.UcVerify", ex.Message);
+                ErrorLoggerDal.ErrorLog("ButtonBeginUpload_Click", "ATI.Loyalty.OfferImport.UcVerify", ex.Message);
             }
         }
 
@@ -80,7 +80,7 @@ namespace OfferUploadUtility.Controls
             }
             catch (Exception ex)
             {
-                ErrorLoggerDal.ErrorLog("UserControl_Loaded", "OfferUploadUtility.UcVerify", ex.Message);
+                ErrorLoggerDal.ErrorLog("UserControl_Loaded", "ATI.Loyalty.OfferImport.UcVerify", ex.Message);
             }
         }
     }

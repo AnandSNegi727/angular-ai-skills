@@ -11,6 +11,7 @@ using BUSINESS.SyncPlayer;
 using System.Threading;
 using ATI.Loyalty.Common.Shared;
 using System.Web;
+using BUSINESS;
 
 namespace HA.HALo.WebApp
 {
@@ -77,6 +78,10 @@ namespace HA.HALo.WebApp
         {
             try
             {
+                PublishHelper publishHelper = new PublishHelper();
+                long loginUserId;
+                var loginId = Convert.ToString(HttpContext.Current.Session["LoginUserId"]);
+                long.TryParse(loginId, out loginUserId);
                 if (Session["PlayerId"] != null)
                     PlayerID = Convert.ToInt64(Session["PlayerId"]);
                 if (PlayerID != 0)
@@ -143,6 +148,10 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsBadPinTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
+                                        if(dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count >0)
+                                        {
+                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction, loginUserId);
+                                        }
                                     }
                                 }
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('PIN has been locked.');", true);
@@ -186,13 +195,9 @@ namespace HA.HALo.WebApp
                                         {
                                             dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                            if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                            if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                             {
-                                                if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                                {
-                                                    PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                                }
-                                                PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                                publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                             }
                                         }
                                     }
@@ -238,13 +243,9 @@ namespace HA.HALo.WebApp
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
 
-                                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                            {
-                                                PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                            }
-                                            PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                         }
                                     }
                                 }
@@ -288,14 +289,9 @@ namespace HA.HALo.WebApp
                                     if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                                     {
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].Value, PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
-
-                                        if (dsTransaction.Tables.Count > 0 && dsTransaction.Tables[0].Rows.Count > 0)
+                                        if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            if (Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]) != 0)
-                                            {
-                                                PlayerPinDAL.TransactionControlInsert(Convert.ToInt64(dsTransaction.Tables[0].Rows[0][0]));
-                                            }
-                                            PushPlayerEnrollment(PlayerID, strUniversalPlayerId, propertyID);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
                                         }
                                     }
                                 }
