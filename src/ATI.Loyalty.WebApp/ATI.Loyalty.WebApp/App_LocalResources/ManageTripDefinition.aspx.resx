@@ -330,7 +330,7 @@
   <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
     <value>The new trip definition is saved and will be applied to player's ongoing/future trips.</value>
   </data>
-	<data name="TRIP_DEFINITION_UPDATED_SUCCESSFULLY" xml:space="preserve">
+  <data name="TRIP_DEFINITION_UPDATED_SUCCESSFULLY" xml:space="preserve">
     <value>The trip definition changes will be applied to the player's ongoing/future trips.</value>
   </data>
   <data name="TRIP_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
@@ -353,5 +353,8 @@
   </data>
   <data name="SELECT_TRIP_TYPE" xml:space="preserve">
     <value>Select Trip Type</value>
+  </data>
+  <data name="SORT_TOOL_TIP" xml:space="preserve">
+    <value>Defines the order of Trip Definitions that will be checked for trip rules. If no match is found, the Trip Definition that has the lowest Sort Order will be used.</value>
   </data>
 </root>
