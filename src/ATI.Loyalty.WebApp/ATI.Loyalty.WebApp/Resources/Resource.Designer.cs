@@ -277,15 +277,6 @@ namespace ATI.Loyalty.WebApp.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Action restricted for patron. Exclusion Plan &apos;DAP&apos; assigned to patron..
-        /// </summary>
-        internal static string DapPlayer_ErrorMessage {
-            get {
-                return ResourceManager.GetString("DapPlayer_ErrorMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to DashBoardComps.aspx.cs.
         /// </summary>
         internal static string DashBoardComps {
@@ -354,15 +345,6 @@ namespace ATI.Loyalty.WebApp.Resources {
         internal static string DashBoardTierPointEarnings_Page_Msg {
             get {
                 return ResourceManager.GetString("DashBoardTierPointEarnings_Page_Msg", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Function not allowed due to account status.
-        /// </summary>
-        internal static string DeceasedArchivedMergeVictimPlayer_ErrorMessage {
-            get {
-                return ResourceManager.GetString("DeceasedArchivedMergeVictimPlayer_ErrorMessage", resourceCulture);
             }
         }
         

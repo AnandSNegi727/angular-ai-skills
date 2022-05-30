@@ -13,10 +13,11 @@ using System.Reflection;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Resources;
 using System.Drawing;
+using HA.HALo.WebApp.CommonBase;
 
 namespace HA.HALo.WebApp
 {
-    public partial class crFlagPopUp : System.Web.UI.Page
+    public partial class crFlagPopUp : BasePage
     {
         #region Variable Declarations
         long playerId = 0;
@@ -38,7 +39,7 @@ namespace HA.HALo.WebApp
                 if (isPlayerDapDeceasedMergedArchived)
                 {
                     BtnEditCr.Enabled = false;
-                    lblMessage.Text = isDap ? message : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    lblMessage.Text = isDap ? message : Globalize("NotAllowedAccountStatus");
                     lblMessage.Visible = true;
                     lblMessage.ForeColor = Color.Red;
                 }
@@ -64,7 +65,7 @@ namespace HA.HALo.WebApp
                 _propertyID = Convert.ToInt64(Session["DefaultProp"]);
             }
             BtnEditCr.Enabled = true;
-            lblMessage.Text = "";
+            lblMessage.Text = string.Empty;
             lblMessage.Visible = false;
         }
 

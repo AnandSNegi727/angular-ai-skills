@@ -74,7 +74,7 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     Editbutton.IsEnabled = false;
                     string message = GetRestrictionMessage();
-                    lblMessage.Content = isDap ? message : Resource.DeceasedArchivedMergeVictimPlayer_ErrorMessage;
+                    lblMessage.Content = isDap ? message : Resource.FUNCTION_NOT_ALLOWED;
                     lblMessage.Visibility = Visibility.Visible;
                     lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                 }

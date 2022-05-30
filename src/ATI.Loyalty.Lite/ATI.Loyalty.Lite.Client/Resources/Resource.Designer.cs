@@ -70,24 +70,6 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Action restricted for patron. Exclusion Plan &apos;DAP&apos; assigned to patron.
-        /// </summary>
-        internal static string DapPlayer_ErrorMessage {
-            get {
-                return ResourceManager.GetString("DapPlayer_ErrorMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Function not allowed due to account status.
-        /// </summary>
-        internal static string DeceasedArchivedMergeVictimPlayer_ErrorMessage {
-            get {
-                return ResourceManager.GetString("DeceasedArchivedMergeVictimPlayer_ErrorMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Error while processing the request. Check logs for more detail..
         /// </summary>
         internal static string ERROR_MESSAGE {
