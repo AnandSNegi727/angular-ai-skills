@@ -313,6 +313,9 @@ namespace HA.HALo.WebApp
                 if (result > 0)
                 {
                     SearchTrips();
+                    lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
+                    lstTrips_SelectedIndexChanged(null, null);
+
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
                 }
@@ -430,7 +433,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.Message);
+                ErrorLoggerDAL.ErrorLog("CheckFormChanges", "ManageTripDefinition", ex.ToString());
             }
             return isChanged;
         }
@@ -493,7 +496,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("btnApplyFilter_Click", "ManageTripDefinition", ex.Message);
+                ErrorLoggerDAL.ErrorLog("btnApplyFilter_Click", "ManageTripDefinition", ex.ToString());
             }
             finally
             {
@@ -578,7 +581,8 @@ namespace HA.HALo.WebApp
                 List<TripsModelsRef.PropertyGroups> propertiesIncluded = new List<PropertyGroups>();
                 List<TripsModelsRef.PropertyGroups> propertiesNotIncluded = new List<PropertyGroups>();
                 List<TripsModelsRef.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
-                propertiesNotIncluded.AddRange(propertyGroups);
+
+                propertiesNotIncluded.AddRange(propertyGroups.Where(p => p.Active));
 
                 if ((propertyGroupsIds != null && propertyGroupsIds.Count > 0)
                      && propertyGroups != null && propertyGroups.Count > 0)
@@ -589,7 +593,7 @@ namespace HA.HALo.WebApp
                         if (propertyGroupsIds.Any(p => p.ID.Equals(pgroup.ID)))
                         {
                             propertiesIncluded.Add(pgroup);
-                            propertiesNotIncluded.Remove(pgroup);
+                            if (propertiesNotIncluded.Any(q => q.ID == pgroup.ID)) propertiesNotIncluded.Remove(pgroup);
                         }
                     }
                 }
@@ -636,7 +640,7 @@ namespace HA.HALo.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
         }
