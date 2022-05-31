@@ -3872,5 +3872,17 @@ namespace HALo.SideCar.Client.UserControls
 
             return new Tuple<short, string>(0, null);
         }
+
+        /// <summary>
+        /// Handles the Click event of the PlayerSearchButton control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        private void PlayerSearchEnter_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+
+            PlayerSearchButton_Click(new object(), new RoutedEventArgs());
+            e.Handled = true;
+        }
     }
 }

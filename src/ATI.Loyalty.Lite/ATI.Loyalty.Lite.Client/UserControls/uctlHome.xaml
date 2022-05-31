@@ -187,7 +187,7 @@
                                             <StackPanel Grid.Row="2" Orientation="Horizontal">
                                                 <TextBox Name="PlayerIDTextBox" Width="175" Margin="10,0,0,0">
                                                 </TextBox>
-                                                <Button Name="PlayerSearchButton" Width="24" Height="24"  Margin="6,0,0,0" Click="PlayerSearchButton_Click" IsDefault="True">
+                                                <Button Name="PlayerSearchButton" Width="24" Height="24"  Margin="6,0,0,0" Click="PlayerSearchButton_Click" IsDefault="{Binding IsFocused, ElementName=PlayerIDTextBox}" >
                                                     <Button.Template>
                                                         <ControlTemplate>
                                                             <Border HorizontalAlignment="Center" VerticalAlignment="Center" >
@@ -198,7 +198,7 @@
                                                 </Button>
                                             </StackPanel>
                                             <Label Grid.Row="3" Content="City" Padding="12,4,0,0" FontWeight="Bold"></Label>
-                                            <TextBox Name="CityTextBox" Width="205" Grid.Row="4" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            <TextBox Name="CityTextBox" KeyUp="PlayerSearchEnter_KeyUp" Width="205" Grid.Row="4" Margin="10,0,0,0" HorizontalAlignment="Left">
                                             </TextBox>
                                             <StackPanel Grid.Row="5" Orientation="Horizontal">
                                                 <Label  Content="State" Padding="12,4,0,0"  FontWeight="Bold"></Label>
@@ -217,10 +217,10 @@
                                             <ComboBox Width="205" Name="TierComboBox" Grid.Row="10" Margin="10,0,10,0" HorizontalAlignment="Left">
                                             </ComboBox>
                                             <Label Grid.Row="11" Content="Email Address" Padding="12,4,0,0" FontWeight="Bold"></Label>
-                                            <TextBox Name="EmailTextBox" Width="205" MaxLength="320" Grid.Row="12" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            <TextBox Name="EmailTextBox" KeyUp="PlayerSearchEnter_KeyUp" Width="205" MaxLength="320" Grid.Row="12" Margin="10,0,0,0" HorizontalAlignment="Left">
                                             </TextBox>
                                             <Label Grid.Row="13" Content="Phone Number" Padding="12,4,0,0" FontWeight="Bold"></Label>
-                                            <TextBox Name="PhoneTextBox" Width="205" MaxLength="13" PreviewTextInput="PhoneTextBox_PreviewTextInput" Grid.Row="14" Margin="10,0,0,0" HorizontalAlignment="Left">
+                                            <TextBox Name="PhoneTextBox" Width="205" MaxLength="13" KeyUp="PlayerSearchEnter_KeyUp" PreviewTextInput="PhoneTextBox_PreviewTextInput" Grid.Row="14" Margin="10,0,0,0" HorizontalAlignment="Left">
                                             </TextBox>
                                             <Label  Grid.Row="15"  Content="In-House" Padding="12,4,0,0"  FontWeight="Bold"></Label>
                                             <ComboBox Width="205" Name="InHouseComboBox" Grid.Row="16" Margin="10,0,10,0" HorizontalAlignment="Left">
