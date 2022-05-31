@@ -18,21 +18,36 @@ using ATI.Loyalty.WebApp.Common;
 using Api.ResponseModel;
 using System.Web;
 using System.Web.UI;
+using HA.HALo.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripType : BasePage
-    {        
+    {
+        private GroupPermissionInfo groupPermission = null;
+
         #region " Page Events "
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (Session["GROUPPERMISSIONS"] != null)
             {
-                SearchTripType();
-                DisableControls();
-                btnSave.Visible = false;
+                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+
+            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            {
+                if (!IsPostBack)
+                {
+                    SearchTripType();
+                    DisableControls();
+                    btnSave.Visible = false;
+                }
+            }
+            else
+            {
+                Response.Redirect(CommonSharedRef.GlobalConstants.HOME_PAGE_NAME);
+            }            
         }
 
         protected void lstTripTypeSearch_SelectedIndexChanged(object sender, EventArgs e)
@@ -184,8 +199,7 @@ namespace ATI.Loyalty.WebApp
             btnSave.Visible = true;
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
-            lblTripTypeErrorMessage.Text = string.Empty;
-            //uc_ManageTripTabs.HighlightTab();
+            lblTripTypeErrorMessage.Text = string.Empty;            
         }
 
         private void DisableControls()

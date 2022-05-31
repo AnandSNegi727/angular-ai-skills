@@ -128,6 +128,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     DoLinkActivation(selected.ID);
                 }
+            }   
+            else if(this.Page.AppRelativeVirtualPath.Equals("~/ManageTripCriteriaSetup.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripCriteriaPage = this.Page as ManageTripCriteriaSetup;
+                if (tripCriteriaPage != null && tripCriteriaPage.HasTripCriteriaChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
             }
             else
             {
@@ -158,7 +171,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripCriteria:
                     btnTripCriteria.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=3");
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
                     break;
 
                 case BtnTripStart:
@@ -206,7 +219,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripCriteria:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=3");
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
                     break;
 
                 case BtnTripStart:
