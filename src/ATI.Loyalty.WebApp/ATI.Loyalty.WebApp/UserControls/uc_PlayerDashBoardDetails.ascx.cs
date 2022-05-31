@@ -1420,7 +1420,7 @@ namespace HA.HALo.WebApp.UserControls
                                      idType = p.Field<string>("IdentificationType")
                                  };
                     string idTypes = result.Select(x => x.idType).FirstOrDefault();
-                    txtID.Text = string.Format("{0}: {1}", idTypes, originalvalue);
+                    txtID.Text = string.Format("{0}: {1}", idTypes, !string.IsNullOrEmpty(originalvalue) ? originalvalue.ToUpper() : originalvalue);
                 }
                 else
                 {

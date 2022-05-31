@@ -3301,7 +3301,7 @@ namespace HA.HALo.WebApp.Business
             Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
-            db.AddInParameter(dbCommand, "@IDNumber", DbType.String, identity.IDNumber);
+            db.AddInParameter(dbCommand, "@IDNumber", DbType.String, !string.IsNullOrEmpty(identity.IDNumber) ? identity.IDNumber.ToUpper() : identity.IDNumber);
             if (identity.ExpireDate != DateTime.MinValue)
                 db.AddInParameter(dbCommand, "@ExpireDate", DbType.DateTime, identity.ExpireDate);
             if (identity.Gender != "-1")
