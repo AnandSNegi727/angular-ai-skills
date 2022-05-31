@@ -355,6 +355,6 @@
     <value>Select Trip Type</value>
   </data>
   <data name="SORT_TOOL_TIP" xml:space="preserve">
-    <value>Defines the order of Trip Definitions that will be checked for trip rules. If no match is found, the Trip Definition that has the lowest Sort Order will be used.</value>
+    <value>Defines the order of Trip Definitions that will be checked for trip rules to apply. If a Trip Definition does not match a player’s trip details, the first (lowest number) in the sort order of trip definitions will be used.</value>
   </data>
 </root>

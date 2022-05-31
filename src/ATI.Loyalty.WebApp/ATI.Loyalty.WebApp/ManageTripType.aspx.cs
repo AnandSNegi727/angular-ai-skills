@@ -40,6 +40,8 @@ namespace ATI.Loyalty.WebApp
                 if (!IsPostBack)
                 {
                     SearchTripType();
+                    DisableControls();
+                    btnSave.Visible = false;
                 }
             }
             else
@@ -104,9 +106,6 @@ namespace ATI.Loyalty.WebApp
                 {
                     lst.Attributes.Add("title", lst.Text);
                 }
-
-                ResetControls();
-                DisableControls();
             }
             catch (Exception ex)
             {
@@ -114,7 +113,6 @@ namespace ATI.Loyalty.WebApp
             }
             finally
             {
-                btnSave.Visible = false;
             }            
         }       
 
@@ -247,7 +245,6 @@ namespace ATI.Loyalty.WebApp
 
                 if (result > 0)
                 {
-                    DisableControls();
                     SearchTripType();
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");
@@ -313,6 +310,7 @@ namespace ATI.Loyalty.WebApp
             txtTripTypeMain.Enabled = true;
             txtTripTypeDescriptionMain.Enabled = true;
             ResetControls();
+            btnSave.Visible = true;
         }        
     }
 }
