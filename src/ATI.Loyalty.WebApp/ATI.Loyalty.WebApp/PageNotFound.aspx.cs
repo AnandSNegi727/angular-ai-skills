@@ -1,4 +1,4 @@
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PageNotFound : BasePage
     {

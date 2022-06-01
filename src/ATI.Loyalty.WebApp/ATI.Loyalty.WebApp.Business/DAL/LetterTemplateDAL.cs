@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data.Common;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS

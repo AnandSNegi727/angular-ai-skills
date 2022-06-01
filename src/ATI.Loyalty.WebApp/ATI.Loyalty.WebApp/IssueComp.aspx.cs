@@ -17,13 +17,13 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
 using System;
 using System.Collections.Generic;
@@ -36,12 +36,12 @@ using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.WebApp.Resources.Resource;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static System.Reflection.MethodBase;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
-using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
+using TypeInfo = ATI.Loyalty.WebApp.Entity.TypeInfo;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class IssueComp : BasePage
     {

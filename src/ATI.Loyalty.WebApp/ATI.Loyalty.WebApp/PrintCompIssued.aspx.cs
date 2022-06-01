@@ -12,11 +12,11 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System.Text;
 using System.IO;
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PrintCompIssued : System.Web.UI.Page
     {

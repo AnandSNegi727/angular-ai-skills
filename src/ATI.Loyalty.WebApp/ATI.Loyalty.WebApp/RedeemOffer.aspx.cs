@@ -2,10 +2,10 @@ using Ati.Buckets.Models.BO.BucketStore;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -14,7 +14,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class RedeemOffer : System.Web.UI.Page
     {

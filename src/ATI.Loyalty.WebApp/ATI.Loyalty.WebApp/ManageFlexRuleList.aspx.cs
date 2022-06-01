@@ -4,14 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.Data.Rules;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.WebApp.Entity;
 using System.Text.RegularExpressions;
 using Infragistics.Web.UI.LayoutControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Manage Flex Rule List Class

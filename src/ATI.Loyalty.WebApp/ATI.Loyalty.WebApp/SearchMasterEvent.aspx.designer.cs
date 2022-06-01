@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.EventManagement {
+namespace ATI.Loyalty.WebApp.EventManagement {
     
     
     public partial class SearchMasterEvent {

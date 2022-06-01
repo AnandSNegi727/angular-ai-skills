@@ -14,14 +14,14 @@ using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Interface;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
+using ATI.Loyalty.WebApp.Utils;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AddConfiguredExclusion : BasePage
     {

@@ -11,7 +11,7 @@ using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Business.Utilities;
 using Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

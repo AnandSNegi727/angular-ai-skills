@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false"
-    CodeBehind="ManageCompAccounting.aspx.cs" Inherits="HA.HALo.WebApp.ManageCompAccounting" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false"
+    CodeBehind="ManageCompAccounting.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageCompAccounting" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <%--<script type="text/javascript" src="JS/jquery.min.js"></script>--%>

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Data;
 using System.Web.UI;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     public partial class ucIdentification : System.Web.UI.UserControl
     {

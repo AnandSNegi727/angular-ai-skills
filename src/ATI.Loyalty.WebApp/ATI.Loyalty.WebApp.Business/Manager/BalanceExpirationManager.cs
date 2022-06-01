@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 using Ati.Buckets.Models.BO;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Utitlity;
 
 namespace BUSINESS.Manager
 {

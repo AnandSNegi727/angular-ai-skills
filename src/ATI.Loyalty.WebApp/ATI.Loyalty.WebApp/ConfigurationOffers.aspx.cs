@@ -4,17 +4,17 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.BUSINESS;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ConfigurationOffers : BasePage
 	{

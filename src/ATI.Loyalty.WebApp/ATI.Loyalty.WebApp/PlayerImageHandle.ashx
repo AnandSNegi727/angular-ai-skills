@@ -1,1 +1,1 @@
-﻿<%@ WebHandler Language="C#" CodeBehind="PlayerImageHandle.ashx.cs" Class="HA.HALo.WebApp.PlayerImageHandle" %>
+﻿<%@ WebHandler Language="C#" CodeBehind="PlayerImageHandle.ashx.cs" Class="ATI.Loyalty.WebApp.PlayerImageHandle" %>

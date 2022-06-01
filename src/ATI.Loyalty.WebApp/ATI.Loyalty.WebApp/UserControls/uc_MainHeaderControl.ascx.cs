@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Data;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class MainHeaderControl : System.Web.UI.UserControl
     {

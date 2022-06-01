@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTViewBlock.aspx.cs" MasterPageFile="HA.HALo.WebApp.Master"
-    Inherits="HA.HALo.WebApp.EVTViewBlock" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTViewBlock.aspx.cs" MasterPageFile="ATI.Loyalty.WebApp.Master"
+    Inherits="ATI.Loyalty.WebApp.EVTViewBlock" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>

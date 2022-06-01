@@ -1,4 +1,4 @@
-﻿using HA.HALo.WebApp.Business;
+﻿using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Collections.Generic;
 using System.Linq;

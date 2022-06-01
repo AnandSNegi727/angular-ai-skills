@@ -7,10 +7,10 @@ using System.Web;
 using BUSINESS.SyncPlayer;
 using Entity;
 using ATI.Loyalty.Common.Enrollment;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
@@ -18,7 +18,7 @@ using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business.Enums;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class EnrollmentDAL
     {

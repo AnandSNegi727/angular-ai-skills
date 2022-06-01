@@ -9,9 +9,9 @@ using System.IO;
 using System.Web;
 using System.Web.Configuration;
 using Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
 #endregion Namespaces
 namespace BUSINESS.DAL

@@ -7,7 +7,7 @@ using Infragistics.Web.UI.EditorControls;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class UIUtility
     {

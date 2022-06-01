@@ -4,9 +4,9 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data.Rules;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Rules;
 using Infragistics.Web.UI.GridControls;
 
 namespace LoungeTest

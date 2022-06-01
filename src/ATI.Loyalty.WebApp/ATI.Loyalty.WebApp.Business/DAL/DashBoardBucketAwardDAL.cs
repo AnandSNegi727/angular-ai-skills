@@ -11,7 +11,7 @@ using System.Linq;
 using System.Reflection;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashBoardBucketAwardDAL : IDashboardBucketAwardDAL
     {

@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 using System.Web.Security;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class SessionOut : System.Web.UI.Page
     {

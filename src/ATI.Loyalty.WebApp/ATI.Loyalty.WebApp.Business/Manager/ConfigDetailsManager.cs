@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class ConfigDetailsManager
     {

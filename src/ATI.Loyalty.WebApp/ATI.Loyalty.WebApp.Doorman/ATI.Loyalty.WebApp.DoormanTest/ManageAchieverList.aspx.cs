@@ -4,12 +4,12 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.Data.Rules;
-using HA.Lounge.Data;
-using HA.Flex.Data.Achiever;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace LoungeTest
 {

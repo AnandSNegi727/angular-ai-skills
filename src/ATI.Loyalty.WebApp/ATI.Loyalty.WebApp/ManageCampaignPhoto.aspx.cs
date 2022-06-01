@@ -4,13 +4,13 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System.IO;
 using System.Collections.Generic;
 using BUSINESS.Manager;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageCampaignPhoto : System.Web.UI.Page
     {

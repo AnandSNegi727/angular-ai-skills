@@ -1,13 +1,11 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utilities;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
-using ATI.Loyalty.Common.Utilities;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     public class ServiceInfo
     {

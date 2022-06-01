@@ -1,13 +1,12 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using System;
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using BUSINESS.Manager;
-using HA.Lounge.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigTheoWinRange : System.Web.UI.Page
     {
@@ -173,7 +172,7 @@ namespace HA.HALo.WebApp
         private bool ValidTheoWinRange()
         {
             //if (IsValidInt(txtID, "TheoWinRange ID")) return false;
-            if (Utility.IsRequired(txtTheoWinRangeName, "TheoWinRange Description", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtTheoWinRangeName, "TheoWinRange Description", lblMessage)) return false;
 
             Decimal tmp;
             if (!Decimal.TryParse(txtFromValue.Text, out tmp))
@@ -193,7 +192,7 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
-            if (!chkAndGreater.Checked && Utility.IsValidDecimal(txtToValue, "To Value", lblMessage)) return false;
+            if (!chkAndGreater.Checked && ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtToValue, "To Value", lblMessage)) return false;
             return true;
         }
 

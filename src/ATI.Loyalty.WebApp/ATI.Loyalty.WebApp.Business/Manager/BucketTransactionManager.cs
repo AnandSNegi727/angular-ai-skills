@@ -6,7 +6,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class BucketTransactionManager
     {

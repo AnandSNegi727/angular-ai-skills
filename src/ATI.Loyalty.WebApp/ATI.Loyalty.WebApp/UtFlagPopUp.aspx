@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UtFlagPopUp.aspx.cs" Inherits="HA.HALo.WebApp.UtFlagPopUp" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UtFlagPopUp.aspx.cs" Inherits="ATI.Loyalty.WebApp.UtFlagPopUp" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"

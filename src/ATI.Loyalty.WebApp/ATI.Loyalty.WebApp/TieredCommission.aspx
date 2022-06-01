@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TieredCommission.aspx.cs"
-    Inherits="HA.HALo.WebApp.TieredCommission" %>
+    Inherits="ATI.Loyalty.WebApp.TieredCommission" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">

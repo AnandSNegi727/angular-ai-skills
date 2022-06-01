@@ -1,6 +1,6 @@
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;

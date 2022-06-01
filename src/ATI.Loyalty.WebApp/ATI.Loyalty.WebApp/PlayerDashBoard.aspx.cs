@@ -16,25 +16,25 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Newtonsoft.Json;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.String;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static ATI.Loyalty.WebApp.Resources.Resource;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     ///
@@ -647,7 +647,7 @@ namespace HA.HALo.WebApp
                                 lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID);
                                 if (playerID != 0)
                                 {
-                                    PlayerPin objPin = new PlayerPin();
+                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                                     objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
                                     objPin.PlayerID = playerID;
                                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;

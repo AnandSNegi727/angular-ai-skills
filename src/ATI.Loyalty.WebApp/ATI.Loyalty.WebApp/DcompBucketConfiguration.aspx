@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="DcompBucketConfiguration.aspx.cs" Inherits="HA.HALo.WebApp.DcompBucketConfiguration" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="DcompBucketConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.DcompBucketConfiguration" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">

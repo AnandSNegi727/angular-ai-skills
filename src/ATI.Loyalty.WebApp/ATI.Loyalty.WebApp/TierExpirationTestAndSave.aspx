@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TierExpirationTestAndSave.aspx.cs"
-    Inherits="HA.HALo.WebApp.TierExpirationTestAndSave" %>
+    Inherits="ATI.Loyalty.WebApp.TierExpirationTestAndSave" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -125,7 +125,7 @@
                 <table width="100%" border="0" border = "non" cellspacing="0" cellpadding="0" >
                     <tr>
                         <td colspan="2" valign="top" class="alternate-row">
-                            <strong><%=HA.HALo.WebApp.Global.TierDisplayName %> Expiration Rule</strong>
+                            <strong><%=ATI.Loyalty.WebApp.Global.TierDisplayName %> Expiration Rule</strong>
                         </td>
                     </tr>
                     <tr>
@@ -138,7 +138,7 @@
                             <asp:Label ID="lblMessage" runat="server" Visible="false"></asp:Label>
                         </td>
                         <td width="80%">
-                            Expire <%=HA.HALo.WebApp.Global.TierDisplayName %><br />
+                            Expire <%=ATI.Loyalty.WebApp.Global.TierDisplayName %><br />
                             at the<strong>
                                 <%--<asp:Literal ID="ltrBME" runat="server"></asp:Literal>--%>end
                             </strong>of every <strong>

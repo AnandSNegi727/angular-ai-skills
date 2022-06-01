@@ -6,13 +6,13 @@ using System.Web.UI;
 using System.Web.UI.MobileControls;
 using System.Web.UI.WebControls;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Threading;
 using BUSINESS.SyncPlayer;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.Common.Shared;
 using BUSINESS.DAL;
@@ -20,7 +20,7 @@ using System.Drawing;
 using System.Web;
 using BUSINESS;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardContactInformation : System.Web.UI.Page
     {

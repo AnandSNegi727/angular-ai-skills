@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 
-namespace HA.HALo.WebApp.Utitlity
+namespace ATI.Loyalty.WebApp.Utitlity
 {
     public class DataParser
     {

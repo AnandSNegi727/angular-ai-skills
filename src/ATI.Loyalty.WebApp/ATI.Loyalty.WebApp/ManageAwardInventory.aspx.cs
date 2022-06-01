@@ -1,18 +1,15 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Prize;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Configuration;
-using HA.Lounge.Common.Sql;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using HA.Flex.Data.Prize;
-using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Sql;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageAwardInventory : System.Web.UI.Page
     {

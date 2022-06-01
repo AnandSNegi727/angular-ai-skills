@@ -5,10 +5,10 @@ using System.Web.SessionState;
 using Ati.Buckets.Gateway.Client;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public class Global : System.Web.HttpApplication, IReadOnlySessionState
 	{

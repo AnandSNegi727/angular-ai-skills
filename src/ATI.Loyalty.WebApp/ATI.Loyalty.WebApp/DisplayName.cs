@@ -8,7 +8,7 @@ using System.Web.UI;
 using ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class DisplayName : ExpressionBuilder
     {

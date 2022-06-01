@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.uc_CustomGridview" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_CustomGridview.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_CustomGridview" %>
 <link href="CSS/font-awesome.min.css" rel="stylesheet" />
 <script type="text/javascript" src="../JS/jquery.min.js"></script>
 <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>

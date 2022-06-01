@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="TransportationManagement.aspx.cs" Inherits="HA.HALo.WebApp.TransportationManagement" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="TransportationManagement.aspx.cs" Inherits="ATI.Loyalty.WebApp.TransportationManagement" %>
 
 <asp:Content ID="DashBoardContent" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">

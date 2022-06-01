@@ -2,9 +2,9 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -16,7 +16,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucViewPatronDetails : System.Web.UI.UserControl
     {
@@ -126,7 +126,7 @@ namespace HA.HALo.WebApp.Event_Management
 
                 Guid guid = new Guid();
 
-                foreach (var val in ((HA.HALo.WebApp.ViewPatronDetails)this.Parent.Page).GuestList)
+                foreach (var val in ((ATI.Loyalty.WebApp.ViewPatronDetails)this.Parent.Page).GuestList)
                 {
                     string key = val.Key.ToString();
                     if (key.Equals(strGuid, StringComparison.InvariantCultureIgnoreCase))
@@ -134,7 +134,7 @@ namespace HA.HALo.WebApp.Event_Management
                         guid = val.Key;
                     }
                 }
-                ((HA.HALo.WebApp.ViewPatronDetails)this.Parent.Page).GuestList.Remove(guid);
+                ((ATI.Loyalty.WebApp.ViewPatronDetails)this.Parent.Page).GuestList.Remove(guid);
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "functionDeleteRow", functionDeleteRow, false);
             }
         }

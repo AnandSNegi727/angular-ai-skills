@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using BUSINESS.Interface;
 
 namespace BUSINESS.Utitlity

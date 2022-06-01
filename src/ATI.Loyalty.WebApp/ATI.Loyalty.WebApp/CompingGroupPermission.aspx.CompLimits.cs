@@ -1,4 +1,4 @@
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +10,16 @@ using BUSINESS.ExtendedBucketModels;
 using System.IO;
 using System.Web.UI;
 using System.Drawing;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Reflection;
 using System.Web.UI.WebControls;
 using System.Data;
 using System.Text;
 using static ATI.Loyalty.WebApp.Resources.Resource;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonHelper;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Comp Limits User Interface Logic.

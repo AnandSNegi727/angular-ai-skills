@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EarningRuleTestAndValidate.aspx.cs"
-    Inherits="HA.HALo.WebApp.EarningRuleTestAndValidate" %>
+    Inherits="ATI.Loyalty.WebApp.EarningRuleTestAndValidate" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -188,7 +188,7 @@
                                             <strong>
                                                 <asp:Literal ID="ltrEarningRuleName" runat="server"></asp:Literal></strong>
                                             Rule earns <strong>
-                                                <asp:Literal ID="ltrTierPoint" runat="server"></asp:Literal></strong> <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %>
+                                                <asp:Literal ID="ltrTierPoint" runat="server"></asp:Literal></strong> <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %>
                                             for every <strong>
                                                 <asp:Literal ID="ltrBasisValue" runat="server"></asp:Literal>&nbsp;<asp:Literal ID="ltrBasis"
                                                     runat="server"></asp:Literal></strong><br />

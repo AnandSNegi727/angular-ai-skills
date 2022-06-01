@@ -69,7 +69,7 @@
 <asp:HiddenField ID="hidStatus" runat="server" />
 
         <asp:ObjectDataSource ID="odsAchievers" runat="server" 
-            SelectMethod="ListAchievers" TypeName="HA.Flex.DAL.AchieverDAL">
+            SelectMethod="ListAchievers" TypeName="ATI.Loyalty.Flex.DAL.AchieverDAL">
             <SelectParameters>
                 <asp:SessionParameter DefaultValue="4" Name="status" 
                     SessionField="AchieverStatus" Type="Int64" />

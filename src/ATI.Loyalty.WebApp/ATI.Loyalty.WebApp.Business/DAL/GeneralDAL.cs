@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.DAL
 {

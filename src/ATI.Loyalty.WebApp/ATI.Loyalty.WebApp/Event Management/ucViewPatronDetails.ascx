@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucViewPatronDetails.ascx.cs" Inherits="HA.HALo.WebApp.Event_Management.ucViewPatronDetails" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucViewPatronDetails.ascx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.ucViewPatronDetails" %>
 
 
 <asp:Panel ID="pnlAddedGuest" runat="server">

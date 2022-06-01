@@ -14,9 +14,9 @@ using NPOI.HSSF.Util;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.ComponentModel;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.Utils
+namespace ATI.Loyalty.WebApp.Utils
 {
     /// <summary>
     /// 

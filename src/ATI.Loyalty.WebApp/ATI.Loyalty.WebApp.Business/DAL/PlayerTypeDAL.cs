@@ -9,7 +9,7 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
 
 #endregion Namespaces

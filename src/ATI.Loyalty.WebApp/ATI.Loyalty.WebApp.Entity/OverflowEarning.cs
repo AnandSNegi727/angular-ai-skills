@@ -1,6 +1,6 @@
 using System;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
     public class OverflowEarning

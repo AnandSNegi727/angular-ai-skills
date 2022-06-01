@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentDefaults.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment_Configuration.ucEnrollmentDefaults" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentDefaults.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucEnrollmentDefaults" %>
 
 <div class="row">
     <div class="col-12 col-md-12 col-sm-12">

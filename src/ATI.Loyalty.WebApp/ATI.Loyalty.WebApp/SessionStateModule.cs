@@ -6,7 +6,7 @@ using System.Threading;
 using System.Web.Configuration;
 using System.Configuration;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public sealed class SessionStateModule : IHttpModule, IDisposable
     {

@@ -1,19 +1,18 @@
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using System.Data;
-using HA.HALo.WebApp.Entity;
-using ATI.Loyalty.Common.Authentication;
-using System.Configuration;
-using ATI.Loyalty.PlayerPin;
 using static System.String;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class OverrideEventArgs : EventArgs
     {
@@ -535,7 +534,7 @@ namespace HA.HALo.WebApp
             var isError = false;
             try
             {
-                PlayerPin objPin = new PlayerPin
+                ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
                 {
                     connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
                     PlayerID = Convert.ToInt64(Session["playerIDsi"]),

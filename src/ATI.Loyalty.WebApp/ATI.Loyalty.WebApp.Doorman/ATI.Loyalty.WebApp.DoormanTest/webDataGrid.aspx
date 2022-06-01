@@ -37,7 +37,7 @@
     </ig:WebDataGrid>
     <asp:Button ID="Button1" runat="server" onclick="Button1_Click" Text="Button" />
     <asp:ObjectDataSource ID="odsList" runat="server" 
-        SelectMethod="GetInvitedPlayers" TypeName="HA.Flex.DAL.AchieverDAL" 
+        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Flex.DAL.AchieverDAL" 
         EnablePaging="True" MaximumRowsParameterName="maxRows" 
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">

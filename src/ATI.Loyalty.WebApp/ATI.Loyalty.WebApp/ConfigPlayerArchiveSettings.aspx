@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPlayerArchiveSettings.aspx.cs" Inherits="HA.HALo.WebApp.ConfigPlayerArchiveSettings" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPlayerArchiveSettings.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigPlayerArchiveSettings" %>
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">

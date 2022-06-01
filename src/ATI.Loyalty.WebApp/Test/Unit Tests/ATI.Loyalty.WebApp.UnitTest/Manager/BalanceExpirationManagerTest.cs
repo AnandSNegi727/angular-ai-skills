@@ -1,7 +1,7 @@
 using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 

@@ -4,12 +4,13 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
-using HA.Lounge.Common;
+using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Lounge.Common;
 using System.Text;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.Lounge.Common;
 
 namespace LoungeTest
 {
@@ -394,7 +395,7 @@ namespace LoungeTest
                 one.AchieverID = Convert.ToInt64(hidAchieverID.Value);
                 one.EventScheduleType = (EventScheduleType)Convert.ToInt64(ddlPeriod.SelectedValue);
                 one.EventScheduleFrequencyType = (EventScheduleFrequencyType)Convert.ToInt64(ddlFrequency.SelectedValue);
-                if (one.EventScheduleType == HA.Flex.Data.Achiever.EventScheduleType.Fixed)
+                if (one.EventScheduleType == ATI.Loyalty.Flex.Data.Achiever.EventScheduleType.Fixed)
                 {
                     one.EventFixedConfig = new AVEventFixedConfig();
                     one.EventFixedConfig.EventID = one.ID;

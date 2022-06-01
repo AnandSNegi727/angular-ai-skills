@@ -1,7 +1,7 @@
 using System;
 using System.Data;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 

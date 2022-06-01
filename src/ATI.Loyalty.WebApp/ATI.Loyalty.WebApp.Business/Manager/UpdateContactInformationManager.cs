@@ -6,7 +6,7 @@ using System.Text;
 using BUSINESS.Interface;
 using Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class UpdateContactInformationManager
     {

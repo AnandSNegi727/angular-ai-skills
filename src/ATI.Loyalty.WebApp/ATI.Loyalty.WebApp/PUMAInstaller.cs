@@ -12,7 +12,7 @@ using System.Web.Configuration;
 //using System.Windows.Forms;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     [RunInstaller(true)]
     public partial class PUMAInstaller : Installer

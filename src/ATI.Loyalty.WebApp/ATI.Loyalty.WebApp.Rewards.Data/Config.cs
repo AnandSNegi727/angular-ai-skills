@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Flex.Data.Config
+namespace ATI.Loyalty.Flex.Data.Config
 {
     public class ActivityServiceConfig
     {

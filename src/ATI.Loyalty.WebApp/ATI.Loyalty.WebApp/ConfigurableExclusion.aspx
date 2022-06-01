@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigurableExclusion.aspx.cs" Inherits="HA.HALo.WebApp.ConfigurableExclusion.ConfigurableExclusion" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigurableExclusion.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigurableExclusion.ConfigurableExclusion" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 

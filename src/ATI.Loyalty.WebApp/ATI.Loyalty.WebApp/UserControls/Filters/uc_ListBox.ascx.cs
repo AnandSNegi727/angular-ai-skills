@@ -8,11 +8,11 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using Newtonsoft.Json;
 
-namespace HA.HALo.WebApp.UserControls.Filters
+namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
     public partial class uc_ListBox : UserControl, IReportUserControl
     {

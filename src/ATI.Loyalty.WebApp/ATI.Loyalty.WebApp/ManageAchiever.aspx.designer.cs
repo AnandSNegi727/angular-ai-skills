@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
+namespace ATI.Loyalty.WebApp {
     
     
     public partial class ManageAchiever {
@@ -1243,7 +1243,7 @@ namespace HA.HALo.WebApp {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucAVCriteria ucAVCriteria1;
+        protected global::ATI.Loyalty.WebApp.ucAVCriteria ucAVCriteria1;
         
         /// <summary>
         /// wdwUpload control.
@@ -1639,7 +1639,7 @@ namespace HA.HALo.WebApp {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucAVCriteria ucEVCriteria1;
+        protected global::ATI.Loyalty.WebApp.ucAVCriteria ucEVCriteria1;
         
         /// <summary>
         /// wdwAction control.

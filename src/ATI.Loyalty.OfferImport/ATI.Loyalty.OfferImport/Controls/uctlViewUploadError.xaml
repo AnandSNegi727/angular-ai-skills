@@ -27,15 +27,15 @@
                                 <ListView.ItemTemplate>
                             <DataTemplate>
                                
-                                    <Grid   >
+                                    <Grid>
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"></RowDefinition>
                                         </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"></ColumnDefinition>
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel       HorizontalAlignment="Left">
-                                            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap"  FontSize="10" ></TextBlock>
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Name="uploadErrorMessage"  FontSize="10" ></TextBlock>
                                         </StackPanel>
                                     </Grid>
                                 

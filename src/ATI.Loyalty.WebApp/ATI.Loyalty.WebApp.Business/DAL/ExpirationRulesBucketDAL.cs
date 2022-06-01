@@ -7,14 +7,14 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using System.Data.SqlClient;
 using System.Web.Configuration;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

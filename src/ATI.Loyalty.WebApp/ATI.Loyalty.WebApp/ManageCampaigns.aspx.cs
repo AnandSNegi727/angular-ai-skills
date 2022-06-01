@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DAL = BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ManageCampaigns : System.Web.UI.Page
     {

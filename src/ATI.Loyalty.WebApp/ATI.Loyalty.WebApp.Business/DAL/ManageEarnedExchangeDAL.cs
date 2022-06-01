@@ -6,11 +6,11 @@ using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 
 namespace BUSINESS.DAL
 {

@@ -4,16 +4,16 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using Entity;
-using HA.Lounge.Common;
+using ATI.Loyalty.Lounge.Common;
 using System.Data;
 using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigTierExpiration : System.Web.UI.Page
     {
@@ -191,7 +191,7 @@ namespace HA.HALo.WebApp
             {
                 if (IsInvalidInt(txtMontDays, "Count")) return false;
             }          
-            if (Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
             return true;
         }
 

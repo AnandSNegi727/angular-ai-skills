@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="GroupTierAdjustSend.aspx.cs"
-    Inherits="HA.HALo.WebApp.GroupTierAdjustSend" %>
+    Inherits="ATI.Loyalty.WebApp.GroupTierAdjustSend" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -148,7 +148,7 @@
                     <table cellpadding="0" cellspacing="0" border="0" width="100%">
                         <tr style="height: 30px">
                             <td align="right">
-                                Total Number of Valid <%=HA.HALo.WebApp.Global.TierDisplayName %> Adjustments
+                                Total Number of Valid <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> Adjustments
                             </td>
                             <td style="width: 2px">
                                 &nbsp;

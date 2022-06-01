@@ -7,7 +7,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class AccessControlManager
     {
