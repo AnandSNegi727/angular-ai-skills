@@ -22,6 +22,7 @@ using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using HALo.SideCar.Client.ViewModel;
 using System.Windows.Media.Imaging;
+using ATI.Loyalty.Lite.Client.Resources;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -205,7 +206,7 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    lblHeaderMessage.Content = "Update Allowed with Permission Only for Credit/Limited Player";
+                    lblHeaderMessage.Content = Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
                     lblHeaderMessage.Visibility = Visibility.Visible;
                     SetControlsEnable(false);
                     SetRequiredMessageVisibility(Visibility.Collapsed);
