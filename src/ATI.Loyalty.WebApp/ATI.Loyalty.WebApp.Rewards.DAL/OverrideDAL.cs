@@ -1,24 +1,23 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL.Interfaces;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Entity;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
-using System.Data.Common;
 using System.Data;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.DAL.Interfaces;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Entity;
+using System.Data.Common;
 using System.Transactions;
 
-namespace HA.Flex.DAL
+
+namespace ATI.Loyalty.Flex.DAL
 {
-	/// <summary>
-	/// IOverride DAL
-	/// </summary>
-	/// <seealso cref="HA.Flex.DAL.Interfaces.IOverrideDAL" />
-	public class OverrideDAL : IOverrideDAL
+    /// <summary>
+    /// IOverride DAL
+    /// </summary>
+    /// <seealso cref="ATI.Loyalty.Flex.DAL.Interfaces.IOverrideDAL" />
+    public class OverrideDAL : IOverrideDAL
 	{
 		#region Private Variables
 		private Database _db;

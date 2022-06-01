@@ -5,9 +5,9 @@ using System.Text;
 using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL

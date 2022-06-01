@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Profitability.aspx.cs" Inherits="HA.HALo.WebApp.Profitability" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Profitability.aspx.cs" Inherits="ATI.Loyalty.WebApp.Profitability" %>
 
 <!DOCTYPE html>
 

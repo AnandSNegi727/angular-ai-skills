@@ -1,22 +1,21 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Sql;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
+using Entity;
+using ATI.Loyalty.Lounge.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using BUSINESS.DAL;
-using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.Lounge.DAL;
-using HA.Lounge.Common.Sql;
-using ATI.Loyalty.Common.Shared;
-using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AwardAdjustInventory : BasePage
     {

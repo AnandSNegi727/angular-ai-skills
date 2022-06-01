@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Comp;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Data;
-using HA.Flex.DAL.Utilities;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Web;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ManageOutlet : BasePage
 	{

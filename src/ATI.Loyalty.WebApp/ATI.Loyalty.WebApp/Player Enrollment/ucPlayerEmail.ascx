@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerEmail.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerEmail" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerEmail.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerEmail" %>
 
 <div class="card">
     <div class="card-header">

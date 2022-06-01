@@ -5,10 +5,10 @@ using System.Text;
 using System.Data;
 using System.Data.SqlTypes;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using BUSINESS.Interfaces;
 

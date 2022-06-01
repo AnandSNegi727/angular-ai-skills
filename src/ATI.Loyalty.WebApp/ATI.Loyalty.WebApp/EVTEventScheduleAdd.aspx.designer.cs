@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -21,7 +21,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.UcManageEventTabs ucManageEventTabs;
+        protected global::ATI.Loyalty.WebApp.Event_Management.UcManageEventTabs ucManageEventTabs;
 
         /// <summary>
         /// lblScheduleMasterEventName control.
@@ -570,6 +570,6 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
     }
 }

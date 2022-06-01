@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageADGroups.aspx.cs" Inherits="HA.HALo.WebApp.ManageADGroups" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageADGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageADGroups" %>
 
 <asp:Content ID="manageAdGroup" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript" language="javascript">

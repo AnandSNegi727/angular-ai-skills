@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewTierInformation_Popup.aspx.cs" Inherits="HA.HALo.WebApp.ViewTierInformation_Popup" Title="PUMA" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewTierInformation_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ViewTierInformation_Popup" Title="PUMA" %>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -55,34 +55,34 @@
         <div class="modal-body text-sm">
             <dl>
                 <dt>Progress</dt>
-                <dd>Current <%=HA.HALo.WebApp.Global.TierDisplayName %> :						
+                <dd>Current <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> :						
 	                <asp:Label runat="server" ID="lblCurrentTier"></asp:Label>
                 </dd>
                 <dd>
-                    <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %> :						
+                    <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %> :						
 	                <asp:Label runat="server" ID="lblTierPoints"></asp:Label>
                 </dd>
-                <dd>Points to Retain <%=HA.HALo.WebApp.Global.TierDisplayName %> : Earn 
+                <dd>Points to Retain <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> : Earn 
                     <asp:Label runat="server" ID="lblPointsToRetain"></asp:Label>
                 </dd>
                 <dd>
                     <asp:Label ID="Lblexpirationhistory" runat="server"></asp:Label>
-                    Next <%=HA.HALo.WebApp.Global.TierDisplayName %> :
+                    Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> :
                     <asp:Label runat="server" ID="lblNexttier"></asp:Label>
                 </dd>
                 <dd>Points Required :
                     <asp:Label runat="server" ID="LblReqTierpoints"></asp:Label>
                 </dd>
-                <dd>Points to Earn Next <%=HA.HALo.WebApp.Global.TierDisplayName %> : Earn
+                <dd>Points to Earn Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> : Earn
                     <asp:Label runat="server" ID="lblPointstoEarn"></asp:Label>
                 </dd>
             </dl>
             <dl>
                 <dt>Next Scheduled Expirations</dt>
-                <dd>Next <%=HA.HALo.WebApp.Global.TierDisplayName %> Expiration :
+                <dd>Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> Expiration :
 	                <asp:Label runat="server" ID="lblNextTierExpDate"></asp:Label>
                 </dd>
-                <dd>Next <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %> Expiration :						
+                <dd>Next <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %> Expiration :						
 	                <asp:Label runat="server" ID="lblNextTierPointExpDate"></asp:Label>
                 </dd>
             </dl>

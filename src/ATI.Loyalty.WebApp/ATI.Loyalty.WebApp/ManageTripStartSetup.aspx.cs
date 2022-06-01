@@ -1,7 +1,7 @@
 ﻿using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,14 +9,14 @@ using System.Web.UI.WebControls;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Utils;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.WebApp.Common;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using BUSINESS.Utility;
 using BUSINESS.Enums;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using System.Data;
 using System.Text;
@@ -811,10 +811,10 @@ namespace ATI.Loyalty.WebApp
 
         private TripsModelsRef.TripStart GetTripStartModelData()
         {
-            HA.HALo.WebApp.Entity.SessionInfo sessionInfo = null;
+            ATI.Loyalty.WebApp.Entity.SessionInfo sessionInfo = null;
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
             }
 
             TripsModelsRef.TripStart tripStart = new TripsModelsRef.TripStart();
@@ -822,7 +822,7 @@ namespace ATI.Loyalty.WebApp
 
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
                 tripStart.CreatedBy = sessionInfo.LoginName;
                 tripStart.CreatedDate = DateTime.Now.ToString();
             }

@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="AdministrationReportDynamic.aspx.cs"
-    Inherits="HA.HALo.WebApp.AdministrationReportDynamic" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.AdministrationReportDynamic" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <style type="text/css">

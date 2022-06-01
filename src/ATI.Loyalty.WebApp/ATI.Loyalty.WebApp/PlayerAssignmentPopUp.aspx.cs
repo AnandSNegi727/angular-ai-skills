@@ -2,8 +2,8 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerAssignmentPopUp : System.Web.UI.Page
     {

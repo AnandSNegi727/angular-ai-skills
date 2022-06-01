@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucHtmlEditor.ascx.cs" Inherits="HA.HALo.WebApp.UCConfig.ucHtmlEditor" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucHtmlEditor.ascx.cs" Inherits="ATI.Loyalty.WebApp.UCConfig.ucHtmlEditor" %>
 <%@ Register Assembly="Infragistics35.WebUI.WebHtmlEditor.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.WebHtmlEditor" TagPrefix="ighedit" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.WebUI.WebSpellChecker.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.WebSpellChecker" TagPrefix="ig_spell" %>

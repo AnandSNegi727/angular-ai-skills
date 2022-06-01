@@ -4,15 +4,15 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.Data;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -36,7 +36,7 @@ using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EnrollNewPlayer : System.Web.UI.Page
     {

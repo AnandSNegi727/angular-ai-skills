@@ -7,7 +7,7 @@ using System.CodeDom;
 using System.Web.UI;
 using LoungeTest;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class DisplayName : ExpressionBuilder
     {

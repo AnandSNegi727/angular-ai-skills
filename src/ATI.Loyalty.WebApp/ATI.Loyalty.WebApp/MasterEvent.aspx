@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MasterEvent.aspx.cs" Inherits="HA.HALo.WebApp.EventManagement.MasterEvent"
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MasterEvent.aspx.cs" Inherits="ATI.Loyalty.WebApp.EventManagement.MasterEvent"
     EnableEventValidation="false" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"

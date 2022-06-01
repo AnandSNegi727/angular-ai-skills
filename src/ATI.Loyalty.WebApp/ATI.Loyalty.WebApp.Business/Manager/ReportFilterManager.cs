@@ -2,7 +2,7 @@ using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Collections.Generic;
 using System.Data;

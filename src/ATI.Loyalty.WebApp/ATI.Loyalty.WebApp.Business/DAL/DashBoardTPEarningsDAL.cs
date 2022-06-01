@@ -5,12 +5,12 @@ using System.Text;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashBoardTPEarningsDAL: IDashboardTPEarningDAL
     {

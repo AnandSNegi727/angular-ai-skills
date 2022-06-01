@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardPointTransaction.aspx.cs" Inherits="HA.HALo.WebApp.DashboardPointTransaction" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardPointTransaction.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashboardPointTransaction" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI" TagPrefix="ig" %>

@@ -2,12 +2,12 @@ using BUSINESS;
 using BUSINESS.Interfaces;
 using BUSINESS.SpyderService;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using System;
@@ -24,7 +24,7 @@ using System.Xml.Serialization;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.WebApp.Business.Enums;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerDAL.

@@ -9,7 +9,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// DashBoardTierHistoryDAL Class

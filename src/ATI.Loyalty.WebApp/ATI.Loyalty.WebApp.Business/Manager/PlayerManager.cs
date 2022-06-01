@@ -9,12 +9,12 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BusinessObjects =  Ati.Buckets.Models.BO;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerManager.

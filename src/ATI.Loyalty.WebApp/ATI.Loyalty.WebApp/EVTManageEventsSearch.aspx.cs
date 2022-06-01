@@ -5,7 +5,7 @@ using System.Data;
 using BUSINESS.DAL;
 using Infragistics.Web.UI.GridControls;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTManageEventsSearch : System.Web.UI.Page
     {

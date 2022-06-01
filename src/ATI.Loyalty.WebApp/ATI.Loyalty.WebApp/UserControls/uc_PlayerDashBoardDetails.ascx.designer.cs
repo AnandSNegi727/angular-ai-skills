@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
 
 
@@ -1245,7 +1245,7 @@ namespace HA.HALo.WebApp.UserControls
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
+        protected global::ATI.Loyalty.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
 
         /// <summary>
         /// lblPlayerMessage control.

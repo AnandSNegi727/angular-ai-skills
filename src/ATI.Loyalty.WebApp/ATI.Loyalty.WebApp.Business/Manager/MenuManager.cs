@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 //using System.Web.Extensions;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

@@ -8,15 +8,15 @@ using System.Web.UI.WebControls;
 using System.Data;
 using System.Drawing;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using Infragistics.Web.UI.GridControls;
 using System.Text.RegularExpressions;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashboardGiftRatings_popup : System.Web.UI.Page
     {

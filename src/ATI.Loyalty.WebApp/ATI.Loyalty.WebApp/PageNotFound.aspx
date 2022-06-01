@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PageNotFound.aspx.cs" Inherits="HA.HALo.WebApp.PageNotFound" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PageNotFound.aspx.cs" Inherits="ATI.Loyalty.WebApp.PageNotFound" %>
 
 <!DOCTYPE html>
 

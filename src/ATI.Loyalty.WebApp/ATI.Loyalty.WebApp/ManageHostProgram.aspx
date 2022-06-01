@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" ValidateRequest="false" CodeBehind="ManageHostProgram.aspx.cs"
-	Inherits="HA.HALo.WebApp.ManageHostProgram" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" ValidateRequest="false" CodeBehind="ManageHostProgram.aspx.cs"
+	Inherits="ATI.Loyalty.WebApp.ManageHostProgram" %>
 
 <%@ Register Assembly="ATI.Loyalty.WebApp.PBServerControl" Namespace="HALoPBServerControl" TagPrefix="PBControl" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"

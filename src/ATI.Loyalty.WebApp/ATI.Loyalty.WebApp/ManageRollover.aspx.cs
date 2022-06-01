@@ -1,20 +1,14 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Configuration;
-using HA.Lounge.Common.Sql;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
 using System.Data;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Business;
-using BUSINESS.Manager;
+using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageRollover : System.Web.UI.Page
     {
@@ -137,8 +131,8 @@ namespace HA.HALo.WebApp
         #region Saving & Validation
         private bool ValidTier()
         {
-            if (HA.Lounge.Common.Utility.IsValidDecimal(txtThreshold, "Tier Point Threshold", lblMessage)) return false;
-            if (HA.Lounge.Common.Utility.IsValidDecimal(txtRolloverCap, "Rollover Tier Point Cap", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtThreshold, "Tier Point Threshold", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtRolloverCap, "Rollover Tier Point Cap", lblMessage)) return false;
             return true;
         }
 

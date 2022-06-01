@@ -8,7 +8,7 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Serilog;
 
 namespace BUSINESS.Utitlity

@@ -7,14 +7,14 @@ using System.Web.UI.WebControls;
 using Entity;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using NPOI.SS.Formula.Functions;
 
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTManageEventSchedule : System.Web.UI.Page
     {

@@ -1,16 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common.Sql;
-using System.Configuration;
-using HA.Lounge.DAL;
-using HA.Lounge.Data;
-using HA.Lounge.Common;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Sql;
+using ATI.Loyalty.WebApp.Entity;
+using System;
+using System.Configuration;
+using System.Web.UI;
 
 namespace LoungeTest
 {

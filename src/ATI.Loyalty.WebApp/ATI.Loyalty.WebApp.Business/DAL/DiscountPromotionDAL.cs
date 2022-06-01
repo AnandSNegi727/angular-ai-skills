@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Linq;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.DAL.Utilities;
 using BUSINESS.Interfaces;
 
 namespace BUSINESS.DAL

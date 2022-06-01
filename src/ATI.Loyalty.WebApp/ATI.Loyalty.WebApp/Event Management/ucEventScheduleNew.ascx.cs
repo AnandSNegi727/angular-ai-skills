@@ -5,10 +5,10 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.EditorControls;
@@ -17,7 +17,7 @@ using System.Drawing;
 using BUSINESS.DAL;
 
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucEventScheduleNew : System.Web.UI.UserControl
     {

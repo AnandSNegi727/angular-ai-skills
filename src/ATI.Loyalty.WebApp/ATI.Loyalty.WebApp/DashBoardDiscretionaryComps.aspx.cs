@@ -1,3 +1,28 @@
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Outlet;
+using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.SearchOptions;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using ATI.Loyalty.Flex.DAL;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,39 +34,13 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.Comp;
-using Ati.Buckets.Models.BO.Outlet;
-using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.SearchOptions;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using BUSINESS.Utitlity;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using Newtonsoft.Json;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using TransactionType = Entity.Enums.TransactionType;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardDiscretionaryComps : BasePage
     {

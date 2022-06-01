@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Entity;
 using ATI.Loyalty.Common.Shared;

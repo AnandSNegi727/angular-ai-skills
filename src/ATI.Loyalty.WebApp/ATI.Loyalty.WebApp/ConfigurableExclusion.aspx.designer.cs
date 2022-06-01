@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.ConfigurableExclusion {
+namespace ATI.Loyalty.WebApp.ConfigurableExclusion {
     
     
     public partial class ConfigurableExclusion {
@@ -442,6 +442,6 @@ namespace HA.HALo.WebApp.ConfigurableExclusion {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
     }
 }

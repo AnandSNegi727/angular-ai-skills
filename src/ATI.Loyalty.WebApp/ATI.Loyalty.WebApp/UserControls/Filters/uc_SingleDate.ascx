@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_SingleDate.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_SingleDate" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_SingleDate.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_SingleDate" %>
 <div class="col- col-md-6">
     <div class="form-group" id="divEndDate" runat="server">
         <div class="input-group date datePicker" id="EndDate" data-target-input="nearest">

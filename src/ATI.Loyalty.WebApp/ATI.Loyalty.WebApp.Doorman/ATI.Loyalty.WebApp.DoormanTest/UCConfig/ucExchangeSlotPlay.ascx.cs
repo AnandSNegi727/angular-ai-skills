@@ -4,9 +4,9 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.ChoiceCredit;
+using ATI.Loyalty.Lounge.Common;
 
 namespace LoungeTest
 {

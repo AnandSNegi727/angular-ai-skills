@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewDiscountHistoryDetail.aspx.cs" Inherits="HA.HALo.WebApp.ViewDiscountHistoryDetail" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewDiscountHistoryDetail.aspx.cs" Inherits="ATI.Loyalty.WebApp.ViewDiscountHistoryDetail" %>
 
 <!DOCTYPE html>
 

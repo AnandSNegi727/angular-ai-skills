@@ -5,7 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 
-namespace HA.HALo.WebApp.UserControls.Filters
+namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
     public interface IReportUserControl
     {

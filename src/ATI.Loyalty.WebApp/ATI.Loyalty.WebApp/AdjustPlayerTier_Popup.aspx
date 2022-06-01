@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdjustPlayerTier_Popup.aspx.cs"
-    Inherits="HA.HALo.WebApp.AdjustPlayerTier_Popup" %>
+    Inherits="ATI.Loyalty.WebApp.AdjustPlayerTier_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -224,9 +224,9 @@
                 <div id="tbadjustplayer">
                     <div class="row form-group">
                         <div class="col-12 col-md-12">
-                            Adjust Player <%=HA.HALo.WebApp.Global.TierDisplayName %>:
+                            Adjust Player <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>:
                             <asp:DropDownList runat="server" ID="ddlTier" CssClass="form-control form-control-sm searchable">
-                                <asp:ListItem Text="- Select New <%=HA.HALo.WebApp.Global.TierDisplayName %> -"></asp:ListItem>
+                                <asp:ListItem Text="- Select New <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> -"></asp:ListItem>
                             </asp:DropDownList>
                         </div>
                     </div>
@@ -235,7 +235,7 @@
                             Lock Type:
                             <asp:DropDownList runat="server" ID="ddlLockType" OnSelectedIndexChanged="ddlLockType_SelectedIndexChanged"
                                 AutoPostBack="True" CssClass="form-control form-control-sm searchable">
-                                <asp:ListItem Text="- Select New <%=HA.HALo.WebApp.Global.TierDisplayName %> -"></asp:ListItem>
+                                <asp:ListItem Text="- Select New <%=ATI.Loyalty.WebApp.Global.TierDisplayName %> -"></asp:ListItem>
                             </asp:DropDownList>
                         </div>
 

@@ -3,10 +3,10 @@ using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -21,7 +21,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Utitlity.ProgressBar;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageHostProgram : BasePage
     {

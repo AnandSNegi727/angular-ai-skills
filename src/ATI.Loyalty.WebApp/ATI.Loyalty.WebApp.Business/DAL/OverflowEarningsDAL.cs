@@ -9,7 +9,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

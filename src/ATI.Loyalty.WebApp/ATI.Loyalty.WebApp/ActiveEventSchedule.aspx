@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ActiveEventSchedule.aspx.cs"
-    Inherits="HA.HALo.WebApp.ActiveEventSchedule" %>
+    Inherits="ATI.Loyalty.WebApp.ActiveEventSchedule" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>

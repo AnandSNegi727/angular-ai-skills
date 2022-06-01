@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.LayoutControls;
 using System;
@@ -14,7 +14,7 @@ using System.Web.UI.WebControls;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ExclusionPlans : System.Web.UI.Page
     {

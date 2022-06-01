@@ -1,9 +1,9 @@
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class SystemHealthMonitor : System.Web.UI.Page
     {

@@ -15,17 +15,16 @@ using BUSINESS.Manager;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.Lounge.Common;
-using HA.Lounge.Common.Sql;
-using HA.Lounge.DAL;
-using HA.Lounge.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Lounge.DAL;
+using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Common.Sql;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
     /// <summary>
@@ -964,12 +963,12 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
-            if (Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false; 
+            if (Lounge.Common.Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false; 
             return true;
         }
         /// <summary>
@@ -978,11 +977,11 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private bool ValidTierRule()
         {
-            if (Utility.IsValidDecimal(txtEarnedPoints, Localize("EarnedPointsErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtEarnedTripsCount, Localize("TripCountErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidDecimal(txtLostAmount, Localize("LoseDollarErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtLostInDays, Localize("SingleTripDaysErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtDisplayPointsForTrips, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtEarnedPoints, Localize("EarnedPointsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtEarnedTripsCount, Localize("TripCountErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtLostAmount, Localize("LoseDollarErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtLostInDays, Localize("SingleTripDaysErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtDisplayPointsForTrips, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false;
             return true;
         }
         /// <summary>
@@ -1490,9 +1489,9 @@ namespace HA.HALo.WebApp
         private bool ValidTier()
         {
             if (txtEntriesPerDay.Text.Trim() == "0") return true;
-            if (Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false; 
             if (txtCompanionsPerDay.Text.Trim() == "0") return true;
-            if (Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false; 
             return true;
         }
         /// <summary>
@@ -1898,7 +1897,7 @@ namespace HA.HALo.WebApp
         protected void btnAddPlayerSave_Click(object sender, EventArgs e)
         {
             lblAddPlayerMessage.ForeColor = System.Drawing.Color.Red;
-            if (Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
             if (lstLoungeList.SelectedItem != null)
             {
                 string externalPlayerID = string.Empty;
@@ -1956,7 +1955,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnFindPlayerSave_Click(object sender, EventArgs e)
         {
-            if (Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
             if (lstLoungeList.SelectedItem != null)
             {
                 long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);

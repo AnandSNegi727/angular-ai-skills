@@ -5,7 +5,7 @@ using System.Web;
 using BUSINESS.Utitlity.ProgressBar;
 using HALoPBServerControl;
 
-namespace HA.HALo.WebApp.Handlers
+namespace ATI.Loyalty.WebApp.Handlers
 {
     /// <summary>
     /// Summary description for ProgressBarHandler

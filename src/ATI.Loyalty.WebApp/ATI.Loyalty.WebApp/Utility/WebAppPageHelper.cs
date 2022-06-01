@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.Business.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HA.HALo.WebApp.Utils
+namespace ATI.Loyalty.WebApp.Utils
 {
     /// <summary>
     /// Placeholder for page helper methods

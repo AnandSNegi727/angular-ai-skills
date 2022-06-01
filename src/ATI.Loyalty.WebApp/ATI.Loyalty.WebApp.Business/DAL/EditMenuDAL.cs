@@ -8,7 +8,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class EditMenuDAL: IEditMenuDAL
     {

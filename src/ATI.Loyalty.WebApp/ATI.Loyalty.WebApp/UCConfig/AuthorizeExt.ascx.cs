@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Data;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using System.Linq;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp.UCConfig
+namespace ATI.Loyalty.WebApp.UCConfig
 {
     public partial class AuthorizeExt : System.Web.UI.UserControl
     {
@@ -67,13 +67,13 @@ namespace HA.HALo.WebApp.UCConfig
 
             switch (ViewState["objEntity"].GetType().ToString())
             {
-                case "HA.HALo.WebApp.Entity.PurgeException":
+                case "ATI.Loyalty.WebApp.Entity.PurgeException":
                     {
                         pnlReason.Style.Add("display", "none");
                         reqReason.Style.Add("display", "none");
                         break;
                     }
-                case "HA.HALo.WebApp.Entity.OverflowEarning":
+                case "ATI.Loyalty.WebApp.Entity.OverflowEarning":
                     {
                         var overrideType = (UC_X_OverrideType)ViewState["overRideType"];
                         PlayerManager objPlayerManager = new PlayerManager();
@@ -86,7 +86,7 @@ namespace HA.HALo.WebApp.UCConfig
                         //reqReason.Style.Add("display", "none");
                         break;
                     }
-                case "HA.HALo.WebApp.Entity.CampaignCodes":
+                case "ATI.Loyalty.WebApp.Entity.CampaignCodes":
                     {
                         var overrideType = (UC_X_OverrideType)ViewState["overRideType"];
                         PlayerManager objPlayerManager = new PlayerManager();
@@ -112,7 +112,7 @@ namespace HA.HALo.WebApp.UCConfig
                 long propertyId = Convert.ToInt64(Session[DEFAULT_PROP]);
                 switch (ViewState[OBJ_ENTITY].GetType().ToString())
                 {
-                    case "HA.HALo.WebApp.Entity.PurgeException":
+                    case "ATI.Loyalty.WebApp.Entity.PurgeException":
                         {
                             var objEntity = (PurgeException)ViewState[OBJ_ENTITY];
                             DataSet result = objEntity.Active == true
@@ -154,7 +154,7 @@ namespace HA.HALo.WebApp.UCConfig
                             }
                             break;
                         }
-                    case "HA.HALo.WebApp.Entity.CampaignCodes":
+                    case "ATI.Loyalty.WebApp.Entity.CampaignCodes":
                         {
                             var objEntity = (CampaignCodes)ViewState[OBJ_ENTITY];
                             var manager = new CampaignManagementManager();

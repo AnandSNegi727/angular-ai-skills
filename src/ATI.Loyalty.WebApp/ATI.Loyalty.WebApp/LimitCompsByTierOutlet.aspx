@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="LimitCompsByTierOutlet.aspx.cs" Inherits="HA.HALo.WebApp.LimitCompsByTierOutlet" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="LimitCompsByTierOutlet.aspx.cs" Inherits="ATI.Loyalty.WebApp.LimitCompsByTierOutlet" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

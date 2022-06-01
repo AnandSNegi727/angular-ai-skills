@@ -7,10 +7,10 @@ using System.Data.SqlClient;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Utilities;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using static BUSINESS.DAL.BulkBalanceExpirationDAL;
 

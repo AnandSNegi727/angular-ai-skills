@@ -10,7 +10,8 @@ using System.ServiceModel.Configuration;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+
+namespace ATI.Loyalty.Flex.DAL
 {
     public enum LogType
     {

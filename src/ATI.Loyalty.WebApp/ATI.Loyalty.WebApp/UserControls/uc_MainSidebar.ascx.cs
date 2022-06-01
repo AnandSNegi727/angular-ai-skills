@@ -1,29 +1,26 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using ATI.Loyalty.PlayerPin;
-using System.Data;
-using System.Text;
-using System.Configuration;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
-using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
 using BUSINESS.Manager;
-using System.Reflection;
+using Entity;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
 using System.IO;
-using HA.HALo.WebApp.App_Constants;
-using System.Text.RegularExpressions;
-using ATI.Loyalty.Common.Data.Helper;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_MainSidebar : BaseUserControl
     {
@@ -36,7 +33,7 @@ namespace HA.HALo.WebApp.UserControls
         private const string BADPIN_MESSAGE = "Reset Bad PIN from player dashboard.";
         private const string RESET_PIN = "Reset Pin";
         private const string ADD_PIN = "Add Pin";
-        private const string PLAYER_PIN_INFO = "PlayerPinInfo";
+        private const string PLAYER_PIN_INFO = "ATI.Loyalty.PlayerPinInfo";
         public string MenuList = "UserSessionData";
         private const string PLAYER_ID = "PlayerId";
         private const string DEFAULT_PROP = "DefaultProp";
@@ -122,7 +119,7 @@ namespace HA.HALo.WebApp.UserControls
 
                         #region " Player Pin " 
 
-                        PlayerPin objPin = new PlayerPin
+                        ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
                         {
                             connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
                             PlayerID = PlayerId,
@@ -600,7 +597,7 @@ namespace HA.HALo.WebApp.UserControls
                                 {
                                     if (Session[PLAYER_PIN_INFO] != null)
                                     {
-                                        PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                         if (!String.IsNullOrWhiteSpace(objPin?.Pin))
                                         {
                                             if (Session["DisableotherFunctionsEditPatron"] == null && !PlayerId.Equals(0))
@@ -627,7 +624,7 @@ namespace HA.HALo.WebApp.UserControls
                                 }
                                 else if (Session[PLAYER_PIN_INFO] != null && !PlayerId.Equals(0))
                                 {
-                                    PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                     if (String.IsNullOrWhiteSpace(objPin.Pin))
                                     {
                                         var popupMenuUrl = GetModalPopupMenu($"{menuDetails.DisplayName}", menuDetails.MenuName, childMenuName, childMenuToolTip, menuDetails.AccessMenuId, isSubChild);
@@ -751,7 +748,7 @@ namespace HA.HALo.WebApp.UserControls
             {
                 menuBuilder.Append($"<a href='{menuDetails.MenuName}.aspx?Child={menuDetails.AccessMenuId}' class='nav-link' title='{childMenuToolTip}'>");
                 //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
-                menuBuilder.Append($"<p>{menuDetails.DisplayName.Replace("Comp Dollar", HA.HALo.WebApp.Global.DisplayName.DisplayNameComps)}</p> </a>");
+                menuBuilder.Append($"<p>{menuDetails.DisplayName.Replace("Comp Dollar", ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps)}</p> </a>");
             }
             else if (menuDetails.CustomContentID != 0)
             {

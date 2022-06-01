@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
+using ATI.Loyalty.Flex.Data;
 using System.Data.Common;
 using System.Data;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     public class RolloverDAL
     {

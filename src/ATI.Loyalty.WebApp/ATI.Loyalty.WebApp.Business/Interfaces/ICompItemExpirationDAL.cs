@@ -1,6 +1,6 @@
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.CompItemExpiration;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;

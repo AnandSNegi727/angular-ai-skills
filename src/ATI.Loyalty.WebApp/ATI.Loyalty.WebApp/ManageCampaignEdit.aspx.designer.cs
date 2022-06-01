@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -30,7 +30,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UCConfig.AuthorizeExt AuthorizeExt1;
+        protected global::ATI.Loyalty.WebApp.UCConfig.AuthorizeExt AuthorizeExt1;
 
         /// <summary>
         /// updPnlAuthenticate control.
@@ -48,7 +48,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucOverride ucOverride1;
+        protected global::ATI.Loyalty.WebApp.ucOverride ucOverride1;
 
         /// <summary>
         /// updManageCampaign control.
@@ -471,7 +471,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
 
         /// <summary>
         /// hdnRedirectionEnabled control.

@@ -2,11 +2,11 @@ using System;
 using System.Web;
 using System.Web.UI;
 using System.Text;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.IO;
-using HA.HALo.WebApp.Entity;
-namespace HA.HALo.WebApp
+using ATI.Loyalty.WebApp.Entity;
+namespace ATI.Loyalty.WebApp
 {
     public partial class CaptureIDImageTwo_Popup : System.Web.UI.Page
     {

@@ -1,20 +1,15 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL.ActivityEvents;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data.ChoiceCredit;
+using ATI.Loyalty.Flex.Data.Config;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.ServiceModel;
 
-using Microsoft.Practices.EnterpriseLibrary.Data;
-
-using HA.Flex.Data.ChoiceCredit;
-using HA.Flex.Data.Config;
-using HA.Flex.DAL.ActivityEvents;
-using HA.Flex.DAL.Utilities;
-using ATI.Loyalty.Common.Utility.Utilities;
-using System.Configuration;
-using System.Data.Common;
-using ATI.Loyalty.Common.Shared;
-
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     /// <summary>
     /// 
@@ -118,7 +113,7 @@ namespace HA.Flex.DAL
         /// <param name="CorpProp">The corp property.</param>
         /// <param name="NineDigitPlayerId">if set to <c>true</c> [nine digit player identifier].</param>
         /// <returns></returns>
-        public List<HA.Flex.Data.ChoiceCredit.Activity> GetAvailableChoiceCreditActivities(string universalPlayerId, string CorpProp, bool NineDigitPlayerId)
+        public List<Data.ChoiceCredit.Activity> GetAvailableChoiceCreditActivities(string universalPlayerId, string CorpProp, bool NineDigitPlayerId)
         {
             logger.InsertLog(LogType.Trace, "WebApp", "ChoiceCreditDAL.GetAvailableChoiceCreditActivities", String.Format("Begin GetAvailableChoiceCreditActivities univeralPlayerId = {0}", universalPlayerId));
             string corpProp;
@@ -177,11 +172,11 @@ namespace HA.Flex.DAL
 
             logger.InsertLog(LogType.Trace, "WebApp", "ChoiceCreditDAL.GetAvailableChoiceCreditActivities", String.Format("Completed Activity Service 'getUninvitedActivities'"));
 
-            List<HA.Flex.Data.ChoiceCredit.Activity> activities = new List<HA.Flex.Data.ChoiceCredit.Activity>();
+            List<Data.ChoiceCredit.Activity> activities = new List<Data.ChoiceCredit.Activity>();
 
             foreach (var activity in resp.ActivityLookupList[0].Activities)
             {
-                HA.Flex.Data.ChoiceCredit.Activity choiceActivity = new HA.Flex.Data.ChoiceCredit.Activity();
+                Data.ChoiceCredit.Activity choiceActivity = new Data.ChoiceCredit.Activity();
                 choiceActivity.ActivityID = Convert.ToInt64(activity.ActivityIDs[0].Value);
                 choiceActivity.Name = activity.Name[0].Value;
                 choiceActivity.Cost = new Decimal(activity.ticketValue);

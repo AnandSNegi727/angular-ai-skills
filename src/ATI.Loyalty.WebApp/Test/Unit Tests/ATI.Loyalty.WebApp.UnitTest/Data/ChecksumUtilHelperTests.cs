@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ATI.Loyalty.Utility;
 
-namespace HA.HALo.Common.Utiliy.Data.Tests
+namespace ATI.Loyalty.Common.Utiliy.Data.Tests
 {
     [TestClass()]
     public class ChecksumUtilHelperTests

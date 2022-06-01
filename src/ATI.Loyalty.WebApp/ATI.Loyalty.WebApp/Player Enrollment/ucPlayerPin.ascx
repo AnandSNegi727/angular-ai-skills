@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerPin.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerPin" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerPin.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerPin" %>
 <style type="text/css">
     input[type=password]::-ms-reveal,
     input[type=password]::-ms-clear {

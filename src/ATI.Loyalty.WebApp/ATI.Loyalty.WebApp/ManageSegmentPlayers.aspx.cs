@@ -4,8 +4,8 @@ using System.Web.UI;
 using BUSINESS.Manager;
 using System.Data;
 using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.ListControls;
 using System.Text.RegularExpressions;
 using ListItem = System.Web.UI.WebControls.ListItem;
@@ -14,10 +14,10 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Collections.Generic;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageSegmentPlayers : BasePage
     {

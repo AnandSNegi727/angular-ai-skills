@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HA.HALo.Common.Shared.Enum
+namespace ATI.Loyalty.Common.Shared.Enum
 {
     public static class MyEnumClass
     {

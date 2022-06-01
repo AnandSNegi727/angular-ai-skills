@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.Lounge.Data;
+using ATI.Loyalty.Lounge.Data;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
 	public class ConfigBucketDetailDAL : IConfigBucketDetailDAL
 	{
