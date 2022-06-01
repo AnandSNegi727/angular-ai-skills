@@ -10,6 +10,9 @@
         font-weight: bold;
         color: red;
     }
+    .identityUppercase {
+        text-transform: uppercase;
+    }
 </style>
 <script type="text/javascript" data-tag='EnrollmentScript'>
     function restrictHyphen(e) {
@@ -53,7 +56,7 @@
                         </div>
                         <div class="col-4 col-md-4" id="IDNumberFieldRow" runat="server">
                             <asp:Label ID="lblID" runat="server" Text="ID #" CssClass="col-form-label" />
-                            <asp:TextBox ID="txtID" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnTextChanged="txtID_TextChanged" onkeypress="return restrictHyphen(event)" onpaste="return false" />
+                            <asp:TextBox ID="txtID" runat="server" CssClass="form-control form-control-sm identityUppercase" AutoPostBack="true" OnTextChanged="txtID_TextChanged" onkeypress="return restrictHyphen(event)" onpaste="return false" />
                             <asp:Label ID="reqID" Text="Required" runat="server" Visible="false" CssClass="error" />
                         </div>
                         <div class="col-4 col-md-4" id="DOBFieldRow" runat="server">

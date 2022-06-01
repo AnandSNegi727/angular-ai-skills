@@ -1536,7 +1536,7 @@ namespace ATI.Loyalty.WebApp
                                     {
                                         string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                         ViewSSNRequired();
                                         hdnSSNId.Value = Convert.ToString(identi.ID);
                                         chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -1929,7 +1929,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                 string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                 ViewSSNRequired();
                                 hdnSSNId.Value = Convert.ToString(identi.ID);
                                 chkNonUsCitizen.Checked = identi.NonUSCitizen;
