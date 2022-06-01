@@ -46,7 +46,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                Response.Redirect(CommonSharedRef.GlobalConstants.HOME_PAGE_NAME);
+                Response.Redirect("Error.aspx");
             }            
         }
 
