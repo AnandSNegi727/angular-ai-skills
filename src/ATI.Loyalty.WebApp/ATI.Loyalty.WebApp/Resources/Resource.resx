@@ -529,6 +529,6 @@
     <value>Duplicate email address.</value>
   </data>
   <data name="CrLtPermissionDeniedErrMsg" xml:space="preserve">
-    <value>Update Allowed with Permission Only for Credit/Limited Player</value>
+    <value>User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player</value>
   </data>
 </root>
