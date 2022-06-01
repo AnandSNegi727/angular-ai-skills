@@ -1,9 +1,9 @@
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Data;
 using Reflection = System.Reflection;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public static class DashboardTheoWinChart
     {

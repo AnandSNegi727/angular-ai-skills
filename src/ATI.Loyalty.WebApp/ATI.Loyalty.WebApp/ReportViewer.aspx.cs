@@ -5,15 +5,15 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Microsoft.Reporting.WebForms;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using System.Net;
 using ATI.Loyalty.Common.Authentication;
 using Infragistics.Documents.Reports.PDF;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Class ReportViewer.

@@ -1,7 +1,7 @@
 using ATI.Loyalty.PlayerPin;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -13,7 +13,7 @@ using System.Web.UI.WebControls;
 using System.Drawing;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerPin : System.Web.UI.UserControl
     {
@@ -214,7 +214,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {              
                 if (!string.IsNullOrEmpty(Session["PlayerPin"].ToString()))
                 {
-                    var objPin = new PlayerPin();
+                    var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                     objPin.connectionString =
                         ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
                     objPin.PlayerID = playerId;

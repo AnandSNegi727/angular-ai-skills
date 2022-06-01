@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CustomContent.aspx.cs" Inherits="HA.HALo.WebApp.CustomContent"%>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CustomContent.aspx.cs" Inherits="ATI.Loyalty.WebApp.CustomContent"%>
 
 <!DOCTYPE html>
 

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewConfigurableExclusion_Popup.aspx.cs" Inherits="HA.HALo.WebApp.ViewConfigurableExclusion_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewConfigurableExclusion_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ViewConfigurableExclusion_Popup" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <!DOCTYPE html>

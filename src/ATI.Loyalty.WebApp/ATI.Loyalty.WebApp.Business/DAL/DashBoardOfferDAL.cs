@@ -6,7 +6,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
@@ -15,7 +15,7 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Business.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

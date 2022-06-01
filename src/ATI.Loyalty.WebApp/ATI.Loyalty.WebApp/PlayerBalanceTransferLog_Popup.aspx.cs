@@ -1,8 +1,8 @@
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.CMSBalance;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.CMSBalance;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerBalanceTransferLog_Popup : System.Web.UI.Page
     {

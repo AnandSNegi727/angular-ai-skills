@@ -4,11 +4,12 @@ using System.Data;
 using System.Data.Common;
 using System.Data.SqlTypes;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL;
 
 namespace BUSINESS.DAL
 {

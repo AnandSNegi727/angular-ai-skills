@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" EnableEventValidation="false" EnableViewStateMac="false" AutoEventWireup="true" CodeBehind="AwardEventPrizeRedemptionHistory.aspx.cs" MasterPageFile="~/HA.HALo.WebApp.Master"
-    Inherits="HA.HALo.WebApp.AwardEventPrizeRedemptionHistoryPopup" %>
+﻿<%@ Page Language="C#" EnableEventValidation="false" EnableViewStateMac="false" AutoEventWireup="true" CodeBehind="AwardEventPrizeRedemptionHistory.aspx.cs" MasterPageFile="~/ATI.Loyalty.WebApp.Master"
+    Inherits="ATI.Loyalty.WebApp.AwardEventPrizeRedemptionHistoryPopup" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
 <asp:Content ID="DashBoardContent" ContentPlaceHolderID="head" runat="server">

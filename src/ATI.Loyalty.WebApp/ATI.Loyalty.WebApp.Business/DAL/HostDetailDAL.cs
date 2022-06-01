@@ -9,8 +9,8 @@ using System.Security.Cryptography.X509Certificates;
 using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 

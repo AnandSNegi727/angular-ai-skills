@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageEarnedExchange.aspx.cs" Inherits="HA.HALo.WebApp.ManageEarnedExchange" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageEarnedExchange.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageEarnedExchange" %>
 
 
 <asp:Content ID="ManageEarnedExchange" ContentPlaceHolderID="head" runat="server">

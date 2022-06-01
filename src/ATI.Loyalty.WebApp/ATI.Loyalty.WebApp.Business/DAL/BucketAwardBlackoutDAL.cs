@@ -7,7 +7,7 @@ using System.Data.Common;
 using System.Data;
 
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.Common.Shared;
 
 namespace BUSINESS.DAL

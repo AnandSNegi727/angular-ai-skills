@@ -1,16 +1,14 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data.Rules;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Flex.Data.Rules;
 using System.Data;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL.Utilities;
+using System.Linq;
 using System.Text.RegularExpressions;
-using ATI.Loyalty.Common.Shared;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     public class RulesDAL
     {
@@ -43,9 +41,9 @@ namespace HA.Flex.DAL
         /// <param name="pageSize">Size of the page.</param>
         /// <param name="pageIndex">Index of the page.</param>
         /// <returns></returns>
-        public List<HA.Flex.Data.Rules.Rule> GetRules(bool? activeFlag, bool? editableFlag, bool? viewableFlag, int pageSize, int pageIndex)
+        public List<Data.Rules.Rule> GetRules(bool? activeFlag, bool? editableFlag, bool? viewableFlag, int pageSize, int pageIndex)
         {
-            List<HA.Flex.Data.Rules.Rule> result = null;
+            List<Data.Rules.Rule> result = null;
 
             try
             {
@@ -56,13 +54,13 @@ namespace HA.Flex.DAL
                 db.AddInParameter(cmd, "@PageSize", DbType.Int32, pageSize);
                 db.AddInParameter(cmd, "@PageIndex", DbType.Int32, pageIndex);
 
-                result = new List<HA.Flex.Data.Rules.Rule>();
+                result = new List<Data.Rules.Rule>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        HA.Flex.Data.Rules.Rule rule = new HA.Flex.Data.Rules.Rule();
+                        Data.Rules.Rule rule = new Data.Rules.Rule();
                         rule.RuleID = SafeDataUtil.SafeLong(reader["RuleID"]);
                         rule.RuleName = SafeDataUtil.SafeString(reader["RuleName"]);
                         rule.ActivationDate = SafeDataUtil.SafeDateTime(reader["ActivationDate"]);
@@ -752,7 +750,7 @@ namespace HA.Flex.DAL
         /// <param name="inactivateallrule">if set to <c>true</c> [inactivateallrule].</param>
         /// <param name="viewAllRules">if set to <c>true</c> [view all rules].</param>
         /// <returns></returns>
-        public List<HA.Flex.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
+        public List<ATI.Loyalty.Flex.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
         {
             RuleStatus one = (RuleStatus)ruleStatus;
             bool? activeFlag = false;
@@ -775,13 +773,13 @@ namespace HA.Flex.DAL
                 case RuleStatus.Inactive:
                     break;
             }
-            List<HA.Flex.Data.Rules.Rule> rulesAll = GetRules(activeFlag, editableFlag, viewableFlag, 10000, 1);
-            List<HA.Flex.Data.Rules.Rule> filteredRule = new List<Data.Rules.Rule>();
+            List<Data.Rules.Rule> rulesAll = GetRules(activeFlag, editableFlag, viewableFlag, 10000, 1);
+            List<Data.Rules.Rule> filteredRule = new List<Data.Rules.Rule>();
 
             if (viewPropRuleOnly)
             {
                 //Filter the Rule for View
-                foreach (HA.Flex.Data.Rules.Rule rule in rulesAll)
+                foreach (Data.Rules.Rule rule in rulesAll)
                 {
                     if (ValidatePropertyRule(rule.RuleString, assignedProperties))
                     {
@@ -801,7 +799,7 @@ namespace HA.Flex.DAL
                 if (inactivatePropRuleOnly)
                 {
                     //Set Allow Delete for the Rule to View. Default is true
-                    foreach (HA.Flex.Data.Rules.Rule rule in filteredRule)
+                    foreach (Data.Rules.Rule rule in filteredRule)
                     {
                         if (!ValidatePropertyRule(rule.RuleString, assignedProperties, true))
                         {

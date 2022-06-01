@@ -1,18 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Data;
-
-using Microsoft.Practices.EnterpriseLibrary.Data;
-
-using HA.Flex.DAL;
-using HA.Flex.DAL.Utilities;
-
-using HA.Flex.Data.Config;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data.Config;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     class ConfigDAL
     {

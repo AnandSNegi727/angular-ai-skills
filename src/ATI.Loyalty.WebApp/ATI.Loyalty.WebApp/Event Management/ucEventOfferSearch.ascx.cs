@@ -6,16 +6,16 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.EventManagement;
+using ATI.Loyalty.WebApp.EventManagement;
 using System.IO;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     /// <summary>
     /// 

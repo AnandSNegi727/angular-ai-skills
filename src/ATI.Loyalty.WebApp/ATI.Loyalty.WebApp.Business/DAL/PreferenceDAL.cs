@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using Entity;
 using System.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using System.Data.Common;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 

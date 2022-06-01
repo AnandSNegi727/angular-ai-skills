@@ -1,7 +1,7 @@
 using BUSINESS.PlayerArchivalStatusModels;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Interface;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Data;

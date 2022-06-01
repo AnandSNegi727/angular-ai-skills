@@ -1,24 +1,22 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS;
+using BUSINESS.SyncPlayer;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Web.UI;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
-using ATI.Loyalty.PlayerPin;
-using BUSINESS.SyncPlayer;
-using System.Threading;
-using ATI.Loyalty.Common.Shared;
 using System.Web;
-using BUSINESS;
+using System.Web.UI;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PinEntry : Page
     {
         #region Private Members
-        private PlayerPin _objPin;
+        private ATI.Loyalty.PlayerPin.PlayerPin _objPin;
         private long PinEntryMode
         {
             get { return (long)ViewState["PinEntryMode"]; }
@@ -44,7 +42,7 @@ namespace HA.HALo.WebApp
                 PlayerID = Convert.ToInt64(Session["PlayerId"]);
                 if (PlayerID != 0)
                 {
-                    _objPin = new PlayerPin();
+                    _objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                     _objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
                     _objPin.PlayerID = PlayerID;
                     _objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;

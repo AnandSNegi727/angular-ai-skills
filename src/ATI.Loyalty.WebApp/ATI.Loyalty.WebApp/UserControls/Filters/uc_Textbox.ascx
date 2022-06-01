@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Textbox.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_Textbox" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Textbox.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_Textbox" %>
 <style type="text/css">
     .form-control-sm-width {
         width: 50%;

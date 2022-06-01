@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     /// <summary>
     /// 

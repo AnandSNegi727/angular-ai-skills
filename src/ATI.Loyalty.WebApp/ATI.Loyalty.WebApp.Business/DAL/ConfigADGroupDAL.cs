@@ -2,18 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using static System.Reflection.MethodBase;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class ConfigADGroupDAL : IConfigADGroupDAL
     {

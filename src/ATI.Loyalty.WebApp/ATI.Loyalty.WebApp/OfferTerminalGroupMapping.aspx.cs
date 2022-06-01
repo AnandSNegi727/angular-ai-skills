@@ -7,14 +7,14 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class OfferTerminalGroupMapping : System.Web.UI.Page
     {

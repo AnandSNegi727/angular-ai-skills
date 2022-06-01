@@ -2,14 +2,14 @@ using System;
 using System.Data;
 using System.Linq;
 using System.Web.UI;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.LayoutControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManagePurgeException : System.Web.UI.Page
     {

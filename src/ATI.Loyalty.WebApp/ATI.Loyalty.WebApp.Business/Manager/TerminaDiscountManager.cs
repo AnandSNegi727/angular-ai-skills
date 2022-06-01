@@ -1,9 +1,8 @@
-using System.Collections.Generic;
-using System.Data;
+using ATI.Loyalty.Flex.DAL;
 using BUSINESS.DAL;
 using Entity;
+using System.Collections.Generic;
 using System.Linq;
-using HA.Flex.DAL;
 
 namespace BUSINESS.Manager
 {

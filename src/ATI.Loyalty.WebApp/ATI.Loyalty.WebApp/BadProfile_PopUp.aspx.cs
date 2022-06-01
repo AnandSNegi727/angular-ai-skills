@@ -1,12 +1,12 @@
 using System.Data;
 using System.Web.UI;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
 using System;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BadProfile_PopUp : BasePage
     {

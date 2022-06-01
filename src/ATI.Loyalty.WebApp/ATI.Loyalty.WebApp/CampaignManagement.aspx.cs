@@ -8,15 +8,15 @@ using Entity;
 using BUSINESS.Manager;
 using System.Data;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.LayoutControls;
 using System.IO;
 using System.Text;
 using System.Reflection;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Web.Services;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CampaignManagement : System.Web.UI.Page
     {

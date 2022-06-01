@@ -1,7 +1,7 @@
 using Ati.Buckets.Models.TVParameters;
 using Entity;
-using HA.Flex.DAL;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.SqlServer.Server;

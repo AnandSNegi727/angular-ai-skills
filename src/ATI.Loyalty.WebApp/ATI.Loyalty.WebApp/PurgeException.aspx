@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="PurgeException.aspx.cs" Inherits="HA.HALo.WebApp.ManagePurgeException" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="PurgeException.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManagePurgeException" %>
     <%@ Register src="UCConfig/AuthorizeExt.ascx" tagname="AuthorizeExt" tagprefix="uc1" %>
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.LayoutControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
@@ -39,7 +39,7 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="SubHeader RevColor H26">
-        <span class="GoLeft"> <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameComps %> Purge Exceptions </span>
+        <span class="GoLeft"> <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps %> Purge Exceptions </span>
     </div>
     <div class="RevColor" style="padding: 5px;">
     </div>

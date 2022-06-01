@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Collections;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     public class EarningRuleInfo
     {

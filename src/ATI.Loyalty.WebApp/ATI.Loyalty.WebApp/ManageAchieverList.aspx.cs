@@ -4,12 +4,12 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Achiever;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageAchieverList : System.Web.UI.Page
     {

@@ -8,11 +8,11 @@ using System.Transactions;
 using System.Web.Configuration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class GroupDAL : IGroupDal
     {

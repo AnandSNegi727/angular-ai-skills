@@ -4,10 +4,10 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
+using ATI.Loyalty.Lounge.Data;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.ListControls;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.Flex.Data.Achiever;
 
 namespace LoungeTest
 {

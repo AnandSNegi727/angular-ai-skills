@@ -16,13 +16,13 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -39,7 +39,7 @@ using System.Web.UI.WebControls;
 using BusinessTransactionType = BUSINESS.ExtendedBucketModels;
 using DAL = BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 

@@ -2,10 +2,10 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,7 @@ using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.ConfigurableExclusion
+namespace ATI.Loyalty.WebApp.ConfigurableExclusion
 {
     public partial class ConfigurableExclusion : BasePage
     {

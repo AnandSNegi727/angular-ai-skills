@@ -5,7 +5,7 @@ using System.Text;
 using System.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class EditMenuManager
     {

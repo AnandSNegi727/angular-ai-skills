@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.Flex.DAL.ActivityEvents
+namespace ATI.Loyalty.Flex.DAL.ActivityEvents
 {
 
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]

@@ -7,7 +7,7 @@ using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashboardPlayPlusDAL
     {

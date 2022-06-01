@@ -1,6 +1,6 @@
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Web.UI;
 using System.Data;
@@ -13,9 +13,9 @@ using ATI.Loyalty.Common.Shared;
 using System.Reflection;
 using ATI.Loyalty.WebApp.Resources;
 using System.Drawing;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class LtFlagPopUp : BasePage
     {

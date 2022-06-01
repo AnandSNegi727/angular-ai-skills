@@ -4,7 +4,7 @@ using System.Configuration;
 using System.Web;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.CommonHelper
+namespace ATI.Loyalty.WebApp.CommonHelper
 {
 	public static class BucketApiHandler
 	{

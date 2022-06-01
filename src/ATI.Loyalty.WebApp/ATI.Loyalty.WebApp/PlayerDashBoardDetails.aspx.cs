@@ -5,19 +5,19 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -31,14 +31,14 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using static HA.HALo.Common.Shared.CoreCommonEnums;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static System.Reflection.MethodBase;
 using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
 using BUSINESS.Utility;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerDashBoardDetails : BasePage
     {
@@ -115,7 +115,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private const string PRINT_CARD_METHOD = "printcard();";
         /// <summary>
-        /// The halo core connection string
+        /// The Loyalty core connection string
         /// </summary>
         private const string HALO_CORE_CONNECTION_STRING = "HALOCoreCnnString";
         /// <summary>
@@ -1427,7 +1427,7 @@ namespace HA.HALo.WebApp
         protected void btnLineGraph_Click(object sender, EventArgs e)
         {
             lblPlayerMessage.Text = string.Empty;
-            if (HA.HALo.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
+            if (ATI.Loyalty.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                 checkAllParameter();
@@ -1468,7 +1468,7 @@ namespace HA.HALo.WebApp
                 var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 if (one != null)
                 {
-                    hidHead.Value = HA.Lounge.Common.Utility.Byte2Image(one);
+                    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
                     ImgZoomPlayer.ImageUrl = hidHead.Value;
                 }
                 else
@@ -1487,7 +1487,7 @@ namespace HA.HALo.WebApp
         {
             if (hidHead.Value != "")
             {
-                if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), HA.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
+                if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
                 {
                     ImgPhoto.ImageUrl = hidHead.Value;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "ImagePopUpCancel();", true);

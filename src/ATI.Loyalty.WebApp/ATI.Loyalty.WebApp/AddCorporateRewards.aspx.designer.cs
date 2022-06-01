@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
+namespace ATI.Loyalty.WebApp {
     
     
     public partial class AddCorporateRewards {
@@ -28,6 +28,6 @@ namespace HA.HALo.WebApp {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_AddEditCorporateReward uc_AddEditCorporateReward1;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_AddEditCorporateReward uc_AddEditCorporateReward1;
     }
 }

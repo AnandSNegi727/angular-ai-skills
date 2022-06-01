@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
 
 
@@ -21,7 +21,7 @@ namespace HA.HALo.WebApp.Event_Management
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.UcManageEventTabs ucManageEventTabs;
+        protected global::ATI.Loyalty.WebApp.Event_Management.UcManageEventTabs ucManageEventTabs;
 
         /// <summary>
         /// UpdatePanel1 control.
@@ -39,7 +39,7 @@ namespace HA.HALo.WebApp.Event_Management
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucViewEventSchedule ucViewEventSchedule;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucViewEventSchedule ucViewEventSchedule;
 
         /// <summary>
         /// pnlManageCompRedeemModalPopup control.
@@ -57,7 +57,7 @@ namespace HA.HALo.WebApp.Event_Management
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucEventBlock ucEventBlock;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucEventBlock ucEventBlock;
 
         /// <summary>
         /// updPnlOfferSearch control.
@@ -75,6 +75,6 @@ namespace HA.HALo.WebApp.Event_Management
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
     }
 }

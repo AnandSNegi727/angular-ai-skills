@@ -4,11 +4,11 @@ using System.Data;
 using System.Data.Common;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -36,10 +36,6 @@ namespace HA.HALo.WebApp.Business
         /// The deferred cashback
         /// </summary>
         private const string DEFERRED_CASHBACK = "Deferred Cashback";
-        /// <summary>
-        /// The halo gift points
-        /// </summary>
-        private const string HALO_GIFT_POINTS = "HALo Gift Points";
         /// <summary>
         /// The promo dollars
         /// </summary>

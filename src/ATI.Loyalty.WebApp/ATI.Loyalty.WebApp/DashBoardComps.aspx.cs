@@ -5,21 +5,21 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     //PAGE NOT IN USE
     public partial class DashBoardComps : BasePage

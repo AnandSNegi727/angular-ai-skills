@@ -3,7 +3,7 @@ using BUSINESS.DAL;
 using Entity;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

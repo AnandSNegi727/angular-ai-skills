@@ -8,7 +8,7 @@ using System.Data.Common;
 using System.Data.SqlClient;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageSocialNetworkType.aspx.cs" Inherits="HA.HALo.WebApp.ManageSocialNetworkType" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageSocialNetworkType.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageSocialNetworkType" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">

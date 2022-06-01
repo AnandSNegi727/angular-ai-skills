@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UCConfig
+namespace ATI.Loyalty.WebApp.UCConfig
 {
     public partial class ucHtmlEditor : System.Web.UI.UserControl
     {

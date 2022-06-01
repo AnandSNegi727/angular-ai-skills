@@ -1,7 +1,7 @@
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Data;
 using System.Web.UI;
@@ -12,7 +12,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using System.Reflection;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class IdExpiredPopup : System.Web.UI.Page
     {
