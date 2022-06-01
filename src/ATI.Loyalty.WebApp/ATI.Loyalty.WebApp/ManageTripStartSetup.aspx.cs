@@ -301,7 +301,7 @@ namespace ATI.Loyalty.WebApp
                          new LookupInfo()
                          {
                              ID = a.TripEventID,
-                             Name = a.TripEventName
+                             Name = a.DisplayName
                          });
                 });
 
@@ -380,14 +380,14 @@ namespace ATI.Loyalty.WebApp
             }
 
             //Binding the Linked Events
-            lstEventsIncluded.DataSource = lstEventsLinked.OrderBy(x => x.TripEventName).ToList();
+            lstEventsIncluded.DataSource = lstEventsLinked.OrderBy(x => x.DisplayName).ToList();
             lstEventsIncluded.DataTextField = "DisplayName";
             lstEventsIncluded.DataValueField = "TripEventID";
             lstEventsIncluded.DataBind();
 
             //Binding the Non Linked Events
-            lstEventsNotIncluded.DataSource = lstEventsNotLinked.OrderBy(x => x.TripEventName).ToList();
-            lstEventsNotIncluded.DataTextField = "TripEventName";
+            lstEventsNotIncluded.DataSource = lstEventsNotLinked.OrderBy(x => x.DisplayName).ToList();
+            lstEventsNotIncluded.DataTextField = "DisplayName";
             lstEventsNotIncluded.DataValueField = "TripEventID";
             lstEventsNotIncluded.DataBind();
         }
