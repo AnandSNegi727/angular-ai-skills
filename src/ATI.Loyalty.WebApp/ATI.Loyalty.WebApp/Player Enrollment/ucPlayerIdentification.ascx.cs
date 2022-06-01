@@ -593,7 +593,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 hdnId.Value = Convert.ToString(objIdentification.ID);
 
                 ddlType.SelectedValue = objIdentification.IdentificationTypeId.ToString();
-                txtID.Text = Convert.ToString(!string.IsNullOrEmpty(Originalvalue) ? Originalvalue.ToUpper() : Originalvalue);
+                txtID.Text = Convert.ToString(!string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue);
                 txtDOB.Text = objIdentification.BirthDay != DateTime.MinValue ? objIdentification.BirthDay.ToShortDateString() : string.Empty;
                 txtExpireDate.Text = objIdentification.ExpireDate != DateTime.MinValue ? objIdentification.ExpireDate.ToShortDateString() : string.Empty;
                 ddlCountry.SelectedValue = objIdentification.CountryCodeId.ToString();

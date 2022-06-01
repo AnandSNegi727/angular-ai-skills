@@ -690,7 +690,7 @@ namespace HALo.SideCar.Client.UserControls
                     GetIdentificationRequiredField(IdentificationTypeMasterID);
                     RequiredLabelAndIsOptInPerferredVisiblity();
                 }
-                txtIDNumber.Text = !string.IsNullOrEmpty(Originalvalue) ? Originalvalue.ToUpper() : Originalvalue;
+                txtIDNumber.Text = !string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue;
                 if (objIdentification.BirthDay != DateTime.MinValue)
                     txtDOBDate.Text = Convert.ToString(objIdentification.BirthDay);
 
@@ -756,7 +756,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
                     string encryptionKey = ClientManager.EncryptionKey;
-                    string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.ToUpper() : txtIDNumber.Text, encryptionKey);
+                    string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text, encryptionKey);
 
                     PlayerIdentification playerIdentification = new PlayerIdentification();
 
@@ -1056,7 +1056,7 @@ namespace HALo.SideCar.Client.UserControls
             if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
             {
                 identification.IdentificationTypeId = Convert.ToInt32(TypeComboBox.SelectedValue); ;
-                identification.IDNumber = !string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.ToUpper() : txtIDNumber.Text;
+                identification.IDNumber = !string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text;
             }
 
             return identification;
