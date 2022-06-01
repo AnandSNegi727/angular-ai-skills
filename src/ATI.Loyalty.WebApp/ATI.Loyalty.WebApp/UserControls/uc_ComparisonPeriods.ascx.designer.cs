@@ -24,6 +24,42 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblComparisionPeriods;
 
         /// <summary>
+        /// lblProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblProperty;
+
+        /// <summary>
+        /// ddlProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
+
+        /// <summary>
+        /// lblRatingType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblRatingType;
+
+        /// <summary>
+        /// tdTripDdlRatingType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
+
+        /// <summary>
         /// lblPeriod1 control.
         /// </summary>
         /// <remarks>

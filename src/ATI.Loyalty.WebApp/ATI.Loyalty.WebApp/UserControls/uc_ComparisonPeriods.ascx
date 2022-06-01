@@ -20,6 +20,28 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
+                    <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                </div>
+                <div class="col-3 col-md-3">
+                    <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm" />
+                </div> 
+            </div>
+            <div class="row pt-2">
+                <div class="col-2 col-md-2">
+                    <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                </div>
+                <div class="col-3 col-md-3">
+                    <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
+                                        <asp:ListItem Value="dbTripSlot" Text="Slot"></asp:ListItem>
+                                        <asp:ListItem Value="dbTripTable" Text="Table"></asp:ListItem>
+                                        <asp:ListItem Value="dbTripNonG" Text="Non Gaming"></asp:ListItem>
+                                        <asp:ListItem Value="dbTripOther" Text="Other"></asp:ListItem>
+                                        <asp:ListItem Value="dbTripAll" Text="All Rating Types" Selected="True"></asp:ListItem>
+                                    </asp:DropDownList>
+                </div> 
+            </div>
+            <div class="row pt-2">
+                <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod1" runat="server" Text="Period 1"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
@@ -52,7 +74,7 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
-                    <asp:Label ID="lblPeriod2" runat="server" Text="Period_2"></asp:Label>
+                    <asp:Label ID="lblPeriod2" runat="server" Text="Period 2"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:DropDownList ID="ddlPeriod2" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -83,7 +105,7 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
-                    <asp:Label ID="lblPeriod3" runat="server" Text="Period_3"></asp:Label>
+                    <asp:Label ID="lblPeriod3" runat="server" Text="Period 3"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -114,7 +136,7 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
-                    <asp:Label ID="lblPeriod4" runat="server" Text="Period_4"></asp:Label>
+                    <asp:Label ID="lblPeriod4" runat="server" Text="Period 4"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -145,7 +167,7 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
-                    <asp:Label ID="lblPeriod5" runat="server" Text="Period_5"></asp:Label>
+                    <asp:Label ID="lblPeriod5" runat="server" Text="Period 5"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:DropDownList ID="ddlPeriod5" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -176,7 +198,7 @@
             </div>
             <div class="row pt-2">
                 <div class="col-2 col-md-2">
-                    <asp:Label ID="lblPeriod6" runat="server" Text="Period_6"></asp:Label>
+                    <asp:Label ID="lblPeriod6" runat="server" Text="Period 6"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
@@ -208,4 +230,27 @@
         </div>
         
     </div>
+
 </div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        RenderMultiSelectDropDown();
+    });
+    function RenderMultiSelectDropDown() {
+
+        $('#<%=ddlProperty.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Properties',
+            selectAllText: 'Select All'
+        })
+            .multiselect('selectAll', false);        
+    }
+</script>

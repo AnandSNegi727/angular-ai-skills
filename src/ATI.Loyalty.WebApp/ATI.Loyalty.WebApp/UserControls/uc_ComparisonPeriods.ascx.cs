@@ -1,9 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
+using ATI.Loyalty.WebApp.Common;
 using System.Web.UI.WebControls;
+using System.Collections.Generic;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using System.Data;
+using BUSINESS.Manager;
+using HA.HALo.WebApp.Business;
+using System.Reflection;
+using Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -19,8 +24,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         private void GetTripViewForEnterpriseLevel()
         {
+            //GetPropertyList
+            BindPropertyGroup();
             //Get the period Attributes
-            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
+            List<TripPeriodAttributes> tripPeriodAttributes = GetTripPeriodAttributes();
+
             if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             {
                 PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
@@ -46,10 +54,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
         {
-            //dropDown.DataSource = tripPeriodAttributes;
-            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
-            //dropDown.DataValueField = "TripPeriodAttributeID";
-            //dropDown.DataBind();
+            dropDown.DataSource = tripPeriodAttributes;
+            dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            dropDown.DataValueField = "TripPeriodAttributeID";
+            dropDown.DataBind();
             dropDown.Items.Insert(0, "-Select-");
             dropDown.Items.Insert(1, "Current Trip");
             dropDown.Items.Insert(2, "Last Trip");
@@ -206,6 +214,42 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnCancel_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private List<TripPeriodAttributes> GetTripPeriodAttributes()
+        {
+            List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
+            try
+            {
+                tripPeriodAttributes = ApiHelper.RestApiAccess.GetTripPeriodAttributes();
+            }
+            catch (Exception ex)
+            {
+                
+            }
+            return tripPeriodAttributes;
+        }
+        private void BindPropertyGroup()
+        {
+            try
+            {
+                List<PropertyGroups> properties = new List<PropertyGroups>();
+                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
+                properties.AddRange(propertyGroups);
+
+                ddlProperty.Items.Clear();
+                if (properties != null && properties.Count != 0)
+                {
+                    ddlProperty.DataSource = properties.OrderBy(p => p.Name);
+                    ddlProperty.DataTextField = "Name";
+                    ddlProperty.DataValueField = "ID";
+                    ddlProperty.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
     }
 }
