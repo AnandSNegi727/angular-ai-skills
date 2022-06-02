@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/HA.HALo.WebApp.Master" CodeBehind="CompTerminalGroupMapping.aspx.cs" Inherits="HA.HALo.WebApp.CompTerminalGroupMapping" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="CompTerminalGroupMapping.aspx.cs" Inherits="ATI.Loyalty.WebApp.CompTerminalGroupMapping" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">

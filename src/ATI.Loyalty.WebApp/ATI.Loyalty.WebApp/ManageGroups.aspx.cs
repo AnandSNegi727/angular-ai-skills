@@ -3,9 +3,9 @@ using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -19,7 +19,7 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageGroups : BasePage
     {
@@ -586,7 +586,7 @@ namespace HA.HALo.WebApp
                                 if (Session[DEFAULT_PROP] != null)
                                 {
                                     _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                                    _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                                     manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                                 }
                                 _Dap = manageGroupRestricted.IsRestricted;
@@ -716,7 +716,7 @@ namespace HA.HALo.WebApp
                         if (Session[DEFAULT_PROP] != null)
                         {
                             _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                             manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, playerId, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                         }
                         dap = manageGroupRestricted.IsRestricted;

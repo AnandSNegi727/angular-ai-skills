@@ -8,7 +8,7 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Serilog;
 
 namespace BUSINESS.Utitlity
@@ -18,7 +18,7 @@ namespace BUSINESS.Utitlity
 		private static long _sessionUserId = 0;
 		private static readonly ILogger Logger = LoggingManagerSerilog.Log;
         public static string ConnectionString { get; } =
-            ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
         private static BucketApiAccessLayer BucketApiAccessLayer => new BucketApiAccessLayer(ConnectionString, _sessionUserId);
 

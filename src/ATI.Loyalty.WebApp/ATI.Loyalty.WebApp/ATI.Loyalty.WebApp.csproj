@@ -81,7 +81,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-36-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-12-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-17-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -680,7 +680,7 @@
     <Content Include="Images\FileIcon\word.png" />
     <Content Include="Images\FileIcon\xml.jpg" />
     <Content Include="Images\FileIcon\zip.jpg" />
-    <Content Include="Images\Halo 2.png" />
+    <Content Include="Images\Loyalty 2.png" />
     <Content Include="Images\NBR.png" />
     <Content Include="Images\New-Search.png" />
     <Content Include="Images\save-icon.png" />
@@ -5590,12 +5590,12 @@
     <Compile Include="PropertyPlay_Popup.aspx.designer.cs">
       <DependentUpon>PropertyPlay_Popup.aspx</DependentUpon>
     </Compile>
-    <Compile Include="HA.HALo.WebApp.Master.cs">
-      <DependentUpon>HA.HALo.WebApp.Master</DependentUpon>
+    <Compile Include="ATI.Loyalty.WebApp.Master.cs">
+      <DependentUpon>ATI.Loyalty.WebApp.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="HA.HALo.WebApp.Master.designer.cs">
-      <DependentUpon>HA.HALo.WebApp.Master</DependentUpon>
+    <Compile Include="ATI.Loyalty.WebApp.Master.designer.cs">
+      <DependentUpon>ATI.Loyalty.WebApp.Master</DependentUpon>
     </Compile>
     <Compile Include="PUMAInstaller.cs">
       <SubType>Component</SubType>
@@ -7594,7 +7594,7 @@
     <Content Include="Popup.htm" />
     <Content Include="PropertyPlay_Popup.aspx" />
     <Content Include="Puma - Administration - Software Versions.html" />
-    <Content Include="HA.HALo.WebApp.Master" />
+    <Content Include="ATI.Loyalty.WebApp.Master" />
     <Content Include="PumaMenuTree.aspx" />
     <Content Include="ReportPopup.aspx" />
     <Content Include="ReportViewer.aspx" />

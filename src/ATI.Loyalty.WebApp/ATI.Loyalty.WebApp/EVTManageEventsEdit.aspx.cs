@@ -6,12 +6,12 @@ using System.Web.UI.WebControls;
 using Entity;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTManageEventsEdit : BasePage
     {

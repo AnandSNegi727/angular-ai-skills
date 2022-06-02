@@ -18,7 +18,7 @@ namespace BUSINESS.Config
 				if (_connectionstring == null)
 				{
      DatabaseProviderFactory factory = new DatabaseProviderFactory();
-					var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+					var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 					_connectionstring = db.ConnectionString;
 				}
 				return _connectionstring;

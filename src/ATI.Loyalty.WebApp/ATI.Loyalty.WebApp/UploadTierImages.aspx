@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="UploadTierImages.aspx.cs" Inherits="HA.HALo.WebApp.UploadTierImages" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="UploadTierImages.aspx.cs" Inherits="ATI.Loyalty.WebApp.UploadTierImages" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/UploadPreview.css" rel="stylesheet" type="text/css" />

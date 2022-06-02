@@ -5,11 +5,11 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.External.DataMagine.DataMagine;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Authentication;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EnrollDemo : System.Web.UI.Page
     {

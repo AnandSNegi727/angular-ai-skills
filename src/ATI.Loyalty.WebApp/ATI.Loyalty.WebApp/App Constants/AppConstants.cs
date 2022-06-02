@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HA.HALo.WebApp.App_Constants
+namespace ATI.Loyalty.WebApp.App_Constants
 {
     public static class AppConstants
     {

@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerSocial.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerSocial" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerSocial.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerSocial" %>
 <script src="JS/jquery.min.js" type="text/javascript"></script>
 
 <div class="card">

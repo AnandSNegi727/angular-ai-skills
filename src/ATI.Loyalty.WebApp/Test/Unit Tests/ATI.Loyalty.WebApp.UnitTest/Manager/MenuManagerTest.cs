@@ -6,9 +6,9 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 

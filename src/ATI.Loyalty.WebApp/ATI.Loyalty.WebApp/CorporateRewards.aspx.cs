@@ -6,11 +6,11 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Infragistics.Web.UI.GridControls;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CorporateRewards : System.Web.UI.Page
     {

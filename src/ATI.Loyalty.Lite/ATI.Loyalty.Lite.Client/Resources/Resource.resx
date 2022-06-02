@@ -120,6 +120,9 @@
   <data name="COMP_VALUE_REQUIRED" xml:space="preserve">
     <value>Comp Value required.</value>
   </data>
+  <data name="CR_LT_PERMISSION_DENIED_ERR_MSG" xml:space="preserve">
+    <value>User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player</value>
+  </data>
   <data name="ERROR_MESSAGE" xml:space="preserve">
     <value>Error while processing the request. Check logs for more detail.</value>
   </data>

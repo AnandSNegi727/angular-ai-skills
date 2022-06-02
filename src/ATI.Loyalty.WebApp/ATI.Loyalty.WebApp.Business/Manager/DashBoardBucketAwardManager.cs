@@ -11,7 +11,7 @@ using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Business.Utilities;
 using Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -39,7 +39,7 @@ namespace HA.HALo.WebApp.Business
         {
             _dashboardBucketDAL = new DashBoardBucketAwardDAL();
             _configBucketDAL = new ConfigBucketDetailDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     /// <summary>
     /// 

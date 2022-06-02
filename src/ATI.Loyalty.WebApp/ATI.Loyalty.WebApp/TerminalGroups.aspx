@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="TerminalGroups.aspx.cs" Inherits="HA.HALo.WebApp.TerminalGroups" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="TerminalGroups.aspx.cs" Inherits="ATI.Loyalty.WebApp.TerminalGroups" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 

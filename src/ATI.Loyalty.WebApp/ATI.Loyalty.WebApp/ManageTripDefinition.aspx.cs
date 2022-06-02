@@ -15,23 +15,23 @@ using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
 using Ati.Buckets.Models.BO.TripConfiguration;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripDefinition : BasePage
     {

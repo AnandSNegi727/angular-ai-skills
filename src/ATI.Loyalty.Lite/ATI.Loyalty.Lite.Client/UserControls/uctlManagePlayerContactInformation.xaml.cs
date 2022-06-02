@@ -18,6 +18,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Resources;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -222,7 +223,7 @@ namespace HALo.SideCar.Client.UserControls
             if (((objAccountDetailsInfo != null && (objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4)) 
                 || CreditOrLimited_Block) && SC_EDITCREDITACCOUNT == null)
             {
-                lblMessageCredit.Content = "Update Allowed with Permission Only for Credit/Limited Player";
+                lblMessageCredit.Content = Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
                 stkPanelRowControlBtns.IsEnabled = false;
                 lblMessageCredit.Visibility = Visibility.Visible;
                 lblMessageCredit.HorizontalAlignment = HorizontalAlignment.Center;

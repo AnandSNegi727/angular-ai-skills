@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" 
-                    CodeBehind="ExpirationRulesBucket.aspx.cs" Inherits="HA.HALo.WebApp.ConfigExpirationRule" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableEventValidation="false" 
+                    CodeBehind="ExpirationRulesBucket.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigExpirationRule" %>
 
 <asp:Content ID="ManageExpRulesBucket" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">

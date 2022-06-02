@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -849,7 +849,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucDashboardAchiever ucDashboardAchiever1;
+        protected global::ATI.Loyalty.WebApp.ucDashboardAchiever ucDashboardAchiever1;
 
         /// <summary>
         /// wdwShowLinks control.
@@ -1497,7 +1497,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
+        protected global::ATI.Loyalty.WebApp.ucTripHisotryUserSelectGraph ucUserSeletedGraph;
 
         /// <summary>
         /// lblPlayerMessage control.

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class MenuDAL
     {

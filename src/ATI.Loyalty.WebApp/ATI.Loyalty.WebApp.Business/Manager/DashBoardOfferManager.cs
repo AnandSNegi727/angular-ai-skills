@@ -11,7 +11,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.Common.Data;
 using Entity;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class DashBoardOfferManager
     {
@@ -47,7 +47,7 @@ namespace HA.HALo.WebApp.Business
         {
             _dashboardOfferDAL = new DashBoardOfferDAL();
             _configBucketDAL = new ConfigBucketDetailDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

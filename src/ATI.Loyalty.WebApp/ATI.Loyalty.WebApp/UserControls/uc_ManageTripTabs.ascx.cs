@@ -1,6 +1,6 @@
-﻿using HA.HALo.WebApp;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.UserControls;
+﻿using ATI.Loyalty.WebApp;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.UserControls;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;

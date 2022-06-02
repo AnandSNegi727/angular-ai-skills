@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.LayoutControls;
 using System;
@@ -14,7 +14,7 @@ using System.Web.UI.WebControls;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ExclusionPlans : System.Web.UI.Page
     {
@@ -1036,7 +1036,7 @@ namespace HA.HALo.WebApp
             string result = string.Empty;
             string encryptionKey = string.Empty;
             encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-            String connectionstring = ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ToString();
+            String connectionstring = ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ToString();
             List<PlayerExclusionData> objexclusion = new List<PlayerExclusionData>();
             var objExclusion = string.Empty;//new Ha.Util.ExclusionControl.ExclusionHelper(connectionstring);
             result = string.Empty;//objExclusion.Encrypt(IDs);

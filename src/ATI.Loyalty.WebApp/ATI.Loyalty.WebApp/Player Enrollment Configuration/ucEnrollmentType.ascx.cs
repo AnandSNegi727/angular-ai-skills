@@ -9,14 +9,14 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
-using HA.HALo.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
+using ATI.Loyalty.WebApp.UserControls;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using System.Text;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     /// <summary>
     /// 

@@ -1,6 +1,6 @@
 using System;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AddCorporateRewards : System.Web.UI.Page
     {

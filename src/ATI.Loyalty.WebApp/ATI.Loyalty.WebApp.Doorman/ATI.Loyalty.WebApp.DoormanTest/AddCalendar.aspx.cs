@@ -6,7 +6,8 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
 using Infragistics.Web.UI.EditorControls;
-using HA.Lounge.Common;
+using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Lounge.Common;
 
 namespace LoungeTest
 {

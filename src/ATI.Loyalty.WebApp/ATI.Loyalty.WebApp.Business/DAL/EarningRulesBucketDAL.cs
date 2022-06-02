@@ -8,7 +8,7 @@ using System.Data.Common;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -27,7 +27,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsEarningRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             dsEarningRules = db.ExecuteDataSet(dbCommand);
             return dsEarningRules;
@@ -42,7 +42,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsEarningRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64,lEaringRuleId);
             dsEarningRules = db.ExecuteDataSet(dbCommand);
@@ -59,7 +59,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Delete_New");
                 db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64, lEaringRuleId);
                 ret = db.ExecuteNonQuery(dbCommand);

@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAgreementSchedule]");
                 db.AddInParameter(dbCommand, "@AgreementScheduleID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -78,7 +78,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertAgreementSchedule]");
                 PopulateCommandParams(agreementSchedule, db, dbCommand);
                 agreementScheduleID = db.ExecuteNonQuery(dbCommand);
@@ -102,7 +102,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateAgreementSchedule]");
                 PopulateCommandParams(agreementSchedule, db, dbCommand);
                 agreementScheduleID = db.ExecuteNonQuery(dbCommand);

@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class PropertyDetailDAL: IPropertyDetailDAL
     {
@@ -24,7 +24,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithPopertyDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -50,7 +50,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GetParentPropertyID");
                 dsConfigID = db.ExecuteDataSet(dbCommand);
             }
@@ -215,7 +215,7 @@ namespace HA.HALo.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_Del");
             db.AddInParameter(dbCommand, "@ConfigPropDetailID", DbType.Int32, PropertyDetailId);
             try
@@ -241,7 +241,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
             if (lnPropId != 0)
             {

@@ -13,12 +13,12 @@ using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class Login : System.Web.UI.Page
     {
@@ -688,7 +688,7 @@ namespace HA.HALo.WebApp
             long subnetPropertyID = 0;
             isRestrictTransaction = false;
             bool isValidIP = this.ValidateIPAddress(out subnetPropertyID);
-            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(connectionStringName: GlobalConstants.HALOCoreCnnString);
+            NetworkSubnetBLL networkSubnetBll = new NetworkSubnetBLL(connectionStringName: GlobalConstants.LOYALTYCONNSTRING);
             finalPropertyID = networkSubnetBll.DecideDefaultProperty(adGroupPropertyID, subnetPropertyID, isValidIP, out isRestrictTransaction);
             return finalPropertyID;
         }
@@ -905,7 +905,7 @@ namespace HA.HALo.WebApp
 
             short[] ipAddressOctets = GetVisitorIpAddressOctets();
             //Get Property Network SubnetConfig
-            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.HALOCoreCnnString);
+            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTYCONNSTRING);
             List<PropertyNetworkSubnetConfig> lstPropertyNetworkSubnetConfig = configBll.GetAllPropertyNetworkSubnetConfig();
 
             foreach (var item in lstPropertyNetworkSubnetConfig)

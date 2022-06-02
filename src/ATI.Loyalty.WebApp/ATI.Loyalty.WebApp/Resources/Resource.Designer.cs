@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update Allowed with Permission Only for Credit/Limited Player.
+        ///   Looks up a localized string similar to User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player.
         /// </summary>
         internal static string CrLtPermissionDeniedErrMsg {
             get {

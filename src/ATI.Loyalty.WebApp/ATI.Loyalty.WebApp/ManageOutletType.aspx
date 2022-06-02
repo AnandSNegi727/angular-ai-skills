@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Outlet Type Types" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOutletType.aspx.cs" Inherits="HA.HALo.WebApp.ManageOutletType" %>
+﻿<%@ Page Title="Outlet Type Types" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageOutletType.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOutletType" %>
 
 <asp:Content ID="ManageOutlet" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

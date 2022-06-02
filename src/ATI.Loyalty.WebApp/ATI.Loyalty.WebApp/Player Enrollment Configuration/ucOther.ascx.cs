@@ -8,14 +8,14 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Infragistics.Web.UI.ListControls;
 using System.Web.Services;
 using System.Web.Script.Services;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     public partial class ucOther : System.Web.UI.UserControl
     {

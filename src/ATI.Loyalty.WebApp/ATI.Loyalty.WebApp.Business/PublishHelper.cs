@@ -33,7 +33,7 @@ namespace BUSINESS
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
             }
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
             bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
         }
@@ -63,7 +63,7 @@ namespace BUSINESS
                 transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
                 bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.RewardService, transactionObject.TransactionType);
             }
@@ -72,14 +72,14 @@ namespace BUSINESS
 
         public (long, bool) PublishMessageForRedeemption(PointInfo redeemRequestMessage, long? sessionUserId, out string message)
         {
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
             return bucketApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
         }
 
         public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
         {
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {

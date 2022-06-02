@@ -1,14 +1,10 @@
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.ChoiceCredit;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Lounge.Common;
-using HA.Flex.Data.ChoiceCredit;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ucExchangeMatchPlay : System.Web.UI.UserControl
     {
@@ -35,8 +31,8 @@ namespace HA.HALo.WebApp
         }
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", Utility.addcalendar(txtEXFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", Utility.addcalendar(txtEXToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXToDate), true);
         }
         private void BindList()
         {
@@ -123,10 +119,10 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private bool ValidConfig()
         {
-            if (Utility.IsRequired(txtName, "Description", lblMessage)) return false;
-            if (Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
-            if (Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
-            if (Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, EventArgs e)
@@ -135,8 +131,8 @@ namespace HA.HALo.WebApp
             {
                 ExMatchPlay one = new ExMatchPlay();
                 one.Name = txtName.Text;
-                one.FromDate = Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
-                one.ToDate = Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
+                one.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
+                one.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
                 one.Code = txtCode.Text;
                 one.ChoiceCreditValue = Convert.ToInt32(txtChoiceCredit.Text);
                 one.ExchangeValue = Convert.ToInt32(txtExchange.Text);

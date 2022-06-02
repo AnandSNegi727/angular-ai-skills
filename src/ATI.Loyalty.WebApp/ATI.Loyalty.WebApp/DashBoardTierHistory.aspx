@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" EnableEventValidation="false" AutoEventWireup="true" CodeBehind="DashBoardTierHistory.aspx.cs"
-    Inherits="HA.HALo.WebApp.DashBoardTierHistory" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.DashBoardTierHistory" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">

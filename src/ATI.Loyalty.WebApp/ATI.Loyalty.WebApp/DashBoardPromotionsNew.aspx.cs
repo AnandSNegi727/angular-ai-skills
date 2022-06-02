@@ -2,19 +2,19 @@ using System;
 using System.Data;
 using System.Web.UI;
 using BUSINESS;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.BUSINESS;
 using Entity;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardPromotionsNew : System.Web.UI.Page
     {

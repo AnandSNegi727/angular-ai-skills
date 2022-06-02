@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using System.Web.UI;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
@@ -10,11 +10,11 @@ using BUSINESS;
 using System.Collections.Generic;
 using System.Text;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class BUSAdminLetterTemplates : System.Web.UI.Page
 	{

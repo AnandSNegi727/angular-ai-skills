@@ -6,13 +6,13 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -30,7 +30,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsTrans = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TransactionTypesWithoutExpirationRules_Get");
             if (ExpirationRuleID != 0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64);
@@ -51,7 +51,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsTrans = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRuleTransactionTypeXRef_Get");
             if(ExpirationRuleID!=0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, ExpirationRuleID);

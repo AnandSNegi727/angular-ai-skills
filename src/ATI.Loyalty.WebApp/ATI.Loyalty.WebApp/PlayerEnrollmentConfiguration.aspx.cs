@@ -8,11 +8,11 @@ using System.Web.Services;
 using System.Web.Script.Services;
 using Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment_Configuration;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment_Configuration;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerEnrollmentConfiguration : System.Web.UI.Page
     {

@@ -2,15 +2,15 @@ using System;
 using System.Web;
 using System.Web.UI;
 using System.Text;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CaptureIDImage_Popup : System.Web.UI.Page
     {
@@ -178,7 +178,7 @@ namespace HA.HALo.WebApp
                 //// Create Connection object
 
                 //SqlConnection dbConn = new SqlConnection();
-                //dbConn.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                //dbConn.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
 
                 //// Create Command Object
                 //SqlCommand dbComm = new SqlCommand(SQL, dbConn);
@@ -304,7 +304,7 @@ namespace HA.HALo.WebApp
                 var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 if (one != null)
                 {
-                    hidHead.Value = HA.Lounge.Common.Utility.Byte2Image(one);
+                    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
                     Imgscanpicture.ImageUrl = hidHead.Value;
                 }
                 else

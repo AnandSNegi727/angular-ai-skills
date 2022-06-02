@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
 	public class EnrollPlayerDAL
 	{
@@ -17,7 +17,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet ds = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GetNextUniveralPlayerID");
 
 			try
@@ -40,7 +40,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			List<Suffix> objSuffixList = new List<Suffix>();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Suffix_GetAll");
 
 			db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -112,7 +112,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Title_Get");
 
 			db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -132,7 +132,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_StateCode_GetAll");
 			db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
 			db.AddInParameter(dbCommand, "@CountryCodeId", DbType.Int64, countryCodeId);
@@ -152,7 +152,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PhoneType_GetAll");
 			db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
 			try
@@ -171,7 +171,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EmailType_GetAll");
 			db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
 			try
@@ -190,7 +190,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_IdentificationType_GetAll");
 			db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
 			db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -210,7 +210,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_OptinType_GetAll");
 			try
 			{
@@ -228,7 +228,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			DataSet dsSysnc = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_GetAll");
 			db.AddInParameter(dbCommand, "@Active", DbType.Boolean, true);
 			try
@@ -282,7 +282,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long tierId = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_Tier_InsUpd");
 			db.AddInParameter(dbCommand, "@ID", DbType.Int64, tier.ID);
 			db.AddInParameter(dbCommand, "@State", DbType.String, tier.Status);
@@ -311,7 +311,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long pinId = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_PlayerPin_InsUpd");
 			db.AddInParameter(dbCommand, "@ID", DbType.Int64, pin.ID);
 			db.AddInParameter(dbCommand, "@State", DbType.String, pin.Status);
@@ -337,7 +337,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long discId = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand;
 			if (playerInfo.IsDiscreet)
 			{
@@ -368,7 +368,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long languageId = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_Language_InsUpd");
 			db.AddInParameter(dbCommand, "@ID", DbType.Int64, language.ID);
 			db.AddInParameter(dbCommand, "@State", DbType.String, language.Status);
@@ -394,7 +394,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long Id = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_PlayerLink_InsUpd");
 			db.AddInParameter(dbCommand, "@ID", DbType.Int64, playerLink.ID);
 			db.AddInParameter(dbCommand, "@State", DbType.String, playerLink.Status);
@@ -420,7 +420,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long Id = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_ST_PlayerPhysicalDesc_InsUpd");
 			db.AddInParameter(dbCommand, "@ID", DbType.Int64, playerPhysical.ID);
 			db.AddInParameter(dbCommand, "@State", DbType.AnsiString, playerPhysical.Status);
@@ -458,7 +458,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			long domPropID = 0;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_DomProp_Insert");
 			db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
 			db.AddInParameter(dbCommand, "@DominantProperty", DbType.Int64, DominantProperty);
@@ -485,7 +485,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			bool isValid = false;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_pl_InformationValidateIdTypes");
 			db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
 			db.AddInParameter(dbCommand, "@EditId", DbType.Int64, editId);
@@ -511,7 +511,7 @@ namespace HA.HALo.WebApp.Business
 		{
 			bool isValid = false;
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("usp_pl_IsPrimaryExist");
 			db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
 			db.AddInParameter(dbCommand, "@EditId", DbType.Int64, editId);

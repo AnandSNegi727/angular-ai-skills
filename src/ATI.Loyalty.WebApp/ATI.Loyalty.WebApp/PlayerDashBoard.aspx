@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="PlayerDashBoard.aspx.cs" Inherits="HA.HALo.WebApp.PlayerDashBoard" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+<%@ Page Language="C#" AutoEventWireup="true" EnableEventValidation="false" CodeBehind="PlayerDashBoard.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerDashBoard" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -133,14 +133,14 @@
                                             History
                                             </div>
                                             <div id="dvTierPtEarn" class="btn GoLeft M2" onclick="LoadTabPage(5,'ctl00_ContentPlaceHolder1_dvTierPtEarn');" runat="server">
-                                                <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %>
+                                                <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %>
                                             Earnings
                                             </div>
                                             <div id="dvOffers" class="btn GoLeft M2" onclick="LoadTabPage(9,'ctl00_ContentPlaceHolder1_dvOffers');" runat="server">
                                                 Offers
                                             </div>
                                             <div id="dvCompEarn" class="btn GoLeft M2" onclick="LoadTabPage(7,'ctl00_ContentPlaceHolder1_dvCompEarn');" runat="server">
-                                                <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameComps %>
+                                                <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps %>
                                             Earnings
                                             </div>
                                             <div id="dvRunningBalance" class="btn GoLeft M2" onclick="LoadTabPage(11,'ctl00_ContentPlaceHolder1_dvRunningBalance');" runat="server">
@@ -153,7 +153,7 @@
                                                 Pending Earnings
                                             </div>
                                             <div id="dvGift" visible="false" class="btn GoLeft M2" onclick="LoadTabPage(13,'ctl00_ContentPlaceHolder1_dvGift');" runat="server">
-                                                <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameGift%>
+                                                <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameGift%>
                                             Earnings
                                             </div>
                                             <div id="dvManagePlayerContactInfo" visible="false" class="btn GoLeft M2" onclick="LoadTabPage(14,'ctl00_ContentPlaceHolder1_dvManagePlayerContactInfo');" runat="server">
@@ -188,7 +188,7 @@
                                             </div>
                                             <div id="dvPBTDownload" class="btn GoLeft M2" onclick="LoadTabPage(24,'ctl00_ContentPlaceHolder1_dvPBTDownload');"
                                                 runat="server">
-                                                <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameBucket%> Transactions
+                                                <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameBucket%> Transactions
                                             </div>
                                             <div id="dvCustomContent1" style="word-break: break-all" class="btn GoLeft M2" onclick="LoadTabPage(25,'ctl00_ContentPlaceHolder1_dvCustomContent1');" runat="server">
                                                 <%--  Custom Content1--%>

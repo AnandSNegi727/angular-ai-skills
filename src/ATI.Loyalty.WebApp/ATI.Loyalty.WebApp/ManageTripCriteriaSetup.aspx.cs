@@ -10,10 +10,10 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp;
+using ATI.Loyalty.WebApp;
 using System.Drawing;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
 using Newtonsoft.Json;
 
 namespace ATI.Loyalty.WebApp

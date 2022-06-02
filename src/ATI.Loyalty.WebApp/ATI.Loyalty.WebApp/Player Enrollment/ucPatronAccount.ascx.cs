@@ -1,5 +1,5 @@
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +10,9 @@ using System.Data;
 using ATI.Loyalty.Common.Shared;
 using dbUtility = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using System.Text;
-using HA.HALo.WebApp.UserControls;
+using ATI.Loyalty.WebApp.UserControls;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPatronAccount : BaseUserControl
     {

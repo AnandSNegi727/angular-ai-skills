@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
 
 
@@ -876,7 +876,7 @@ namespace HA.HALo.WebApp.Player_Enrollment_Configuration
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.MessageControls.ucMessage ucMessage;
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
 
         /// <summary>
         /// hidActiveFilter control.

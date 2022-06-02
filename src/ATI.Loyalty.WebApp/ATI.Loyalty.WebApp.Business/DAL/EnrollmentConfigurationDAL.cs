@@ -12,8 +12,8 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using BUSINESS.DAL.Interface;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -30,7 +30,7 @@ namespace BUSINESS.DAL
         /// </summary>
         public EnrollmentConfigurationDAL()
         {
-            _connectionString = GlobalConstants.HALOCoreCnnString;
+            _connectionString = GlobalConstants.LOYALTYCONNSTRING;
         }
 
         /// <summary>
@@ -52,7 +52,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperties = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AllActiveProperty_Get");
             try
             {
@@ -69,7 +69,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsEnrollment = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_AccountTypeMaster_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, AccountTypeMasterID);
 
@@ -88,7 +88,7 @@ namespace BUSINESS.DAL
         {
             List<EnrollmentTypeField> lstEnrollmentTypeField = new List<EnrollmentTypeField>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EnrollmentTypeField_Get");
@@ -120,7 +120,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsEnrollment = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentType_Get");
             db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, EnrollmentTypeID);
             db.AddInParameter(dbCommand, "@" + GlobalConstants.NAME, DbType.String, EnrollmentName);
@@ -228,7 +228,7 @@ namespace BUSINESS.DAL
             EnrollmentTypeCriteria enrollCriteria = new EnrollmentTypeCriteria();
             enrollCriteria.EnrollmentTypeFieldList = new List<EnrollmentTypeField>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentTypeCriteria_Get");
             db.AddInParameter(dbCommand, "@" + GlobalConstants.ENROLLMENT_TYPE_ID, DbType.Int64, AccountTypeID);
             try
@@ -398,7 +398,7 @@ namespace BUSINESS.DAL
         {
             DuplicateCriteria duplicateCriteria = new DuplicateCriteria();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentDuplicateCriteria_GET");
@@ -432,7 +432,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
                 using (TransactionScope scope = new TransactionScope())
                 {
@@ -474,7 +474,7 @@ namespace BUSINESS.DAL
         {
             List<ExceptionProperty> exceptionPropertylst = new List<ExceptionProperty>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsProperties = new DataSet();
             try
@@ -504,7 +504,7 @@ namespace BUSINESS.DAL
         public static DataSet GetAddressType()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -522,7 +522,7 @@ namespace BUSINESS.DAL
         public static DataSet GetCountryCode()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCountry = new DataSet();
             try
@@ -541,7 +541,7 @@ namespace BUSINESS.DAL
         {
             OtherCriteria otherCriteria = new OtherCriteria();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_EnrollmentOtherCriteria_GET");
@@ -770,7 +770,7 @@ namespace BUSINESS.DAL
         public static DataSet GetIdentificationType(string filterValue)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsAddressType = new DataSet();
             try
@@ -790,7 +790,7 @@ namespace BUSINESS.DAL
         {
             List<IdentificationTypeField> lstIdentificationTypeField = new List<IdentificationTypeField>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_IdentificationType_GET");

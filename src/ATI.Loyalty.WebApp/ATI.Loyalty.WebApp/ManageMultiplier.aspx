@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Multiplier" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageMultiplier.aspx.cs" Inherits="HA.HALo.WebApp.ManageMultiplier" MaintainScrollPositionOnPostback="true" %>
+﻿<%@ Page Title="Multiplier" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageMultiplier.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageMultiplier" MaintainScrollPositionOnPostback="true" %>
 
 <asp:Content ID="ManageMultiplier" ContentPlaceHolderID="head" runat="server">
 

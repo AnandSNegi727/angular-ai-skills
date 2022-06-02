@@ -4,10 +4,10 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.Rules;
-using HA.Lounge.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace LoungeTest
 {

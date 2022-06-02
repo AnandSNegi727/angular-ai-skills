@@ -55,7 +55,7 @@
            
            
             <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" 
-                TypeName="HA.Flex.DAL.RulesDAL">
+                TypeName="ATI.Loyalty.Flex.DAL.RulesDAL">
                 <SelectParameters>
                     <asp:SessionParameter DefaultValue="1" Name="ruleStatus" 
                         SessionField="RuleStatus" Type="Int64" />

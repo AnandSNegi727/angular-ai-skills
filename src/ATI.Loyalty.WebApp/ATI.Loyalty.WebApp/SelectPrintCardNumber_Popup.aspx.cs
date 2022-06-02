@@ -18,12 +18,12 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.Management;
 using System.Net;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Utitlity;
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class SelectPrintCardNumber_Popup : System.Web.UI.Page
     {

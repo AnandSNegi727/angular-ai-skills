@@ -70,6 +70,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player.
+        /// </summary>
+        internal static string CR_LT_PERMISSION_DENIED_ERR_MSG {
+            get {
+                return ResourceManager.GetString("CR_LT_PERMISSION_DENIED_ERR_MSG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error while processing the request. Check logs for more detail..
         /// </summary>
         internal static string ERROR_MESSAGE {

@@ -1,9 +1,9 @@
 using System;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class OptIn_Popup : System.Web.UI.Page
     {

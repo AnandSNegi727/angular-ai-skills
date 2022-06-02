@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.ChoiceCredit;
+using ATI.Loyalty.Lounge.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ucExchangeComp : System.Web.UI.UserControl
     {
@@ -35,8 +35,8 @@ namespace HA.HALo.WebApp
         }
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", Utility.addcalendar(txtEXFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", Utility.addcalendar(txtEXToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXToDate), true);
         }
         private void BindList()
         {
@@ -123,9 +123,9 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private bool ValidConfig()
         {
-            if (Utility.IsRequired(txtName, "Description", lblMessage)) return false;
-            if (Utility.IsValidDecimal(txtExchange, "Momentum Dollar Value", lblMessage)) return false;
-            if (Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtExchange, "Momentum Dollar Value", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, EventArgs e)
@@ -134,8 +134,8 @@ namespace HA.HALo.WebApp
             {
                 ExComp one = new ExComp();
                 one.Name = txtName.Text;
-                one.FromDate = Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
-                one.ToDate = Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
+                one.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
+                one.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
                 //one.Code = txtCode.Text;
                 one.ChoiceCreditValue = Convert.ToInt32(txtChoiceCredit.Text);
                 one.ExchangeValue = Convert.ToDecimal(txtExchange.Text);

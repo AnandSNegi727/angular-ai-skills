@@ -4,21 +4,21 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Text;
 using System.Threading;
 using BUSINESS.SyncPlayer;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Globalization;
 using Ati.Buckets.Models.TVParameters;
 using System.Web.UI;
 using System.Web;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PushPlayerEnrollment_Popup : BasePage
     {

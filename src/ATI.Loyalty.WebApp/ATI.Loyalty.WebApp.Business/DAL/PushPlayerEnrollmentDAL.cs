@@ -1,7 +1,7 @@
 using Ati.Buckets.Models.TVParameters;
 using Entity;
-using HA.Flex.DAL;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.SqlServer.Server;
@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
         public PushPlayerEnrollmentDAL()
         {
           DatabaseProviderFactory factory = new DatabaseProviderFactory();
-          _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+          _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
            _logger = new LogDAL();
         }
         public long GetUserTransactionLogTypeId(string userTransactionLogType)
@@ -64,7 +64,7 @@ namespace BUSINESS.DAL
         {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

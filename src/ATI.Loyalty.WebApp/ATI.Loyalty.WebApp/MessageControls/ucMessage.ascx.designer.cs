@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.MessageControls
+namespace ATI.Loyalty.WebApp.MessageControls
 {
 
 

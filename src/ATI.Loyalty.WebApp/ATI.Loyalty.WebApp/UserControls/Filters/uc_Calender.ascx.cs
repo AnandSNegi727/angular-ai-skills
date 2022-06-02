@@ -9,7 +9,7 @@ using DAL = BUSINESS.DAL;
 using System.Linq;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
-namespace HA.HALo.WebApp.UserControls.Filters
+namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
     public partial class uc_Calender : UserControl, IReportUserControl
     {

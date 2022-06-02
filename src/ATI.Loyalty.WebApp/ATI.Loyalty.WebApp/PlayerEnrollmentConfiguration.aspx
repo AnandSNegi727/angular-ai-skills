@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="PlayerEnrollmentConfiguration.aspx.cs" Inherits="HA.HALo.WebApp.PlayerEnrollmentConfiguration" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="PlayerEnrollmentConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerEnrollmentConfiguration" %>
 
 <%@ Register Src="~/Player Enrollment Configuration/ucIdentification.ascx" TagName="ucIdentification"
     TagPrefix="uc1" %>

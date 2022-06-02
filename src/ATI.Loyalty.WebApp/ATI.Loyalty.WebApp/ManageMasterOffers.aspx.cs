@@ -5,15 +5,15 @@ using BUSINESS.Manager;
 using System.Data;
 using System.Globalization;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.ListControls;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Web.UI;
 using ListItem = System.Web.UI.WebControls.ListItem;
 using Infragistics.Web.UI.GridControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageMasterOffers : System.Web.UI.Page
     {

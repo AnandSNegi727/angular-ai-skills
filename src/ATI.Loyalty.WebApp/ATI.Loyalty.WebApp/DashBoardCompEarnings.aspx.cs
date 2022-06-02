@@ -5,14 +5,14 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Configuration;
 using ATI.Loyalty.Common.Utility.Utilities;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardCompEarnings : System.Web.UI.Page
     {
@@ -99,7 +99,7 @@ namespace HA.HALo.WebApp
             dsCompEarning.Tables[1].Columns.Add("TransactionDateString", typeof(string));
             dsCompEarning.Tables[1].Columns.Add("EarnedString", typeof(string));
 
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
             for (int i = 0; i < dsCompEarning.Tables[0].Rows.Count; i++)
             {

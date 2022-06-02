@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucDashboardAchiever.ascx.cs" Inherits="HA.HALo.WebApp.ucDashboardAchiever" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucDashboardAchiever.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucDashboardAchiever" %>
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
     <asp:UpdatePanel runat="server" UpdateMode="Conditional">
         <ContentTemplate>

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_CustomGridview : BaseUserControl
     {

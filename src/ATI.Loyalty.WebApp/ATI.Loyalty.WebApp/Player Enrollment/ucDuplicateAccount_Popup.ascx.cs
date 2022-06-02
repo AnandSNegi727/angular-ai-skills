@@ -5,13 +5,13 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Manager;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.UserControls;
+using ATI.Loyalty.WebApp.UserControls;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucDuplicateAccount_Popup : BaseUserControl
     {
