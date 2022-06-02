@@ -117,7 +117,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The Loyalty core connection string
         /// </summary>
-        private const string HALO_CORE_CONNECTION_STRING = "LoyaltyConnString";
+        private const string LOYALTY_CONNECTION_STRING = "LoyaltyConnString";
         /// <summary>
         /// The login properties
         /// </summary>
