@@ -23,7 +23,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Form_Get");
                 db.AddInParameter(dbCommand, "@FormId", DbType.Int64, FormID);
                 dsFormTemplate = db.ExecuteDataSet(dbCommand);
@@ -118,7 +118,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("LNG.USP_UC_X_ReasonCode_Get");
                 ds = db.ExecuteDataSet(dbCommand);
             }

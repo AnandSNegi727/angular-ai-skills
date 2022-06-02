@@ -35,7 +35,7 @@ namespace ATI.Loyalty.WebApp.Business
         public ExpirationRulesBucketManager()
         {
             _expirationBucketDAL = new ExpirationRulesBucketDAL();
-            _expiration = new ExpirationDAL(GlobalConstants.HALOCoreCnnString);
+            _expiration = new ExpirationDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

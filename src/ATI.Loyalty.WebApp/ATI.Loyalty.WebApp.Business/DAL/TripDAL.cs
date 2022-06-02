@@ -35,7 +35,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet dsComp = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Get");
 
             if (playerID != 0)
@@ -65,7 +65,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Trips");
 
             if (playerID != 0)
@@ -136,7 +136,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRating");
 
             if (ratingid != 0)
@@ -167,7 +167,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRatingList");
 
             if (playerID != 0)
@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
 
             if (propertyid != 0)
@@ -331,7 +331,7 @@ namespace ATI.Loyalty.WebApp.Business
 
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_InsertUserSetting");
 
             string settingTypeString, settingString;
@@ -376,7 +376,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_GetUserSetting");
 
             if (loginName.Length > 255)
@@ -404,7 +404,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_getActiveTrip");
 
             db.AddInParameter(dbCommand, "@playerID", DbType.Int64, playerID);

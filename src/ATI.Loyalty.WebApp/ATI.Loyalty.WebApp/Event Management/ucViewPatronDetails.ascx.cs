@@ -190,7 +190,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         private PlayerRestriction GetPlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

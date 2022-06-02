@@ -41,7 +41,7 @@ namespace BUSINESS.DAL
         public DataSet GetAllUserAssociatedProperties(string userName)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -68,7 +68,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignCodes(string CampaignCode, string CampaignName, DateTime? StartDate, DateTime? EndDate, List<long> PropertyList)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strpropertyList = string.Join(",", PropertyList);
@@ -97,7 +97,7 @@ namespace BUSINESS.DAL
         public DataSet GetSegmentByCampaign(List<long> CampaignID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strCampaignIDs = string.Join(",", CampaignID);
@@ -123,7 +123,7 @@ namespace BUSINESS.DAL
         public DataSet GetMasterOffersBySegment(List<long> CampaignId, List<long> SegmentIDs)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strSegmentIDs = string.Join(",", SegmentIDs);
@@ -150,7 +150,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignsData(List<long> CampaignId, List<long> SegmentId, List<long> MasterOfferIDs)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strMasterOfferIDs = string.Join(",", MasterOfferIDs) == string.Empty ? null : string.Join(",", MasterOfferIDs);
@@ -248,7 +248,7 @@ namespace BUSINESS.DAL
         public DataSet OfferMasterGetExpiredByAWeek(long propertyId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -276,7 +276,7 @@ namespace BUSINESS.DAL
         public DataSet GetRedemptionsDetails(long? CampaignID, long? SegmentID, long? OfferMasterID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -302,7 +302,7 @@ namespace BUSINESS.DAL
         public long GetRedemptionsDetails(string offerType)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -336,7 +336,7 @@ namespace BUSINESS.DAL
         public DataSet UpdatePlayerOfferStatus(string barCode, DateTime transactionDate, long offerStatus, string updatedBy, long? redeemPropertyId, bool dapOverride)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsPlayerOfferOldData = new DataSet();
             try
@@ -375,7 +375,7 @@ namespace BUSINESS.DAL
         {
             long ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             try
             {

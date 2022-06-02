@@ -270,7 +270,7 @@ namespace ATI.Loyalty.Lounge.DAL
             try
             {             
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                var  db = factory.Create(GlobalConstants.HALOCoreCnnString);                
+                var  db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);                
                
                 if (one.ScheduleID == 0)               
                     spName = "LNG.usp_UC_X_LoungeSchedule_Insert";                
@@ -754,7 +754,7 @@ namespace ATI.Loyalty.Lounge.DAL
         public LoungeListDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public long FindPlayerID(string universalPlayerID)

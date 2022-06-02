@@ -64,7 +64,7 @@ namespace ATI.Loyalty.WebApp
                     bool universalDap = false;
                     if (Session["str_UniversalPlayerID"] != null)
                     {
-                        _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                        _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                         universalDap = _exclusionManager.IsPlayerDap(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), Session["str_UniversalPlayerID"].ToString());
 
                         Url = Url + "?UID=" + Session["str_UniversalPlayerID"].ToString() + "&dap=" + universalDap;

@@ -95,7 +95,7 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["BucketViewCollection"] = value;
         }
 
-        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.HALOCoreCnnString);
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
 
         protected override void Render(HtmlTextWriter writer)
         {
@@ -879,7 +879,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (ReassignData != null && ReassignData.Tables.Count > 0)
                 {
-                    String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                     var ratiolist = ReassignData.Tables[0].AsEnumerable().Where(x => x.Field<short>("BucketViewID") == Convert.ToInt16(ddlBucketName.SelectedValue)).FirstOrDefault();
                     var ratio = ratiolist.Field<decimal>("Ratio");
                     short precision = 1;
@@ -1342,7 +1342,7 @@ namespace ATI.Loyalty.WebApp
             {
                 string transactionType = Convert.ToString(ViewState["TransactionType"]).Trim();
                 long propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromTransactionInitiator(transactionType);
                 playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, objGroupPermission.DAPOVERRIDE);
                 isDap = playerRestriction.IsRestricted;

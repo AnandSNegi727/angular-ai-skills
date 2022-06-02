@@ -20,7 +20,7 @@ namespace ATI.Loyalty.WebApp
 
         #region Variables
         BalanceTransferLogManager objBalanceTransferLogManager = new BalanceTransferLogManager();
-        string connString1 = ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString;
+        string connString1 = ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString;
         #endregion
 
         #region Events

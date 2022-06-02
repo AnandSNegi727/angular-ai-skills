@@ -21,7 +21,7 @@ namespace BUSINESS.DAL
         public static DataSet GetAllUserAssociatedProperties(string userName)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -251,7 +251,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardType()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsPeriodicAwardType = new DataSet();
             try
@@ -268,7 +268,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardTimeframe()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsTimeframe = new DataSet();
             try
@@ -370,7 +370,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardBlackout(PeriodicAwardBlackout objEntity)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsperiodicAwardblackout = new DataSet();
             try

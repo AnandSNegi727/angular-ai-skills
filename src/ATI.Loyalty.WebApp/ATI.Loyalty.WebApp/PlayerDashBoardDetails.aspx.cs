@@ -117,7 +117,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The Loyalty core connection string
         /// </summary>
-        private const string HALO_CORE_CONNECTION_STRING = "HALOCoreCnnString";
+        private const string LOYALTY_CONNECTION_STRING = "LoyaltyConnString";
         /// <summary>
         /// The login properties
         /// </summary>
@@ -420,11 +420,11 @@ namespace ATI.Loyalty.WebApp
             }
 
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 
             if (!IsPostBack)
             {
-                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 lstPlayerPhoneInfo = null;
                 DsTierProgressInfo = null;
                 _printStatus = false;
@@ -598,7 +598,7 @@ namespace ATI.Loyalty.WebApp
                     //BucketBalance = PlayerDAL.GetPlayerDashboardBucketBalance(playerID, Global.DisplayName.DisplayNameBucket);
 
                     PlayerDAL playerDal = new PlayerDAL();
-                    BalanceDAL balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+                    BalanceDAL balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
                     BucketBalancePromo = balanceDAL.GetBucketPromoBalances(playerID, true);
 
                     lstPlayerPhoneInfo = PlayerDAL.getPlayerPhoneInfo(str_UniversalPlayerID);
@@ -1553,7 +1553,7 @@ namespace ATI.Loyalty.WebApp
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerIntrestRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerInterest, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge || Archived)
@@ -1615,7 +1615,7 @@ namespace ATI.Loyalty.WebApp
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge || Archived)
@@ -2837,7 +2837,7 @@ namespace ATI.Loyalty.WebApp
             {
                 long propertyId = Convert.ToInt64(Session[Default_Prop]);
                 long playerId = Convert.ToInt64(Session[Player_Id]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 PlayerRestriction unlockPinRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.UnlockPin, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
                 if (_Deceased || Merge || Archived)

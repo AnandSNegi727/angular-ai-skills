@@ -586,7 +586,7 @@ namespace ATI.Loyalty.WebApp
                                 if (Session[DEFAULT_PROP] != null)
                                 {
                                     _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                                    _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                                     manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, PlayerID, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                                 }
                                 _Dap = manageGroupRestricted.IsRestricted;
@@ -716,7 +716,7 @@ namespace ATI.Loyalty.WebApp
                         if (Session[DEFAULT_PROP] != null)
                         {
                             _propertyId = Convert.ToInt64(base.Session[DEFAULT_PROP]);
-                            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                             manageGroupRestricted = _exclusionManager.GetPlayerRestriction(_propertyId, playerId, Restrictions.EnrollInGroup, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                         }
                         dap = manageGroupRestricted.IsRestricted;

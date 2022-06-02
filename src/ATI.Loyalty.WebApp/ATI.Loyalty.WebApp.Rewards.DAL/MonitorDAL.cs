@@ -54,7 +54,7 @@ namespace ATI.Loyalty.Flex.DAL
         public MonitorDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
         public List<ServiceInfo> GetServiceInfos(string dummy)
         {

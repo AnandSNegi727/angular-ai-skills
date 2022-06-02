@@ -644,7 +644,7 @@ namespace ATI.Loyalty.WebApp
                     Session[GlobalConstants.EnrollmentPropertyString] = null;
                     DisableClendar = false;
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
@@ -4452,7 +4452,7 @@ namespace ATI.Loyalty.WebApp
         void PrindCard(int count)
         {
             string script = string.Empty;
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
             hdnPlayer.Value = Convert.ToString(PlayerId);
 
@@ -4602,7 +4602,7 @@ namespace ATI.Loyalty.WebApp
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

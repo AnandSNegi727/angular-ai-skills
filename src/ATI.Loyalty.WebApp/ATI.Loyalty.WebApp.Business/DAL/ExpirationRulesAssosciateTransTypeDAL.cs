@@ -30,7 +30,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsTrans = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_TransactionTypesWithoutExpirationRules_Get");
             if (ExpirationRuleID != 0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64);
@@ -51,7 +51,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsTrans = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRuleTransactionTypeXRef_Get");
             if(ExpirationRuleID!=0)
                 db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, ExpirationRuleID);

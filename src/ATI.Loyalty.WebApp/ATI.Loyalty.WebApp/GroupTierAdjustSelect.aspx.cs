@@ -129,7 +129,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void lnkTab3_Click(object sender, EventArgs e)
         {
-            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             SessionInfo objgetSessionInfo = new SessionInfo();
             objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
             if (webTabGroupTier.SelectedIndex == 3)
@@ -377,7 +377,7 @@ namespace ATI.Loyalty.WebApp
 
         private void InsertBulkData(DataTable dt)
         {
-            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             try
             {
                 SessionInfo objgetSessionInfo = new SessionInfo();

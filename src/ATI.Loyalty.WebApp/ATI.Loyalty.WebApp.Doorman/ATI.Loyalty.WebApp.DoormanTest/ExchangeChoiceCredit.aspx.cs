@@ -15,8 +15,8 @@ namespace LoungeTest
         SqlDbConnectFactory conn;
         protected void Page_Load(object sender, EventArgs e)
         {
-            string HALOcnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
-            conn = new SqlDbConnectFactory(HALOcnn);
+            string LoyaltyConnString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+            conn = new SqlDbConnectFactory(LoyaltyConnString);
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];

@@ -106,7 +106,7 @@ namespace ATI.Loyalty.WebApp
 
         private DataSet FormatGiftPoints(DataSet ds)
         {
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             for (int i = 0; i < ds.Tables.Count; i++)
             {
                 DataTable table = ds.Tables[i];

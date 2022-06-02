@@ -23,7 +23,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierProgress_get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
@@ -46,7 +46,7 @@ namespace ATI.Loyalty.WebApp.Business
             TierImageInfo objTierImageInfo = null;
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("MOB.USP_UC_X_CardTierImage_GetByKey");
 
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, TierID);
@@ -78,7 +78,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("MOB.UC_X_CardTierImage_GetAllActive");
 
             try
@@ -95,7 +95,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("MOB.USP_UC_X_CardTierImage_Insert");
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, objTierImageInfo.TierID);
             db.AddInParameter(dbCommand, "@BigImage", DbType.Binary, objTierImageInfo.BigImage);

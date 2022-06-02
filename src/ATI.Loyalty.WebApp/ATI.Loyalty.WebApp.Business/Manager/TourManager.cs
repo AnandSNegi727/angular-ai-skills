@@ -53,10 +53,10 @@ namespace BUSINESS.Manager
         {
             _scheduleTourDal = new ScheduledTourDAL();
             _agreementDal = new AgreementsDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
             _configBucketDAL = new ConfigBucketDetailDAL();
             _timeZoneWrapper = new TimeZoneWrapper();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace BUSINESS.Manager
                     associatedPlayers.Add(new TourPlayerDetails() { PlayerID = playerID.Value });
                 }
 
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
 
                 if (associatedOffer != null && associatedOffer.PromoAmount > 0 && bucketInfos.Any(x => x.IsFreeplay))

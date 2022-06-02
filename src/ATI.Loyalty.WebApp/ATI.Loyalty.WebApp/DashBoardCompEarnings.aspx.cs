@@ -99,7 +99,7 @@ namespace ATI.Loyalty.WebApp
             dsCompEarning.Tables[1].Columns.Add("TransactionDateString", typeof(string));
             dsCompEarning.Tables[1].Columns.Add("EarnedString", typeof(string));
 
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
             for (int i = 0; i < dsCompEarning.Tables[0].Rows.Count; i++)
             {

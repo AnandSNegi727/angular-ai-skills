@@ -79,7 +79,7 @@ namespace BUSINESS.DAL
         public AwardsPrizeDetailDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -611,7 +611,7 @@ namespace BUSINESS.DAL
 
         public void InsertPrizeDetailsInBulk(DataTable lstPrizeDetails)
         {                      
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

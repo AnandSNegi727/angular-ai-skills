@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp
             Restrictions restriction;
             try
             {
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromRatingTypeId(ratingTypeId);
                 return _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, dapOverride);
             }

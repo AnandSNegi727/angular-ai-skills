@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     {
         #region Private Members
 
-        private const string XcCnnString = "HALOCoreCnnString";
+        private const string XcCnnString = "LoyaltyConnString";
 
         #endregion
 

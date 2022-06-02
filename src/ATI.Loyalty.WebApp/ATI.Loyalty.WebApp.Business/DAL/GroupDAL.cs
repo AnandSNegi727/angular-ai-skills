@@ -20,7 +20,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             var objReturn = new List<GroupDetail>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -69,7 +69,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -305,7 +305,7 @@ namespace ATI.Loyalty.WebApp.Business
         public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
         {
             long saved;
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

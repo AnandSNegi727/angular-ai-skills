@@ -230,7 +230,7 @@ namespace BUSINESS.ReportFilterHelper
             return status;
         }
         public static string ConnectionString { get; } =
-           ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+           ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
         private static long SessionUserId
         {

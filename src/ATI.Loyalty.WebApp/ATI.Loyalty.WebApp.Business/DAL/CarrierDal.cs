@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
             DataSet dsCarrierSummary = null;
             DataTable dt = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetCarrierSummary]");
 
             try
@@ -58,7 +58,7 @@ namespace BUSINESS.DAL
         {
             Carrier carrierObj = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetCarrier]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, carrierId);
             try
@@ -127,7 +127,7 @@ namespace BUSINESS.DAL
         {
             long carrierId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertCarrier]");
             PopulateCommandParams(carrierObj, db, dbCommand);
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, carrierObj.CreatedBy);
@@ -150,7 +150,7 @@ namespace BUSINESS.DAL
         public void UpdateCarrierDetails(Carrier carrierObj)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateCarrier]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, carrierObj.ID);
             db.AddInParameter(dbCommand, "@MainAddressID", DbType.Int64, carrierObj.MainAddressID);

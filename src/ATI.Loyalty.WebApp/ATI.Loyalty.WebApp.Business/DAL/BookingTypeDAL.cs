@@ -98,7 +98,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<BcoBookingTypeInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_BookingType_Get");
 
             if (objEntity.ID > 0)

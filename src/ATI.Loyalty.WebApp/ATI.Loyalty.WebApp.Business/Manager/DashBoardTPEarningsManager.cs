@@ -30,7 +30,7 @@ namespace ATI.Loyalty.WebApp.Business
         public DashBoardTPEarningsManager()
         {
             _dashboardTPEarningDAL = new DashBoardTPEarningsDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

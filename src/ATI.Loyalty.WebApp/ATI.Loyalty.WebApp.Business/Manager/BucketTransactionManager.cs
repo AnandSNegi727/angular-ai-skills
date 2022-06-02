@@ -21,7 +21,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         public BucketTransactionManager()
         {
-            _commonDAL = new PennUnivDBDB(GlobalConstants.HALOCoreCnnString);
+            _commonDAL = new PennUnivDBDB(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         #endregion

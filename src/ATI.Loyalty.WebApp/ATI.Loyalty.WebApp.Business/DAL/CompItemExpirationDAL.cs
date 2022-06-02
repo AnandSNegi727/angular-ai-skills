@@ -28,7 +28,7 @@ namespace BUSINESS.DAL
         public CompItemExpirationDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
         }
         public List<TimePeriodEntity> GetTimePeriodOptions(bool isHourRequired)
@@ -169,7 +169,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
@@ -270,7 +270,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

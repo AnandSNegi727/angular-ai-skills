@@ -28,7 +28,7 @@ namespace BUSINESS.DAL
             List<SocialNetworkType> socialNetworks = new List<SocialNetworkType>();
             DataSet dsSocial = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_SocialType_GetAll");
             db.AddInParameter(dbCommand, "@SocialType", DbType.String, socialTypeName);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, active);

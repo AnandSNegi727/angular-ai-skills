@@ -526,7 +526,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 Session[STR_UNIVERSAL_PLAYER_ID] = str_UniversalPlayerID.ToUpper().Trim();
                 // DisplayOverride();
-                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
                 hidplayer.Value = Convert.ToString(Session[STR_UNIVERSAL_PLAYER_ID]);
 
                 if (!IsPostBack)
@@ -648,7 +648,7 @@ namespace ATI.Loyalty.WebApp
                                 if (playerID != 0)
                                 {
                                     ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
-                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                                     objPin.PlayerID = playerID;
                                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     objPin.GetPin();
@@ -1301,7 +1301,7 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private List<PlayerRestriction> GetPlayerRestriction(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

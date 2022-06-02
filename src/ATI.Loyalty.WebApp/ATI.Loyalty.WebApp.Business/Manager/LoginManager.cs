@@ -313,7 +313,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="userName"></param>
         public void AddUpdateUserLogin(string domain, string userName, List<string> adGroups)
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             List<UserLoginDataStore> userLogins = new List<UserLoginDataStore>();
             UserLoginDataStore userLogin = new UserLoginDataStore();
             userLogin.Domain = domain;
@@ -326,7 +326,7 @@ namespace ATI.Loyalty.WebApp.Business
 
         public UserLoginDataStore GetLoginDetails(string domain, string userName)
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             UserLoginDataStore details = new UserLoginDataStore();
             details = userLoginDAL.GetLoginDetails(domain, userName);
             return details;
@@ -334,7 +334,7 @@ namespace ATI.Loyalty.WebApp.Business
 
         public IList<UserLoginDataStore> GetUserLogin()
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             IList<UserLoginDataStore> details = new List<UserLoginDataStore>();
             details = userLoginDAL.GetUserLogin();
             return details;

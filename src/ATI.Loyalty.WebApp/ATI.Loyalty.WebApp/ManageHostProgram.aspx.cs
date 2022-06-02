@@ -977,7 +977,7 @@ namespace ATI.Loyalty.WebApp
                     if (Session[DEFAULT_PROPERTY] != null)
                     {
                         propertyId = Convert.ToInt64(Session[DEFAULT_PROPERTY]);
-                        _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                        _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                         hostRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.AssignHost, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                     }
                     dap = hostRestricted.IsRestricted;
@@ -2631,7 +2631,7 @@ namespace ATI.Loyalty.WebApp
 
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

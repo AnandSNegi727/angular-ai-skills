@@ -92,7 +92,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Property_GetByName]");
             if (!string.IsNullOrEmpty(name))
             {
@@ -118,7 +118,7 @@ namespace BUSINESS.DAL
         {
             long result = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_UPDATE]");
             try
@@ -141,7 +141,7 @@ namespace BUSINESS.DAL
             {
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_INSERT]");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);

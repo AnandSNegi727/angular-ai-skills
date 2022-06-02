@@ -48,7 +48,7 @@ namespace ATI.Loyalty.WebApp
         GroupPermissionInfo _objGroupPermission;
         readonly PrizeRedemptionDAL _dal = new PrizeRedemptionDAL();
         readonly AwardPrizeReturnDAL _awardPrizeDal = new AwardPrizeReturnDAL();
-        readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString()));
+        readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
         protected DataRow dsRedeem;
         UC_X_OverrideType overrideType = new UC_X_OverrideType();
         IExclusionManager _exclusionManager;
@@ -1295,7 +1295,7 @@ namespace ATI.Loyalty.WebApp
         public void PrintRedeemPrize(long voucherId, long prizeRedemptionDetailId)
         {
             string universalPlayerID = Session[UNIVERAL_PLAYER_ID].ToString();
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             string prntTemplate = universalPlayerID + "$" + voucherId.ToString() + "$" + prizeRedemptionDetailId.ToString();
             string script = "printAwardRedeemPrize('" + prntTemplate + "', '" + hidkey.Value + "'); ";
             ScriptManager.RegisterStartupScript(this, this.GetType(), "PrintRedeemPrize", script, true);
@@ -1547,7 +1547,7 @@ namespace ATI.Loyalty.WebApp
                 lblPinValidation.Text = string.Empty;
                 ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin()
                 {
-                    connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+                    connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                     PlayerID = PlayerId,
                     EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
                 };
@@ -1883,7 +1883,7 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(string universalPlayerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, universalPlayerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

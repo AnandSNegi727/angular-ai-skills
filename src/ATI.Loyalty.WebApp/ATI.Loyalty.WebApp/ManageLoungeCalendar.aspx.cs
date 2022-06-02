@@ -127,7 +127,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                 conn = new SqlDbConnectFactory(loungecnn);
                 if (hidCurrentMonth.Value == "")
                 {

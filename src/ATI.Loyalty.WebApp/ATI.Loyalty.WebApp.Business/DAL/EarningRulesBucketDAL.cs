@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsEarningRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             dsEarningRules = db.ExecuteDataSet(dbCommand);
             return dsEarningRules;
@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsEarningRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Get");
             db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64,lEaringRuleId);
             dsEarningRules = db.ExecuteDataSet(dbCommand);
@@ -59,7 +59,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRule_Delete_New");
                 db.AddInParameter(dbCommand, "@EarningRuleID", DbType.Int64, lEaringRuleId);
                 ret = db.ExecuteNonQuery(dbCommand);

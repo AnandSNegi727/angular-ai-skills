@@ -155,7 +155,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             List<ADGroup> adgroupDetails = new List<ADGroup>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 string conn = db.ConnectionString;

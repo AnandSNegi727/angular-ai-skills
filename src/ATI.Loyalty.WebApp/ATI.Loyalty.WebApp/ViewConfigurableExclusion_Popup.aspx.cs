@@ -1064,7 +1064,7 @@ namespace ATI.Loyalty.WebApp
 		/// <param name="statusCodeId">The status code identifier.</param>
 		private void BindExclusionPlanNames(List<string> planNames, int? exclusionPlanNameId = null, long? playerId = null, long? statusCodeId = null)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			var allplanNames = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
 			bool isExclusionPlanNameEnable = !allplanNames.IsNullOrEmpty();
 			lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
@@ -1129,7 +1129,7 @@ namespace ATI.Loyalty.WebApp
 
 		private void ClearCache(string universalPlayerId, long propertyId)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			_exclusionManager.RebuildPlayerRestrictions(propertyId, universalPlayerId);
 		}
 	}

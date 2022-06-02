@@ -29,7 +29,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public ConfigADGroupDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
         }
 
@@ -44,7 +44,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             List<ADGroup> list = new List<ADGroup>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Get");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -84,7 +84,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             long savedID = 0;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
 
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Insert");
@@ -123,7 +123,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             long savedID = 0;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroupWebApp_Update");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -159,7 +159,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             int deleted = 0;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_U_ADGroup_Delete");
             db.AddInParameter(dbCommand, "@ADGroupID", DbType.Int64, ADGroupID);
@@ -194,7 +194,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
@@ -227,7 +227,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public List<ADGroupProperty> GetADGroupPropertyList(long ADGroupID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             List<ADGroupProperty> adGroupPropertyList = new List<ADGroupProperty>();
 
@@ -265,7 +265,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public DataSet GetAllActiveProperties()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
 
@@ -285,7 +285,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public DataSet GetPropertyListByADGroups(string ADGroupIds, string ADGroupNames)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
             DataSet allProperties = new DataSet();
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupPropXref_Get");
@@ -312,7 +312,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         public bool SaveCompLimits(ADGroup adGroup)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_AdGroupCompLimits_mrg");
             int ret = 0;
 

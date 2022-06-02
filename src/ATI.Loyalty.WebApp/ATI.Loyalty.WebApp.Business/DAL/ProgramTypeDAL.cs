@@ -25,7 +25,7 @@ namespace BUSINESS.DAL
         //public static DataSet GetProgramTypeListData(string ProgramTypeName, bool? active)
         //{
         //    DataSet dsProgram = new DataSet();
-        //    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+        //    Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
         //    DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_Get");
         //    db.AddInParameter(dbCommand, "@ID", DbType.String, ProgramTypeName);
         //    try
@@ -109,7 +109,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<ProgramType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramType_Get");
 
             if (objEntity.ID > 0)
@@ -154,7 +154,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<ProgramSubType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ProgramSubType_GetAll");
 
             if (objEntity.ProgramSubTypeId > 0)

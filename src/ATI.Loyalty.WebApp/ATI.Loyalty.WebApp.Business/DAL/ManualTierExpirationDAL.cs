@@ -88,7 +88,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool isValid = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationBatch_GetLatestStatus");
 
             try
@@ -110,7 +110,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool isValid = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationDetail_ErrorStatus");
 
             try
@@ -133,7 +133,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long BatchID = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierExpirationBatch_GetLatestId");
 
             try
@@ -156,7 +156,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
             try
             {
@@ -179,7 +179,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool isValid = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TierExpiration_Exist");
 
             try
@@ -200,7 +200,7 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet GetManualTierExpiratinConfigValue()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsManualTier = new DataSet();
             try

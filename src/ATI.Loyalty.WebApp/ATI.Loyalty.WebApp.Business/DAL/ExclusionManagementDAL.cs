@@ -19,7 +19,7 @@ namespace BUSINESS.DAL
     public class ExclusionManagementDAL : IExclusionManagementDAL
     {
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         private const string OUTPUT_PARAM = "@Success";
         private const int ExclusionTimeOut = 120; // set 2 minutes
         #endregion
