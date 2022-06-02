@@ -21,7 +21,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsReportFilter = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_ReportFilters_sel");
             if (reportID != 0)
             {

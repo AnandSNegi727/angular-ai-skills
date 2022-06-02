@@ -21,7 +21,7 @@ namespace ATI.Loyalty.Flex.DAL
         /// </summary>
         Database db;
 
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
 
         /// <summary>
         /// The logger
@@ -36,7 +36,7 @@ namespace ATI.Loyalty.Flex.DAL
             logger = new LogDAL();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
         }
 

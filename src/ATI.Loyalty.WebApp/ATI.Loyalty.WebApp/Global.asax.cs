@@ -122,7 +122,7 @@ namespace ATI.Loyalty.WebApp
 			try
 			{
 				//For token refresh
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 				var _logger = LoggingManagerSerilog.Log;
 				var _clientConfiguration = new ApiClientConfiguration(_logger, connectionString).GetClientConfiguration();
 				var _baseApi = new BaseApiClient(_clientConfiguration, _logger);

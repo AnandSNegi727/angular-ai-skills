@@ -30,7 +30,7 @@ namespace ATI.Loyalty.Flex.DAL
         public AchieverDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logDAL = new LogDAL();
         }
 

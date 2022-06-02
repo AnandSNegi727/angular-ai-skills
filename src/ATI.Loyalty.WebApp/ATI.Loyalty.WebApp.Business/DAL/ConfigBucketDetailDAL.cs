@@ -19,7 +19,7 @@ namespace ATI.Loyalty.WebApp.Business
 		{
 			DataSet dsAllProperty = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_GetActive");
 			dsAllProperty = db.ExecuteDataSet(dbCommand);
 			return dsAllProperty;
@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp.Business
 		{
 			DataSet dsBucket = new DataSet();
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Bucket_Get");
 			dsBucket = db.ExecuteDataSet(dbCommand);
 			return dsBucket;

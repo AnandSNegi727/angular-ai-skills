@@ -27,7 +27,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetTour]");
                 db.AddInParameter(dbCommand, "@TourID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -69,7 +69,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetScheduledToursByPlayerId]");
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
 
@@ -122,7 +122,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertTour]");
                 PopulateCommandParams(tour, db, dbCommand);
                 tourID = db.ExecuteNonQuery(dbCommand);
@@ -146,7 +146,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTour]");
                 PopulateCommandParams(tour, db, dbCommand);
                 tourID = db.ExecuteNonQuery(dbCommand);

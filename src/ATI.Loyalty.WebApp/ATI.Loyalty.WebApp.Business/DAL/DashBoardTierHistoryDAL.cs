@@ -25,7 +25,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_getTierStatusHistory");
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, "PlayerID", DbType.Int64, PlayerID);

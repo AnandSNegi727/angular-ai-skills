@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp
 		GroupPermissionInfo _objGroupPermission;
 		readonly AwardPrizeReturnDAL _dal = new AwardPrizeReturnDAL();
 		readonly PrizeRedemptionDAL _dalPrizeRedemption = new PrizeRedemptionDAL();
-		readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString()));
+		readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 		string prizelst = string.Empty;
 		UC_X_OverrideType overrideType = new UC_X_OverrideType();
 		PlayerManager objPlayerManager = new PlayerManager();
@@ -1161,7 +1161,7 @@ namespace ATI.Loyalty.WebApp
 		/// <returns></returns>
 		private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
 			return playerRestricted;
 		}
@@ -1261,7 +1261,7 @@ namespace ATI.Loyalty.WebApp
 			{
 				ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin()
 				{
-					connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+					connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
 					PlayerID = PlayerId,
 					EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
 				};

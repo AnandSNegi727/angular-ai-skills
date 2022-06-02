@@ -267,7 +267,7 @@ namespace ATI.Loyalty.WebApp
                     _Deceased = false;
                     _TempPlayer = false;
                     _IsMergeVictim = false;
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
                     hidplayer.Value = Convert.ToString(Session["str_UniversalPlayerID"]);
                     long _lnPropId = Convert.ToInt64(Session[DEFAULTPROP]);
                     _playerId = Convert.ToInt64(Session["PlayerId"].ToString());

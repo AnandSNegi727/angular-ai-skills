@@ -251,7 +251,7 @@ namespace BUSINESS.DAL
             DataSet dsTransaction = new DataSet();
             int timeout = 1200; // 20 Min CommandTimeOut as Reprocess might take time.
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(timeout)))

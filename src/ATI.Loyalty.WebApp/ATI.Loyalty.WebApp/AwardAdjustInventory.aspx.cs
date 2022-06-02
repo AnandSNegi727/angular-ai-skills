@@ -25,7 +25,7 @@ namespace ATI.Loyalty.WebApp
         readonly AwardsEventDAL _dalEvent = new AwardsEventDAL();
         readonly AwardsPrizeDetailDAL _dalPrize = new AwardsPrizeDetailDAL();
         readonly AwardsAdjustInventoryDAL _dal = new AwardsAdjustInventoryDAL();
-        readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString()));
+        readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 
         private long EventDefinitionId
         {

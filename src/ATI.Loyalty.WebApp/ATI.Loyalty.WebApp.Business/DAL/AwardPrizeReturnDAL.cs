@@ -50,7 +50,7 @@ namespace BUSINESS.DAL
         public AwardPrizeReturnDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -119,7 +119,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand cmd = db.GetStoredProcCommand(AWA_UCPL_PrizeRedemptionDetail_ByID);
                 db.AddInParameter(cmd, "@PrizeRedemptionID", DbType.Int64, prizeRedemptionID);
                 if(prizeId>0)

@@ -93,7 +93,7 @@ namespace ATI.Loyalty.WebApp
         public void PrintRedeemPrize(long voucherId, long prizeRedemptionDetailId)
         {
             string universalPlayerID = Session["str_RedeemUniversalPlayerID"].ToString();
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             string prntTemplate = universalPlayerID + "$" + voucherId.ToString() + "$" + prizeRedemptionDetailId.ToString();
             string script = "printAwardRedeemPrize('" + prntTemplate + "');";
             ScriptManager.RegisterStartupScript(this, this.GetType(), "PrintRedeemPrize", script, true);

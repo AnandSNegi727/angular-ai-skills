@@ -47,7 +47,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             _dashboardOfferDAL = new DashBoardOfferDAL();
             _configBucketDAL = new ConfigBucketDetailDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

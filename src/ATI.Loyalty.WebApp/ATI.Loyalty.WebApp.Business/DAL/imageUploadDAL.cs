@@ -20,7 +20,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         {
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Insert");
             int result = 0;
 
@@ -49,7 +49,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         {
             byte[] objArray = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Get");
             
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);

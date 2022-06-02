@@ -24,7 +24,7 @@ namespace BUSINESS.DAL
         public PrefrenceCategoryDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         public long Insert_PreferenceCategory(PreferenceCategoryEntity entity)

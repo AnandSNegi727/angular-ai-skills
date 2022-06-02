@@ -92,7 +92,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                string connect = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                string connect = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
 
                 if (Session["PlayerId"] != null)
                 {

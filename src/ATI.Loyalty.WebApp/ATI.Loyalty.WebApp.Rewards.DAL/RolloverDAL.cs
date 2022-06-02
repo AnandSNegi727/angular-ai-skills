@@ -19,7 +19,7 @@ namespace ATI.Loyalty.Flex.DAL
         public RolloverDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
         }
 

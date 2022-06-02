@@ -29,7 +29,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             //db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
             dsProperty = db.ExecuteDataSet(dbCommand);
@@ -49,7 +49,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsGameTypes = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GameType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsGameTypes = db.ExecuteDataSet(dbCommand);
@@ -70,7 +70,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsRateTypes = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_RatingType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsRateTypes = db.ExecuteDataSet(dbCommand);

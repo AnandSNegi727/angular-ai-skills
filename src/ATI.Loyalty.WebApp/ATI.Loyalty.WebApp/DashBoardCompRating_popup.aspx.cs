@@ -45,7 +45,7 @@ namespace ATI.Loyalty.WebApp
         private void BindDataGrid(int iTierDetailId)
         {
             int iRatingsId = 0;
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             try
             {
                 var dsTierDetails = new DataSet();

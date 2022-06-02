@@ -9,7 +9,7 @@ namespace ATI.Loyalty.WebApp.CommonHelper
 	public static class BucketApiHandler
 	{
         public static string ConnectionString { get; } =
-            ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
 		public static long SessionUserId
 		{

@@ -19,7 +19,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
     /// <seealso cref="BUSINESS.Interfaces.IConfigurationPropertyDAL" />
     class ConfigurationPropertyDAL : IConfigurationPropertyDAL
     {
-        string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+        string LoyaltyDBConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
         #region New Get/Ins/Upd/Del
         /// <summary>

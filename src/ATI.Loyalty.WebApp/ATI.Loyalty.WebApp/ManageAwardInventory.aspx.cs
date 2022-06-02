@@ -20,7 +20,7 @@ namespace ATI.Loyalty.WebApp
         #region ALL CODE
         protected void Page_Load(object sender, EventArgs e)
         {
-            string HALOcnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+            string HALOcnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
             //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
             conn = new SqlDbConnectFactory(HALOcnn);
             if (Session["GROUPPERMISSIONS"] != null)

@@ -18,7 +18,7 @@ namespace BUSINESS.Utitlity
 		private static long _sessionUserId = 0;
 		private static readonly ILogger Logger = LoggingManagerSerilog.Log;
         public static string ConnectionString { get; } =
-            ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
         private static BucketApiAccessLayer BucketApiAccessLayer => new BucketApiAccessLayer(ConnectionString, _sessionUserId);
 

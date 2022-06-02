@@ -82,7 +82,7 @@ namespace ATI.Loyalty.WebApp
 
             // Create and add new connection string setting for web.config
             ConnectionStringSettings appDatabase = new ConnectionStringSettings();
-            appDatabase.Name = GlobalConstants.HALOCoreCnnString;
+            appDatabase.Name = GlobalConstants.LOYALTYCONNSTRING;
             appDatabase.ProviderName = PROVIDE_NMAE;
             appDatabase.ConnectionString = connectionString.Replace(@"\", "\\");
 

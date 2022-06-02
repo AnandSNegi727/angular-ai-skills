@@ -66,7 +66,7 @@ namespace ATI.Loyalty.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.LOYALTYCONNSTRING);
             _universalDAL = new PennUnivDBDB();
         }
 
