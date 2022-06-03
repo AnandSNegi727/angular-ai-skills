@@ -1,8 +1,8 @@
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Utility.Utilities;

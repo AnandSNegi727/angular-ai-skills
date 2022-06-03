@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
+namespace DoormanTest {
     
     
     public partial class webDialog {
@@ -55,6 +55,6 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucAVCriteria ucAVCriteria1;
+        protected global::DoormanTest.ucAVCriteria ucAVCriteria1;
     }
 }

@@ -4,14 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Flex.Data.Rules;
-using ATI.Loyalty.Lounge.Data;
-using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.Rewards.Data.Rules;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Rewards.Data.Achiever;
 using ATI.Loyalty.WebApp.Entity;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ManageAchieverList : System.Web.UI.Page
     {

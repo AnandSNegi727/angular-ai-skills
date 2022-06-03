@@ -4,14 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Rewards.Data.Rules;
 using ATI.Loyalty.WebApp.Entity;
 
-namespace LoungeTest
+namespace DoormanTest
 {
-    public partial class ManageFlexRuleList : System.Web.UI.Page
+    public partial class ManageRewardsRuleList : System.Web.UI.Page
     {
         GroupPermissionInfo objGroupPermission;
         SessionInfo objSessionInfo;
@@ -94,7 +94,7 @@ namespace LoungeTest
 
         }
 
-        protected void btnbtnFlexRuleEdit_Click(object sender, ImageClickEventArgs e)
+        protected void btnRewardsRuleEdit_Click(object sender, ImageClickEventArgs e)
         {
             ImageButton btnEdit = sender as ImageButton;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -104,7 +104,7 @@ namespace LoungeTest
 
         }
 
-        protected void btnbtnFlexRuleDelete_Click(object sender, ImageClickEventArgs e)
+        protected void btnRewardsRuleDelete_Click(object sender, ImageClickEventArgs e)
         {
             ImageButton btnEdit = sender as ImageButton;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -114,7 +114,7 @@ namespace LoungeTest
             BindGrid((RuleStatus)Convert.ToInt64(hidStatus.Value));
         }
 
-        protected void btnAddFlexRule_Click(object sender, ImageClickEventArgs e)
+        protected void btnAddRewardsRule_Click(object sender, ImageClickEventArgs e)
         {
             Response.Redirect(string.Format("ManageFlexRule.aspx?ID=0"));
         }

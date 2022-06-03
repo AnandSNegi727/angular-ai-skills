@@ -1,6 +1,6 @@
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.DAL.Interfaces;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.DAL.Interfaces;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;

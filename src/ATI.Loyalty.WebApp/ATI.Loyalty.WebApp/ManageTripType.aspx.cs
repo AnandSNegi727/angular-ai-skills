@@ -11,7 +11,7 @@ using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Common;

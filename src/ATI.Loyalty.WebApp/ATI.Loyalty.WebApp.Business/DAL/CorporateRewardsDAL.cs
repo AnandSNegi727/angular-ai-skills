@@ -518,7 +518,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                     {
                         Amount = SafeDataUtil.SafeDecimal(reader["Earned"]),
                         ExpirationDate = SafeDataUtil.SafeDateTime(reader["ExpirationDateTime"]),
-                        FlexRuleId = SafeDataUtil.SafeLong(reader["FlexRuleId"]),
+                        RewardsRuleId = SafeDataUtil.SafeLong(reader["FlexRuleId"]),
                         GamingDate = SafeDataUtil.SafeDateTime(reader["GamingDate"]),
                         Location = SafeDataUtil.SafeString(reader["PropertyName"]),
                         OutletId = 0, //Earning doesn't contain OutletId

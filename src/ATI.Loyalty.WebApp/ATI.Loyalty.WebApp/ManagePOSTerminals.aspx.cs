@@ -1,7 +1,7 @@
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;

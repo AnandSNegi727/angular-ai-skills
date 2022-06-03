@@ -91,7 +91,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet dsTrip = new DataSet();
             try
             {
-                using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = "USP_UC_PL_TripHistory_Trips", CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -290,7 +290,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet dsTrip = new DataSet();
             try
             {
-                using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = "EB.usp_TripHistoryBuildGrid_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                     {

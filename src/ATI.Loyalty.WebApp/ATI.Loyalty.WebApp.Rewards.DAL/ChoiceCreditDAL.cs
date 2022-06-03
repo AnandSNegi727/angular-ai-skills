@@ -1,15 +1,15 @@
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Flex.DAL.ActivityEvents;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
-using ATI.Loyalty.Flex.Data.Config;
+using ATI.Loyalty.Rewards.DAL.ActivityEvents;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Rewards.Data.Config;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.ServiceModel;
 
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     /// <summary>
     /// 

@@ -11,7 +11,7 @@ namespace ATI.Loyalty.WebApp
 {
 
 
-    public partial class ManageFlexRuleList
+    public partial class ManageRewardsRuleList
     {
 
         /// <summary>
@@ -78,13 +78,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.UpdatePanel UpdPnlRwrdRule;
 
         /// <summary>
-        /// btnAddFlexRule control.
+        /// btnAddRewardsRule control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnAddFlexRule;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddRewardsRule;
 
         /// <summary>
         /// lblMessage control.
@@ -123,13 +123,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnDD;
 
         /// <summary>
-        /// hdnFlexId control.
+        /// hdnRewardsId control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hdnFlexId;
+        protected global::System.Web.UI.WebControls.HiddenField hdnRewardsId;
 
         /// <summary>
         /// hidStatus control.

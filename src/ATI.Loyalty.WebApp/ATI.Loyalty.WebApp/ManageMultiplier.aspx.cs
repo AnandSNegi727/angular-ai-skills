@@ -21,7 +21,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using Dal = BUSINESS.DAL;
 
 namespace ATI.Loyalty.WebApp
@@ -1840,7 +1840,7 @@ namespace ATI.Loyalty.WebApp
 			DateTime StartDate = new DateTime();
 			try
 			{
-				StartDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+				StartDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
 			}
 			catch
 			{
@@ -1851,7 +1851,7 @@ namespace ATI.Loyalty.WebApp
 			DateTime EndDate = new DateTime();
 			try
 			{
-				EndDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+				EndDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
 			}
 			catch
 			{

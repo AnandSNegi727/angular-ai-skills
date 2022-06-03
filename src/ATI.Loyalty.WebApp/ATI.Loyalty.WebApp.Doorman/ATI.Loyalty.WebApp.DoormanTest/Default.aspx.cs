@@ -1,21 +1,17 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Sql;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Lounge.DAL;
-using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Doorman.Data;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Web.UI;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class _Default : System.Web.UI.Page
-    {
-        //const string loungecnn = "server=.\\HADVLOCAL;Database=HALOCoreDB1;User ID=lawsservice;Password=Penn.adv11;pooling=true;Max Pool Size=100";
-        //const string loungecnn = "data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
-        //SqlDbConnectFactory conn = new SqlDbConnectFactory(loungecnn);
-        //htmlMonth month = new htmlMonth();
+    {       
 
         GroupPermissionInfo objGroupPermission;
 
@@ -116,7 +112,7 @@ namespace LoungeTest
         private void displaymonth()
         {
             month.month = Convert.ToDateTime(hidCurrentMonth.Value);
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<ScheduleObject> ones = dal.GetLoungeSchedule(Convert.ToInt64(hidLoungeScheduleID.Value), null);
             ScheduleObject one = ones[0];
             month.SetSchedule(one);
@@ -135,7 +131,7 @@ namespace LoungeTest
 
         private void BindLocation()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             string adsgroup = Session["ADGroupList"] as string;
             List<LocationObject> list = dal.GetLocationList(adsgroup);
             ddlLocation.DataSource = list;
@@ -147,8 +143,8 @@ namespace LoungeTest
 
         private void BindLounge(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> list = dal.GetLoungeList(null, PropertyID);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
             ddlLounge.DataSource = list;
             ddlLounge.DataTextField = "Name";
             ddlLounge.DataValueField = "ID";
@@ -231,7 +227,7 @@ namespace LoungeTest
         {
             //if (hidLoungeScheduleID.Value != "")
             //{
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<ScheduleObject> ones = dal.GetLoungeSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
             ScheduleObject one;
             if (ones == null || ones.Count==0 )
@@ -279,7 +275,7 @@ namespace LoungeTest
         protected void lstOverrideEvent_SelectedIndexChanged(object sender, EventArgs e)
         {
             hidLoungeOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<OverrideScheduleObject> ones = dal.GetLoungeOverrideSchedule(Convert.ToInt64(hidLoungeOverrideScheduleID.Value), null);
             txtEventName.Text = ones[0].Name;
             txtFrom.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].StartTime);
@@ -295,7 +291,7 @@ namespace LoungeTest
         }
         protected void btnDeleteEvent_Click(object sender, ImageClickEventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             OverrideScheduleObject one = new OverrideScheduleObject();
             one.OverrideScheduleID = Convert.ToInt64(hidLoungeOverrideScheduleID.Value);
             one.UpdatedBy = "Lounge";
@@ -310,7 +306,7 @@ namespace LoungeTest
         }
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             if (pnlOverride.Visible)
             {
 
@@ -414,7 +410,7 @@ namespace LoungeTest
                 return false;
             }
 
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
             foreach (OverrideScheduleObject two in twos)
             {
@@ -494,7 +490,7 @@ namespace LoungeTest
 
         private void BindLocation2()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             string adsgroup = Session["ADGroupList"] as string;
             List<LocationObject> list = dal.GetLocationList(adsgroup);
             ddlLocation2.DataSource = list;
@@ -512,8 +508,8 @@ namespace LoungeTest
         }
         private void BindManageLounge(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> list = dal.GetLoungeList(null, PropertyID);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
             lstLounge.DataSource = list;
             lstLounge.DataTextField = "Name";
             lstLounge.DataValueField = "ID";
@@ -522,8 +518,8 @@ namespace LoungeTest
         protected void lstLounge_SelectedIndexChanged(object sender, EventArgs e)
         {
             hidLoungeID.Value = lstLounge.SelectedValue;
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
             txtLoungeName.Text = ones[0].Name;
             txtNonGamingCompPrice.Text = string.Format("{0}", ones[0].NonGamingCompPrice);
             txtRevenueCenter.Text = ones[0].RevenueCenter;
@@ -533,9 +529,9 @@ namespace LoungeTest
         }
         protected void btnDeleteLounge_Click(object sender, ImageClickEventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
 
-            LoungeObject one = new LoungeObject();
+            DoormanObject one = new DoormanObject();
             one.ID = Convert.ToInt64(hidLoungeID.Value);
             one.Active = false;
                 //one.Name = txtLoungeName.Text;
@@ -552,10 +548,10 @@ namespace LoungeTest
         }
         protected void btnSaveLounge_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             if (ValidLounge())
             {
-                LoungeObject one = new LoungeObject();
+                DoormanObject one = new DoormanObject();
                 if (hidLoungeID.Value == "")
                 {
                     one.ID = 0;

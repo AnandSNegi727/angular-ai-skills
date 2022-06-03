@@ -1,7 +1,7 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Prize;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Prize;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

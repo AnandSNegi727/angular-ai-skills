@@ -7,7 +7,7 @@ using System.Web.SessionState;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Business;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public class Global : System.Web.HttpApplication
     {

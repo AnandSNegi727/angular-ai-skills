@@ -237,7 +237,7 @@ namespace ATI.Loyalty.WebApp
                         ConfigInfo objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                         if (objInfo != null)
                         {
-                            PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                            PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                         }
                         long ret = 0;
                         _lnPropId = Convert.ToInt64(Session[DEFAULT_PROP]);

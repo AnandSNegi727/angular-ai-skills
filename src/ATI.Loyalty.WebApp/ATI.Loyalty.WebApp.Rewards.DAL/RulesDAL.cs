@@ -1,6 +1,6 @@
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.Rules;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Data;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class RulesDAL
     {
@@ -750,7 +750,7 @@ namespace ATI.Loyalty.Flex.DAL
         /// <param name="inactivateallrule">if set to <c>true</c> [inactivateallrule].</param>
         /// <param name="viewAllRules">if set to <c>true</c> [view all rules].</param>
         /// <returns></returns>
-        public List<ATI.Loyalty.Flex.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
+        public List<ATI.Loyalty.Rewards.Data.Rules.Rule> ListRules(long ruleStatus, string assignedProperties, bool viewPropRuleOnly, bool inactivatePropRuleOnly, bool inactivateallrule, bool viewAllRules = true)
         {
             RuleStatus one = (RuleStatus)ruleStatus;
             bool? activeFlag = false;

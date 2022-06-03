@@ -7,7 +7,7 @@ using BUSINESS.ExtendedBucketModels;
 using ATI.Loyalty.WebApp.Business;
 using System.Collections.Generic;
 using System.Linq;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Web.UI.WebControls;
 using System.Reflection;
 using System.Drawing;

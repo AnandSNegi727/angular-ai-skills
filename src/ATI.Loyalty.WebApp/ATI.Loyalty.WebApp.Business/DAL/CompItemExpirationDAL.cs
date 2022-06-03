@@ -2,7 +2,7 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.CompItemExpiration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;

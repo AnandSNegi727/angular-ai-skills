@@ -5,7 +5,7 @@ using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.Business

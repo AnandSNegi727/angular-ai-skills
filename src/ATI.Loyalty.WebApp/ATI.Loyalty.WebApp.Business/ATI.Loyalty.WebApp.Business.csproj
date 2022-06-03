@@ -426,7 +426,7 @@
     <Compile Include="DAL\Interface\IProfitabilityDAL.cs" />
     <Compile Include="DAL\Interface\ISystemSettingsDal.cs" />
     <Compile Include="DAL\Interface\ITransactionTypeDal.cs" />
-    <Compile Include="DAL\IPushPlayerEnrollmentDAL.cs" />
+    <Compile Include="DAL\IDeliveryPlayerEnrollmentDAL.cs" />
     <Compile Include="DAL\LetterTemplateTokenDAL.cs" />
     <Compile Include="DAL\LogoDAL.cs" />
     <Compile Include="DAL\ManageBaseReinvestmentDal.cs" />
@@ -476,7 +476,7 @@
     <Compile Include="DAL\PropertyGroupDAL.cs" />
     <Compile Include="DAL\PropertyNetworkRangeDAL.cs" />
     <Compile Include="DAL\PurgeExceptionDAL.cs" />
-    <Compile Include="DAL\PushPlayerEnrollmentDAL.cs" />
+    <Compile Include="DAL\DeliveryPlayerEnrollmentDAL.cs" />
     <Compile Include="DAL\RainmakerPropertyConfigurationDAL.cs" />
     <Compile Include="DAL\ReportConfigurationDAL.cs" />
     <Compile Include="DAL\ReportFilterDAL.cs" />
@@ -623,7 +623,7 @@
     <Compile Include="Manager\ProgramTypeManager.cs" />
     <Compile Include="Manager\BucketTransactionManager.cs" />
     <Compile Include="Manager\PropertyNetworkRangeManager.cs" />
-    <Compile Include="Manager\PushPlayerEnrollmentManager.cs" />
+    <Compile Include="Manager\DeliveryPlayerEnrollmentManager.cs" />
     <Compile Include="Manager\RainmakerPropertyManager.cs" />
     <Compile Include="Manager\ReportConfigurationManager.cs" />
     <Compile Include="Manager\ReportFilterManager.cs" />

@@ -3,7 +3,7 @@ using System;
 using System.Text;
 using System.Web.UI.WebControls;
 
-namespace ATI.Loyalty.Lounge.Common
+namespace ATI.Loyalty.Doorman.Common
 {
     public static class Utility
     {

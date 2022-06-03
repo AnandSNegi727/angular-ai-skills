@@ -4,9 +4,9 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Rewards.Data.Rules;
 using ATI.Loyalty.WebApp.Entity;
 using System.Text.RegularExpressions;
 using Infragistics.Web.UI.LayoutControls;
@@ -17,7 +17,7 @@ namespace ATI.Loyalty.WebApp
     /// Manage Flex Rule List Class
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ManageFlexRuleList : System.Web.UI.Page
+    public partial class ManageRewardsRuleList : System.Web.UI.Page
     {
         #region Private Constants
         private const string RULE_STATUS = "RuleStatus";
@@ -64,7 +64,7 @@ namespace ATI.Loyalty.WebApp
 
             if (!objGroupPermission.BUILDPROPRULES && !objGroupPermission.BUILDRULES)
             {
-                btnAddFlexRule.Visible = false;
+                btnAddRewardsRule.Visible = false;
             }
         }
 
@@ -113,11 +113,11 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnbtnFlexRuleEdit control.
+        /// Handles the Click event of the btnbtnRewardsRuleEdit control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        protected void btnbtnFlexRuleEdit_Click(object sender, ImageClickEventArgs e)
+        protected void btnRewardsRuleEdit_Click(object sender, ImageClickEventArgs e)
         {
             ImageButton btnEdit = sender as ImageButton;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -128,28 +128,28 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnbtnFlexRuleDelete control.
+        /// Handles the Click event of the btnbtnRewardsRuleDelete control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        protected void btnbtnFlexRuleDelete_Click(object sender, ImageClickEventArgs e)
+        protected void btnRewardsRuleDelete_Click(object sender, ImageClickEventArgs e)
         {
             Button btnEdit = sender as Button;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            hdnFlexId.Value = Convert.ToString(one.RuleID);
+            hdnRewardsId.Value = Convert.ToString(one.RuleID);
             String Ruletext = Convert.ToString(one.RuleString);
             lblconfirmText.Text = "Are you sure you want to Inactivate this Rewards Rule? Click Yes to Inactivate or No to Cancel.";
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchRewardRuleListPopUp", "LaunchRewardRuleListPopUp('Manage Rewards Rules');", true);
         }
 
         /// <summary>
-        /// Handles the Click event of the btnAddFlexRule control.
+        /// Handles the Click event of the btnAddRewardsRule control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        protected void btnAddFlexRule_Click(object sender, EventArgs e)
+        protected void btnAddRewardsRule_Click(object sender, EventArgs e)
         {
             Session["RuleReadOnly"] = false;
             Response.Redirect(string.Format("ManageFlexRule.aspx?ID=0"));
@@ -214,11 +214,11 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnFlexRuleEdit control.
+        /// Handles the Click event of the btnRewardsRuleEdit control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnFlexRuleEdit_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleEdit_Click(object sender, EventArgs e)
         {
             Button btnEdit = sender as Button;
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
@@ -229,15 +229,15 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnFlexRuleEdit control.
+        /// Handles the Click event of the btnRewardsRuleCopy control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnFlexRuleCopy_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleCopy_Click(object sender, EventArgs e)
         {
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Rule one = (Rule)item.Row.DataItem;
-            hdnFlexId.Value = Convert.ToString(one.RuleID);
+            hdnRewardsId.Value = Convert.ToString(one.RuleID);
             hdnIsCopy.Value = "1";
             Session["RuleReadOnly"] = false;
             lblconfirmText.Text = string.Format(COPY_RULE_CONFIRMATIONMESSAGE, one.RuleName);
@@ -255,7 +255,7 @@ namespace ATI.Loyalty.WebApp
             GridRecordItem item = ((Infragistics.Web.UI.TemplateContainer)(((System.Web.UI.Control)(sender)).Parent)).Item as GridRecordItem;
             Infragistics.Web.UI.GridControls.GridRecord gridRecord = (GridRecord)item.Row;
             Rule one = (Rule)gridRecord.DataItem;
-            hdnFlexId.Value = Convert.ToString(one.RuleID);
+            hdnRewardsId.Value = Convert.ToString(one.RuleID);
             hdnIsCopy.Value = "0";
             lblconfirmText.Text = "Are you sure you want to Inactivate this Rewards Rule? Click Yes to Inactivate or No to Cancel.";
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchRewardRuleListPopUp", "LaunchRewardRuleListPopUp('Manage Rewards Rules');", true);
@@ -270,14 +270,14 @@ namespace ATI.Loyalty.WebApp
         {
             if (hdnIsCopy.Value == "1")
             {
-                Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}&Mode=Copy", hdnFlexId.Value));
+                Response.Redirect(string.Format("ManageFlexRule.aspx?ID={0}&Mode=Copy", hdnRewardsId.Value));
             }
             else
             {
                 RulesDAL rulesDal = new RulesDAL();
-                rulesDal.DeleteRule(Convert.ToInt64(hdnFlexId.Value), objSessionInfo.LoginName, false);
+                rulesDal.DeleteRule(Convert.ToInt64(hdnRewardsId.Value), objSessionInfo.LoginName, false);
                 BindGrid((RuleStatus)Convert.ToInt64(hidStatus.Value));
-                hdnFlexId.Value = "";
+                hdnRewardsId.Value = "";
             }
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshUrl", "RefreshUrl();", true);
         }
@@ -291,7 +291,7 @@ namespace ATI.Loyalty.WebApp
         {
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divRewardRuleListPopup');", true);
             lblconfirmText.Text = string.Empty;
-            hdnFlexId.Value = "";
+            hdnRewardsId.Value = "";
         }
 
         /// <summary>
@@ -320,10 +320,10 @@ namespace ATI.Loyalty.WebApp
         private void BindGrid(RuleStatus one)
         {
             Session[RULE_STATUS] = Convert.ToInt64(one);
-            Session[VIEW_PROP_RULE_ONLY] = objGroupPermission.VIEWPROPFLEXRULES && !objGroupPermission.VIEWFLEXRULES;
+            Session[VIEW_PROP_RULE_ONLY] = objGroupPermission.VIEWPROPREWARDSRULES && !objGroupPermission.VIEWREWARDSRULES;
             Session[INACTIVATE_PROP_RULE_ONLY] = objGroupPermission.INACTIVATEPROPRULES && !objGroupPermission.INACTIVATERULES;
             Session[INACTIVATE_ALL_RULE] = objGroupPermission.INACTIVATERULES;
-            Session[VIEW_ALL_RULES] = objGroupPermission.VIEWFLEXRULES;
+            Session[VIEW_ALL_RULES] = objGroupPermission.VIEWREWARDSRULES;
             this.wdgList.ClearDataSource();
             this.wdgList.DataSourceID = ODS_RULE;
             this.wdgList.DataBind();
