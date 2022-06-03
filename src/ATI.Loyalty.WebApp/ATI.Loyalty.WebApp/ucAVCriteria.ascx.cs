@@ -4,8 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
 namespace ATI.Loyalty.WebApp
 {

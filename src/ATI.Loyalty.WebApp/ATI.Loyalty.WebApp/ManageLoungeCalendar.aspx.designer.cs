@@ -11,7 +11,7 @@ namespace ATI.Loyalty.WebApp
 {
 
 
-    public partial class ManageLoungeCalendar
+    public partial class ManageDoormanCalendar
     {
 
         /// <summary>
@@ -33,31 +33,31 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnOverride;
 
         /// <summary>
-        /// btnManageLounge control.
+        /// btnManageDoorman control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnManageLounge;
+        protected global::System.Web.UI.WebControls.LinkButton btnManageDoorman;
 
         /// <summary>
-        /// btnManageLoungeTier control.
+        /// btnManageDoormanTier control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnManageLoungeTier;
+        protected global::System.Web.UI.WebControls.LinkButton btnManageDoormanTier;
 
         /// <summary>
-        /// btnManageLoungeList control.
+        /// btnManageDoormanList control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnManageLoungeList;
+        protected global::System.Web.UI.WebControls.LinkButton btnManageDoormanList;
 
         /// <summary>
         /// lblSubHeader control.

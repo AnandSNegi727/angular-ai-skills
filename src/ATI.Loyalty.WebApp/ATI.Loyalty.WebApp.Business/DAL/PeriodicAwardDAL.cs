@@ -43,7 +43,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = USPUcXPeriodicAwardIns, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -91,7 +91,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = USPUcXPeriodicAwardUpd, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -139,7 +139,7 @@ namespace BUSINESS.DAL
             var objReturn = new List<PeriodicAward>();
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = UspUcXPeriodicAwardGetAll, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {

@@ -1,7 +1,7 @@
 using BUSINESS.DAL;
 using BUSINESS.PlayerArchivalStatusModels;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;

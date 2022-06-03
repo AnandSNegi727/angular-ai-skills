@@ -2,8 +2,8 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -581,7 +581,7 @@ namespace ATI.Loyalty.WebApp
                         objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                         if (objInfo != null)
                         {
-                            PlayerMode = (int)objPin.PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                            PlayerMode = (int)objPin.PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                         }
 
                         if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)

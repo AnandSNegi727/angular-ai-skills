@@ -6,8 +6,8 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Entity;
 using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
 namespace ATI.Loyalty.WebApp
 {

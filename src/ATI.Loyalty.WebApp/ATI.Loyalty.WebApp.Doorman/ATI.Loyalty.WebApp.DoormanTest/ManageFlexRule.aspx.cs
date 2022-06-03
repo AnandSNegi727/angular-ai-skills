@@ -4,14 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Rules;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Rules;
+using ATI.Loyalty.Doorman.Common;
 using ATI.Loyalty.WebApp.Entity;
 
-namespace LoungeTest
+namespace DoormanTest
 {
-    public partial class ManageFlexRule : System.Web.UI.Page
+    public partial class ManageRewardsRule : System.Web.UI.Page
     {
         GroupPermissionInfo objGroupPermission;
         SessionInfo objSessionInfo;

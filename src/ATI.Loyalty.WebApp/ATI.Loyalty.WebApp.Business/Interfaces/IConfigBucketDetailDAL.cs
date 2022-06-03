@@ -1,4 +1,4 @@
-using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using System.Collections.Generic;
 using System.Data;
 

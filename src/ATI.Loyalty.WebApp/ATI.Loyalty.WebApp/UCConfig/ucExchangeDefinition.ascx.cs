@@ -4,9 +4,9 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -86,8 +86,8 @@ namespace ATI.Loyalty.WebApp
         #region Add/Edit/Save/Delete
         private bool ValidConfig()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsSelected(ddlTier, "Tier", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtMaxPeriodExchange, "Maximum Monthly Exchange Value", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsSelected(ddlTier, "Tier", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtMaxPeriodExchange, "Maximum Monthly Exchange Value", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, EventArgs e)

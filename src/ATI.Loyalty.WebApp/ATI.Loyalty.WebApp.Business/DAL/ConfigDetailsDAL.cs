@@ -691,8 +691,8 @@ namespace ATI.Loyalty.WebApp.Business
 
                             if (strConfigCode.ToUpper() == "LAWS_ENGINE_TOTAL_PLAYERMOD")
                             {
-                                string LAWS_ENGINE_PLAYERMOD = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
-                                objInfo.LAWS_ENGINE_PLAYERMOD = Convert.ToInt32(LAWS_ENGINE_PLAYERMOD);
+                                string PATRONLOGIX_ENGINE_PLAYERMOD = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.PATRONLOGIX_ENGINE_PLAYERMOD = Convert.ToInt32(PATRONLOGIX_ENGINE_PLAYERMOD);
                             }
                             if (strConfigCode.ToUpper() == "PINCHANGEVERIFY")
                             {
@@ -701,8 +701,8 @@ namespace ATI.Loyalty.WebApp.Business
                             }
                             if (strConfigCode.ToUpper() == "FLEXACTIVE")
                             {
-                                string FLEXACTIVE = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
-                                objInfo.FLEXACTIVE = Convert.ToString(FLEXACTIVE);
+                                string REWARDSACTIVE = DataParser.GetSafeString(dataReader, "ConfigValue1", string.Empty);
+                                objInfo.REWARDSACTIVE = Convert.ToString(REWARDSACTIVE);
                             }
                             if (strConfigCode.ToUpper() == "SINGLEPROPERTYMODE")
                             {
