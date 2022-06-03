@@ -1,35 +1,19 @@
+using Api.ResponseModel;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Reflection;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using System.Windows;
-using Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.Entity;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
-using Api.ResponseModel;
-using Ati.Buckets.Models.Enums;
-using System.Text.RegularExpressions;
-using ATI.Loyalty.Flex.DAL;
-using BUSINESS.DAL;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared;
-using Ati.Buckets.Models.BO.TripConfiguration;
+using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -194,8 +178,8 @@ namespace ATI.Loyalty.WebApp
                     #region Trip 
                     TripDefinition tripDefinition = new TripDefinition
                     {
-                        Name = txtTripName.Text,
-                        Description = txtTripDescription.Text,
+                        Name = txtTripName.Text.Trim(),
+                        Description = txtTripDescription.Text.Trim(),
                         Active = chkActive.Checked,
                         InactivityDays = Convert.ToInt32(txtInactivity.Text),
                         MaxDays = Convert.ToInt32(txtMaxDays.Text),
@@ -308,6 +292,7 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     result = ApiHelper.RestApiAccess.CreateTrip(tripDefinition);
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4&trpId={result}");
                 }
 
                 if (result > 0)
@@ -404,8 +389,8 @@ namespace ATI.Loyalty.WebApp
                     TripsModelsRef.TripDefinition tripDefinition = ApiHelper.RestApiAccess.GetTripById(Convert.ToInt64(lstTrips.SelectedValue));
                     if (tripDefinition != null)
                     {
-                        if (!string.Equals(tripDefinition.Name, txtTripName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
-                            || !string.Equals(tripDefinition.Description, txtTripDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                        if (!string.Equals(tripDefinition.Name, txtTripName.Text, StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(tripDefinition.Description, txtTripDescription.Text, StringComparison.OrdinalIgnoreCase)
                             || !tripDefinition.TripTypeMasterID.Equals(Convert.ToInt64(ddlTripType.SelectedValue))
                             || !tripDefinition.MaxDays.Equals(Convert.ToInt32(txtMaxDays.Text))
                             || !tripDefinition.InactivityDays.Equals(Convert.ToInt32(txtInactivity.Text))

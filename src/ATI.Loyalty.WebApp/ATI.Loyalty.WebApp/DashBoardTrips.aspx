@@ -16,6 +16,7 @@
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
+    <link href="CSS/dashboard-trips.css" rel="stylesheet" />
 
     <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -162,25 +163,7 @@
         function HideRefresh() {
             document.getElementById('<%=btnLineGraph.ClientID%>').style.display = 'none';
         }
-       <%-- function AskConfirmation1() {
-            document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'none';
-            if (document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display == 'block') {
-                document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'none';
-            }
-            else {
-                document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'block';
-            }
-        }--%>
-
-       <%-- function AskConfirmation2() {
-            document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'none';
-            if (document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display == 'block') {
-                document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'none';
-            }
-            else {
-                document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'block';
-            }
-        }--%>
+      
         function ValidateInputs() {
 
             var txtto = document.getElementById('<%=txtTo.ClientID%>');
@@ -340,12 +323,6 @@
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Trip History" />
                 </li>
             </ul>
-
-            <%--<div class="card-tools">
-                <button type="button" class="btn btn-tool mt-1" data-card-widget="maximize">
-                    <i class="fas fa-expand"></i>
-                </button>
-            </div>--%>
         </div>
 
         <div id="lifeToTrpHstry" runat="server" class="card-body" style="min-height: 680px;">
@@ -507,7 +484,7 @@
                                                     <%  }
                                                     %>
                                                     <% } %>
-                                                       <% }
+                                                    <% }
                                                     %>
 
 
@@ -550,7 +527,7 @@
 
                                                     <% }%>
 
-                                                   <%--Seeded Bucket Tier Point --%>
+                                                    <%--Seeded Bucket Tier Point --%>
                                                     <% if (Regex.IsMatch(_totalTripDetails.TierPoints, ATI.Loyalty.Common.Shared.GlobalConstants.INSIDE_PARENTHESIS_REGEX))
                                                         { %>
 
@@ -568,7 +545,7 @@
                                                     </tr>
 
                                                     <% }
-                                                     %>
+                                                    %>
 
 
                                                     <%ATI.Loyalty.WebApp.Entity.GroupPermissionInfo objGroupPermission = (ATI.Loyalty.WebApp.Entity.GroupPermissionInfo)Session["GROUPPERMISSIONS"];
@@ -765,7 +742,7 @@
 
                                                                     else if (buckets.BucketCategory.Equals("Comp", StringComparison.InvariantCultureIgnoreCase))
                                                                     {
-                                                                        if (buckets.CompRedeemed != 0 )
+                                                                        if (buckets.CompRedeemed != 0)
                                                                         {
                                                             %>
 
@@ -1032,92 +1009,91 @@
                 </ContentTemplate>
             </asp:UpdatePanel>
         </div>
-    </div>
 
-    <div id="plyrTripHstry" class="card-body" runat="server" visible="false">
-        <asp:Panel ID="pnlTripGridDisplay" runat="server">
-            <div id="dvTripGridDisplay">
-                <div class="dbTripsEntireBox" id="divGraph2" runat="server">
-                    <ucUserSeletedGraph:ucTripHisotryUserSelectGraph ID="ucUserSeletedGraph" runat="server" />
-                </div>
-                <div id="divGraph1" runat="server" class="row">
+        <div id="plyrTripHstry" class="card-body" runat="server" visible="false">
+            <asp:Panel ID="pnlTripGridDisplay" runat="server">
+                <div id="dvTripGridDisplay">
+                    <div class="dbTripsEntireBox" id="divGraph2" runat="server">
+                        <ucUserSeletedGraph:ucTripHisotryUserSelectGraph ID="ucUserSeletedGraph" runat="server" />
+                    </div>
+                    <div id="divGraph1" runat="server" class="row">
 
-                    <div class="col-12 col-sm-12">
-                        <div class="card card-widget">
-                            <div class="card-header">
-                                <h3 class="card-title">PLAYER TRIP HISTORY - Lifetime Trips for Slot Ratings at &nbsp;<asp:Label ID="lblDefaultProperty" runat="server"></asp:Label></h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                        <i class="fas fa-expand"></i>
-                                    </button>
+                        <div class="col-12 col-sm-12">
+                            <div class="card card-widget">
+                                <div class="card-header">
+                                    <h3 class="card-title">PLAYER TRIP HISTORY - Lifetime Trips for Slot Ratings at &nbsp;<asp:Label ID="lblDefaultProperty" runat="server"></asp:Label></h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="card-body">
-                               <div class="row" style="min-height: 327px;">
+                                <div class="card-body">
+                                    <div class="row" style="min-height: 327px;">
 
-                                    <div class="col-3 col-md-3 border-right">
-                                        <asp:UpdatePanel ID="updCharCriteria" runat="server">
-                                            <ContentTemplate>
-                                                <div class="form-group">
-                                                    Choose a Pre-Set View
+                                        <div class="col-3 col-md-3 border-right">
+                                            <asp:UpdatePanel ID="updCharCriteria" runat="server">
+                                                <ContentTemplate>
+                                                    <div class="form-group">
+                                                        Choose a Pre-Set View
                                                 <asp:DropDownList ID="ddlPreSetView" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable"
                                                     OnSelectedIndexChanged="ddlPreSetView_SelectedIndexChanged1">
                                                 </asp:DropDownList>
-                                                </div>
-                                                <div class="form-group">
-                                                    Buckets
+                                                    </div>
+                                                    <div class="form-group">
+                                                        Buckets
                                               <asp:DropDownList ID="ddlChartBuckets" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlPreSetView_SelectedIndexChanged1">
                                               </asp:DropDownList>
-                                                </div>
-                                                <div class="form-group">
-                                                    <%--<label style="font-weight: bold;">Create a custom View</label>--%>
-                                                    <div class="row">
-                                                        <div class="col col-md" id="dvCustomStrtDateChart" runat="server" visible="false">
-                                                            From
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <%--<label style="font-weight: bold;">Create a custom View</label>--%>
+                                                        <div class="row">
+                                                            <div class="col col-md" id="dvCustomStrtDateChart" runat="server" visible="false">
+                                                                From
                                                     <div class="input-group date datePicker" id="fromDate" data-target-input="nearest">
                                                         <asp:TextBox ID="txtfrom" placeholder="From" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#fromDate" onchange="DisplayRefresh"></asp:TextBox>
                                                         <div class="input-group-append" data-target="#fromDate" data-toggle="datetimepicker">
                                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                         </div>
                                                     </div>
-                                                        </div>
-                                                        <div class="col col-md" id="dvCustomEndDateChart" runat="server" visible="false">
-                                                            To      
+                                                            </div>
+                                                            <div class="col col-md" id="dvCustomEndDateChart" runat="server" visible="false">
+                                                                To      
                                                       <div class="input-group date datePicker" id="toDate" data-target-input="nearest">
                                                           <asp:TextBox ID="txtTo" placeholder="To" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#toDate" onchange="DisplayRefresh"></asp:TextBox>
                                                           <div class="input-group-append" data-target="#toDate" data-toggle="datetimepicker">
                                                               <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                           </div>
                                                       </div>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
 
-                                                <div class="form-group float-right">
-                                                    <asp:Button CssClass="btn btn-sm btn-info" ID="btnLineGraph" runat="server" OnClientClick="return ValidateInputs();"
-                                                        BorderStyle="None" OnClick="btnLineGraph_Click" Text="Refresh Chart" />
-                                                </div>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-                                    </div>
+                                                    <div class="form-group float-right">
+                                                        <asp:Button CssClass="btn btn-sm btn-info" ID="btnLineGraph" runat="server" OnClientClick="return ValidateInputs();"
+                                                            BorderStyle="None" OnClick="btnLineGraph_Click" Text="Refresh Chart" />
+                                                    </div>
+                                                </ContentTemplate>
+                                            </asp:UpdatePanel>
+                                        </div>
 
 
-                                    <div class="col-9 col-md-9 displayNone">
-                                        <asp:UpdatePanel runat="server" ID="upd3">
-                                            <ContentTemplate>
+                                        <div class="col-9 col-md-9 displayNone">
+                                            <asp:UpdatePanel runat="server" ID="upd3">
+                                                <ContentTemplate>
 
-                                                <div id="dvMsg" style="position: absolute; width: 569px; height: 250px; background-color: white; display: none;">
-                                                    <table>
-                                                        <tr>
-                                                            <td align="center" valign="middle" style="height: 250px; width: 570px;">
-                                                                <h4>No Activity</h4>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
+                                                    <div id="dvMsg" style="position: absolute; width: 569px; height: 250px; background-color: white; display: none;">
+                                                        <table>
+                                                            <tr>
+                                                                <td align="center" valign="middle" style="height: 250px; width: 570px;">
+                                                                    <h4>No Activity</h4>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
 
-                                                <div class="row" style="max-width:1100px; overflow:auto;height:325px">
-                                                    <%--<div class="col-8 col-md-8">--%>
+                                                    <div class="row" style="max-width: 1100px; overflow: auto; height: 325px">
+                                                        <%--<div class="col-8 col-md-8">--%>
                                                         <igch:UltraChart ID="UltraChart1" runat="server" ChartType="LineChart" Version="10.3"
                                                             CandleChart-HighLowVisible="True" Height="300px" Width="806px">
                                                             <Legend Visible="True" BorderThickness="0">
@@ -1208,30 +1184,30 @@
                                                             <Border Color="206, 207, 206" />
                                                             <Tooltips EnableFadingEffect="True" />
                                                         </igch:UltraChart>
-                                                    <%--</div>--%>
-                                                    <%--<div class="col col-md">--%>
+                                                        <%--</div>--%>
+                                                        <%--<div class="col col-md">--%>
                                                         <asp:CheckBoxList ID="chkBoxListParameters" runat="server" AutoPostBack="True" OnSelectedIndexChanged="chkBoxListParameters_SelectedIndexChanged"
                                                             RepeatColumns="1" RepeatDirection="Horizontal" CellPadding="1" CellSpacing="5" />
-                                                    <%--</div>--%>
-                                                </div>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
+                                                        <%--</div>--%>
+                                                    </div>
+                                                </ContentTemplate>
+                                            </asp:UpdatePanel>
+                                        </div>
+
+
                                     </div>
-
-
                                 </div>
+
                             </div>
-
                         </div>
+
                     </div>
-
                 </div>
-            </div>
-        </asp:Panel>
+            </asp:Panel>
+        </div>
     </div>
-
+    
     <%--Rating type Modal Pop up--%>
-
     <div id="divRatingPopup" class="modal fade">
         <div class="modal-dialog">
             <div class="modal-content">

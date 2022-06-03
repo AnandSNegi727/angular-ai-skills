@@ -3,7 +3,6 @@
 <%@ Register TagPrefix="igE" Namespace="Infragistics.Web.UI.EditorControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 
 
-
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -16,64 +15,20 @@
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-
-<style type="text/css">
-    .dbTripAll {
-        width: 24%;
-        display: inline-block;
-        vertical-align: top;
-    }
-
-    #DivHeaderRow {
-        display: none;
-    }
-
-    .dbTripsLabel {
-        font-weight: bold;
-    }
-
-    .divdbTripThin select, .divdbTripThinRight select {
-        width: 100%;
-    }
-
-    .dbTripStatic50 {
-        width: 50px;
-        display: inline-block;
-    }
-
-    .dbTripsEntireBox {
-        background: #D6D5D4;
-    }
-
-    .divdbTripsel2 {
-        height: 140px;
-        background: #fff;
-        overflow-y: auto;
-        padding: 5px;
-    }
-
-    #tdTripsTheGraph {
-        height: 300px;
-        overflow: auto;
-    }
-
-   
-</style>
-
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
                 <div class="card card-widget">
 
-                    <div class="card-header">
+                 <%--   <div class="card-header">
                         <h3 class="card-title">Player Trip History</h3>
                         <div class="card-tools">
                             <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                 <i class="fas fa-expand"></i>
                             </button>
                         </div>
-                    </div>
+                    </div>--%>
 
                     <div class="card-body">
                         <div class="row">
@@ -167,54 +122,6 @@
 
                             </div>
 
-                            <div class="divdbTripsel2 from-group border rounded p-2" style="display:none">
-
-                                <div>
-                                    <asp:CheckBox ID="ckDataNumDays" Text="# of Days Played" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkAdjusted" runat="server" Text="Adjusted" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkAwardRedeemed" runat="server" Text="Award Redeemed" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataTierPoints" Text="Tier Points" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataDisComp" Text="Discretionary Comps Redeemed" runat="server" CssClass="form-check dbTripAll" Visible="false" />
-                                    <asp:CheckBox ID="ckDataTotalAc" Text="Total Actual" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataTotalTheo" Text="Total Theo" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ChkCompIssued" Text="Comp Issued" runat="server" CssClass="form-check dbTripAll" Visible="false" />
-                                    <asp:CheckBox ID="chkCmpRdmd" Text="POS Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkPriceRdmed" Text="Prize Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                </div>
-
-                                <div style="clear: both;">
-                                    <asp:CheckBox ID="ckDataAvgDayTheo" Text="Average Daily Theo" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkUniversalPromoAdjusted" Text="Universal Promo Adjusted" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkUniversalPromoRedeemed" Text="Universal Promo Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                </div>
-
-                                <div style="clear: both;"></div>
-
-                                <asp:CheckBox ID="ckDataAvgDayWorth" Text="Average Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripOther" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataPitAvgDayTheo" Text="Average Pit Daily Theo" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitAvgDayWorth" Text="Average Pit Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripTable" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataSlotTotalAc" Text="Total Slot Actual" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotAvgDayTheo" Text="Average Slot Daily Theo" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotAvgWorth" Text="Average Slot Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripSlot" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataNonGEarn" Text="Non-Gaming Earned" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataNonGRedeem" Text="Non-Gaming Redeemed" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataNonGSpend" Text="Non-Gaming Spend" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataOfferRedeem" Text="Offer Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                <asp:CheckBox ID="ckDataOthEarned" Text="Other Earned" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthRedeem" Text="Other Redeemed" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataSlotEarn" Text="Slot Earned" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotRedeem" Text="Slot Redeemed" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotTotalCoin" Text="Total Coin In" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataOthTotAc" Text="Total Other Actual" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthTotTheo" Text="Total Other Theo" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthTotTimePlay" Text="Total Other Time Played" runat="server" CssClass="form-check dbTripAll dbTripOther" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataPitAc" Text="Total Pit Actual" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitTheo" Text="Total Pit Theo" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitTimePlay" Text="Total Pit Time Played" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataSlotTotalTheo" Text="Total Slot Theo" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotTotalTime" Text="Total Slots Time Played" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="chkDataTableEarn" Text="Table Earned" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                            </div>
 
                         </div>
                         <div id="divdbTripGraph">
@@ -226,9 +133,7 @@
                                     <Columns>
                                          <asp:TemplateField>
                                                 <HeaderTemplate>
-                                                      <div class="text-center">
-                                                                                       Trip Number
-                                                         </div>
+                                                      <div class="text-center">Trip Number </div>
                                                 </HeaderTemplate>
                                                 <ItemTemplate>
                                                     <asp:LinkButton ID="lnkTripNumber"  runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
@@ -437,55 +342,6 @@
         document.getElementById('DivFooterRow').scrollLeft = Scrollablediv.scrollLeft;
     }
 
-    <%--function selectProp() {
-        var chkBoxList = document.getElementById('<%=cklProperty.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            chkBoxCount[i].checked = document.getElementById('<%=chkAllProp.ClientID%>').checked;
-        }
-    }
-
-    function selectBucket() {
-        var key = document.getElementById('<%=txtSearchBucket.ClientID%>').value;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = "";
-        SearchBucket();
-        var chkBoxList = document.getElementById('<%=cblBucket.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            chkBoxCount[i].checked = document.getElementById('<%=chkAllBucket.ClientID%>').checked;
-        }
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = key;
-        SearchBucket();
-    }
-
-    function selectAllProp() {
-        var chkBoxList = document.getElementById('<%=cklProperty.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-        var checked = true;
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            checked = checked && chkBoxCount[i].checked;
-        }
-        document.getElementById('<%=chkAllProp.ClientID%>').checked = checked;
-    }
-
-    function selectAllBucket() {
-        var key = document.getElementById('<%=txtSearchBucket.ClientID%>').value;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = "";
-        SearchBucket();
-        var chkBoxList = document.getElementById('<%=cblBucket.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-        var checked = true;
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            checked = checked && chkBoxCount[i].checked;
-        }
-        document.getElementById('<%=chkAllBucket.ClientID%>').checked = checked;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = key;
-        SearchBucket();
-    }--%>
 
     function ShowProgressBar() {
         document.getElementById('dvProgressBar').style.visibility = 'visible';

@@ -564,6 +564,7 @@
     <Content Include="CSS\bucket-vertical-slice.css" />
     <Content Include="CSS\comping-group-permission.css" />
     <Content Include="CSS\CustomGridView.css" />
+    <Content Include="CSS\dashboard-trips.css" />
     <Content Include="CSS\enroll-new-player.css" />
     <Content Include="CSS\manage-campaign-edit.css" />
     <Content Include="CSS\manage-campaign-master-offer-edit.css" />

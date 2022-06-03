@@ -1,0 +1,38 @@
+﻿.dbTripAll {
+    width: 24%;
+    display: inline-block;
+    vertical-align: top;
+}
+
+#DivHeaderRow {
+    display: none;
+}
+
+.dbTripsLabel {
+    font-weight: bold;
+}
+
+.divdbTripThin select, .divdbTripThinRight select {
+    width: 100%;
+}
+
+.dbTripStatic50 {
+    width: 50px;
+    display: inline-block;
+}
+
+.dbTripsEntireBox {
+    background: #D6D5D4;
+}
+
+.divdbTripsel2 {
+    height: 140px;
+    background: #fff;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+#tdTripsTheGraph {
+    height: 300px;
+    overflow: auto;
+}

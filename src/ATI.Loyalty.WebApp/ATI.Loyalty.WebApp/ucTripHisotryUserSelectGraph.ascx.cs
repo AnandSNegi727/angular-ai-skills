@@ -108,7 +108,6 @@ namespace ATI.Loyalty.WebApp
 			
 		}
 
-
 		private void ClearGeneratedColumns()
         {
 			int count = gvTripList.Columns.Count;
@@ -228,7 +227,9 @@ namespace ATI.Loyalty.WebApp
 		{
 			GetPropertyList();
 			GetBucketList();
-			HideGraphTypes();
+
+			// TODO :: cleanup 
+			// HideGraphTypes();
 			CheckCurrentTrip();
 			if (ViewGraph2() > 1)
 			{
@@ -264,26 +265,6 @@ namespace ATI.Loyalty.WebApp
 			{
 				ddldbTripsDateRange.Items.Insert(0, new ListItem("Current Trip", "1"));
 			}
-		}
-
-
-		private void HideGraphTypes()
-		{
-			if (ViewGraph2() < 2)
-			{
-				//AVG Daily Worth
-				ckDataAvgDayWorth.Visible = false;
-				ckDataAvgDayWorth.Enabled = false;
-
-				//AVG Slot Worth
-				ckDataSlotAvgWorth.Visible = false;
-				ckDataSlotAvgWorth.Enabled = false;
-
-				//AVG Pit Worth
-				ckDataPitAvgDayWorth.Visible = false;
-				ckDataPitAvgDayWorth.Visible = false;
-			}
-
 		}
 
 		private void SetUserSettings()
@@ -345,10 +326,6 @@ namespace ATI.Loyalty.WebApp
 										tdTripDdlRatingType.SelectedValue = dr["setting"].ToString();
 									break;
 
-								case "rating":
-									selectList(dr["setting"].ToString());
-									break;
-
 								default:
 									break;
 
@@ -359,123 +336,6 @@ namespace ATI.Loyalty.WebApp
 			}
 
 
-		}
-
-		private void selectList(string value)
-		{
-			switch (value)
-			{
-				case "ckDataNumDays":
-					ckDataNumDays.Checked = true;
-					break;
-				case "ckDataTotalTheo":
-					ckDataTotalTheo.Checked = true;
-					break;
-				case "ckDataTotalAc":
-					ckDataTotalAc.Checked = true;
-					break;
-				case "ckDataAvgDayTheo":
-					ckDataAvgDayTheo.Checked = true;
-					break;
-				case "ckDataAvgDayWorth":
-					ckDataAvgDayWorth.Checked = true;
-					break;
-				case "ckDataSlotTotalTheo":
-					ckDataSlotTotalTheo.Checked = true;
-					break;
-				case "ckDataSlotTotalAc":
-					ckDataSlotTotalAc.Checked = true;
-					break;
-				case "ckDataSlotAvgDayTheo":
-					ckDataSlotAvgDayTheo.Checked = true;
-					break;
-				case "ckDataSlotAvgWorth":
-					ckDataSlotAvgWorth.Checked = true;
-					break;
-				case "ckDataSlotTotalCoin":
-					ckDataSlotTotalCoin.Checked = true;
-					break;
-				case "ckDataSlotTotalTime":
-					ckDataSlotTotalTime.Checked = true;
-					break;
-				case "ckDataPitTheo":
-					ckDataPitTheo.Checked = true;
-					break;
-				case "ckDataPitAc":
-					ckDataPitAc.Checked = true;
-					break;
-				case "ckDataPitAvgDayTheo":
-					ckDataPitAvgDayTheo.Checked = true;
-					break;
-				case "ckDataPitAvgDayWorth":
-					ckDataPitAvgDayWorth.Checked = true;
-					break;
-				case "ckDataPitTimePlay":
-					ckDataPitTimePlay.Checked = true;
-					break;
-				case "ckDataOthTotTheo":
-					ckDataOthTotTheo.Checked = true;
-					break;
-				case "ckDataOthTotAc":
-					ckDataOthTotAc.Checked = true;
-					break;
-				case "ckDataOthTotTimePlay":
-					ckDataOthTotTimePlay.Checked = true;
-					break;
-				case "ckDataSlotEarn":
-					ckDataSlotEarn.Checked = true;
-					break;
-				case "ckDataSlotRedeem":
-					ckDataSlotRedeem.Checked = true;
-					break;
-				case "ckDataOthEarned":
-					ckDataOthEarned.Checked = true;
-					break;
-				case "ckDataOthRedeem":
-					ckDataOthRedeem.Checked = true;
-					break;
-				case "ckDataTierPoints":
-					ckDataTierPoints.Checked = true;
-					break;
-				case "ckDataDisComp":
-					ckDataDisComp.Checked = true;
-					break;
-				case "ckDataOfferRedeem":
-					ckDataOfferRedeem.Checked = true;
-					break;
-				case "ckDataNonGSpend":
-					ckDataNonGSpend.Checked = true;
-					break;
-				case "ckDataNonGEarn":
-					ckDataNonGEarn.Checked = true;
-					break;
-				case "ckDataNonGRedeem":
-					ckDataNonGRedeem.Checked = true;
-					break;
-				case "chkAdjusted":
-					chkAdjusted.Checked = true;
-					break;
-				case "chkCmpRdmd":
-					chkCmpRdmd.Checked = true;
-					break;
-				case "chkAwardRedeemed":
-					chkAwardRedeemed.Checked = true;
-					break;
-				case "chkUniversalPromoAdjusted":
-					chkUniversalPromoAdjusted.Checked = true;
-					break;
-				case "chkUniversalPromoRedeemed":
-					chkUniversalPromoRedeemed.Checked = true;
-					break;
-				case "chkDataTableEarn":
-					chkDataTableEarn.Checked = true;
-					break;
-				case "chkPriceRdmed":
-					chkPriceRdmed.Checked = true;
-					break;
-				default:
-					break;
-			}
 		}
 
 		private void GetPropertyList()
@@ -622,17 +482,15 @@ namespace ATI.Loyalty.WebApp
 					}
 				}
 			});
-
+			// TODO : need to revisit
 			foreach (int ID in FreePlaybucketViewList)
 			{
-				chkUniversalPromoAdjusted.Text = defaultbucketviews?.Where(x => x.Id == ID)?.ToList()[0]?.DisplayName + " Adjusted" ?? "Universal Promo Adjusted";
-				chkUniversalPromoRedeemed.Text = defaultbucketviews?.Where(x => x.Id == ID)?.ToList()[0]?.DisplayName + " Redeemed" ?? "Universal Promo Redeemed";
 				defaultbucketviews = defaultbucketviews.Where(x => x.Id != ID).ToList();
 			}
 
 			foreach (int tierID in TierbucketViewList)
 			{
-				ckDataTierPoints.Text = defaultbucketviews?.Where(x => x.Id == tierID)?.ToList()[0]?.DisplayName ?? "Tier Points";
+				//ckDataTierPoints.Text = defaultbucketviews?.Where(x => x.Id == tierID)?.ToList()[0]?.DisplayName ?? "Tier Points";
 				defaultbucketviews = defaultbucketviews.Where(x => x.Id != tierID).ToList();
 			}
 			defaultbucketviews.AddRange(consolidatedBucketViews);
@@ -739,7 +597,6 @@ namespace ATI.Loyalty.WebApp
 			return propertyID;
 		}
 
-
 		protected void btntdTripBuildGraph_click(object sender, EventArgs e)
 		{
             this.HideTripDetail();
@@ -814,7 +671,6 @@ namespace ATI.Loyalty.WebApp
 			gvTripList.DataBind();
 		}
 
-
 		private void AddGridColumns()
 		{
 			gvTripList.Columns.Clear();
@@ -842,11 +698,8 @@ namespace ATI.Loyalty.WebApp
 			gvTripList.Columns.Add(new BoundField() { HeaderText = "Total Other Theo", DataField = "totalOtherTheo" });
 			gvTripList.Columns.Add(new BoundField() { HeaderText = "Total Other Actual", DataField = "totalOtherActual" });
 			gvTripList.Columns.Add(new BoundField() { HeaderText = "Total Other Time Played", DataField = "TotalOtherTimePlayed" });
-			gvTripList.Columns.Add(new BoundField() { HeaderText = ckDataTierPoints.Text, DataField = "tierPoints" });			
 			gvTripList.Columns.Add(new BoundField() { HeaderText = "Offer Redeemed", DataField = "offerRedeemed" });
 			gvTripList.Columns.Add(new BoundField() { HeaderText = "Non-Gaming Spend", DataField = "NonGamingSpend" });
-			gvTripList.Columns.Add(new BoundField() { HeaderText = chkUniversalPromoAdjusted.Text, DataField = "UniversalPromoAdjusted" });
-			gvTripList.Columns.Add(new BoundField() { HeaderText = chkUniversalPromoRedeemed.Text, DataField = "UniversalPromoRedeemed" });
 
 			List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
 				.Where(li => li.Selected).ToList();
@@ -1139,6 +992,7 @@ namespace ATI.Loyalty.WebApp
 			}
 			return precision;
 		}
+		
 		private string GetFormattedAmount(decimal amount, int precision)
 		{
 			string formattedAmount = string.Empty;
@@ -1189,164 +1043,7 @@ namespace ATI.Loyalty.WebApp
 
 				#endregion
 
-				#region Fixed Column Hide
-
-				if (!ckDataNumDays.Checked)
-				{
-					hideColumn("Number of Days Played");
-				}
-				if (!ckDataTotalTheo.Checked)
-				{
-					hideColumn("Total Theo");
-				}
-				if (!ckDataTotalAc.Checked)
-				{
-					hideColumn("Total Actual");
-				}
-				if (!ckDataAvgDayTheo.Checked)
-				{
-					hideColumn("Avg Daily Theo");
-				}
-				if (!ckDataAvgDayWorth.Checked && authLevel > 1)
-				{
-					hideColumn("Avg Daily Worth");
-				}
-				if (!ckDataSlotTotalTheo.Checked)
-				{
-					hideColumn("Total Slot Theo");
-				}
-				if (!ckDataSlotTotalAc.Checked)
-				{
-					hideColumn("Total Slot Actual");
-				}
-				if (!ckDataSlotAvgDayTheo.Checked)
-				{
-					hideColumn("Avg Slot Daily Theo");
-				}
-				if (!ckDataSlotAvgWorth.Checked && authLevel > 1)
-				{
-					hideColumn("Avg Slot Daily Worth");
-				}
-				if (!ckDataSlotTotalCoin.Checked)
-				{
-					hideColumn("Total Coin In");
-				}
-				if (!ckDataSlotTotalTime.Checked)
-				{
-					hideColumn("Total Slot Time Played");
-				}
-				if (!ckDataPitTheo.Checked)
-				{
-					hideColumn("Total Pit Theo");
-				}
-				if (!ckDataPitAc.Checked)
-				{
-					hideColumn("Total Pit Actual");
-				}
-				if (!ckDataPitAvgDayTheo.Checked)
-				{
-					hideColumn("Avg Pit Daily Theo");
-				}
-				if (!ckDataPitAvgDayWorth.Checked && authLevel > 1)
-				{
-					hideColumn("Avg Pit Daily Worth");
-				}
-				if (!ckDataPitTimePlay.Checked)
-				{
-					hideColumn("Total Pit Time Played");
-				}
-				if (!ckDataOthTotTheo.Checked)
-				{
-					hideColumn("Total Other Theo");
-				}
-				if (!ckDataOthTotAc.Checked)
-				{
-					hideColumn("Total Other Actual");
-				}
-				if (!ckDataOthTotTimePlay.Checked)
-				{
-					hideColumn("Total Other Time Played");
-				}				
-				if (!ckDataOfferRedeem.Checked)
-				{
-					hideColumn("Offer Redeemed");
-				}
-				if (!ckDataNonGSpend.Checked)
-				{
-					hideColumn("Non-Gaming Spend");
-				}
-
-				#endregion
-
-				#region Buckets Column Hide
-
-				if (!ckDataSlotEarn.Checked)
-				{
-					hideColumn("Slot Earned", buckets);
-				}
-				if (!ckDataSlotRedeem.Checked)
-				{
-					hideColumn("Slot Redeemed", buckets);
-				}
-				if (!chkDataTableEarn.Checked)
-				{
-					hideColumn("Table Earned", buckets);
-				}
-				if (!ckDataNonGEarn.Checked)
-				{
-					hideColumn("Non Gaming Earned", buckets);
-				}
-				if (!ckDataNonGRedeem.Checked)
-				{
-					hideColumn("Non Gaming Redeemed", buckets);
-				}
-				if (!ckDataOthEarned.Checked)
-				{
-					hideColumn("Other Earned", buckets);
-				}
-				if (!ckDataOthRedeem.Checked)
-				{
-					hideColumn("Other Redeemed", buckets);
-				}
-				if (!chkAdjusted.Checked)
-				{
-					hideColumn("Adjusted", buckets);
-				}
-				if (!ChkCompIssued.Checked)
-				{
-					hideColumn("Issued", buckets);
-				}
-				if (!chkCmpRdmd.Checked)
-				{
-					hideColumn("POS Redeemed", buckets);
-				}
-				if (!chkAwardRedeemed.Checked)
-				{
-					hideColumn("Award Redeemed", buckets);
-				}
-				if (!chkPriceRdmed.Checked)
-				{
-					hideColumn("Prize Redeemed", buckets);
-				}
-
-				#endregion
-
-				#region Seeded Buckets Hide
-
-				if (!ckDataTierPoints.Checked)
-				{
-					hideColumn("Tier Points");
-				}
-				if (!chkUniversalPromoAdjusted.Checked)
-				{
-					hideColumn("Universal Promo Adjusted");
-				}
-				if (!chkUniversalPromoRedeemed.Checked)
-				{
-					hideColumn("Universal Promo Redeemed");
-				}
-
-				#endregion
+			
 
 				foreach (GridViewRow row in gvTripList.Rows)
 				{
@@ -1427,8 +1124,6 @@ namespace ATI.Loyalty.WebApp
 			Infragistics.UltraChart.Resources.Appearance.NumericSeries gwElevSeries = new Infragistics.UltraChart.Resources.Appearance.NumericSeries();//currently place holders, need the data
 			return gwElevSeries;
 		}
-
-
 
 		private List<long> GetPropertySelection()
 		{
@@ -1568,193 +1263,7 @@ namespace ATI.Loyalty.WebApp
 
 			setting.Add(tdTripDdlRatingType.SelectedValue);
 			settingType.Add("ratingType");
-
-			if (ckDataNumDays.Checked)
-			{
-				setting.Add("ckDataNumDays");
-				settingType.Add("rating");
-			}
-			if (ckDataTotalTheo.Checked)
-			{
-				setting.Add("ckDataTotalTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataTotalAc.Checked)
-			{
-				setting.Add("ckDataTotalAc");
-				settingType.Add("rating");
-			}
-			if (ckDataAvgDayTheo.Checked)
-			{
-				setting.Add("ckDataAvgDayTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataAvgDayWorth.Checked)
-			{
-				setting.Add("ckDataAvgDayWorth");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotTotalTheo.Checked)
-			{
-				setting.Add("ckDataSlotTotalTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotTotalAc.Checked)
-			{
-				setting.Add("ckDataSlotTotalAc");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotAvgDayTheo.Checked)
-			{
-				setting.Add("ckDataSlotAvgDayTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotAvgWorth.Checked)
-			{
-				setting.Add("ckDataSlotAvgWorth");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotTotalCoin.Checked)
-			{
-				setting.Add("ckDataSlotTotalCoin");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotTotalTime.Checked)
-			{
-				setting.Add("ckDataSlotTotalTime");
-				settingType.Add("rating");
-			}
-			if (ckDataPitTheo.Checked)
-			{
-				setting.Add("ckDataPitTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataPitAc.Checked)
-			{
-				setting.Add("ckDataPitAc");
-				settingType.Add("rating");
-			}
-			if (ckDataPitAvgDayTheo.Checked)
-			{
-				setting.Add("ckDataPitAvgDayTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataPitAvgDayWorth.Checked)
-			{
-				setting.Add("ckDataPitAvgDayWorth");
-				settingType.Add("rating");
-			}
-			if (ckDataPitTimePlay.Checked)
-			{
-				setting.Add("ckDataPitTimePlay");
-				settingType.Add("rating");
-			}
-			if (ckDataOthTotTheo.Checked)
-			{
-				setting.Add("ckDataOthTotTheo");
-				settingType.Add("rating");
-			}
-			if (ckDataOthTotAc.Checked)
-			{
-				setting.Add("ckDataOthTotAc");
-				settingType.Add("rating");
-			}
-			if (ckDataOthTotTimePlay.Checked)
-			{
-				setting.Add("ckDataOthTotTimePlay");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotEarn.Checked)
-			{
-				setting.Add("ckDataSlotEarn");
-				settingType.Add("rating");
-			}
-			if (ckDataSlotRedeem.Checked)
-			{
-				setting.Add("ckDataSlotRedeem");
-				settingType.Add("rating");
-			}
-			if (ckDataOthEarned.Checked)
-			{
-				setting.Add("ckDataOthEarned");
-				settingType.Add("rating");
-			}
-			if (ckDataOthRedeem.Checked)
-			{
-				setting.Add("ckDataOthRedeem");
-				settingType.Add("rating");
-			}
-			if (ckDataTierPoints.Checked)
-			{
-				setting.Add("ckDataTierPoints");
-				settingType.Add("rating");
-			}
-			if (ckDataDisComp.Checked)
-			{
-				setting.Add("ckDataDisComp");
-				settingType.Add("rating");
-			}
-			if (ckDataOfferRedeem.Checked)
-			{
-				setting.Add("ckDataOfferRedeem");
-				settingType.Add("rating");
-			}
-			if (ckDataNonGSpend.Checked)
-			{
-				setting.Add("ckDataNonGSpend");
-				settingType.Add("rating");
-			}
-			if (ckDataNonGEarn.Checked)
-			{
-				setting.Add("ckDataNonGEarn");
-				settingType.Add("rating");
-			}
-			if (ckDataNonGRedeem.Checked)
-			{
-				setting.Add("ckDataNonGRedeem");
-				settingType.Add("rating");
-			}
-			if (chkAdjusted.Checked)
-			{
-				setting.Add("chkAdjusted");
-				settingType.Add("rating");
-			}
-			if (ChkCompIssued.Checked)
-			{
-				setting.Add("ChkCompIssued");
-				settingType.Add("rating");
-			}
-			if (chkCmpRdmd.Checked)
-			{
-				setting.Add("chkCmpRdmd");
-				settingType.Add("rating");
-			}
-			if (chkAwardRedeemed.Checked)
-			{
-				setting.Add("chkAwardRedeemed");
-				settingType.Add("rating");
-			}
-			if (chkUniversalPromoAdjusted.Checked)
-			{
-				setting.Add("chkUniversalPromoAdjusted");
-				settingType.Add("rating");
-			}
-			if (chkUniversalPromoRedeemed.Checked)
-			{
-				setting.Add("chkUniversalPromoRedeemed");
-				settingType.Add("rating");
-			}
-			if (chkDataTableEarn.Checked)
-			{
-				setting.Add("chkDataTableEarn");
-				settingType.Add("rating");
-			}
-			if (chkPriceRdmed.Checked)
-			{
-				setting.Add("chkPriceRdmed");
-				settingType.Add("rating");
-			}
-
+			
 			ds = objTripManager.USP_UC_PL_TripHistory_InsertUserSetting(userName, settingType, setting);
 
 			if (ds != null)
