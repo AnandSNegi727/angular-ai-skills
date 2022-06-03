@@ -200,12 +200,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     btnTripsDetailView.AddCssClass("active");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     btnTrip.AddCssClass("active");
                     break;
             }
@@ -250,11 +250,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
             }
