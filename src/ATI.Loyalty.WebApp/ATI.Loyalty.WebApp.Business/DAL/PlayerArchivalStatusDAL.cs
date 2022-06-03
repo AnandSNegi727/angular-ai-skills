@@ -51,6 +51,7 @@ namespace BUSINESS.DAL
         private const string IsUniverse = "@IsUniverse";
         private const string ArchiveFlag = "@ArchiveFlag";
         private const string PropertyID = "@PropertyID";
+        private const string PropertyGamingDate = "@PropertyGamingDate";
 
         #endregion
 
@@ -73,7 +74,7 @@ namespace BUSINESS.DAL
         /// <param name="archiveFlag">The achive flag identifier.</param>
         /// <param name="propertyId">The property identifier.</param>
 
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             var updateStatus = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -96,6 +97,7 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, UserIDS, DbType.Int32, userId);
                         database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
+                        database.AddInParameter(dbCommand, PropertyGamingDate, SqlDbType.Structured, propertiesGamingDates);
                         var result = database.ExecuteNonQuery(dbCommand);
                         updateStatus = result == -1 ? true : false;
                         transScope.Complete();
