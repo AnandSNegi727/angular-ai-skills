@@ -1,14 +1,14 @@
-﻿using System;
-using System.Linq;
+﻿using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
-using System.Web.UI.WebControls;
+using System;
 using System.Collections.Generic;
-using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using System.Data;
-using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
+using System.Linq;
 using System.Reflection;
+using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using Ati.Buckets.Models.BO;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -24,8 +24,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         private void GetTripViewForEnterpriseLevel()
         {
-            //GetPropertyList
             BindPropertyGroup();
+            BindRatingTypes();
+
             //Get the period Attributes
             List<TripPeriodAttributes> tripPeriodAttributes = GetTripPeriodAttributes();
 
@@ -40,7 +41,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             //Setting the period attribute values
-            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
+            TripViews tripViewAttributes = new TripViews();
             if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
             {
                 ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
@@ -75,7 +76,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 DropDownList selectedControl = (sender as DropDownList);
                 string control = selectedControl.ID;
-                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase);
+                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase) 
+                    || selectedControl.SelectedValue.Equals("Current Trip", StringComparison.OrdinalIgnoreCase);
                 bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
                 ControlsToEnableDisable(control, isDatePicker, isReset);
             }
@@ -234,7 +236,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 List<PropertyGroups> properties = new List<PropertyGroups>();
-                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
+                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
                 properties.AddRange(propertyGroups);
 
                 ddlProperty.Items.Clear();
@@ -244,6 +246,34 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataTextField = "Name";
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
+                }
+                //foreach (ListItem item in ddlProperty.Items)
+                //{
+                //    if (item.Value != "-1")
+                //    {
+                //        item.Attributes.Add("title", $"{item.Value},{item.Text}");
+                //    }
+                //}
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void BindRatingTypes()
+        {
+            try
+            {
+                List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+
+                ddlRatingType.Items.Clear();
+                if (ratingTypes != null && ratingTypes.Count != 0)
+                {
+                    ddlRatingType.DataSource = ratingTypes;
+                    ddlRatingType.DataTextField = "RatingTypeName";
+                    ddlRatingType.DataValueField = "RatingTypeID";
+                    ddlRatingType.DataBind();
                 }
             }
             catch (Exception ex)

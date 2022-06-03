@@ -15,15 +15,6 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
 
         /// <summary>
-        /// lblComparisionPeriods control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblComparisionPeriods;
-
-        /// <summary>
         /// lblProperty control.
         /// </summary>
         /// <remarks>
@@ -51,13 +42,40 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblRatingType;
 
         /// <summary>
-        /// tdTripDdlRatingType control.
+        /// ddlRatingType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
+        protected global::System.Web.UI.WebControls.ListBox ddlRatingType;
+
+        /// <summary>
+        /// lblPrecision control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPrecision;
+
+        /// <summary>
+        /// txtPrecision control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPrecision;
+
+        /// <summary>
+        /// lblComparisionPeriods control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblComparisionPeriods;
 
         /// <summary>
         /// lblPeriod1 control.

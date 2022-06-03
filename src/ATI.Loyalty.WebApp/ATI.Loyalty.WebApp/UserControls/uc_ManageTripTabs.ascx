@@ -18,7 +18,7 @@
             <asp:LinkButton ID="btnTripPropertyGroup" runat="server"  CssClass="nav-link" Text="<%$Resources:PROPERTY_GROUPS %>" ToolTip="<%$Resources:PROPERTY_GROUPS %>" OnClick="btnTrip_Click" />
         </li>
         <li class="nav-item">
-            <asp:LinkButton ID="btnTripViews"  runat="server" CssClass="nav-link" Text="<%$Resources:TRIP_VIEWS %>" ToolTip="<%$Resources:TRIP_SUMMARY_VIEWS %>" OnClick="btnTrip_Click" />
+            <asp:LinkButton ID="btnTripViews"  runat="server" CssClass="nav-link" Text="<%$Resources:TRIP_SUMMARY_VIEWS %>" ToolTip="<%$Resources:TRIP_SUMMARY_VIEWS %>" OnClick="btnTrip_Click" />
         </li>
         <li class="nav-item">
             <asp:LinkButton ID="btnTripsDetailView" runat="server" CssClass="nav-link" Text="<%$Resources:TRIP_DETAILS_VIEWS %>" ToolTip="<%$Resources:TRIP_DETAILS_VIEWS %>" OnClick="btnTrip_Click" />
