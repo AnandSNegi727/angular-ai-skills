@@ -1,12 +1,12 @@
 using Ati.Buckets.Models.BO.Transactions;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Void bulk upload award popup

@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -66,7 +66,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_CustomGridview revenueCenterGrid;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomGridview revenueCenterGrid;
 
         /// <summary>
         /// btnActive control.
@@ -195,22 +195,22 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.UpdatePanel upAddEdit;
 
         /// <summary>
-        /// lblHaloID control.
+        /// lblLoyaltyID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHaloID;
+        protected global::System.Web.UI.WebControls.Label lblLoyaltyID;
 
         /// <summary>
-        /// txtHaloID control.
+        /// txtLoyaltyID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtHaloID;
+        protected global::System.Web.UI.WebControls.TextBox txtLoyaltyID;
 
         /// <summary>
         /// lblPOSTerminalID control.

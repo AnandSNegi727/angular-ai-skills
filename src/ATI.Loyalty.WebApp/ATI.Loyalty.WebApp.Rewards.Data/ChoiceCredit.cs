@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Flex.Data.ChoiceCredit
+namespace ATI.Loyalty.Flex.Data.ChoiceCredit
 {
     public class Activity
     {

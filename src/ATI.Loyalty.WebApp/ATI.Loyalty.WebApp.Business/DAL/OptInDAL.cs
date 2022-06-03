@@ -4,8 +4,8 @@ using System.Data;
 using System.Data.Common;
 using System.Linq;
 using System.Text;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 
@@ -31,7 +31,7 @@ namespace BUSINESS.DAL
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Optin_GetCurrent");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
 
@@ -50,7 +50,7 @@ namespace BUSINESS.DAL
         public static int USP_UC_PL_RegistrationOptins_Insert(string UniversalPlayerID, int OptinTypeID, bool Flag)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_RegistrationOptins_Insert");

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class ConfigADGroupManager
     {

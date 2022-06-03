@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 using BUSINESS.Manager;
 using System.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigurationTiersSliceOff : System.Web.UI.Page
     {

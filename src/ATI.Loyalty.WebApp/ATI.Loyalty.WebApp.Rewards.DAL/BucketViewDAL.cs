@@ -1,16 +1,13 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.Data;
-using HA.Lounge.Data;
-using System.Data.Common;
 using System.Data;
-using HA.Flex.DAL.Utilities;
-using ATI.Loyalty.Common.Shared;
+using System.Data.Common;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     public class BucketViewDAL
     {
@@ -46,7 +43,7 @@ namespace HA.Flex.DAL
         {
             logger = new LogDAL();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public List<BucketViewException>  GetBucketViewExceptionList(long? BucketViewExceptionID, long? BucketViewID)

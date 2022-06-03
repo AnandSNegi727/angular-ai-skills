@@ -10,17 +10,17 @@ using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System.Text;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using System.Collections.Generic;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonHelper;
 using BUSINESS;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class UnlinkPlayer_Popup : System.Web.UI.Page
     {

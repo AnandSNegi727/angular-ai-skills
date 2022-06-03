@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Entity;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
     public class CorporateRewardInfo

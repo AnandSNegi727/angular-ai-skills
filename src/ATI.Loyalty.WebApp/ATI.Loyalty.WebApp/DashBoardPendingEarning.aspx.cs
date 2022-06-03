@@ -25,18 +25,18 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Resources;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utils;
 using DAL = BUSINESS.DAL;
 using BUSINESSEXT = BUSINESS.ExtendedBucketModels;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardPendingEarning : BasePage
     {
@@ -1010,7 +1010,7 @@ namespace HA.HALo.WebApp
             {
                 string transactionType = Convert.ToString(ViewState["TransactionType"]).Trim();
                 long propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromTransactionInitiator(transactionType);
                 playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, objGroupPermission.DAPOVERRIDE);
                 isDap = playerRestriction.IsRestricted;

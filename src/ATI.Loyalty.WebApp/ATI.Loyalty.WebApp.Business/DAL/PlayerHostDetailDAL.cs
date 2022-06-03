@@ -9,8 +9,8 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 
 #endregion Namespaces
@@ -30,7 +30,7 @@ namespace BUSINESS.DAL
         public PlayerHostDetailDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion

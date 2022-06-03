@@ -10,17 +10,17 @@ using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp;
+using ATI.Loyalty.WebApp;
 using System.Drawing;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.CommonBase;
 using Newtonsoft.Json;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripCriteriaSetup : BasePage
     {
-        #region Declarations
+        #region Variable, Properties and View State
         private GroupPermissionInfo groupPermission = null;
         enum ActiveFilter { Active, Inactive, All }
         public enum ListBoxOperationType
@@ -31,8 +31,22 @@ namespace ATI.Loyalty.WebApp
             RemoveAll
         }
 
+        public List<City> cities
+        {
+            get
+            {
+                return ViewState[CITIES] != null ? (List<City>)ViewState[CITIES] : new List<City>();
+            }
+            set
+            {
+                ViewState[CITIES] = value;
+            }
+        }
+        public long SelectedTripId { get; set; }
+
         private const string COUNTRY = "Country";
         private const string STATE = "State";
+        private const string CITIES = "Cities";
         private const string STATE_CODE_DESC = "StateCodeDesc";
         private const string STATE_CODE_ID = "StateCodeID";
         private const string CITY_CODE_ID = "CityCodeID";
@@ -54,14 +68,21 @@ namespace ATI.Loyalty.WebApp
             {
                 if (!IsPostBack)
                 {
+                    if (Request.QueryString["trpId"] != null
+                    && long.TryParse(Request.QueryString["trpId"], out long tripId))
+                    {
+                        SelectedTripId = tripId;
+                    }
                     SearchTrips();
                     BindCountry();
                     SetControl(false);
+                    lstTrips.SelectedValue = SelectedTripId.ToString();
+                    lstTrips_SelectedIndexChanged(null, null);
                 }
             }
             else
             {
-                Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
+                Response.Redirect("Error.aspx");
             }
         }
 
@@ -146,7 +167,7 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        #region Page data getting and binding
+        #region Page events, inforamation loading and binding
 
         private void BindCountry()
         {
@@ -168,32 +189,38 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripDefinition> list = ApiHelper.RestApiAccess.GetAllTrips();
-                if (txtFilter.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
+                List<TripDefinition> tripDefinitions = new List<TripDefinition>();
+                List<TripDefinition> trips = ApiHelper.RestApiAccess.GetAllTrips();
+                if (txtFilter.Text != "") trips = trips.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString()))
                 {
                     case ActiveFilter.Active:
-                        list = list.FindAll(x => x.Active);
+                        trips = trips.FindAll(x => x.Active);
                         break;
                     case ActiveFilter.Inactive:
-                        list = list.FindAll(x => !x.Active);
+                        trips = trips.FindAll(x => !x.Active);
                         break;
                     case ActiveFilter.All:
                         break;
                 }
 
-                UIUtility.BindListBox(lstTrips, list.OrderBy(p => p.Name), CommonSharedRef.GlobalConstants.NAME, CommonSharedRef.GlobalConstants.ID);
+                if (trips != null && trips.Count > 0)
+                {
+                    foreach (var trip in trips)
+                    {
+                        trip.Name = trip.Active ? $"{trip.Name} ({trip.SortOrder})" : trip.Name;
+                        tripDefinitions.Add(trip);
+                    }
+                }
+
+                UIUtility.BindListBox(lstTrips, tripDefinitions.OrderBy(t => t.SortOrder), CommonSharedRef.GlobalConstants.NAME, CommonSharedRef.GlobalConstants.ID);
                 UIUtility.AddTooltipOnListboxItems(lstTrips);
                 
             }
             catch (Exception ex)
             {
                 CommonSharedRef.LoggingManager.WriteError(ex.ToString());
-            }
-            finally
-            {
-                btnSave.Visible = false;
-            }            
+            }                       
         }        
 
         protected void lstTrips_SelectedIndexChanged(object sender, EventArgs e)
@@ -203,47 +230,64 @@ namespace ATI.Loyalty.WebApp
                 //Reset All the Controls
                 ResetControls();
                 //Get the Selected Trip Details
-                long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
-                TripCriteria tripDetails = ApiHelper.RestApiAccess.GetTripCriteriaById(selectedTripID);
-                if (tripDetails != null)
+                long selectedTripID = 0;
+                if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
                 {
-                    txtTripCriteriaTripName.Text = tripDetails.TripDefinitionName;
-                    txtTripCriteriaTripName.ToolTip = tripDetails.TripDefinitionName;
-                    txtTripCriteriaTripType.Text = tripDetails.TripTypeName;
-                    txtTripCriteriaTripType.ToolTip = tripDetails.TripTypeName;
-                    txtTripCriteriaTripDescription.Text = tripDetails.TripDefinitionDescription;
-                    txtTripCriteriaTripDescription.ToolTip = tripDetails.TripDefinitionDescription;
-                    if(tripDetails.Country != null)
+                    selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
+                }                         
+                if(selectedTripID > 0)
+                {
+                    TripCriteria tripDetails = ApiHelper.RestApiAccess.GetTripCriteriaById(selectedTripID);
+                    if (tripDetails != null)
                     {
-                        ddlcountry.SelectedValue = tripDetails.Country.CountryCodeMasterID.ToString();
-                        FillStatesNotIncluded(tripDetails.Country.CountryCodeMasterID);
-                        pnlState.Enabled = true;
-                    }                                               
+                        txtTripCriteriaTripName.Text = tripDetails.TripDefinitionName;
+                        txtTripCriteriaTripName.ToolTip = tripDetails.TripDefinitionName;
+                        txtTripCriteriaTripType.Text = tripDetails.TripTypeName;
+                        txtTripCriteriaTripType.ToolTip = tripDetails.TripTypeName;
+                        txtTripCriteriaTripDescription.Text = tripDetails.TripDefinitionDescription;
+                        txtTripCriteriaTripDescription.ToolTip = tripDetails.TripDefinitionDescription;
+                        if(tripDetails.Country != null)
+                        {
+                            ddlcountry.SelectedValue = tripDetails.Country.CountryCodeMasterID.ToString();
+                            FillStatesNotIncluded(tripDetails.Country.CountryCodeMasterID);
+                            pnlState.Enabled = true;
+                        }
+                        else
+                        {
+                            SetControlStatePanel(false);
+                        }
 
-                    if(tripDetails.States != null && tripDetails.States.Count > 0)
-                    {
-                        UIUtility.BindListBox(lstStateIncluded, tripDetails.States.OrderBy(p => p.StateCodeDesc), STATE_CODE_DESC, STATE_CODE_ID);
-                        UIUtility.AddTooltipOnListboxItems(lstStateIncluded);
-                        UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.States.Select(x => x.StateCodeID).ToList(), lstStateNotIncluded);                        
-                        FillCityNotIncluded(tripDetails.States.Select(x => x.StateCodeID).ToList());
-                        pnlCity.Enabled = true;
-                    }     
-                    else
-                    {
-                        pnlCity.Enabled = false;
-                    }
+                        if(tripDetails.States != null && tripDetails.States.Count > 0)
+                        {
+                            UIUtility.BindListBox(lstStateIncluded, tripDetails.States.OrderBy(p => p.StateCodeDesc), STATE_CODE_DESC, STATE_CODE_ID);
+                            UIUtility.AddTooltipOnListboxItems(lstStateIncluded);
+                            UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.States.Select(x => x.StateCodeID).ToList(), lstStateNotIncluded);
+                            FillCityNotIncluded(tripDetails.States.Select(x => x.StateCodeID).ToList());
+                            pnlCity.Enabled = true;
+                        }
+                        else
+                        {
+                            pnlCity.Enabled = false;
+                        }
 
-                    if (tripDetails.Cities != null && tripDetails.Cities.Count > 0)
-                    {
-                        UIUtility.BindListBox(lstCityIncluded, tripDetails.Cities.OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);
-                        UIUtility.AddTooltipOnListboxItems(lstCityIncluded);
-                        UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.Cities.Select(x => x.CityCodeID).ToList(), lstCityNotIncluded);                       
+                        if (tripDetails.Cities != null && tripDetails.Cities.Count > 0)
+                        {
+                            UIUtility.BindListBox(lstCityIncluded, tripDetails.Cities.OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);
+                            UIUtility.AddTooltipOnListboxItems(lstCityIncluded);
+                            UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.Cities.Select(x => x.CityCodeID).ToList(), lstCityNotIncluded);
+                        }
                     }
-                }               
+                }        
+                else
+                {
+                    DisableControls();
+                }
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                lblTripCriteriaErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
+                lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Red;
+                LoggingManager.WriteError(ex);                
             }            
         }             
 
@@ -252,19 +296,27 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 if(CountryCodeId > 0)
-                {
-                    pnlState.Enabled = true;
+                {                    
                     List<State> states = ApiHelper.RestApiAccess.GetAllStatesByCountryId(CountryCodeId);
-                    if (states != null && states.Count >= 0)
+                    if (states != null && states.Count > 0)
                     {
+                        pnlState.Enabled = true;
+                        SetControlStatePanel(true);
                         UIUtility.BindListBox(lstStateNotIncluded, states.OrderBy(p => p.StateCodeDesc), STATE_CODE_DESC, STATE_CODE_ID);
                         UIUtility.AddTooltipOnListboxItems(lstStateNotIncluded);                        
+                    }
+                    else
+                    {
+                        SetControlStatePanel(false);
+                        SetControlCityPanel(false);
                     }
                 }
                 else
                 {
                     pnlState.Enabled = false;
                     pnlCity.Enabled = false;
+                    SetControlStatePanel(false);
+                    SetControlCityPanel(false);
                 }
             }
             catch(Exception ex)
@@ -278,12 +330,13 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 if(SelectedStateCodeIds.Count > 0)
-                {
-                    pnlCity.Enabled = true;
+                {                    
                     string jsonSelectedStateCodeIds = JsonConvert.SerializeObject(SelectedStateCodeIds);
                     List<City> cities = ApiHelper.RestApiAccess.GetAllCitiesByStatesCodeIds(jsonSelectedStateCodeIds);
-                    if(cities != null && cities.Count >=0)
+                    if(cities != null && cities.Count > 0)
                     {
+                        pnlCity.Enabled = true;
+                        SetControlCityPanel(true);
                         UIUtility.BindListBox(lstCityNotIncluded, cities.OrderBy(p => p.CityCodeDesc), CITY_CODE_DESC, CITY_CODE_ID);
                         UIUtility.AddTooltipOnListboxItems(lstCityNotIncluded);
                         List<long> IncludedCityCodeIds = new List<long>();
@@ -291,8 +344,24 @@ namespace ATI.Loyalty.WebApp
                         {
                             IncludedCityCodeIds.Add(Convert.ToInt64(item.Value));
                         }
-                        UIUtility.RemoveAlreadyExistingItemsFromListbox(IncludedCityCodeIds, lstCityNotIncluded);                        
+                        UIUtility.RemoveAlreadyExistingItemsFromListbox(IncludedCityCodeIds, lstCityNotIncluded);
 
+                        List<long> citiesToRemoveFromIncludedList = new List<long>();                        
+                        if(this.cities != null)
+                        {
+                            foreach (var city in this.cities)
+                            {
+                                if (!SelectedStateCodeIds.Any(p => p == city.StateCodeID))
+                                    citiesToRemoveFromIncludedList.Add(city.CityCodeID);
+                            }
+                            UIUtility.RemoveAlreadyExistingItemsFromListbox(citiesToRemoveFromIncludedList, lstCityIncluded);
+                        }                        
+                        this.cities = cities;
+                    }
+                    else
+                    {
+                        pnlCity.Enabled = false;
+                        SetControlCityPanel(false);
                     }
                 }   
                 else
@@ -500,6 +569,10 @@ namespace ATI.Loyalty.WebApp
                 if (result > 0)
                 {                    
                     SearchTrips();
+
+                    lstTrips.SelectedValue = tripCriteria.TripDefinitionID != 0 ? tripCriteria.TripDefinitionID.ToString() : result.ToString();
+                    lstTrips_SelectedIndexChanged(null, null);
+
                     lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripCriteriaErrorMessage.Text = Localize("TRIP_CRITERIA_SAVED_SUCCESSFULLY");
                 }

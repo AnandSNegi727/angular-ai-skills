@@ -2,7 +2,7 @@ using System;
 using Entity;
 using System.Collections.Generic;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
     public class CampaignCodes

@@ -2,7 +2,7 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using ATI.Loyalty.Common.Data;
 using Moq;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using ATI.Loyalty.Common.Shared.Entity;
 using System.Collections.Generic;

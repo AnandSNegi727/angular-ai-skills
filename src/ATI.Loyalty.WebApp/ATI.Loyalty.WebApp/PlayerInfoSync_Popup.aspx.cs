@@ -11,14 +11,14 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Web.UI.HtmlControls;
 using System.Xml.Linq;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Text;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerInfoSync_Popup : System.Web.UI.Page
     {

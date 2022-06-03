@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Controls
+namespace ATI.Loyalty.WebApp.Controls
 {
     public class DataPagerGridView : GridView, IPageableItemContainer
     {

@@ -580,7 +580,7 @@
         </Header>
     </ig:WebDialogWindow>
     <asp:ObjectDataSource ID="odsList" runat="server" 
-        SelectMethod="GetInvitedPlayers" TypeName="HA.Flex.DAL.AchieverDAL" 
+        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Flex.DAL.AchieverDAL" 
         EnablePaging="True" MaximumRowsParameterName="maxRows" 
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">

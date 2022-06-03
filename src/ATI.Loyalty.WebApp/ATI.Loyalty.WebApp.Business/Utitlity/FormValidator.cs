@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Utitlity
+namespace ATI.Loyalty.WebApp.Utitlity
 {
     public static class FormValidator
     {

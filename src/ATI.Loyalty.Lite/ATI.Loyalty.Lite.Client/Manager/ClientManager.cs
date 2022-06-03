@@ -5715,15 +5715,18 @@ namespace HALo.SideCar.Client.Manager
         public static bool IsArchivedPlayer(long PlayerID)
         {
             bool result = false;
-            try
+            if (PlayerID > 0)
             {
-                DataTable archivePlayer = HAloService.GetPlayerArchivalActivity(PlayerID);
-                result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
-                //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
-            }
-            catch (Exception ex)
-            {
-                logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                try
+                {
+                    DataTable archivePlayer = HAloService.GetPlayerArchivalActivity(PlayerID);
+                    result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
+                    //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
+                }
+                catch (Exception ex)
+                {
+                    logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                }
             }
             return result;
         }

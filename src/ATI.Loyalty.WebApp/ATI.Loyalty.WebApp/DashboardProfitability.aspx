@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardProfitability.aspx.cs" Inherits="HA.HALo.WebApp.DashboardProfitability" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardProfitability.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashboardProfitability" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="cgv" %>

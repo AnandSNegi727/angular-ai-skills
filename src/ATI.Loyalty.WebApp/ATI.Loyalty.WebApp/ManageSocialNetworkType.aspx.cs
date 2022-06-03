@@ -1,23 +1,16 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
+using Entity;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
-using System.Web;
+using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-using System.Configuration;
-using HA.Lounge.Common.Sql;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using System.Data;
-using HA.HALo.WebApp.BUSINESS;
-using BUSINESS.Manager;
-using Entity;
-using HA.HALo.WebApp.Business;
-using System.Reflection;
-
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageSocialNetworkType : System.Web.UI.Page
     {

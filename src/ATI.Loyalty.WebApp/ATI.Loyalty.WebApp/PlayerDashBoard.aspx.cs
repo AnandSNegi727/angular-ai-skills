@@ -16,25 +16,25 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Newtonsoft.Json;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static System.String;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static ATI.Loyalty.WebApp.Resources.Resource;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     ///
@@ -526,7 +526,7 @@ namespace HA.HALo.WebApp
                 }
                 Session[STR_UNIVERSAL_PLAYER_ID] = str_UniversalPlayerID.ToUpper().Trim();
                 // DisplayOverride();
-                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
                 hidplayer.Value = Convert.ToString(Session[STR_UNIVERSAL_PLAYER_ID]);
 
                 if (!IsPostBack)
@@ -647,8 +647,8 @@ namespace HA.HALo.WebApp
                                 lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID);
                                 if (playerID != 0)
                                 {
-                                    PlayerPin objPin = new PlayerPin();
-                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
+                                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                                     objPin.PlayerID = playerID;
                                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     objPin.GetPin();
@@ -1301,7 +1301,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private List<PlayerRestriction> GetPlayerRestriction(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

@@ -1,7 +1,7 @@
 using System;
 using System.Data;
 
-namespace HA.Lounge.Common.Interfaces
+namespace ATI.Loyalty.Lounge.Common.Interfaces
 {
     public interface IDbConnect
     {

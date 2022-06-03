@@ -8,11 +8,11 @@ using System.Transactions;
 using System.Web.Configuration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class GroupDAL : IGroupDal
     {
@@ -20,7 +20,7 @@ namespace HA.HALo.WebApp.Business
         {
             var objReturn = new List<GroupDetail>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -69,7 +69,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Group_Get");
             if (objEntity.Id > 0)
                 db.AddInParameter(dbCommand, "@Id", DbType.Int64, objEntity.Id);
@@ -305,7 +305,7 @@ namespace HA.HALo.WebApp.Business
         public static long InsertGroupPlayer(Dictionary<string, PlayerGroupUpload> lstPlayer, string userID)
         {
             long saved;
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

@@ -6,8 +6,8 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Infragistics.WebUI.Shared;
 using System.IO;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Business.System.Configuration;
@@ -15,7 +15,7 @@ using BUSINESS.DAL;
 using System.Data;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BrowseFile : System.Web.UI.Page
     {

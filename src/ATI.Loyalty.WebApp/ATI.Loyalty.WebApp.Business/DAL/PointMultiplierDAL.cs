@@ -8,8 +8,8 @@ using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -251,7 +251,7 @@ namespace BUSINESS.DAL
             DataSet dsTransaction = new DataSet();
             int timeout = 1200; // 20 Min CommandTimeOut as Reprocess might take time.
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(timeout)))

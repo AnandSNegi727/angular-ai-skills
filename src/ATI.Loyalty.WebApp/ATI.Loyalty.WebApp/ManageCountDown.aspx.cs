@@ -19,15 +19,15 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.Lounge.Common;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Lounge.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageCountDown : BasePage
     {
@@ -317,15 +317,15 @@ namespace HA.HALo.WebApp
                 GridViewRow dcompTransaction = (GridViewRow)EditButton.NamingContainer;
 
                 Session["ID"] = dcompTransaction.Cells[(int)RowIndex.ID].ToolTip;
-                Utility.SafeSelectDDL(ddlProperty, dcompTransaction.Cells[(int)RowIndex.PropertyID].ToolTip);
-                Utility.SafeSelectDDL(ddlTier, dcompTransaction.Cells[(int)RowIndex.TierID].ToolTip);
+                ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlProperty, dcompTransaction.Cells[(int)RowIndex.PropertyID].ToolTip);
+                ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlTier, dcompTransaction.Cells[(int)RowIndex.TierID].ToolTip);
                 txtGameType.Text = dcompTransaction.Cells[(int)RowIndex.GameType].ToolTip.Replace("&nbsp;", "");
                 txtSubGameType.Text = dcompTransaction.Cells[(int)RowIndex.SubGameType].ToolTip.Replace("&nbsp;", "");
-                Utility.SafeSelectDDL(ddlStatus, (dcompTransaction.Cells[(int)RowIndex.Active].ToolTip == "True" ? "1" : "0"));
+                ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlStatus, (dcompTransaction.Cells[(int)RowIndex.Active].ToolTip == "True" ? "1" : "0"));
                 txtCoinIn.Text = dcompTransaction.Cells[(int)RowIndex.CoinCount].ToolTip.Replace("&nbsp;", "");
                 txtDenom.Text = dcompTransaction.Cells[(int)RowIndex.Denom].ToolTip.Replace("&nbsp;", "");
                 txtSubGameDenomination.Text = dcompTransaction.Cells[(int)RowIndex.SubGameDenom].ToolTip.Replace("&nbsp;", "");
-                Utility.SafeSelectDDL(ddlBucket, dcompTransaction.Cells[(int)RowIndex.BucketID].ToolTip);
+                ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlBucket, dcompTransaction.Cells[(int)RowIndex.BucketID].ToolTip);
                 txtPointsEarned.Text = dcompTransaction.Cells[(int)RowIndex.PointAward].ToolTip.Replace("&nbsp;", "");
                 Session["sortOrder"] = dcompTransaction.Cells[(int)RowIndex.SortOrder].ToolTip.Replace("&nbsp;", "");
                 lblMessage.Text = "";
@@ -341,12 +341,12 @@ namespace HA.HALo.WebApp
         protected void btnAdd_Click(object sender, EventArgs e)
         {
             Session["ID"] = "0";
-            Utility.SafeSelectDDL(ddlProperty, "All");
-            Utility.SafeSelectDDL(ddlTier, "All");
+            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlProperty, "All");
+            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlTier, "All");
             txtGameType.Text = "";
             txtSubGameType.Text = "";
             txtSubGameDenomination.Text = "";
-            Utility.SafeSelectDDL(ddlStatus, "1");
+            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlStatus, "1");
             txtCoinIn.Text = "";
             txtDenom.Text = "";
             txtPointsEarned.Text = "";
@@ -388,10 +388,10 @@ namespace HA.HALo.WebApp
         }
         private bool validCountdown()
         {
-            if (Utility.IsValidDecimal(txtCoinIn, Localize("CoinIn"), lblMessage)) return false;
-            if (Utility.IsValidDecimal(txtPointsEarned, Localize("BalanceEarned"), lblMessage)) return false;
-            if (txtDenom.Text != "" && Utility.IsValidDecimal(txtDenom, Localize("MeterDenom"), lblMessage)) return false;
-            if (txtSubGameDenomination.Text != "" && Utility.IsValidDecimal(txtSubGameDenomination, Localize("SubGameDenom"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtCoinIn, Localize("CoinIn"), lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtPointsEarned, Localize("BalanceEarned"), lblMessage)) return false;
+            if (txtDenom.Text != "" && ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtDenom, Localize("MeterDenom"), lblMessage)) return false;
+            if (txtSubGameDenomination.Text != "" && ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtSubGameDenomination, Localize("SubGameDenom"), lblMessage)) return false;
             return true;
         }
         protected void chkAllowCountdown_CheckedChanged(object sender, EventArgs e)

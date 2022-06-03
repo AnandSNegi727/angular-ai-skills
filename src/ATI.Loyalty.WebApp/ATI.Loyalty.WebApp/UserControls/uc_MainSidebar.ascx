@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MainSidebar.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.uc_MainSidebar" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MainSidebar.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_MainSidebar" %>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <style type="text/css">
         .sidebar{
@@ -53,7 +53,7 @@
             <ul id="sideMenus" class="nav nav-pills nav-sidebar nav-collapse-hide-child nav-child-indent flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
                 <%
-                    var menuDetailsInfos = (List<HA.HALo.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
+                    var menuDetailsInfos = (List<ATI.Loyalty.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
                     var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
                     foreach (var menu in parentMenus)
                     {

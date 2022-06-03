@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -75,7 +75,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment_Configuration.ucIdentification ucIdentification;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucIdentification ucIdentification;
 
         /// <summary>
         /// divEnrollmentTypeControl control.
@@ -93,7 +93,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment_Configuration.ucEnrollmentType ucEnrollmentType;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucEnrollmentType ucEnrollmentType;
 
         /// <summary>
         /// divDuplicate control.
@@ -111,7 +111,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment_Configuration.ucDuplicate ucDuplicate;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucDuplicate ucDuplicate;
 
         /// <summary>
         /// divOther control.
@@ -129,7 +129,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment_Configuration.ucOther ucOther;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucOther ucOther;
 
         /// <summary>
         /// divEnrollmentDefaults control.
@@ -147,6 +147,6 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment_Configuration.ucEnrollmentDefaults ucEnrollmentDefaults;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucEnrollmentDefaults ucEnrollmentDefaults;
     }
 }

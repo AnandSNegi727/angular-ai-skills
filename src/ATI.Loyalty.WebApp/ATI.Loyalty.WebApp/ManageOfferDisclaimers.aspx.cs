@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.ListControls;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageOfferDisclaimers : System.Web.UI.Page
     {

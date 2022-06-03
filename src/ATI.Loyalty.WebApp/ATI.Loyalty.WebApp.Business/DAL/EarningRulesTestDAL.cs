@@ -6,13 +6,13 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -29,7 +29,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_Get");
             //db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
             dsProperty = db.ExecuteDataSet(dbCommand);
@@ -49,7 +49,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsGameTypes = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GameType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsGameTypes = db.ExecuteDataSet(dbCommand);
@@ -70,7 +70,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsRateTypes = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_RatingType_Get");
             db.AddInParameter(dbCommand, "EarningRuleID", 0);
             dsRateTypes = db.ExecuteDataSet(dbCommand);

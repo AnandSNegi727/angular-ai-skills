@@ -1,6 +1,6 @@
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Newtonsoft.Json;
 using System;
@@ -25,7 +25,7 @@ namespace BUSINESS.ReportFilterHelper
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString))
+                using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString))
                 {
                     using (SqlCommand cmd = new SqlCommand(reportCommandJsonModel.CommandName, con))
                     {

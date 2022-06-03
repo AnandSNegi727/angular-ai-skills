@@ -8,11 +8,11 @@ using System.Web.UI.WebControls;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ReprocessPointMultiplier : BasePage
     {

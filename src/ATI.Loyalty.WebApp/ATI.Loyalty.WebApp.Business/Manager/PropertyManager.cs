@@ -3,7 +3,7 @@ using System.Data;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.Manager
 {

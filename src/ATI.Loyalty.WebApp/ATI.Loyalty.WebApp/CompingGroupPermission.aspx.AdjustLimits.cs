@@ -10,13 +10,13 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Cache.Limits;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using static ATI.Loyalty.WebApp.Resources.Resource;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	/// <summary>
 	/// Player Transaction Limits User Interface Logic.

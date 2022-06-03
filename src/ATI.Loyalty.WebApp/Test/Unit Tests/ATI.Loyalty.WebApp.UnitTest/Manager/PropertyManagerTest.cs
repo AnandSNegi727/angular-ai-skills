@@ -4,7 +4,7 @@ using Moq;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace WebApp.UnitTest.Manager
 {

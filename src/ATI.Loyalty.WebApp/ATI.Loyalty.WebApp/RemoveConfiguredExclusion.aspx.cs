@@ -5,11 +5,11 @@ using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Interface;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -21,7 +21,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared.Helpers;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class RemoveConfiguredExclusion : BasePage
     {
@@ -306,7 +306,7 @@ namespace HA.HALo.WebApp
         private void BindExclusionPlanNames()
         {
             var manager = new ExclusionManagementManager();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             var planNames = _exclusionManager.GetExclusionPlanNames();
             bool isExclusionPlanNameEnable = !planNames.IsNullOrEmpty();
             lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
@@ -572,7 +572,7 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 foreach (T player in data)
                 {
                     System.Type type = player.GetType();

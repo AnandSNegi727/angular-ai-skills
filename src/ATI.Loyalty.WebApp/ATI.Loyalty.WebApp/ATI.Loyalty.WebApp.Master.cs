@@ -7,9 +7,9 @@ using Entity;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -24,7 +24,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.Helpers.CardReaderHelper;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PUMA : System.Web.UI.MasterPage
     {
@@ -648,8 +648,8 @@ namespace HA.HALo.WebApp
                 long ln_playerID = Convert.ToInt64(Session[PLAYER_ID]);
                 if (ln_playerID != 0)
                 {
-                    PlayerPin objPin = new PlayerPin();
-                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new PlayerPin.PlayerPin();
+                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = ln_playerID;
                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     objPin.GetPin();

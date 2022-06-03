@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PushPlayerEnrollment_Popup.aspx.cs"
-    Inherits="HA.HALo.WebApp.PushPlayerEnrollment_Popup" Title="PUMA" %>
+    Inherits="ATI.Loyalty.WebApp.PushPlayerEnrollment_Popup" Title="PUMA" %>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">

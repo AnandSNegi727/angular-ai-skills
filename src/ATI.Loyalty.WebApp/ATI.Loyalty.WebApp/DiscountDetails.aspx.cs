@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,13 +10,13 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Globalization;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using System.Data;
 using System.Text;
 using System.Reflection;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <seealso cref="System.Web.UI.Page" />
     public partial class DiscountDetails : System.Web.UI.Page

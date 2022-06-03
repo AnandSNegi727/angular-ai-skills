@@ -5,18 +5,18 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Text;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using Infragistics.Web.UI.GridControls;
 using System.Configuration;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardTierPointEarnings : System.Web.UI.Page
     {
@@ -79,7 +79,7 @@ namespace HA.HALo.WebApp
 
         private DataSet FormatTierPoints(DataSet ds)
         {
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             for (int i = 0; i < ds.Tables.Count; i++)
             {
                 DataTable table = ds.Tables[i];

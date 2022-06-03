@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Web;
 using Entity;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class HostUploadEngine : System.Web.UI.Page
     {        

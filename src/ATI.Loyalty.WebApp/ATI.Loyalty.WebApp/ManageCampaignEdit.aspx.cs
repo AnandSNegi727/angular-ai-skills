@@ -2,9 +2,9 @@ using System.Data;
 using System.Globalization;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,16 +12,16 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.IO;
 using Infragistics.Web.UI.GridControls;
-using HA.Flex.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Flex.DAL;
 using System.Text.RegularExpressions;
 using BUSINESS.DAL;
 using System.Text;
 using System.Collections;
 using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ManageCampaignEdit : BasePage
 	{

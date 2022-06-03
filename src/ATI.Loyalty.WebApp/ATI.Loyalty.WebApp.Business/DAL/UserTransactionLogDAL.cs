@@ -1,7 +1,7 @@
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ namespace BUSINESS.DAL
         {
             List<UserTransactionLogs> objList = new List<UserTransactionLogs>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_TransactionLog_GetByUser");
 
             dbCommand.CommandTimeout = 300;
@@ -82,7 +82,7 @@ namespace BUSINESS.DAL
         {
             List<string> objList = new List<string>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_UserTransactionLog_GetUserID");
 
             try

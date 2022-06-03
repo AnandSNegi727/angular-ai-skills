@@ -13,7 +13,7 @@ using System.Xml.Linq;
 using System.Drawing.Printing;
 using System.Management;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class SelectPrinter_Popup : System.Web.UI.Page
     {

@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
@@ -18,7 +18,7 @@ namespace BUSINESS.DAL
 		public CommentEntryDAL()
 		{
    DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			_db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			_db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			_logger = new LogDAL();
 		}
 

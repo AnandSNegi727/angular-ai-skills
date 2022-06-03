@@ -1,21 +1,13 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Configuration;
-using HA.Lounge.Common.Sql;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using System.Data;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Business;
-using BUSINESS.Manager;
-using HA.Lounge.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageFreeSlotPlayExpiration : System.Web.UI.Page
     {
@@ -49,9 +41,9 @@ namespace HA.HALo.WebApp
 
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", Utility.addcalendar(txtFixedDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeFrom", Utility.addcalendar(txtRangeFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeTo", Utility.addcalendar(txtRangeToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtFixedDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtRangeFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtRangeToDate), true);
         }
 
         private void BindStaticData()
@@ -166,9 +158,9 @@ namespace HA.HALo.WebApp
                 }
 
                 //Darken Text Boxes that are PM
-                Utility.DisplayTime(txtFixedTime);
-                Utility.DisplayTime(txtRangeFromTime);
-                Utility.DisplayTime(txtRangeToTime);
+                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtFixedTime);
+                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtRangeFromTime);
+                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtRangeToTime);
 
                 pnlFixedRange.Visible = false;
                 pnlFixedExpiration.Visible = false;

@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageOfferProperties.aspx.cs" Inherits="HA.HALo.WebApp.ManageOfferProperties" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageOfferProperties.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageOfferProperties" %>
 
 <asp:Content ID="contentHead" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

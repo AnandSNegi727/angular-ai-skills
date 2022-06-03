@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="HA.HALo.WebApp.ManageFlexRuleList" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageFlexRuleList" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
@@ -149,7 +149,7 @@
                                             </Behaviors>
                                         </ig:WebDataGrid>
                                     </div>
-                                    <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" TypeName="HA.Flex.DAL.RulesDAL">
+                                    <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" TypeName="ATI.Loyalty.Flex.DAL.RulesDAL">
                                         <SelectParameters>
                                             <asp:SessionParameter DefaultValue="" Name="RuleStatus" SessionField="RuleStatus"
                                                 Type="Int64" />

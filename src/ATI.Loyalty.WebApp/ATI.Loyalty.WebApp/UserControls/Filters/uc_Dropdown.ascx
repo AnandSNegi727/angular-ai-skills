@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Dropdown.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_Dropdown" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Dropdown.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_Dropdown" %>
 
 <style type="text/css">
     .multiselect.dropdown-toggle {

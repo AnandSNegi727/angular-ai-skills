@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" CodeBehind="DashBoardPBTAward.aspx.cs" Inherits="HA.HALo.WebApp.DashBoardPBTAward" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" CodeBehind="DashBoardPBTAward.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardPBTAward" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">
@@ -26,7 +26,7 @@
                         <div class="col-12 col-sm-12">
                             <div class="card card-outline card-info">
                                 <div class="card-header">
-                                    <h3 class="card-title"><%=HA.HALo.WebApp.Global.DisplayName.DisplayNameUniversalPromo %> Transactions</h3>
+                                    <h3 class="card-title"><%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameUniversalPromo %> Transactions</h3>
                                     <div class="card-tools">
                                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                             <i class="fas fa-expand"></i>

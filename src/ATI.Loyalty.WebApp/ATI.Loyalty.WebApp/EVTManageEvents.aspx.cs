@@ -1,11 +1,11 @@
 using System;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 using BUSINESS.DAL;
 using Infragistics.Web.UI.GridControls;
 using System.Text;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTManageEvents : System.Web.UI.Page
     {

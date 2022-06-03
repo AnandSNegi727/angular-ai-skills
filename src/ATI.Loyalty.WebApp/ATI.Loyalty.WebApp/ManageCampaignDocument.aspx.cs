@@ -6,9 +6,9 @@ using System.Web.UI.WebControls;
 using Entity;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Text;
 using Infragistics.Web.UI.GridControls;
 using System.IO;
@@ -17,7 +17,7 @@ using BUSINESS.Manager;
 using System.Net;
 using System.Web;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageCampaignDocument : System.Web.UI.Page
     {

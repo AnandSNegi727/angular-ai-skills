@@ -1,8 +1,8 @@
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class UcManageEventTabs : System.Web.UI.UserControl
     {

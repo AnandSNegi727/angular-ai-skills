@@ -1,7 +1,7 @@
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using SubSonic.Schema;
 using System;
@@ -55,7 +55,7 @@ namespace BUSINESS.DAL
             {
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(GET_RATING_SLOT_EXCEPTION_ALL);
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDateTime", DbType.DateTime,  StartDate);
@@ -121,7 +121,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_RatingSlotGameExceptionHist_GetAll");
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, StartDate == DateTime.MinValue ? null : StartDate);
@@ -170,7 +170,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(GET_IGNORED_SLOT_EXCEPTION_PROC);
                 db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, UniversalPlayerID == "" ? null : UniversalPlayerID);
                 db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, StartDate == DateTime.MinValue ? null : StartDate);
@@ -217,7 +217,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_RatingSlotGameException_GetByKey");
                 db.AddInParameter(dbCommand, "@RatingId", DbType.Int64, RatingID);
                 ds= db.ExecuteDataSet(dbCommand);
@@ -237,7 +237,7 @@ namespace BUSINESS.DAL
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -263,7 +263,7 @@ namespace BUSINESS.DAL
         {
             int result = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {

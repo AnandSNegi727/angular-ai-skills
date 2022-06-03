@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.Player_Enrollment {
+namespace ATI.Loyalty.WebApp.Player_Enrollment {
     
     
     public partial class ucGlobalPreference {

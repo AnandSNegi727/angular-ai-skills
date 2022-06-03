@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Flex.Data.Prize;
+using ATI.Loyalty.Lounge.Common.Interfaces;
+using ATI.Loyalty.Flex.Data.Prize;
 using System.Data;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Flex.DAL
 {
     public class PrizeDAL
     {

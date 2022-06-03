@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.UCConfig
+namespace ATI.Loyalty.WebApp.UCConfig
 {
 
 
