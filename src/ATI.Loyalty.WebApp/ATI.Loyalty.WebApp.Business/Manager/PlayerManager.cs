@@ -490,7 +490,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// </returns>
         public bool GetPlayer_WalletAccountInfo(long PlayerID)
         {
-            return PlayerDAL.GetPlayer_WalletAccountInfo(PlayerID);
+            return PlayerDAL.IsPlayerAccountWallet(PlayerID);
         }
 
         /// <summary>

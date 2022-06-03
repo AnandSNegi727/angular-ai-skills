@@ -15,14 +15,14 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
 using Ati.Buckets.Models.BO;
-using ATI.Loyalty.WebApp.Business.Enums;
+using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -454,16 +454,13 @@ namespace ATI.Loyalty.WebApp.Business
 
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
-                    DataSet ds = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
-                    if (ds != null && ds.Tables[0].Rows.Count > 0)
+                    var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId); 
+                    foreach (var flag in playerFlags)
                     {
-                        foreach (DataRow row in ds.Tables[0].Rows)
-                        {
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.Credit.GetDescription())
-                                objPlayerInfo.IsCredit = true;
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.CreditLimited.GetDescription())
-                                objPlayerInfo.IsLimited = true;
-                        }
+                        if (flag == PlayerFlagType.Credit.GetDescription())
+                            objPlayerInfo.IsCredit = true;
+                        if (flag == PlayerFlagType.CreditLimited.GetDescription())
+                            objPlayerInfo.IsLimited = true;
                     }
                 }
             }
@@ -482,22 +479,19 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public static DataSet GetPlayerFlagTypes(long playerId)
+        public static List<string> GetPlayerFlagTypes(long playerId)
         {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.PennDB);
+            var playerFlags = new List<string>();
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLPlayerFlag_sel ");
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                ds = db.ExecuteDataSet(dbCommand);
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlags = _playerFlagDAL.GetPlayerFlagTypes(playerId);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetPlayerFlagTypes", "EnrollmentDAL", ex.Message);
             }
-            return ds;
+            return playerFlags;
         }
 
         /// <summary>
@@ -1908,26 +1902,24 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static bool GetPlayer_WalletAccountInfo(long playerID)
+        public static bool IsPlayerAccountWallet(long playerID)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
                 if (playerID != 0)
                 {
-                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
-                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
-                    db.ExecuteNonQuery(dbCommand);
-                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
-                    result = Convert.ToBoolean(output);
+                    var playerFlags = GetPlayerFlagTypes(playerID);
+                    foreach (var flag in playerFlags)
+                    {
+                        if (flag == PlayerFlagType.Wallet.GetDescription())
+                            result = true;
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(PLAYER_WALLET_ACCOUNT_PROCEDURE, CLASS_NAME, ex.ToString());
+                ErrorLoggerDAL.ErrorLog("GetPlayer_WalletAccountInfo", "EnrollmentDAL", ex.Message);
             }
 
             return result;

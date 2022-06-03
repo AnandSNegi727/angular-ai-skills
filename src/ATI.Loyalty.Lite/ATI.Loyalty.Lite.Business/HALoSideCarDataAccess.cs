@@ -26,7 +26,6 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Business.Enums;
 using ATI.Loyalty.PlayerPin;
 using HALo.ScreenScraper;
 using HALo.SideCar.Business.Interface;
@@ -37,8 +36,10 @@ using HALo.SideCar.Entity.Enum;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using Microsoft.SqlServer.Server;
+using ATI.Loyalty.Common.Data.DAL;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace HALo.SideCar.Business
 {
@@ -2302,17 +2303,15 @@ namespace HALo.SideCar.Business
                 objAcc.EnrollmentName = objInf.EnrollmentName;
                 objAcc.EnrollmentTypeMasterID = objInf.EnrollmentTypeMasterID;
 
-                DataSet ds = GetPlayerExternalFlags(Convert.ToInt64(PlayerId), ACCOUNTTYPE);
-                if (ds != null && ds.Tables[0].Rows.Count > 0)
+                var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(PlayerId));
+                foreach (var flag in playerFlags)
                 {
-                    foreach (DataRow row in ds.Tables[0].Rows)
-                    {
-                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.Credit.GetDescription())
-                            objAcc.IsCredit = true;
-                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.CreditLimited.GetDescription())
-                            objAcc.IsLimited = true;
-                    }
+                    if (flag == PlayerFlagType.Credit.GetDescription())
+                        objAcc.IsCredit = true;
+                    if (flag == PlayerFlagType.CreditLimited.GetDescription())
+                        objAcc.IsLimited = true;
                 }
+
                 #endregion
 
                 objAcc.PointsToNextAchiever = getAchievementHorizonList(Convert.ToInt64(PlayerId));
@@ -13097,16 +13096,13 @@ namespace HALo.SideCar.Business
                     objPlayerInfo = ReadPlayerEnrollmentInfo(dataReader);
                 }
 
-                DataSet ds = GetPlayerExternalFlags(objPlayerInfo.PlayerId, "ACCOUNTTYPE");
-                if (ds != null && ds.Tables[0].Rows.Count > 0)
+                var playerFlags = GetPlayerExternalFlags(objPlayerInfo.PlayerId);
+                foreach (var flag in playerFlags)
                 {
-                    foreach (DataRow row in ds.Tables[0].Rows)
-                    {
-                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.Credit.GetDescription())
-                            objPlayerInfo.IsCredit = true;
-                        if (row[FLAG_TYPE_NAME].ToString() == PlayerFlagType.CreditLimited.GetDescription())
-                            objPlayerInfo.IsLimited = true;
-                    }
+                    if (flag == PlayerFlagType.Credit.GetDescription())
+                        objPlayerInfo.IsCredit = true;
+                    if (flag == PlayerFlagType.CreditLimited.GetDescription())
+                        objPlayerInfo.IsLimited = true;
                 }
             }
             catch (Exception ex)
@@ -13131,16 +13127,13 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// DataSet.
         /// </returns>
-        public static DataSet GetPlayerExternalFlags(long playerId, string flagType)
+        public static List<string> GetPlayerExternalFlags(long playerId)
         {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+            var playerFlags = new List<string>();
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLPlayerFlag_sel");
-                db.AddInParameter(dbCommand, PLAYERID_PARAM, DbType.Int64, playerId);
-                ds = db.ExecuteDataSet(dbCommand);
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlags = _playerFlagDAL.GetPlayerFlagTypes(playerId);
             }
             catch (Exception ex)
             {
@@ -13152,7 +13145,7 @@ namespace HALo.SideCar.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return ds;
+            return playerFlags;
         }
 
         /// <summary>
@@ -17202,25 +17195,25 @@ namespace HALo.SideCar.Business
         }
 
         /// <summary>
-        /// Gets the player wallet account.
+        /// Validates whether the player account is of wallet type or not
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
-        /// <returns></returns>
+        /// <returns><c>true</c> if player account is of wallet type; otherwise <c>false</c></returns>
         public bool GetPlayer_WalletAccountInfo(long playerID)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
                 if (playerID != 0)
                 {
-                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
-                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
-                    db.ExecuteNonQuery(dbCommand);
-                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
-                    result = Convert.ToBoolean(output);
+                    var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
+                    foreach (var flag in playerFlags)
+                    {
+                        if (flag == PlayerFlagType.Wallet.GetDescription())
+                        {
+                            result = true;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
