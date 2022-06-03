@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripDetailedView.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripDetailedView" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripDetailedView.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripDetailedView" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 
@@ -7,17 +7,92 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="cpScripts" runat="server">
+    <style type="text/css">
+        .multiselect-container {
+            width: 404px !important;
+        }
+
+        .pnlExtSelectBuckt {
+            border-color: #e6e6e6;
+            border-width: 1px;
+            border-style: Solid;
+            border-radius: 5px;
+            padding: 15px 5px 5px 5px;
+            position: relative;
+        }
+
+            .pnlExtSelectBuckt span {
+                position: absolute;
+                top: -14px;
+                left: 7px;
+                background: #ffff;
+            }
+
+    </style>
+
     <script type="text/javascript">
+        $(document).ready(function () {
+            RenderMultiSelectDropDownProperty();
+            $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
+
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDownProperty();
+            });
+
+            RenderMultiSelectDropDownRating();
+            $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
+
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDownRating();
+            });
+
+        });
+
+        function RenderMultiSelectDropDownProperty() {
+
+            $('#<%=ddlPropertyGroup.ClientID%>').multiselect({
+                buttonClass: 'form-control form-control-sm text-left',
+                buttonWidth: '100%',
+                maxHeight: 300,
+                numberDisplayed: 1,
+                includeSelectAllOption: true,
+                enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+                nonSelectedText: '----Select Property----',
+                nSelectedText: 'selected',
+                allSelectedText: 'All selected',
+                selectAllText: 'Select all'
+            });
+        }
+
+        function RenderMultiSelectDropDownRating() {
+
+            $('#<%=ddlRatingType.ClientID%>').multiselect({
+                buttonClass: 'form-control form-control-sm text-left',
+                buttonWidth: '100%',
+                maxHeight: 300,
+                numberDisplayed: 1,
+                includeSelectAllOption: true,
+                enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+                nonSelectedText: '----Select RatingType----',
+                nSelectedText: 'selected',
+                allSelectedText: 'All selected',
+                selectAllText: 'Select all'
+            });
+        }
+
         function SearchMechanism(sender) {
             var selectionEl;
             var tb;
-            if (sender == 'NotIncludedBuckets') {
-                selectionEl = document.getElementById('<%= lstDtaPntNotIncluded.ClientID %>');
-                tb = document.getElementById('<%= txtDtaPntNotIncluded.ClientID %>');
-            }
-            else if (sender == 'IncludedBuckets') {
+
+            if (sender == 'IncludedDataPoints') {
                 selectionEl = document.getElementById('<%= lstDtPntIncluded.ClientID %>');
                 tb = document.getElementById('<%= txtDtaPntIncluded.ClientID %>');
+            }
+            else if (sender == 'NotIncludedDataPoints') {
+                selectionEl = document.getElementById('<%= lstDtaPntNotIncluded.ClientID %>');
+                tb = document.getElementById('<%= txtDtaPntNotIncluded.ClientID %>');
             }
 
             var str = tb.value;
@@ -95,9 +170,7 @@
                                                             <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
                                                         </div>
                                                         <div class="col-4 col-md-4">
-                                                            <asp:DropDownList ID="ddlPropertyGroup" CssClass="form-control form-control-sm searchable" runat="server">
-                                                                 <asp:ListItem Text="All" Value="All" Selected="true"></asp:ListItem>
-                                                            </asp:DropDownList>
+                                                            <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                                                         </div>
                                                     </div>
 
@@ -106,9 +179,7 @@
                                                             <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
                                                         </div>
                                                         <div class="col-4 col-md-4">
-                                                            <asp:DropDownList ID="ddlRatingType" CssClass="form-control form-control-sm searchable" runat="server">
-                                                                 <asp:ListItem Text="All" Value="All" Selected="true"></asp:ListItem>
-                                                            </asp:DropDownList>
+                                                            <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                                                         </div>
                                                     </div>
 
@@ -119,62 +190,57 @@
                                                         <div class="col-4 col-md-4">
                                                             <asp:DropDownList ID="ddlDateRange" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
                                                         </div>
-                                                        <div class="col-4 col-md-4">
-                                                            <asp:TextBox ID="txtDateRangeInput" Visible="false" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
-                                                        </div>
-                                                    </div>
-                                                     <div class="row">
-                                                        <div class="col-5 col-md-5 text-bold">
-                                                            <asp:Label ID="Label1" runat="server" Text="Trip Data Points"></asp:Label>
-                                                        </div>
                                                     </div>
 
-                                                    <div class="row">
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label2" runat="server" Text="Not-Included"></asp:Label>
-                                                        </div>
-                                                        <div class="col-2 col-md-2">
-                                                        </div>
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label3" runat="server" Text="Included"></asp:Label>
-                                                        </div>
-                                                    </div>
-
-                                                    <asp:Panel ID="pnlTrpDtaPnt" runat="server" CssClass="row">
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:TextBox ID="txtDtaPntNotIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('NotIncludedTrips')" onsearch="SearchMechanism('NotIncludedTrips')"
-                                                                MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
-                                                            <asp:ListBox ID="lstDtaPntNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
-                                                        </div>
-
-                                                        <div class="col-2 col-md-2 pt-4">
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm">
+                                                    <asp:Panel ID="pnlTrpDtaPnt" runat="server" CssClass="pnlExtSelectBuckt">
+                                                        <asp:Label runat="server" Text="Trip Data Points" CssClass="text-bold" />
+                                                        <div class="row">
+                                                            <div class="col-5 col-md-5">
+                                                                <asp:TextBox ID="txtDtaPntNotIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('NotIncludedDataPoints')" onsearch="SearchMechanism('NotIncludedDataPoints')"
+                                                                    MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstDtaPntNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
+                                                            </div>
+                                                            <div class="col-1 col-md-1 text-center mt-4">
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm">
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-right text-info"></i>        
-                                                                </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveAll" runat="server" CssClass="btn btn-sm">
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveAll" runat="server" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-left text-info"></i>
-                                                                </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveOne" runat="server" CssClass="btn btn-sm">
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="form-group text-center">
+                                                                    <asp:LinkButton ID="btnRemoveOne" runat="server" CssClass="btn btn-sm">
                                                              <i class="fa fa-2x fa-angle-left text-info"></i>
-                                                                </asp:LinkButton>
+                                                                    </asp:LinkButton>
+                                                                </div>
                                                             </div>
-                                                        </div>
-
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:TextBox ID="txtDtaPntIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('IncludedTrips')" onsearch="SearchMechanism('IncludedTrips')" MaxLength="80"
-                                                                runat="server" placeholder="Search"></asp:TextBox>
-                                                            <asp:ListBox ID="lstDtPntIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                            <div class="col-5 col-md-5">
+                                                                <asp:TextBox ID="txtDtaPntIncluded" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('IncludedDataPoints')" onsearch="SearchMechanism('IncludedDataPoints')" MaxLength="80"
+                                                                    runat="server" placeholder="Search"></asp:TextBox>
+                                                                <asp:ListBox ID="lstDtPntIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
+                                                            </div>
+                                                            <div class="col-1 col-md-1">
+                                                                <div class="row text-center">
+                                                                    <asp:LinkButton runat="server" ID="btnExtUp"  CssClass="btn btn-sm">
+                                            <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                                <div class="row text-center">
+                                                                    <asp:LinkButton runat="server" ID="btnExtDown"  CssClass="btn btn-sm">
+                                            <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
+                                                                    </asp:LinkButton>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </asp:Panel>
+
                                                 </asp:Panel>
                                                 <div class="row form-group">
                                                     <div class="col-col-12 col-md-12 text-center">
