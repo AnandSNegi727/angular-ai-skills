@@ -34,8 +34,7 @@ namespace ATI.Loyalty.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {
-                    DisableControls();
+                {                    
                     SearchTripPropertyGroup();
                     lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 }
@@ -116,17 +115,12 @@ namespace ATI.Loyalty.WebApp
                 foreach (ListItem lst in lstPropertyGroupSearch.Items)
                 {
                     lst.Attributes.Add("title", lst.Text);
-                }
-                DisableControls();
+                }               
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("SearchTripPropertyGroup", "ManageTripDefinition", ex.Message);
-            }
-            finally
-            {
-            }
-            btnSave.Visible = false;
+            }            
         }
         protected void btnAddTripDefinition_Click(object sender, EventArgs e)
         {
@@ -154,8 +148,7 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.DataBind();
             lblTripPropertyGroupErrorMessage.Text = String.Empty;
             PopulateProperty(lstPropertyGroupsExclude);
-            lblTripPropertyGroupErrorMessage.Text = string.Empty;
-            btnSave.Visible = true;
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;      
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -164,8 +157,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
         }
@@ -338,9 +330,12 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 if (result > 0)
-                {
-                    DisableControls();
+                {                    
                     SearchTripPropertyGroup();
+
+                    lstPropertyGroupSearch.SelectedValue = propertyGroups.ID != 0 ? propertyGroups.ID.ToString() : result.ToString();
+                    lstPropertyGroupSearch_SelectedIndexChanged(null, null);
+
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripPropertyGroupErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
                 }

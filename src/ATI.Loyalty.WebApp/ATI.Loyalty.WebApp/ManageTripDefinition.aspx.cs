@@ -83,9 +83,8 @@ namespace ATI.Loyalty.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {
-                    DisableControls();
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                {                    
+                    hidActiveFilter.Value = ActiveFilter.All.ToString();
                     SearchTrips();
                     lblMessageGroup.Text = string.Empty;
 
@@ -168,8 +167,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
             ResetControls();
@@ -194,8 +192,8 @@ namespace ATI.Loyalty.WebApp
                     #region Trip 
                     TripDefinition tripDefinition = new TripDefinition
                     {
-                        Name = txtTripName.Text,
-                        Description = txtTripDescription.Text,
+                        Name = txtTripName.Text.Trim(),
+                        Description = txtTripDescription.Text.Trim(),
                         Active = chkActive.Checked,
                         InactivityDays = Convert.ToInt32(txtInactivity.Text),
                         MaxDays = Convert.ToInt32(txtMaxDays.Text),
@@ -308,13 +306,14 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     result = ApiHelper.RestApiAccess.CreateTrip(tripDefinition);
+                    hdnSelectedTripId.Value = result.ToString();
+                    //Redirect to trip start page.
+                    uc_ManageTripTabs.DoLinkActivation("btnTripStart");
                 }
 
                 if (result > 0)
                 {
-                    SearchTrips();
-                    lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
-                    lstTrips_SelectedIndexChanged(null, null);
+                    SearchTrips();                                        
 
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
@@ -390,7 +389,11 @@ namespace ATI.Loyalty.WebApp
                 lblMessageGroup.Text = Localize("SORT_ORDER_SHOULD_NOT_BE_ZERO");
                 return false;
             }
-
+            if(!IsTripDefinitionChanged())
+            {
+                lblMessageGroup.Text = Localize("NO_CHANGES_TO_SAVE");
+                return false;
+            }
             return true;
         }
 
@@ -450,7 +453,7 @@ namespace ATI.Loyalty.WebApp
             foreach (ListItem item in lstTripPropertiesIncluded.Items)
             {
                 long.TryParse(item.Value, out long id);
-                if (propertyGroups.Any(p => p.ID != id))
+                if (!propertyGroups.Any(p => p.ID != id))
                 {
                     isPropertyChanged = true;
                     break;

@@ -88,6 +88,7 @@ namespace ATI.Loyalty.WebApp
                     SelectedTripId = tripId;
                 }
                 BindTripData();
+                hdnSelectedTripId.Value = SelectedTripId.ToString();
                 lstTrips.SelectedValue = SelectedTripId.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
             }
@@ -121,7 +122,7 @@ namespace ATI.Loyalty.WebApp
                     txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
                     chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
                     IsTripStartCreate = true;
-
+                    hdnSelectedTripId.Value = $"{selectedTripID}";
                     //Bind Events
                     if (tripDetails.TripsEvents.Count > 0)
                     {
@@ -207,7 +208,7 @@ namespace ATI.Loyalty.WebApp
             foreach (ListItem item in lstBucketsIncluded.Items)
             {
                 long.TryParse(item.Value, out long id);
-                if (bucketEvents.Any(p => p.BucketViewID != id))
+                if (!bucketEvents.Any(p => p.BucketViewID != id))
                 {
                     isBucketChanged = true;
                     break;
@@ -280,6 +281,11 @@ namespace ATI.Loyalty.WebApp
                     errorMsg = Localize("Bucket_Select_Validation");
                 }
             }
+            if(!IsTripStartChanged())
+            {                             
+                isValidated = false;
+                errorMsg = Localize("NO_CHANGES_TO_SAVE");
+            }
             return isValidated;
         }
 
@@ -326,6 +332,8 @@ namespace ATI.Loyalty.WebApp
             lstBucketsNotIncluded.DataTextField = "DisplayName";
             lstBucketsNotIncluded.DataValueField = "Id";
             lstBucketsNotIncluded.DataBind();
+
+            hdnSelectedTripId.Value = "0";
 
             btnSave.Enabled = false;
         }
@@ -890,6 +898,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
+                hdnSelectedTripId.Value = result.ToString();
                 lstTrips.SelectedItem.Value = result.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
                 lblErrorMsg.Text = Localize("TripStart_Save_Msg");
