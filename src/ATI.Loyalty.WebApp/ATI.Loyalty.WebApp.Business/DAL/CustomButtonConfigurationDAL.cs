@@ -1,6 +1,6 @@
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace BUSINESS.DAL
     {
 
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         #region Insert CustomButton 

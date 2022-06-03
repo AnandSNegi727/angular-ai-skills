@@ -1,7 +1,7 @@
 using BUSINESS;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     /// <summary>
     /// User Control for Expiration Rule

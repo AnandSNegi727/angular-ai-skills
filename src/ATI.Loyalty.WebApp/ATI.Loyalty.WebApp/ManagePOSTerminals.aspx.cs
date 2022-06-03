@@ -1,12 +1,12 @@
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -15,7 +15,7 @@ using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManagePOSTerminals : BasePage
     {
@@ -329,7 +329,7 @@ namespace HA.HALo.WebApp
             try
             {
                 BindProperty();
-                txtHaloID.Text = hdnRevenueCenterName.Value;
+                txtLoyaltyID.Text = hdnRevenueCenterName.Value;
                 txtPOSTerminalID.Text = hdnRevenueCenterId.Value;
                 bool.TryParse(hdnActive.Value, out bool active);
                 chkIsActive.Checked = active;
@@ -382,7 +382,7 @@ namespace HA.HALo.WebApp
         private bool ValidateRecord(string revenueCenterName, string revenueCenterId, string propertyId, long terminalID = 0)
         {
             bool result = true;
-            if (string.IsNullOrEmpty(txtHaloID.Text.Trim()))
+            if (string.IsNullOrEmpty(txtLoyaltyID.Text.Trim()))
             {
                 SetPopUpMessage(true, false, Localize("BlankRevenueCenterName"));
                 return false;
@@ -399,12 +399,12 @@ namespace HA.HALo.WebApp
             }
 
             List<Terminal> objTerminals = objTerminalOfferManager.GetAllTerminals(Session["AssignedProperties"].ToString());
-            if (terminalID == 0 && objTerminals.Any(x => x.HALoID.Equals(txtHaloID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active))
+            if (terminalID == 0 && objTerminals.Any(x => x.HALoID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active))
             {
                 SetPopUpMessage(true, false, Localize("DuplicateRevenueCenterName"));
                 return false;
             }
-            else if (terminalID != 0 && objTerminals.Any(x => x.HALoID.Equals(txtHaloID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active && x.TerminalID != terminalID))
+            else if (terminalID != 0 && objTerminals.Any(x => x.HALoID.Equals(txtLoyaltyID.Text, StringComparison.InvariantCultureIgnoreCase) && x.Active && x.TerminalID != terminalID))
             {
                 SetPopUpMessage(true, false, Localize("DuplicateRevenueCenterName"));
                 return false;
@@ -443,7 +443,7 @@ namespace HA.HALo.WebApp
                 Terminal objTerminal = new Terminal()
                 {
                     TerminalID = terminalId,
-                    HALoID = txtHaloID.Text.Trim(),
+                    HALoID = txtLoyaltyID.Text.Trim(),
                     POSTerminalID = txtPOSTerminalID.Text.Trim(),
                     PropertyID = Convert.ToInt64(ddlPropertyName.SelectedValue),
                     Active = chkIsActive.Checked,

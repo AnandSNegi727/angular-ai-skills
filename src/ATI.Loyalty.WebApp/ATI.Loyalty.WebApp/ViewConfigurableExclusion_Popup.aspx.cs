@@ -11,14 +11,14 @@ using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class ViewConfigurableExclusion_Popup : BasePage
 	{
@@ -1064,7 +1064,7 @@ namespace HA.HALo.WebApp
 		/// <param name="statusCodeId">The status code identifier.</param>
 		private void BindExclusionPlanNames(List<string> planNames, int? exclusionPlanNameId = null, long? playerId = null, long? statusCodeId = null)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			var allplanNames = _exclusionManager.GetExclusionPlanNames(playerId, statusCodeId);
 			bool isExclusionPlanNameEnable = !allplanNames.IsNullOrEmpty();
 			lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
@@ -1129,7 +1129,7 @@ namespace HA.HALo.WebApp
 
 		private void ClearCache(string universalPlayerId, long propertyId)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			_exclusionManager.RebuildPlayerRestrictions(propertyId, universalPlayerId);
 		}
 	}

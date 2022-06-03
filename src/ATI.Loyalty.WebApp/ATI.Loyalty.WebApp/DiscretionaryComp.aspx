@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="DiscretionaryComp.aspx.cs" Inherits="HA.HALo.WebApp.ADTRange" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="DiscretionaryComp.aspx.cs" Inherits="ATI.Loyalty.WebApp.ADTRange" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagPrefix="uc1" TagName="ucMessage" %>

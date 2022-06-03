@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageRollover.aspx.cs" Inherits="HA.HALo.WebApp.ManageRollover" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageRollover.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageRollover" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -9,7 +9,7 @@
 <asp:Panel ID="pnlTier" runat="server" CssClass="WFull WFull2">
 <asp:Panel ID="pnlTierList" runat="server" CssClass="GoLeft W200 ">
 <div class="SubHeader RevColor H26">
-    <span class="GoLeft"><%=HA.HALo.WebApp.Global.TierDisplayName %></span>
+    <span class="GoLeft"><%=ATI.Loyalty.WebApp.Global.TierDisplayName %></span>
 </div>
 <div class="RevColor" style="padding:5px;">
 <asp:TextBox ID="txtFilter" runat="server" CssClass="W200" style="width:160px;"></asp:TextBox>
@@ -23,7 +23,7 @@
 </asp:Panel>
 <asp:Panel ID="pnlTierDetail" runat="server" CssClass="GoLeft W500 W5002">
 <div class="SubHeader RevColor H26">
-    <span class="GoLeft"><%=HA.HALo.WebApp.Global.TierDisplayName %> Rollover Detail</span>
+    <span class="GoLeft"><%=ATI.Loyalty.WebApp.Global.TierDisplayName %> Rollover Detail</span>
 </div>
 <asp:Panel ID="pnlInnerProperty" runat="server" CssClass="M2 P10">
 <div class="GoLeft" style="width:320px;">

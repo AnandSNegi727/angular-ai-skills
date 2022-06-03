@@ -1,12 +1,12 @@
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Data;
 using System.Data.Common;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     /// <summary>
     /// 

@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     public class ImageUploadDAL
     {
@@ -20,7 +20,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Insert");
             int result = 0;
 
@@ -49,7 +49,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             byte[] objArray = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_UC_X_Patronimages_Get");
             
             db.AddInParameter(dbCommand, "@PlayerId", DbType.String, playerID);

@@ -2,10 +2,10 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.CompItemExpiration;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -28,7 +28,7 @@ namespace BUSINESS.DAL
         public CompItemExpirationDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             logger = new LogDAL();
         }
         public List<TimePeriodEntity> GetTimePeriodOptions(bool isHourRequired)
@@ -169,7 +169,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
@@ -270,7 +270,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

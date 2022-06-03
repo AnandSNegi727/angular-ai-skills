@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Lounge.Data;
+using ATI.Loyalty.Lounge.Common.Interfaces;
+using ATI.Loyalty.Lounge.Data;
 using System.Data;
 
-namespace HA.Lounge.DAL
+namespace ATI.Loyalty.Lounge.DAL
 {
     public class ExDAL
     {

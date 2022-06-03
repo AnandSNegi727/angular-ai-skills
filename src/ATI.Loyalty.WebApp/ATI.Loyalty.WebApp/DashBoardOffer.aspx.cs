@@ -21,19 +21,19 @@ using ATI.Loyalty.Common.Shared.Enum;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardOffer : BasePage
     {
@@ -411,8 +411,6 @@ namespace HA.HALo.WebApp
                     objGroupPermissionInfo = objGroupPermissionManager.GetFilteredGroupPermissions(_GroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
 
                     btnAddActiveOffer.Visible = objGroupPermissionInfo.VIEWALLOFFERS;
-                    btnAddToOffer.Visible = objGroupPermissionInfo.ADDPLAYERTOOFFER;
-                    btnRemovePlayerOffer.Visible = objGroupPermissionInfo.DELETEPLAYEROFFER;
                     btnReserveOffer.Visible = objGroupPermissionInfo.RESERVEPLAYEROFFER;
                     btnRedeemOffer.Visible = objGroupPermissionInfo.REDEEMPLAYEROFFER;
                     btnScanBarcode.Visible = objGroupPermissionInfo.OFFERPLAYERSCANBARCODE;
@@ -1087,8 +1085,7 @@ namespace HA.HALo.WebApp
             if (viewRow != null)
             {
                 one = dal.GetUC_X_OverrideTypeList(15)[0];
-                hdnAction.Value = "Add";
-                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                hdnAction.Value = "Add";               
 
                 if (one.ShowPassword || one.ShowComment || one.ShowReason)
                 {
@@ -1401,10 +1398,8 @@ namespace HA.HALo.WebApp
                 Label lblOfferName = viewRow.FindControl("lblOfferName") as Label;
                 Label lblExpirationDate = viewRow.FindControl("lblAvailableStartDate") as Label;
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
-                Label lblAmount = viewRow.FindControl("lblAmount") as Label;
-                HiddenField hdnAmountVal = viewRow.FindControl("hdnAmountVal") as HiddenField;
-                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);
-                HiddenField hdnIsPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                Label lblAmount = viewRow.FindControl("lblAmount") as Label;               
+                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);               
 
                 patronOffer.OfferName = lblOfferName.Text.Trim();
                 string format = "MM/dd/yyyy";
@@ -1442,8 +1437,6 @@ namespace HA.HALo.WebApp
                 {
                     selectedValue = Convert.ToInt64(ddlReason.SelectedValue);
                 }
-
-
 
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
                 patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
@@ -2123,22 +2116,24 @@ namespace HA.HALo.WebApp
                     btnReserveOffer.Enabled = false;
                     btnReserveOffer.Text = AppConstants.Reserve_Offer;
                 }
-
-                if (objGroupPermissionInfo.DELETEPLAYEROFFER)
-                {
-                    btnRemovePlayerOffer.Enabled = true;
-                }
+                bool isPrivate = false;
+                Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
+                isPrivate = lblPrivate.ToolTip == GlobalConstants.Yes ? true : false;
+                
+                if(isPrivate)				
+                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER;                
+				else
+                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYEROFFER;
+                
                 if (btnReserveOffer.Enabled)
                 {
                     btnReserveOffer.Enabled = Archived ? false : true;
                 }
                 btnViewPlayerOffer.Enabled = true;
-                Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
-                if (lblPrivate.ToolTip == "Y" && !objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER)
+                if (IsActive.Text.ToUpper() == "REDEEMED")
                 {
                     btnRemovePlayerOffer.Enabled = false;
                 }
-
             }
             else
             {
@@ -2169,6 +2164,23 @@ namespace HA.HALo.WebApp
                     row.BackColor = ColorTranslator.FromHtml("#ffffff");
                 }
             }
+            CtrlVisibiltyForNewOffers();
+        }
+
+        private void CtrlVisibiltyForNewOffers()
+        {
+            GridViewRow viewRow = grdNewOffers.SelectedRow;
+            if (viewRow != null)
+            {
+                HiddenField lblPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
+                bool.TryParse(lblPrivate.Value, out bool isPrivate); 
+                
+                if(isPrivate)
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
+				else
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.ADDPLAYERTOOFFER;                
+
+            }           
         }
 
         protected void lnkExpandCllpse_Click(object sender, EventArgs e)
@@ -2427,7 +2439,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

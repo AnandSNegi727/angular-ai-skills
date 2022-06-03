@@ -3,10 +3,10 @@ using System.Web.UI;
 using System.Data;
 using BUSINESS.DAL;
 using Infragistics.Web.UI.GridControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.Framework.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class Agreements : System.Web.UI.Page
     {

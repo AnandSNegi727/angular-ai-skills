@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucOverride.ascx.cs" Inherits="HA.HALo.WebApp.ucOverride" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucOverride.ascx.cs" Inherits="ATI.Loyalty.WebApp.ucOverride" %>
 
 <div id="divFunctnAuthorizeModalPopup" class="col-12 col-sm-12" style="z-index: 9999 !important">
     <div class="card-body">

@@ -5,14 +5,14 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.BUSINESS;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Achiever;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardAchiever_Popup : System.Web.UI.Page
     {

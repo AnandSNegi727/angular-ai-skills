@@ -4,10 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:lang="clr-namespace:ATI.Loyalty.OfferImport.Resources;assembly=ATI.Loyalty.OfferImport.Resources"
-             mc:Ignorable="d">
-    <Grid>
-        <StackPanel>           
-            <Grid>
+             mc:Ignorable="d" Name="uctUploadFile">
+    <Grid Name="mainGriductUploadFile">
+        <StackPanel Name="stkPanelUploadFile">           
+            <Grid Name="grdUploadFile">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"></RowDefinition>
                     <RowDefinition></RowDefinition>
@@ -38,7 +38,7 @@
                         <Button Name="ButtonBack" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.Back}" Click="ButtonBack_Click" ></Button>
                     </StackPanel>                    
                     <StackPanel  Grid.Row="0" Grid.Column="2">
-                            <Button Name="ButtonNext" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.NextStep}" Click="ButtonNext_Click" ></Button>
+                            <Button Name="uploadButtonNext" Style="{DynamicResource RoundButtonTemplate}" Content="{x:Static lang:Resource.NextStep}" Click="ButtonNext_Click" ></Button>
                     </StackPanel>
                     </Grid>
                 </StackPanel>

@@ -4,14 +4,14 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class SystemMessageDAL: ISystemMessageDAL
     {
@@ -25,7 +25,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_Get_Details");
 
             try
@@ -59,7 +59,7 @@ namespace HA.HALo.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_InsertUpdate");
             if (_SystemMessageID.ToString() != "")
             {
@@ -112,7 +112,7 @@ namespace HA.HALo.WebApp.Business
         public void InsertSystemMessageDetails(long _SystemMessageID, long _MessageConfigID, string _SystemMessage, int _MessageDuration, long _MessageTypeID, string _MessageDescription, string _user, bool _active)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_SystemMessage_InsertUpdate");
             if (_SystemMessageID.ToString() != "")
             {
@@ -156,7 +156,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsAllMessageTypeInfo = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_MessageType_Get_Details");
             try
             {

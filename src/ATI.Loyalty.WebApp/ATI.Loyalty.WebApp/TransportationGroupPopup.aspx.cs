@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class TransportationGroupPopup : System.Web.UI.Page
     {

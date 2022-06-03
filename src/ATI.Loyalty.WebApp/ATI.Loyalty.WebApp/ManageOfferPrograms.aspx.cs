@@ -1,14 +1,14 @@
 using System.Linq;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Web.UI;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageOfferPrograms : System.Web.UI.Page
     {

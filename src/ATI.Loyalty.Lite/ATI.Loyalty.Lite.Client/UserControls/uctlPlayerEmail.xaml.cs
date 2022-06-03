@@ -26,6 +26,10 @@ namespace HALo.SideCar.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnEmailPrimaryID = 0;
+        /// <summary>
+        /// The is credit or limited
+        /// </summary>
+        private bool IsCreditOrLimited = false;
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -35,7 +39,13 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    lblTypeRequired.Visibility = Visibility.Collapsed;
+                    lblEmailTypeRequired.Visibility = Visibility.Collapsed;
+                    lblStatusRequired.Visibility = Visibility.Collapsed;
+                }
             }
             catch (Exception ex)
             {
@@ -49,6 +59,11 @@ namespace HALo.SideCar.Client.UserControls
         }
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+            {
+                IsCreditOrLimited = true;
+            }
             BindEmailType(ClientManager.PropertyID, null);
             bindStatus();
             SetDefaultEmailType();

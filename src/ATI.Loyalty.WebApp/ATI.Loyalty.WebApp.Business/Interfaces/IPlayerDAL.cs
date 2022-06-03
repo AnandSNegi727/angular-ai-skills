@@ -1,6 +1,6 @@
 using Entity;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;

@@ -2,16 +2,16 @@ using System;
 using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using System.Text;
 using ATI.Loyalty.Common.Shared;
 using System.Web;
 using System.Globalization;
 using BUSINESS;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AdjustPlayerTier_Popup : System.Web.UI.Page
     {
@@ -199,7 +199,7 @@ namespace HA.HALo.WebApp
                                 if (row["CurrentTier"].ToString() == "1")
                                 {
                                     Session["FromTier"] = row["TierID"].ToString();
-                                    HA.Lounge.Common.Utility.SafeSelectDDL(ddlTier, row["TierID"].ToString());
+                                    ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlTier, row["TierID"].ToString());
                                     //ddlTier.SelectedValue = lsitem.Value;
                                 }
                             }

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdministrationTransport.aspx.cs" Inherits="HA.HALo.WebApp.AdministrationTransport" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdministrationTransport.aspx.cs" Inherits="ATI.Loyalty.WebApp.AdministrationTransport" %>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">

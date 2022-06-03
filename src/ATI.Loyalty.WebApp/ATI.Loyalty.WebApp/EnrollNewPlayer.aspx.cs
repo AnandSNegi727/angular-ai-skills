@@ -4,15 +4,15 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.Data;
+using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -34,8 +34,9 @@ using System.Web;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
+using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EnrollNewPlayer : System.Web.UI.Page
     {
@@ -633,7 +634,7 @@ namespace HA.HALo.WebApp
                 if (Session["GROUPPERMISSIONS"] != null)
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                    Session["CrLtPermission"] = _objGroupPermission.EDITCMSCREDITACCOUNT;
+                    Session["CrLtPermission"] = _objGroupPermission.EDITCREDITACCOUNT;
                 }
                 if (!IsPostBack)
                 {
@@ -643,7 +644,7 @@ namespace HA.HALo.WebApp
                     Session[GlobalConstants.EnrollmentPropertyString] = null;
                     DisableClendar = false;
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
@@ -764,11 +765,13 @@ namespace HA.HALo.WebApp
                             EnrollmentTypeList.AcceptChanges();
                             BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
                         }
-                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCredit"]))
+                        else if (EnrollmentTypeList != null && EnrollmentTypeList.Tables.Count > 0 && _objGroupPermission.EDITSTANDARDACCOUNT && !Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
                             {
                                 if (Convert.ToBoolean(row["Credit"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
+                                    row.Delete();
+                                else if (Convert.ToBoolean(row["Limited"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)
                                     row.Delete();
                             }
                             EnrollmentTypeList.AcceptChanges();
@@ -776,10 +779,18 @@ namespace HA.HALo.WebApp
                         }
                         else
                         {
-                            BindDropDown(ddlEnrolType, null, "ID", "Name");
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "alert", "alert('Not authorized to edit player!');", true);
-                            pnlSubSection.Visible = false;
-                            EnrollmentPropertyPanel.Visible = false;
+                            foreach (DataRow row in EnrollmentTypeList.Tables[0].Rows)
+                            {
+                                if (Convert.ToBoolean(row["Default"]) && Convert.ToInt64(row["ID"]) != Info.EnrollmentTypeId)      //Standard
+                                    row.Delete();
+                            }
+                            EnrollmentTypeList.AcceptChanges();
+                            BindDropDown(ddlEnrolType, EnrollmentTypeList.Tables[0], "ID", "Name");
+                            btnEnrollOnly.Enabled = false;
+                            btnCancel.Enabled = false;
+                            pnlSubSection.Enabled = false;
+                            EnrollmentPropertyPanel.Enabled = false;
+                            pnlEnrolType.Enabled = false;
                         }
                         if (pnlSubSection.Visible)
                         {
@@ -805,7 +816,7 @@ namespace HA.HALo.WebApp
                         ddlEnrolType.Enabled = _objGroupPermission.ALLOWPLAYERACCOUNTTYPEUPDATE;
 
                     }
-                    if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                    if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                     {
                         pnlIDScan.Enabled = false;
                         ddlEnrolType.Enabled = false;
@@ -827,6 +838,10 @@ namespace HA.HALo.WebApp
 
                     EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                     EnrollmentDefaultList = manager.GetEnrollmentDefault();
+                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
+                    {
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
+                    }
 
                 }
                 if (pnlSubSection.Visible)
@@ -1344,7 +1359,7 @@ namespace HA.HALo.WebApp
                 EnrollmentPropertyPanel.Visible = ddlEnrolType.SelectedValue != NEGONE;
 
                 pnlIDScan.Visible = ddlEnrolType.SelectedValue != NEGONE;
-                if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                 {
                     pnlIDScan.Enabled = false;
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "DisableScanButtons", "DisableScanButtons();", true);
@@ -1507,7 +1522,7 @@ namespace HA.HALo.WebApp
                     if (pnlIdentification.Visible)
                     {
                         bool isFirst = true;
-                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCMSCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
 
                             var identifications = EnrollmentDAL.GetIdentification(PlayerId, null);
@@ -1521,7 +1536,7 @@ namespace HA.HALo.WebApp
                                     {
                                         string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                         ViewSSNRequired();
                                         hdnSSNId.Value = Convert.ToString(identi.ID);
                                         chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -1596,7 +1611,7 @@ namespace HA.HALo.WebApp
                     RadioButton rbAddress = (RadioButton)ucGlobalPreference.FindControl("rbAddress");
                     if (pnlAddress.Visible)
                     {
-                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCMSCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                        if (IsPostBack && pnlSubSection.Visible && Request.QueryString[MODE] == EDIT && hdnPanelEdit.Value == EDIT && (!_objGroupPermission.EDITCREDITACCOUNT) && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                         {
                             var address = EnrollmentDAL.GetAddress(PlayerId, null);
                             #region Address
@@ -1892,12 +1907,12 @@ namespace HA.HALo.WebApp
                         ucPlayerIdentity.BindIdentity(Info);
 
                         lblMsgIdentity.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-                        if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && (!_objGroupPermission.EDITCMSCREDITACCOUNT))
+                        if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && (!_objGroupPermission.EDITCREDITACCOUNT))
                         {
                             if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                                lblMsgIdentity.Text = "Credit Account. Update allowed with Permission only";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                                lblMsgIdentity.Text = "Limited Account. Update allowed with Permission only";
+                                lblMsgIdentity.Text = Resource.CrLtPermissionDeniedErrMsg;
                             else
                                 lblMsgIdentity.Text = "";
                         }
@@ -1914,7 +1929,7 @@ namespace HA.HALo.WebApp
                             {
                                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                 string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                 ViewSSNRequired();
                                 hdnSSNId.Value = Convert.ToString(identi.ID);
                                 chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -2131,12 +2146,16 @@ namespace HA.HALo.WebApp
 
                     pnlPIN.Visible = false;
                     divPin.Visible = pnlPIN.Visible;
-                    if (!_objGroupPermission.EDITCMSCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                    if (!_objGroupPermission.EDITCREDITACCOUNT && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                     {
                         pnlPlayerIdentity.Enabled = false;
                         pnlAddress.Enabled = false;
                         pnlIdentification.Enabled = false;
                         DisableClendar = true;
+                        pnlTelephone.Enabled = false;
+                        pnlEmail.Enabled = false;
+                        pnlSocial.Enabled = false;
+                        pnlSMS.Enabled = false;
                     }
                 }
                 btnEnrollPrint.Attributes.CssStyle.Add("display", "none");
@@ -4433,7 +4452,7 @@ namespace HA.HALo.WebApp
         void PrindCard(int count)
         {
             string script = string.Empty;
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
             hdnPlayer.Value = Convert.ToString(PlayerId);
 
@@ -4583,7 +4602,7 @@ namespace HA.HALo.WebApp
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

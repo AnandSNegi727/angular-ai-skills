@@ -18,6 +18,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Resources;
 
 namespace HALo.SideCar.Client.UserControls
 {
@@ -43,7 +44,7 @@ namespace HALo.SideCar.Client.UserControls
         private static string ManageAction;
         public ObservableCollection<CheckedListItem<FlagType>> Flags { get; set; }
         private static List<ListEntity> GlobalListEntities = null;
-        ADGroupFunctions SC_EDITCMSCREDITACCOUNT = null;
+        ADGroupFunctions SC_EDITCREDITACCOUNT = null;
         ADGroupFunctions SC_EDITCONTACTINFORMATION = null;
         bool CreditOrLimited_Block = false;
         AccountDetailsInfo objAccountDetailsInfo = null;
@@ -71,11 +72,13 @@ namespace HALo.SideCar.Client.UserControls
             InitializeComponent();
             HideTabs(ManageAction);
             BindPlayerFlags();
-            Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
+            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
             objAccountDetailsInfo = clientmanager.getAccountDetails(Convert.ToString(ClientManager.AccountDetails.PlayerId), ClientManager.AccountDetails.UniversalId);
-            SC_EDITCMSCREDITACCOUNT = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT");
-            if ((objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4) && SC_EDITCMSCREDITACCOUNT == null)
+            SC_EDITCREDITACCOUNT = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT");
+            if ((objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4 || objAccountDetailsInfo.IsCredit || objAccountDetailsInfo.IsLimited) && SC_EDITCREDITACCOUNT == null)
+            {
                 CreditOrLimited_Block = true;
+            }
             SC_EDITCONTACTINFORMATION = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
             SetDefaultPermissions();
             BindPerferedContactInfo();
@@ -85,22 +88,32 @@ namespace HALo.SideCar.Client.UserControls
             _Archived = ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId);
         }
 
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+
+            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+            {
+                rdbtnPhysicalAddress.IsEnabled = rdbtnEmailAddress.IsEnabled = rdbtnPhone.IsEnabled = rdbtnSMS.IsEnabled = rdbtnSocialNetworkAccounts.IsEnabled = false;
+                stkPnlSaveCancel.IsEnabled = false;
+            }
+        }
+
         private void SetDefaultPermissions()
         {
             if (!CreditOrLimited_Block)
             {
                 rdbtnPhysicalAddress.IsEnabled = true;
-                Savebutton.Visibility = Visibility.Visible;
+                Savebutton.IsEnabled = true;
             }
             else
             {
                 rdbtnPhysicalAddress.IsEnabled = false;
-                Savebutton.Visibility = Visibility.Collapsed;
+                Savebutton.IsEnabled = false;
             }
 
             if (stkpnlPhysical.Visibility != Visibility.Visible && CreditOrLimited_Block)
             {
-                Savebutton.Visibility = Visibility.Visible;
+                Savebutton.IsEnabled = true;
             }
 
             if (SC_EDITCONTACTINFORMATION != null)
@@ -111,22 +124,21 @@ namespace HALo.SideCar.Client.UserControls
             {
                 Addbutton.IsEnabled = false;
                 Addbutton.Foreground = Brushes.Gray;
-                Savebutton.Visibility = Visibility.Collapsed;
+                Savebutton.IsEnabled = false;
                 rdbtnPhysicalAddress.IsEnabled = rdbtnEmailAddress.IsEnabled = rdbtnPhone.IsEnabled = rdbtnSocialNetworkAccounts.IsEnabled = rdbtnSMS.IsEnabled = false;
             }
-
         }
         private void PreferenceType_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
-            Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
+            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
             TextBlock txt = (TextBlock)sender;
             HideTabs(txt.Name);
         }
         private void TabButton_Click(object sender, RoutedEventArgs e)
         {
-            Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
+            Addbutton.Visibility = Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
             lblMessageCredit.Visibility = Visibility.Collapsed;
-            Savebutton.Visibility = SC_EDITCONTACTINFORMATION != null ? Visibility.Visible : Visibility.Collapsed;
+            Savebutton.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
             HideTabs("hide");
             Button tabbtn = (Button)sender;
             switch (tabbtn.Name)
@@ -163,20 +175,11 @@ namespace HALo.SideCar.Client.UserControls
         {
             if (!string.IsNullOrEmpty(name))
             {
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
                 lblMessageCredit.Visibility = Visibility.Collapsed;
-                Savebutton.Visibility = SC_EDITCONTACTINFORMATION != null ? Visibility.Visible : Visibility.Collapsed;
-
-                PhysicalAddressbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                EmailAddressbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                Phonebutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                Socialbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                SMSbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
-                stkpnlPhysical.Visibility = Visibility.Collapsed;
-                stkpnlEmail.Visibility = Visibility.Collapsed;
-                stkpnlPhone.Visibility = Visibility.Collapsed;
-                stkpnlSocial.Visibility = Visibility.Collapsed;
-                stkpnlSMS.Visibility = Visibility.Collapsed;
+                Savebutton.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
+                SetGlobalContactPreferrenceDefault();
+                SetPanelVisiblility(Visibility.Collapsed);
+                ValidatePermissions();
 
                 switch (name)
                 {
@@ -213,6 +216,38 @@ namespace HALo.SideCar.Client.UserControls
                 }
             }
         }
+
+        private void ValidatePermissions()
+        {
+            stkPanelRowControlBtns.IsEnabled = true;
+            if (((objAccountDetailsInfo != null && (objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4)) 
+                || CreditOrLimited_Block) && SC_EDITCREDITACCOUNT == null)
+            {
+                lblMessageCredit.Content = Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
+                stkPanelRowControlBtns.IsEnabled = false;
+                lblMessageCredit.Visibility = Visibility.Visible;
+                lblMessageCredit.HorizontalAlignment = HorizontalAlignment.Center;
+            }
+        }
+
+        private void SetGlobalContactPreferrenceDefault()
+        {
+            PhysicalAddressbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+            EmailAddressbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+            Phonebutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+            Socialbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+            SMSbutton.Background = System.Windows.Application.Current.Resources["TitleBackGroundColor"] as SolidColorBrush;
+        }
+
+        private void SetPanelVisiblility(Visibility visibility)
+        {
+            stkpnlPhysical.Visibility = visibility;
+            stkpnlEmail.Visibility = visibility;
+            stkpnlPhone.Visibility = visibility;
+            stkpnlSocial.Visibility = visibility;
+            stkpnlSMS.Visibility = visibility;
+        }
+
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -226,14 +261,12 @@ namespace HALo.SideCar.Client.UserControls
         }
         private void bindPlayerAddress()
         {
-
             List<PlayerAddress> objplayeraddress = clientmanager.getPlayerAddress(ClientManager.AccountDetails.UniversalId);
             if (objplayeraddress != null && objplayeraddress.Count > 0)
             {
                 AddressxamGrid.ItemsSource = objplayeraddress;
                 AddressxamGrid.Visibility = Visibility.Visible;
                 lblMessage.Content = "";
-
             }
             else
             {
@@ -242,28 +275,12 @@ namespace HALo.SideCar.Client.UserControls
             }
             if (!CreditOrLimited_Block)
             {
-                Addbutton.Visibility = Visibility.Visible;
+                Addbutton.IsEnabled = true;
                 lblMessageCredit.Visibility = Visibility.Collapsed;
-                Savebutton.Visibility = SC_EDITCONTACTINFORMATION != null ? Visibility.Visible : Visibility.Collapsed;
+                Savebutton.IsEnabled = SC_EDITCONTACTINFORMATION != null ? true : false;
             }
-            else
-            {
-                Addbutton.Visibility = Visibility.Collapsed;
-                Savebutton.Visibility = Visibility.Collapsed;
-
-                if (objAccountDetailsInfo.EnrollmentTypeMasterID == 1)
-                {
-                    lblMessageCredit.Content = "Credit Account. Update allowed with Permission only.";
-                }
-                else if (objAccountDetailsInfo.EnrollmentTypeMasterID == 4)
-                {
-                    lblMessageCredit.Content = "Limited Account. Update allowed with Permission only.";
-                }
-                lblMessageCredit.Visibility = Visibility.Visible;
-
-            }
-
-
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
         private void bindPlayerEmail()
         {
@@ -280,7 +297,9 @@ namespace HALo.SideCar.Client.UserControls
                 EmailxamGrid.Visibility = Visibility.Collapsed;
                 lblMessage.Content = String.Empty;
             }
-            Addbutton.Visibility = Visibility.Visible;
+            Addbutton.IsEnabled = true;
+            Deletebutton.Visibility = Visibility.Visible;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
         private void bindPlayerPhone()
         {
@@ -296,7 +315,9 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.Message = "No Player Phone Found";
                 PhonexamGrid.Visibility = Visibility.Collapsed;
             }
-            Addbutton.Visibility = Visibility.Visible;
+            Addbutton.IsEnabled = true;
+            Deletebutton.Visibility = Visibility.Visible;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
         private void bindPlayerSocial()
         {
@@ -312,7 +333,9 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.Message = "No Player Social Found";
                 SocialxamGrid.Visibility = Visibility.Collapsed;
             }
-            Addbutton.Visibility = Visibility.Visible;
+            Addbutton.IsEnabled = true;
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
 
         }
         private void bindplayerSMS()
@@ -329,7 +352,9 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager.Message = "No Player SMS Found";
                 SMSxamGrid.Visibility = Visibility.Collapsed;
             }
-            Addbutton.Visibility = Visibility.Visible;
+            Addbutton.IsEnabled = true;
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
 
         /// <summary>
@@ -816,70 +841,47 @@ namespace HALo.SideCar.Client.UserControls
 
         private void AddressxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
-            if (function != null && !CreditOrLimited_Block)
-            {
-                Editbutton.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                Editbutton.Visibility = Visibility.Collapsed;
-            }
-
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
 
         private void EmailxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
-            if (function != null)
-            {
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
-            }
+            Deletebutton.Visibility = Visibility.Visible;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
 
         private void PhonexamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
-            if (function != null)
-            {
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                Editbutton.Visibility = Deletebutton.Visibility = Visibility.Collapsed;
-            }
+            Deletebutton.Visibility = Visibility.Visible;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
 
         private void SocialxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
-            ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
-            if (function != null)
-            {
-                Editbutton.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                Editbutton.Visibility = Visibility.Collapsed;
-            }
-
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
         }
 
         private void SMSxamGrid_CellClicked(object sender, Infragistics.Controls.Grids.CellClickedEventArgs e)
         {
+            Deletebutton.Visibility = Visibility.Collapsed;
+            ValidateAndEnableControlsBasedOnPermissions();
+        }
+
+        private void ValidateAndEnableControlsBasedOnPermissions()
+        {
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCONTACTINFORMATION");
-            if (function != null)
+            if (function != null && ((CreditOrLimited_Block && SC_EDITCREDITACCOUNT != null) || !CreditOrLimited_Block))
             {
-                Editbutton.Visibility = Visibility.Visible;
+                Editbutton.IsEnabled = Deletebutton.IsEnabled = Addbutton.IsEnabled = true;
             }
             else
             {
-                Editbutton.Visibility = Visibility.Collapsed;
+                Editbutton.IsEnabled = Deletebutton.IsEnabled = Addbutton.IsEnabled = false;
             }
         }
+
         public static void ManageSetAction(string action)
         {
             ManageAction = action;
@@ -888,6 +890,11 @@ namespace HALo.SideCar.Client.UserControls
 
         private void CheckBox_Checked(object sender, RoutedEventArgs e)
         {
+            if(SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+            {
+                ((CheckBox)sender).IsChecked = !((CheckBox)sender).IsChecked.Value;
+                return;
+            }
             bool isDeceased = false;
             foreach (CheckedListItem<FlagType> type in Flags)
             {
@@ -1388,6 +1395,18 @@ namespace HALo.SideCar.Client.UserControls
           }
             return lstTransactions;
 
+        }
+
+        private void chkPlayerFlag_Initialized(object sender, EventArgs e)
+        {
+            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+                ((UIElement)sender).IsEnabled = false;
+        }
+
+        private void GridControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (SC_EDITCREDITACCOUNT == null && CreditOrLimited_Block)
+                ((UIElement)sender).IsEnabled = false;
         }
     }
 }

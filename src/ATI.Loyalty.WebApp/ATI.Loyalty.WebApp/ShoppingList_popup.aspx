@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ShoppingList_popup.aspx.cs"
-    Inherits="HA.HALo.WebApp.ShoppingList_popup" %>
+    Inherits="ATI.Loyalty.WebApp.ShoppingList_popup" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">

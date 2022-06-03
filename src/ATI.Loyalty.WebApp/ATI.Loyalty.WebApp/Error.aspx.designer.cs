@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp {
-    
-    
-    public partial class Error {
-        
+namespace ATI.Loyalty.WebApp
+{
+
+
+    public partial class Error
+    {
+
         /// <summary>
         /// Head1 control.
         /// </summary>
@@ -20,14 +22,5 @@ namespace HA.HALo.WebApp {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlHead Head1;
-        
-        /// <summary>
-        /// form1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
     }
 }

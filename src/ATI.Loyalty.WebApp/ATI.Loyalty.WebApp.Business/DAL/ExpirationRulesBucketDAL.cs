@@ -7,14 +7,14 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using System.Data.SqlClient;
 using System.Web.Configuration;
 using System.Transactions;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -48,7 +48,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsExpirationRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_BalanceExpirationRules_sel");
 
             dsExpirationRules = db.ExecuteDataSet(dbCommand);
@@ -61,7 +61,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsSchedules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);        
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);        
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_ExpirationSchedules_sel");
             db.AddInParameter(dbCommand, "@BalanceExpirationRuleID", DbType.Int16, balanceExpirationRuleId);
             dsSchedules = db.ExecuteDataSet(dbCommand);
@@ -172,7 +172,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsExpirationMethods = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpireMethod_Get");
             dsExpirationMethods = db.ExecuteDataSet(dbCommand);
 
@@ -189,7 +189,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsExpirationRules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_Get");
             db.AddInParameter(dbCommand, "@ExpirationRuleID", DbType.Int64, lExpirationRuleId);
             dsExpirationRules = db.ExecuteDataSet(dbCommand);
@@ -271,7 +271,7 @@ namespace HA.HALo.WebApp.Business
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
@@ -376,7 +376,7 @@ namespace HA.HALo.WebApp.Business
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {     
@@ -442,7 +442,7 @@ namespace HA.HALo.WebApp.Business
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {
@@ -488,7 +488,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsSchedules = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_BucketSeeding_sel");
             db.AddInParameter(dbCommand, "@BalanceExpirationRuleID", DbType.Int16, balanceExpirationRuleId);
             dsSchedules = db.ExecuteDataSet(dbCommand);

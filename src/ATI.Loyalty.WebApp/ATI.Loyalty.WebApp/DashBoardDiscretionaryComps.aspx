@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardDiscretionaryComps.aspx.cs"
-    Inherits="HA.HALo.WebApp.DashBoardDiscretionaryComps" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.DashBoardDiscretionaryComps" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc1" %>
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc2" %>

@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
+using ATI.Loyalty.Lounge.Common.Sql;
+using ATI.Loyalty.Lounge.Common.Interfaces;
 
-namespace HA.Lounge.Common.Sql
+namespace ATI.Loyalty.Common.Sql
 {
     public class SqlDbConnectFactory : IDbConnectFactory
     {

@@ -31,10 +31,10 @@
                         </Grid>
                     </StackPanel>
                     <Canvas Margin="10,10,-10,-10">
-                        <Label Name="lblLT"  Content="Account is Limited - ID and " Canvas.Left="67" Canvas.Top="29" FontWeight="Bold" FontSize="14" Height="40" />
-                        <Label Name="lblLT2"  Content="&#xD;&#xA;Address Updates Allowed Only with Permission" Canvas.Left="67" Canvas.Top="29" FontWeight="Bold" FontSize="14" Height="74" Width="331" />
                         <Label Name="lblLT3"  Content=" Limited" Canvas.Left="67" Canvas.Top="29" Visibility="Collapsed" FontWeight="Bold" FontSize="14" Height="40" />
                         <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="Lt" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#404040"  TextAlignment="Center" />
+                        <Label Name="lblMessage" Visibility="Collapsed" Canvas.Left="0" Canvas.Top="239" FontSize="14" Height="74" Width="463" />
+                        <Button Name="Editbutton" Click="Editbutton_Click" Canvas.Left="367" Canvas.Top="310"  Content="Edit" Background="{DynamicResource TitleBackGroundColor}" Foreground="Gray" Margin="0 0 10 0" Height="25" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
                     </Canvas>
                     <Canvas Background="#404040" Margin="0,363,0,-356" Height="35">
                         <Button Content="OK" Name="btnCancel" Width="75" Canvas.Left="367" Canvas.Top="3" Style="{StaticResource OKButtonStyle}" Click="btnCancel_Click"/>

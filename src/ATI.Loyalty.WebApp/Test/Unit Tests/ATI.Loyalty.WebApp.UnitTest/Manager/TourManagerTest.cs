@@ -8,7 +8,7 @@ using BUSINESS.Interfaces;
 using Moq;
 using ATI.Loyalty.Common.Data;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;

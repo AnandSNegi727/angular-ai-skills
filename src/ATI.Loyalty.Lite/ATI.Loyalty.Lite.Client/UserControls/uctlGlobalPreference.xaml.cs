@@ -53,9 +53,14 @@ namespace HALo.SideCar.Client.UserControls
             }
             rb.IsChecked = true;
 
-            if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && isCreditOrLimited)
+            if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && isCreditOrLimited)
             {
                 chkAddress.IsEnabled = false;
+                chkEmail.IsEnabled = false;
+                chkTelephone.IsEnabled = false;
+                chkSocial.IsEnabled = false;
+                chkSMS.IsEnabled = false;
+                chkDoNotContact.IsEnabled = false;
             }
         }
         public bool Save(long playerId, long addressId, long emailId, long telephoneId, long socialId, long smsId)

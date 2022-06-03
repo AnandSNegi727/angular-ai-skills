@@ -1,8 +1,8 @@
 using BUSINESS.DAL;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucViewEventSchedule : System.Web.UI.UserControl
     {
@@ -87,8 +87,8 @@ namespace HA.HALo.WebApp.Event_Management
         public void PopulateEventTypeDropdown()
         {
             EventScheduleSummaryDAL dal = new EventScheduleSummaryDAL();
-            List<HA.HALo.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
-            HA.HALo.WebApp.Entity.EventType selectEventType = new HA.HALo.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
+            List<ATI.Loyalty.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
+            ATI.Loyalty.WebApp.Entity.EventType selectEventType = new ATI.Loyalty.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
             eventTypeList.Insert(0, selectEventType);
             ddlEventType.DataSource = eventTypeList;
             ddlEventType.DataTextField = "EventTypeName";

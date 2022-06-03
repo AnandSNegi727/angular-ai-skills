@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MainHeaderControl.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.MainHeaderControl" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_MainHeaderControl.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.MainHeaderControl" %>
 
 <style>
     .navbar-nav > .user-menu > .dropdown-menu {

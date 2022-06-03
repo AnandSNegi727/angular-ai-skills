@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -195,6 +195,15 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl headerTitle;
 
         /// <summary>
+        /// lblMsgIdentity control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
+
+        /// <summary>
         /// pnlEnrolType control.
         /// </summary>
         /// <remarks>
@@ -285,22 +294,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Panel pnlPlayerIdentity;
 
         /// <summary>
-        /// lblMsgIdentity control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMsgIdentity;
-
-        /// <summary>
         /// ucPlayerIdentity control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPlayerIdentity ucPlayerIdentity;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerIdentity ucPlayerIdentity;
 
         /// <summary>
         /// pnlIdentification control.
@@ -525,7 +525,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPlayerPin ucPlayerPin;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerPin ucPlayerPin;
 
         /// <summary>
         /// pnlGlobalPreferenceCard control.
@@ -552,7 +552,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucGlobalPreference ucGlobalPreference;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucGlobalPreference ucGlobalPreference;
 
         /// <summary>
         /// dvPnlSubSection control.
@@ -624,7 +624,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucDuplicateAccount_Popup ucDuplicateAccount;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucDuplicateAccount_Popup ucDuplicateAccount;
 
         /// <summary>
         /// pnlViewPatron control.
@@ -642,7 +642,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Player_Enrollment.ucPatronAccount ucPatronAccount;
+        protected global::ATI.Loyalty.WebApp.Player_Enrollment.ucPatronAccount ucPatronAccount;
 
         /// <summary>
         /// pnlCancelNotify control.

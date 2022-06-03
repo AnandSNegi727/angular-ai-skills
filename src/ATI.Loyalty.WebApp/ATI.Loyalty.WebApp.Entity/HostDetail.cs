@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     [Serializable]
     public class HostEntity

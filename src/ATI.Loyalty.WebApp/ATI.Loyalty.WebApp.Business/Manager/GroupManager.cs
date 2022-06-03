@@ -1,10 +1,10 @@
 using BUSINESS.Interfaces;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
 using System.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {    
     public class GroupManager
     {

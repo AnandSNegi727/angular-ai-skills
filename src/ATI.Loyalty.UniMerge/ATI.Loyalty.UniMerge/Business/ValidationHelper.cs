@@ -478,6 +478,37 @@ namespace QuickMerge.Business
             }
             return isPlayerValid;
         }
+
+        public bool PlayerWalletAccountExists(long victimPlayerId,long survivorPlayerId, out string errorMessage, string mergeAction = "", long? mergeSessionId = null)
+        {
+            bool playerWalletAccountExists = false;
+            errorMessage = string.Empty;
+
+            playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(victimPlayerId);
+            if (playerWalletAccountExists)
+            {
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.WalletErrorMessage;
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
+                                                            survivorPlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
+            }
+            if(!playerWalletAccountExists)
+            {
+                playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(survivorPlayerId) && !App.IsWalletMergeAllowed;
+                if (playerWalletAccountExists)
+                {
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.WalletNoPermissionErrorMessage;
+                    _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
+                                                                survivorPlayerId,
+                                                                App.CurrentUserId,
+                                                                App.UserDefaultPropId,
+                                                                errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
+                }
+            }
+            return playerWalletAccountExists;
+        }
         #endregion
     }
 }

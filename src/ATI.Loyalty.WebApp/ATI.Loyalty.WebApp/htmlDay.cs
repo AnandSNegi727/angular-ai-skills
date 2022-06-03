@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Text;
-using HA.Lounge.Data;
+using ATI.Loyalty.Lounge.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class OverRide
     {

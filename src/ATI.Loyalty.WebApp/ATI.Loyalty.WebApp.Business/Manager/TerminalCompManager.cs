@@ -1,11 +1,12 @@
 using BUSINESS.DAL;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ATI.Loyalty.Flex.DAL;
 
 namespace BUSINESS.Manager
 {

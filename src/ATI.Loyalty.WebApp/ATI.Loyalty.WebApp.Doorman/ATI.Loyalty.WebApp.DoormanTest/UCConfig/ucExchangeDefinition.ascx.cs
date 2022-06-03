@@ -1,12 +1,9 @@
+using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.ChoiceCredit;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
 
 namespace LoungeTest
 {

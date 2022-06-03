@@ -1,9 +1,9 @@
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Data;
 using System.Web.UI;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Business.Manager.Interface;
@@ -11,7 +11,7 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Shared.Entity;
 using System.Reflection;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardEditPendingEarnings_pupup : System.Web.UI.Page
     {
@@ -198,7 +198,7 @@ namespace HA.HALo.WebApp
             Restrictions restriction;
             try
             {
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromRatingTypeId(ratingTypeId);
                 return _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, dapOverride);
             }

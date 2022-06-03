@@ -1,7 +1,7 @@
 using BUSINESS.Config;
 using BUSINESS.DAL.Interface;
 using BUSINESS.ExtendedBucketModels;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Serilog;
 using System;
 using System.Collections.Generic;

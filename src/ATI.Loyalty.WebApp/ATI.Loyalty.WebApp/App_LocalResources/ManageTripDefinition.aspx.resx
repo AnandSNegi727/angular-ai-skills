@@ -229,7 +229,7 @@
     <value>Property </value>
   </data>
   <data name="PROPERTY_GROUPS" xml:space="preserve">
-    <value>Property Groups</value>
+    <value>Trip Property Groups</value>
   </data>
   <data name="PROPERTY_GROUP_SAME_NAME" xml:space="preserve">
     <value>Trip Property Group with same name already exists.</value>
@@ -320,5 +320,41 @@
   </data>
   <data name="GROUP_NAME_SPECIAL_CHARACTERS" xml:space="preserve">
     <value>Group Name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_DESCRIPTION_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip description cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_NAME_CANNOT_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Trip name cannot contain special characters.</value>
+  </data>
+  <data name="TRIP_DEFINITION_SAVED_SUCCESSFULLY" xml:space="preserve">
+    <value>The new trip definition is saved and will be applied to the players open and future trips.</value>
+  </data>
+  <data name="TRIP_DEFINITION_UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value>The trip definition changes will be applied to the players open and future trips.</value>
+  </data>
+  <data name="TRIP_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip Name cannot be left blank.</value>
+  </data>
+  <data name="TRIP_TYPE_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
+    <value>Trip type must be selected.</value>
+  </data>
+  <data name="MAXDAYS_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Max # of days in a Trip should be greater than 0.</value>
+  </data>
+  <data name="INACTIVITY_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Inactivity days should be greater than 0.</value>
+  </data>
+  <data name="PROPERTY_SHOULD_NOT_BE_EMPTY" xml:space="preserve">
+    <value>At least one property need to be selected.</value>
+  </data>
+  <data name="SORT_ORDER_SHOULD_NOT_BE_ZERO" xml:space="preserve">
+    <value>Sort order should be greater than 0.</value>
+  </data>
+  <data name="SELECT_TRIP_TYPE" xml:space="preserve">
+    <value>Select Trip Type</value>
+  </data>
+  <data name="SORT_TOOL_TIP" xml:space="preserve">
+    <value>Defines the order of Trip Definitions that will be checked for trip rules to apply. If a Trip Definition does not match a player’s trip details, the first (lowest number) in the sort order of trip definitions will be used.</value>
   </data>
 </root>

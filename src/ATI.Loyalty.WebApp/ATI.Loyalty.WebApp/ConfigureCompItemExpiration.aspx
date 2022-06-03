@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigureCompItemExpiration.aspx.cs" Inherits="HA.HALo.WebApp.CompItemExpiration" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigureCompItemExpiration.aspx.cs" Inherits="ATI.Loyalty.WebApp.CompItemExpiration" %>
 
 <asp:Content ID="CompItem" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

@@ -1,19 +1,19 @@
 using System;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Manager;
 using System.IO;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Web.UI.WebControls;
 using System.Web;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using ATI.Loyalty.Common.Data.Helper;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class UploadTierImages : BasePage
     {

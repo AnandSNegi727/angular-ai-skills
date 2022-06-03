@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
@@ -20,7 +20,7 @@ namespace BUSINESS.DAL
     {
         #region "Member Variables"
 
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         private const string CAMPAIGN_ID = "@CampaignID";
         private const string OFFER_MASTER_INSERT = "OFR.usp_UC_X_OfferMaster_Insert";
         private const string GET_SEGMENT_BY_ID = "OFR.USP_UC_X_Segment_GetByID";
@@ -159,7 +159,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<Campaign>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             string strPropertyIds = string.Join(",", objCampaign.ProperityList) == string.Empty ? null : string.Join(",", objCampaign.ProperityList);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Campaign_FilterSearch");
             db.AddInParameter(dbCommand, "@CampaignCode", DbType.String, objCampaign.CampaignCode == string.Empty ? null : objCampaign.CampaignCode);
@@ -207,7 +207,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsOfferMasterDates = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_OfferMasterMaxMinDate_ByCampaignID");
             db.AddInParameter(dbCommand, CAMPAIGN_ID, DbType.Int64, CampaignID);
             try
@@ -229,7 +229,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<Campaign>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Campaign_GetListAll");
             try
             {
@@ -263,7 +263,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignDetails(long CampaignID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -287,7 +287,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignOffers(long CampaignID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -312,7 +312,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignOffersByCampaignAndPlayerID(long CampaignID, long PlayerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -541,7 +541,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 using (DbConnection conn = db.CreateConnection())
                 {
                     conn.Open();
@@ -603,7 +603,7 @@ namespace BUSINESS.DAL
         public List<Segment> GetSegmentByCampaign(Segment objSegment)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new List<Segment>();
             try
             {
@@ -641,7 +641,7 @@ namespace BUSINESS.DAL
         public List<Segment> GetSegmentsByCampaignIdAll(long CampaignId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new List<Segment>();
             try
             {
@@ -678,7 +678,7 @@ namespace BUSINESS.DAL
         public DataSet GetSegmentBySegmentID(Segment objSegment)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsSegment = new DataSet();
             try
@@ -705,7 +705,7 @@ namespace BUSINESS.DAL
         public DataSet GetSegmentBySegment(List<long> CampaignID, long SegmentId, string status)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             string strCampaignIDs = string.Join(",", CampaignID);
@@ -901,7 +901,7 @@ namespace BUSINESS.DAL
         public DataSet GetPlayerOfferByID(long PlayerOfferID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -928,7 +928,7 @@ namespace BUSINESS.DAL
         public bool IsBarcodeExists(string barcode, long? playerOfferID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             bool isExists = false;
             try
@@ -985,7 +985,7 @@ namespace BUSINESS.DAL
             bool isArchivedAccount = false;
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = _db.GetStoredProcCommand("USP_UC_PL_Player_Get");
@@ -1022,7 +1022,7 @@ namespace BUSINESS.DAL
         public int AssignOfferToPlayer(long playerID, long segmentID, long playerMod, long propertyId, long? outletID = null, DateTime? gamingDate = null, DateTime? transactionDate = null, string updatedBy = null, string barcode = null, string authorizerid = null)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand(ASSIGN_OFFER_TO_PLAYER);
             try
@@ -1064,7 +1064,7 @@ namespace BUSINESS.DAL
         public DataSet GetOfferType(long? offerTypeID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -1087,7 +1087,7 @@ namespace BUSINESS.DAL
         public DataSet GetOfferDetailbyOfferId(OfferDetails objofferDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsSegment = new DataSet();
             try
@@ -1111,7 +1111,7 @@ namespace BUSINESS.DAL
         public List<OfferDetails> GetMasterOffersBySegment(OfferDetails objOfferDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new List<OfferDetails>();
             try
             {
@@ -1158,7 +1158,7 @@ namespace BUSINESS.DAL
         public List<OfferDetails> GetMasterOffersByCampaign(OfferDetails objOfferDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new List<OfferDetails>();
             try
             {
@@ -1206,7 +1206,7 @@ namespace BUSINESS.DAL
         public DataSet GetMasterOffersByCampaignDataSet(OfferDetails objOfferDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DataSet ds = new DataSet();
             try
             {
@@ -1233,7 +1233,7 @@ namespace BUSINESS.DAL
         public List<OfferDetails> GetMasterOffersListBySegmentID(long SegmnetId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new List<OfferDetails>();
             try
             {
@@ -1868,7 +1868,7 @@ namespace BUSINESS.DAL
         public DataSet ValidateGetBarcodeDetails(string VrifyBarcode)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsBarcode = new DataSet();
             try
@@ -1894,7 +1894,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Offer_GetByOfferID");
                 db.AddInParameter(dbCommand, "OfferID", DbType.Int64, OfferId);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -1944,7 +1944,7 @@ namespace BUSINESS.DAL
         public DataSet GetOfferBlackoutsByID(long BlackOutOfferID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -2110,7 +2110,7 @@ namespace BUSINESS.DAL
         public DataSet GetBCOPackage(long? packageID, long? campaignId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2135,7 +2135,7 @@ namespace BUSINESS.DAL
         public DataSet GetBCOProgramType(long? programtypeID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2160,7 +2160,7 @@ namespace BUSINESS.DAL
         public DataSet GetBCOProgram(long? programtypeID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2185,7 +2185,7 @@ namespace BUSINESS.DAL
         public DataSet GetBCOBookingType(long? bookingTypeID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2210,7 +2210,7 @@ namespace BUSINESS.DAL
         public DataSet GetCampaignStatus(long? StatusId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2233,7 +2233,7 @@ namespace BUSINESS.DAL
         public DataSet GetRemainderType(long? RemainderId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var result = new DataSet();
             try
             {
@@ -2434,7 +2434,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<CampaignDocuments>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_CampaignDocuments_GetByID");
             try
@@ -2492,7 +2492,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<CampaignDocumentType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[OFR].[usp_UC_X_CampaignDocumentType_GetAll]");
             try
@@ -2542,7 +2542,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<DisclaimerVariables>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[OFR].[usp_UC_X_DisclaimerVariables_Get]");
             try
@@ -2589,7 +2589,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<SegmentCompare>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[OFR].[usp_UC_X_CompareCampaigns]");
 
@@ -2634,7 +2634,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<Campaign>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[OFR].[usp_UC_X_GetAllActiveCampaigns]");
 
@@ -3033,7 +3033,7 @@ namespace BUSINESS.DAL
         {
             var result = new List<CampaignEmailsNotification>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[OFR].[USP_UC_X_CampaignNotification_Get]");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, objCampaignEmail.ID == 0 ? null : objCampaignEmail.ID);
             db.AddInParameter(dbCommand, CAMPAIGN_ID, DbType.Int64, objCampaignEmail.CampaignID == 0 ? null : objCampaignEmail.CampaignID);
@@ -3072,7 +3072,7 @@ namespace BUSINESS.DAL
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[OFR].[USP_UC_X_CampaignEmailNotificationMessage_Get]");
             db.AddInParameter(dbCommand, CAMPAIGN_ID, DbType.Int64, objPrePostMessage.CampaignID == 0 ? 0 : objPrePostMessage.CampaignID);
             try

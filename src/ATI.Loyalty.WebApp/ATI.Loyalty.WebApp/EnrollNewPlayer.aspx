@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeBehind="EnrollNewPlayer.aspx.cs" Inherits="HA.HALo.WebApp.EnrollNewPlayer" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeBehind="EnrollNewPlayer.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollNewPlayer" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
@@ -98,6 +98,8 @@
 
         function DisableScanButtons() {
             document.getElementById("btnClearRescan").disabled = true;
+            document.getElementById("btnCaptureImage").disabled = true;
+            document.getElementById("imgCard").disabled = true;
             $("#btnClearRescan").addClass('hidePrint');
         }
 
@@ -264,7 +266,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             }
         }
 
-
+        function hideCaptureImageBtn()
+        {
+            document.getElementById('btnCaptureImage').style.display = "none";
+        }
 
 
 
@@ -305,10 +310,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     <div class="card card-outline card-info">
                         <div class="card-header">
                             <h3 class="card-title" id="headerTitle" runat="server">Enroll New Player</h3>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                    <i class="fas fa-expand"></i>
-                                </button>
+                            <div class="row form-group">
+                                <div class="col text-center"><asp:Label ID="lblMsgIdentity" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label></div>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -362,7 +370,6 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                                 <h5 class="card-title m-0">Player Identity</h5>
                                             </div>
                                             <div class="card-body">
-                                                <asp:Label ID="lblMsgIdentity" runat="server" Text="" Visible="false" CssClass="CrLtMsg"></asp:Label>
                                                 <div class="clear GoLeft">
                                                     <uc1:ucPlayerIdentity runat="server" ID="ucPlayerIdentity" />
                                                 </div>

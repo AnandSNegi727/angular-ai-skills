@@ -7,7 +7,7 @@
              xmlns:igDP="http://infragistics.com/DataPresenter"
              xmlns:igEditors="http://infragistics.com/Editors"
              mc:Ignorable="d" 
-              Height="320" Width="489" Unloaded="UserControl_Unloaded">
+              Height="320" Width="489" Unloaded="UserControl_Unloaded" Loaded="UserControl_Loaded">
     <Grid Margin="0,0,0,64">
         <Border Name="DialogPanel" Height="320" Width="auto" VerticalAlignment="Top" BorderThickness="0,0,0,0" Grid.Row="0" Background="#FFD0D0D0" Margin="0,0,0,-62">
             <StackPanel Width="500" Margin="1,0,-1,0">
@@ -20,7 +20,6 @@
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <Label x:Name="labelHeader" Grid.Row="0" Grid.Column="0" FontWeight="Bold" FontSize="15px" Content="Identification" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                        <Label x:Name="lblHeaderMessage" Grid.Row="0" FontWeight="Bold" Foreground="#ff0000" Visibility="Collapsed"  FontSize="12px"  HorizontalAlignment="Left" Grid.ColumnSpan="2" Margin="121,3,0,-3" Grid.RowSpan="2" />
                     </Grid>
                 </StackPanel>
                 <StackPanel Name="stkpnl" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" Margin="0 0 0 0">
@@ -59,7 +58,7 @@
                         <Label Name="lblPrimary" Grid.Row="9" Grid.Column="0" Content="Primary"  HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
                         <ComboBox Name="TypeComboBox" Grid.Row="1" Grid.Column="1" SelectionChanged="TypeComboBox_OnSelectionChanged" Height="25" Width="225"  Margin="10,5,0,0" Background="White" HorizontalAlignment="Left" VerticalAlignment="Center"></ComboBox>
-                        <TextBox Name="txtIDNumber" Grid.Row="2" Grid.Column="1" LostFocus="txtIDNumber_LostFocus"  Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBox>
+                        <TextBox Name="txtIDNumber" Grid.Row="2" Grid.Column="1" LostFocus="txtIDNumber_LostFocus"  Height="25" Width="225" Margin="10,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" CharacterCasing="Upper"></TextBox>
                         <DatePicker x:Name="txtDOBDate" CalendarClosed="TxtDOBDate_OnCalendarClosed" Grid.Row="3" Grid.Column="1"   Height="25" Width="230" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                         <DatePicker x:Name="txtExpiryDate" CalendarClosed="TxtExpiryDate_OnCalendarClosed" Grid.Row="4" Grid.Column="1"  Height="25" Width="230" Margin="10 5 5 0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                         <ComboBox Name="CountryComboBox" Grid.Row="5" Grid.Column="1" Height="25" Width="225" Margin="10 5 5 0" Background="White" HorizontalAlignment="Left" VerticalAlignment="Center" SelectionChanged="CountryComboBox_SelectionChanged"></ComboBox>

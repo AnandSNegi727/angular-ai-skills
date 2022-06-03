@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Lounge.Common.Interfaces;
-using HA.Lounge.Data;
+using ATI.Loyalty.Lounge.Common.Interfaces;
+using ATI.Loyalty.Lounge.Data;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.Flex.DAL.Utilities;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.DAL.Utilities;
 using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.Lounge.DAL
+namespace ATI.Loyalty.Lounge.DAL
 {
     public class LoungeDAL
     {
@@ -270,7 +270,7 @@ namespace HA.Lounge.DAL
             try
             {             
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                var  db = factory.Create(GlobalConstants.HALOCoreCnnString);                
+                var  db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);                
                
                 if (one.ScheduleID == 0)               
                     spName = "LNG.usp_UC_X_LoungeSchedule_Insert";                
@@ -754,7 +754,7 @@ namespace HA.Lounge.DAL
         public LoungeListDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public long FindPlayerID(string universalPlayerID)

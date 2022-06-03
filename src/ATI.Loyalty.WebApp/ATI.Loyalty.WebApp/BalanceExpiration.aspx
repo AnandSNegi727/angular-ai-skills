@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BalanceExpiration.aspx.cs" Inherits="HA.HALo.WebApp.BalanceExpiration" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BalanceExpiration.aspx.cs" Inherits="ATI.Loyalty.WebApp.BalanceExpiration" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 

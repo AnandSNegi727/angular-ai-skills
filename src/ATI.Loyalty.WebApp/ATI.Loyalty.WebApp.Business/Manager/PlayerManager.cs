@@ -9,12 +9,12 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BusinessObjects =  Ati.Buckets.Models.BO;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerManager.
@@ -66,7 +66,7 @@ namespace HA.HALo.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.LOYALTYCONNSTRING);
             _universalDAL = new PennUnivDBDB();
         }
 
@@ -479,6 +479,18 @@ namespace HA.HALo.WebApp.Business
         public bool IsPlayerCheckedInHotel(long PlayerID, string groupList)
         {
             return PlayerDAL.GetPlayerHotel_IsCheckedIN(PlayerID, groupList);
+        }
+
+        /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_WalletAccountInfo(long PlayerID)
+        {
+            return PlayerDAL.GetPlayer_WalletAccountInfo(PlayerID);
         }
 
         /// <summary>

@@ -30,24 +30,24 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Microsoft.Practices.EnterpriseLibrary.Common.Utility;
 using static System.Reflection.MethodBase;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using BalaceExp = Ati.Buckets.Models.BO.BalanceExpiration;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EProperty = Entity.Property;
 using FrozenBucket = Ati.Buckets.Models.BO.Transactions.PlayerFrozenBucket;
-using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_PlayerDashBoardDetails : BaseUserControl
     {
@@ -135,11 +135,7 @@ namespace HA.HALo.WebApp.UserControls
         /// <summary>
         /// The print card method
         /// </summary>
-        private const string PRINT_CARD_METHOD = "printcard();";
-        /// <summary>
-        /// The halo core connection string
-        /// </summary>
-        private const string HALO_CORE_CONNECTION_STRING = "HALOCoreCnnString";
+        private const string PRINT_CARD_METHOD = "printcard();";      
         /// <summary>
         /// The login properties
         /// </summary>
@@ -536,11 +532,11 @@ namespace HA.HALo.WebApp.UserControls
                 Session["LastLoggedPlayer"] = Session["str_UniversalPlayerID"];
             }
 
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 
             if (!IsPostBack)
             {
-                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 lstPlayerPhoneInfo = null;
                 _printStatus = false;
                 try
@@ -631,7 +627,7 @@ namespace HA.HALo.WebApp.UserControls
 
                     if (Session[PLAYER_PIN_INFO] != null)
                     {
-                        PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                         if (!String.IsNullOrWhiteSpace(objPin?.Pin))
                         {
                             if (menuDetailsInfos.Any(m => m.DisplayName.Equals(RESET_PIN, StringComparison.InvariantCultureIgnoreCase) && m.HasAccess.Equals("Y")))
@@ -1146,6 +1142,10 @@ namespace HA.HALo.WebApp.UserControls
 
                     #endregion                    
                     BindMasterData();
+
+                    #region PlayerWallet_Flag
+                    btnWT.Visible = objPlayerManager.GetPlayer_WalletAccountInfo(playerID);
+                    #endregion
                 }
 
                 catch (Exception ex)
@@ -1194,9 +1194,9 @@ namespace HA.HALo.WebApp.UserControls
                     && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
                 {
                     getGraph();
-                }             
+                }
             }
-            btnNewTripSummary_Click(null,null);
+            btnNewTripSummary_Click(null, null);
         }
 
 
@@ -1416,7 +1416,7 @@ namespace HA.HALo.WebApp.UserControls
                                      idType = p.Field<string>("IdentificationType")
                                  };
                     string idTypes = result.Select(x => x.idType).FirstOrDefault();
-                    txtID.Text = string.Format("{0}: {1}", idTypes, originalvalue);
+                    txtID.Text = string.Format("{0}: {1}", idTypes, !string.IsNullOrEmpty(originalvalue) ? originalvalue.ToUpper() : originalvalue);
                 }
                 else
                 {
@@ -1582,7 +1582,7 @@ namespace HA.HALo.WebApp.UserControls
             try
             {
                 BalanceExpirationDAL balanceExpirationDAL = new BalanceExpirationDAL();
-                var menuDetailsInfos = (List<HA.HALo.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
+                var menuDetailsInfos = (List<ATI.Loyalty.WebApp.Entity.MenuDetailsInfo>)Session["MenuDetails"];
                 var accessMenuId = menuDetailsInfos.Where(x => x.MenuName == "BalanceExpiration").Select(x => x.AccessMenuId).FirstOrDefault();
                 int loginUserId = Convert.ToInt32(Session["LoginUserId"]);
                 int playerID = Convert.ToInt32(Session["PlayerId"]);
@@ -1716,7 +1716,7 @@ namespace HA.HALo.WebApp.UserControls
         protected void btnLineGraph_Click(object sender, EventArgs e)
         {
             lblPlayerMessage.Text = string.Empty;
-            if (HA.HALo.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
+            if (ATI.Loyalty.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
                 checkAllParameter();
@@ -1771,7 +1771,7 @@ namespace HA.HALo.WebApp.UserControls
                 //var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 //if (one != null)
                 //{
-                //    hidHead.Value = HA.Lounge.Common.Utility.Byte2Image(one);
+                //    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
                 //    ImgZoomPlayer.ImageUrl = hidHead.Value;
                 //}
                 //else
@@ -1790,7 +1790,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             //if (hidHead.Value != "")
             //{
-            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), HA.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
+            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
             //    {
             //        ImgPhoto.ImageUrl = hidHead.Value;
             //        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "ImagePopUpCancel();", true);
@@ -1856,7 +1856,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerIntrestRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerInterest, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -1930,7 +1930,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -3540,22 +3540,16 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnCr_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
-                string popupHeaderTitle = "Credit";
-                string pageName = "crFlagPopUp";
-                string popupHeight = "280px";
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
+            string popupHeaderTitle = "Credit";
+            string pageName = "crFlagPopUp";
+            string popupHeight = "280px";
 
-                StringBuilder jsScriptBuilder = new StringBuilder();
-                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
-
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Credit", "parent.PumaMessage('Account is Credit - ID and Address Updates Allowed Only with Permission','Credit');", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
 
         protected void btnLinkAccount_Click(object sender, EventArgs e)
@@ -3594,7 +3588,7 @@ namespace HA.HALo.WebApp.UserControls
             {
                 long propertyId = Convert.ToInt64(Session[Default_Prop]);
                 long playerId = Convert.ToInt64(Session[Player_Id]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 PlayerRestriction unlockPinRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.UnlockPin, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
                 if (_Deceased || Merge)
@@ -3643,23 +3637,18 @@ namespace HA.HALo.WebApp.UserControls
 
         protected void btnLt_Click(object sender, EventArgs e)
         {
-            if (objGroupPermission.EDITCMSCREDITACCOUNT)
-            {
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", "CallPopUp('Limited');", true);
 
-                string popupHeaderTitle = "Limited";
-                string pageName = "LtFlagPopUp";
-                string popupHeight = "280px";
+            string popupHeaderTitle = "Limited";
+            string pageName = "LtFlagPopUp";
+            string popupHeight = "280px";
 
-                StringBuilder jsScriptBuilder = new StringBuilder();
-                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
 
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
-            }
-            else
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "Limited", "parent.PumaMessage('Account is Limited - ID and Address Updates Allowed Only with Permission','Limited');", true);
         }
 
         protected void btnAddPin_Click(object sender, EventArgs e)
@@ -3721,7 +3710,7 @@ namespace HA.HALo.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             string message = string.Empty;
             List<PlayerRestriction> playerRestrictions = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, new List<Restrictions>() { Restrictions.EditContactPreferences, Restrictions.EditPatronData }, DateTime.Now, objGroupPermission.DAPOVERRIDE);
             if (playerRestrictions.Any(x => x.IsRestricted))
@@ -3770,9 +3759,9 @@ namespace HA.HALo.WebApp.UserControls
         {
             #region " Player Pin " 
 
-            PlayerPin objPin = new PlayerPin
+            ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
             {
-                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                 PlayerID = playerID,
                 EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
             };
@@ -4504,7 +4493,7 @@ namespace HA.HALo.WebApp.UserControls
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }
@@ -4869,12 +4858,12 @@ namespace HA.HALo.WebApp.UserControls
                         HyperLink hpc = new HyperLink();
                         hpc.Text = e.Row.Cells[i].Text;
                         hpc.ForeColor = Color.Blue;
-                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId="+ Session[GlobalConstants.PLAYER_ID] + "&";
+                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[GlobalConstants.PLAYER_ID] + "&";
                         e.Row.Cells[i].Controls.Add(hpc);
                     }
                 }
                 if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {                
+                {
                     e.Row.Cells[0].ID = "trActualWin";
                     e.Row.Cells[0].AddCssClass("fa fa-caret-down");
                     e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
@@ -4895,7 +4884,7 @@ namespace HA.HALo.WebApp.UserControls
                         e.Row.Cells[i].BorderStyle = BorderStyle.None;
                         e.Row.Cells[i].BorderWidth = 0;
                         e.Row.Cells[i].Style.Add("padding-left", "40px;");
-                       
+
                     }
                 }
             }

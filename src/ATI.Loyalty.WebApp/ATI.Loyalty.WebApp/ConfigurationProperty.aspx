@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigurationProperty.aspx.cs" Inherits="HA.HALo.WebApp.ConfigurationProperty" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigurationProperty.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigurationProperty" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -98,7 +98,7 @@
                                                 </div>
                                                 <div class="row form-group">
                                                     <div class="col col-md">
-                                                        <asp:Label ID="Label4" runat="server"><%= String.Format(Localize("CompExchangeLevelPlaceholder"), HA.HALo.WebApp.DisplayName.GetEvalData("[CompName]")) %></asp:Label>
+                                                        <asp:Label ID="Label4" runat="server"><%= String.Format(Localize("CompExchangeLevelPlaceholder"), ATI.Loyalty.WebApp.DisplayName.GetEvalData("[CompName]")) %></asp:Label>
                                                         <asp:TextBox ID="txtCompXchLevel" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                                     </div>
                                                     <div class="col col-md">
@@ -109,7 +109,7 @@
 
                                                 <div class="row form-group">
                                                     <div class="col col-md">
-                                                        <asp:Label ID="Label6" runat="server" Text="<%$ DisplayName:[BucketName] Method %>"><%= String.Format(Localize("Method"), HA.HALo.WebApp.DisplayName.GetEvalData("[BucketName]")) %></asp:Label>
+                                                        <asp:Label ID="Label6" runat="server" Text="<%$ DisplayName:[BucketName] Method %>"><%= String.Format(Localize("Method"), ATI.Loyalty.WebApp.DisplayName.GetEvalData("[BucketName]")) %></asp:Label>
                                                         <asp:DropDownList ID="ddPromoMethod" runat="server" AutoPostBack="True" CssClass="form-control form-control-sm searchable">
                                                             <asp:ListItem Text="<%$Resources:PromoLocalControlled %>"></asp:ListItem>
                                                             <asp:ListItem Text="<%$Resources:UniversalPromoControlledUniverse %>"></asp:ListItem>

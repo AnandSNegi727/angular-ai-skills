@@ -2,14 +2,14 @@ using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Messages.Request;
-using BUSINESS.Manager;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Manager;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -18,11 +18,9 @@ using System.Drawing;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Shared;
-using NPOI.SS.Formula.Functions;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigEBucketViewException : BasePage
     {
@@ -61,7 +59,7 @@ namespace HA.HALo.WebApp
 
         private long SessionUserId => Convert.ToInt64(Session["LoginUserId"]);
         private string ConnectionString { get; } =
-            ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
         private BucketApiAccessLayer PostAccessLayer => new BucketApiAccessLayer(ConnectionString, SessionUserId, Convert.ToInt64(hidMenuID.Value));
 
         private List<Outlet> AllOutlets
@@ -1694,8 +1692,8 @@ namespace HA.HALo.WebApp
                 if (IsRequiredSchedule(txtEndTime, lblExceptionMsg, (string)GetLocalResourceObject("EndDateTimeLabel"))) return false;
                 try
                 {
-                    var beginDate = Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
-                    var endDate = Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+                    var beginDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+                    var endDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
                     if (beginDate >= endDate)
                     {
                         lblExceptionMsg.Text = (string)GetLocalResourceObject("EndDateTimeLesserMessage");
@@ -1826,11 +1824,11 @@ namespace HA.HALo.WebApp
                     scheduleException.IsFixed = true;
                     if (!string.IsNullOrEmpty(txtStartDate.Text) || !string.IsNullOrEmpty(txtStartTime.Text))
                     {
-                        scheduleException.BeginDate = Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+                        scheduleException.BeginDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
                     }
                     if (!string.IsNullOrEmpty(txtStartDate.Text) || !string.IsNullOrEmpty(txtStartTime.Text))
                     {
-                        scheduleException.EndDate = Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+                        scheduleException.EndDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
                     }
                     scheduleException.RepeatingTime = null;
                 }

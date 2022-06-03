@@ -1,5 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TripData.aspx.cs" Inherits="ATI.Loyalty.WebApp.TripData" %>
-
+<%@ Register Src="~/UserControls/uc_TripDataPoints.ascx" TagName="ucTripDataPoints" TagPrefix="uc1" %>
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -71,35 +71,6 @@
               var PlayerDashBoardUrl = parent.document.URL;
               self.parent.location = PlayerDashBoardUrl;
           }
-
-          function SearchMechanism(sender) {
-              debugger;
-              var selectionEl;
-              var tb;
-              
-            if (sender == 'TripViewsIncluded') {
-                selectionEl = document.getElementById('<%= lstDisplay.ClientID %>');
-                tb = document.getElementById('<%= txtDisplay.ClientID %>');
-            }
-            else if (sender == 'TripViewsNotIncluded') {
-                selectionEl = document.getElementById('<%= lstDoNotDisplay.ClientID %>');
-                tb = document.getElementById('<%= txtDoNotDisplay.ClientID %>');
-            }
-              var str = tb.value;
-              str = str.toLowerCase();
-              // cache the jQuery object of the <select> element
-              var $el = $(selectionEl);
-              if (!$el.data("options")) {
-                  // cache all the options inside the <select> element for easy recover
-                  $el.data("options", $el.find("option").clone());
-              }
-              var newOptions = $el.data("options").filter(function () {
-                  var text = $(this).text();
-                  text = text.toLowerCase();
-                  return text.match(str);
-              });
-              $el.empty().append(newOptions);
-          };
       </script>
 </head>
 <body>
@@ -122,73 +93,14 @@
         </div>
           <asp:ScriptManager ID="ScriptManager1" runat="server">
         </asp:ScriptManager>
-          <div id="dvContent" class="modal-body text-sm scroll-y">
-            <asp:UpdatePanel ID="updTripData" runat="server" UpdateMode="Conditional">
-                <ContentTemplate>                   
-                                    <div class="modal-body">
-                                    <div class="row form-group" style="font-weight:bold;">
-                                        <div class="col-7 col-md-7">
-                                            Do Not Display
-                                        </div>
-                                        <div class="col-5 col-md-5">                                           
-                                           Display
-                                        </div>
-                                    </div>
-                                  
-                                     <div class="row">
-                                                        <div class="col-4 col-md-4">
-                                                            <asp:TextBox ID="txtDoNotDisplay" TextMode="Search" CssClass="form-control form-control-sm"
-                                                                MaxLength="80" runat="server" onsearch="SearchMechanism('TripViewsNotIncluded')" onkeyup="SearchMechanism('TripViewsNotIncluded')" placeholder="Search"></asp:TextBox>
-                                                            <asp:ListBox ID="lstDoNotDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
-                                                        </div>
-                                                        <div class="col-2 col-md-2 pt-4">
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOneDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgAddOne_Command" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddAllDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgAddAll_Command" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
-                                                                </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveAllDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgRemoveAll_Command" CssClass="btn btn-sm">
-                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
-                                                                </asp:LinkButton>
-                                                            </div>
-                                                            <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveOneDisplay" runat="server" CommandArgument="TripViews" OnCommand="imgRemoveOne_Command" CssClass="btn btn-sm">
-                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
-                                                                </asp:LinkButton>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-4 col-md-4">
-                                                            <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                                                                runat="server" placeholder="Search"></asp:TextBox>
-                                                            <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
-                                                        </div>
-                                                        <div class="col-2 col-md-2">
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="btnExtUp"  CssClass="btn btn-sm" OnClick="btnExtUp_Click">
-                                                        <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                                <div class="row text-center">
-                                                                                    <asp:LinkButton runat="server" ID="btnExtDown"  CssClass="btn btn-sm" OnClick="btnExtDown_Click">
-                                                            <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
-                                                                                    </asp:LinkButton>
-                                                                                </div>
-                                                                            </div>
-                                     </div>
-                                                   
-                                    </div>
-                                    <div class="modal-footer text-right" id="divCommand">
-                                        <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info"  Text="Save" OnClick="btnSave_Click" />
-                                        <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-sm btn-secondary" Text="Cancel" OnClick="btnCancel_Click" />                                                                         
-                                    </div>
-                </ContentTemplate>
-            </asp:UpdatePanel>
-            <%-- For Searching by Comp Item Modal --%>
+        <div id="dvContent" class="modal-body text-sm">
+            <div class="row">
+                <div class="col-12 col-md-12">
+                    <div id="divDataPoints" runat="server">
+                        <uc1:ucTripDataPoints ID="ucTripDataPoints" runat="server" />
+                    </div>
+                </div>
+            </div>
         </div>
     </form>
 

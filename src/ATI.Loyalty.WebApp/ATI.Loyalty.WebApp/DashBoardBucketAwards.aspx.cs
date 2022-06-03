@@ -16,14 +16,14 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using ClosedXML.Excel;
 using Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -39,7 +39,7 @@ using System.Web.UI.WebControls;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	public partial class DashBoardBucketAwards : BasePage
     {
@@ -1657,19 +1657,23 @@ namespace HA.HALo.WebApp
                         GridViewRow one = wdgBucketAward.SelectedRow;
                         Label lblBucketAwardEndDate = (wdgBucketAward.SelectedRow.FindControl("lblBucketAwardEndDate") as Label);
                         Label lblBucketIsKiosk = (wdgBucketAward.SelectedRow.FindControl("lblBucketIsKiosk") as Label);
-                        if (Convert.ToDateTime(lblBucketAwardEndDate.Text) >= DateTime.Now && string.IsNullOrEmpty(lblBucketIsKiosk.Text))
+                        HiddenField hdnIsPrivate = (wdgBucketAward.SelectedRow.FindControl("hdnIsPrivate") as HiddenField);
+
+                        if(!hdnIsPrivate.Value.Equals(GlobalConstants.Yes))					    
+                            btnAddBucketAward.Enabled = objGroupPermissionInfo.ASSIGNAWARD;                        
+						else						
+                            btnAddBucketAward.Enabled = objGroupPermissionInfo.VIEWASSIGNPRIVATEAWARD;                       
+                        
+                        
+                        if (btnAddBucketAward.Enabled && Convert.ToDateTime(lblBucketAwardEndDate.Text) >= DateTime.Now && string.IsNullOrEmpty(lblBucketIsKiosk.Text))
                         {
-                            btnAddBucketAward.Enabled = true && objGroupPermissionInfo.ASSIGNAWARD && !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
+                            btnAddBucketAward.Enabled = true && !IsMergeVictim && !Deceased && !TempPlayer && !Archived;
                             btnAddBucketAward.Style.Remove("disabled");
                             if (objGroupPermissionInfo.ASSIGNAWARD && !IsMergeVictim && !Deceased && TempPlayer && !Archived)
                                 btnAddBucketAward.Style.Add("disabled", "false");
                             else
                                 btnAddBucketAward.Style.Add("disabled", "true");
-                        }
-                        else
-                        {
-                            btnAddBucketAward.Enabled = false;
-                        }
+                        }                        
                     }
                     else if (row.RowIndex % 2 != 0)
                     {
@@ -1859,7 +1863,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

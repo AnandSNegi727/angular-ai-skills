@@ -1,21 +1,18 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS;
+using BUSINESS.DAL;
+using Entity;
+using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Threading;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using BUSINESS;
-using BUSINESS.DAL;
-using Entity;
-using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common;
-using Infragistics.Web.UI.GridControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class HotelReservationHistory : System.Web.UI.Page
     {
@@ -394,8 +391,8 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", Utility.addcalendar(txtArrival), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", Utility.addcalendar(txtDeparture), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtArrival), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtDeparture), true);
         }
         #endregion
 

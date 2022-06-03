@@ -2112,24 +2112,10 @@ namespace HALo.SideCar.Client.UserControls
                             ADGroupFunctions function2 =
                                     ClientManager.allowedPermissions.Find(
                                         a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITSTANDARDACCOUNT);
-                            if (objEnrollmentInfo != null && function1 != null && function2 != null)
+                            if ((objEnrollmentInfo != null && function1 != null && function2 != null) || objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
                             {
                                 ClientManager.EnrollmentMode = "edit";
                                 Show_UserControl(UIHelper.EnrollPlayer);
-                            }
-                            else if (objEnrollmentInfo.IsCredit)
-                            {
-                                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITCREDITACCOUNT);
-                                if (function == null)
-                                {
-                                    ClientManager.Message = "Player not authorized";
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                }
-                                else
-                                {
-                                    ClientManager.EnrollmentMode = "edit";
-                                    Show_UserControl(UIHelper.EnrollPlayer);
-                                }
                             }
                             else if (objEnrollmentInfo.EnrollmentName.ToUpper() == "STANDARD")
                             {
@@ -2882,6 +2868,8 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
+
+                        bdrWallet.Visibility = ClientManager.GetPlayer_WalletAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())
@@ -3883,6 +3871,18 @@ namespace HALo.SideCar.Client.UserControls
             }
 
             return new Tuple<short, string>(0, null);
+        }
+
+        /// <summary>
+        /// Handles the Click event of the PlayerSearchButton control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        private void PlayerSearchEnter_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+
+            PlayerSearchButton_Click(new object(), new RoutedEventArgs());
+            e.Handled = true;
         }
     }
 }

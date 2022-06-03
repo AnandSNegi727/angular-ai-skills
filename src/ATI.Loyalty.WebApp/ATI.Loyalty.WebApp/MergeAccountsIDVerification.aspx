@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="MergeAccountsIDVerification.aspx.cs"
-    Inherits="HA.HALo.WebApp.MergeAccountsIDVerification" %>
+    Inherits="ATI.Loyalty.WebApp.MergeAccountsIDVerification" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>

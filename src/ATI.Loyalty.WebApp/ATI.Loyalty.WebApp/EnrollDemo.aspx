@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="EnrollDemo.aspx.cs" Inherits="HA.HALo.WebApp.EnrollDemo" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="EnrollDemo.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollDemo" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
     <link href="CSS/layout.css" rel="stylesheet" type="text/css" />

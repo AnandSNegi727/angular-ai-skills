@@ -6,8 +6,8 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -63,7 +63,7 @@ namespace BUSINESS.DAL
             {
                 string[] Octets = IP.Split('.');
                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string DecryptedAddress = HA.HALo.WebApp.Business.EncryptionUtil.Decrypt(Octets[0], decryptionKey) + "." + HA.HALo.WebApp.Business.EncryptionUtil.Decrypt(Octets[1], decryptionKey) + "." + HA.HALo.WebApp.Business.EncryptionUtil.Decrypt(Octets[2], decryptionKey) + ".XXX";
+                string DecryptedAddress = ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[0], decryptionKey) + "." + ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[1], decryptionKey) + "." + ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(Octets[2], decryptionKey) + ".XXX";
                 return DecryptedAddress;
             }
             catch (Exception ex)
@@ -78,7 +78,7 @@ namespace BUSINESS.DAL
             {
 
                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string DecryptedAddress = HA.HALo.WebApp.Business.EncryptionUtil.Decrypt(ipOctet, decryptionKey);
+                string DecryptedAddress = ATI.Loyalty.WebApp.Business.EncryptionUtil.Decrypt(ipOctet, decryptionKey);
                 return DecryptedAddress;
             }
             catch (Exception ex)
@@ -92,7 +92,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_Property_GetByName]");
             if (!string.IsNullOrEmpty(name))
             {
@@ -118,7 +118,7 @@ namespace BUSINESS.DAL
         {
             long result = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_UPDATE]");
             try
@@ -141,7 +141,7 @@ namespace BUSINESS.DAL
             {
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = null;
                 dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_PropertyNetworkSubnetConfig_INSERT]");
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);

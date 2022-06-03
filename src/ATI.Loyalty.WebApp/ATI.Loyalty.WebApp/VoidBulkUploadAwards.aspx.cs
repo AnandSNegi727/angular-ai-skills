@@ -1,6 +1,6 @@
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,10 +12,10 @@ using System.Linq;
 using System.Web;
 using System.Globalization;
 using System.Text;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Reflection;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 	/// <summary>
 	/// 
@@ -33,6 +33,19 @@ namespace HA.HALo.WebApp
 			get => (ViewState[VOIDBULKUPLOADAWARDSSTORE] != null) ? (List<VoidBulkUploadAwardsTransactions>)ViewState["VoidBulkUploadAwardsStore"] : new List<VoidBulkUploadAwardsTransactions>();
 			set => ViewState[VOIDBULKUPLOADAWARDSSTORE] = value;
 		}
+
+		/// <summary>
+		/// The object group permission
+		/// </summary>
+		GroupPermissionInfo objGroupPermission;
+		/// <summary>
+		/// The object session information
+		/// </summary>
+		SessionInfo objSessionInfo;
+		/// <summary>
+		/// The user name
+		/// </summary>
+		string UserName = string.Empty;
 
 		private int SessionUserId => Convert.ToInt32(Session[LOGINUSERID]);
 		/// <summary>
@@ -62,6 +75,13 @@ namespace HA.HALo.WebApp
 				{
 					btnVoidBatchupload.Enabled = false;
 				}
+			}
+
+			if (Session[GlobalConstants.GROUP_PERMISSION] != null)
+			{
+				objGroupPermission = (GroupPermissionInfo)Session[GlobalConstants.GROUP_PERMISSION];
+				objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
+				UserName = objSessionInfo.LoginName;
 			}
 		}
 
@@ -257,7 +277,12 @@ namespace HA.HALo.WebApp
 				!_objGroupPermission.VOIDPRIVATEAWARDBATCHUPLOAD)
 			{
 				btnVoidBatchupload.Enabled = false;
-				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_USER");
+				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_PRIVATE");
+			}
+			else if(!IsPrivate && !_objGroupPermission.VOIDAWARDBATCH)
+			{
+				btnVoidBatchupload.Enabled = false;
+				btnVoidBatchupload.ToolTip = Localize("UNAUTHORIZED_NONPRIVATE");
 			}
 		}
 

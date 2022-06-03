@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
@@ -21,7 +21,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<OfferDisclaimer>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Disclaimer_GetAll");
             if (objEntity.OfferDisclaimerId > 0)
                 db.AddInParameter(dbCommand, "@DisclaimerId", DbType.String, objEntity.OfferDisclaimerId);
@@ -129,7 +129,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsActiveOffer = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_ActiveOfferDisclaimer_Get");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, disclaimerId);
 

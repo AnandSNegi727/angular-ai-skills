@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="IdExpiredPopup.aspx.cs" Inherits="HA.HALo.WebApp.IdExpiredPopup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="IdExpiredPopup.aspx.cs" Inherits="ATI.Loyalty.WebApp.IdExpiredPopup" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>

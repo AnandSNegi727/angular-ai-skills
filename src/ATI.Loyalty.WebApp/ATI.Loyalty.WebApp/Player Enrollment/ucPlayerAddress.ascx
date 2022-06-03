@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPlayerAddress.ascx.cs"
-    Inherits="HA.HALo.WebApp.Player_Enrollment.ucPlayerAddress" %>
+    Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPlayerAddress" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 
@@ -126,7 +126,6 @@
         </asp:Panel>
     </div>
 </div>
-<asp:Label ID="lblMsg" runat="server" Text="" Visible="false" CssClass="CrLtAdMsg"></asp:Label>
 
 <script type="text/javascript" data-tag='EnrollmentScript'>  
     // for Perferred radio button

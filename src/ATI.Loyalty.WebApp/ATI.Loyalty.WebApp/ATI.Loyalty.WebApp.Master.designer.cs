@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -157,6 +157,15 @@ namespace HA.HALo.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkSearchPlayer;
+
+        /// <summary>
+        /// lnkEnrollPlayer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkEnrollPlayer;
 
         /// <summary>
         /// userProperty1 control.
@@ -309,7 +318,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_MainSidebar UcSidebar;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_MainSidebar UcSidebar;
 
         /// <summary>
         /// dvPlayerInfo control.
@@ -336,7 +345,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.UserControls.uc_PlayerDashBoardTopMenu UcTopMenuHeader;
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_PlayerDashBoardTopMenu UcTopMenuHeader;
 
         /// <summary>
         /// ContentPlaceHolder1 control.
@@ -705,7 +714,7 @@ namespace HA.HALo.WebApp
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.ucOverride OverrideAuth;
+        protected global::ATI.Loyalty.WebApp.ucOverride OverrideAuth;
 
         /// <summary>
         /// wdgWindowSuccess control.

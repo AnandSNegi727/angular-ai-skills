@@ -5,7 +5,7 @@ using System.Data.Common;
 using System.Transactions;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
@@ -50,7 +50,7 @@ namespace BUSINESS.DAL
         public AwardPrizeReturnDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -119,7 +119,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand cmd = db.GetStoredProcCommand(AWA_UCPL_PrizeRedemptionDetail_ByID);
                 db.AddInParameter(cmd, "@PrizeRedemptionID", DbType.Int64, prizeRedemptionID);
                 if(prizeId>0)

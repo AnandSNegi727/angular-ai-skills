@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs" 
-    EnableEventValidation="false" Inherits="HA.HALo.WebApp.VoidBulkUploadAwards" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" EnableSessionState="ReadOnly" CodeBehind="VoidBulkUploadAwards.aspx.cs" 
+    EnableEventValidation="false" Inherits="ATI.Loyalty.WebApp.VoidBulkUploadAwards" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>

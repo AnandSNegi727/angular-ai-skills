@@ -1,8 +1,8 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"
 	EnableEventValidation="false" ValidateRequest="false"
 	CodeBehind="DashBoardBucketAwards.aspx.cs"
-	Inherits="HA.HALo.WebApp.DashBoardBucketAwards"
-	MasterPageFile="~/HA.HALo.WebApp.Master" %>
+	Inherits="ATI.Loyalty.WebApp.DashBoardBucketAwards"
+	MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
 	Namespace="Infragistics.Web.UI" TagPrefix="ig" %>
@@ -636,6 +636,7 @@
 																				<ItemTemplate>
 																					<asp:Label ID="lblBucketAwardStartDate" runat="server" ToolTip='<%# DataBinder.Eval(Container.DataItem, "StartDate").ToString()%>'
 																						Text='<%# FormatDate(DataBinder.Eval(Container.DataItem, "StartDate").ToString())%>'></asp:Label>
+																					<asp:HiddenField ID="hdnIsPrivate" runat="server" Value='<%# DataBinder.Eval(Container.DataItem, "IsPrivate").ToString()%>' />
 																				</ItemTemplate>
 																			</asp:TemplateField>
 
@@ -711,7 +712,7 @@
 														<asp:Label ID="lblPrivate" runat="server" Font-Size="Small"
 																						ToolTip='<%# Eval("IsPrivate").ToString() == "Y" ? Globalize("Y") : Globalize("N") %>'>
                                     <%# Eval("IsPrivate").ToString()  == "Y" ? Globalize("Y") : Globalize("N")%>                                                            
-																					</asp:Label>
+																					</asp:Label>													
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
 																		</Columns>
@@ -719,6 +720,7 @@
 																</div>
 															</div>														
 										 <div class="card-footer text-right">
+											 
 															<asp:Button Text="<%$Resources:CANCELANDRETURNTOPLAYERBUCKETAWARD %>" OnClick="btnCancel_Click" ID="btnCancel" CssClass="btn btn-sm btn-secondary" runat="server" />
 															<asp:Button Text="<%$Resources:Export %>" OnClick="btnExportBucketAward_Click" ID="btnExportBucketAward" CssClass="btn btn-sm btn-success" runat="server" />
 															<asp:Button Text="<%$Resources:ADDBUCKETAWARDTOPLAYER %>" OnClick="btnAddBucketAward_Click" ID="btnAddBucketAward" CssClass="btn btn-info" runat="server" />

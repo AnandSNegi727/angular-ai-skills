@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_PlayerDashBoardDetails.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.uc_PlayerDashBoardDetails" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_PlayerDashBoardDetails.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_PlayerDashBoardDetails" %>
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
 
@@ -185,15 +185,15 @@
                                                         <asp:Image ID="ImgCrntTier" Height="80px" Width="150px" runat="server" />
 
                                                         <p class="text-muted text-sm">
-                                                            <b>Current <%=HA.HALo.WebApp.Global.TierDisplayName %>: </b>
+                                                            <b>Current <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
                                                             <asp:Label ID="lblcrntTier" runat="server"></asp:Label>
                                                         </p>
                                                         <p class="text-muted text-sm">
-                                                            <b>Current <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %>: </b>
+                                                            <b>Current <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %>: </b>
                                                             <asp:Label ID="lblcrnttierpoints" runat="server"></asp:Label>
                                                         </p>
                                                         <p class="text-muted text-sm">
-                                                            <b>Need to Retain <%=HA.HALo.WebApp.Global.TierDisplayName %>: </b>
+                                                            <b>Need to Retain <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
                                                             <asp:Label ID="lblretainTier" runat="server"></asp:Label>
                                                             <asp:Label ID="lblretainTierDate" runat="server" CssClass="displayNone"></asp:Label>
                                                         </p>
@@ -201,7 +201,7 @@
                                                     <div class="col-sm-6 col-md-6">
                                                         <asp:Image ID="ImgNextTier" Height="80px" Width="150px" runat="server" />
                                                         <p class="text-muted text-sm">
-                                                            <b>Next <%=HA.HALo.WebApp.Global.TierDisplayName %>: </b>
+                                                            <b>Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
                                                             <asp:Label ID="lblnextTier" runat="server"></asp:Label>
                                                         </p>
                                                         <p class="text-muted text-sm">
@@ -209,7 +209,7 @@
                                                             <asp:Label ID="lblPointsRequired" runat="server"></asp:Label>
                                                         </p>
                                                         <p class="text-muted text-sm">
-                                                            <b>Required to Next <%=HA.HALo.WebApp.Global.TierDisplayName %>: </b>
+                                                            <b>Required to Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
                                                             <asp:Label ID="lblnextTierPoints" runat="server"></asp:Label>
                                                             <asp:Label ID="lblnextTierPointsDate" runat="server" CssClass="displayNone"></asp:Label>
                                                         </p>
@@ -247,6 +247,7 @@
                                                     <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
                                                     <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Text="FZ" ToolTip="Frozen Account" />
                                                     <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
+                                                    <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
                                                     <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
                                                     <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />
                                                     <%--Done--%>
@@ -1962,7 +1963,7 @@
                         <tr id="trComps" runat="server" style="cursor: pointer;">
                             <td valign="bottom" style="font-size: 10px;">
                                 <label style="font-weight: bold;">
-                                    <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameComps %>
+                                    <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps %>
                                         :</label>
                                 <img title="Collapse Row" runat="server" style="margin-top: 2px;" class="ighg_ExpandButton" id="compPlus" alt="Collapse Row" src="/ig_res/Default/images/ighg_Expand.gif" mkr="expColBtn" un="0" />
                             </td>
@@ -2001,7 +2002,7 @@
                     <asp:PlaceHolder ID="pnlBucket" runat="server">
                         <tr>
                             <td valign="bottom" style="font-size: 10px;">
-                                <asp:LinkButton ID="displayBucket" runat="server" OnClientClick="javascript:displayBucket_OnClick();"><label style="font-weight: bold;"><%=HA.HALo.WebApp.Global.DisplayName.DisplayNameBucket%> :</label></asp:LinkButton>
+                                <asp:LinkButton ID="displayBucket" runat="server" OnClientClick="javascript:displayBucket_OnClick();"><label style="font-weight: bold;"><%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameBucket%> :</label></asp:LinkButton>
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right" valign="bottom">
                                 <asp:Label runat="server" ID="lblBucket"></asp:Label>
@@ -2027,7 +2028,7 @@
                         <tr>
                             <td valign="bottom" style="font-size: 10px;">
                                 <asp:Label runat="server" ID="lblGiftCaption" Style="font-weight: bold;">
-                                        <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameGiftPoints%> :</asp:Label>
+                                        <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameGiftPoints%> :</asp:Label>
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right;" valign="bottom">
                                 <asp:Label runat="server" ID="lblGift"></asp:Label>
@@ -2049,7 +2050,7 @@
                         <tr id="trCashBackPoint" runat="server" style="cursor: pointer;">
                             <td valign="bottom" style="font-size: 10px;">
                                 <asp:Label runat="server" ID="lblCashbackPointsCaption" Style="font-weight: bold;">
-                                        <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameCashbackPoints%> :</asp:Label>
+                                        <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameCashbackPoints%> :</asp:Label>
                                 <img title="Collapse Row" style="margin-top: 2px;" class="ighg_ExpandButton" runat="server" id="pointPlus" alt="Collapse Row" src="/ig_res/Default/images/ighg_Expand.gif" mkr="expColBtn" un="0" />
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right;" valign="bottom">
@@ -2088,7 +2089,7 @@
                         <tr>
                             <td valign="bottom" style="font-size: 10px;">
                                 <label style="font-weight: bold;">
-                                    <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameComps %>
+                                    <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps %>
                                         Awards :</label>
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right;" valign="bottom">
@@ -2100,7 +2101,7 @@
                         <tr>
                             <td valign="bottom" style="font-size: 10px;">
                                 <asp:Label runat="server" ID="Label2" Style="font-weight: bold;">
-                                        <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameCashbackPoints%> Awards:</asp:Label>
+                                        <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameCashbackPoints%> Awards:</asp:Label>
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right;" valign="bottom">
                                 <asp:Label runat="server" ID="lblTierPointBucketAwardBalance"></asp:Label>
@@ -2111,7 +2112,7 @@
                         <tr>
                             <td valign="bottom" style="font-size: 10px;">
                                 <asp:Label runat="server" ID="lblBucketAwards" Style="font-weight: bold;">
-                                        <%=HA.HALo.WebApp.Global.DisplayName.DisplayNameBucket%> Awards:</asp:Label>
+                                        <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameBucket%> Awards:</asp:Label>
                             </td>
                             <td style="font-weight: bold; font-size: 10px; text-align: right" valign="bottom">
                                 <asp:Label runat="server" ID="lblBucketAwardsBalance"></asp:Label>

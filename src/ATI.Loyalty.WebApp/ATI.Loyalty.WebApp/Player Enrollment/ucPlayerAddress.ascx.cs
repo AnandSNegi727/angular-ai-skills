@@ -5,9 +5,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -20,7 +20,7 @@ using Entity;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerAddress : System.Web.UI.UserControl
     {
@@ -506,17 +506,6 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 }
                 chkBad.Checked = objAddress.Bad;
                 chkBad.Visible = true;
-                lblMsg.Visible = Convert.ToBoolean(Session["IsCreditOrLimited"]);
-
-                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !Convert.ToBoolean(Session["CrLtPermission"]))
-                {
-                    if (Session["IsCredit"] != null && Convert.ToBoolean(Session["IsCredit"]))
-                        lblMsg.Text = "Credit Account. Update allowed with Permission only";
-                    else if (Session["IsLimited"] != null && Convert.ToBoolean(Session["IsLimited"]))
-                        lblMsg.Text = "Limited Account. Update allowed with Permission only";
-                    else
-                        lblMsg.Text = string.Empty;
-                }
             }
             catch (Exception ex)
             {
@@ -656,6 +645,14 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
+                btnDelete.Attributes.Add("enabled", "true");
+                if (Session["CrLtPermission"] != null 
+                    && Session["IsCreditOrLimited"] != null 
+                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                    && Convert.ToBoolean(Session["IsCreditOrLimited"]))
+                {
+                    btnDelete.Attributes.Add("disabled", "true");
+                }
             }
             catch (Exception ex)
             {
@@ -728,7 +725,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
 
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

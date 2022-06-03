@@ -7,7 +7,7 @@ using Infragistics.Web.UI.EditorControls;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class UIUtility
     {
@@ -98,6 +98,81 @@ namespace HA.HALo.WebApp
                 LoggingManager.WriteError(ex);
             }
         }
+
+        /// <summary>
+        /// Binds the listbox.
+        /// </summary>
+        /// <param name="lstObject">The list box object.</param>
+        /// <param name="dataBinder">The data binder.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="text">The text.</param>       
+        public static void BindListBox(ListBox lstObject, object dataBinder, string text, string value)
+        {
+            try
+            {
+                lstObject.DataSource = dataBinder;
+                lstObject.DataTextField = text;
+                lstObject.DataValueField = value;
+                lstObject.DataBind();               
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        /// <summary>
+        /// Add tool tip to the listbox items.
+        /// </summary>
+        /// <param name="lstObject">The list box object.</param>        
+        public static void AddTooltipOnListboxItems(ListBox lstObject)
+        {
+            try
+            {
+                if(lstObject != null)
+                {
+                    //Tooltip for all items of listbox
+                    foreach (ListItem lst in lstObject.Items)
+                    {
+                        lst.Attributes.Add("title", lst.Text);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        /// <summary>
+        /// This method removes already existing items from the listbox based upon list box value.
+        /// </summary>
+        /// <param name="itemsToRemoveIds"></param>
+        /// <param name="lbox"></param>
+        public static void RemoveAlreadyExistingItemsFromListbox(List<long> itemsToRemoveIds, ListBox lbox)
+        {
+            try
+            {
+                if (lbox != null && lbox.Items != null)
+                {
+                    List<ListItem> itemsToRemove = new List<ListItem>();
+                    foreach (ListItem listItem in lbox.Items)
+                    {
+                        if (itemsToRemoveIds.Any(x => x == Convert.ToInt64(listItem.Value)))
+                            itemsToRemove.Add(listItem);
+                    }
+                    foreach (ListItem listItem in itemsToRemove)
+                    {
+                        lbox.Items.Remove(listItem);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
 
     }
 }

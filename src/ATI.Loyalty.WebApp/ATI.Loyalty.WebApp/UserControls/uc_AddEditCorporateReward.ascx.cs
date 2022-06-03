@@ -1,7 +1,7 @@
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,7 +11,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_AddEditCorporateReward : System.Web.UI.UserControl
     {

@@ -4,15 +4,15 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.Rules;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common;
+using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Lounge.Common;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 
@@ -504,10 +504,10 @@ namespace HA.HALo.WebApp
         private bool ValidRule()
         {
             lblMessage.ForeColor = System.Drawing.Color.Red;
-            if (Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
-            if (Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
-            if (Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
-            if (Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
+            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
 
             DateTime endDate = Convert.ToDateTime(txtRuleTo.Text).AddDays(1).AddSeconds(-1);
 

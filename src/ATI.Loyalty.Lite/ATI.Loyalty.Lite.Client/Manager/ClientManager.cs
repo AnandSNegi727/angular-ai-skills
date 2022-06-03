@@ -1442,7 +1442,9 @@ namespace HALo.SideCar.Client.Manager
 
         public static Ati.Buckets.Models.BO.PlayerCompTransaction playerEBTransaction { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransaction();
 
-        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();
+        public static Ati.Buckets.Models.BO.PlayerCompTransactionDetail playerCompTransactionDetail { get; set; } = new Ati.Buckets.Models.BO.PlayerCompTransactionDetail();        
+
+        public static bool IsIdImageScanEnabled { get; set; } = false;
 
         /// <summary>
         /// Initializes the <see cref="ClientManager" /> class.
@@ -5713,15 +5715,18 @@ namespace HALo.SideCar.Client.Manager
         public static bool IsArchivedPlayer(long PlayerID)
         {
             bool result = false;
-            try
+            if (PlayerID > 0)
             {
-                DataTable archivePlayer = HAloService.GetPlayerArchivalActivity(PlayerID);
-                result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
-                //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
-            }
-            catch (Exception ex)
-            {
-                logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                try
+                {
+                    DataTable archivePlayer = HAloService.GetPlayerArchivalActivity(PlayerID);
+                    result = Convert.ToBoolean(archivePlayer.Rows[0]["Archived"]);
+                    //Boolean.TryParse(archivePlayer.Rows[0]["Archived"].ToString(), out result);
+                }
+                catch (Exception ex)
+                {
+                    logEvent(LogLevel.ERROR, "Error in Client Manager IsTempPlayer :: " + ex.ToString());
+                }
             }
             return result;
         }
@@ -9208,6 +9213,27 @@ namespace HALo.SideCar.Client.Manager
         }
 
         /// <summary>
+        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_WalletAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = HAloService.GetPlayer_WalletAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_WalletAccountInfo :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Logs the information.
         /// </summary>
         /// <param name="logLevel">The log level.</param>
@@ -11181,6 +11207,11 @@ namespace HALo.SideCar.Client.Manager
         public void PublishMessageToOutbound(DataSet ds)
         {
             HAloService.PublishMessageToOutbound(ds, LoggedInUserId);
+        }
+
+        public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
+        {
+            return HAloService.ImageToDatabase(playerID, playerImage, IDimage);
         }
     }
 

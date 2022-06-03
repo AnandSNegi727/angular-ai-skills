@@ -6,11 +6,11 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System.Web;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CustomContent : System.Web.UI.Page
     {
@@ -64,7 +64,7 @@ namespace HA.HALo.WebApp
                     bool universalDap = false;
                     if (Session["str_UniversalPlayerID"] != null)
                     {
-                        _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                        _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                         universalDap = _exclusionManager.IsPlayerDap(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), Session["str_UniversalPlayerID"].ToString());
 
                         Url = Url + "?UID=" + Session["str_UniversalPlayerID"].ToString() + "&dap=" + universalDap;

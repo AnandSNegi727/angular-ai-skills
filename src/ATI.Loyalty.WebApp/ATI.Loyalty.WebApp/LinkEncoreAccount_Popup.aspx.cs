@@ -1,11 +1,11 @@
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Web.UI;
 using BUSINESS.Utitlity;
 using System.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class LinkEncoreAccount_Popup : System.Web.UI.Page
     {

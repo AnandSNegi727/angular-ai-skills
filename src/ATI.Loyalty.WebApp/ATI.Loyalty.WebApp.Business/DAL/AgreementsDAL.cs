@@ -5,10 +5,10 @@ using System.Text;
 using System.Data;
 using System.Data.SqlTypes;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using BUSINESS.Interfaces;
 
@@ -46,7 +46,7 @@ namespace BUSINESS.DAL
             DataSet dsAgreementsList = null;
             DataTable dt = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAgreementList]");
 
             try
@@ -72,7 +72,7 @@ namespace BUSINESS.DAL
         {
             Agreement agreementDetails = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAgreementDetails]");
             db.AddInParameter(dbCommand, "@AgreementId", DbType.Int64, agreementId);
             try
@@ -118,7 +118,7 @@ namespace BUSINESS.DAL
         {
             long agreementId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementDetails_Update]");
             PopulateAgreementCommandParams(agreementObj, db, dbCommand);
             try
@@ -172,7 +172,7 @@ namespace BUSINESS.DAL
         {
             AgreementOffers agreementOffers = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementOffers_Get]");
             db.AddInParameter(dbCommand, "@TourId", DbType.Int64, tourID);
             try
@@ -224,7 +224,7 @@ namespace BUSINESS.DAL
         {
             long agreementId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementOffers_Update]");
             PopulateAgreementOffersCommandParams(agreementOffersObj, db, dbCommand);
             try
@@ -273,7 +273,7 @@ namespace BUSINESS.DAL
         {
             long agreementId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementSchedule_Update]");
             PopulateAgreementScheduleCommandParams(agreementScheduleObj, db, dbCommand);
             try
@@ -296,7 +296,7 @@ namespace BUSINESS.DAL
         {
             long agreementId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementSchedule_Delete]");
             db.AddInParameter(dbCommand, "@AgreementScheduleId", DbType.String, agreementScheduleObj.ID);
             try
@@ -319,7 +319,7 @@ namespace BUSINESS.DAL
         {
             List<AgreementSchedule> lstAgreementSchedule = new List<AgreementSchedule>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_AgreementSchedules_Get]");
             db.AddInParameter(dbCommand, "@AgreementId", DbType.Int64, agreementID);
             try
@@ -421,7 +421,7 @@ namespace BUSINESS.DAL
         {
             long tourId = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             using (var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_Tour_Update]"))
             {
                 db.AddInParameter(dbCommand, "@ID", DbType.Int64, tour.ID);

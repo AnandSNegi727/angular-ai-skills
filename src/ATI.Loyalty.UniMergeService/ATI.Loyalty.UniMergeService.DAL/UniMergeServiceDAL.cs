@@ -1,15 +1,11 @@
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Factory;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Helpers;
-using ATI.Loyalty.Common.Utility.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using OasisLoyalty.UniMergeService;
-using OasisLoyalty.UniMergeService.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -342,6 +338,9 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string UNHANDLEDEXCEPTION_ERRORMESSAGE = "System Error encountered. Kindly refer logs for details.";
         private const string ISSUCCESS = "@IsSuccess";
         private const string USER = "@User";
+        private const string USP_PLAYERWALLETFLAGVALIDATE_SEL = "dbo.usp_PlayerWalletFlagValidate_sel";
+        private const string WALLETFLAGVALUE = "@WalletFlagValue";
+        private const string PLAYERWALLETACCOUNTEXISTS = "PlayerWalletAccountExists";
         #endregion
         public int CommandTimeout { get { return Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY; } }
         #region IUniMergeServiceDAL Methods     
@@ -3817,6 +3816,32 @@ namespace OasisLoyalty.UniMergeService.DAL
             {
                 ErrorLog(USP_MERGEERRORFLAG_MRG, UNIMERGE_MERGE_DAL, ex.ToString());
             }
+        }
+
+        public bool PlayerWalletAccountExists(long playerId)
+        {
+            bool returnvalue = false;
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(LOYALTY_DB);
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_PLAYERWALLETFLAGVALIDATE_SEL);
+
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            var walletFlagValueParam = new SqlParameter(WALLETFLAGVALUE,DbType.Binary);
+
+            dbCommand.Parameters.Add(walletFlagValueParam);
+            walletFlagValueParam.Direction = ParameterDirection.Output;
+
+            try
+            {
+                db.ExecuteNonQuery(dbCommand);
+                returnvalue = Convert.ToInt64(dbCommand.Parameters[WALLETFLAGVALUE].Value) > 0 ? true : false;
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(PLAYERWALLETACCOUNTEXISTS, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+            return returnvalue;
         }
         #endregion
     }

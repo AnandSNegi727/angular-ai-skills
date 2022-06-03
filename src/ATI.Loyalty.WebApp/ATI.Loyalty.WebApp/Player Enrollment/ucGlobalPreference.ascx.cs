@@ -1,6 +1,6 @@
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,7 +9,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucGlobalPreference : System.Web.UI.UserControl
     {
@@ -62,7 +62,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 rb.Checked = true;
 
                 var _objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !_objGroupPermission.EDITCMSCREDITACCOUNT)
+                if (Convert.ToBoolean(Session["IsCreditOrLimited"]) && !_objGroupPermission.EDITCREDITACCOUNT)
                     rbAddress.Enabled = false;
             }
             catch (Exception ex)

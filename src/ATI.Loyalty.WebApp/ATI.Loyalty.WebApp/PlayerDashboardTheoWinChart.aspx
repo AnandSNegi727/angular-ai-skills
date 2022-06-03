@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerDashboardTheoWinChart.aspx.cs" Inherits="HA.HALo.WebApp.PlayerDashboardTheoWinChart" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayerDashboardTheoWinChart.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayerDashboardTheoWinChart" %>
 
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>

@@ -7,9 +7,9 @@ using Entity;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -24,7 +24,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.Helpers.CardReaderHelper;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PUMA : System.Web.UI.MasterPage
     {
@@ -81,6 +81,7 @@ namespace HA.HALo.WebApp
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
         private const string BADGE_RED_CSS = "badge bg-danger";
         private const string BADGE_GREEN_CSS = "badge bg-success dark-green";
+        private const string Enroll_New_Player = "Enroll Player";
         #endregion
 
         #region Variables
@@ -316,6 +317,32 @@ namespace HA.HALo.WebApp
                 #region Get Software version installed
 
                 lblAppVersion.Text = "Version-" + ConfigurationManager.AppSettings[APP_VERSION].ToString();
+                #endregion
+
+                #region EnrollPlayerButtonDashboard
+                var menuDetailsInfos = (List<MenuDetailsInfo>)Session["MenuDetails"];
+                if (menuDetailsInfos == null)
+                {
+                    string _AdGroupList = string.Empty;
+                    if (Session["ADGroupList"] != null)
+                    {
+                        _AdGroupList = Convert.ToString(Session["ADGroupList"]);
+                    }
+                    
+                    MenuManager ObjMenu = new MenuManager();
+                    menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));  
+                }
+                var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
+                if (parentMenus != null)
+                {
+                    var menus = parentMenus.Where(m => m.MenuName.Equals("PLAYER", StringComparison.OrdinalIgnoreCase));
+                    if (menus != null)
+                    {
+                        var childMenus = menuDetailsInfos.Where(cmenu => cmenu.ParentAccessMenuId.Equals(menus.FirstOrDefault().AccessMenuId)
+                        && (cmenu.HasAccess.Equals("Y")));
+                        lnkEnrollPlayer.Visible = childMenus.Any(item => item.DisplayName.Equals(Enroll_New_Player, StringComparison.OrdinalIgnoreCase));
+                    }
+                }
                 #endregion
             }
             catch (Exception ex)
@@ -621,8 +648,8 @@ namespace HA.HALo.WebApp
                 long ln_playerID = Convert.ToInt64(Session[PLAYER_ID]);
                 if (ln_playerID != 0)
                 {
-                    PlayerPin objPin = new PlayerPin();
-                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new PlayerPin.PlayerPin();
+                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = ln_playerID;
                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     objPin.GetPin();
@@ -1148,5 +1175,10 @@ namespace HA.HALo.WebApp
             }
         }
 
+        protected void lnkEnrollPlayer_Click(object sender, EventArgs e)
+        {
+            string url = "EnrollNewPlayer.aspx";
+            Response.Redirect(url, true);
+        }
     }
 }

@@ -4,11 +4,11 @@ using System.IO;
 using System.Linq;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Data.Helper;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ChangePassword : System.Web.UI.Page
     {

@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Collections;
-using HA.Flex.DAL;
+using ATI.Loyalty.Flex.DAL;
 
 namespace LoungeTest
 {

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTEventType.aspx.cs" Inherits="HA.HALo.WebApp.Event_Management.EVTEventType" MasterPageFile="HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="EVTEventType.aspx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.EVTEventType" MasterPageFile="ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register TagPrefix="uc1" TagName="ucManageEventTabs" Src="~/Event Management/ucManageEventTabs.ascx" %>
 

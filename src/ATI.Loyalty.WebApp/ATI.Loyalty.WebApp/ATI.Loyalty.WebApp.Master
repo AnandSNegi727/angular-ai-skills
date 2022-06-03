@@ -1,5 +1,5 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="HA.HALo.WebApp.Master.cs"
-    Inherits="HA.HALo.WebApp.PUMA" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="ATI.Loyalty.WebApp.Master.cs"
+    Inherits="ATI.Loyalty.WebApp.PUMA" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -307,7 +307,7 @@
                 </ul>
 
                 <%-- player search  --%>
-                 <asp:Panel ID="pnlSearchPlayer" runat="server" DefaultButton="lnkSearchPlayer" CssClass="col-4 row">
+                 <asp:Panel ID="pnlSearchPlayer" runat="server" DefaultButton="lnkSearchPlayer" CssClass="row">
                     <div class="col">
                         <asp:TextBox ID="txtPlayerId" CssClass="form-control form-control-sm" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
                             onblur="onOutFocusSearchControl(this.id,this.placeholder);" ToolTip="<%$Resources:Global, PlayerIdNameToolTip %>" placeholder="<%$Resources:Global, PlayerIdName %>" runat="server"></asp:TextBox>
@@ -323,10 +323,15 @@
                             <button type="button" class="btn btn-secondary" onclick="toggleSearchPlayer()">
                                 <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                             </button>
-                        </div>
+                        </div>                            
                     </div>
+                     
+                     <div class="offset-1 col-4">
+                         <div class="btn-group btn-group-sm">
+                             <asp:LinkButton runat="server" ID="lnkEnrollPlayer" Text="<%$Resources:Global, EnrollPlayerButtonText %>" CssClass="btn btn-info" Visible="false" OnClick="lnkEnrollPlayer_Click" ToolTip="<%$Resources:Global, EnrollPlayerButtonText %>"></asp:LinkButton>
+                         </div>
+                     </div>
                 </asp:Panel>
-                
                 <!-- Right navbar links -->
                 <ul class="navbar-nav ml-auto">
 

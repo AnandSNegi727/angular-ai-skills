@@ -2,29 +2,29 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using BUSINESS.Utitlity;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using BUSINESS.PlayerArchiveModels;
 using ClosedXML.Excel;
 using System.IO;
 using System.Text;
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.Enums;
 using ATI.Loyalty.Common.Shared;
 using System.Linq;
 using System.Globalization;
 using System.Collections;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Timers;
 using System.Diagnostics;
 using ATI.Loyalty.Common.Shared.Enum;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigPlayerArchiveSettings : BasePage
     {
@@ -1572,7 +1572,7 @@ namespace HA.HALo.WebApp
             {
                 message.Append((string)GetLocalResourceObject(NumberOfColumnAreInvalid));
             }
-            else if (dsFileContent.Tables[0].Columns[0].ColumnName.Trim() != PlayerId)
+            else if (!dsFileContent.Tables[0].Columns[0].ColumnName.Trim().Equals(PlayerId,StringComparison.InvariantCultureIgnoreCase))
             {
                 message.Append((string)GetLocalResourceObject(PlayerOfColumnMissed));
             }
