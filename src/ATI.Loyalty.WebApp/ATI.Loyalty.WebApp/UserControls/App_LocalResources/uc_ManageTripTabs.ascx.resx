@@ -121,7 +121,7 @@
     <value>Cancel</value>
   </data>
   <data name="CONTINUE_TEXT" xml:space="preserve">
-    <value>Are you sure you want to switch to some other tab/screen without saving the changes?</value>
+    <value>Do you want to continue without saving your changes?</value>
   </data>
   <data name="MANAGE_TRIP_DEFINITIONS" xml:space="preserve">
     <value>Manage Trip Definition</value>

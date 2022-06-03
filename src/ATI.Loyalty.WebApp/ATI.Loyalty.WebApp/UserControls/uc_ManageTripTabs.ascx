@@ -29,8 +29,8 @@
 <div id="ViewWarningModal" class="modal fade">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <h4 class="modal-title"><%= Localize("MANAGE_TRIP_DEFINITIONS") %></h4>
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title" ><%= Localize("MANAGE_TRIP_DEFINITIONS") %></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

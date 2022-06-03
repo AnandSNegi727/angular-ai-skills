@@ -39,9 +39,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (!IsPostBack)
                 {
-                    SearchTripType();
-                    DisableControls();
-                    btnSave.Visible = false;
+                    SearchTripType();                                        
                 }
             }
             else
@@ -80,8 +78,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
         }
@@ -110,10 +107,7 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 CommonSharedRef.LoggingManager.WriteError(ex.Message);
-            }
-            finally
-            {
-            }            
+            }                      
         }       
 
         private bool ValidateTriptTypeSetup()
@@ -195,8 +189,7 @@ namespace ATI.Loyalty.WebApp
             txtTripTypeMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.Enabled = true;
-            txtTripTypeMain.Enabled = true;
-            btnSave.Visible = true;
+            txtTripTypeMain.Enabled = true;           
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
             lblTripTypeErrorMessage.Text = string.Empty;            
@@ -246,6 +239,10 @@ namespace ATI.Loyalty.WebApp
                 if (result > 0)
                 {
                     SearchTripType();
+
+                    lstTripTypeSearch.SelectedValue = tripTypeEntity.ID != 0 ? tripTypeEntity.ID.ToString() : result.ToString();
+                    lstTripTypeSearch_SelectedIndexChanged(null, null);
+
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");
                 }
@@ -309,8 +306,7 @@ namespace ATI.Loyalty.WebApp
             lstTripTypeSearch.SelectedIndex = -1;
             txtTripTypeMain.Enabled = true;
             txtTripTypeDescriptionMain.Enabled = true;
-            ResetControls();
-            btnSave.Visible = true;
+            ResetControls();           
         }        
     }
 }
