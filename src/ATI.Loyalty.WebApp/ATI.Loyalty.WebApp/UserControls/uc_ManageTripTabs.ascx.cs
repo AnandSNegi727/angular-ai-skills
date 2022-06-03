@@ -145,7 +145,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else if (this.Page.AppRelativeVirtualPath.Equals("~/TripPropertyGroup.aspx", StringComparison.OrdinalIgnoreCase))
             {
                 var tripPropertyGroupPage = this.Page as TripPropertyGroup;
-                if (tripPropertyGroupPage != null && tripPropertyGroupPage.IsPropertyGroupUnChanged())
+                if (tripPropertyGroupPage != null && !tripPropertyGroupPage.IsPropertyGroupUnChanged())
                 {
                     Trip_Action = selected.ID;
                     ShowWarningModal();

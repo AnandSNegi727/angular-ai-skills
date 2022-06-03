@@ -36,6 +36,7 @@ namespace ATI.Loyalty.WebApp
                 if (!IsPostBack)
                 {                    
                     SearchTripPropertyGroup();
+                    PopulateProperty(lstPropertyGroupsExclude);
                     lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 }
             }
