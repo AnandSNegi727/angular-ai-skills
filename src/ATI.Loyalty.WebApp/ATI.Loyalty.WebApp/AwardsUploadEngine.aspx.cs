@@ -12,7 +12,7 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;

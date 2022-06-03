@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using BUSINESS.Interfaces;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using static BUSINESS.DAL.BulkBalanceExpirationDAL;
 
 namespace BUSINESS.Manager

@@ -1,4 +1,4 @@
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
 
     public class DBCommands

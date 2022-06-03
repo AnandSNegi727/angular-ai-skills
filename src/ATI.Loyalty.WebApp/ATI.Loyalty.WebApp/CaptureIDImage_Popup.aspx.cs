@@ -304,7 +304,7 @@ namespace ATI.Loyalty.WebApp
                 var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 if (one != null)
                 {
-                    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
+                    hidHead.Value = ATI.Loyalty.Doorman.Common.Utility.Byte2Image(one);
                     Imgscanpicture.ImageUrl = hidHead.Value;
                 }
                 else

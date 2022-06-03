@@ -1,8 +1,8 @@
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
 
@@ -172,7 +172,7 @@ namespace ATI.Loyalty.WebApp
         private bool ValidTheoWinRange()
         {
             //if (IsValidInt(txtID, "TheoWinRange ID")) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtTheoWinRangeName, "TheoWinRange Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtTheoWinRangeName, "TheoWinRange Description", lblMessage)) return false;
 
             Decimal tmp;
             if (!Decimal.TryParse(txtFromValue.Text, out tmp))
@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-            if (!chkAndGreater.Checked && ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtToValue, "To Value", lblMessage)) return false;
+            if (!chkAndGreater.Checked && ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtToValue, "To Value", lblMessage)) return false;
             return true;
         }
 

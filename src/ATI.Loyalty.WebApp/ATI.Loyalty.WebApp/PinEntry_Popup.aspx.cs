@@ -136,7 +136,7 @@ namespace ATI.Loyalty.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)_objPin.PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)_objPin.PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
 
                                 if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)
@@ -180,7 +180,7 @@ namespace ATI.Loyalty.WebApp
                                     objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                     if (objInfo != null)
                                     {
-                                        PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                        PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                     }
                                     List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                     List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -228,7 +228,7 @@ namespace ATI.Loyalty.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
                                 List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                 List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -275,7 +275,7 @@ namespace ATI.Loyalty.WebApp
                                 objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                                 if (objInfo != null)
                                 {
-                                    PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                                    PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                                 }
                                 List<TypeInfo> lstTransType = PlayerPinDAL.GetType("UNIVERSEPINUPDATE");
                                 List<TypeInfo> lstUniverseProp = PlayerPinDAL.GetUniversePropCode(true);
@@ -374,7 +374,7 @@ namespace ATI.Loyalty.WebApp
             return strMessage;
         }
 
-        private void PushPlayerEnrollment(long playerID, string universalPlayerID, long propertyId)
+        private void DeliveryPlayerEnrollment(long playerID, string universalPlayerID, long propertyId)
         {
             try
             {

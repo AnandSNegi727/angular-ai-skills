@@ -2,7 +2,7 @@ using System.Data;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System;
 using ATI.Loyalty.WebApp.CommonBase;
 

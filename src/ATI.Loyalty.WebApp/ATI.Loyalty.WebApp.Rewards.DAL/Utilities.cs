@@ -5,7 +5,7 @@ using System.Text;
 using System.Security.Cryptography;
 using System.IO;
 
-namespace ATI.Loyalty.Flex.DAL.Utilities
+namespace ATI.Loyalty.Rewards.DAL.Utilities
 {
     //This is the SafeDataUtil class from ATI.Loyalty.Common.Shared. That project is .NET 4 where as this is 3.5, when we migrate this to 4
     //this should be replaced by the one in that project

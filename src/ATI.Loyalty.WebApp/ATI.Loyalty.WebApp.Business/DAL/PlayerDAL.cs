@@ -2,7 +2,7 @@ using BUSINESS;
 using BUSINESS.Interfaces;
 using BUSINESS.SpyderService;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Utilities;

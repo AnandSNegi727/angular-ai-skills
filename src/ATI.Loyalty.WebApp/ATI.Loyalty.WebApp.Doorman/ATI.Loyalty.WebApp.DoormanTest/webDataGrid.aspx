@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="webDataGrid.aspx.cs" Inherits="LoungeTest.webDataGrid" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="webDataGrid.aspx.cs" Inherits="DoormanTest.webDataGrid" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
@@ -37,7 +37,7 @@
     </ig:WebDataGrid>
     <asp:Button ID="Button1" runat="server" onclick="Button1_Click" Text="Button" />
     <asp:ObjectDataSource ID="odsList" runat="server" 
-        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Flex.DAL.AchieverDAL" 
+        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Rewards.DAL.AchieverDAL" 
         EnablePaging="True" MaximumRowsParameterName="maxRows" 
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">

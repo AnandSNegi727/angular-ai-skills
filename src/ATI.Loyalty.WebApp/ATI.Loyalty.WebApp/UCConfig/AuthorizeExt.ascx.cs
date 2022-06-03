@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;

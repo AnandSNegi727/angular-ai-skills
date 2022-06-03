@@ -6,7 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Transactions;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.WebApp.Business;

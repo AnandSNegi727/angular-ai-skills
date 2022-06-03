@@ -9,7 +9,7 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 using System.ComponentModel;

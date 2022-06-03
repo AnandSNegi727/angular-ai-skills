@@ -6,10 +6,10 @@ using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using Infragistics.WebUI.Shared.Util;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Web;
 using System.Web.UI;
 
@@ -217,7 +217,7 @@ namespace ATI.Loyalty.WebApp
                                 txtEarningAmount.Text = objRewardEarningDetail.Amount.ToString("F2");
                                 txtEarningGamingDate.Text = string.Format("{0:yyyy/MM/dd HH:mm:ss}", objRewardEarningDetail.GamingDate);
                                 txtEarningTransDateTime.Text = string.Format("{0:yyyy/MM/dd HH:mm:ss}", objRewardEarningDetail.TransactionDateTime);
-                                txtFlexRuleID.Text = objRewardEarningDetail.FlexRuleId.ToString();
+                                txtRewardsRuleID.Text = objRewardEarningDetail.RewardsRuleId.ToString();
                             }
                             break;
                         case "Adjustment":

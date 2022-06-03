@@ -64,11 +64,11 @@ namespace Entity
         public DateTime ExpirationDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the flex rule identifier.
+        /// Gets or sets the rewards rule identifier.
         /// </summary>
         /// <value>
-        /// The flex rule identifier.
+        /// The rewards rule identifier.
         /// </value>
-        public long FlexRuleId { get; set; }
+        public long RewardsRuleId { get; set; }
     }
 }

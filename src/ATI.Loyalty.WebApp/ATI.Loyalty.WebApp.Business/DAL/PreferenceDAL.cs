@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Entity;
 using System.Data;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data.Common;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;

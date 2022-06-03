@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucExchangeComp : System.Web.UI.UserControl
     {

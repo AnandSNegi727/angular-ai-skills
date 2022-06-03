@@ -4,10 +4,10 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Rules;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using System.Data;
 using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
@@ -18,7 +18,7 @@ namespace ATI.Loyalty.WebApp
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ManageFlexRule : System.Web.UI.Page
+    public partial class ManageRewardsRule : System.Web.UI.Page
     {
         #region Private constants
         /// <summary>
@@ -109,7 +109,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         EditMode = "Copy";
                         hidParentRuleID.Value = hidRuleID.Value;
-                        spanFlexRuleCopy.Visible = false;
+                        spanRewardsRuleCopy.Visible = false;
                     }
                     BindRule();
                 }
@@ -117,7 +117,7 @@ namespace ATI.Loyalty.WebApp
             if (!objGroupPermission.BUILDPROPRULES && !objGroupPermission.BUILDRULES)
             {
                 btnSave.Enabled = false;
-                spanFlexRuleCopy.Visible = false;
+                spanRewardsRuleCopy.Visible = false;
             }
             else
             {
@@ -504,10 +504,10 @@ namespace ATI.Loyalty.WebApp
         private bool ValidRule()
         {
             lblMessage.ForeColor = System.Drawing.Color.Red;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
 
             DateTime endDate = Convert.ToDateTime(txtRuleTo.Text).AddDays(1).AddSeconds(-1);
 
@@ -629,7 +629,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnFlexRuleCopy_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleCopy_Click(object sender, EventArgs e)
         {
             lblConfirmText.Text = string.Format(COPY_RULE_CONFIRMATIONMESSAGE, hidRuleName.Value);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchRewardRulePopUp", "LaunchRewardRulePopUp('Manage Rewards Rules');", true);

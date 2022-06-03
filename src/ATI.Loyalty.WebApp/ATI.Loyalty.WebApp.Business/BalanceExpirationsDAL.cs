@@ -11,7 +11,7 @@ using System.Web.Configuration;
 using Ati.Buckets.Models.BO;
 using BUSINESS.DAL;
 using BUSINESS.Interfaces;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;

@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucExchangeFreeTableBet.ascx.cs" Inherits="LoungeTest.ucExchangeFreeTableBet" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucExchangeFreeTableBet.ascx.cs" Inherits="DoormanTest.ucExchangeFreeTableBet" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
 <link href="../CSS/lounge.css" rel="stylesheet" type="text/css" />
 <asp:Panel ID="pnlObject" runat="server" CssClass="WFull">

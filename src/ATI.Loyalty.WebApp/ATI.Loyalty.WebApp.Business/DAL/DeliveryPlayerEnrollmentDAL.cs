@@ -1,7 +1,7 @@
 using Ati.Buckets.Models.TVParameters;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.Common.Shared;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.SqlServer.Server;
@@ -17,13 +17,13 @@ using System.Web.Configuration;
 
 namespace BUSINESS.DAL
 {
-    public class PushPlayerEnrollmentDAL : IPushPlayerEnrollmentDAL
+    public class DeliveryPlayerEnrollmentDAL : IDeliveryPlayerEnrollmentDAL
     {
         readonly Database _db;
         readonly LogDAL _logger;
 
 
-        public PushPlayerEnrollmentDAL()
+        public DeliveryPlayerEnrollmentDAL()
         {
           DatabaseProviderFactory factory = new DatabaseProviderFactory();
           _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
@@ -54,7 +54,7 @@ namespace BUSINESS.DAL
             }
             catch (Exception ex)
             {
-                _logger.InsertLog("PushPlayerEnrollmentDAL", "GetUserTransactionLogTypeId", ex);
+                _logger.InsertLog("DeliveryPlayerEnrollmentDAL", "GetUserTransactionLogTypeId", ex);
                 throw;
             }
             return userTransactionLogTypeId;
@@ -85,7 +85,7 @@ namespace BUSINESS.DAL
                 }
                 catch (Exception ex)
                 {
-                    _logger.InsertLog("PushPlayerEnrollmentDAL", "AddUserPlayerTransactionLog", ex);
+                    _logger.InsertLog("DeliveryPlayerEnrollmentDAL", "AddUserPlayerTransactionLog", ex);
 
                 }
         }
