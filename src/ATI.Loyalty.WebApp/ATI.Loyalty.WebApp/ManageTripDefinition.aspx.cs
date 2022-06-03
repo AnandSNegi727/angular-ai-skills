@@ -313,7 +313,10 @@ namespace ATI.Loyalty.WebApp
 
                 if (result > 0)
                 {
-                    SearchTrips();                                        
+                    SearchTrips();
+
+                    lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
+                    lstTrips_SelectedIndexChanged(null, null);
 
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
