@@ -37,7 +37,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <summary>
         /// The xc CNN string
         /// </summary>
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
 
         /// <summary>
         /// Constant for Usp_UC_PL_Players_GetAssociatedPlayers
@@ -839,7 +839,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierProgress_get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
@@ -969,7 +969,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Dominant_Property_Get");
 
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, PlayerID);
@@ -1319,7 +1319,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsAddress = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_AddressType_Get");
             if (ln_PlayerId != 0)
             {
@@ -1345,7 +1345,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsTierDetails = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_GetByKey");
             if (ln_TierId != 0)
             {
@@ -1374,7 +1374,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsTierDetails = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Tier_getExpDateForCardPrint");
             if (propertyId != 0)
             {
@@ -1447,7 +1447,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_ForceEnrollPlayer");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.Int32, PropertyID);
@@ -1471,7 +1471,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dssProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_NotPlayed_Tier_Universal_Player_ID_Get");
             try
             {
@@ -1499,7 +1499,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dssProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerHist_Get");
             if (playerID != 0)
             {
@@ -1527,7 +1527,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsSysnc = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_Played_Properties_Universal_Player_ID_Get");
             if (playerID != 0)
             {
@@ -1557,7 +1557,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsSysnc = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_GetByPropIDList");
 
             if (!String.IsNullOrWhiteSpace(PropertyIdList))
@@ -1580,7 +1580,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);            
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);            
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PropertyGroupsNonOverlappingProperties_sel");
             db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
             try
@@ -1598,7 +1598,7 @@ namespace ATI.Loyalty.WebApp.Business
         public List<LoyaltyInterface> GetLoyaltyInterfaces()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             List<LoyaltyInterface> lstLoyaltyInterface = new List<LoyaltyInterface>();           
             DbCommand dbCommand = db.GetStoredProcCommand("usp_Interfaces_sel");
             try
@@ -1638,7 +1638,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TierCreditAdjust");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, "@TierPoint", DbType.Decimal, tierPoint);
@@ -1673,7 +1673,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerPropSync");
             db.AddInParameter(dbCommand, "@UnivPlayerID", DbType.String, UvplayerID);
             db.AddInParameter(dbCommand, PARAM_PROPERTY_ID, DbType.String, propertyList);
@@ -1711,7 +1711,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_UserActionAudit_insert");
             db.AddInParameter(dbCommand, "@AuditUserName", DbType.String, user);
             db.AddInParameter(dbCommand, "@EntityName", DbType.String, entityName);
@@ -1831,7 +1831,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsPro = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_ListPropPlay_TheoWin");
             if (playerID != 0)
             {
@@ -1888,7 +1888,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerCheckedIn(" + playerID + "," + "'" + groupList.Replace("'","''") + "'" + ")");
             try
             {
@@ -1912,7 +1912,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
@@ -1943,7 +1943,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerLoggedIn(" + playerID + "," + propertyID + ")");
             try
             {
@@ -1968,7 +1968,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand(UPCOMING_TRIP_QUERY + playerID + COMMA + propertyID + CLOSING_BRACKET);
             try
             {
@@ -1992,7 +1992,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetSqlStringCommand("SELECT dbo.fn_IsPlayerInHouse(" + playerID + "," + propertyID + ")");
             try
             {
@@ -2015,7 +2015,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsPlayerId = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Player_IncompleteProfile_Get");
             if (playerID != 0)
             {
@@ -2045,7 +2045,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsPlayerId = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(HAS_SCHEDULED_TOURS_PROCEDURE);
             if (playerID != 0)
             {
@@ -2074,7 +2074,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsPlayerPin = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_PlayerPin_IsLocked");
             if (playerID != 0)
             {
@@ -2102,7 +2102,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_DECEASED_PROCEDURE);
             try
             {
@@ -2132,7 +2132,7 @@ namespace ATI.Loyalty.WebApp.Business
             bool result = false;
             var playerData = new DataTable();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_ARCHIVED_PROCEDURE);
             try
             {
@@ -2162,7 +2162,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(CHECK_TEMP_PLAYER_PROCEDURE);
             try
             {
@@ -2188,7 +2188,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(DO_NOT_CONTACT_PROCEDURE);
             if (playerID != 0)
             {
@@ -2216,7 +2216,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_AdjustTierLookup");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2237,7 +2237,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_TierReason_Get");
             try
             {
@@ -2259,7 +2259,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_OverrideReason_Get");
             if (overrideTypeId == null)
             {
@@ -2290,7 +2290,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_VoidReason_GetAll");
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -2309,7 +2309,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_TierLockType_Get");
             try
             {
@@ -2339,7 +2339,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ret = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_TierManualAdjust_mrg");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@TierID", DbType.Int64, tierID);
@@ -2384,7 +2384,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TierGift_GetFirst");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2409,7 +2409,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_LinkedPlayerReason_Get");
             try
             {
@@ -2430,7 +2430,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_GetByPlayerID");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             try
@@ -2452,7 +2452,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_LookupPlayerID");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalplayerID);
             try
@@ -2477,7 +2477,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ret = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_IsValid");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@LinkedPlayerID", DbType.Int64, linkedplayerID);
@@ -2503,7 +2503,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ret = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLink_IsValid_Enrollment");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
             db.AddInParameter(dbCommand, "@LinkedPlayerID", DbType.Int64, linkedplayerID);
@@ -2535,7 +2535,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ret = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -2582,7 +2582,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
               
                 using (TransactionScope scope = new TransactionScope())
                 {
@@ -2655,7 +2655,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long playerId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Player_Update");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, playerInfo.UniversalPlayerId);
@@ -2771,7 +2771,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Update");
             db.AddInParameter(dbCommand, "@PlayerAddrID", DbType.Int64, address.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
@@ -2817,7 +2817,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long phoneId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Update");
             db.AddInParameter(dbCommand, "@PlayerPhoneID", DbType.Int64, phone.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, phone.PlayerId);
@@ -2856,7 +2856,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Update");
             db.AddInParameter(dbCommand, "@PlayerEmailID", DbType.Int64, email.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
@@ -2892,7 +2892,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long identificationId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Update");
             db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
@@ -2938,7 +2938,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long signId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, signature.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, signature.PlayerId);
@@ -2966,7 +2966,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long optinId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Optin_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, optIn.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, optIn.PlayerId);
@@ -2996,7 +2996,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long tierId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Tier_Update");
             db.AddInParameter(dbCommand, "@PlayerTierID", DbType.Int64, tier.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, tier.PlayerId);
@@ -3025,7 +3025,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long pinId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerPin_Update");
             db.AddInParameter(dbCommand, "@PlayerPINID", DbType.Int64, pin.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, pin.PlayerId);
@@ -3058,7 +3058,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long discId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Discreet_Update");
             db.AddInParameter(dbCommand, "@ID", DbType.Int64, playerInfo.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
@@ -3084,7 +3084,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long languageId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Language_InsUpd");
             db.AddInParameter(dbCommand, "@MultipleLanguageId", DbType.String, language.MultipleLanguageId);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, language.PlayerId);
@@ -3112,7 +3112,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long playerPhysicalId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PhysicalDesc_Update");
             db.AddInParameter(dbCommand, "@PlayerPhysicalDescID", DbType.Int64, playerPhysicalDesc.ID);
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerPhysicalDesc.PlayerID);
@@ -3145,7 +3145,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_GetPlayerDetailsByID");
             if (playerId != 0)
             {
@@ -3173,7 +3173,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long addressId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Address_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, address.PlayerId);
             db.AddInParameter(dbCommand, "@Address1", DbType.String, address.Address1);
@@ -3220,7 +3220,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long phoneId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Phone_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, phone.PlayerId);
             db.AddInParameter(dbCommand, "@PhoneNumber", DbType.String, phone.PhoneNumber);
@@ -3261,7 +3261,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long emailId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Email_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, email.PlayerId);
             db.AddInParameter(dbCommand, "@EmailAddress", DbType.String, email.EmailAddress);
@@ -3298,7 +3298,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long identificationId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Identification_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, identity.PlayerId);
             db.AddInParameter(dbCommand, "@IDNumber", DbType.String, identity.IDNumber);
@@ -3346,7 +3346,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long signId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_IDImages_Update");
             db.AddInParameter(dbCommand, "@PlayerIdentificationID", DbType.Int64, identity.ID);
             db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, identity.UpdatedBy);
@@ -3373,7 +3373,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long signId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Signature_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, signature.PlayerId);
             db.AddInParameter(dbCommand, "@Signature", DbType.Binary, signature.Signature);
@@ -3404,7 +3404,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long discId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Discreet_Insert");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerInfo.PlayerId);
             db.AddInParameter(dbCommand, PARAM_UPDATEDBY, DbType.String, playerInfo.CreatedBy);
@@ -3432,7 +3432,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_IDENTIFICATION_CHECKEXPIRE");
@@ -3457,7 +3457,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CheckTempPlayer");
@@ -3484,7 +3484,7 @@ namespace ATI.Loyalty.WebApp.Business
             bool result = false;
             var ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Address_TempAddress_Flag");
@@ -3517,7 +3517,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataTable dt = null;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_Get_UtFlagDetails");
             if (playerId != 0)
             {
@@ -3548,7 +3548,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerLodgingStatus");
             if (playerId != 0)
             {
@@ -3581,7 +3581,7 @@ namespace ATI.Loyalty.WebApp.Business
             RewardDetails.AssociatedPlayers = new List<PlayerInfo>();
             Dictionary<string, bool> flagDetails = new Dictionary<string, bool>() { { "Earner", false }, { "Redeemer", false } };
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_CheckRewardParticipantType");
             db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerId);
@@ -3631,7 +3631,7 @@ namespace ATI.Loyalty.WebApp.Business
                 long tierId = 0;
                 DataSet ds = new DataSet();
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_PL_Tier_GetFirst");
                 db.AddInParameter(Dbcmd, "PlayerID", DbType.Int64, lnPlayerID);
 
@@ -3677,7 +3677,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet ds = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand Dbcmd = db.GetStoredProcCommand("usp_UC_X_Tier_GetAllByFilter");
             db.AddInParameter(Dbcmd, "TierID", DbType.Int64, tierId);
             try
@@ -3701,7 +3701,7 @@ namespace ATI.Loyalty.WebApp.Business
             string Result = string.Empty;
             DataSet ds = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand Dbcmd = db.GetStoredProcCommand("dbo.USP_UC_X_Config_Get");
             db.AddInParameter(Dbcmd, "@ConfigCode", DbType.String, configCode);
             try

@@ -59,7 +59,7 @@ namespace ATI.Loyalty.WebApp
 
         private long SessionUserId => Convert.ToInt64(Session["LoginUserId"]);
         private string ConnectionString { get; } =
-            ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
         private BucketApiAccessLayer PostAccessLayer => new BucketApiAccessLayer(ConnectionString, SessionUserId, Convert.ToInt64(hidMenuID.Value));
 
         private List<Outlet> AllOutlets

@@ -975,7 +975,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <returns></returns>
         private List<PlayerRestriction> GetPlayerRestriction(long playerId, long propertyId, List<Restrictions> restrictions, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             List<PlayerRestriction> playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, restrictions, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

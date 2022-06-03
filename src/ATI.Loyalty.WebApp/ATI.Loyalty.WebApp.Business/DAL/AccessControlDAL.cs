@@ -58,7 +58,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_U_ADGroup_Get");
             try
             {
@@ -85,7 +85,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_U_ADGroup_GetByPropIDList");
             if (PropertyIdList != "")
             {
@@ -112,7 +112,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetForPermission");
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
             db.AddInParameter(dbCommand, "SelectedFlag", DbType.String, SelectedFlag);
@@ -139,7 +139,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetAllPermission");
 
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
@@ -165,7 +165,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Function_GetRestrictedPermission");
 
             db.AddInParameter(dbCommand, "FunctionCategoryID", DbType.Int64, functionCategoryId);
@@ -183,7 +183,7 @@ namespace ATI.Loyalty.WebApp.Business
         public bool createFunctionGroup(long GroupId, string FunctionList, string updatedBy)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_GroupFunctionXref_InsAndUpdate");
             int ret = 0;
 
@@ -211,7 +211,7 @@ namespace ATI.Loyalty.WebApp.Business
         public bool CreateRestrictedPermission(string FunctionList, string updatedBy)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_RestrictedFunction_InsAndUpdate");
             int ret = 0;
 
@@ -238,7 +238,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsADGroup = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_FunctionCategory_GetAll");
             db.AddInParameter(dbCommand, "Active", DbType.Boolean, true);
             db.AddInParameter(dbCommand, "Status", DbType.String, "A");
@@ -264,7 +264,7 @@ namespace ATI.Loyalty.WebApp.Business
         public bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int DefualtSiteId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
 
@@ -297,7 +297,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet DsSites = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_PropForADGroup_get");
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, GroupId);
             db.AddInParameter(dbCommand, "SelectedFlag", DbType.String, SelectedFlag);
@@ -324,7 +324,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             string returnString = "";
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ADGroupPropXref_Get");
             if (string.IsNullOrEmpty(GroupNames) == false)
             {
@@ -444,7 +444,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_AUD_PLAYERACCESSLOG);
             using (DbConnection con = db.CreateConnection())
             {

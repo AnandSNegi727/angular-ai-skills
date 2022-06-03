@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLetterTemplateToken]");
                 db.AddInParameter(dbCommand, "@LetterTemplateTokenID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -58,7 +58,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertLetterTemplateToken]");
                 PopulateCommandParams(letterTemplateToken, db, dbCommand);
                 letterTemplateTokenID = db.ExecuteNonQuery(dbCommand);
@@ -82,7 +82,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLetterTemplateToken]");
                 PopulateCommandParams(letterTemplateToken, db, dbCommand);
                 letterTemplateTokenID = db.ExecuteNonQuery(dbCommand);

@@ -1010,7 +1010,7 @@ namespace ATI.Loyalty.WebApp
             {
                 string transactionType = Convert.ToString(ViewState["TransactionType"]).Trim();
                 long propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromTransactionInitiator(transactionType);
                 playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, objGroupPermission.DAPOVERRIDE);
                 isDap = playerRestriction.IsRestricted;

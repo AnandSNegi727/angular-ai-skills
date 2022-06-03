@@ -18,7 +18,7 @@ namespace ATI.Loyalty.Flex.DAL
         {
             logger = new LogDAL();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public List<TheoWinRange> GetTheoWinRangeList(long? ID)

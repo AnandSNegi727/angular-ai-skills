@@ -355,7 +355,7 @@ namespace ATI.Loyalty.WebApp
         private void BindExclusionPlanNames()
         {
             var manager = new ExclusionManagementManager();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             var planNames = _exclusionManager.GetExclusionPlanNames();
             bool isExclusionPlanNameEnable = !planNames.IsNullOrEmpty();
             lstExclusionPlanNames.Enabled = isExclusionPlanNameEnable;
@@ -655,7 +655,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 foreach (T player in data)
                 {
                     System.Type type = player.GetType();

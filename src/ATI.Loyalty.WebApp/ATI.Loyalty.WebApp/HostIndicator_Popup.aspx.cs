@@ -131,7 +131,7 @@ namespace ATI.Loyalty.WebApp
             if (Session["DefaultProp"] != null)
             {
                 PropertyId = Convert.ToInt64(Session["DefaultProp"]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 primaryHostRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerId, Restrictions.AssignPrimaryHost, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                 hostRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerId, Restrictions.AssignHost, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
             }

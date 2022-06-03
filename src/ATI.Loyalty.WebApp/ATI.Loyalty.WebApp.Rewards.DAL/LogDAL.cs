@@ -28,7 +28,7 @@ namespace ATI.Loyalty.Flex.DAL
         public LogDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public void InsertLog(LogType logType, string module, string method, string message)

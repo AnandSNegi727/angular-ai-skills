@@ -22,7 +22,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsSysnc = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_FlagType_GetAll");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
             try
@@ -42,7 +42,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             long flagTypeId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope())

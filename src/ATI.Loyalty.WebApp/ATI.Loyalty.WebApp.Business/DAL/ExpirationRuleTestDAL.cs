@@ -120,7 +120,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ExpirationRule_CalNext");
                 db.AddInParameter(dbCommand, "@TimePeriod", DbType.Int64, iTimePeriod);
                 db.AddInParameter(dbCommand, "@ScheduleTimePeriodValue", DbType.Int64, ScheduleTimePeriodValue);

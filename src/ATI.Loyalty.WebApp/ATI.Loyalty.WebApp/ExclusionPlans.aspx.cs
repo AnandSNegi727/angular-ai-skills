@@ -1036,7 +1036,7 @@ namespace ATI.Loyalty.WebApp
             string result = string.Empty;
             string encryptionKey = string.Empty;
             encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-            String connectionstring = ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ToString();
+            String connectionstring = ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ToString();
             List<PlayerExclusionData> objexclusion = new List<PlayerExclusionData>();
             var objExclusion = string.Empty;//new Ha.Util.ExclusionControl.ExclusionHelper(connectionstring);
             result = string.Empty;//objExclusion.Encrypt(IDs);

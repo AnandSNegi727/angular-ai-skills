@@ -25,7 +25,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_ListByRuleID_Get");
             if (ruleID != 0)
             {
@@ -55,7 +55,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_NotPlayed_Properties_Universal_Player_ID_Get");
             if (playerID != null)
             {
@@ -91,7 +91,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsRightProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EarningRulePropertyXRef_Get");
             if (ruleID != 0)
             {
@@ -116,7 +116,7 @@ namespace BUSINESS.DAL
             List<Property> lstProperties = new List<Property>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Property_Get");
             db.AddInParameter(dbCommand, "@Global", DbType.Boolean, global);
 
@@ -155,7 +155,7 @@ namespace BUSINESS.DAL
         {
             long saved = 1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyImage_Insert");
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, objPropertyImage.PropertyId);
             db.AddInParameter(dbCommand, "@PropertyImage", DbType.Binary, objPropertyImage.PropImage);
@@ -182,7 +182,7 @@ namespace BUSINESS.DAL
         {
             PropertyImage objPropertyImage = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("UC_X_PropertyImage_GetByKey");
 
             db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
@@ -217,7 +217,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_List_GetAll");
             try
             {

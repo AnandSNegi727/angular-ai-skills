@@ -322,7 +322,7 @@ namespace ATI.Loyalty.WebApp
                 {
 
                     bool universalDap = false;
-                    _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                     universalDap = _exclusionManager.IsPlayerDap(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), txtUniversalPlayerID.Text);
 
                     Url = Url + "?UID=" + txtUniversalPlayerID.Text + "&dap=" + universalDap;

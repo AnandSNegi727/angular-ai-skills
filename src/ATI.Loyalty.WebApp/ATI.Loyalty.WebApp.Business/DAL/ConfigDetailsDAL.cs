@@ -207,7 +207,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
                 db.AddInParameter(dbCommand, "@ConfigCode", DbType.String, configcode);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -229,7 +229,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Get");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String, configID);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -251,7 +251,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -275,7 +275,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String, configID);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -300,7 +300,7 @@ namespace ATI.Loyalty.WebApp.Business
             string config = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -364,7 +364,7 @@ namespace ATI.Loyalty.WebApp.Business
             List<ConfigDetailValues> list = new List<ConfigDetailValues>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -405,7 +405,7 @@ namespace ATI.Loyalty.WebApp.Business
             ConfigDetailValues objInfoDetails = new ConfigDetailValues();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -446,7 +446,7 @@ namespace ATI.Loyalty.WebApp.Business
             ConfigDetailValues objInfoDetails = new ConfigDetailValues();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            //Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_ConfigDetail_GetAll");
 
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int64, configID);
@@ -586,7 +586,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GetParentConfigID");
                 dsConfigID = db.ExecuteDataSet(dbCommand);
                 db.ExecuteReader(dbCommand);
@@ -1100,7 +1100,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_Del");
             db.AddInParameter(dbCommand, "@ConfigID", DbType.Int32, ConfigId);
             try
@@ -1124,7 +1124,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigDetail_Del");
             db.AddInParameter(dbCommand, "@ConfigDetailID", DbType.Int32, ConfigDetailId);
             try

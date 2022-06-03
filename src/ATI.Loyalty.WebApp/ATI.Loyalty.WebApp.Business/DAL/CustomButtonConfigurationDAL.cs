@@ -15,7 +15,7 @@ namespace BUSINESS.DAL
     {
 
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         #region Insert CustomButton 

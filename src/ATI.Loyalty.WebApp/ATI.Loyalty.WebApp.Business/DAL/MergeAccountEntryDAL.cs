@@ -31,7 +31,7 @@ namespace ATI.Loyalty.WebApp.Business
             long _returnvalue = 0;
             DataSet dsMergeplayerInfo = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.[USP_UC_PL_Player_Exists]");
             
             db.AddInParameter(dbCommand, "@PlayerID", DbType.String, PlayerID);
@@ -66,7 +66,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsMergeplayerInfo = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.[UC_PL_MergeEnquirySession_Active_Get]");
 
             db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
@@ -94,7 +94,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsMergeplayerInfo = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.[UC_PL_MergeEnquirySession_Active_Get]");
 
             db.AddInParameter(dbCommand, "@UserID", DbType.String, UserID);
@@ -122,7 +122,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsMergeplayerInfo = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.[usp_UC_PL_Player_GetByKey]");
             string str_universalPlayerId = "";
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, ln_PlayerId);
@@ -160,7 +160,7 @@ namespace ATI.Loyalty.WebApp.Business
         {            
             DataSet dsValidatePlayers = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_MERGEPLAYERPROPERTY_VALIDATE");
 
             db.AddInParameter(dbCommand, "@Victim", DbType.Int64, victim);

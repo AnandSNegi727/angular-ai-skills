@@ -24,7 +24,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Config_GetAll_WithPopertyDetails");
                 db.AddInParameter(dbCommand, "@ConfigID", DbType.String);
                 dsConfig = db.ExecuteDataSet(dbCommand);
@@ -50,7 +50,7 @@ namespace ATI.Loyalty.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_GetParentPropertyID");
                 dsConfigID = db.ExecuteDataSet(dbCommand);
             }
@@ -215,7 +215,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             int ret = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_ConfigPropDetail_Del");
             db.AddInParameter(dbCommand, "@ConfigPropDetailID", DbType.Int32, PropertyDetailId);
             try
@@ -241,7 +241,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsProperty = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
             if (lnPropId != 0)
             {

@@ -532,11 +532,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                 Session["LastLoggedPlayer"] = Session["str_UniversalPlayerID"];
             }
 
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 
             if (!IsPostBack)
             {
-                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 lstPlayerPhoneInfo = null;
                 _printStatus = false;
                 try
@@ -1856,7 +1856,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerIntrestRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerInterest, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -1930,7 +1930,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
             if (_Deceased || Merge)
@@ -3588,7 +3588,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 long propertyId = Convert.ToInt64(Session[Default_Prop]);
                 long playerId = Convert.ToInt64(Session[Player_Id]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 PlayerRestriction unlockPinRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, Restrictions.UnlockPin, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
                 if (_Deceased || Merge)
@@ -3710,7 +3710,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             long propertyId = Convert.ToInt64(Session[Default_Prop]);
             long playerId = Convert.ToInt64(Session[Player_Id]);
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             string message = string.Empty;
             List<PlayerRestriction> playerRestrictions = _exclusionManager.GetPlayerRestriction(propertyId, playerId, string.Empty, new List<Restrictions>() { Restrictions.EditContactPreferences, Restrictions.EditPatronData }, DateTime.Now, objGroupPermission.DAPOVERRIDE);
             if (playerRestrictions.Any(x => x.IsRestricted))
@@ -3761,7 +3761,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin
             {
-                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+                connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
                 PlayerID = playerID,
                 EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
             };
@@ -4493,7 +4493,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

@@ -24,7 +24,7 @@ namespace BUSINESS.DAL
         public PlayerInterestDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         public long Interest_InsAndUpdate(long playerID, string interestList, string updatedBy)

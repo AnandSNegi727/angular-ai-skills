@@ -42,7 +42,7 @@ namespace BUSINESS
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

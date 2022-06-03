@@ -30,7 +30,7 @@ namespace BUSINESS.DAL
         public UploadAssignmentDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion
@@ -257,7 +257,7 @@ namespace BUSINESS.DAL
         /// <returns></returns>
         private bool InsertHostFileUploadInBulk(string filePath, Int64 HostFileUploadID)
         {
-            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             using (var objSqlCon = new SqlConnection(strConnectionString))
             {
                 try

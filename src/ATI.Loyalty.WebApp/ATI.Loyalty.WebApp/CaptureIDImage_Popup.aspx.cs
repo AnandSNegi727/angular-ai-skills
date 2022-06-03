@@ -178,7 +178,7 @@ namespace ATI.Loyalty.WebApp
                 //// Create Connection object
 
                 //SqlConnection dbConn = new SqlConnection();
-                //dbConn.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                //dbConn.ConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
 
                 //// Create Command Object
                 //SqlCommand dbComm = new SqlCommand(SQL, dbConn);

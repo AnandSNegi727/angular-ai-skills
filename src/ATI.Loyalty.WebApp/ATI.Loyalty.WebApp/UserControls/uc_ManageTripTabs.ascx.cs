@@ -171,7 +171,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripCriteria:
                     btnTripCriteria.AddCssClass("active");
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
+                    string selectedTripId = "0";
+                    if ((this.Parent.FindControl("hdnSelectedTripId") as HiddenField) != null)
+                    {
+                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
+                    }                    
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}");
                     break;
 
                 case BtnTripStart:
@@ -219,7 +224,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripCriteria:
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
+                    string selectedTripId = "0";
+                    if ((this.Parent.FindControl("hdnSelectedTripId") as HiddenField) != null)
+                    {
+                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
+                    }
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}");                   
                     break;
 
                 case BtnTripStart:

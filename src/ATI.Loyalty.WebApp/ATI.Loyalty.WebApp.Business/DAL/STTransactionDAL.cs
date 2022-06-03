@@ -17,7 +17,7 @@ namespace ATI.Loyalty.WebApp.Business
         public STTransactionDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public long TransactionInsert(STTransaction one)

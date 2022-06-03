@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             DataSet dsOverflowEarnings = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_BucketConversion_GetByBucketProperty");
             db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int16, bucketViewId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
@@ -38,7 +38,7 @@ namespace ATI.Loyalty.WebApp.Business
         public void UpdateEarningStatus(long earningOverflowId, bool active, long? bucketConversionId,int userId, short interfaceId, long propertyId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLEarningOverFlow_upd");
             db.AddInParameter(dbCommand, "@EarningOverFlowID", DbType.Int64, earningOverflowId);
             db.AddInParameter(dbCommand, "@BucketConversionID", DbType.Int64, bucketConversionId);

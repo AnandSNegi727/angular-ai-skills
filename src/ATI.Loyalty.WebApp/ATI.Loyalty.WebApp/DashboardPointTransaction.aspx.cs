@@ -35,7 +35,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The Loyaltycore cnnstring
         /// </summary>
-        private const string HALOCORE_CNNSTRING = "HALOCoreCnnString";
+        private const string HALOCORE_CNNSTRING = "LoyaltyConnString";
         /// <summary>
         /// The user session data
         /// </summary>
@@ -686,7 +686,7 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

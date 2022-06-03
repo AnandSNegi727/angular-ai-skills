@@ -77,7 +77,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             try
             {
-                string connString = System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                string connString = System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 return new ADConfigSettings(connString).Get("USP_UC_X_Config_Get");
                 
             }
@@ -97,7 +97,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <returns></returns>
         public ADConfigSettingsInfo getADSettingsDetails(string _LDAPPath, string _configdetailcode)
         {
-            string connString = System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string connString = System.Configuration.ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             List<ADConfigSettingsInfo> objADConfigSettingsInfolst = new ADConfigSettings(connString).GetConfigurationDetails("USP_UC_X_ConfigDetail_GetAllByConfigCode", _LDAPPath);
             //Filter  the object list based on selected config detail code drop down value;
             List<ADConfigSettingsInfo> _subdomainlist = (objADConfigSettingsInfolst.Where(configsetting => configsetting.ADDomains == _configdetailcode)).ToList<ADConfigSettingsInfo>();

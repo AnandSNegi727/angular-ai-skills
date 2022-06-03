@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     public class PlayerAccessLogDAL
     {
         #region Variables, Properties & Objects
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         /// <summary>

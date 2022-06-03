@@ -27,7 +27,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLogo]");
                 db.AddInParameter(dbCommand, "@LogoID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -57,7 +57,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<Logo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetLogo]");
 
             if (objEntity.ID > 0)
@@ -108,7 +108,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertLogo]");
                 //db.AddInParameter(dbCommand, "@ID", DbType.Int64, logo.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, logo.Name);
@@ -140,7 +140,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateLogo]");
                 db.AddInParameter(dbCommand, "@LogoID", DbType.Int64, logo.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, logo.Name);

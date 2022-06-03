@@ -37,7 +37,7 @@ namespace ATI.Loyalty.Flex.DAL
 		public OverrideDAL()
 		{
 			DatabaseProviderFactory factory = new DatabaseProviderFactory();
-			_db = factory.Create(GlobalConstants.HALOCoreCnnString);
+			_db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 			_logger = new LogDAL();
 		}
 

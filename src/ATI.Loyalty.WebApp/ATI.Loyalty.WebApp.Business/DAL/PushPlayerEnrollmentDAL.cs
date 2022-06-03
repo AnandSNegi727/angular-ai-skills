@@ -26,7 +26,7 @@ namespace BUSINESS.DAL
         public PushPlayerEnrollmentDAL()
         {
           DatabaseProviderFactory factory = new DatabaseProviderFactory();
-          _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+          _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
            _logger = new LogDAL();
         }
         public long GetUserTransactionLogTypeId(string userTransactionLogType)
@@ -64,7 +64,7 @@ namespace BUSINESS.DAL
         {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

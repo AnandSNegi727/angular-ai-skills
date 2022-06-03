@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet dsComp = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_getCompIssuedetailForPrint");
 
             if (CompDetailid != 0)
@@ -120,7 +120,7 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 if (dataReader != null)
                 {
-                    String connString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    String connString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                     while (dataReader.Read())
                     {
                         CompdetailsInfo objCompodetInfo = new CompdetailsInfo();
@@ -164,7 +164,7 @@ namespace ATI.Loyalty.WebApp.Business
             DataSet dsComp = new DataSet();
             decimal dec_DiscretionaryComp = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_DiscComp_GroupByProperty");
 
             if (_lnplayerID != 0)
@@ -1424,7 +1424,7 @@ namespace ATI.Loyalty.WebApp.Business
             List<CompItemSearch> lstCompItemSearch = new List<CompItemSearch>();
             try
             {
-                string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {

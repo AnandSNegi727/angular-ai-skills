@@ -78,7 +78,7 @@ namespace BUSINESS.DAL
         public ConfigurationPlayerArchiveDAL(ILoggingManagerWrapper logger)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _loggerDebug = logger;
 
 
@@ -135,7 +135,7 @@ namespace BUSINESS.DAL
 
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             //long save = 0;
             try
@@ -176,7 +176,7 @@ namespace BUSINESS.DAL
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdatePlayerArchiveConfiguration.Start");
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             long save = 0;
             try
@@ -232,7 +232,7 @@ namespace BUSINESS.DAL
             _loggerDebug.WriteInfo("ConfugurePlayerArchiveSettings.SaveAndUpdateSchedule.Start");
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             int playerArchivingScheduleID = 0;
 

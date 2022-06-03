@@ -1666,7 +1666,7 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, playerId, restriction, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
             return playerRestricted;
         }
