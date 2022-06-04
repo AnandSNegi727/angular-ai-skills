@@ -1,5 +1,5 @@
 ﻿using ATI.Loyalty.Common.Authentication;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System;
@@ -9,7 +9,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for ucPlayerVerification_Popup.xaml

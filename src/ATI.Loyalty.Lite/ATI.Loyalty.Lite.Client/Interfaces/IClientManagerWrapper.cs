@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;

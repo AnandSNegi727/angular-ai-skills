@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Business.DAL.Interfaces
+namespace ATI.Loyalty.Lite.Business.DAL.Interfaces
 {
     public interface IPlayerDAL
     {

@@ -1,10 +1,10 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.CardReader.Interface;
 using ATI.Loyalty.Common.CardReader;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.CardReader.Parser;
@@ -12,7 +12,7 @@ using HALo.SideCar.Client.Utilities;
 using System.Windows.Media;
 using System.Data;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlLinkEncoreAccount_Popup.xaml

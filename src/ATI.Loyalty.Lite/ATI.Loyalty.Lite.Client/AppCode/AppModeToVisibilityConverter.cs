@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Data;
 using System.Windows;
+using ATI.Loyalty.Lite.Client;
 
 namespace HALo.SideCar.Client.Converter
 {

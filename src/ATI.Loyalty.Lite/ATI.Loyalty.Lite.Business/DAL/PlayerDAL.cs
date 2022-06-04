@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Business.DAL.Interfaces;
+using ATI.Loyalty.Lite.Business.DAL.Interfaces;
 using HALo.SideCar.Entity;
 using System;
 using System.Configuration;
@@ -89,7 +89,7 @@ namespace HALo.SideCar.Business.DAL
 
         private static void LogInfo(string message, string methodName)
         {
-            HALoSideCarDataAccess.logEvent(new EventLogInfo
+            ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo
             {
                 Message = message,
                 MethodName = MethodBase.GetCurrentMethod().Name
@@ -108,7 +108,7 @@ namespace HALo.SideCar.Business.DAL
 
             };
 
-            HALoSideCarDataAccess.LogError(objErr);
+            ATILoyaltyLiteDataAccess.LogError(objErr);
         }
 
         #endregion

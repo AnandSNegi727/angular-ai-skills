@@ -7,15 +7,15 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using HALo.SideCar.Entity.Enum;
-using dataAccess = HALo.SideCar.Business.HALoSideCarDataAccess;
+using ATI.Loyalty.Lite.Entity.Enum;
+using dataAccess = HALo.SideCar.Business.ATILoyaltyLiteDataAccess;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
-    public delegate bool UnLinkPlayerdel(LinkInfo objLinkinfo, HALo.SideCar.Client.Manager.ClientManager.OverRideType overRideType);
+    public delegate bool UnLinkPlayerdel(LinkInfo objLinkinfo, ATI.Loyalty.Lite.Client.Manager.ClientManager.OverRideType overRideType);
     /// <summary>
     /// Interaction logic for uctlUnlinkPlayer.xaml
     /// </summary>

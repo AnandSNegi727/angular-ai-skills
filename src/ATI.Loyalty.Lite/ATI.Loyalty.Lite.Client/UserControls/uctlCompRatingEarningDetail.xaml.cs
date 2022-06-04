@@ -12,14 +12,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using HALo.SideCar.Entity;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Utilities;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 using ATI.Loyalty.Common.Shared.Helpers;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlCompRatingEarningDetail.xaml
@@ -63,8 +63,8 @@ namespace HALo.SideCar.Client.UserControls
         /// </summary>
         /// <param name="transactionType">Type of the transaction.</param>
         /// <param name="ratingid">The ratingid.</param>
-        /// <param name="FlexRuleName">Name of the flex rule.</param>
-        private void DisplayRatingSpecificData(string transactionType, int ratingid, string FlexRuleName)
+        /// <param name="RewardsRuleName">Name of the rewards rule.</param>
+        private void DisplayRatingSpecificData(string transactionType, int ratingid, string RewardsRuleName)
         {
 
             RatingType ratingTypeResolved = EnumHelper.ResolveRatingTypeFromTransCode(transactionType);
@@ -73,7 +73,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (canViewEarningDetail)
                 {
-                    txtFlexRuleName.Text = FlexRuleName;
+                    txtFlexRuleName.Text = RewardsRuleName;
                 }
 
                 switch (ratingDetail.Type)

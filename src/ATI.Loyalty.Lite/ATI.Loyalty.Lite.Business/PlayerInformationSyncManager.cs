@@ -21,7 +21,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Received Player Information Sync request for " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Received Player Information Sync request for " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -40,7 +40,7 @@ namespace HALo.SideCar.Business
                     }
                     reader.Close();
                 }
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "Prop Played count: {0} for player {1}",data.Properties.Count, universalPlayerID), MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "Prop Played count: {0} for player {1}",data.Properties.Count, universalPlayerID), MethodName = "GetPlayerInformationSyncData" });
             }
             catch (Exception ex)
             {
@@ -51,7 +51,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.GetPlayerInformationSyncData";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
 
             return data;
@@ -61,7 +61,7 @@ namespace HALo.SideCar.Business
         {
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Syching player " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Syching player " + universalPlayerID,  MethodName = "GetPlayerInformationSyncData" });
 
                 String propList = String.Empty;
 
@@ -80,7 +80,7 @@ namespace HALo.SideCar.Business
                     db.ExecuteScalar(dbCommand);
                 }
 
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} synched to properties {1}", universalPlayerID, propList), MethodName = "GetPlayerInformationSyncData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} synched to properties {1}", universalPlayerID, propList), MethodName = "GetPlayerInformationSyncData" });
             }
             catch (Exception ex)
             {
@@ -91,7 +91,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return true;
         }
@@ -117,7 +117,7 @@ namespace HALo.SideCar.Business
                         objErr.LogType = "PlayerInformationSyncManager.SyncPlayerAfterUpdate";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 ).Start();
@@ -131,7 +131,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayerAfterUpdate";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 
@@ -156,7 +156,7 @@ namespace HALo.SideCar.Business
                         objErr.LogType = "PlayerInformationSyncManager.SyncPlayerPin";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 ).Start();
@@ -170,7 +170,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PlayerInformationSyncManager.SyncPlayerPin";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 
