@@ -1,5 +1,5 @@
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utitlity;

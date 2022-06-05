@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ExchangeChoiceCredit.aspx.cs" Inherits="LoungeTest.ExchangeChoiceCredit" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ExchangeChoiceCredit.aspx.cs" Inherits="DoormanTest.ExchangeChoiceCredit" %>
 
 <%@ Register src="UCConfig/ucExchangeSlotPlay.ascx" tagname="ucExchangeSlotPlay" tagprefix="uc1" %>
 

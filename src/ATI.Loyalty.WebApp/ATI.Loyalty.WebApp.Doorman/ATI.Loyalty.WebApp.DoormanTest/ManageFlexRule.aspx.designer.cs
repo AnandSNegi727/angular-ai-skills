@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
-    
-    
-    public partial class ManageFlexRule {
-        
+namespace DoormanTest
+{
+
+
+    public partial class ManageRewardsRule
+    {
+
         /// <summary>
         /// ScriptManager1 control.
         /// </summary>
@@ -20,16 +22,16 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager ScriptManager1;
-        
+
         /// <summary>
-        /// pnlFlexMain control.
+        /// pnlRewardsMain control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlFlexMain;
-        
+        protected global::System.Web.UI.WebControls.Panel pnlRewardsMain;
+
         /// <summary>
         /// lblRuleName control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRuleName;
-        
+
         /// <summary>
         /// txtRuleName control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRuleName;
-        
+
         /// <summary>
         /// lblRuleDescription control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRuleDescription;
-        
+
         /// <summary>
         /// txtRuleDescription control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRuleDescription;
-        
+
         /// <summary>
         /// lblRuleFrom control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRuleFrom;
-        
+
         /// <summary>
         /// txtRuleFrom control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRuleFrom;
-        
+
         /// <summary>
         /// img1 control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlImage img1;
-        
+
         /// <summary>
         /// calFrom control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar calFrom;
-        
+
         /// <summary>
         /// lblRuleTo control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRuleTo;
-        
+
         /// <summary>
         /// txtRuleTo control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRuleTo;
-        
+
         /// <summary>
         /// img2 control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlImage img2;
-        
+
         /// <summary>
         /// calTo control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar calTo;
-        
+
         /// <summary>
         /// chkCombinable control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkCombinable;
-        
+
         /// <summary>
         /// pnlWeek control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlWeek;
-        
+
         /// <summary>
         /// Label1 control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label1;
-        
+
         /// <summary>
         /// Label2 control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label2;
-        
+
         /// <summary>
         /// Label3 control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label3;
-        
+
         /// <summary>
         /// Label4 control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label4;
-        
+
         /// <summary>
         /// Label5 control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label5;
-        
+
         /// <summary>
         /// Label6 control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label6;
-        
+
         /// <summary>
         /// Label7 control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label7;
-        
+
         /// <summary>
         /// Label8 control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label8;
-        
+
         /// <summary>
         /// Label9 control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label9;
-        
+
         /// <summary>
         /// Label10 control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label10;
-        
+
         /// <summary>
         /// Label11 control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label11;
-        
+
         /// <summary>
         /// Label12 control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label12;
-        
+
         /// <summary>
         /// Label13 control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label13;
-        
+
         /// <summary>
         /// Label14 control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label14;
-        
+
         /// <summary>
         /// Label15 control.
         /// </summary>
@@ -290,7 +292,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label15;
-        
+
         /// <summary>
         /// Label16 control.
         /// </summary>
@@ -299,7 +301,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label16;
-        
+
         /// <summary>
         /// Label17 control.
         /// </summary>
@@ -308,7 +310,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label17;
-        
+
         /// <summary>
         /// Label18 control.
         /// </summary>
@@ -317,7 +319,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label18;
-        
+
         /// <summary>
         /// Label19 control.
         /// </summary>
@@ -326,7 +328,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label19;
-        
+
         /// <summary>
         /// Label20 control.
         /// </summary>
@@ -335,7 +337,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label20;
-        
+
         /// <summary>
         /// Label21 control.
         /// </summary>
@@ -344,7 +346,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label21;
-        
+
         /// <summary>
         /// Label23 control.
         /// </summary>
@@ -353,7 +355,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label23;
-        
+
         /// <summary>
         /// ddlStatus control.
         /// </summary>
@@ -362,7 +364,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlStatus;
-        
+
         /// <summary>
         /// chkBaseRule control.
         /// </summary>
@@ -371,7 +373,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkBaseRule;
-        
+
         /// <summary>
         /// btnPre control.
         /// </summary>
@@ -380,7 +382,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnPre;
-        
+
         /// <summary>
         /// btnRule control.
         /// </summary>
@@ -389,7 +391,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnRule;
-        
+
         /// <summary>
         /// btnPost control.
         /// </summary>
@@ -398,7 +400,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnPost;
-        
+
         /// <summary>
         /// lstLevel1 control.
         /// </summary>
@@ -407,7 +409,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstLevel1;
-        
+
         /// <summary>
         /// lstLevel2 control.
         /// </summary>
@@ -416,7 +418,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstLevel2;
-        
+
         /// <summary>
         /// lstLevel3 control.
         /// </summary>
@@ -425,7 +427,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstLevel3;
-        
+
         /// <summary>
         /// lstLevel4 control.
         /// </summary>
@@ -434,7 +436,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ListBox lstLevel4;
-        
+
         /// <summary>
         /// txtRule control.
         /// </summary>
@@ -443,7 +445,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtRule;
-        
+
         /// <summary>
         /// btnAddCtrlValue control.
         /// </summary>
@@ -452,7 +454,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnAddCtrlValue;
-        
+
         /// <summary>
         /// pnlCtrl control.
         /// </summary>
@@ -461,7 +463,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlCtrl;
-        
+
         /// <summary>
         /// hidVariable control.
         /// </summary>
@@ -470,7 +472,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidVariable;
-        
+
         /// <summary>
         /// lblVariable control.
         /// </summary>
@@ -479,7 +481,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblVariable;
-        
+
         /// <summary>
         /// ddlValue control.
         /// </summary>
@@ -488,7 +490,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlValue;
-        
+
         /// <summary>
         /// txtValue control.
         /// </summary>
@@ -497,7 +499,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtValue;
-        
+
         /// <summary>
         /// pnlValue2 control.
         /// </summary>
@@ -506,7 +508,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlValue2;
-        
+
         /// <summary>
         /// Label22 control.
         /// </summary>
@@ -515,7 +517,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label22;
-        
+
         /// <summary>
         /// ddlValue2 control.
         /// </summary>
@@ -524,7 +526,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlValue2;
-        
+
         /// <summary>
         /// lblMessage control.
         /// </summary>
@@ -533,7 +535,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMessage;
-        
+
         /// <summary>
         /// pnlCommand control.
         /// </summary>
@@ -542,7 +544,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlCommand;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -551,7 +553,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnSave;
-        
+
         /// <summary>
         /// btnValidate control.
         /// </summary>
@@ -560,7 +562,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnValidate;
-        
+
         /// <summary>
         /// btnCancel control.
         /// </summary>
@@ -569,7 +571,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnCancel;
-        
+
         /// <summary>
         /// pnlOperator control.
         /// </summary>
@@ -578,7 +580,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlOperator;
-        
+
         /// <summary>
         /// btnRefresh control.
         /// </summary>
@@ -587,7 +589,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnRefresh;
-        
+
         /// <summary>
         /// hidRuleID control.
         /// </summary>
@@ -596,7 +598,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidRuleID;
-        
+
         /// <summary>
         /// hidPre control.
         /// </summary>
@@ -605,7 +607,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidPre;
-        
+
         /// <summary>
         /// hidRule control.
         /// </summary>
@@ -614,7 +616,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidRule;
-        
+
         /// <summary>
         /// hidPost control.
         /// </summary>
@@ -623,7 +625,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidPost;
-        
+
         /// <summary>
         /// hidCurrent control.
         /// </summary>

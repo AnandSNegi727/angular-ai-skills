@@ -159,7 +159,7 @@
                                             </ChartAreas>
                                         </asp:Chart>
                                         <asp:ObjectDataSource ID="odsTrendLine" runat="server"
-                                            SelectMethod="GetTrendlineInfos" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL">
+                                            SelectMethod="GetTrendlineInfos" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL">
                                             <SelectParameters>
                                                 <asp:ControlParameter ControlID="ddlChartViewType" DefaultValue="1"
                                                     Name="viewtypeid" PropertyName="SelectedValue" Type="Int64" />
@@ -173,14 +173,14 @@
                         </ig:WebDialogWindow>
 
                         <asp:ObjectDataSource ID="odsServiceInfo" runat="server"
-                            SelectMethod="GetServiceInfos" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL">
+                            SelectMethod="GetServiceInfos" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL">
                             <SelectParameters>
                                 <asp:ControlParameter ControlID="hidAutoRefresh" DefaultValue="" Name="dummy"
                                     PropertyName="Value" Type="String" />
                             </SelectParameters>
                         </asp:ObjectDataSource>
                         <asp:ObjectDataSource ID="odsHealthViewTrendlineLookup" runat="server"
-                            SelectMethod="GetHealthViewTrendlineLookups" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL"></asp:ObjectDataSource>
+                            SelectMethod="GetHealthViewTrendlineLookups" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL"></asp:ObjectDataSource>
                         <asp:HiddenField ID="hidPropertyID" runat="server" />
                         <asp:HiddenField ID="hidAutoRefresh" runat="server" />
 

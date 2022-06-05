@@ -1,11 +1,11 @@
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace ATI.Loyalty.Flex.DAL.Interfaces
+namespace ATI.Loyalty.Rewards.DAL.Interfaces
 {
     /// <summary>
     /// IOverrideDAL Interface.

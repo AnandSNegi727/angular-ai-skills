@@ -5,7 +5,7 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared;
@@ -1468,7 +1468,7 @@ namespace ATI.Loyalty.WebApp
                 var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 if (one != null)
                 {
-                    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
+                    hidHead.Value = ATI.Loyalty.Doorman.Common.Utility.Byte2Image(one);
                     ImgZoomPlayer.ImageUrl = hidHead.Value;
                 }
                 else
@@ -1487,7 +1487,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (hidHead.Value != "")
             {
-                if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
+                if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Doorman.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
                 {
                     ImgPhoto.ImageUrl = hidHead.Value;
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "ImagePopUpCancel();", true);

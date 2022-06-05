@@ -904,10 +904,10 @@ namespace ATI.Loyalty.WebApp
                 ddlTransactionType.DataBind();
 
                 //BindRewardRule
-                Flex.DAL.RulesDAL rulesDAL = new Flex.DAL.RulesDAL();
-                List<Flex.Data.Rules.Rule> rules = rulesDAL.GetRules(null, null, null, Int32.MaxValue, 1);
+                Rewards.DAL.RulesDAL rulesDAL = new Rewards.DAL.RulesDAL();
+                List<Rewards.Data.Rules.Rule> rules = rulesDAL.GetRules(null, null, null, Int32.MaxValue, 1);
                 rules = rules?.OrderBy(x => x.RuleName).ToList();
-                rules.Insert(0, new Flex.Data.Rules.Rule { RuleID = -1, RuleName = "-- Select Reward Rule --" });
+                rules.Insert(0, new Rewards.Data.Rules.Rule { RuleID = -1, RuleName = "-- Select Reward Rule --" });
                 ddlRewardRule.DataSource = rules;
                 ddlRewardRule.DataTextField = "RuleName";
                 ddlRewardRule.DataValueField = "RuleID";

@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Compilation;
 using System.CodeDom;
 using System.Web.UI;
-using LoungeTest;
+using DoormanTest;
 
 namespace ATI.Loyalty.WebApp
 {

@@ -11,7 +11,7 @@ namespace BUSINESS.Config
 
 		private static string _connectionstring;
 
-		public static string HaloConnectionString
+		public static string LoyaltyConnectionString
 		{
 			get
 			{

@@ -1,7 +1,7 @@
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Flex.DAL.Interfaces;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL.Interfaces;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
@@ -11,12 +11,12 @@ using System.Data.Common;
 using System.Transactions;
 
 
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     /// <summary>
     /// IOverride DAL
     /// </summary>
-    /// <seealso cref="ATI.Loyalty.Flex.DAL.Interfaces.IOverrideDAL" />
+    /// <seealso cref="ATI.Loyalty.Rewards.DAL.Interfaces.IOverrideDAL" />
     public class OverrideDAL : IOverrideDAL
 	{
 		#region Private Variables

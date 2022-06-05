@@ -719,6 +719,7 @@
     <Content Include="ManageRestrictedPermissions.aspx" />
     <Content Include="ManageTripCriteriaSetup.aspx" />
     <Content Include="ManageTripDefinition.aspx" />
+    <Content Include="ManageTripDetailedView.aspx" />
     <Content Include="ManageTripType.aspx" />
     <Content Include="ManageTripStartSetup.aspx" />
     <Content Include="MasterEvent.aspx" />
@@ -4142,6 +4143,13 @@
     </Compile>
     <Compile Include="ManageTripDefinition.aspx.designer.cs">
       <DependentUpon>ManageTripDefinition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTripDetailedView.aspx.cs">
+      <DependentUpon>ManageTripDetailedView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManageTripDetailedView.aspx.designer.cs">
+      <DependentUpon>ManageTripDetailedView.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageTripType.aspx.cs">
       <DependentUpon>ManageTripType.aspx</DependentUpon>
@@ -8486,7 +8494,9 @@
     <Content Include="UserControls\Filters\App_LocalResources\uc_SingleDate.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="UserControls\App_LocalResources\uc_ManageTripTabs.ascx.resx" />
+    <Content Include="UserControls\App_LocalResources\uc_ManageTripTabs.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

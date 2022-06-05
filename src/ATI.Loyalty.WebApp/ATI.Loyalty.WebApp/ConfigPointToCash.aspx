@@ -82,7 +82,7 @@
     </asp:ListView>
     <asp:ObjectDataSource ID="odsTier" runat="server" 
         SelectMethod="GetPointToCashTierList" 
-        TypeName="ATI.Loyalty.Flex.DAL.PointToCashDAL">
+        TypeName="ATI.Loyalty.Rewards.DAL.PointToCashDAL">
     </asp:ObjectDataSource>
     <br />
     <asp:Label ID="lblMessage" runat="server" CssClass="GoLeft" 

@@ -9,7 +9,7 @@ using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Comp;
 using ATI.Loyalty.WebApp.BUSINESS;
 using System.Data;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using System.Web;

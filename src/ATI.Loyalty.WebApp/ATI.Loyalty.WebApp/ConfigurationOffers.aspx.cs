@@ -9,8 +9,8 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.CommonBase;
 

@@ -21,7 +21,7 @@ using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -55,11 +55,11 @@ namespace ATI.Loyalty.WebApp
         private GroupPermissionInfo _objGroupPermission;
         IExclusionManager _exclusionManager;
 
-        private Flex.Data.UC_X_OverrideType _overrideType
+        private Rewards.Data.UC_X_OverrideType _overrideType
         {
             get
             {
-                return (ViewState["overrideType"] != null) ? (Flex.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
+                return (ViewState["overrideType"] != null) ? (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"] : null;
             }
             set
             {
@@ -740,7 +740,7 @@ namespace ATI.Loyalty.WebApp
                     else
                     {
                         pnlPopupValidation.Visible = false;
-                        _overrideType = new Flex.Data.UC_X_OverrideType();
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
                     }
                 }
             }
@@ -845,15 +845,15 @@ namespace ATI.Loyalty.WebApp
             return bucketViewID.HasValue ? bucketViewID.Value : 0;
         }
 
-        private Flex.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
         {
-            var overrideType = new Flex.Data.UC_X_OverrideType();
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
             try
             {
                 var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
                 overrideType = overrideTypeList != null && overrideTypeList.Count > 0
                     ? overrideTypeList[0]
-                    : new Flex.Data.UC_X_OverrideType()
+                    : new Rewards.Data.UC_X_OverrideType()
                     {
                         ShowComment = true,
                         ShowPassword = true,

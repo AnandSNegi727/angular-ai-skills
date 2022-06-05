@@ -1,9 +1,9 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using ATI.Loyalty.Flex.DAL.Interfaces;
+using ATI.Loyalty.Rewards.DAL.Interfaces;
 using ATI.Loyalty.WebApp.Manager;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using System.Collections.Generic;
 using ATI.Loyalty.WebApp.Entity;
 using System.Data.SqlClient;

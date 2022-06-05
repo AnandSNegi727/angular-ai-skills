@@ -5,11 +5,11 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Rules;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Rules;
 using Infragistics.Web.UI.GridControls;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ManageFlexRuleList1 : System.Web.UI.Page
     {

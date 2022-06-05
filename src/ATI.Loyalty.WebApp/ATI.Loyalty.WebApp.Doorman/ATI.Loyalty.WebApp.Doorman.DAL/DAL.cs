@@ -2,21 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using ATI.Loyalty.Lounge.Common.Interfaces;
-using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Doorman.Common.Interfaces;
+using ATI.Loyalty.Doorman.Data;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using System.Data.SqlClient;
 using ATI.Loyalty.Common.Shared;
 
-namespace ATI.Loyalty.Lounge.DAL
+namespace ATI.Loyalty.Doorman.DAL
 {
-    public class LoungeDAL
+    public class DoormanDAL
     {
         private IDbConnect _conn;
-        public LoungeDAL(IDbConnectFactory conn)
+        public DoormanDAL(IDbConnectFactory conn)
         {
             _conn = conn.Create();
         }
@@ -55,9 +55,9 @@ namespace ATI.Loyalty.Lounge.DAL
 
             return list;
         }
-        public List<LoungeObject> GetLoungeList(long? Id, long? PropertyID)
+        public List<DoormanObject> GetLoungeList(long? Id, long? PropertyID)
         {
-            List<LoungeObject> list = new List<LoungeObject>();
+            List<DoormanObject> list = new List<DoormanObject>();
 
             if (!_conn.IsConnected && !_conn.Connect())
                 return null;
@@ -72,7 +72,7 @@ namespace ATI.Loyalty.Lounge.DAL
                 {
                     while (reader.Read())
                     {
-                        var data = new LoungeObject();
+                        var data = new DoormanObject();
                         data.ID = SafeDataUtil.SafeLong(reader["ID"]);
                         data.Name = SafeDataUtil.SafeString(reader["Name"]);
                         data.Description = SafeDataUtil.SafeString(reader["Description"]);
@@ -133,7 +133,7 @@ namespace ATI.Loyalty.Lounge.DAL
             return list;
 
         }
-        public bool InsUpdDelLounge(LoungeObject one)
+        public bool InsUpdDelLounge(DoormanObject one)
         {
 
             int rows = -1;
@@ -643,7 +643,7 @@ namespace ATI.Loyalty.Lounge.DAL
 
         #endregion
 
-        public bool AddLounge(long playerId, LoungeObject obj)
+        public bool AddLounge(long playerId, DoormanObject obj)
         {
             int rows = -1;
 
@@ -782,7 +782,7 @@ namespace ATI.Loyalty.Lounge.DAL
         }
         #region Patron Lists
 
-        public void BeginLoungeInvitedPatronsRun(LoungePatronsRun run)
+        public void BeginLoungeInvitedPatronsRun(DoormanPatronsRun run)
         {
             try
             {
@@ -984,9 +984,9 @@ namespace ATI.Loyalty.Lounge.DAL
             return result;
         }
 
-        public List<LoungePatronsRun> GetAchieverInvitedPatronsRun(long LoungeID)
+        public List<DoormanPatronsRun> GetAchieverInvitedPatronsRun(long LoungeID)
         {
-            List<LoungePatronsRun> result = null;
+            List<DoormanPatronsRun> result = null;
 
             try
             {
@@ -994,13 +994,13 @@ namespace ATI.Loyalty.Lounge.DAL
 
                 db.AddInParameter(cmd, "@LoungeID", DbType.Int64, LoungeID);
 
-                result = new List<LoungePatronsRun>();
+                result = new List<DoormanPatronsRun>();
 
                 using (var reader = db.ExecuteReader(cmd))
                 {
                     while (reader.Read())
                     {
-                        var data = new LoungePatronsRun();
+                        var data = new DoormanPatronsRun();
 
                         data.ID = SafeDataUtil.SafeLong(reader["RunID"]);
 
