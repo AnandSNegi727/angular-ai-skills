@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest.Account
+namespace DoormanTest.Account
 {
 
 

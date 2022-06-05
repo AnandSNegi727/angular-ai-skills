@@ -8,7 +8,7 @@ using Entity;
 using Infragistics.Web.UI.GridControls;
 using System.IO;
 using BUSINESS.Manager;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp.Event_Management

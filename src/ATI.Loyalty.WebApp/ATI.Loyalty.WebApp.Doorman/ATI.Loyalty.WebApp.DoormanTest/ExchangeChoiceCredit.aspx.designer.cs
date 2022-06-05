@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
+namespace DoormanTest {
     
     
     public partial class ExchangeChoiceCredit {
@@ -73,7 +73,7 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucExchangeSlotPlay ucExchangeSlotPlay1;
+        protected global::DoormanTest.ucExchangeSlotPlay ucExchangeSlotPlay1;
         
         /// <summary>
         /// ucExchangeFreeTableBet1 control.
@@ -82,7 +82,7 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucExchangeFreeTableBet ucExchangeFreeTableBet1;
+        protected global::DoormanTest.ucExchangeFreeTableBet ucExchangeFreeTableBet1;
         
         /// <summary>
         /// ucExchangeComp1 control.
@@ -91,7 +91,7 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucExchangeComp ucExchangeComp1;
+        protected global::DoormanTest.ucExchangeComp ucExchangeComp1;
         
         /// <summary>
         /// ucExchangeDefinition1 control.
@@ -100,6 +100,6 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucExchangeDefinition ucExchangeDefinition1;
+        protected global::DoormanTest.ucExchangeDefinition ucExchangeDefinition1;
     }
 }

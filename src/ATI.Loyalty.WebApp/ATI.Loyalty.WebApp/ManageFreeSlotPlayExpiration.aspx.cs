@@ -1,8 +1,8 @@
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -41,9 +41,9 @@ namespace ATI.Loyalty.WebApp
 
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtFixedDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtRangeFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtRangeToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtFixedDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtRangeFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptRangeTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtRangeToDate), true);
         }
 
         private void BindStaticData()
@@ -158,9 +158,9 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 //Darken Text Boxes that are PM
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtFixedTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtRangeFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtRangeToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtFixedTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtRangeFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtRangeToTime);
 
                 pnlFixedRange.Visible = false;
                 pnlFixedExpiration.Visible = false;

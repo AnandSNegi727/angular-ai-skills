@@ -4,13 +4,13 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.Data;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data;
 using ATI.Loyalty.WebApp.Business;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using BUSINESS.Utitlity;
 using System.Reflection;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -607,8 +607,8 @@ namespace ATI.Loyalty.WebApp
                         ID = !string.IsNullOrEmpty(hidID.Value) ? Convert.ToInt64(hidID.Value) : -1,
                         Name = txtBaseReinvestmentName.Text.Trim(),
                         Active = chkActive.Checked,
-                        FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text),
-                        ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text),
+                        FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text),
+                        ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text),
                         PropertyID = Convert.ToInt64(ddlProperty.SelectedValue),
                         RatingTypeID = Convert.ToInt64(ddlRatingType.SelectedValue),
                         AccrualBasisTypeID = Convert.ToInt64(ddlAccrualBasis.SelectedValue),

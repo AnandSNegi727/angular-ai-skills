@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace ATI.Loyalty.Flex.Data.Achiever
+namespace ATI.Loyalty.Rewards.Data.Achiever
 {
     #region Achiever
     public class Achiever

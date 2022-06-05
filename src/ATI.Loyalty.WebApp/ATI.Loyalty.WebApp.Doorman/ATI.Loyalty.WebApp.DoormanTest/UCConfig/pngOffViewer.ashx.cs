@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.SessionState;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     /// <summary>
     /// Summary description for pngViewer

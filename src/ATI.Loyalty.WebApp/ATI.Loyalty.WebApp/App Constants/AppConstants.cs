@@ -27,8 +27,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string DashBoard_Offer = "DashBoardOffer.aspx.cs";
         internal const string Warning = "WARNING!";
         internal const string Void = "Void";
-        internal const string User_SessionData = "UserSessionData";
-        internal const string Laws_Engine_Total_PlayerMod = "LAWS_ENGINE_TOTAL_PLAYERMOD";
+        internal const string User_SessionData = "UserSessionData";        
         internal const string Description = "description";
         internal const string Assigned = "Assigned";
         internal const string Active_Upr = "ACTIVE";

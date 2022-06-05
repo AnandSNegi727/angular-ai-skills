@@ -1773,47 +1773,47 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool PURGEEXCEPTIONDELETE { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistview.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistview.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistview; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistview; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTVIEW { get; set; }
+        public bool REWARDSRULELISTVIEW { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistadd.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistadd.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistadd; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistadd; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTADD { get; set; }
+        public bool REWARDSRULELISTADD { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistedit.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistedit.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistedit; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistedit; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTEDIT { get; set; }
+        public bool REWARDSRULELISTEDIT { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistinactive.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardrulelistinactive.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistinactive; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardrulelistinactive; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINACTIVE { get; set; }
+        public bool REWARDSRULELISTINACTIVE { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistindadd.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardsrulelistindadd.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistindadd; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardsrulelistindadd; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINDADD { get; set; }
+        public bool REWARDSRULELISTINDADD { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is flexrulelistindremove.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is rewardrulelistindremove.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if flexrulelistindremove; otherwise, <c>false</c>.
+        ///   <c>true</c> if rewardrulelistindremove; otherwise, <c>false</c>.
         /// </value>
-        public bool FLEXRULELISTINDREMOVE { get; set; }
+        public bool REWARDSRULELISTINDREMOVE { get; set; }
 
         /// <summary>
         /// Gets or sets the REDEEMPLAYEROFFER
@@ -2242,21 +2242,21 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool MANAGESOCIALTYPES { get; set; }
 
-        //Entity for Flex rule
+        //Entity for Rewards rule
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewrewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if viewflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if viewrewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool VIEWFLEXRULES { get; set; }
+        public bool VIEWREWARDSRULES { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewpropflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewproprewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if viewpropflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if viewproprewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool VIEWPROPFLEXRULES { get; set; }
+        public bool VIEWPROPREWARDSRULES { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is buildproprules.
         /// </summary>
@@ -2286,12 +2286,12 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool INACTIVATEPROPRULES { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is copyflexrules.
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is copyrewardsrules.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if copyflexrules; otherwise, <c>false</c>.
+        ///   <c>true</c> if copyrewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool COPYFLEXRULES { get; set; }
+        public bool COPYREWARDSRULES { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is showbucketawards.
         /// </summary>

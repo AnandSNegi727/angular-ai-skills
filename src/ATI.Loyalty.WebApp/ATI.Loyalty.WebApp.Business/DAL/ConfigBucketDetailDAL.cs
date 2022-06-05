@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 

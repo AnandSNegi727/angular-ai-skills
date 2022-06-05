@@ -17,7 +17,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -1163,7 +1163,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var issueCompValue = (Int64)Entity.OverRideType.IssueComp;
-                var overridedal = new Flex.DAL.OverrideDAL();
+                var overridedal = new Rewards.DAL.OverrideDAL();
                 overrideTypes = overridedal.GetUC_X_OverrideTypeList(issueCompValue).FirstOrDefault();
 
                 if (overrideTypes != null && overrideTypes.ShowPassword

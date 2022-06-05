@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Business;
 using Microsoft.Reporting.WebForms;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {

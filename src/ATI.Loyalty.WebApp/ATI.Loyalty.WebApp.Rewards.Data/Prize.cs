@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace ATI.Loyalty.Flex.Data.Prize
+namespace ATI.Loyalty.Rewards.Data.Prize
 {
     public enum ExpirationType { None = 0, Fixed = 1, Rolling = 2, Until = 3, Relative = 4 }
     public class PrizeObject

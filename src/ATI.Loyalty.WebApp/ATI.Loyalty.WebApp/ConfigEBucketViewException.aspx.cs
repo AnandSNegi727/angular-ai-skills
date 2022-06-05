@@ -1692,8 +1692,8 @@ namespace ATI.Loyalty.WebApp
                 if (IsRequiredSchedule(txtEndTime, lblExceptionMsg, (string)GetLocalResourceObject("EndDateTimeLabel"))) return false;
                 try
                 {
-                    var beginDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
-                    var endDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+                    var beginDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+                    var endDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
                     if (beginDate >= endDate)
                     {
                         lblExceptionMsg.Text = (string)GetLocalResourceObject("EndDateTimeLesserMessage");
@@ -1824,11 +1824,11 @@ namespace ATI.Loyalty.WebApp
                     scheduleException.IsFixed = true;
                     if (!string.IsNullOrEmpty(txtStartDate.Text) || !string.IsNullOrEmpty(txtStartTime.Text))
                     {
-                        scheduleException.BeginDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
+                        scheduleException.BeginDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtStartDate.Text, txtStartTime.Text);
                     }
                     if (!string.IsNullOrEmpty(txtStartDate.Text) || !string.IsNullOrEmpty(txtStartTime.Text))
                     {
-                        scheduleException.EndDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
+                        scheduleException.EndDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEndDate.Text, txtEndTime.Text);
                     }
                     scheduleException.RepeatingTime = null;
                 }

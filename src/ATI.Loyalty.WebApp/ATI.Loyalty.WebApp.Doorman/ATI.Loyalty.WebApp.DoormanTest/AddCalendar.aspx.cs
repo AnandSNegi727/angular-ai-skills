@@ -6,10 +6,10 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
 using Infragistics.Web.UI.EditorControls;
-using ATI.Loyalty.Lounge.Common;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Doorman.Common;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class AddCalendar : System.Web.UI.Page
     {

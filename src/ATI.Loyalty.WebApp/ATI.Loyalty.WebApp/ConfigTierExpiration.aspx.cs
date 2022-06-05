@@ -8,7 +8,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using Entity;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using System.Data;
 using Ati.Buckets.Models.BO;
 using BUSINESS.Interfaces;
@@ -191,7 +191,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (IsInvalidInt(txtMontDays, "Count")) return false;
             }          
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
             return true;
         }
 

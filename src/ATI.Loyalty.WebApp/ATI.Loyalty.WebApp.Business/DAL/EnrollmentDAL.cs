@@ -7,7 +7,7 @@ using System.Web;
 using BUSINESS.SyncPlayer;
 using Entity;
 using ATI.Loyalty.Common.Enrollment;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
@@ -650,7 +650,7 @@ namespace ATI.Loyalty.WebApp.Business
                         if (playerID > 0)
                         {
                             SyncPlayerData syncPlayer = new SyncPlayerData(playerID, universalPlayerID, "", _objSessionInfo.LoginName, 0, true, true, true, true, false, true, true);
-                            syncPlayer.PushForeignPlayer(propertyId, loginUserId, true);
+                            syncPlayer.DeliveryForeignPlayer(propertyId, loginUserId, true);
                         }
                     }
                     catch (Exception ex)

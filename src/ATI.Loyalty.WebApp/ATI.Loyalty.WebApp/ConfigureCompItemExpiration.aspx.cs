@@ -6,7 +6,7 @@ using BUSINESS.Manager;
 using ClosedXML;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -298,7 +298,7 @@ namespace ATI.Loyalty.WebApp
             if (IsInvalidInt(txtRunDays, "Frequency")) return false;
             if (IsRequired(txtRunDays, "Schedule for Comp Item Expiration")) return false;
             if (IsRequired(txtIn, "Expired In field")) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
             return true;
         }
 
