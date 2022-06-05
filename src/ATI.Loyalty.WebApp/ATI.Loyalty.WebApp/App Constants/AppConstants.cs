@@ -153,5 +153,13 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string SideBarCardArtImagePath = @"Images/CardArtImage/";
 
         #endregion
+
+        #region Trip Summary Views
+
+        public const string LastTripPeriodAttribute = "Last Trip";
+        public const string LastDaysPeriodAttribute = "Last Days";
+        public const string LastMonthPeriodAttribute = "Last Month";
+
+        #endregion
     }
 }

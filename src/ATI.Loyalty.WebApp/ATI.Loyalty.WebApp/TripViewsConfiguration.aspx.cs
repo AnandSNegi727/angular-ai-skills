@@ -17,19 +17,19 @@ namespace ATI.Loyalty.WebApp
         #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-            }
+            //if (Session["GROUPPERMISSIONS"] != null)
+            //{
+            //    groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+            //}
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
-            {
+            //if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            //{
 
-            }
-            else
-            {
-                Response.Redirect("Error.aspx");
-            }
+            //}
+            //else
+            //{
+            //    Response.Redirect("Error.aspx");
+            //}
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)

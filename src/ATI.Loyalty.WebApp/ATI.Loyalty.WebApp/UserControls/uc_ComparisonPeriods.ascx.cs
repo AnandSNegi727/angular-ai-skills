@@ -9,6 +9,7 @@ using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using Ati.Buckets.Models.BO;
+using ATI.Loyalty.WebApp.App_Constants;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -59,12 +60,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             dropDown.DataTextField = "TripPeriodAttributeDisplayName";
             dropDown.DataValueField = "TripPeriodAttributeID";
             dropDown.DataBind();
-            dropDown.Items.Insert(0, "-Select-");
-            dropDown.Items.Insert(1, "Current Trip");
-            dropDown.Items.Insert(2, "Last Trip");
-            dropDown.Items.Insert(3, "Last Days");
-            dropDown.Items.Insert(4, "Last Month");
-            dropDown.Items.Insert(5, "Custom Date");
 
             dropDown.SelectedIndex = 0;
         }
@@ -75,16 +70,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (sender != null)
             {
                 DropDownList selectedControl = (sender as DropDownList);
-                string control = selectedControl.ID;
-                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase) 
-                    || selectedControl.SelectedValue.Equals("Current Trip", StringComparison.OrdinalIgnoreCase);
+                bool isReset = ! ( selectedControl.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.OrdinalIgnoreCase)
+                    || selectedControl.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.OrdinalIgnoreCase)
+                    || selectedControl.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.OrdinalIgnoreCase));
+                
                 bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
-                ControlsToEnableDisable(control, isDatePicker, isReset);
+                
+                ControlsToEnableDisable(selectedControl, isDatePicker, isReset);
             }
         }
 
-        private void ControlsToEnableDisable(string control, bool isDatePicker = false, bool isReset = false)
+        private void ControlsToEnableDisable(DropDownList selectedControl, bool isDatePicker = false, bool isReset = false)
         {
+            string control = selectedControl.ID;
             switch (control)
             {
                 case "ddlPeriod1":
@@ -99,6 +97,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod1.Visible = !isDatePicker;
                         divPeriod11.Visible = isDatePicker;
                         divPeriod12.Visible = isDatePicker;
+                        if(!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod1, selectedControl.SelectedItem.Text);
+                        }
                     }
 
                     break;
@@ -115,6 +117,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod2.Visible = !isDatePicker;
                         divPeriod21.Visible = isDatePicker;
                         divPeriod22.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod2, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod3":
@@ -130,6 +136,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod3.Visible = !isDatePicker;
                         divPeriod31.Visible = isDatePicker;
                         divPeriod32.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod3, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod4":
@@ -145,6 +155,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod4.Visible = !isDatePicker;
                         divPeriod41.Visible = isDatePicker;
                         divPeriod42.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod4, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod5":
@@ -160,6 +174,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod5.Visible = !isDatePicker;
                         divPeriod51.Visible = isDatePicker;
                         divPeriod52.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod5, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod6":
@@ -174,6 +192,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod6.Visible = !isDatePicker;
                         divPeriod61.Visible = isDatePicker;
                         divPeriod62.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod6, selectedControl.SelectedItem.Text);
+                        }
                     }
 
                     break;
@@ -223,11 +245,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
             try
             {
-                tripPeriodAttributes = ApiHelper.RestApiAccess.GetTripPeriodAttributes();
+                tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes();
             }
             catch (Exception ex)
             {
-                
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return tripPeriodAttributes;
         }
@@ -247,6 +269,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
                 }
+                //ToDO
+
                 //foreach (ListItem item in ddlProperty.Items)
                 //{
                 //    if (item.Value != "-1")
@@ -280,6 +304,52 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private void SetPlaceHolderString(TextBox textBox, string periodAttribute)
+        {
+            string placeHolderText = "";
+            if(periodAttribute.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-550";
+            }
+            if (periodAttribute.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-999";
+            }
+            if (periodAttribute.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-18";
+            }
+            textBox.Attributes.Add("placeholder", placeHolderText);
+        }
+
+        private void CheckValueRange(DropDownList dropDownList, TextBox textBox)
+        {
+            string periodAttribute = dropDownList.SelectedItem.Text;
+            int min = 1,max = 0;
+
+            if (periodAttribute.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                max = 550;
+            }
+            if (periodAttribute.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                max = 999;
+            }
+            if (periodAttribute.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                max = 18;
+            }
+            if (!string.IsNullOrEmpty(textBox.Text) && Convert.ToInt32(textBox.Text) < min)
+            {
+                textBox.Text = min.ToString();
+            }
+            if (!string.IsNullOrEmpty(textBox.Text) && Convert.ToInt32(textBox.Text) > max)
+            {
+                textBox.Text = max.ToString();
+            }
+
         }
     }
 }
