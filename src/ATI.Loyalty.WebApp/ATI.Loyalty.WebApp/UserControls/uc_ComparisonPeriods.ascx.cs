@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             //Setting the period attribute values
-            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
+            Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView.TripSummaryView tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView.TripSummaryView();
             if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
             {
                 ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
