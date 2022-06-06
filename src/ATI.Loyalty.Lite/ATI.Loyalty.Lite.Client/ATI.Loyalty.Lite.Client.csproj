@@ -393,7 +393,7 @@
     <Compile Include="Entities\PromoTransaction.cs" />
     <Compile Include="Entities\PromoTransactionsDetail.cs" />
     <Compile Include="Interfaces\IBucketsBalancesDetailView.cs" />
-    <Compile Include="ServiceClientConnection\HALoSideCarServiceClient.cs" />
+    <Compile Include="ServiceClientConnection\ATILoyaltyLiteServiceClient.cs" />
     <Compile Include="Entities\BucketTypes.cs" />
     <Compile Include="Installer.cs">
       <SubType>Component</SubType>

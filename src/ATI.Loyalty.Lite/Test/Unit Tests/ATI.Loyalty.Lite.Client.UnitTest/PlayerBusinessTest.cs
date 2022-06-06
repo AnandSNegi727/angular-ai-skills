@@ -4,9 +4,10 @@ using Moq;
 using HALo.SideCar.Client.Interfaces;
 using HALo.SideCar.Entity;
 using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System.Collections.Generic;
 using HALo.SideCar.Client;
+using ATI.Loyalty.Lite.Client;
 
 namespace SideCar.Client.UnitTest
 {

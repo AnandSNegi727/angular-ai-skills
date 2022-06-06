@@ -51,6 +51,15 @@ function isDate(txtDate) {
     return true;
 };
 
+function isNumberKey(evt) {
+
+    var regex = new RegExp("^[0-9]+$");
+    var str = String.fromCharCode(!evt.charCode ? evt.which : evt.charCode);
+    if (!regex.test(str)) {
+        return false;
+    }
+};
+
 function isNumber(event, allowDot, senderId) {
     if (event != undefined && (event.keyCode == 46 || event.keyCode == 8 || event.keyCode == 9
     || event.keyCode == 27 || event.keyCode == 13

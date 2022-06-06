@@ -70,7 +70,7 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.DataBind();
             PopulateProperty(lstPropertyGroupsExclude);
         }
-        private void PopulateProperty(ListBox lstBox)
+        private void PopulateProperty(ListBox lstBox, List<TripsModelsRef.Property> propertyIds = null)
         {
             short interfaceId = -1;
             List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
@@ -78,10 +78,21 @@ namespace ATI.Loyalty.WebApp
             {
                 interfaceId = (Int16)lstLoyaltyInterface.Where(x => x.InterfaceName == "Trip").FirstOrDefault().InterfaceId;
             }
-            var dsProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
-            if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
+            List<TripsModelsRef.Property> availableProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
+            List<TripsModelsRef.Property> validAvailableProperties = availableProperties;
+            if (availableProperties != null && availableProperties.Any())
             {
-                lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
+                if(propertyIds != null && propertyIds.Any())
+                {
+                    foreach(var property in propertyIds)
+                    {
+                        if(availableProperties.Where(x => x.PropertyId == property.PropertyId).Any())
+                        {
+                            validAvailableProperties = validAvailableProperties.Where(x => x.PropertyId != property.PropertyId).ToList();
+                        }
+                    }
+                }
+                lstBox.DataSource = validAvailableProperties.OrderBy(p => p.PropertyName);
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
@@ -305,7 +316,7 @@ namespace ATI.Loyalty.WebApp
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            PopulateProperty(lstPropertyGroupsExclude);
+            PopulateProperty(lstPropertyGroupsExclude,tripPropertyGroup.PropertyGroupsProperties);
             lstPropertyGroupsInclude.DataSource = tripPropertyGroup.PropertyGroupsProperties;
             lstPropertyGroupsInclude.DataTextField = "PropertyName";
             lstPropertyGroupsInclude.DataValueField = "PropertyId";

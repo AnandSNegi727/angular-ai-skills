@@ -3,7 +3,7 @@ using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System;
@@ -15,7 +15,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     /// <summary>
     /// View Model, bind with the Player Card Swipe to Pick Up Tickets.

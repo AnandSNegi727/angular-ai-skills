@@ -392,7 +392,7 @@
     <Compile Include="ReasonCodeInfo.cs" />
     <Compile Include="Restriction.cs" />
     <Compile Include="RunningBalance.cs" />
-    <Compile Include="ServiceInterface\IHALoSideCarService.cs" />
+    <Compile Include="ServiceInterface\IATILoyaltyLiteService.cs" />
     <Compile Include="SetClientVersionRequest.cs" />
     <Compile Include="SetClientVersionResponse.cs" />
     <Compile Include="SmsType.cs" />

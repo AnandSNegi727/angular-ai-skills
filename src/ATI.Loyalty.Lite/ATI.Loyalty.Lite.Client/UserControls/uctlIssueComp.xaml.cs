@@ -6,8 +6,8 @@ using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Business.Enums;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Business.Enums;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -27,7 +27,7 @@ using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using PropertyInfo = HALo.SideCar.Entity.PropertyInfo;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlIssueComp.xaml
@@ -653,7 +653,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             if (cmbCompType.ItemsSource != null && cmbCompType.SelectedValue != null)
             {
-                if (((Entity.TypeInfo)cmbCompType.SelectedValue).TypeID.Equals(0)) return;
+                if (((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID.Equals(0)) return;
                 IsLoad = true;
                 ResetControls(true);
                 BindOutlets();
@@ -874,7 +874,7 @@ namespace HALo.SideCar.Client.UserControls
             proc.StartInfo.UseShellExecute = false;
             string prntTemplate = ClientManager.AccountDetails.UniversalId.Trim() + "$" + transactionId + "$" + userName + "$" + autheriser + "$" + formId + "$" + isDcomp + "$" + compCount + "$" + outletId; ;
 
-            proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetHALoConnectionString() + "] [" + prntTemplate + "] [C]";
+            proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + prntTemplate + "] [C]";
             proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
             if (!File.Exists(proc.StartInfo.FileName))
             {
@@ -989,7 +989,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 if (cmbCompType.ItemsSource != null)
                 {
-                    var outletTypeId = ((Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
+                    var outletTypeId = ((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     var propertyId = Convert.ToInt64(cmbProperty.SelectedValue);
                     var lstOutlets = new List<Outlet>();
 
@@ -1635,7 +1635,7 @@ namespace HALo.SideCar.Client.UserControls
                     App.CompValue = totalCompValue;
                     App.CompItemId = selectedCompItem.ID;
                     App.OutletId = outletId;
-                    App.CompTypeId = ((Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
+                    App.CompTypeId = ((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     ClientManager.OverrideType = ClientManager.OverRideType.IssueComp;
                     ClientManager.SecondaryAuthOperation = AUTHOPERATION_ISSUECOMP;
                     this.issueComp.Visibility = System.Windows.Visibility.Visible;
@@ -1927,9 +1927,9 @@ namespace HALo.SideCar.Client.UserControls
 
         private void AutocompleteDropdowns(CompItemSearch compItemSearch)
         {
-            cmbCompType.SelectedItem = cmbCompType.Items.Cast<Entity.TypeInfo>().Select(item => item).ToList().FirstOrDefault(x => x.TypeID == compItemSearch.CompTypeId);
+            cmbCompType.SelectedItem = cmbCompType.Items.Cast<HALo.SideCar.Entity.TypeInfo>().Select(item => item).ToList().FirstOrDefault(x => x.TypeID == compItemSearch.CompTypeId);
             cmbCompType_SelectionChanged(null, null);
-            cmbProperty.SelectedItem = cmbProperty.Items.Cast<Entity.PropertyInfo>().Select(item => item).ToList().FirstOrDefault(x => x.PropertyId == compItemSearch.PropertyId); ;
+            cmbProperty.SelectedItem = cmbProperty.Items.Cast<HALo.SideCar.Entity.PropertyInfo>().Select(item => item).ToList().FirstOrDefault(x => x.PropertyId == compItemSearch.PropertyId); ;
             cmbProperty_SelectionChanged(null, null);
             cmbOutlet.SelectedItem = cmbOutlet.Items.Cast<Outlet>().Select(item => item).ToList().FirstOrDefault(x => x.ID == compItemSearch.OutletId);
             cmbOutlet_SelectionChanged(null, null);
