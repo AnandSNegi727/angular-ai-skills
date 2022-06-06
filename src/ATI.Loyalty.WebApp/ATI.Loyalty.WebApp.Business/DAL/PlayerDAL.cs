@@ -23,6 +23,8 @@ using System.Xml.Serialization;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Common.Shared.Enum;
+using System.Linq;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -454,19 +456,17 @@ namespace ATI.Loyalty.WebApp.Business
 
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
-                    var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId); 
-                    foreach (var flag in playerFlags)
-                    {
-                        if (flag == PlayerFlagType.Credit.GetDescription())
-                            objPlayerInfo.IsCredit = true;
-                        if (flag == PlayerFlagType.CreditLimited.GetDescription())
-                            objPlayerInfo.IsLimited = true;
-                    }
+                    var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+
+                    objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -489,7 +489,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerFlagTypes", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
             return playerFlags;
         }
@@ -1910,16 +1910,13 @@ namespace ATI.Loyalty.WebApp.Business
                 if (playerID != 0)
                 {
                     var playerFlags = GetPlayerFlagTypes(playerID);
-                    foreach (var flag in playerFlags)
-                    {
-                        if (flag == PlayerFlagType.Wallet.GetDescription())
-                            result = true;
-                    }
+                    result = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x=> x.Equals(PlayerFlagType.Wallet.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayer_WalletAccountInfo", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
 
             return result;

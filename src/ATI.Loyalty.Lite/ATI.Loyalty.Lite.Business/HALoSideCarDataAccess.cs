@@ -2304,13 +2304,10 @@ namespace HALo.SideCar.Business
                 objAcc.EnrollmentTypeMasterID = objInf.EnrollmentTypeMasterID;
 
                 var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(PlayerId));
-                foreach (var flag in playerFlags)
-                {
-                    if (flag == PlayerFlagType.Credit.GetDescription())
-                        objAcc.IsCredit = true;
-                    if (flag == PlayerFlagType.CreditLimited.GetDescription())
-                        objAcc.IsLimited = true;
-                }
+                objAcc.IsCredit = !playerFlags.IsNullOrEmpty() 
+                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                objAcc.IsLimited = !playerFlags.IsNullOrEmpty() 
+                    && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
 
                 #endregion
 
@@ -17207,13 +17204,8 @@ namespace HALo.SideCar.Business
                 if (playerID != 0)
                 {
                     var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
-                    foreach (var flag in playerFlags)
-                    {
-                        if (flag == PlayerFlagType.Wallet.GetDescription())
-                        {
-                            result = true;
-                        }
-                    }
+                    result = !playerFlags.IsNullOrEmpty()
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
