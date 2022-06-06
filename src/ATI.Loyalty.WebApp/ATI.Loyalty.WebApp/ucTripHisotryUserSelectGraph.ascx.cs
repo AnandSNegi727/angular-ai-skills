@@ -23,6 +23,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -165,6 +166,8 @@ namespace ATI.Loyalty.WebApp
 		/// </summary>
 		private void BindDateRange()
 		{
+			 var dateRanges =  ApiHelper.RestApiAccess.GetAllPeriodAttributes();
+
 			ddldbTripsDateRange.DataSource = Enum.GetValues(typeof(DateFilter))
 													.Cast<DateFilter>()
 													.ToDictionary(i => (int)i, i => string.Concat(i.ToString().Select(x => Char.IsUpper(x) ? " " + x : x.ToString())));

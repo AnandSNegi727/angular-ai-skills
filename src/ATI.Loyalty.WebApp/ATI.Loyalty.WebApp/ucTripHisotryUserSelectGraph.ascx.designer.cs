@@ -60,24 +60,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnExport;
 
         /// <summary>
-        /// tdTripDdlRatingType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
-
-        /// <summary>
-        /// ddlProperty control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
-
-        /// <summary>
         /// ddldbTripsDateRange control.
         /// </summary>
         /// <remarks>
@@ -139,6 +121,24 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar dbTripCalendarTo;
+
+        /// <summary>
+        /// tdTripDdlRatingType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList tdTripDdlRatingType;
+
+        /// <summary>
+        /// ddlProperty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ListBox ddlProperty;
 
         /// <summary>
         /// ddlBucket control.

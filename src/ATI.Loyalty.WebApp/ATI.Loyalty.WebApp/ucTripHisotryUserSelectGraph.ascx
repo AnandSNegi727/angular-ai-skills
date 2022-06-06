@@ -2,17 +2,6 @@
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.ListControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 <%@ Register TagPrefix="igE" Namespace="Infragistics.Web.UI.EditorControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 
-
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.UltraChart.Resources.Appearance" TagPrefix="igchartprop" %>
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.UltraChart.Data" TagPrefix="igchartdata" %>
-<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
-<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
 <asp:UpdatePanel ID="updTrips" runat="server">
@@ -20,26 +9,15 @@
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
                 <div class="card card-widget">
-
-                 <%--   <div class="card-header">
-                        <h3 class="card-title">Player Trip History</h3>
-                        <div class="card-tools">
-                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                <i class="fas fa-expand"></i>
-                            </button>
-                        </div>
-                    </div>--%>
-
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
                                 <span style="color: black;">Loading Grid, Please Wait...</span>
                             </div>
                         </div>
-                        <div id="dbTripTabs" class="row form-group">
-                           <%-- <div class="col col-md">
-                                <div id="dbTripSetGraph" class="btn btn-sm btn-block btn-info">Hide Graph Setting </div>
-                            </div>--%>
+                        
+                        <%-- TODO : need to revisit --%>
+                        <div id="dbTripTabs" class="row form-group displayNone" >
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
                                     CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
@@ -51,11 +29,44 @@
                                 <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="Export" />
                             </div>
                         </div>
-                        <div id="divdbTripDropDown">
-                            <div class="row form-group">
-                                <div class="col-2 col-md-2">                                  
-                                        <div class="form-group">
-                                            Rating Type
+
+
+                        <div id="divdbTripDropDown" class="row">
+                            <div class="col-2 col-md-2">
+                                Date Range
+                                    <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
+                                    </asp:DropDownList>
+
+                                <div id="divdbTripsCustomDate" style="display: none;">
+                                    <div class="dbTripStatic50">
+                                        <label class='dbTripsLabel'>From</label>
+                                    </div>
+                                    <asp:TextBox ID="txtdbTripsCustomFrom" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
+                                    <img id="imgdbTripsStart" runat="server" onclick="dbTripShowCal('dbTripCalendarStart');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
+                                    <div style="z-index: 999; background-color: Aqua;">
+                                        <igE:WebMonthCalendar ID="dbTripCalendarStart" runat="server" ChangeMonthToDateClicked="true"
+                                            CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
+                                            StyleSetName="Default" Width="100px" ClientIDMode="Static">
+                                            <ClientEvents SelectionChanged="set_txtdbTripsCustomFrom" />
+                                        </igE:WebMonthCalendar>
+                                    </div>
+                                    <div class="dbTripStatic50">
+                                        <label class='dbTripsLabel'>To</label>
+                                    </div>
+                                    <asp:TextBox ID="txtdbTripsCustomTo" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
+                                    <img id="imgdbTripsTo" runat="server" onclick="dbTripShowCal('dbTripCalendarTo');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
+                                    <div style="z-index: 999; background-color: Aqua;">
+                                        <igE:WebMonthCalendar ID="dbTripCalendarTo" runat="server" ChangeMonthToDateClicked="true"
+                                            CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
+                                            StyleSetName="Default" Width="100px" ClientIDMode="Static">
+                                            <ClientEvents SelectionChanged="set_txtdbTripsCustomTo" />
+                                        </igE:WebMonthCalendar>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-2 col-md-2">
+                                Rating Type
                                     <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
                                         <asp:ListItem Value="dbTripSlot" Text="Slot"></asp:ListItem>
                                         <asp:ListItem Value="dbTripTable" Text="Table"></asp:ListItem>
@@ -63,66 +74,27 @@
                                         <asp:ListItem Value="dbTripOther" Text="Other"></asp:ListItem>
                                         <asp:ListItem Value="dbTripAll" Text="All" Selected="True"></asp:ListItem>
                                     </asp:DropDownList>
-                                        </div>                                   
-                                </div>
-                                <div class="col-3 col-md-3">
-                                     <div class="form-group">
-
-                                        Property                                        
-                                          <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-                                         </div>
-                                </div>
-                                <div class="col-2 col-md-2">
-                                    <div class="form-group">
-                                            Date Range
-                                    <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
-                                    </asp:DropDownList>
-                                        </div>
-                                        <div id="divdbTripsCustomDate" style="display: none;">
-                                            <div class="dbTripStatic50">
-                                                <label class='dbTripsLabel'>From</label>
-                                            </div>
-                                            <asp:TextBox ID="txtdbTripsCustomFrom" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                            <img id="imgdbTripsStart" runat="server" onclick="dbTripShowCal('dbTripCalendarStart');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                            <div style="z-index: 999; background-color: Aqua;">
-                                                <igE:WebMonthCalendar ID="dbTripCalendarStart" runat="server" ChangeMonthToDateClicked="true"
-                                                    CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                                    StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                                    <ClientEvents SelectionChanged="set_txtdbTripsCustomFrom" />
-                                                </igE:WebMonthCalendar>
-                                            </div>
-                                            <div class="dbTripStatic50">
-                                                <label class='dbTripsLabel'>To</label>
-                                            </div>
-                                            <asp:TextBox ID="txtdbTripsCustomTo" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                            <img id="imgdbTripsTo" runat="server" onclick="dbTripShowCal('dbTripCalendarTo');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                            <div style="z-index: 999; background-color: Aqua;">
-                                                <igE:WebMonthCalendar ID="dbTripCalendarTo" runat="server" ChangeMonthToDateClicked="true"
-                                                    CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                                    StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                                    <ClientEvents SelectionChanged="set_txtdbTripsCustomTo" />
-                                                </igE:WebMonthCalendar>
-                                            </div>
-                                        </div>
-                                </div>
-                                <div class="col-3 col-md-3">
-                                        <div class="form-group">
-                                            Bucket                                        
-                                            <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-                                        </div>
-                                </div>
-                                <div class="col-2 col-md-2 p-3">
-                                   <div class="btn-group btn-group-sm p-1">
-                                       <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
-                                       <button type="button" class="btn btn-secondary">
-                                           <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                       </button>
-                                    </div>
-                                </div>
-
+                            </div>
+                            <div class="col-3 col-md-3">
+                                Property  <br />                                      
+                               <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
                             </div>
 
-
+                            <%-- TODO need to re-visit for below code --%>
+                            <div class="col-3 col-md-3 displayNone">
+                                <div class="form-group">
+                                    Bucket                                        
+                                    <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
+                                </div>
+                            </div>
+                            <div class="col-2 col-md-2 p-3">
+                                <div class="btn-group btn-group-sm p-1">
+                                    <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                    <button type="button" class="btn btn-secondary">
+                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                         <div id="divdbTripGraph">
                             <div style="overflow: hidden;" id="DivHeaderRow">
