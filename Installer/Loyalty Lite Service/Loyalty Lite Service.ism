@@ -6251,8 +6251,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_WEBSITE_NAME_VALID</td><td>"False"</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
 		<row><td>KBINSTALLED</td><td>FALSE</td><td/></row>
-		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
-		<row><td>MsiLogging</td><td>voicewarmupx</td><td/></row>
+		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>		
 		<row><td>NEW_WEBSITE</td><td>1</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
 		<row><td>NewProperty10</td><td>0</td><td/></row>
