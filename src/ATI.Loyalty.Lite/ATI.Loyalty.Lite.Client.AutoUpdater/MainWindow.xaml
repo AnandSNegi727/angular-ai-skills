@@ -1,7 +1,7 @@
-﻿<Window x:Class="HALo.SideCar.Client.AutoUpdater.MainWindow"
+﻿<Window x:Class="ATI.Loyalty.Lite.Client.AutoUpdater.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:dc="clr-namespace:HALo.SideCar.Client.AutoUpdater.ViewModels"
+        xmlns:dc="clr-namespace:ATI.Loyalty.Lite.Client.AutoUpdater.ViewModels"
         Title="Loyalty Lite Auto Update" Height="180" Width="700" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Icon="logo.ico">
     <Window.DataContext>
         <dc:MainWindowViewModel/>

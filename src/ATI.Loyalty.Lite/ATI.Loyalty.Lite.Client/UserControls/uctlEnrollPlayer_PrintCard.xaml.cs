@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ using HALo.SideCar.Client.Utilities;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlEnrollPlayer_PrintCard.xaml
@@ -79,7 +79,7 @@ namespace HALo.SideCar.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.EnrollmentnewUniversalPlayerId.Trim() + "] [] [" + count + "]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {

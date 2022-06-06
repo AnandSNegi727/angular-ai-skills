@@ -116,12 +116,12 @@ namespace HALo.SideCar.Entity
         [DataMember]
         public long DetailID { get; set; }
         /// <summary>
-        /// Gets or sets the name of the flex rule.
+        /// Gets or sets the name of the rewards rule.
         /// </summary>
         /// <value>
-        /// The name of the flex rule.
+        /// The name of the rewards rule.
         /// </value>
         [DataMember]
-        public string FlexRuleName { get; set; }
+        public string RewardsRuleName { get; set; }
     }
 }

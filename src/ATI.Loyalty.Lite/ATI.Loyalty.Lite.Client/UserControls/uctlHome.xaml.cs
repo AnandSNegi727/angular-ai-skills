@@ -18,10 +18,10 @@ using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.AppCode;
+using ATI.Loyalty.Lite.Client.AppCode;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.MessageHelper;
 using ATI.Loyalty.Lite.Client.Resource;
 using HALo.SideCar.Client.Utilities;
@@ -30,9 +30,9 @@ using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
-using static HALo.SideCar.Client.Manager.ClientManager;
+using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// 
@@ -1557,7 +1557,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             CollapseMenu();
                             this.SetProfitabilityTabVisibility();
-                            PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
+                           ATI.Loyalty.PlayerPin.PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
                             if (objPin != null && !String.IsNullOrWhiteSpace(objPin.Pin))
                             {
                                 ADGroupFunctions function = objFunctions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_RESETPIN);

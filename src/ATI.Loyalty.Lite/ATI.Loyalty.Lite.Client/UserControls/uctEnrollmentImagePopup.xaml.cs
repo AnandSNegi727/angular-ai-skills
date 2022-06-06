@@ -1,4 +1,4 @@
-﻿using HALo.SideCar.Client.Manager;
+﻿using ATI.Loyalty.Lite.Client.Manager;
 using System.Windows;
 using System.Windows.Controls;
 

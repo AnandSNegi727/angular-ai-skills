@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlHotelReservation"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlHotelReservation"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls"
+        xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
         xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"  
         mc:Ignorable="d" 
         Height="Auto" Width="Auto" Loaded="UctlHotelReservation_OnLoaded">

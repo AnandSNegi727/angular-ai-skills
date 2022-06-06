@@ -11,7 +11,7 @@ using System.Windows.Media;
 using Ati.Buckets.Models.Enums;
 using Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -19,7 +19,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Delegate adjustBucketValuesdel
@@ -377,7 +377,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (properties != null && properties.Count > 0 && dict.Value)
                 {
-                    List<Entity.PropertyInfo> localProperties = properties.Where(p => p.PBTPromoMethod.Equals(LOCAL_PROPERTY)).ToList();
+                    List<HALo.SideCar.Entity.PropertyInfo> localProperties = properties.Where(p => p.PBTPromoMethod.Equals(LOCAL_PROPERTY)).ToList();
                     foreach (var property in localProperties.ToList())
                         properties.Remove(property);
 
@@ -389,7 +389,7 @@ namespace HALo.SideCar.Client.UserControls
                 }
 
                 properties = properties.OrderBy(m => m.PropertyName).ToList();
-                properties.Insert(0, new Entity.PropertyInfo { PropertyId = 0, PropertyName = "--Select Property--" });
+                properties.Insert(0, new HALo.SideCar.Entity.PropertyInfo { PropertyId = 0, PropertyName = "--Select Property--" });
 
                 PropertyComboBox.ItemsSource = properties;
                 PropertyComboBox.DisplayMemberPath = PARAM_PROPERTY_NAME;

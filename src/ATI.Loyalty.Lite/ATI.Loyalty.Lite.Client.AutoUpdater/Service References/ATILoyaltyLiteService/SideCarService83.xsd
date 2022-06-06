@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="InterfacesEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="InvalidAppID" />
+      <xs:enumeration value="OasisLoyaltyWeb" />
+      <xs:enumeration value="LoyaltyLite" />
+      <xs:enumeration value="LoyaltyLiteService" />
+      <xs:enumeration value="UniMerge" />
+      <xs:enumeration value="OfferImport" />
+      <xs:enumeration value="MassImport" />
+      <xs:enumeration value="BulkCardPrint" />
+      <xs:enumeration value="Doorman" />
+      <xs:enumeration value="DoormanService" />
+      <xs:enumeration value="OasisLoyaltyRedemptionClient" />
+      <xs:enumeration value="InventoryCashCheckout" />
+      <xs:enumeration value="OasisLoyaltyCoreToolbox" />
+      <xs:enumeration value="OasisLoyaltyLookup" />
+      <xs:enumeration value="RFactorValidator" />
+      <xs:enumeration value="DeliveryService" />
+      <xs:enumeration value="LoyaltyOutBox" />
+      <xs:enumeration value="OasisLoyaltyGatewayService" />
+      <xs:enumeration value="PatronLogix" />
+      <xs:enumeration value="RewardsService" />
+      <xs:enumeration value="ServiceMonitor" />
+      <xs:enumeration value="SyncService" />
+      <xs:enumeration value="SynchronizerService" />
+      <xs:enumeration value="CRMxTransactionSimulator" />
+      <xs:enumeration value="EncryptIdentity" />
+      <xs:enumeration value="OasisLoyaltyMobileService" />
+      <xs:enumeration value="OasisLoyaltyLoginSyncService" />
+      <xs:enumeration value="LoyaltyAssist" />
+      <xs:enumeration value="OasisLoyaltyIntegrationGatewayService" />
+      <xs:enumeration value="OasisLoyaltyIntegrationGatewayMonitor" />
+      <xs:enumeration value="LoyaltyPrint" />
+      <xs:enumeration value="OasisLoyaltyeOffer" />
+      <xs:enumeration value="PromotionViewer" />
+      <xs:enumeration value="OasisLoyaltyTaskCoordinator" />
+      <xs:enumeration value="RewardsPService" />
+      <xs:enumeration value="OasisLoyaltyPromotionWebapp" />
+      <xs:enumeration value="OasisLoyaltyPromotionService" />
+      <xs:enumeration value="SpeedMedia" />
+      <xs:enumeration value="PitBOSS" />
+      <xs:enumeration value="OneLink" />
+      <xs:enumeration value="Kiosk" />
+      <xs:enumeration value="MobileApps" />
+      <xs:enumeration value="Infogenesis" />
+      <xs:enumeration value="Lms" />
+      <xs:enumeration value="Micros" />
+      <xs:enumeration value="Hotel" />
+      <xs:enumeration value="Opera" />
+      <xs:enumeration value="Others" />
+      <xs:enumeration value="Infor" />
+      <xs:enumeration value="SuperPlayMate" />
+      <xs:enumeration value="EGM" />
+      <xs:enumeration value="ATIGateway" />
+      <xs:enumeration value="NonCashGateway" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InterfacesEnum" nillable="true" type="tns:InterfacesEnum" />
+  <xs:simpleType name="TransactionInitiatorsEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Invalid" />
+      <xs:enumeration value="Slots" />
+      <xs:enumeration value="Table" />
+      <xs:enumeration value="Retail" />
+      <xs:enumeration value="Hotel" />
+      <xs:enumeration value="Others" />
+      <xs:enumeration value="CompItem" />
+      <xs:enumeration value="Adjustment" />
+      <xs:enumeration value="BucketAwards" />
+      <xs:enumeration value="CMS" />
+      <xs:enumeration value="PromoOffer" />
+      <xs:enumeration value="BucketAwardExpirationJob" />
+      <xs:enumeration value="BucketBalanceExpirationJob" />
+      <xs:enumeration value="Prize" />
+      <xs:enumeration value="BucketBalancePromoExpirationJob" />
+      <xs:enumeration value="Archive" />
+      <xs:enumeration value="Doorman" />
+      <xs:enumeration value="NonCompItem" />
+      <xs:enumeration value="EventBlock" />
+      <xs:enumeration value="TierBonus" />
+      <xs:enumeration value="Bingo" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TransactionInitiatorsEnum" nillable="true" type="tns:TransactionInitiatorsEnum" />
+  <xs:simpleType name="TransactionInitiatorStatusEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Invalid" />
+      <xs:enumeration value="Issue" />
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Redeem" />
+      <xs:enumeration value="Void" />
+      <xs:enumeration value="Expired" />
+      <xs:enumeration value="Available" />
+      <xs:enumeration value="Update" />
+      <xs:enumeration value="Edited" />
+      <xs:enumeration value="Reprocessed" />
+      <xs:enumeration value="Checkin" />
+      <xs:enumeration value="Checkout" />
+      <xs:enumeration value="Rollover" />
+      <xs:enumeration value="Return" />
+      <xs:enumeration value="Purge" />
+      <xs:enumeration value="Deleted" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TransactionInitiatorStatusEnum" nillable="true" type="tns:TransactionInitiatorStatusEnum" />
+  <xs:simpleType name="TransactionTypesEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Invalid" />
+      <xs:enumeration value="Reward" />
+      <xs:enumeration value="Deposit" />
+      <xs:enumeration value="Adjustment" />
+      <xs:enumeration value="Redeem" />
+      <xs:enumeration value="WATIn" />
+      <xs:enumeration value="WATOut" />
+      <xs:enumeration value="CEPIn" />
+      <xs:enumeration value="CEPOut" />
+      <xs:enumeration value="NCEPIn" />
+      <xs:enumeration value="NCEPOut" />
+      <xs:enumeration value="Earning" />
+      <xs:enumeration value="Expired" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TransactionTypesEnum" nillable="true" type="tns:TransactionTypesEnum" />
+</xs:schema>
