@@ -240,7 +240,7 @@ namespace ATI.Loyalty.WebApp.Business
             return _playerDal.GetSyncPropertyByPropertyIdList(PropertyIdList);
         }
 
-        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
         {
             return _playerDal.GetAvailablePropertiesForPropertyGroups(interfaceId);
         }

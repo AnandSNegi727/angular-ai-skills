@@ -595,7 +595,12 @@ namespace ATI.Loyalty.WebApp
             lblTripCriteriaErrorMessage.ForeColor = Color.Red;
             if (ddlcountry.SelectedValue == GlobalConstants.NEGONE)
             {
-                lblTripCriteriaErrorMessage.Text = "Country is required to save trip criteria settings.";
+                lblTripCriteriaErrorMessage.Text = Localize("COUNTRY_REQUIRED");
+                return false;
+            }
+            if(!HasTripCriteriaChanged())
+            {
+                lblTripCriteriaErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                 return false;
             }
 
@@ -676,6 +681,10 @@ namespace ATI.Loyalty.WebApp
                     if (tripCriteria != null)
                     {
                         if (tripCriteria.Country != null && tripCriteria.Country.CountryCodeMasterID != Convert.ToInt64(ddlcountry.SelectedValue))
+                        {
+                            isChanged = true;
+                        }
+                        else if(Convert.ToInt64(ddlcountry.SelectedValue) > 0)
                         {
                             isChanged = true;
                         }

@@ -142,13 +142,26 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/TripPropertyGroup.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripPropertyGroupPage = this.Page as TripPropertyGroup;
+                if (tripPropertyGroupPage != null && !tripPropertyGroupPage.IsPropertyGroupUnChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
             else
             {
                 DoLinkActivation(selected.ID);
             }
         }
 
-        private void DoLinkActivation(string selectedLinkButtonId)
+        public void DoLinkActivation(string selectedLinkButtonId)
         {
             btnTrip.CssClass = "nav-link";
             btnTripCriteria.CssClass = "nav-link";
@@ -196,7 +209,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripViews:
                     btnTripViews.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
@@ -246,7 +259,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripViews:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:

@@ -1212,6 +1212,32 @@ namespace ATI.Loyalty.WebApp.Business
             return lstPhoneTypeInfo;
         }
 
+        private  List<Ati.Buckets.Models.BO.TripConfiguration.Property> ReadPropertyData(IDataReader dataReader)
+        {
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstPropertyData = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+            try
+            {
+                if (dataReader != null)
+                {
+                    while (dataReader.Read())
+                    {
+                        var objPropertyData = new Ati.Buckets.Models.BO.TripConfiguration.Property
+                        {
+                            PropertyName = DataParser.GetSafeString(dataReader, "PropertyName", string.Empty),
+                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0)
+                        };
+
+                        lstPropertyData.Add(objPropertyData);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ReadPropertyData", "PlayerDAL", ex.Message);
+            }
+            return lstPropertyData;
+        }
+
         /// <summary>
         /// Reads the player email information.
         /// </summary>
@@ -1570,23 +1596,26 @@ namespace ATI.Loyalty.WebApp.Business
             return dsSysnc;
         }
 
-        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
         {
-            DataSet ds = new DataSet();
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> propertyList = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);            
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PropertyGroupsNonOverlappingProperties_sel");
             db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
             try
             {
-                ds = db.ExecuteDataSet(dbCommand);
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    propertyList = ReadPropertyData(dataReader);
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
             }
 
-            return ds;
+            return propertyList;
         }
 
         public List<LoyaltyInterface> GetLoyaltyInterfaces()
