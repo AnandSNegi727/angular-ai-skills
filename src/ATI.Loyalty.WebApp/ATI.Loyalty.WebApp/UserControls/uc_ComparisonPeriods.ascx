@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ComparisonPeriods.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_ComparisonPeriods" %>
-
+<script src="../JS/utility.js"></script>
 <div id="dvProgress" style="position: absolute; top: 50%; left: 35%; width: 127px; height: auto; z-index: 500; display: none;">
     <table style="height: 53px; width: 36px;">
         <tr>
@@ -36,7 +36,7 @@
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:TextBox ID="txtPrecision" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" 
+                        onkeypress="return isNumberKey(event)"
                         runat="server" ValidationGroup="Save" TextMode="Number" onkeyup="this.value = minmax(this.value, 1, 4)" min="1" max ="4" 
                         TabIndex="2" ToolTip="Used for displaying data in summary and detailed view"></asp:TextBox>
                 </div> 
@@ -55,8 +55,7 @@
                     <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod1" runat="server">
-                    <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm"                         
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod11" runat="server">
@@ -89,8 +88,7 @@
                     <asp:DropDownList ID="ddlPeriod2" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod2" runat="server">
-                    <asp:TextBox ID="txtPeriod2" CssClass="form-control form-control-sm" 
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod2" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod21" runat="server">
@@ -122,8 +120,7 @@
                     <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod3" runat="server">
-                    <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" 
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod31" runat="server">
@@ -155,8 +152,7 @@
                     <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod4" runat="server">
-                    <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" 
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod41" runat="server">
@@ -188,8 +184,7 @@
                     <asp:DropDownList ID="ddlPeriod5" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod5" runat="server">
-                    <asp:TextBox ID="txtPeriod5" CssClass="form-control form-control-sm" 
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod5" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod51" runat="server">
@@ -221,8 +216,7 @@
                     <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod6" runat="server">
-                    <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" 
-                        class="numeric"
+                    <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod61" runat="server">
@@ -321,54 +315,5 @@
     //        console.log(plaintext);
     //    }
     //}
-
-    function isNumber() {
-        // Decimal support.
-        $('.decimal').keydown(function (event) {
-            // Allow special chars + arrows 
-
-            if (event.keyCode == 46 || event.keyCode == 8 || event.keyCode == 9
-                || event.keyCode == 27 || event.keyCode == 13 || event.keyCode == 190 || event.keyCode == 110
-                || (event.keyCode == 65 && event.ctrlKey === true)
-                || (event.keyCode >= 35 && event.keyCode <= 39)) {
-                return;
-            }
-            else {
-                // If it's not a number stop the keypress
-                if (event.shiftKey || (event.keyCode < 48 || event.keyCode > 57) && (event.keyCode < 96 || event.keyCode > 105)) {
-                    event.preventDefault();
-                }
-            }
-        });
-        $(".decimal").bind("paste", function (e) {
-            return false;
-        });
-        $(".decimal").bind("drop", function (e) {
-            return false;
-        });
-        // number support.
-        $('.numeric').keydown(function (event) {
-            // Allow special chars + arrows 
-
-            if (event.keyCode == 46 || event.keyCode == 8 || event.keyCode == 9
-                || event.keyCode == 27 || event.keyCode == 13
-                || (event.keyCode == 65 && event.ctrlKey === true)
-                || (event.keyCode >= 35 && event.keyCode <= 39)) {
-                return;
-            }
-            else {
-                // If it's not a number stop the keypress
-                if (event.shiftKey || (event.keyCode < 48 || event.keyCode > 57) && (event.keyCode < 96 || event.keyCode > 105)) {
-                    event.preventDefault();
-                }
-            }
-        });
-        $(".numeric").bind("paste", function (e) {
-            return false;
-        });
-        $(".numeric").bind("drop", function (e) {
-            return false;
-        });
-    }
 
 </script>

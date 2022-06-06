@@ -323,33 +323,5 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             textBox.Attributes.Add("placeholder", placeHolderText);
         }
-
-        private void CheckValueRange(DropDownList dropDownList, TextBox textBox)
-        {
-            string periodAttribute = dropDownList.SelectedItem.Text;
-            int min = 1,max = 0;
-
-            if (periodAttribute.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                max = 550;
-            }
-            if (periodAttribute.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                max = 999;
-            }
-            if (periodAttribute.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                max = 18;
-            }
-            if (!string.IsNullOrEmpty(textBox.Text) && Convert.ToInt32(textBox.Text) < min)
-            {
-                textBox.Text = min.ToString();
-            }
-            if (!string.IsNullOrEmpty(textBox.Text) && Convert.ToInt32(textBox.Text) > max)
-            {
-                textBox.Text = max.ToString();
-            }
-
-        }
     }
 }
