@@ -239,6 +239,9 @@
                                 </div>
                             </div>
                         </asp:Panel>
+
+                        <asp:HiddenField ID="hdnSelectedTripId" Value="" runat="server" ClientIDMode="Static" />
+
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
                                 <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
