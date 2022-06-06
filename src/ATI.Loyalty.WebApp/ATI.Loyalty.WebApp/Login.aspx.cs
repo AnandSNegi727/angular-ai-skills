@@ -958,8 +958,8 @@ namespace ATI.Loyalty.WebApp
                     if (objPropConfigInfoDtl.CARDPRINTTEMPLATE != null)
                         objPropConfigInfo.CARDPRINTTEMPLATE = objPropConfigInfoDtl.CARDPRINTTEMPLATE;
 
-                    if (objPropConfigInfoDtl.FLEXACTIVE != null)
-                        objPropConfigInfo.FLEXACTIVE = objPropConfigInfoDtl.FLEXACTIVE;
+                    if (objPropConfigInfoDtl.REWARDSACTIVE != null)
+                        objPropConfigInfo.REWARDSACTIVE = objPropConfigInfoDtl.REWARDSACTIVE;
 
                     Session["CofigInfo"] = objPropConfigInfo;
                     //ErrorLoggerDAL.ErrorLog("Session refreshing in Login.aspx", "Property Id and App Time Out", Convert.ToString(Context.Session["DefaultProp"]) + "-" + objPropConfigInfoDtl.AppTimeOut.ToString());

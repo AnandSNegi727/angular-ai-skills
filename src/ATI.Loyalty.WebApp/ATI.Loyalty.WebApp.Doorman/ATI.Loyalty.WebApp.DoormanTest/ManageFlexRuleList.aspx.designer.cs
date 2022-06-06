@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
-    
-    
-    public partial class ManageFlexRuleList {
-        
+namespace DoormanTest
+{
+
+
+    public partial class ManageRewardsRuleList
+    {
+
         /// <summary>
         /// Hidden3 control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden Hidden3;
-        
+
         /// <summary>
         /// personId control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlInputHidden personId;
-        
+
         /// <summary>
         /// btnActive control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnActive;
-        
+
         /// <summary>
         /// btnPendingApproval control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnPendingApproval;
-        
+
         /// <summary>
         /// btnInDevelopment control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnInDevelopment;
-        
+
         /// <summary>
         /// btnInactive control.
         /// </summary>
@@ -65,16 +67,16 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton btnInactive;
-        
+
         /// <summary>
-        /// btnAddFlexRule control.
+        /// btnAddRewardsRule control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnAddFlexRule;
-        
+        protected global::System.Web.UI.WebControls.ImageButton btnAddRewardsRule;
+
         /// <summary>
         /// sm control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager sm;
-        
+
         /// <summary>
         /// UpdatePanel1 control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel UpdatePanel1;
-        
+
         /// <summary>
         /// wdgList control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Infragistics.Web.UI.GridControls.WebDataGrid wdgList;
-        
+
         /// <summary>
         /// person control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace LoungeTest {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton person;
-        
+
         /// <summary>
         /// hidStatus control.
         /// </summary>

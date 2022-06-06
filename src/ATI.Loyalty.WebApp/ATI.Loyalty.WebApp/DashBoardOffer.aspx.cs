@@ -21,8 +21,8 @@ using ATI.Loyalty.Common.Shared.Enum;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
@@ -40,7 +40,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The laws engine total playermod
         /// </summary>
-        private const string LAWS_ENGINE_TOTAL_PLAYERMOD = "LAWS_ENGINE_TOTAL_PLAYERMOD";
+        private const string PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD = "LAWS_ENGINE_TOTAL_PLAYERMOD";
         /// <summary>
         /// The user session data
         /// </summary>
@@ -1423,10 +1423,10 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.Status = 1;
                 patronOffer.RestrictedProperties = propGroupManager.GetSortedPropertiesForOffer(patronOffer.OfferMasterId);
 
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    patronOffer.PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    patronOffer.PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 patronOffer.UserId = objSessionInfo.LoginName;
@@ -1519,10 +1519,10 @@ namespace ATI.Loyalty.WebApp
                 long offerid = Convert.ToInt64(hdnOfferMasterId.Value);
                 int PlayerMode = 0;
                 long _lnPropId = 0;
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
@@ -1575,11 +1575,11 @@ namespace ATI.Loyalty.WebApp
                 int PlayerMode = 0;
                 long _lnPropId = 0;
                 string header = Localize("INFORMATION");
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
 
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
@@ -1649,10 +1649,10 @@ namespace ATI.Loyalty.WebApp
                 string header = Localize("INFORMATION");
                 int PlayerMode = 0;
                 long _lnPropId = 0;
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 long? sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;

@@ -4,10 +4,10 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.Data.Achiever;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class webDataGrid : System.Web.UI.Page
     {

@@ -919,12 +919,12 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PURGEEXCEPTIONDELETE") { ObjGroupPermissionInfo.PURGEEXCEPTIONDELETE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "PURGEEXCEPTIONADD") { ObjGroupPermissionInfo.PURGEEXCEPTIONADD = true; }
 
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTVIEW") { ObjGroupPermissionInfo.FLEXRULELISTVIEW = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTADD") { ObjGroupPermissionInfo.FLEXRULELISTADD = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTEDIT") { ObjGroupPermissionInfo.FLEXRULELISTEDIT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINACTIVE") { ObjGroupPermissionInfo.FLEXRULELISTINACTIVE = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINDADD") { ObjGroupPermissionInfo.FLEXRULELISTINDADD = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINDREMOVE") { ObjGroupPermissionInfo.FLEXRULELISTINDREMOVE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTVIEW") { ObjGroupPermissionInfo.REWARDSRULELISTVIEW = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTADD") { ObjGroupPermissionInfo.REWARDSRULELISTADD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTEDIT") { ObjGroupPermissionInfo.REWARDSRULELISTEDIT = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINACTIVE") { ObjGroupPermissionInfo.REWARDSRULELISTINACTIVE = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINDADD") { ObjGroupPermissionInfo.REWARDSRULELISTINDADD = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "FLEXRULELISTINDREMOVE") { ObjGroupPermissionInfo.REWARDSRULELISTINDREMOVE = true; }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "OVERRIDEREDEEMPLAYERVALUE") { ObjGroupPermissionInfo.OVERRIDEREDEEMPLAYERVALUE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITREDEEMPLAYEROFFERVALUE") { ObjGroupPermissionInfo.EDITREDEEMPLAYEROFFERVALUE = true; }
@@ -997,13 +997,13 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCONTACTINFOTAB") { ObjGroupPermissionInfo.VIEWCONTACTINFOTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGESOCIALTYPES") { ObjGroupPermissionInfo.MANAGESOCIALTYPES = true; }
                         //Entity for Flex rule
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWFLEXRULES") { ObjGroupPermissionInfo.VIEWFLEXRULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPFLEXRULES") { ObjGroupPermissionInfo.VIEWPROPFLEXRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWFLEXRULES") { ObjGroupPermissionInfo.VIEWREWARDSRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPFLEXRULES") { ObjGroupPermissionInfo.VIEWPROPREWARDSRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BUILDPROPRULES") { ObjGroupPermissionInfo.BUILDPROPRULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "APPROVEPROPRULE") { ObjGroupPermissionInfo.APPROVEPROPRULE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "INACTIVATERULES") { ObjGroupPermissionInfo.INACTIVATERULES = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "INACTIVATEPROPRULES") { ObjGroupPermissionInfo.INACTIVATEPROPRULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "COPYFLEXRULES") { ObjGroupPermissionInfo.COPYFLEXRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "COPYFLEXRULES") { ObjGroupPermissionInfo.COPYREWARDSRULES = true; }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "SHOWBUCKETAWARDS") { ObjGroupPermissionInfo.SHOWBUCKETAWARDS = true; }
 
@@ -1468,12 +1468,12 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.ARCHIVEPLAYER = false;
             objGroupPermissionInfo.DONOTARCHIVE = false;
             objGroupPermissionInfo.RECOVERARCHIVEDPLAYER = false;
-            objGroupPermissionInfo.FLEXRULELISTVIEW = false;
-            objGroupPermissionInfo.FLEXRULELISTADD = false;
-            objGroupPermissionInfo.FLEXRULELISTEDIT = false;
-            objGroupPermissionInfo.FLEXRULELISTINACTIVE = false;
-            objGroupPermissionInfo.FLEXRULELISTINDADD = false;
-            objGroupPermissionInfo.FLEXRULELISTINDREMOVE = false;
+            objGroupPermissionInfo.REWARDSRULELISTVIEW = false;
+            objGroupPermissionInfo.REWARDSRULELISTADD = false;
+            objGroupPermissionInfo.REWARDSRULELISTEDIT = false;
+            objGroupPermissionInfo.REWARDSRULELISTINACTIVE = false;
+            objGroupPermissionInfo.REWARDSRULELISTINDADD = false;
+            objGroupPermissionInfo.REWARDSRULELISTINDREMOVE = false;
             objGroupPermissionInfo.VIEWCAMPAIGN = false;
             objGroupPermissionInfo.UPDATECAMPAIGN = false;
             objGroupPermissionInfo.VIEWCAMPAIGNSEGMENT = false;
@@ -1563,7 +1563,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.REMOVEPLAYER = false;
             objGroupPermissionInfo.EDITCAMPAIGNSTATUS = false;
             objGroupPermissionInfo.MODIFYOFFERS = false;
-            objGroupPermissionInfo.COPYFLEXRULES = false;
+            objGroupPermissionInfo.COPYREWARDSRULES = false;
 
             objGroupPermissionInfo.EDITCMSCREDITACCOUNT = false;
 

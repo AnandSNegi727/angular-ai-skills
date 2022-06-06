@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageLoungeCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageLoungeCalendar" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageLoungeCalendar.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageDoormanCalendar" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -328,13 +328,13 @@
                                     <asp:LinkButton ID="btnOverride" runat="server" OnClick="btnOverride_Click" CssClass="nav-link" Text="Manage Override Cost" ToolTip="Manage Override Cost" />
                                 </li>
                                 <li class="nav-item">
-                                    <asp:LinkButton ID="btnManageLounge" runat="server" OnClick="btnManageLounge_Click" CssClass="nav-link" Text="Manage Doorman" ToolTip="Manage Doorman" />
+                                    <asp:LinkButton ID="btnManageDoorman" runat="server" OnClick="btnManageDoorman_Click" CssClass="nav-link" Text="Manage Doorman" ToolTip="Manage Doorman" />
                                 </li>
                                 <li class="nav-item">
-                                    <asp:LinkButton ID="btnManageLoungeTier" runat="server" OnClick="btnManageLoungeTier_Click" CssClass="nav-link" Text="Manage Tiers" ToolTip="Manage Tiers" />
+                                    <asp:LinkButton ID="btnManageDoormanTier" runat="server" OnClick="btnManageDoormanTier_Click" CssClass="nav-link" Text="Manage Tiers" ToolTip="Manage Tiers" />
                                 </li>
                                 <li class="nav-item">
-                                    <asp:LinkButton ID="btnManageLoungeList" runat="server" OnClick="btnManageLoungeList_Click" CssClass="nav-link" Text="Manage Doorman List" ToolTip="Manage Doorman List" />
+                                    <asp:LinkButton ID="btnManageDoormanList" runat="server" OnClick="btnManageDoormanList_Click" CssClass="nav-link" Text="Manage Doorman List" ToolTip="Manage Doorman List" />
                                 </li>
                             </ul>
                         </div>
@@ -362,7 +362,7 @@
                                     </div>
                                     <div class="row form-group">
                                         <div class="col-3 col-md-3 text-left">
-                                            <asp:Label ID="lblSelectLounge" Text="<%$ Resources: LblSelectLoungeTxt %>" runat="server"></asp:Label>
+                                            <asp:Label ID="lblSelectLounge" Text="<%$ Resources: LblSelectDoormanTxt %>" runat="server"></asp:Label>
                                         </div>
                                         <div class="col-6 col-md-6">
                                             <asp:DropDownList ID="ddlLounge" CssClass="form-control form-control-sm searchable" runat="server"
@@ -762,7 +762,7 @@
                         <div class="row card-body form-group" style="margin-top: -20Px;">
                             <div class="col-3 col-md-3">
                                 <div class="row">
-                                    <div><span class="headerBold"><%=Localize("PnlManageLoungeHeading") %></span></div>
+                                    <div><span class="headerBold"><%=Localize("PnlManageDoormanHeading") %></span></div>
                                 </div>
                                 <div class="row">
                                     <asp:TextBox ID="txtFilterLounge" CssClass="form-control form-control-sm" runat="server" onkeyup="filterLounge(this)"></asp:TextBox>

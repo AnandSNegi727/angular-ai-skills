@@ -391,8 +391,8 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtArrival), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtDeparture), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtArrival), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtDeparture), true);
         }
         #endregion
 

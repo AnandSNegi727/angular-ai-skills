@@ -162,7 +162,7 @@
                                                 </ChartAreas>
                                             </asp:Chart>
                                             <asp:ObjectDataSource ID="odsTrendLine" runat="server"
-                                                SelectMethod="GetTrendlineInfos" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL">
+                                                SelectMethod="GetTrendlineInfos" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL">
                                                 <SelectParameters>
                                                     <asp:ControlParameter ControlID="ddlChartViewType" DefaultValue="1"
                                                         Name="viewtypeid" PropertyName="SelectedValue" Type="Int64" />
@@ -180,10 +180,10 @@
                         </div>
 
                         <asp:ObjectDataSource ID="odsHealthViewLookup" runat="server"
-                            SelectMethod="GetHealthViewLookups" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL"></asp:ObjectDataSource>
+                            SelectMethod="GetHealthViewLookups" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL"></asp:ObjectDataSource>
 
                         <asp:ObjectDataSource ID="odsHealthInfo" runat="server"
-                            SelectMethod="GetHealthInfos" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL">
+                            SelectMethod="GetHealthInfos" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL">
                             <SelectParameters>
                                 <asp:ControlParameter ControlID="ddlViewType" DefaultValue="1"
                                     Name="viewtypeid" PropertyName="SelectedValue" Type="Int64" />
@@ -193,7 +193,7 @@
                         </asp:ObjectDataSource>
 
                         <asp:ObjectDataSource ID="odsHealthViewTrendlineLookup" runat="server"
-                            SelectMethod="GetHealthViewTrendlineLookups" TypeName="ATI.Loyalty.Flex.DAL.MonitorDAL"></asp:ObjectDataSource>
+                            SelectMethod="GetHealthViewTrendlineLookups" TypeName="ATI.Loyalty.Rewards.DAL.MonitorDAL"></asp:ObjectDataSource>
                         <asp:HiddenField ID="hidPropertyID" runat="server" />
                         <asp:HiddenField ID="hidAutoRefresh" runat="server" />
 

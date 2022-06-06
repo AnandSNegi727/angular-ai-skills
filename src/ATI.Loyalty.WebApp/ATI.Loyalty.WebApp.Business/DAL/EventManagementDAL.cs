@@ -7,7 +7,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using ATI.Loyalty.WebApp.Business;
 using Entity;
-using ATI.Loyalty.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;

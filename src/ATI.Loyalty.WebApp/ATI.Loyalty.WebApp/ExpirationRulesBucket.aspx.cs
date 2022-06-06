@@ -10,7 +10,7 @@ using BUSINESS;
 using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Utility;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -517,23 +517,23 @@ namespace ATI.Loyalty.WebApp
             lblMessage.ForeColor = System.Drawing.Color.Red;
             if (hidTabName.Value == Localize("Tab1"))
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtExpirationRule, Localize("ReqExpirationNameLocalize"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExpirationRule, Localize("ReqExpirationNameLocalize"), lblMessage)) return false;
                 if (rbtExprOnDate.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtFixedFromDate, Localize("ReqExpirationDate"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtFixedFromTime, Localize("ReqExpirationTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFixedFromDate, Localize("ReqExpirationDate"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFixedFromTime, Localize("ReqExpirationTime"), lblMessage)) return false;
                 }
                 else if (rbtExprOldrThn.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtExprOldrThn, Localize("ErrMsgOlderThan"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExprOldrThn, Localize("ErrMsgOlderThan"), lblMessage)) return false;
                 }
                 else if (rbtExprPlyrInactve.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtExprPlyrInactve, Localize("ReqInactiveValue"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExprPlyrInactve, Localize("ReqInactiveValue"), lblMessage)) return false;
                 }
                 else if (rbtExpBlnceAftr.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtExpBlnceAftr, Localize("ReqNoOfTrips"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtExpBlnceAftr, Localize("ReqNoOfTrips"), lblMessage)) return false;
                 }
                 else if (rbtRecurring.Checked)
                 {
@@ -550,31 +550,31 @@ namespace ATI.Loyalty.WebApp
             {
                 if (rbOneTime.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ReqExpDate"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ReqExpTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ReqExpDate"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ReqExpTime"), lblMessage)) return false;
                 }
                 else if (rbDaily.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
 
                     if (ddlOptions.SelectedValue.Equals("2"))
                     {
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtMontDays, Localize("ReqMonthDay"), lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMontDays, Localize("ReqMonthDay"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
                     }
                     if (ddlOptions.SelectedValue.Equals("3"))
                     {
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ReqRunValue"), lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqStartTime"), lblMessage)) return false;
                     }
 
                 }
                 else if (rbYearly.Checked)
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtMonthDays, Localize("ReqMonthDay"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMonthDays, Localize("ReqMonthDay"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqStartTime"), lblMessage)) return false;
                 }
             }
             return true;
@@ -585,29 +585,29 @@ namespace ATI.Loyalty.WebApp
             lblMessage.ForeColor = System.Drawing.Color.Red;
             if (rbOneTime.Checked)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ScTabDateErrMsg"), lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ScTabTimeErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartDate, Localize("ScTabDateErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtScheduleStartTime, Localize("ScTabTimeErrMsg"), lblMessage)) return false;
             }
             else if (rbDaily.Checked)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
 
                 if (ddlOptions.SelectedValue.Equals("2"))
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
                 }
                 if (ddlOptions.SelectedValue.Equals("3"))
                 {
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
-                    if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRunDays, Localize("ScRunValueErrMsg"), lblMessage)) return false;
+                    if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtStartRollingTime, Localize("ReqScTabStartTime"), lblMessage)) return false;
                 }
             }
             else if (rbYearly.Checked)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtMonthDays, Localize("ReqScTabbMonthDay"), lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqScTabStartTime"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMonthDays, Localize("ReqScTabbMonthDay"), lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtTmDtMonthDatewise, Localize("ReqScTabStartTime"), lblMessage)) return false;
 
             }
             return true;
@@ -1466,8 +1466,8 @@ namespace ATI.Loyalty.WebApp
 
             if (txtMinVal.Text.Length > 0 && txtMaxVal.Text.Length > 0)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtMinVal, Localize("ReqMinValue"), lblError)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtMaxVal, Localize("ReqMaxValue"), lblError)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMinVal, Localize("ReqMinValue"), lblError)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtMaxVal, Localize("ReqMaxValue"), lblError)) return false;
 
                 var minValue = Convert.ToInt32(txtMinVal.Text);
                 var maxValue = Convert.ToInt32(txtMaxVal.Text);

@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp
                 one.PropertyCode = dal.GetPropertyCode(lnPropId);
                 one.PropertyID = lnPropId;
                 ConfigInfo objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
-                one.PlayerMod = (objInfo==null)?0:one.MessageID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                one.PlayerMod = (objInfo==null)?0:one.MessageID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 one.TransactionDateTime = DateTime.Now;
                 one.MessageVersion = "1.0.0";
                 one.TransactionType = "TIERRESET";

@@ -1,4 +1,4 @@
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using BUSINESS.DAL;
 using Entity;
 using System.Collections.Generic;

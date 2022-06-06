@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BUSINESS.DAL
 {
-    public interface IPushPlayerEnrollmentDAL
+    public interface IDeliveryPlayerEnrollmentDAL
     {
         long GetUserTransactionLogTypeId(string userTransactionLogType);
 

@@ -141,6 +141,9 @@
   <data name="Event_Select_Validation" xml:space="preserve">
     <value>Trip Start cannot be saved since it has no configured events. Kindly select event(s).</value>
   </data>
+  <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
   <data name="SAVE" xml:space="preserve">
     <value>Save</value>
   </data>

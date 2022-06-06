@@ -10,7 +10,7 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utitlity;
 using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.DAL
 {

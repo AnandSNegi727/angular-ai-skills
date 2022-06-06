@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Doorman.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -63,11 +63,11 @@ namespace ATI.Loyalty.WebApp
 
             foreach (ListViewDataItem x in LVTier.Items)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtBasis")), "Basis", lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtFactor")), "Factor", lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMinRedemptionTransValue")), "MinRedemptionTransValue", lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMaxRedemptionTransValue")), "MaxRedemptionTransValue", lblMessage)) return false;
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMaxDailyRedemptionValue")), "MaxDailyRedemptionValue", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtBasis")), "Basis", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtFactor")), "Factor", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMinRedemptionTransValue")), "MinRedemptionTransValue", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMaxRedemptionTransValue")), "MaxRedemptionTransValue", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(((TextBox)x.FindControl("txtMaxDailyRedemptionValue")), "MaxDailyRedemptionValue", lblMessage)) return false;
             }
             return true;
         }

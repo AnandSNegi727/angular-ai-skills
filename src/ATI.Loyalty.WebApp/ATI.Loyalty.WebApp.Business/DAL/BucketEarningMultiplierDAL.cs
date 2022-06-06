@@ -23,7 +23,7 @@ namespace BUSINESS.DAL
 
         public long AddOrUpdateMultiplier(BucketEarningMultiplier bucketEarningMultiplier)
         {
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand command = new SqlCommand { CommandText = UspUcPlMultipliersMrg, CommandType = CommandType.StoredProcedure, Connection = connection })
                 {
@@ -143,7 +143,7 @@ namespace BUSINESS.DAL
 
         public bool AddOrUpdateSchedule(BucketEarningMultiplierSchedule schedule)
         {
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand command = new SqlCommand { CommandText = UspUcXPointPointMultiplierScheduleInsert, CommandType = CommandType.StoredProcedure, Connection = connection })
                 {
@@ -445,7 +445,7 @@ namespace BUSINESS.DAL
             List<MultiplierMappedTier> multiplierTiers = new List<MultiplierMappedTier>();
             SqlDataReader reader = null;
 
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {              
                 
 
@@ -578,7 +578,7 @@ namespace BUSINESS.DAL
 
             SqlDataReader reader = null;
             BucketEarningMultiplierSchedule bucketEarningMultiplierSchedule = new BucketEarningMultiplierSchedule();
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand command = new SqlCommand { CommandText = UspUcXPointMultiplierScheduleGet, CommandType = CommandType.StoredProcedure, Connection = connection })
                 {

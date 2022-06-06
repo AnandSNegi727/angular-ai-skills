@@ -30,7 +30,7 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
@@ -157,9 +157,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// </summary>
         private const string PLAYER_CARD_PRINTING = "PlayerCardPrinting";
         /// <summary>
-        /// The flex active configuration
+        /// The rewards active configuration
         /// </summary>
-        private const string FLEX_ACTIVE_CONFIG = "FLEXACTIVE";
+        private const string REWARDS_ACTIVE_CONFIG = "FLEXACTIVE";
         /// <summary>
         /// The property name
         /// </summary>
@@ -655,8 +655,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     #endregion
 
-                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(FLEX_ACTIVE_CONFIG);
-                    if (ObjConfigInfo.FLEXACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
+                    ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(REWARDS_ACTIVE_CONFIG);
+                    if (ObjConfigInfo.REWARDSACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
                     {
                         ListItem one = ddlPlayerInfo.Items.FindByText(ACHIEVERS);
                         if (one != null) ddlPlayerInfo.Items.Remove(one);
@@ -1771,7 +1771,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 //var one = DataMagineDAL.GetLastImage(hidEnrollID.Value, DataMagineDAL.DMDocType.webcam, 200);
                 //if (one != null)
                 //{
-                //    hidHead.Value = ATI.Loyalty.Lounge.Common.Utility.Byte2Image(one);
+                //    hidHead.Value = ATI.Loyalty.Doorman.Common.Utility.Byte2Image(one);
                 //    ImgZoomPlayer.ImageUrl = hidHead.Value;
                 //}
                 //else
@@ -1790,7 +1790,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             //if (hidHead.Value != "")
             //{
-            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Lounge.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
+            //    if (ImageUploadDAL.ImageToDatabase(Convert.ToInt64(Session["PlayerId"]), ATI.Loyalty.Doorman.Common.Utility.Image2Byte(hidHead.Value), new byte[0]) > 0)
             //    {
             //        ImgPhoto.ImageUrl = hidHead.Value;
             //        ScriptManager.RegisterStartupScript(Page, this.GetType(), "Timer", "ImagePopUpCancel();", true);

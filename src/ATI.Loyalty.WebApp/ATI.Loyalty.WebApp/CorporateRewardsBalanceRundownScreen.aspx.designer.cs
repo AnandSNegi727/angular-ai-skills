@@ -222,22 +222,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtEarningAmount;
 
         /// <summary>
-        /// lblFlexRuleID control.
+        /// lblRewardsRuleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblFlexRuleID;
+        protected global::System.Web.UI.WebControls.Label lblRewardsRuleID;
 
         /// <summary>
-        /// txtFlexRuleID control.
+        /// txtRewardsRuleID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFlexRuleID;
+        protected global::System.Web.UI.WebControls.TextBox txtRewardsRuleID;
 
         /// <summary>
         /// lblEarningTransDateTime control.

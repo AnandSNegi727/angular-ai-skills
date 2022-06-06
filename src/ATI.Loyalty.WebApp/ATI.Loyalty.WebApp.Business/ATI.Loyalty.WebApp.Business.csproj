@@ -86,7 +86,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Command.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Command.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-36-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-41-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Enrollment, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Enrollment.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Enrollment.dll</HintPath>
@@ -95,7 +95,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Interfaces.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-17-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-18-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -426,7 +426,7 @@
     <Compile Include="DAL\Interface\IProfitabilityDAL.cs" />
     <Compile Include="DAL\Interface\ISystemSettingsDal.cs" />
     <Compile Include="DAL\Interface\ITransactionTypeDal.cs" />
-    <Compile Include="DAL\IPushPlayerEnrollmentDAL.cs" />
+    <Compile Include="DAL\IDeliveryPlayerEnrollmentDAL.cs" />
     <Compile Include="DAL\LetterTemplateTokenDAL.cs" />
     <Compile Include="DAL\LogoDAL.cs" />
     <Compile Include="DAL\ManageBaseReinvestmentDal.cs" />
@@ -476,7 +476,7 @@
     <Compile Include="DAL\PropertyGroupDAL.cs" />
     <Compile Include="DAL\PropertyNetworkRangeDAL.cs" />
     <Compile Include="DAL\PurgeExceptionDAL.cs" />
-    <Compile Include="DAL\PushPlayerEnrollmentDAL.cs" />
+    <Compile Include="DAL\DeliveryPlayerEnrollmentDAL.cs" />
     <Compile Include="DAL\RainmakerPropertyConfigurationDAL.cs" />
     <Compile Include="DAL\ReportConfigurationDAL.cs" />
     <Compile Include="DAL\ReportFilterDAL.cs" />
@@ -623,7 +623,7 @@
     <Compile Include="Manager\ProgramTypeManager.cs" />
     <Compile Include="Manager\BucketTransactionManager.cs" />
     <Compile Include="Manager\PropertyNetworkRangeManager.cs" />
-    <Compile Include="Manager\PushPlayerEnrollmentManager.cs" />
+    <Compile Include="Manager\DeliveryPlayerEnrollmentManager.cs" />
     <Compile Include="Manager\RainmakerPropertyManager.cs" />
     <Compile Include="Manager\ReportConfigurationManager.cs" />
     <Compile Include="Manager\ReportFilterManager.cs" />

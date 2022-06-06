@@ -20,8 +20,8 @@ using BUSINESS.Utility;
 using BUSINESS.Utitlity;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
@@ -50,9 +50,9 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The override type
         /// </summary>
-        private Flex.Data.UC_X_OverrideType _overrideType
+        private Rewards.Data.UC_X_OverrideType _overrideType
         {
-            get => (Flex.Data.UC_X_OverrideType)ViewState["overrideType"];
+            get => (Rewards.Data.UC_X_OverrideType)ViewState["overrideType"];
             set => ViewState["overrideType"] = value;
         }
 
@@ -1287,7 +1287,7 @@ namespace ATI.Loyalty.WebApp
                     else
                     {
                         pnlPopupValidation.Visible = false;
-                        _overrideType = new Flex.Data.UC_X_OverrideType();
+                        _overrideType = new Rewards.Data.UC_X_OverrideType();
                     }
                 }
             }
@@ -1297,15 +1297,15 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private Flex.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
+        private Rewards.Data.UC_X_OverrideType CheckFunctionAuthorization(OverRideType overRideType)
         {
-            var overrideType = new Flex.Data.UC_X_OverrideType();
+            var overrideType = new Rewards.Data.UC_X_OverrideType();
             try
             {
                 var overrideTypeList = (new OverrideDAL()).GetUC_X_OverrideTypeList((long)overRideType);
                 overrideType = overrideTypeList != null && overrideTypeList.Count > 0
                     ? overrideTypeList[0]
-                    : new Flex.Data.UC_X_OverrideType()
+                    : new Rewards.Data.UC_X_OverrideType()
                     {
                         ShowComment = true,
                         ShowPassword = true,

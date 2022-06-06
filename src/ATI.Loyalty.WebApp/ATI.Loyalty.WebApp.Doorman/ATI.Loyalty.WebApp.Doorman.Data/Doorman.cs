@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace ATI.Loyalty.Lounge.Data
+namespace ATI.Loyalty.Doorman.Data
 {
     public class LocationObject
     {
@@ -12,7 +12,7 @@ namespace ATI.Loyalty.Lounge.Data
         public bool DefaultFlag { set; get; }
     }
 
-    public class LoungeObject
+    public class DoormanObject
     {
         public long ID { set; get; }
         public string Name { set; get; }
@@ -29,7 +29,7 @@ namespace ATI.Loyalty.Lounge.Data
         public string AccessType { get; set; }
     }
 
-    public class LoungeHistObject
+    public class DoormanHistObject
     {
         public long ID { set; get; }
         public string Name { set; get; }
@@ -43,7 +43,7 @@ namespace ATI.Loyalty.Lounge.Data
         public bool Active { set; get; }
     }
 
-    public class LoungePatronsRun
+    public class DoormanPatronsRun
     {
         public long ID { set; get; }
         public long LoungeID { set; get; }

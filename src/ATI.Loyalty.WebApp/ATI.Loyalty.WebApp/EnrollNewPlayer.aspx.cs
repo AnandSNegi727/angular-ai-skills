@@ -4,8 +4,8 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
@@ -1174,7 +1174,7 @@ namespace ATI.Loyalty.WebApp
                         ddlEditDapAccount.DataBind();
                         ddlEditDapAccount.Items.Insert(0, new ListItem("Select Reason", "0"));
 
-                        Flex.DAL.OverrideDAL overridedal = new Flex.DAL.OverrideDAL();
+                        Rewards.DAL.OverrideDAL overridedal = new Rewards.DAL.OverrideDAL();
                         var one = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                         pnlReason.Visible = one.ShowReason;
                         pnlPass.Visible = one.ShowPassword;
@@ -2943,7 +2943,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (PlayerId > 0 && !IsUpdate)
                         {
-                            //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
+                            //Add a Dominant Property for the Enrolled Player. The same is done in PatronLogix while enrolling from Super.
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
                             _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
                         }
@@ -3336,7 +3336,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 string externalPlayerID = string.Empty;
-                Flex.DAL.OverrideDAL overrideDal = new Flex.DAL.OverrideDAL();
+                Rewards.DAL.OverrideDAL overrideDal = new Rewards.DAL.OverrideDAL();
                 overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                 if (overridetype.ShowPassword && overridetype.RequirePassword && (TxtAuthorisationPwd.Text == string.Empty || (overridetype.IsVisibleSecondaryUserAuthorization && overridetype.IsActiveSecondaryUserAuthorization && txtUserID.Text == string.Empty)))
                 {
@@ -3870,12 +3870,7 @@ namespace ATI.Loyalty.WebApp
 
                             #endregion
                         }
-                        //if (PlayerId > 0 && !IsUpdate)
-                        //{
-                        //    //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
-                        //    int propertyId = Session[DEFAULTPROP] != null ? Convert.ToInt32(Session[DEFAULTPROP]) : 0;
-                        //    _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
-                        //}
+                       
                         if (pnlAddress.Visible)
                             address.ForEach(x => x.Save(PlayerId));
                         if (pnlTelephone.Visible)

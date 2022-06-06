@@ -1,8 +1,8 @@
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -131,8 +131,8 @@ namespace ATI.Loyalty.WebApp
         #region Saving & Validation
         private bool ValidTier()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtThreshold, "Tier Point Threshold", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidDecimal(txtRolloverCap, "Rollover Tier Point Cap", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtThreshold, "Tier Point Threshold", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtRolloverCap, "Rollover Tier Point Cap", lblMessage)) return false;
             return true;
         }
 
