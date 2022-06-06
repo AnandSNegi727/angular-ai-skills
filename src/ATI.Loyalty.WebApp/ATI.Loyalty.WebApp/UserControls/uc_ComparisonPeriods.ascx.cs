@@ -269,7 +269,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
                 }
-                //ToDO
+                //TODO will uncomment once completed
 
                 //foreach (ListItem item in ddlProperty.Items)
                 //{

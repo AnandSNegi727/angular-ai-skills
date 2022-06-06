@@ -306,6 +306,8 @@
         else return value;
     }
 
+    //TODO will uncomment once completed
+
     //function isNumberKey(evt,ddl) {
 
     //    var regex = new RegExp("^[a-zA-Z0-9]+$");
@@ -319,6 +321,7 @@
     //        console.log(plaintext);
     //    }
     //}
+
     function isNumber() {
         // Decimal support.
         $('.decimal').keydown(function (event) {

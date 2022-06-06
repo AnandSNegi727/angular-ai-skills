@@ -17,6 +17,9 @@ namespace ATI.Loyalty.WebApp
         #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
+            //TODO 
+
+
             //if (Session["GROUPPERMISSIONS"] != null)
             //{
             //    groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];

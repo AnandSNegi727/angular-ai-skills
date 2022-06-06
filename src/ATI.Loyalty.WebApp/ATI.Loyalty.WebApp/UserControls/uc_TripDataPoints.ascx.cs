@@ -180,14 +180,22 @@ namespace ATI.Loyalty.WebApp
 
         private void BindTripDataPoints()
         {
-            List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints().ToList();
-            lstDoNotDisplay.Items.Clear();
-            if (tripDataPoints != null && tripDataPoints.Count > 0)
+            try
             {
-                lstDoNotDisplay.DataSource = tripDataPoints.OrderBy(t => t.TripDataPointDisplayName);
-                lstDoNotDisplay.DataTextField = "TripDataPointDisplayName";
-                lstDoNotDisplay.DataValueField = "TripDataPointID";
-                lstDoNotDisplay.DataBind();
+
+                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints().ToList();
+                lstDoNotDisplay.Items.Clear();
+                if (tripDataPoints != null && tripDataPoints.Count > 0)
+                {
+                    lstDoNotDisplay.DataSource = tripDataPoints.OrderBy(t => t.TripDataPointDisplayName);
+                    lstDoNotDisplay.DataTextField = "TripDataPointDisplayName";
+                    lstDoNotDisplay.DataValueField = "TripDataPointID";
+                    lstDoNotDisplay.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
     }
