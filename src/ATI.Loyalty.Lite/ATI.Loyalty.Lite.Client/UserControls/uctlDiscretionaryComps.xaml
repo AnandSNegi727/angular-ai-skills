@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlDiscretionaryComps"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlDiscretionaryComps"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,7 +6,7 @@
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2" 
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
-             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls" xmlns:cnvrtr1="clr-namespace:HALo.SideCar.Client.AppCode"
+             xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" xmlns:cnvrtr1="clr-namespace:ATI.Loyalty.Lite.Client.AppCode"
              mc:Ignorable="d" Height="600" Width="950" Background="GhostWhite" Loaded="UserControl_Loaded"  Unloaded="UserControl_Unloaded">
     <Grid>
         <Grid.Resources>

@@ -1,7 +1,7 @@
 using Ati.Buckets.Models.BO.Earnings;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
@@ -14,7 +14,7 @@ using ATI.Loyalty.Common.Shared;
 using SEntity = ATI.Loyalty.Common.Shared.Entity;
 
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerEarnings.xaml

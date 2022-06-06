@@ -209,7 +209,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripViews:
                     btnTripViews.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
@@ -259,7 +259,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripViews:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:

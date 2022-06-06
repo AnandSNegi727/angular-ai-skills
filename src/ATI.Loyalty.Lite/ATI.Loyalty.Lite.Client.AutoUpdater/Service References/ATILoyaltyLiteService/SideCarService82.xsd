@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Point" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Point" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+  <xs:complexType name="PointInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_AllowComps_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Amount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_ApprovedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BucketId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_EnableIdempotencyCheck_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_ExpirationDate_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/System" name="_x003C_ExpirationDto_x003E_k__BackingField" nillable="true" type="q1:DateTimeOffset" />
+      <xs:element name="_x003C_ExternalTransactionDate_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element name="_x003C_ExternalTransactionId_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_GamingDate_x003E_k__BackingField" type="xs:dateTime" />
+      <xs:element name="_x003C_HasDapOverridePermission_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_InterfaceName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsAccountFrozen_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsAdjustment_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsForceUpload_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsVoid_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_MachineId_x003E_k__BackingField" nillable="true" type="xs:int" />
+      <xs:element name="_x003C_OutletId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PlayerId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PostedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_PropertyId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TransId_x003E_k__BackingField" type="xs:long" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System" name="_x003C_TransactionDTO_x003E_k__BackingField" type="q2:DateTimeOffset" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" name="_x003C_TransactionInitiatorId_x003E_k__BackingField" type="q3:TransactionInitiatorsEnum" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" name="_x003C_TransactionTypeId_x003E_k__BackingField" type="q4:TransactionTypesEnum" />
+      <xs:element name="_x003C_UserId_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PointInfo" nillable="true" type="tns:PointInfo" />
+</xs:schema>

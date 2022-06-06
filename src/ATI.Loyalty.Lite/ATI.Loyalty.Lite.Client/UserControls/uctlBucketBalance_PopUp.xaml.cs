@@ -6,11 +6,11 @@ using System.Windows.Data;
 using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using Infragistics.Controls.Grids;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlBucketBalance_PopUp.xaml

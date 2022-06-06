@@ -1,12 +1,12 @@
-using HALo.SideCar.Client.AutoUpdater.BaseClasses;
-using HALo.SideCar.Client.AutoUpdater.Services;
+using ATI.Loyalty.Lite.Client.AutoUpdater.BaseClasses;
+using ATI.Loyalty.Lite.Client.AutoUpdater.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.AutoUpdater.ViewModels
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.ViewModels
 {
     public class ErrorWindowViewModel : ViewModelBase
     {

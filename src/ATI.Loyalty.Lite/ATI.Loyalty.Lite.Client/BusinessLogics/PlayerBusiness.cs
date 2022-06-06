@@ -1,5 +1,6 @@
+using ATI.Loyalty.Lite.Client;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using ScreenScrapingDLL.Class;
