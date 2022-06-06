@@ -183,4 +183,7 @@
   <data name="COUNTRY" xml:space="preserve">
     <value>Country</value>
   </data>
+  <data name="COUNTRY_REQUIRED" xml:space="preserve">
+    <value>Country is required to save trip criteria settings.</value>
+  </data>
 </root>

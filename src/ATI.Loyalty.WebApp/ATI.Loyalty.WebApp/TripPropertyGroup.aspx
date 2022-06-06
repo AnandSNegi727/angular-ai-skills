@@ -58,8 +58,8 @@
                                 <div class="row form-group">
                                     <div class="col-3" runat="server" id="divPropertyGroupSearch">
                                         <asp:DropDownList ID="ddlPropertyGroupSearch" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:ALL %>" Value="All" Selected="true"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:ACTIVE %>" Value="Active"></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:INACTIVE %>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtPropertyGroupSearch" onsearch="SearchMechanism('PropertyGroupSearch')" onkeyup="SearchMechanism('PropertyGroupSearch')" TextMode="Search" runat="server" placeholder="<%$Resources:SEARCH %>"
