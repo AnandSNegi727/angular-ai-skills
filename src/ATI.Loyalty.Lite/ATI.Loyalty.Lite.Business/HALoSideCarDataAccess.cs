@@ -13094,13 +13094,11 @@ namespace HALo.SideCar.Business
                 }
 
                 var playerFlags = GetPlayerExternalFlags(objPlayerInfo.PlayerId);
-                foreach (var flag in playerFlags)
-                {
-                    if (flag == PlayerFlagType.Credit.GetDescription())
-                        objPlayerInfo.IsCredit = true;
-                    if (flag == PlayerFlagType.CreditLimited.GetDescription())
-                        objPlayerInfo.IsLimited = true;
-                }
+                objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty()
+                    && playerFlags.Any(f => f.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty()
+                    && playerFlags.Any(f => f.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+
             }
             catch (Exception ex)
             {
