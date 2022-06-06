@@ -22,62 +22,23 @@ using System.Text;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using BUSINESS.ExtendedBucketModels;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripDetailedView : BasePage
     {
-        //TO DO- will remove commented code which is not required for Detailed View Just UI is updated
+        //TO DO- will remove commented code which is not required for Detailed View --- Updated page level events
 
         #region " Variable, Properties and View State "
 
         //string balance_AdjustmentValue = "7";
-        //string checkIn_Value = "5";
-        //const string BUCKET_VIEWS = "BucketsViews";
-        //const string BUCKET_INFO_KEY = "BucketInfo";
-        //const string USER_SESSION_DATA = "UserSessionData";
+        const char default_tripDataPointType = 'B';
+        const string dateRangeDayValue = "2";
+        const string dateRangeMonthValue = "3";
+        const string dateRangeYearValue = "4";
 
-        //const string TRIP_SESSION_EVENTS = "includedEvents";
-        //const string TRIP_SESSION_BUCKETS = "includedBuckets";
-        //const string BALANCE_ADJUSTMENT_KEY = "Balance Adjustment";
-        //const string CHECK_IN_KEY = "Check In";
-        //public static bool IsTripStartCreate { get; set; }
 
-        //enum ActiveFilter { Active, Inactive, All }
-        //private List<TripsModelsRef.TripEvents> includedEvents
-        //{
-        //    get { return (List<TripsModelsRef.TripEvents>)Session[TRIP_SESSION_EVENTS]; }
-        //    set { Session[TRIP_SESSION_EVENTS] = value; }
-        //}
-
-        //private List<TripsModelsRef.BucketEvents> includedBucketViews
-        //{
-        //    get { return (List<TripsModelsRef.BucketEvents>)Session[TRIP_SESSION_BUCKETS]; }
-        //    set { Session[TRIP_SESSION_BUCKETS] = value; }
-        //}
-
-        //private List<EBBucketInfo> _bucketInfoCollection
-        //{
-        //    get
-        //    {
-        //        List<EBBucketInfo> bucketInfos = ViewState[BUCKET_INFO_KEY] as List<EBBucketInfo>;
-        //        if (bucketInfos.IsNullOrEmpty())
-        //        {
-        //            bucketInfos = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-        //            ViewState[BUCKET_INFO_KEY] = bucketInfos;
-        //        }
-
-        //        return bucketInfos;
-        //    }
-        //    set
-        //    {
-        //        ViewState[BUCKET_INFO_KEY] = value;
-        //    }
-        //}
-
-        //public long SelectedTripId { get; set; }
-
-        //TripConfigManager objTripConfigMgr = new TripConfigManager();
         #endregion
 
         #region " Page Events "
@@ -90,62 +51,23 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        //protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    BindTripData();
-        //    ResetAndBindControls();
-        //}
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            BindAndResetPageControls();
+        }
 
-        //protected void lstTrips_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        //Reset All the Controls
-        //        ResetAndBindControls();
-
-        //        //Get the Selected Trip Details
-        //        long selectedTripID = 0;
-        //        if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
-        //        {
-        //            selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
-        //        }
-        //        TripsModelsRef.TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
-        //        if (tripDetails != null && !string.IsNullOrEmpty(tripDetails.Name))
-        //        {
-        //            txtTripStartTripName.Text = txtTripStartTripName.ToolTip = tripDetails.Name;
-        //            txtTripStartTripDescription.Text = txtTripStartTripDescription.ToolTip = tripDetails.Description;
-        //            txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
-        //            chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
-        //            IsTripStartCreate = true;
-
-        //            //Bind Events
-        //            if (tripDetails.TripsEvents.Count > 0)
-        //            {
-        //                IsTripStartCreate = false;
-        //                ApplyEventFilter(tripDetails);
-        //            }
-
-        //            //Bind Bucketfilter
-        //            if (tripDetails.BucketEvents.Count > 0)
-        //            {
-        //                ApplyBucketEventFilter(tripDetails);
-        //                EnableDisableBuckets(true);
-        //            }
-        //            btnSave.Enabled = true;
-        //        }
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-        //    }
-        //}
-
-        //protected void btnCancel_Click(object sender, EventArgs e)
-        //{
-        //    lstTrips_SelectedIndexChanged(null, null);
-        //}
-
+        protected void ddlDateRange_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtDateRngInput.Text = string.Empty;
+            txtDateRngInput.Visible = false;
+            if (ddlDateRange.SelectedValue.Equals(dateRangeDayValue) 
+                || ddlDateRange.SelectedValue.Equals(dateRangeMonthValue) 
+                || ddlDateRange.SelectedValue.Equals(dateRangeYearValue))
+            {
+                txtDateRngInput.Text = string.Empty;
+                txtDateRngInput.Visible = true;
+            }
+        }
         #endregion
 
         #region " Page level functions "
@@ -595,10 +517,12 @@ namespace ATI.Loyalty.WebApp
             ddlPropertyGroup.Items.Clear();
             ddlRatingType.Items.Clear();
             ddlDateRange.Items.Clear();
-            lstDtaPntNotIncluded.Items.Clear(); 
+            lstDtaPntNotIncluded.Items.Clear();
             lstDtPntIncluded.Items.Clear();
             txtDtaPntNotIncluded.Text = String.Empty;
             txtDtaPntIncluded.Text = String.Empty;
+            txtDateRngInput.Text = string.Empty;
+            txtDateRngInput.Visible = false;
         }
 
         private void BindPropertyGroup()
@@ -615,6 +539,11 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
 
+                    foreach (ListItem bucket in ddlPropertyGroup.Items)
+                    {
+                        bucket.Selected = true;
+                    }
+
                     //foreach (ListItem item in ddlPropertyGroup.Items)
                     //{
                     //    if (item.Value != "-1")
@@ -626,7 +555,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -643,11 +572,16 @@ namespace ATI.Loyalty.WebApp
                     ddlRatingType.DataTextField = "RatingTypeName";
                     ddlRatingType.DataValueField = "RatingTypeID";
                     ddlRatingType.DataBind();
+
+                    foreach (ListItem bucket in ddlRatingType.Items)
+                    {
+                        bucket.Selected = true;
+                    }
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -668,7 +602,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -676,7 +610,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripDataPoints> periodAttributes = ApiHelper.RestApiAccess.GetAllTripDataPoints();
+                List<TripDataPoints> periodAttributes = ApiHelper.RestApiAccess.GetAllTripDataPoints().Where(x => x.TripDataPointType == default_tripDataPointType).ToList();
 
                 lstDtaPntNotIncluded.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
@@ -689,7 +623,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -712,136 +646,204 @@ namespace ATI.Loyalty.WebApp
             return selectedBuckets;
         }
 
+        private void MoveUp()
+        {
+            if (lstDtPntIncluded.Items.Count == 1)
+            {
+                return;
+            }
+
+            if (lstDtPntIncluded.SelectedIndex != -1)
+            {
+                lblErrorMsg.Text = string.Empty;
+                int selectedItemIndex = lstDtPntIncluded.SelectedIndex;
+                List<ListItem> selectedItems = new List<ListItem>();
+                int repositionIndex = 0;
+
+                foreach (ListItem item in lstDtPntIncluded.Items)
+                {
+                    if (item.Selected)
+                    {
+                        selectedItems.Add(item);
+                    }
+                }
+
+                repositionIndex = selectedItemIndex - 1;
+                foreach (ListItem item in selectedItems)
+                {
+                    lstDtPntIncluded.Items.Remove(item);
+                    if (selectedItemIndex != 0)
+                        lstDtPntIncluded.Items.Insert(repositionIndex, item);
+                    repositionIndex++;
+                }
+
+                if (selectedItemIndex == 0)
+                {
+                    repositionIndex = lstDtPntIncluded.Items.Count;
+                    foreach (ListItem item in selectedItems)
+                    {
+                        lstDtPntIncluded.Items.Insert(repositionIndex, item);
+                        repositionIndex++;
+                    }
+                }
+            }
+        }
+
+        private void MoveDown()
+        {
+            if (lstDtPntIncluded.Items.Count == 1)
+            {
+                return;
+            }
+
+            if (lstDtPntIncluded.SelectedIndex != -1)
+            {
+                lblErrorMsg.Text = string.Empty;
+                int selectedItemIndex = lstDtPntIncluded.SelectedIndex;
+                List<ListItem> selectedItems = new List<ListItem>();
+                int repositionIndex = 0;
+                bool isContainLastElement = false;
+                foreach (ListItem item in lstDtPntIncluded.Items)
+                {
+                    if (item.Selected)
+                    {
+                        if (lstDtPntIncluded.Items.IndexOf(item) == lstDtPntIncluded.Items.Count - 1)
+                        {
+                            isContainLastElement = true;
+                        }
+
+                        selectedItems.Add(item);
+                    }
+                }
+
+                repositionIndex = selectedItemIndex + 1;
+                foreach (ListItem item in selectedItems)
+                {
+                    lstDtPntIncluded.Items.Remove(item);
+                }
+
+                repositionIndex = isContainLastElement ? 0 : repositionIndex;
+                foreach (ListItem item in selectedItems)
+                {
+                    lstDtPntIncluded.Items.Insert(repositionIndex, item);
+                    repositionIndex++;
+                }
+            }
+        }
+
+        private void MoveDataPointItems(bool isAdd)
+        {
+            try
+            {
+                if (isAdd)// means if you add items to the right box
+                {
+                    for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (lstDtaPntNotIncluded.Items[i].Selected)
+                        {
+                            lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
+                            lstDtPntIncluded.ClearSelection();
+                            lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
+                        }
+                    }
+                }
+                else // means if you remove items from the right box and add it back to the left box
+                {
+                    for (int i = lstDtPntIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (lstDtPntIncluded.Items[i].Selected)
+                        {
+                            lstDtaPntNotIncluded.Items.Add(lstDtPntIncluded.Items[i]);
+                            lstDtaPntNotIncluded.ClearSelection();
+                            lstDtPntIncluded.Items.Remove(lstDtPntIncluded.Items[i]);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
+        private void MoveAllDataPointItems(bool isAddAll)
+        {
+            try
+            {
+                if (isAddAll)// means if you add ALL items to the right box
+                {
+                    for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
+                        lstDtPntIncluded.ClearSelection();
+                        lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
+                    }
+                }
+                else // means if you remove ALL items from the right box and add it back to the left box
+                {
+                    for (int i = lstDtPntIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        lstDtaPntNotIncluded.Items.Add(lstDtPntIncluded.Items[i]);
+                        lstDtaPntNotIncluded.ClearSelection();
+                        lstDtPntIncluded.Items.Remove(lstDtPntIncluded.Items[i]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
+
         #endregion
 
         #region " List Box Events "
 
         #region Event List Box
-        /// <summary>
-        /// Handles the Click event of the btnRemoveAll control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        //protected void btnRemoveAll_Click(object sender, EventArgs e)
-        //{
-        //    while (lstEventsIncluded.Items.Count != 0)
-        //    {
-        //        for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-        //        {
-        //            lstEventsNotIncluded.Items.Add(lstEventsIncluded.Items[i]);
-        //            lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
-        //            includedEvents = new List<TripsModelsRef.TripEvents>();
-        //        }
-        //    }
-        //    includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-        //    chkCloseTrip.Checked = false;
-        //    chkCloseTrip.Visible = false;
-        //    EnableDisableBuckets(false);
-        //    ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-        //    ClearSearchText();
-        //}
+        protected void btnAddOne_Click(object sender, EventArgs e)
+        {
+            MoveDataPointItems(true);
+        }
 
-        ///// <summary>
-        ///// Handles the Click event of the btnRemoveOne control.
-        ///// </summary>
-        ///// <param name="sender">The source of the event.</param>
-        ///// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        //protected void btnRemoveOne_Click(object sender, EventArgs e)
-        //{
-        //    for (int i = lstEventsIncluded.Items.Count - 1; i >= 0; i--)
-        //    {
-        //        if (lstEventsIncluded.Items[i].Selected)
-        //        {
-        //            if (lstEventsIncluded.Items[i].Value == balance_AdjustmentValue)
-        //            {
-        //                includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-        //                EnableDisableBuckets(false);
-        //                lstBucketsIncluded.Items.Clear();
-        //                lstBucketsNotIncluded.DataSource = GetAllBucketViews().OrderBy(x => x.DisplayName).ToList() ?? new List<EBBucketViewInfo>();
-        //                lstBucketsNotIncluded.DataTextField = "DisplayName";
-        //                lstBucketsNotIncluded.DataValueField = "Id";
-        //                lstBucketsNotIncluded.DataBind();
-        //            }
-        //            if (lstEventsIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
-        //            {
-        //                chkCloseTrip.Checked = false;
-        //                chkCloseTrip.Visible = false;
-        //            }
-        //            ListItem item = lstEventsIncluded.Items[i];
-        //            lstEventsNotIncluded.Items.Add(item);
-        //            lstEventsNotIncluded.ClearSelection();
-        //            lstEventsIncluded.Items.Remove(item);
-        //            includedEvents.Remove(includedEvents.Where(a => a.TripEventID == Convert.ToInt64(item.Value)).FirstOrDefault());
-        //        }
-        //    }
-        //    ClearSearchText();
-        //}
+        protected void btnAddAll_Click(object sender, EventArgs e)
+        {
+            MoveAllDataPointItems(true);
+        }
 
-        ///// <summary>
-        ///// Handles the Click event of the btnAddOne control.
-        ///// </summary>
-        ///// <param name="sender">The source of the event.</param>
-        ///// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        //protected void btnAddOne_Click(object sender, EventArgs e)
-        //{
-        //    for (int i = lstEventsNotIncluded.Items.Count - 1; i >= 0; i--)
-        //    {
-        //        if (lstEventsNotIncluded.Items[i].Selected)
-        //        {
-        //            lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
-        //            if (lstEventsNotIncluded.Items[i].Value.Equals(balance_AdjustmentValue))
-        //            {
-        //                includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-        //                List<BucketViewInfo> buckketViewInfo = new List<EBBucketViewInfo>();
-        //                buckketViewInfo = GetAllBucketViews();
-        //                foreach (var bucketView in buckketViewInfo)
-        //                {
-        //                    includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
-        //                }
-        //                EnableDisableBuckets(true);
-        //                ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-        //            }
-        //            if (lstEventsNotIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
-        //            {
-        //                chkCloseTrip.Checked = true;
-        //                chkCloseTrip.Visible = true;
-        //            }
-        //            includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
-        //            lstEventsIncluded.ClearSelection();
-        //            lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-        //        }
-        //    }
-        //    ClearSearchText();
-        //}
+        protected void btnRemoveOne_Click(object sender, EventArgs e)
+        {
+            MoveDataPointItems(false);
+        }
 
-        ///// <summary>
-        ///// Handles the Click event of the btnAddAll control.
-        ///// </summary>
-        ///// <param name="sender">The source of the event.</param>
-        ///// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        //protected void btnAddAll_Click(object sender, EventArgs e)
-        //{
-        //    while (lstEventsNotIncluded.Items.Count != 0)
-        //    {
-        //        for (int i = 0; i < lstEventsNotIncluded.Items.Count; i++)
-        //        {
-        //            lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
-        //            includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
-        //            lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-        //        }
-        //    }
-        //    includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-        //    List<BucketViewInfo> buckketViewInfo = GetAllBucketViews();
-        //    foreach (var bucketView in buckketViewInfo)
-        //    {
-        //        includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
-        //    }
-        //    chkCloseTrip.Checked = true;
-        //    chkCloseTrip.Visible = true;
-        //    EnableDisableBuckets(true);
-        //    ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-        //    ClearSearchText();
-        //}
+        protected void btnRemoveAll_Click(object sender, EventArgs e)
+        {
+            MoveAllDataPointItems(false);
+        }
+
+        protected void btnUp_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                MoveUp();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        protected void btnDown_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                MoveDown();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+        
         #endregion
 
         #endregion
@@ -933,6 +935,7 @@ namespace ATI.Loyalty.WebApp
             return tripStart;
         }
 
+
         //private long InsertUpdateTripStartData(TripsModelsRef.TripStart tripStart, long selectedTripID, bool isCreateOnly)
         //{
         //    long result = -1;
@@ -962,5 +965,6 @@ namespace ATI.Loyalty.WebApp
         //}
 
         #endregion
+
     }
 }

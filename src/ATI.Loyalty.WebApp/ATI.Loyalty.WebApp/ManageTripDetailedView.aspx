@@ -7,6 +7,8 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="cpScripts" runat="server">
+    <script src="js/jquery.limitkeypress.min.js" type="text/javascript"></script>
+
     <style type="text/css">
         .multiselect-container {
             width: 404px !important;
@@ -21,16 +23,20 @@
             position: relative;
         }
 
-            .pnlExtSelectBuckt span {
+        .pnlExtSelectBuckt span {
                 position: absolute;
                 top: -14px;
                 left: 7px;
                 background: #ffff;
             }
-
     </style>
 
     <script type="text/javascript">
+
+        $(document).ready(function () {
+            $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
+        });
+
         $(document).ready(function () {
             RenderMultiSelectDropDownProperty();
             $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
@@ -188,7 +194,10 @@
                                                             <asp:Label ID="lblDateRange" runat="server" Text="Date Range"></asp:Label>
                                                         </div>
                                                         <div class="col-4 col-md-4">
-                                                            <asp:DropDownList ID="ddlDateRange" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
+                                                            <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
+                                                        </div>
+                                                        <div class="col-4 col-md-4">
+                                                            <asp:TextBox ID="txtDateRngInput" placeholder="Date Range Input" CssClass="numeric form-control form-control-sm" Visible="false" runat="server"></asp:TextBox>
                                                         </div>
                                                     </div>
 
@@ -202,21 +211,21 @@
                                                             </div>
                                                             <div class="col-1 col-md-1 text-center mt-4">
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm">
+                                                                    <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm" OnClick="btnAddOne_Click">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm">
+                                                                    <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm" OnClick="btnAddAll_Click">
                                                             <i class="fa fa-2x fa-angle-double-right text-info"></i>        
                                                                     </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnRemoveAll" runat="server" CssClass="btn btn-sm">
+                                                                    <asp:LinkButton ID="btnRemoveAll" runat="server" CssClass="btn btn-sm" OnClick="btnRemoveAll_Click">
                                                             <i class="fa fa-2x fa-angle-double-left text-info"></i>
                                                                     </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnRemoveOne" runat="server" CssClass="btn btn-sm">
+                                                                    <asp:LinkButton ID="btnRemoveOne" runat="server" CssClass="btn btn-sm" OnClick="btnRemoveOne_Click">
                                                              <i class="fa fa-2x fa-angle-left text-info"></i>
                                                                     </asp:LinkButton>
                                                                 </div>
@@ -228,12 +237,12 @@
                                                             </div>
                                                             <div class="col-1 col-md-1">
                                                                 <div class="row text-center">
-                                                                    <asp:LinkButton runat="server" ID="btnExtUp"  CssClass="btn btn-sm">
+                                                                    <asp:LinkButton runat="server" ID="btnUp"  CssClass="btn btn-sm" OnClick="btnUp_Click">
                                             <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
                                                                     </asp:LinkButton>
                                                                 </div>
                                                                 <div class="row text-center">
-                                                                    <asp:LinkButton runat="server" ID="btnExtDown"  CssClass="btn btn-sm">
+                                                                    <asp:LinkButton runat="server" ID="btnDown"  CssClass="btn btn-sm" OnClick="btnDown_Click">
                                             <i class="fa fa-che fa-2x fa-chevron-circle-down text-info"></i>
                                                                     </asp:LinkButton>
                                                                 </div>
@@ -249,7 +258,7 @@
                                                 </div>
                                             </div>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
                                                 <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>

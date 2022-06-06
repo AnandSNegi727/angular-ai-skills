@@ -138,10 +138,10 @@
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
                                                 <div class="row form-group">
-                                                    <div class="col-10 col-md-10">
+                                                    <div class="col-11 col-md-11">
                                                         <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                     </div>
-                                                    <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                    <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
                                                         <asp:LinkButton ID="btnAddTrip" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_TRIP_DEFINITION %>" OnClick="BtnAddTripDefinition_Click">
                                                       <i class="fa fa-plus"></i>     
                                                         </asp:LinkButton>
