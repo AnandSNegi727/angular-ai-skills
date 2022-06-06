@@ -171,7 +171,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 foreach (UC_X_Property property in otherBallyPropertyList)
@@ -192,7 +192,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
             }
@@ -205,7 +205,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 
@@ -320,7 +320,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.EnrollForeignPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
         /// <summary>
@@ -1648,7 +1648,7 @@ namespace BUSINESS.SyncPlayer
             try
             {
                 PlayerBLL playerBLL = new PlayerBLL();
-                var addresses = HALoSideCarDataAccess.getPlayerAddress(UniversalPlayerId);
+                var addresses = ATILoyaltyLiteDataAccess.getPlayerAddress(UniversalPlayerId);
 
                 addresses = addresses.Where(X => !X.IsTempAddress || (X.IsTempAddress && X.TempAddressStartDateTime <= DateTime.Now && X.TempAddressEndDateTime >= DateTime.Now)).ToList();
 
@@ -1685,7 +1685,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.GetConvertedAddress";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return plAddresses;
         }

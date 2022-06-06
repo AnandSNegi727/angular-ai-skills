@@ -7,7 +7,7 @@ using HALo.SideCar.Client.Interfaces;
 using Prism.Commands;
 using Prism.Mvvm;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class BucketsBalancesDetailViewModel : BindableBase
     {

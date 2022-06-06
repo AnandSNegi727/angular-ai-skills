@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Restrictions">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnKnown" />
+      <xs:enumeration value="EarningSlotActivity" />
+      <xs:enumeration value="EarningTableActivity" />
+      <xs:enumeration value="EarningRetailActivity" />
+      <xs:enumeration value="EarningHotelActivity" />
+      <xs:enumeration value="EarningOtherRating" />
+      <xs:enumeration value="IssueComp" />
+      <xs:enumeration value="RedeemComp" />
+      <xs:enumeration value="IssueDiscretionaryComp" />
+      <xs:enumeration value="RedeemDiscretionaryComp" />
+      <xs:enumeration value="IssueOffer" />
+      <xs:enumeration value="RedeemOffer" />
+      <xs:enumeration value="DeleteOffer" />
+      <xs:enumeration value="EditPatronData" />
+      <xs:enumeration value="EditContactPreferences" />
+      <xs:enumeration value="PrintCards" />
+      <xs:enumeration value="AdjustBucketBalance" />
+      <xs:enumeration value="IssueBucketAwards" />
+      <xs:enumeration value="RedeemBucketAwards" />
+      <xs:enumeration value="VoidBucketAward" />
+      <xs:enumeration value="AdjustTier" />
+      <xs:enumeration value="AddOrResetPin" />
+      <xs:enumeration value="MergeAccount" />
+      <xs:enumeration value="UnMerge" />
+      <xs:enumeration value="EnrollInGroup" />
+      <xs:enumeration value="LinkUnlinkAccounts" />
+      <xs:enumeration value="KioskAccess" />
+      <xs:enumeration value="IssueEventBlockManagementReservations" />
+      <xs:enumeration value="RsvpEventBlockManagementReservations" />
+      <xs:enumeration value="CorporateRewards" />
+      <xs:enumeration value="AssignHost" />
+      <xs:enumeration value="PeriodicAwards" />
+      <xs:enumeration value="DynamicDiscounts" />
+      <xs:enumeration value="UnlockPin" />
+      <xs:enumeration value="AssignPrimaryHost" />
+      <xs:enumeration value="TransportationManagement" />
+      <xs:enumeration value="PosRedemptions" />
+      <xs:enumeration value="Earnings" />
+      <xs:enumeration value="AddTemporaryAddress" />
+      <xs:enumeration value="PendingEarnings" />
+      <xs:enumeration value="OverflowEarnings" />
+      <xs:enumeration value="PlayerInterest" />
+      <xs:enumeration value="PlayerComment" />
+      <xs:enumeration value="PushPlayerEnrollment" />
+      <xs:enumeration value="ReturnPrize" />
+      <xs:enumeration value="RedeemPrize" />
+      <xs:enumeration value="IssuePrize" />
+      <xs:enumeration value="PlayerInformationSync" />
+      <xs:enumeration value="ViewBucketBalancePopup" />
+      <xs:enumeration value="CapturePatronImage" />
+      <xs:enumeration value="VoidPatronRating" />
+      <xs:enumeration value="AddPromotion" />
+      <xs:enumeration value="VoidBucketTransaction" />
+      <xs:enumeration value="AddOrEditRating" />
+      <xs:enumeration value="EarningDComps" />
+      <xs:enumeration value="VoidOffer" />
+      <xs:enumeration value="ReserveOffer" />
+      <xs:enumeration value="HotelReservation" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Restrictions" nillable="true" type="tns:Restrictions" />
+  <xs:complexType name="ArrayOfRestrictions">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Restrictions" type="tns:Restrictions" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRestrictions" nillable="true" type="tns:ArrayOfRestrictions" />
+</xs:schema>

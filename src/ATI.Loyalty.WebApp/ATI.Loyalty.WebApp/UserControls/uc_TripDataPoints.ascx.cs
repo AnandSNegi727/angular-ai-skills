@@ -1,10 +1,10 @@
-﻿using ATI.Loyalty.WebApp.Business;
+﻿using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
@@ -13,7 +13,10 @@ namespace ATI.Loyalty.WebApp
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!Page.IsPostBack)
+            {
+                BindTripDataPoints();
+            }
         }
 
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
@@ -172,6 +175,27 @@ namespace ATI.Loyalty.WebApp
                     lstDisplay.Items.Insert(repositionIndex, item);
                     repositionIndex++;
                 }
+            }
+        }
+
+        private void BindTripDataPoints()
+        {
+            try
+            {
+
+                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints().ToList();
+                lstDoNotDisplay.Items.Clear();
+                if (tripDataPoints != null && tripDataPoints.Count > 0)
+                {
+                    lstDoNotDisplay.DataSource = tripDataPoints.OrderBy(t => t.TripDataPointDisplayName);
+                    lstDoNotDisplay.DataTextField = "TripDataPointDisplayName";
+                    lstDoNotDisplay.DataValueField = "TripDataPointID";
+                    lstDoNotDisplay.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
         }
     }

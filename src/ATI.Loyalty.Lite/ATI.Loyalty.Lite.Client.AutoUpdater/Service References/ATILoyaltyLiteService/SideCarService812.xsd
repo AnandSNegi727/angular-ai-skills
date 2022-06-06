@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" />
+  <xs:complexType name="ArrayOfPopupProperty">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PopupProperty" nillable="true" type="tns:PopupProperty" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPopupProperty" nillable="true" type="tns:ArrayOfPopupProperty" />
+  <xs:complexType name="PopupProperty">
+    <xs:sequence>
+      <xs:element name="_x003C_PBTPromoMethod_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_PropertyId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PropertyName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PopupProperty" nillable="true" type="tns:PopupProperty" />
+  <xs:complexType name="ArrayOfPlayerBucketBalanceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerBucketBalanceInfo" nillable="true" type="tns:PlayerBucketBalanceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerBucketBalanceInfo" nillable="true" type="tns:ArrayOfPlayerBucketBalanceInfo" />
+  <xs:complexType name="PlayerBucketBalanceInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketAwardBalance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketBalance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_BucketOfferBalance_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_UniversalPromoAwardBalance_x003E_k__BackingField" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerBucketBalanceInfo" nillable="true" type="tns:PlayerBucketBalanceInfo" />
+  <xs:complexType name="ArrayOfBucketBalanceDataStore">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketBalanceDataStore" nillable="true" type="tns:BucketBalanceDataStore" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketBalanceDataStore" nillable="true" type="tns:ArrayOfBucketBalanceDataStore" />
+  <xs:complexType name="BucketBalanceDataStore">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BucketBalanceID" type="xs:long" />
+      <xs:element minOccurs="0" name="BucketID" type="xs:long" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" minOccurs="0" name="BucketType" type="q1:CoreCommonEnums.BucketType" />
+      <xs:element minOccurs="0" name="Frozen" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsFrozen" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocalFrozenDateTimeString" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PlayerID" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyGroupID" type="xs:long" />
+      <xs:element minOccurs="0" name="Salt" type="xs:long" />
+      <xs:element minOccurs="0" name="Sauron" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="TotalBucketBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UpdatedUTCDateTime" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketBalanceDataStore" nillable="true" type="tns:BucketBalanceDataStore" />
+</xs:schema>

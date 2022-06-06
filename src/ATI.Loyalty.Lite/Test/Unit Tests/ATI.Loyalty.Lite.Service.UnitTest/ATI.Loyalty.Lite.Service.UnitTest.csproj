@@ -321,7 +321,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
-    <Compile Include="HALoSideCarServiceTest.cs" />
+    <Compile Include="ATILoyaltyLiteServiceTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

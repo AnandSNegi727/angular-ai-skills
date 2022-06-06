@@ -1,7 +1,7 @@
 using System.Windows.Controls;
 using HALo.SideCar.Client.Interfaces;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for BucketsBalancesDetailView.xaml

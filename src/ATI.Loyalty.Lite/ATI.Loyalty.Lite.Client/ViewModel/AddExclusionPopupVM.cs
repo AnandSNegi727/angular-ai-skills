@@ -8,12 +8,13 @@ using System.Windows;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class AddExclusionPopupVM : ViewModelBase
     {

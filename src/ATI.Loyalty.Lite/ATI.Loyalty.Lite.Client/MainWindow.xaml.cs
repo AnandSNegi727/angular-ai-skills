@@ -1,13 +1,14 @@
 using System;
 using System.Windows;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System.Diagnostics;
 using System.Timers;
-using HALo.ScreenScraper;
-using HALo.SideCar.Client.AppCode;
+using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Lite.Client.AppCode;
 using System.Windows.Forms;
 using System.Windows.Input;
 using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client;
 
 namespace HALo.SideCar.Client
 {

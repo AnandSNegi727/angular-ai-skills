@@ -331,8 +331,8 @@
     <Compile Include="Managers\PlayerManager.cs" />
     <Compile Include="DBNullChecker.cs" />
     <Compile Include="EncryptionUtil.cs" />
-    <Compile Include="HALoSideCarDataAccess.cs" />
-    <Compile Include="Interface\IHALoSideCarDataAccess.cs" />
+    <Compile Include="ATILoyaltyLiteDataAccess.cs" />
+    <Compile Include="Interface\IATILoyaltyLiteDataAccess.cs" />
     <Compile Include="LogDAL.cs" />
     <Compile Include="PlayerInformationSyncManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

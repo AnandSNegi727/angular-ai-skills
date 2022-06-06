@@ -1,5 +1,5 @@
 using HALo.SideCar.Business.DAL;
-using HALo.SideCar.Business.DAL.Interfaces;
+using ATI.Loyalty.Lite.Business.DAL.Interfaces;
 using HALo.SideCar.Business.Interface;
 using System;
 

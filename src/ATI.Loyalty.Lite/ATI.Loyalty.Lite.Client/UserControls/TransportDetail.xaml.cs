@@ -14,7 +14,7 @@ using System.Windows.Shapes;
 using HALo.SideCar.Entity;
 
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for TransportDetail.xaml
