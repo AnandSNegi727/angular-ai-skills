@@ -15,9 +15,9 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using BUSINESS.Utitlity;
 using Entity;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data;
-using ATI.Loyalty.Lounge.DAL;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.Doorman.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp
 		GroupPermissionInfo _objGroupPermission;
 		readonly AwardPrizeReturnDAL _dal = new AwardPrizeReturnDAL();
 		readonly PrizeRedemptionDAL _dalPrizeRedemption = new PrizeRedemptionDAL();
-		readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
+		readonly DoormanDAL _loungeDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 		string prizelst = string.Empty;
 		UC_X_OverrideType overrideType = new UC_X_OverrideType();
 		PlayerManager objPlayerManager = new PlayerManager();
@@ -1301,7 +1301,7 @@ namespace ATI.Loyalty.WebApp
 						objInfo = ConfigDetailsDAL.Get(GlobalConstants.LAWS_ENGINE_TOTAL_PLAYERMOD);
 						if (objInfo != null)
 						{
-							PlayerMode = (int)objPin.PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+							PlayerMode = (int)objPin.PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
 						}
 
 						if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)

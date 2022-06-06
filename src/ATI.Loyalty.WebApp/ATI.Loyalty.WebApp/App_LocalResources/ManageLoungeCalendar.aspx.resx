@@ -231,11 +231,11 @@
   <data name="hdDetail" xml:space="preserve">
     <value>Detail</value>
   </data>
-  <data name="hdValueLounge" xml:space="preserve">
-    <value>Lounge</value>
+  <data name="hdValueDoorman" xml:space="preserve">
+    <value>Doorman</value>
   </data>
-  <data name="hdValueLoungeList" xml:space="preserve">
-    <value>LoungeList</value>
+  <data name="hdValueDoormanList" xml:space="preserve">
+    <value>DoormanList</value>
   </data>
   <data name="hdValueOveride" xml:space="preserve">
     <value>Override</value>
@@ -247,7 +247,7 @@
     <value>Tier</value>
   </data>
   <data name="Heading" xml:space="preserve">
-    <value>Manage Lounge Calendar</value>
+    <value>Manage Doorman Calendar</value>
   </data>
   <data name="InSingleTripTxt" xml:space="preserve">
     <value>In a Single Trip in the last N Days</value>
@@ -312,7 +312,7 @@
   <data name="LblPeakTxt" xml:space="preserve">
     <value>Peak Bucket Cost by Day of Week</value>
   </data>
-  <data name="LblSelectLoungeTxt" xml:space="preserve">
+  <data name="LblSelectDoormanTxt" xml:space="preserve">
     <value>Select Doorman</value>
   </data>
   <data name="lblSubHeader" xml:space="preserve">
@@ -324,11 +324,11 @@
   <data name="LoseDollarsTxt" xml:space="preserve">
     <value>Lose N Dollars</value>
   </data>
-  <data name="LoungeDeletedMsg" xml:space="preserve">
-    <value>Lounge Deleted!</value>
+  <data name="DoormanDeletedMsg" xml:space="preserve">
+    <value>Doorman Deleted!</value>
   </data>
-  <data name="LoungeNameReqErrMsg" xml:space="preserve">
-    <value>Lounge Name is required</value>
+  <data name="DoormanNameReqErrMsg" xml:space="preserve">
+    <value>Doorman Name is required</value>
   </data>
   <data name="M" xml:space="preserve">
     <value>M</value>
@@ -369,7 +369,7 @@
   <data name="PlayerNotFoundErrMsg" xml:space="preserve">
     <value>Player Not Found</value>
   </data>
-  <data name="PnlManageLoungeHeading" xml:space="preserve">
+  <data name="PnlManageDoormanHeading" xml:space="preserve">
     <value>Doorman List</value>
   </data>
   <data name="PnlOverrideHeader" xml:space="preserve">

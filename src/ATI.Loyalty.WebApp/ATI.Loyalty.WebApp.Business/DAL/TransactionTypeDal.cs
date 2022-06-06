@@ -33,7 +33,7 @@ namespace BUSINESS.DAL
             {
                 _logger?.Information("GetDateTimeOffSet executing...");
 
-                using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand sqlCommand = new SqlCommand { CommandText = "dbo.usp_DBServerOffset_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -59,7 +59,7 @@ namespace BUSINESS.DAL
             IDataReader reader = null;
             _logger?.Information("GetTransactionTypes executing...");
 
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand sqlCommand = new SqlCommand { CommandText = "dbo.usp_TransactionTypes_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                 {
@@ -97,7 +97,7 @@ namespace BUSINESS.DAL
             IDataReader reader = null;
             _logger?.Information("GetTransactionInitiators executing...");
 
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand sqlCommand = new SqlCommand { CommandText = "dbo.usp_TransactionInitiators_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                 {
@@ -132,7 +132,7 @@ namespace BUSINESS.DAL
             IDataReader reader = null;
             _logger?.Information("GetTransactionTypes executing...");
 
-            using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
                 using (SqlCommand sqlCommand = new SqlCommand { CommandText = "dbo.usp_PatronBalanceReportTransactionSource_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                 {

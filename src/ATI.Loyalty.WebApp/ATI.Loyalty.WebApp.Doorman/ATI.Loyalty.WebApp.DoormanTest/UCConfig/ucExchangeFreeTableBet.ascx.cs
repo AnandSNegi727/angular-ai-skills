@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucExchangeFreeTableBet : System.Web.UI.UserControl
     {
@@ -35,8 +35,8 @@ namespace LoungeTest
         }
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtEXFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtEXToDate), true);
         }
         private void BindList()
         {
@@ -116,11 +116,11 @@ namespace LoungeTest
         #region Add/Edit/Save/Delete
         private bool ValidConfig()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtChoiceCredit, "Choice Credit Value", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtChoiceCredit, "Choice Credit Value", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, ImageClickEventArgs e)
@@ -129,8 +129,8 @@ namespace LoungeTest
             {
                 ExFreeTableBet one = new ExFreeTableBet();
                 one.Name = txtName.Text;
-                one.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
-                one.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
+                one.FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
+                one.ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
                 one.Code = txtCode.Text;
                 one.ChoiceCreditValue = Convert.ToInt32(txtChoiceCredit.Text);
                 one.ExchangeValue = Convert.ToInt32(txtExchange.Text);

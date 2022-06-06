@@ -1,5 +1,5 @@
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
 using System;
 using System.Web;
 using System.Web.UI;
@@ -31,8 +31,8 @@ namespace ATI.Loyalty.WebApp
         }
         private void BindCalendar()
         {
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXFromDate), true);
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtEXToDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtEXFromDate), true);
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptEXTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtEXToDate), true);
         }
         private void BindList()
         {
@@ -119,10 +119,10 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private bool ValidConfig()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtName, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtExchange, "Free Table Bet Value", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtExpire, "Expire", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtEXFromDate, txtEXFromTime, txtEXToDate, txtEXToTime, "Exchange Datetime", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, EventArgs e)
@@ -131,8 +131,8 @@ namespace ATI.Loyalty.WebApp
             {
                 ExMatchPlay one = new ExMatchPlay();
                 one.Name = txtName.Text;
-                one.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
-                one.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
+                one.FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEXFromDate.Text, txtEXFromTime.Text);
+                one.ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtEXToDate.Text, txtEXToTime.Text);
                 one.Code = txtCode.Text;
                 one.ChoiceCreditValue = Convert.ToInt32(txtChoiceCredit.Text);
                 one.ExchangeValue = Convert.ToInt32(txtExchange.Text);

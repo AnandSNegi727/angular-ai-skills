@@ -7,7 +7,7 @@ using ATI.Loyalty.WebApp.Business;
 using Entity;
 using System.Data.Common;
 using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Flex.DAL.Utilities;
+using ATI.Loyalty.Rewards.DAL.Utilities;
 using BUSINESS.Interfaces;
 
 namespace BUSINESS.DAL

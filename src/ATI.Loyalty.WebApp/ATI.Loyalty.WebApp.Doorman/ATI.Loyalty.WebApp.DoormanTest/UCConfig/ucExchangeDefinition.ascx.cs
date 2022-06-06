@@ -1,11 +1,11 @@
-using ATI.Loyalty.Lounge.Common;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucExchangeDefinition : System.Web.UI.UserControl
     {

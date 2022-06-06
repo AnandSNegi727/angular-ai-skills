@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data.Config;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.Config;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     class ConfigDAL
     {

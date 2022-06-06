@@ -199,7 +199,7 @@ namespace ATI.Loyalty.WebApp
                                 if (row["CurrentTier"].ToString() == "1")
                                 {
                                     Session["FromTier"] = row["TierID"].ToString();
-                                    ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlTier, row["TierID"].ToString());
+                                    ATI.Loyalty.Doorman.Common.Utility.SafeSelectDDL(ddlTier, row["TierID"].ToString());
                                     //ddlTier.SelectedValue = lsitem.Value;
                                 }
                             }

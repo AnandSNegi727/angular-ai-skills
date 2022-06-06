@@ -10,7 +10,7 @@ using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Authentication;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class FakeLogin : System.Web.UI.Page
     {
@@ -20,9 +20,9 @@ namespace LoungeTest
             UserSessionManager objUserSessionManager = new UserSessionManager();
             UserSessionInfo objUserSessionInfo = new UserSessionInfo();
 
-            objUserSessionInfo.Userid = "LoungeTest";
+            objUserSessionInfo.Userid = "DoormanTest";
             objUserSessionInfo.UpdatedDate = DateTime.Now;
-            objUserSessionInfo.UpdatedBy = "LoungeTest";
+            objUserSessionInfo.UpdatedBy = "DoormanTest";
             objUserSessionInfo.LoginDateTime = DateTime.Now;
             objUserSessionInfo.LastActivitydatetime = DateTime.Now;
             objUserSessionInfo.IPAddress = "127.0.0.1";
@@ -30,7 +30,7 @@ namespace LoungeTest
 
             SessionInfo objSessionInfo = new SessionInfo();
             objSessionInfo.SessionId = "1";
-            objSessionInfo.LoginName = "LoungeTest";
+            objSessionInfo.LoginName = "DoormanTest";
             objSessionInfo.ADGroupSites = "1,2,6";
             objSessionInfo.ADGroups = adsgroup;
             objSessionInfo.ADGroupName = "Demo";

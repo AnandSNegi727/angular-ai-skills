@@ -1,13 +1,13 @@
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Flex.DAL.Utilities;
-using ATI.Loyalty.Flex.Data;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 
-namespace ATI.Loyalty.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class BucketViewDAL
     {

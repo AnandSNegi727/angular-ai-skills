@@ -5,9 +5,9 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Flex.Data.Achiever;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Lounge.Common;
+using ATI.Loyalty.Rewards.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Doorman.Common;
 using System.Text;
 
 namespace ATI.Loyalty.WebApp
@@ -106,10 +106,10 @@ namespace ATI.Loyalty.WebApp
         #region Binding Lookup
         private void BindCalendar()
         {
-            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptAVFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtAVFromDate), true);
-            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptAVTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtAVToDate), true);
-            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtFixedFromDate), true);
-            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", ATI.Loyalty.Lounge.Common.Utility.addcalendar(txtFixedToDate), true);
+            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptAVFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtAVFromDate), true);
+            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptAVTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtAVToDate), true);
+            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedFrom", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtFixedFromDate), true);
+            ClientScript.RegisterClientScriptBlock(this.GetType(), "scriptFixedTo", ATI.Loyalty.Doorman.Common.Utility.addcalendar(txtFixedToDate), true);
         }
         private void BindEach()
         {
@@ -305,15 +305,15 @@ namespace ATI.Loyalty.WebApp
                         rbEachSelected.SelectedValue = one.EventRelativeMonthlyConfig.EachSelected.ToString();
                         if (!one.EventRelativeMonthlyConfig.EachSelected)
                         {
-                            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlMonthlyDailyType, one.EventRelativeMonthlyConfig.EveryDayTypeID.ToString());
-                            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlMonthlyOrderType, one.EventRelativeMonthlyConfig.EveryOrderTypeID.ToString());
+                            ATI.Loyalty.Doorman.Common.Utility.SafeSelectDDL(ddlMonthlyDailyType, one.EventRelativeMonthlyConfig.EveryDayTypeID.ToString());
+                            ATI.Loyalty.Doorman.Common.Utility.SafeSelectDDL(ddlMonthlyOrderType, one.EventRelativeMonthlyConfig.EveryOrderTypeID.ToString());
                         }
                         else
                         {
-                            ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlEach, one.EventRelativeMonthlyConfig.EachdayNumber.ToString());
+                            ATI.Loyalty.Doorman.Common.Utility.SafeSelectDDL(ddlEach, one.EventRelativeMonthlyConfig.EachdayNumber.ToString());
                             rblEach.SelectedValue = (one.EventRelativeMonthlyConfig.EachdayNumber - 1).ToString();
                         }
-                        ATI.Loyalty.Lounge.Common.Utility.SafeSelectDDL(ddlEVAnchorMonth, one.EventRelativeMonthlyConfig.AnchorMonthID.ToString());
+                        ATI.Loyalty.Doorman.Common.Utility.SafeSelectDDL(ddlEVAnchorMonth, one.EventRelativeMonthlyConfig.AnchorMonthID.ToString());
                         break;
                 }
             }
@@ -399,12 +399,12 @@ namespace ATI.Loyalty.WebApp
                 one.AchieverID = Convert.ToInt64(hidAchieverID.Value);
                 one.EventScheduleType = (EventScheduleType)Convert.ToInt64(ddlPeriod.SelectedValue);
                 one.EventScheduleFrequencyType = (EventScheduleFrequencyType)Convert.ToInt64(ddlFrequency.SelectedValue);
-                if (one.EventScheduleType == Flex.Data.Achiever.EventScheduleType.Fixed)
+                if (one.EventScheduleType == Rewards.Data.Achiever.EventScheduleType.Fixed)
                 {
                     one.EventFixedConfig = new AVEventFixedConfig();
                     one.EventFixedConfig.EventID = one.ID;
-                    one.EventFixedConfig.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text);
-                    one.EventFixedConfig.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text); ;
+                    one.EventFixedConfig.FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text);
+                    one.EventFixedConfig.ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text); ;
                     one.EventFixedConfig.Active = true;
                     //one.EventFixedConfig = null;
                     one.EventRelativeDailyConfig = null;
@@ -504,8 +504,8 @@ namespace ATI.Loyalty.WebApp
             _av.Description = txtAVDescription.Text;
             // Schedule
             _av.Status = Convert.ToInt64(ddlAVStatus.SelectedValue);
-            _av.FromDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtAVFromDate.Text, txtAVFromTime.Text);
-            _av.ToDate = ATI.Loyalty.Lounge.Common.Utility.CombineDateAndTime(txtAVToDate.Text, txtAVToTime.Text);
+            _av.FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtAVFromDate.Text, txtAVFromTime.Text);
+            _av.ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtAVToDate.Text, txtAVToTime.Text);
             // Criteria
 
             // Coniguration
@@ -541,33 +541,33 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidAV()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtAVName, "Name", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtAVDescription, "Dscription", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtAVFromDate, txtAVFromTime, txtAVToDate, txtAVToTime, "Achiever Schedule", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAVName, "Name", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAVDescription, "Dscription", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtAVFromDate, txtAVFromTime, txtAVToDate, txtAVToTime, "Achiever Schedule", lblMessage)) return false;
             return true;
         }
 
         private bool ValidEV()
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtEventDescription, "Event Description", lblMessage)) return false;
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtEventName, "Event Name", lblMessage)) return false;
-            //if (ATI.Loyalty.Lounge.Common.Utility.IsSelected(ddlTier1, "Tier", lblMessage)) return false;
-            //if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtBaseEarnings, "Base Earnings", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtEventDescription, "Event Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtEventName, "Event Name", lblMessage)) return false;
+            //if (ATI.Loyalty.Doorman.Common.Utility.IsSelected(ddlTier1, "Tier", lblMessage)) return false;
+            //if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtBaseEarnings, "Base Earnings", lblMessage)) return false;
             if ((EventScheduleType)Convert.ToInt64(ddlPeriod.SelectedValue) == EventScheduleType.Fixed)
             {
-                if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtFixedFromDate, txtFixedFromTime, txtFixedToDate, txtFixedToTime, "Fixed Schedule", lblMessage)) return false;
+                if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtFixedFromDate, txtFixedFromTime, txtFixedToDate, txtFixedToTime, "Fixed Schedule", lblMessage)) return false;
             }
             else
             {
                 switch ((EventScheduleFrequencyType)Convert.ToInt64(ddlFrequency.SelectedValue))
                 {
                     case EventScheduleFrequencyType.Daily:
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtDailyPeriodCount, "Every", lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtDailyFromTime, txtDailyToTime, "Daily Time", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtDailyPeriodCount, "Every", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtDailyFromTime, txtDailyToTime, "Daily Time", lblMessage)) return false;
                         break;
                     case EventScheduleFrequencyType.Weekly:
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtWeeklyPeriodCount, "Every", lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtWeeklyFromTime, txtWeeklyToTime, "Weekly Time", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtWeeklyPeriodCount, "Every", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtWeeklyFromTime, txtWeeklyToTime, "Weekly Time", lblMessage)) return false;
                         if (!(chkDay1.Checked || chkDay2.Checked || chkDay3.Checked || chkDay4.Checked || chkDay5.Checked || chkDay6.Checked || chkDay7.Checked))
                         {
                             lblMessage.Text = "You need select at least one day!";
@@ -575,8 +575,8 @@ namespace ATI.Loyalty.WebApp
                         }
                         break;
                     case EventScheduleFrequencyType.Monthly:
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidInt(txtMonthlyPeriodCount, "Every", lblMessage)) return false;
-                        if (ATI.Loyalty.Lounge.Common.Utility.IsValidFromTo(txtMonthlyFromTime, txtMonthlyToTime, "Monthly Time", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtMonthlyPeriodCount, "Every", lblMessage)) return false;
+                        if (ATI.Loyalty.Doorman.Common.Utility.IsValidFromTo(txtMonthlyFromTime, txtMonthlyToTime, "Monthly Time", lblMessage)) return false;
                         break;
                 }
             }
@@ -826,7 +826,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddPlayerSave_Click(object sender, ImageClickEventArgs e)
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
             string externalPlayerID = string.Empty;
             AVEvent oneEvent = _av.AVEvents.Find(x => x.ID == Convert.ToInt64(hidEventID.Value));
             AVEventInvitedPatrons one = new AVEventInvitedPatrons();
@@ -843,7 +843,7 @@ namespace ATI.Loyalty.WebApp
             }
             if ((EventListType)Convert.ToInt64(ddlEventListType.SelectedValue) == EventListType.ActionCriteriaInList)
             {
-                //if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtAddPlayerValue, "Criteria Value", lblAddPlayerMessage)) return;
+                //if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAddPlayerValue, "Criteria Value", lblAddPlayerMessage)) return;
                 one.CriteriaID = Convert.ToInt64(ddlAddPlayerCriteria.SelectedValue);
                 AVCriteria one1 = dal.GetAVCriteria(null, 1).Find(xx => xx.ID == Convert.ToInt64(ddlAddPlayerCriteria.SelectedValue));
                 one.CriteriaValue = (one1.DataEntryType == AVDataEntryType.DropDown) ? ddlAddPlayerValue.Text : txtAddPlayerValue.Text;
@@ -884,7 +884,7 @@ namespace ATI.Loyalty.WebApp
         }
         protected void btnFindPlayerSave_Click(object sender, ImageClickEventArgs e)
         {
-            if (ATI.Loyalty.Lounge.Common.Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
             AVEvent oneEvent = _av.AVEvents.Find(x => x.ID == Convert.ToInt64(hidEventID.Value));
             //long PlayerID = dal.FindPlayerID(txtFindPlayerPlayerID.Text);
             //if (PlayerID == 0)
@@ -1456,16 +1456,16 @@ namespace ATI.Loyalty.WebApp
                         pnlEVAction.Enabled = true;
                     }
                 }
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtDailyToTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtDailyFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtAVToTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtAVFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtFixedFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtFixedToTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtMonthlyToTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtMonthlyFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtWeeklyFromTime);
-                ATI.Loyalty.Lounge.Common.Utility.DisplayTime(txtWeeklyToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtDailyToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtDailyFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtAVToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtAVFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtFixedFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtFixedToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtMonthlyToTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtMonthlyFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtWeeklyFromTime);
+                ATI.Loyalty.Doorman.Common.Utility.DisplayTime(txtWeeklyToTime);
             }
 
         }

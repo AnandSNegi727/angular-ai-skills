@@ -11,7 +11,7 @@ using System.Web.Configuration;
 using Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 #endregion Namespaces
 namespace BUSINESS.DAL

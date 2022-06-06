@@ -10,7 +10,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Globalization;
 using Infragistics.Web.UI.GridControls;
-using ATI.Loyalty.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data;
 using System.Text;
 using System.Reflection;

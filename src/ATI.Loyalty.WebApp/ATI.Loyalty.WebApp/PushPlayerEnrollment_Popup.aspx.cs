@@ -20,7 +20,7 @@ using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class PushPlayerEnrollment_Popup : BasePage
+    public partial class DeliveryPlayerEnrollment_Popup : BasePage
     {
         #region MemberDeclaration
         DataSet dsAddress = new DataSet();
@@ -66,7 +66,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     catch (Exception ex)
                     {
-                        ErrorLoggerDAL.ErrorLog("Page_Load", "PushPlayerEnrollment", ex.Message);
+                        ErrorLoggerDAL.ErrorLog("Page_Load", "DeliveryPlayerEnrollment", ex.Message);
                     }
                 }
                 // Get Permission
@@ -95,7 +95,7 @@ namespace ATI.Loyalty.WebApp
                 Session["hdnEnroll"] = "0";
                 hdnEnroll.Value = "0";
                 BtnEnroll.Enabled = false;
-                divPushErollment.Visible = false;
+                divDeliveryErollment.Visible = false;
                 if (Session["hdnEnroll"].ToString() == "0")
                 {
                     Enroll();
@@ -104,7 +104,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("BtnEnroll_Click", "PushPlayerEnrollment", ex.Message);
+                ErrorLoggerDAL.ErrorLog("BtnEnroll_Click", "DeliveryPlayerEnrollment", ex.Message);
             }
         }
 
@@ -133,7 +133,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPropertType", "PushPlayerEnrollment", ex.Message);
+                ErrorLoggerDAL.ErrorLog("GetPropertType", "DeliveryPlayerEnrollment", ex.Message);
             }
 
         }
@@ -248,7 +248,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("Enroll", "PushPlayerEnrollment", ex.Message);
+                ErrorLoggerDAL.ErrorLog("Enroll", "DeliveryPlayerEnrollment", ex.Message);
             }
             finally
             {
@@ -260,7 +260,7 @@ namespace ATI.Loyalty.WebApp
 
         private void AddUserPlayerTransactionLog(string propertyIds)
         {
-            PushPlayerEnrollmentManager pushPlayerEnrollmentManager = new PushPlayerEnrollmentManager();
+            DeliveryPlayerEnrollmentManager deliveryPlayerEnrollmentManager = new DeliveryPlayerEnrollmentManager();
 
             var  objSessionInfo = (SessionInfo)Session["UserSessionData"];
             var userTransactionLogDetail = new List<UserTransactionLogDetail>()
@@ -275,8 +275,8 @@ namespace ATI.Loyalty.WebApp
             };
 
             int weekNo = GetWeekNo();
-            long userTransactionTypeLogId = pushPlayerEnrollmentManager.GetUserTransactionLogTypeId("Push Player Enrollment- Update");
-            pushPlayerEnrollmentManager.AddUserPlayerTransactionLog(userTransactionTypeLogId, Convert.ToInt64(Session["DefaultProp"]), weekNo, userTransactionLogDetail, objSessionInfo.LoginName);
+            long userTransactionTypeLogId = deliveryPlayerEnrollmentManager.GetUserTransactionLogTypeId("Push Player Enrollment- Update");
+            deliveryPlayerEnrollmentManager.AddUserPlayerTransactionLog(userTransactionTypeLogId, Convert.ToInt64(Session["DefaultProp"]), weekNo, userTransactionLogDetail, objSessionInfo.LoginName);
         }
 
         private int GetWeekNo()

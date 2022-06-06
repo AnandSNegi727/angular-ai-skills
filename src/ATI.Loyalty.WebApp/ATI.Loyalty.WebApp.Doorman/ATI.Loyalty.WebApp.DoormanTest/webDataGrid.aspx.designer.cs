@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
+namespace DoormanTest {
     
     
     public partial class webDataGrid {

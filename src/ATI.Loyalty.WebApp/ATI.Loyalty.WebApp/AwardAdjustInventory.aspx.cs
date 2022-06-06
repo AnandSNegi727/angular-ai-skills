@@ -5,7 +5,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using Entity;
-using ATI.Loyalty.Lounge.DAL;
+using ATI.Loyalty.Doorman.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -25,7 +25,7 @@ namespace ATI.Loyalty.WebApp
         readonly AwardsEventDAL _dalEvent = new AwardsEventDAL();
         readonly AwardsPrizeDetailDAL _dalPrize = new AwardsPrizeDetailDAL();
         readonly AwardsAdjustInventoryDAL _dal = new AwardsAdjustInventoryDAL();
-        readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
+        readonly DoormanDAL _loungeDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 
         private long EventDefinitionId
         {

@@ -258,8 +258,8 @@
 
                         <div class="row form-group">
                             <div class="col-6 col-md-6">
-                                <asp:Label ID="lblFlexRuleID" Text="Rewards Rule ID" runat="server"></asp:Label>
-                                <asp:TextBox ID="txtFlexRuleID" CssClass="form-control form-control-sm" runat="server" ReadOnly="true"></asp:TextBox>
+                                <asp:Label ID="lblRewardsRuleID" Text="Rewards Rule ID" runat="server"></asp:Label>
+                                <asp:TextBox ID="txtRewardsRuleID" CssClass="form-control form-control-sm" runat="server" ReadOnly="true"></asp:TextBox>
 
                             </div>
                             <div class="col-6 col-md-6">

@@ -9,8 +9,8 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.Flex.DAL;
-using ATI.Loyalty.Flex.Data.Achiever;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
 namespace ATI.Loyalty.WebApp
 {

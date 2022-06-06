@@ -142,13 +142,26 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/TripPropertyGroup.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripPropertyGroupPage = this.Page as TripPropertyGroup;
+                if (tripPropertyGroupPage != null && !tripPropertyGroupPage.IsPropertyGroupUnChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
             else
             {
                 DoLinkActivation(selected.ID);
             }
         }
 
-        private void DoLinkActivation(string selectedLinkButtonId)
+        public void DoLinkActivation(string selectedLinkButtonId)
         {
             btnTrip.CssClass = "nav-link";
             btnTripCriteria.CssClass = "nav-link";
@@ -200,12 +213,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     btnTripsDetailView.AddCssClass("active");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     btnTrip.AddCssClass("active");
                     break;
             }
@@ -250,11 +263,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
             }

@@ -1,19 +1,35 @@
-using Api.ResponseModel;
-using Ati.Buckets.Models.BO.TripConfiguration;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Reflection;
+using System.Web;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using CommonSharedRef = ATI.Loyalty.Common.Shared;
+using System.Windows;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.Enums;
+using BUSINESS.Manager;
+using BUSINESS.Utility;
+using Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
+using CommonSharedRef = ATI.Loyalty.Common.Shared;
+using Api.ResponseModel;
+using Ati.Buckets.Models.Enums;
+using System.Text.RegularExpressions;
+using ATI.Loyalty.Rewards.DAL;
+using BUSINESS.DAL;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Common.Shared;
+using Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -67,9 +83,8 @@ namespace ATI.Loyalty.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {
-                    DisableControls();
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                {                    
+                    hidActiveFilter.Value = ActiveFilter.All.ToString();
                     SearchTrips();
                     lblMessageGroup.Text = string.Empty;
 
@@ -152,8 +167,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
             ResetControls();
@@ -292,12 +306,15 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     result = ApiHelper.RestApiAccess.CreateTrip(tripDefinition);
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4&trpId={result}");
+                    hdnSelectedTripId.Value = result.ToString();
+                    //Redirect to trip start page.
+                    uc_ManageTripTabs.DoLinkActivation("btnTripStart");
                 }
 
                 if (result > 0)
                 {
                     SearchTrips();
+
                     lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
                     lstTrips_SelectedIndexChanged(null, null);
 
@@ -375,7 +392,11 @@ namespace ATI.Loyalty.WebApp
                 lblMessageGroup.Text = Localize("SORT_ORDER_SHOULD_NOT_BE_ZERO");
                 return false;
             }
-
+            if(!IsTripDefinitionChanged())
+            {
+                lblMessageGroup.Text = Localize("NO_CHANGES_TO_SAVE");
+                return false;
+            }
             return true;
         }
 
@@ -389,8 +410,8 @@ namespace ATI.Loyalty.WebApp
                     TripsModelsRef.TripDefinition tripDefinition = ApiHelper.RestApiAccess.GetTripById(Convert.ToInt64(lstTrips.SelectedValue));
                     if (tripDefinition != null)
                     {
-                        if (!string.Equals(tripDefinition.Name, txtTripName.Text, StringComparison.OrdinalIgnoreCase)
-                            || !string.Equals(tripDefinition.Description, txtTripDescription.Text, StringComparison.OrdinalIgnoreCase)
+                        if (!string.Equals(tripDefinition.Name, txtTripName.Text.Trim(), StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(tripDefinition.Description, txtTripDescription.Text.Trim(), StringComparison.OrdinalIgnoreCase)
                             || !tripDefinition.TripTypeMasterID.Equals(Convert.ToInt64(ddlTripType.SelectedValue))
                             || !tripDefinition.MaxDays.Equals(Convert.ToInt32(txtMaxDays.Text))
                             || !tripDefinition.InactivityDays.Equals(Convert.ToInt32(txtInactivity.Text))
@@ -435,7 +456,7 @@ namespace ATI.Loyalty.WebApp
             foreach (ListItem item in lstTripPropertiesIncluded.Items)
             {
                 long.TryParse(item.Value, out long id);
-                if (propertyGroups.Any(p => p.ID != id))
+                if (!propertyGroups.Any(p => p.ID != id))
                 {
                     isPropertyChanged = true;
                     break;
