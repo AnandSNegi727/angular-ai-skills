@@ -90,7 +90,7 @@
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod2" runat="server">
                     <asp:TextBox ID="txtPeriod2" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                        class="numeric"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod21" runat="server">
@@ -123,7 +123,7 @@
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod3" runat="server">
                     <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                        class="numeric"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod31" runat="server">
@@ -156,7 +156,7 @@
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod4" runat="server">
                     <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                        class="numeric"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod41" runat="server">
@@ -189,7 +189,7 @@
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod5" runat="server">
                     <asp:TextBox ID="txtPeriod5" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                        class="numeric"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod51" runat="server">
@@ -222,7 +222,7 @@
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod6" runat="server">
                     <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" 
-                        onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                        class="numeric"
                         runat="server"></asp:TextBox>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod61" runat="server">
