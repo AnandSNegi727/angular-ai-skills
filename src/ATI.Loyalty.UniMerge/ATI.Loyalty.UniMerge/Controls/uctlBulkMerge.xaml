@@ -24,8 +24,13 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
                 <Label Content="{Binding UploadLabel, Mode=OneWay}" HorizontalAlignment="Left"  Name="lblCSV" VerticalAlignment="Center"  FontSize="14" Foreground="{StaticResource SideBarTransactionDate}" FontWeight="Bold"/>
-                <TextBox HorizontalAlignment="Left" Text="{Binding Path=FileName,Mode=TwoWay}" Background="{StaticResource WhiteBackground}" IsReadOnly="True" Name="txtCSVPath"  FontSize="18" VerticalAlignment="Center" Height="30" Width="400" Margin="20,5,5,5"></TextBox >
+                <TextBox HorizontalAlignment="Left" Text="{Binding Path=FileName,Mode=TwoWay}" Background="{StaticResource WhiteBackground}" IsReadOnly="True" Name="txtCSVPath"  FontSize="18" VerticalAlignment="Center" Height="30" Width="330" Margin="20,5,5,5"></TextBox >
                 <Button Content="Upload" HorizontalAlignment="Left" Command="{Binding Path=BrowseCommand}" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="SignInButton" Width="90" Height="30" Style="{StaticResource FlatButton}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
+                    </Button.Background>
+                </Button>
+                <Button Content="DownloadSample" HorizontalAlignment="Left" Foreground="{StaticResource WhiteBackground}" BorderThickness="0" Name="DownloadSample" Width="110" Height="30" Style="{StaticResource FlatButton}" Margin="5,5,5,5" Cursor="Hand" ClickMode="Press" Click="DownloadSample_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="/ATI.Loyalty.UniMerge;component/Images/Alert Modal.png" Stretch="UniformToFill"></ImageBrush>
                     </Button.Background>
