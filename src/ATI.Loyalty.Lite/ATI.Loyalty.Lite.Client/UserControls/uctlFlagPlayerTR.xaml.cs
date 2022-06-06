@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +18,7 @@ using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlFlagPlayerTR.xaml

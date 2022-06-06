@@ -4,12 +4,12 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System.ComponentModel;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerGuestPreferences.xaml
@@ -355,7 +355,7 @@ namespace HALo.SideCar.Client.UserControls
             if (e.AddedItems != null && e.AddedItems.Count > 0)
             {
                 ChangeMode(Mode.View);
-                Entity.PreferenceEntity comment = (Entity.PreferenceEntity)e.AddedItems[0];
+                HALo.SideCar.Entity.PreferenceEntity comment = (HALo.SideCar.Entity.PreferenceEntity)e.AddedItems[0];
                 lstPreferences.ItemsSource = comment.CurrentPreferenceDetails;
                 changePropertyByInteraction = false;
                 comboPropertyType.SelectedValue = comment.PropertyID;

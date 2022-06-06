@@ -311,8 +311,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HALoSideCarService.cs" />
-    <Compile Include="IHALoSideCarService.cs" />
+    <Compile Include="ATILoyaltyLiteService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

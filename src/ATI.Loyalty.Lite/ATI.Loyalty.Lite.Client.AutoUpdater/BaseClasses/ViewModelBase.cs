@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace HALo.SideCar.Client.AutoUpdater.BaseClasses
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.BaseClasses
 {
     public abstract class ViewModelBase : INotifyPropertyChanged
     {

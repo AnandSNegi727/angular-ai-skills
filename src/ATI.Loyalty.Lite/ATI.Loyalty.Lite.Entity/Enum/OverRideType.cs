@@ -1,4 +1,4 @@
-namespace HALo.SideCar.Entity.Enum
+namespace ATI.Loyalty.Lite.Entity.Enum
 {
    /// <summary>
         /// Enum OverRideType

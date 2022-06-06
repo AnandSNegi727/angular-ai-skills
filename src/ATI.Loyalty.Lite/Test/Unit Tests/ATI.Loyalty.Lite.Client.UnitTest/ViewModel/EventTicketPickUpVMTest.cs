@@ -1,8 +1,8 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Interfaces;
 using System.Collections.Generic;
 using HALo.SideCar.Entity;

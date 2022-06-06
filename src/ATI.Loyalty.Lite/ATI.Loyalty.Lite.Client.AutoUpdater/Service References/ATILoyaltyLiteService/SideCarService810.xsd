@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Univ" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Univ" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="RatingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="Slots" />
+      <xs:enumeration value="Tables" />
+      <xs:enumeration value="ManSlot" />
+      <xs:enumeration value="ManTable" />
+      <xs:enumeration value="Other" />
+      <xs:enumeration value="Poker" />
+      <xs:enumeration value="Parimutual" />
+      <xs:enumeration value="VoidTable" />
+      <xs:enumeration value="Retail" />
+      <xs:enumeration value="CardSpend" />
+      <xs:enumeration value="Hotel" />
+      <xs:enumeration value="Keno" />
+      <xs:enumeration value="Race" />
+      <xs:enumeration value="Bingo" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RatingType" nillable="true" type="tns:RatingType" />
+</xs:schema>

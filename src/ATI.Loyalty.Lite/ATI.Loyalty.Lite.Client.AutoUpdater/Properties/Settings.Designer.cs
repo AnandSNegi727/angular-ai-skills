@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HALo.SideCar.Client.AutoUpdater.Properties {
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
