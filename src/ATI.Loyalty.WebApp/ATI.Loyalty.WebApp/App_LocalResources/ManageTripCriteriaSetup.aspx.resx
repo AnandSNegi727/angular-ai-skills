@@ -163,7 +163,7 @@
     <value>Trip Type</value>
   </data>
   <data name="TRIP_CRITERIA_SAVED_SUCCESSFULLY" xml:space="preserve">
-    <value>Trip Criteria saved successfully.</value>
+    <value>Trip criteria saved successfully.</value>
   </data>
   <data name="NO_CHANGES_TO_SAVE" xml:space="preserve">
     <value>There are no changes to save.</value>
