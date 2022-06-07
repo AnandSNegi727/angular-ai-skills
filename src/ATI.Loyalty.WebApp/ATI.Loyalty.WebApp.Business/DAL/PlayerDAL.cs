@@ -24,7 +24,6 @@ using Ati.Buckets.Models.BO;
 using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Common.Shared.Enum;
 using System.Linq;
-using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -466,7 +465,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -489,7 +488,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
             return playerFlags;
         }
@@ -1945,7 +1944,7 @@ namespace ATI.Loyalty.WebApp.Business
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
 
             return result;
