@@ -1,8 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/HA.HALo.WebApp.Master"
-    CodeBehind="ManualTierExpiration.aspx.cs" Inherits="HA.HALo.WebApp.ManualTierExpiration" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master"
+    CodeBehind="ManualTierExpiration.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManualTierExpiration" %>
 
 <%@ Import Namespace="System.Data" %>
-<%@ Import Namespace="HA.HALo.WebApp.Business" %>
+<%@ Import Namespace="ATI.Loyalty.WebApp.Business" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <%@ Register Src="ucOverride.ascx" TagName="ucOverride" TagPrefix="uc1" %>

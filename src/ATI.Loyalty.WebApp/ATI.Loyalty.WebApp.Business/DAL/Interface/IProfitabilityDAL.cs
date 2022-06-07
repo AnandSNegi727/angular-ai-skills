@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.DAL.Interface
 {

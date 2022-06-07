@@ -16,13 +16,13 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -39,7 +39,7 @@ using System.Web.UI.WebControls;
 using BusinessTransactionType = BUSINESS.ExtendedBucketModels;
 using DAL = BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 
@@ -95,7 +95,7 @@ namespace HA.HALo.WebApp
             set => ViewState["BucketViewCollection"] = value;
         }
 
-        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.HALOCoreCnnString);
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
 
         protected override void Render(HtmlTextWriter writer)
         {
@@ -879,7 +879,7 @@ namespace HA.HALo.WebApp
             {
                 if (ReassignData != null && ReassignData.Tables.Count > 0)
                 {
-                    String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                     var ratiolist = ReassignData.Tables[0].AsEnumerable().Where(x => x.Field<short>("BucketViewID") == Convert.ToInt16(ddlBucketName.SelectedValue)).FirstOrDefault();
                     var ratio = ratiolist.Field<decimal>("Ratio");
                     short precision = 1;
@@ -1342,7 +1342,7 @@ namespace HA.HALo.WebApp
             {
                 string transactionType = Convert.ToString(ViewState["TransactionType"]).Trim();
                 long propertyId = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 restriction = _exclusionManager.ResolveRestrictionFromTransactionInitiator(transactionType);
                 playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, objGroupPermission.DAPOVERRIDE);
                 isDap = playerRestriction.IsRestricted;

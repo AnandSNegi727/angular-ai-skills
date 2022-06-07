@@ -5,7 +5,7 @@ using System.Text;
 using System.Data;
 using BUSINESS.Interfaces;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class PropertyPlayManager
     {

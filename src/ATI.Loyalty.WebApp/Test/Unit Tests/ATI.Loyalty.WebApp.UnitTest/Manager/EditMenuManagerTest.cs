@@ -2,7 +2,7 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using System.Data;
 
 namespace WebApp.UnitTest.Manager

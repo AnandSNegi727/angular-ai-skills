@@ -5,7 +5,7 @@ using System.Text;
 
 using BUSINESS.DAL;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data;
 
 namespace BUSINESS.Manager

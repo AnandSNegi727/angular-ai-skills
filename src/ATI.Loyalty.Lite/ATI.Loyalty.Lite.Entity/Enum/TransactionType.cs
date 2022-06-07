@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace HALo.SideCar.Entity.Enums
-{
-    
+namespace ATI.Loyalty.Lite.Entity.Enums
+{   
 
         public enum TransactionType
         {

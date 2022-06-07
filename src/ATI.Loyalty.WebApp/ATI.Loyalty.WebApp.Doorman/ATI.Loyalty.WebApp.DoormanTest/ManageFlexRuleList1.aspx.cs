@@ -4,12 +4,12 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data.Rules;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Rules;
 using Infragistics.Web.UI.GridControls;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ManageFlexRuleList1 : System.Web.UI.Page
     {

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPointToCash.aspx.cs" Inherits="HA.HALo.WebApp.ConfigPointToCash" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigPointToCash.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigPointToCash" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
 </asp:Content>
@@ -82,7 +82,7 @@
     </asp:ListView>
     <asp:ObjectDataSource ID="odsTier" runat="server" 
         SelectMethod="GetPointToCashTierList" 
-        TypeName="HA.Flex.DAL.PointToCashDAL">
+        TypeName="ATI.Loyalty.Rewards.DAL.PointToCashDAL">
     </asp:ObjectDataSource>
     <br />
     <asp:Label ID="lblMessage" runat="server" CssClass="GoLeft" 

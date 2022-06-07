@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageExternalCampaigns.aspx.cs" Inherits="HA.HALo.WebApp.ManageExternalCampaigns" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageExternalCampaigns.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageExternalCampaigns" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>

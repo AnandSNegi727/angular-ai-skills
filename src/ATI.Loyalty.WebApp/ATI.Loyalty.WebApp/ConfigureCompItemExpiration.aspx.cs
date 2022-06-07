@@ -4,9 +4,9 @@ using BUSINESS.DAL;
 using BUSINESS.Interfaces;
 using BUSINESS.Manager;
 using ClosedXML;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Doorman.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +15,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CompItemExpiration : System.Web.UI.Page
     {
@@ -298,7 +298,7 @@ namespace HA.HALo.WebApp
             if (IsInvalidInt(txtRunDays, "Frequency")) return false;
             if (IsRequired(txtRunDays, "Schedule for Comp Item Expiration")) return false;
             if (IsRequired(txtIn, "Expired In field")) return false;
-            if (Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtStartRollingTime, "At Time", lblMessage)) return false;
             return true;
         }
 

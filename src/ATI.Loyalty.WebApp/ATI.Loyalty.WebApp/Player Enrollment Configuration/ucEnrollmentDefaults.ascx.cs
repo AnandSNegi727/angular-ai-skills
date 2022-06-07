@@ -11,12 +11,12 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     public partial class ucEnrollmentDefaults : BaseUserControl
     {

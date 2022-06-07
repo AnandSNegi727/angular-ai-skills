@@ -10,10 +10,10 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerTelephone.xaml
@@ -22,6 +22,11 @@ namespace HALo.SideCar.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnTelephonePrimaryID = 0;
+        /// <summary>
+        /// The is credit or limited
+        /// </summary>
+        private bool IsCreditOrLimited = false;
+
         public uctlPlayerTelephone()
         {
             InitializeComponent();
@@ -31,7 +36,13 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    lblTypeRequired.Visibility = Visibility.Collapsed;
+                    lblTelephoneRequired.Visibility = Visibility.Collapsed;
+                    lblStatusRequired.Visibility = Visibility.Collapsed;
+                }
             }
             catch (Exception ex)
             {
@@ -45,6 +56,11 @@ namespace HALo.SideCar.Client.UserControls
         }
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+            {
+                IsCreditOrLimited = true;
+            }
             BindTelephoneType(ClientManager.PropertyID, null);
             bindStatus();
             SetDefaultTelephoneType();

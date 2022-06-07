@@ -4,12 +4,12 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.ListControls;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class CriteriaEditor : System.Web.UI.Page
     {

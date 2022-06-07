@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucOfferSearch.ascx.cs" Inherits="HA.HALo.WebApp.Event_Management.ucOfferSearch" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucOfferSearch.ascx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.ucOfferSearch" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"

@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManagePOSTerminals.aspx.cs" Inherits="HA.HALo.WebApp.ManagePOSTerminals" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManagePOSTerminals.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManagePOSTerminals" %>
 
 <%@ Register Src="~/UserControls/uc_CustomGridview.ascx" TagName="uc_CustomGridview" TagPrefix="uc" %>
 
@@ -121,8 +121,8 @@
                         <div class="modal-body">
                             <div class="row form-group">
                                 <div class="col col-md">
-                                    <asp:Label ID="lblHaloID" Text="<%$Resources:RevenueCenterName %>" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txtHaloID" runat="server" CssClass="form-control form-control-sm" MaxLength="50"></asp:TextBox>
+                                    <asp:Label ID="lblLoyaltyID" Text="<%$Resources:RevenueCenterName %>" runat="server"></asp:Label>
+                                    <asp:TextBox ID="txtLoyaltyID" runat="server" CssClass="form-control form-control-sm" MaxLength="50"></asp:TextBox>
                                 </div>
                                 <div class="col col-md">
                                     <asp:Label ID="lblPOSTerminalID" Text="<%$Resources:RevenueCenterNumber %>" runat="server"></asp:Label>

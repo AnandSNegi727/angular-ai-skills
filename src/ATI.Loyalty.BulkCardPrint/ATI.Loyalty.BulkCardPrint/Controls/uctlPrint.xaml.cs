@@ -49,7 +49,7 @@ namespace BatchEnrollCardPrint.Controls
             App.PropertyList = PropertyDAL.Get(App.AssociatedPropertyIDs);
             PropertyComboBox.ItemsSource = App.PropertyList;
             PropertyComboBox.SelectedValuePath = "PropertyId";
-            PropertyComboBox.DisplayMemberPath = "PropertyCode";
+            PropertyComboBox.DisplayMemberPath = "Name";
 
             EnocoderTypeComboBox.ItemsSource = App.EncoderList;
             EnocoderTypeComboBox.SelectedValuePath = "EncoderTypeID";

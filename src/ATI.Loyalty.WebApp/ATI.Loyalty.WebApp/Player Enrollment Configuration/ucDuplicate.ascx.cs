@@ -4,10 +4,10 @@ using System.Drawing;
 using System.Web.UI;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 
-namespace HA.HALo.WebApp.Player_Enrollment_Configuration
+namespace ATI.Loyalty.WebApp.Player_Enrollment_Configuration
 {
     public partial class ucDuplicate : System.Web.UI.UserControl
     {

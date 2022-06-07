@@ -21,26 +21,26 @@ using ATI.Loyalty.Common.Shared.Enum;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
 using Entity;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardOffer : BasePage
     {
         /// <summary>
         /// The laws engine total playermod
         /// </summary>
-        private const string LAWS_ENGINE_TOTAL_PLAYERMOD = "LAWS_ENGINE_TOTAL_PLAYERMOD";
+        private const string PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD = "LAWS_ENGINE_TOTAL_PLAYERMOD";
         /// <summary>
         /// The user session data
         /// </summary>
@@ -1423,10 +1423,10 @@ namespace HA.HALo.WebApp
                 patronOffer.Status = 1;
                 patronOffer.RestrictedProperties = propGroupManager.GetSortedPropertiesForOffer(patronOffer.OfferMasterId);
 
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    patronOffer.PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    patronOffer.PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 patronOffer.UserId = objSessionInfo.LoginName;
@@ -1519,10 +1519,10 @@ namespace HA.HALo.WebApp
                 long offerid = Convert.ToInt64(hdnOfferMasterId.Value);
                 int PlayerMode = 0;
                 long _lnPropId = 0;
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
@@ -1575,11 +1575,11 @@ namespace HA.HALo.WebApp
                 int PlayerMode = 0;
                 long _lnPropId = 0;
                 string header = Localize("INFORMATION");
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
 
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
@@ -1649,10 +1649,10 @@ namespace HA.HALo.WebApp
                 string header = Localize("INFORMATION");
                 int PlayerMode = 0;
                 long _lnPropId = 0;
-                ConfigInfo objInfo = ConfigDetailsDAL.Get(LAWS_ENGINE_TOTAL_PLAYERMOD);
+                ConfigInfo objInfo = ConfigDetailsDAL.Get(PATRONLOGIX_ENGINE_TOTAL_PLAYERMOD);
                 if (objInfo != null)
                 {
-                    PlayerMode = (int)playerId % objInfo.LAWS_ENGINE_PLAYERMOD;
+                    PlayerMode = (int)playerId % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 }
                 SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 long? sourcePropertyID = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
@@ -2129,8 +2129,11 @@ namespace HA.HALo.WebApp
                 {
                     btnReserveOffer.Enabled = Archived ? false : true;
                 }
-                btnViewPlayerOffer.Enabled = true;  
-
+                btnViewPlayerOffer.Enabled = true;
+                if (IsActive.Text.ToUpper() == "REDEEMED")
+                {
+                    btnRemovePlayerOffer.Enabled = false;
+                }
             }
             else
             {
@@ -2436,7 +2439,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

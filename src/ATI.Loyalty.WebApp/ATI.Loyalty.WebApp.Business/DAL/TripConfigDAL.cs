@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using Entity;
 using System.Data.Common;
 using System.Data;
 using BUSINESS.Interfaces;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
 using System.Transactions;
 using System.Data.SqlClient;
 using System.Web.Configuration;
@@ -30,7 +30,7 @@ namespace BUSINESS.DAL
         public TripConfigDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -363,7 +363,7 @@ namespace BUSINESS.DAL
             {
                 try
                 {
-                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                     using (var objSqlCon = new SqlConnection(strConnectionString))
                     {

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="LtFlagPopUp.aspx.cs" Inherits="HA.HALo.WebApp.LtFlagPopUp" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="LtFlagPopUp.aspx.cs" Inherits="ATI.Loyalty.WebApp.LtFlagPopUp" %>
 
 <!DOCTYPE html>
 
@@ -52,7 +52,7 @@
                             <div class="col-12 col-md-12">
                                 <table>
                                     <tr>
-                                        <td>Credit </td>
+                                        <td>Credit Limited </td>
                                     </tr>
                                     <tr>
                                         <td></td>

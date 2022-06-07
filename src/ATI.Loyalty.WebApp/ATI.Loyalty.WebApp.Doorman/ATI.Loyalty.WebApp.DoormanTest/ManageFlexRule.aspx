@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="LoungeTest.ManageFlexRule" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageFlexRule.aspx.cs" Inherits="DoormanTest.ManageRewardsRule" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
@@ -416,9 +416,9 @@
 
 
 <div class="SubHeader RevColor H26">
-    <span>Add/Edit Flex Rule</span>
+    <span>Add/Edit Rewards Rule</span>
 </div>
-<asp:Panel ID="pnlFlexMain" runat="server" CssClass="GoLeft" style="width:460px; height:90px; padding:5px;">
+<asp:Panel ID="pnlRewardsMain" runat="server" CssClass="GoLeft" style="width:460px; height:90px; padding:5px;">
     <asp:Label ID="lblRuleName" Text="Name" runat="server" CssClass="GoLeft TextRight" style="width:80px;"></asp:Label>
     <asp:TextBox ID="txtRuleName" runat="server" CssClass="GoLeft" style="width:300px;"></asp:TextBox>
     

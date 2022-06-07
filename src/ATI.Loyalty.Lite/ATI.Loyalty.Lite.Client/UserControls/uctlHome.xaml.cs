@@ -18,10 +18,10 @@ using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.AppCode;
+using ATI.Loyalty.Lite.Client.AppCode;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.MessageHelper;
 using ATI.Loyalty.Lite.Client.Resource;
 using HALo.SideCar.Client.Utilities;
@@ -30,9 +30,9 @@ using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
-using static HALo.SideCar.Client.Manager.ClientManager;
+using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// 
@@ -1557,7 +1557,7 @@ namespace HALo.SideCar.Client.UserControls
                         {
                             CollapseMenu();
                             this.SetProfitabilityTabVisibility();
-                            PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
+                           ATI.Loyalty.PlayerPin.PlayerPin objPin = ClientManager.GetPlayerPin(Convert.ToInt64(objPlayerSearch.PlayerId), EncryptionKey);
                             if (objPin != null && !String.IsNullOrWhiteSpace(objPin.Pin))
                             {
                                 ADGroupFunctions function = objFunctions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_RESETPIN);
@@ -2112,24 +2112,10 @@ namespace HALo.SideCar.Client.UserControls
                             ADGroupFunctions function2 =
                                     ClientManager.allowedPermissions.Find(
                                         a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITSTANDARDACCOUNT);
-                            if (objEnrollmentInfo != null && function1 != null && function2 != null)
+                            if ((objEnrollmentInfo != null && function1 != null && function2 != null) || objEnrollmentInfo.IsCredit || objEnrollmentInfo.IsLimited)
                             {
                                 ClientManager.EnrollmentMode = "edit";
                                 Show_UserControl(UIHelper.EnrollPlayer);
-                            }
-                            else if (objEnrollmentInfo.IsCredit)
-                            {
-                                ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == SC_EDITCREDITACCOUNT);
-                                if (function == null)
-                                {
-                                    ClientManager.Message = "Player not authorized";
-                                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
-                                }
-                                else
-                                {
-                                    ClientManager.EnrollmentMode = "edit";
-                                    Show_UserControl(UIHelper.EnrollPlayer);
-                                }
                             }
                             else if (objEnrollmentInfo.EnrollmentName.ToUpper() == "STANDARD")
                             {
@@ -3885,6 +3871,18 @@ namespace HALo.SideCar.Client.UserControls
             }
 
             return new Tuple<short, string>(0, null);
+        }
+
+        /// <summary>
+        /// Handles the Click event of the PlayerSearchButton control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        private void PlayerSearchEnter_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+
+            PlayerSearchButton_Click(new object(), new RoutedEventArgs());
+            e.Handled = true;
         }
     }
 }

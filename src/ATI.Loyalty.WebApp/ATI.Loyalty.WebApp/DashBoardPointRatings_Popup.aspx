@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardPointRatings_Popup.aspx.cs" Inherits="HA.HALo.WebApp.DashBoardPointRatings_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardPointRatings_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardPointRatings_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>

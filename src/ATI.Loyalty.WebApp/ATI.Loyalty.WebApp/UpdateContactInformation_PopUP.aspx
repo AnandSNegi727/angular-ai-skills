@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="UpdateContactInformation_PopUP.aspx.cs"
-    Inherits="HA.HALo.WebApp.UpdateContactInformation_PopUP" %>
+    Inherits="ATI.Loyalty.WebApp.UpdateContactInformation_PopUP" %>
 
 <!DOCTYPE html>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"

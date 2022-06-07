@@ -1,5 +1,5 @@
 using ATI.Loyalty.Lite.Client.CardService;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class PlayerSearchShortcutVM : INotifyPropertyChanged
     {
@@ -128,7 +128,7 @@ namespace HALo.SideCar.Client.ViewModel
             try
             {
                 string cardReaderServiceUrl = string.Empty;
-                ClientManager manager = new Manager.ClientManager();
+                ClientManager manager = new ATI.Loyalty.Lite.Client.Manager.ClientManager();
                 List<LoyaltyConfiguration> configuration = manager.SearchConfiguration(new LoyaltyConfiguration() { Code = "TokenworksCardReaderServiceUrl" });
 
                 if (configuration.Any())

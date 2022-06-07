@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayPlus_Popup.aspx.cs" Inherits="HA.HALo.WebApp.PlayPlus_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="PlayPlus_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.PlayPlus_Popup" %>
 
 <!DOCTYPE html>
 

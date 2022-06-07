@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Entity;
-using HA.Lounge.Data;
+using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Reflection;
@@ -36,7 +36,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetMasterEventDetails");
                 db.AddInParameter(dbCommand, "@Status", DbType.String, value);
                 DataSet masterDetails = db.ExecuteDataSet(dbCommand);
@@ -62,7 +62,7 @@ namespace BUSINESS.DAL
         public DataSet GetMasterEventDetailsByMasterEventId(long masterEventId, long eventId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dsMasterEvent = new DataSet();
             try
             {
@@ -89,7 +89,7 @@ namespace BUSINESS.DAL
         public DataSet GetEventDetailsByMasterEventId(long masterEventId, long eventId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dsMasterEvent = new DataSet();
             try
             {
@@ -115,7 +115,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetOfferLevel");
                 ds = db.ExecuteDataSet(dbCommand);
 
@@ -139,7 +139,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetOfferTypeForEvent");
                 dsOfferType = db.ExecuteDataSet(dbCommand);
 
@@ -172,7 +172,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetOfferSubTypeForEvent");
                 db.AddInParameter(dbCommand, "@OfferTypeID", DbType.Int64, offertypeid);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -195,7 +195,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetOfferLevel");
                 ds = db.ExecuteDataSet(dbCommand);
 
@@ -216,7 +216,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetStatus");
                 ds = db.ExecuteDataSet(dbCommand);
 
@@ -237,7 +237,7 @@ namespace BUSINESS.DAL
         public long InsertEventTypeDetails(EventTypeDetail typeDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_EventType_Insert]");
             PopulateEventTypeParams(typeDetails, db, dbCommand);
             long eventTypeId;
@@ -261,7 +261,7 @@ namespace BUSINESS.DAL
         public long UpdateEventTypeDetails(EventTypeDetail typeDetails)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
 
             long eventTypeId;
             try
@@ -319,7 +319,7 @@ namespace BUSINESS.DAL
         public long InsertMasterEventDetails(NewMasterEvent masterEventObj)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_AddEventMaster]");
             try
             {
@@ -342,7 +342,7 @@ namespace BUSINESS.DAL
         public long UpdateMasterEventDetails(NewMasterEvent masterEventObj)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_AddEventMaster]");
             try
             {
@@ -366,7 +366,7 @@ namespace BUSINESS.DAL
         {
             List<EventTypeDetail> eventTypeList = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_EventType_Get]");
             db.AddInParameter(dbCommand, "@EventType", DbType.String, eventType.EventTypeName);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, eventType.Active);
@@ -404,7 +404,7 @@ namespace BUSINESS.DAL
         {
             EventTypeDetail eventTypeDetail = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_GetEventTypeDetailsByEventTypeID]");
             db.AddInParameter(dbCommand, "@EventTypeID", DbType.String, eventTypeID);
             try
@@ -473,7 +473,7 @@ namespace BUSINESS.DAL
         {
             List<EVTMasterEventSearchCriteria> masterSearchDetail = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_SearchMasterEvent]");
             if (!string.IsNullOrWhiteSpace(searchCriteria.MasterEventName))
             {
@@ -546,7 +546,7 @@ namespace BUSINESS.DAL
         {
             List<OfferSearchCriteria> masterSearchDetail = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_SearchOfferForEvent]");
             if (!string.IsNullOrWhiteSpace(searchCriteria.CampaignName))
             {
@@ -680,7 +680,7 @@ namespace BUSINESS.DAL
         {
             List<OfferSearchCriteria> masterSearchDetail = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[OFR].[USP_UC_X_SearchOfferMaster]");
             if (!string.IsNullOrWhiteSpace(searchCriteria.CampaignName))
             {
@@ -807,7 +807,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Tier_Get");
                 ds = db.ExecuteDataSet(dbCommand);
 
@@ -829,7 +829,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_Tier_Get");
                 ds = db.ExecuteDataSet(dbCommand);
 
@@ -1133,7 +1133,7 @@ namespace BUSINESS.DAL
         {
             Event objEvent = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[USP_UC_X_RecurranceEventSchedule_Get]");
             db.AddInParameter(dbCommand, "@EventID", DbType.Int64, eventId);
 
@@ -1525,7 +1525,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_EventScheduleBlock_sel]");
                 db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.String, eventScheduleBlockId);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -1549,7 +1549,7 @@ namespace BUSINESS.DAL
         {
             List<EVTEventPhoto> photos = new List<EVTEventPhoto>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[EVT].[usp_UC_X_EventPhoto_GetAll]");
 
             if (eventPhotoId != null)
@@ -1599,7 +1599,7 @@ namespace BUSINESS.DAL
         {
             bool result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope())
@@ -1644,7 +1644,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("EVT.UC_X_EventPropertyGroup_GetALL");
                 if (propertyIDs != "" && propertyIDs.Trim() != ",")
                 {

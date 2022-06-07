@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
@@ -33,13 +33,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
-        /// hdnHalo control.
+        /// hdnLoyalty control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hdnHalo;
+        protected global::System.Web.UI.WebControls.HiddenField hdnLoyalty;
 
         /// <summary>
         /// hdnPOSTerminalId control.
@@ -60,22 +60,22 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.ScriptManager ScriptManager1;
 
         /// <summary>
-        /// lblHaloID control.
+        /// lblLoyaltyID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHaloID;
+        protected global::System.Web.UI.WebControls.Label lblLoyaltyID;
 
         /// <summary>
-        /// txtHaloID control.
+        /// txtLoyaltyID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtHaloID;
+        protected global::System.Web.UI.WebControls.TextBox txtLoyaltyID;
 
         /// <summary>
         /// lblPOSTerminalID control.

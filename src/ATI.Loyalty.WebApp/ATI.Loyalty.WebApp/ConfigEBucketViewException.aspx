@@ -1,5 +1,5 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ConfigEBucketViewException.aspx.cs" Inherits="HA.HALo.WebApp.ConfigEBucketViewException" Async="true" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ConfigEBucketViewException.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigEBucketViewException" Async="true" %>
 
 <asp:Content ID="BucketViewException" ContentPlaceHolderID="head" runat="server">
 

@@ -1,31 +1,31 @@
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.BUSINESS;
 using BUSINESS.ExtendedBucketModels;
 using System.Data;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.CommonHelper;
 using System.Reflection;
 using System.Globalization;
 using Ati.Buckets.Models.BO.Cache.Limits;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared.Constants.Global;
-using static HA.HALo.WebApp.App_Constants.AppConstants;
+using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Business.Utilities;
 using Ati.Buckets.Models.BO.BucketView;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BucketVerticalSlice : BasePage
     {

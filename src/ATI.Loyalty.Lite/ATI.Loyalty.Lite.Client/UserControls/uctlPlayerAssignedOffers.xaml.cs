@@ -9,15 +9,15 @@ using System.Windows.Input;
 using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerAssignedOffers.xaml
@@ -308,22 +308,20 @@ namespace HALo.SideCar.Client.UserControls
                 ClientManager clientManager = new ClientManager();
                 ADGroupFunctions function = null;
                 bool _enableDeleteBtn = false;
-                function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");
-                if (function != null)
-                { 
-                    if (selectedOffer.PrivateOffer.Equals("Y",StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");
-                        if (function != null)
-                            _enableDeleteBtn = true;
-                        else
-                            _enableDeleteBtn = false;
-                    }
-                    else
-                        _enableDeleteBtn = true;
+
+                if (selectedOffer.PrivateOffer.Equals(GlobalConstants.Yes, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYERPRIVATEOFFER");                  
                 }
                 else
+				{
+                    function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_DELETEPLAYEROFFER");                    
+                }
+                _enableDeleteBtn = function != null;
+                if (selectedOffer.Status.ToUpper() == "REDEEMED")
+                {
                     _enableDeleteBtn = false;
+                }
 
                 if (_enableDeleteBtn)
                 {
@@ -362,7 +360,7 @@ namespace HALo.SideCar.Client.UserControls
                     btnOfferReserve.IsEnabled = false;
                     btnOfferReserve.Background = Brushes.Silver;
                 }
-
+             
 
                 if (e.Cell.Column.Key.Equals("Restricted"))
                 {

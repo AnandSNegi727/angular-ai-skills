@@ -1,18 +1,15 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Prize;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Configuration;
-using HA.Lounge.Common.Sql;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
-using HA.Flex.Data.Prize;
-using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Sql;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageAwardInventory : System.Web.UI.Page
     {
@@ -23,9 +20,9 @@ namespace HA.HALo.WebApp
         #region ALL CODE
         protected void Page_Load(object sender, EventArgs e)
         {
-            string HALOcnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+            string LoyaltyConnString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
             //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
-            conn = new SqlDbConnectFactory(HALOcnn);
+            conn = new SqlDbConnectFactory(LoyaltyConnString);
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];

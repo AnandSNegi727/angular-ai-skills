@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_PlayerDashBoardTopMenu.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.uc_PlayerDashBoardTopMenu" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_PlayerDashBoardTopMenu.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_PlayerDashBoardTopMenu" %>
 
 <script src="Scripts/webapp-playerDashboard.js" type="text/javascript"></script>
 <asp:HiddenField ID="hdnOverrideTypeID" Value="0" runat="server" ClientIDMode="Static" />
@@ -35,7 +35,7 @@
                         <a id="alnkPlayerTransaction" onclick="LoadTabPage(31,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(31,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("PlayerTransactions") %></a>
                     </li>
                     <li class="nav-item">
-                        <a id="alnkUPTranasaction" onclick="LoadTabPage(24,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(24,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=HA.HALo.WebApp.Global.DisplayName.DisplayNameUniversalPromo %> Transactions</a>
+                        <a id="alnkUPTranasaction" onclick="LoadTabPage(24,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(24,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameUniversalPromo %> Transactions</a>
                     </li>
                     <li class="nav-item">
                         <a id="alnkDiscretionaryComp" onclick="LoadTabPage(18,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(18,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("DiscretionaryComps") %></a>
@@ -48,7 +48,7 @@
                         <a id="alnkEarnings" onclick="LoadTabPage(32,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(32,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("Earnings") %></a>
                     </li>
                     <li class="nav-item">
-                        <a id="alnkTierPointsEarnings" onclick="LoadTabPage(5,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(5,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=HA.HALo.WebApp.Global.DisplayName.DisplayNameTierPoints %> Earnings</a>
+                        <a id="alnkTierPointsEarnings" onclick="LoadTabPage(5,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(5,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %> Earnings</a>
                     </li>
                     <li class="nav-item">
                         <a id="alnkPendingEarnings" onclick="LoadTabPage(12,'');" onkeyup="javascript: if (event.keyCode==13) LoadTabPage(12,'');" runat="server" class="nav-link linkClr" tabindex="0" data-toggle="pill" role="tab" aria-selected="false"><%=Localize("PendingEarnings") %></a>

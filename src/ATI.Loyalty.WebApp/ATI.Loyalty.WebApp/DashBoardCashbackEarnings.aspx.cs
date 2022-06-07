@@ -4,17 +4,17 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using System.Configuration;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Resources;
+using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardCashbackEarnings : System.Web.UI.Page
     {
@@ -221,7 +221,7 @@ namespace HA.HALo.WebApp
 
         private DataSet FormatCashBackEarnings(DataSet ds)
         {
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             for (int i = 0; i < ds.Tables.Count; i++)
             {
                 DataTable table = ds.Tables[i];

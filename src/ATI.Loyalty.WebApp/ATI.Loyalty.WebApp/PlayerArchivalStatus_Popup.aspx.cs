@@ -1,29 +1,29 @@
 using BUSINESS.DAL;
 using BUSINESS.PlayerArchivalStatusModels;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Utilities;
 using BUSINESS.Manager;
 using System.Linq;
 using Entity;
-using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerArchivalStatus_Popup : BasePage
     {

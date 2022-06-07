@@ -4,15 +4,15 @@ using BUSINESS.DAL;
 using BUSINESS.Manager;
 using BUSINESS.SyncPlayer;
 using Entity;
-using HA.Flex.DAL.Utilities;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Player_Enrollment;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Player_Enrollment;
+using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.EditorControls;
 using Infragistics.Web.UI.LayoutControls;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -36,7 +36,7 @@ using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EnrollNewPlayer : System.Web.UI.Page
     {
@@ -644,7 +644,7 @@ namespace HA.HALo.WebApp
                     Session[GlobalConstants.EnrollmentPropertyString] = null;
                     DisableClendar = false;
                     hidScanDataKey.Value = Guid.NewGuid().ToString();
-                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString);
+                    hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString);
 
                     Session["TempPlayer"] = Session["TempPlayer"] != null ? Session["TempPlayer"].ToString() : "";
                     Session["ExpiredId"] = Session["ExpiredId"] != null ? Session["ExpiredId"].ToString() : "";
@@ -1174,7 +1174,7 @@ namespace HA.HALo.WebApp
                         ddlEditDapAccount.DataBind();
                         ddlEditDapAccount.Items.Insert(0, new ListItem("Select Reason", "0"));
 
-                        Flex.DAL.OverrideDAL overridedal = new Flex.DAL.OverrideDAL();
+                        Rewards.DAL.OverrideDAL overridedal = new Rewards.DAL.OverrideDAL();
                         var one = overridedal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                         pnlReason.Visible = one.ShowReason;
                         pnlPass.Visible = one.ShowPassword;
@@ -1536,7 +1536,7 @@ namespace HA.HALo.WebApp
                                     {
                                         string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                        ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                         ViewSSNRequired();
                                         hdnSSNId.Value = Convert.ToString(identi.ID);
                                         chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -1929,7 +1929,7 @@ namespace HA.HALo.WebApp
                             {
                                 string decryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                 string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
-                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.Replace("-", string.Empty));
+                                ExistingSSNText = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : GetFormattedSsn(Originalvalue.ToUpper().Replace("-", string.Empty));
                                 ViewSSNRequired();
                                 hdnSSNId.Value = Convert.ToString(identi.ID);
                                 chkNonUsCitizen.Checked = identi.NonUSCitizen;
@@ -2943,7 +2943,7 @@ namespace HA.HALo.WebApp
 
                         if (PlayerId > 0 && !IsUpdate)
                         {
-                            //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
+                            //Add a Dominant Property for the Enrolled Player. The same is done in PatronLogix while enrolling from Super.
                             int propertyId = Session[GlobalConstants.EnrollmentPropertyString] != null ? Convert.ToInt32(Session[GlobalConstants.EnrollmentPropertyString]) : 0;
                             _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
                         }
@@ -3336,7 +3336,7 @@ namespace HA.HALo.WebApp
             try
             {
                 string externalPlayerID = string.Empty;
-                Flex.DAL.OverrideDAL overrideDal = new Flex.DAL.OverrideDAL();
+                Rewards.DAL.OverrideDAL overrideDal = new Rewards.DAL.OverrideDAL();
                 overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
                 if (overridetype.ShowPassword && overridetype.RequirePassword && (TxtAuthorisationPwd.Text == string.Empty || (overridetype.IsVisibleSecondaryUserAuthorization && overridetype.IsActiveSecondaryUserAuthorization && txtUserID.Text == string.Empty)))
                 {
@@ -3870,12 +3870,7 @@ namespace HA.HALo.WebApp
 
                             #endregion
                         }
-                        //if (PlayerId > 0 && !IsUpdate)
-                        //{
-                        //    //Add a Dominant Property for the Enrolled Player. The same is done in Laws while enrolling from Super.
-                        //    int propertyId = Session[DEFAULTPROP] != null ? Convert.ToInt32(Session[DEFAULTPROP]) : 0;
-                        //    _enrollmentManager.AddPlayerDominantProperty(PlayerId, propertyId, _objSessionInfoPage.LoginName, DateTime.Now, _objSessionInfoPage.LoginName, DateTime.Now);
-                        //}
+                       
                         if (pnlAddress.Visible)
                             address.ForEach(x => x.Save(PlayerId));
                         if (pnlTelephone.Visible)
@@ -4452,7 +4447,7 @@ namespace HA.HALo.WebApp
         void PrindCard(int count)
         {
             string script = string.Empty;
-            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["HALOCoreCnnString"].ConnectionString);
+            hidkey.Value = Cryptography.EncryptString(ConfigurationManager.ConnectionStrings["LoyaltyConnString"].ConnectionString);
             hidplayer.Value = Convert.ToString(Session[STRUNIVID]);
             hdnPlayer.Value = Convert.ToString(PlayerId);
 
@@ -4602,7 +4597,7 @@ namespace HA.HALo.WebApp
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }

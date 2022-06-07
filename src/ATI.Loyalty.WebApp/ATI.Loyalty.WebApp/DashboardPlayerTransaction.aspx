@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" EnableEventValidation="false" EnableViewStateMac="false" AutoEventWireup="true" CodeBehind="DashboardPlayerTransaction.aspx.cs" Inherits="HA.HALo.WebApp.DashboardPlayerTransaction" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" EnableEventValidation="false" EnableViewStateMac="false" AutoEventWireup="true" CodeBehind="DashboardPlayerTransaction.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashboardPlayerTransaction" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>

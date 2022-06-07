@@ -1,6 +1,6 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -14,7 +14,7 @@ using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlNotAssignedBucketAwards.xaml
@@ -51,8 +51,7 @@ namespace HALo.SideCar.Client.UserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             try
-            {
-                ManagePanels();
+            {                
                 BindPrivateComboBox();
                 DialogTitleLabel.Text = $"{ClientManager.AccountDetails.PlayerName}                    {ClientManager.AccountDetails.UniversalId}";           
                 FilterOffers(null, null);
@@ -69,12 +68,7 @@ namespace HALo.SideCar.Client.UserControls
             }
 
         }
-
-        private void ManagePanels()
-        {
-            if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_ASSIGNAWARD") == null) { btnAddAward.Visibility = Visibility.Collapsed; }
-        }
-
+        
         private void FilterOffers(object sender, RoutedEventArgs e)
         {
             try
@@ -234,7 +228,16 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (((BucketAward)((XamGrid)sender).ActiveItem).STATUS.Equals(ACTIVE, StringComparison.InvariantCultureIgnoreCase) && string.IsNullOrEmpty(selectedAward.IsKiosk))
                 {
-                    ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.Equals(SC_ASSIGNAWARD, StringComparison.InvariantCultureIgnoreCase));
+                    ADGroupFunctions function = null;
+                    if (((BucketAward)((XamGrid)sender).ActiveItem).PrivateAward.Equals(GlobalConstants.Yes))
+					{
+                         function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.Equals(SC_VIEWASSIGNPRIVATEAWARD, StringComparison.InvariantCultureIgnoreCase));
+                    }
+					else
+					{
+                         function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.Equals(SC_ASSIGNAWARD, StringComparison.InvariantCultureIgnoreCase));
+                    }
+                    
                     btnAddAward.IsEnabled = function != null;
                     if (btnAddAward.IsEnabled)
                     {

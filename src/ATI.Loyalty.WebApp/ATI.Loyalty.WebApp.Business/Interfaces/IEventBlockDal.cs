@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace BUSINESS.Interfaces
 {

@@ -11,12 +11,12 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
 using System.IO;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Shared;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class GroupTierAdjustSelect : System.Web.UI.Page
     {
@@ -129,7 +129,7 @@ namespace HA.HALo.WebApp
 
         protected void lnkTab3_Click(object sender, EventArgs e)
         {
-            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             SessionInfo objgetSessionInfo = new SessionInfo();
             objgetSessionInfo = (SessionInfo)Session["UserSessionData"];
             if (webTabGroupTier.SelectedIndex == 3)
@@ -377,7 +377,7 @@ namespace HA.HALo.WebApp
 
         private void InsertBulkData(DataTable dt)
         {
-            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             try
             {
                 SessionInfo objgetSessionInfo = new SessionInfo();

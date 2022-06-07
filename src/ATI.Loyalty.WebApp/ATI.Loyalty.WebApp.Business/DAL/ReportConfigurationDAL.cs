@@ -1,7 +1,7 @@
 using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,6 @@
 using Entity;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -138,7 +138,7 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet GetSyncPropertyByPropertyIdList(string PropertyIdList);
 
-        DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId);
+        List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId);
         List<LoyaltyInterface> GetLoyaltyInterfaces();
         /// <summary>
         /// Adjusts the tier.

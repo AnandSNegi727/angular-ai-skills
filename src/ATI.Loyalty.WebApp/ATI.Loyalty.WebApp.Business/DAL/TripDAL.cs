@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
@@ -18,7 +18,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Data.TVPs;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class TripDAL : ITripDal
     {
@@ -35,7 +35,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsComp = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Get");
 
             if (playerID != 0)
@@ -65,7 +65,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Trips");
 
             if (playerID != 0)
@@ -91,7 +91,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTrip = new DataSet();
             try
             {
-                using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = "USP_UC_PL_TripHistory_Trips", CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -136,7 +136,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRating");
 
             if (ratingid != 0)
@@ -167,7 +167,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRatingList");
 
             if (playerID != 0)
@@ -198,7 +198,7 @@ namespace HA.HALo.WebApp.Business
             DataSet ds = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Property_GetByKey");
 
             if (propertyid != 0)
@@ -290,7 +290,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsTrip = new DataSet();
             try
             {
-                using (SqlConnection connection = new SqlConnection(ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = "EB.usp_TripHistoryBuildGrid_sel", CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -331,7 +331,7 @@ namespace HA.HALo.WebApp.Business
 
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_InsertUserSetting");
 
             string settingTypeString, settingString;
@@ -376,7 +376,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_GetUserSetting");
 
             if (loginName.Length > 255)
@@ -404,7 +404,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsComp = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_getActiveTrip");
 
             db.AddInParameter(dbCommand, "@playerID", DbType.Int64, playerID);

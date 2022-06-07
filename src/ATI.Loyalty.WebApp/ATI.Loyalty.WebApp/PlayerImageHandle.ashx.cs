@@ -8,7 +8,7 @@ using System.Web.Services.Protocols;
 using System.Xml.Linq;
 using System.Web.SessionState;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Summary description for $codebehindclassname$

@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentType.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment_Configuration.ucEnrollmentType" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucEnrollmentType.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucEnrollmentType" %>
 
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
 

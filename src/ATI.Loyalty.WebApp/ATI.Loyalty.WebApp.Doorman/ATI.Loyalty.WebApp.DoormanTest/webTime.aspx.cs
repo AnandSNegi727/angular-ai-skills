@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class webTime : System.Web.UI.Page
     {

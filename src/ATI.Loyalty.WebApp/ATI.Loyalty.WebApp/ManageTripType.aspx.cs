@@ -1,36 +1,51 @@
 ﻿using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Utils;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Rewards.DAL;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Common;
 using Api.ResponseModel;
 using System.Web;
 using System.Web.UI;
+using ATI.Loyalty.WebApp.Entity;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripType : BasePage
-    {        
+    {
+        private GroupPermissionInfo groupPermission = null;
+
         #region " Page Events "
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (Session["GROUPPERMISSIONS"] != null)
             {
-                SearchTripType();
+                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+
+            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
+            {
+                if (!IsPostBack)
+                {
+                    SearchTripType();                                        
+                }
+            }
+            else
+            {
+                Response.Redirect("Error.aspx");
+            }            
         }
 
         protected void lstTripTypeSearch_SelectedIndexChanged(object sender, EventArgs e)
@@ -63,8 +78,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
         }
@@ -89,18 +103,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     lst.Attributes.Add("title", lst.Text);
                 }
-
-                ResetControls();
-                DisableControls();
             }
             catch (Exception ex)
             {
                 CommonSharedRef.LoggingManager.WriteError(ex.Message);
-            }
-            finally
-            {
-                btnSave.Visible = false;
-            }            
+            }                      
         }       
 
         private bool ValidateTriptTypeSetup()
@@ -182,12 +189,10 @@ namespace ATI.Loyalty.WebApp
             txtTripTypeMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.Enabled = true;
-            txtTripTypeMain.Enabled = true;
-            btnSave.Visible = true;
+            txtTripTypeMain.Enabled = true;           
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
-            lblTripTypeErrorMessage.Text = string.Empty;
-            //uc_ManageTripTabs.HighlightTab();
+            lblTripTypeErrorMessage.Text = string.Empty;            
         }
 
         private void DisableControls()
@@ -233,8 +238,11 @@ namespace ATI.Loyalty.WebApp
 
                 if (result > 0)
                 {
-                    DisableControls();
                     SearchTripType();
+
+                    lstTripTypeSearch.SelectedValue = tripTypeEntity.ID != 0 ? tripTypeEntity.ID.ToString() : result.ToString();
+                    lstTripTypeSearch_SelectedIndexChanged(null, null);
+
                     lblTripTypeErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_SAVED_SUCCESSFULLY");
                 }
@@ -298,7 +306,7 @@ namespace ATI.Loyalty.WebApp
             lstTripTypeSearch.SelectedIndex = -1;
             txtTripTypeMain.Enabled = true;
             txtTripTypeDescriptionMain.Enabled = true;
-            ResetControls();
+            ResetControls();           
         }        
     }
 }

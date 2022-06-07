@@ -4,10 +4,10 @@ using System.Globalization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class TourSearch1 : System.Web.UI.Page
     {

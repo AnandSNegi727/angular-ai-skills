@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AddTerminals_Popup.aspx.cs"
-    Inherits="HA.HALo.WebApp.AddTerminals_Popup" %>
+    Inherits="ATI.Loyalty.WebApp.AddTerminals_Popup" %>
 
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
@@ -86,15 +86,15 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <asp:HiddenField ID="hdnHalo" runat="server" />
+        <asp:HiddenField ID="hdnLoyalty" runat="server" />
         <asp:HiddenField ID="hdnPOSTerminalId" runat="server" />
         <asp:ScriptManager ID="ScriptManager1" runat="server">
         </asp:ScriptManager>
         <div class="modal-body">
             <div class="row form-group">
                 <div class="col col-md">
-                    <asp:Label ID="lblHaloID" Text="Revenue Center Name" runat="server"></asp:Label>
-                    <asp:TextBox ID="txtHaloID" runat="server" CssClass="form-control form-control-sm" MaxLength="50"></asp:TextBox>
+                    <asp:Label ID="lblLoyaltyID" Text="Revenue Center Name" runat="server"></asp:Label>
+                    <asp:TextBox ID="txtLoyaltyID" runat="server" CssClass="form-control form-control-sm" MaxLength="50"></asp:TextBox>
                 </div>
                 <div class="col col-md">
                     <asp:Label ID="lblPOSTerminalID" Text="Revenue Center #" runat="server"></asp:Label>
@@ -119,8 +119,7 @@
                     <asp:Label ID="lblStatus" ForeColor="Red" runat="server"></asp:Label>
                 </div>
             </div>
-            <%--<asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtHaloID"
-                        ValidationExpression="^[a-zA-Z0-9_\s]*$" ErrorMessage="*Alpha Numeric" ValidationGroup="btnSave"></asp:RegularExpressionValidator>--%>
+            
         </div>
         <div class="modal-footer text-right">
             <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick='Javascript:CancelPopup();' />

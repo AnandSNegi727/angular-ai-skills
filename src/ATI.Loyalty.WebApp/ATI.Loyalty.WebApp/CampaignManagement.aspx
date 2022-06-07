@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CampaignManagement.aspx.cs"
-    MasterPageFile="~/HA.HALo.WebApp.Master" Inherits="HA.HALo.WebApp.CampaignManagement" %>
+    MasterPageFile="~/ATI.Loyalty.WebApp.Master" Inherits="ATI.Loyalty.WebApp.CampaignManagement" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
@@ -356,7 +356,7 @@
         </tr>
     </table>
     <asp:ObjectDataSource runat="server" ID="StatusDataSource" SelectMethod="GetStatus"
-        TypeName="HA.HALo.WebApp.CampaignManagement"></asp:ObjectDataSource>
+        TypeName="ATI.Loyalty.WebApp.CampaignManagement"></asp:ObjectDataSource>
     <div id="DataGridWrapper">
         <div id="topContentContainer" style="margin-top: 25px; margin-bottom: 20px; width: 100%">
             <asp:Panel ID="pnlDefault" runat="server" DefaultButton="btnDefault">

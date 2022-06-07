@@ -1,6 +1,6 @@
 using BUSINESS.Enums;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Newtonsoft.Json;
 using System;

@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ConfigurationOffers.aspx.cs"
-    Inherits="HA.HALo.WebApp.ConfigurationOffers" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+    Inherits="ATI.Loyalty.WebApp.ConfigurationOffers" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
@@ -155,9 +155,9 @@
                                             <Header Text="<%$Resources:OFFERCODE_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="OfferTypeName" Key="OfferTypeName" Width="20%">
-                                            <Header Text="<%$Resources:FROM_HEADER %>"></Header>
+                                            <Header Text="<%$Resources:OFFERTYPE_HEADER %>"></Header>
                                         </ig:BoundDataField>
-                                        <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" Width="20%">
+                                        <ig:BoundDataField DataFieldName="AvailableStartDate" Key="AvailableStartDate" DataFormatString="{0:MM/dd/yyyy}" Width="20%">
                                             <Header Text="<%$Resources:FROM_HEADER %>"></Header>
                                         </ig:BoundDataField>
                                         <ig:BoundDataField DataFieldName="AvailableEndDate" Key="AvailableEndDate" DataFormatString="{0:MM/dd/yyyy}"
@@ -383,7 +383,7 @@
                                                                 <div class="row form-group">
                                                                     <div class="col-6 col-md-6">
                                                                         <span>Comment</span><asp:Label ID="CommentRequired" runat="server" ForeColor="Red">*</asp:Label>
-                                                                        <asp:TextBox ID="TxtAuthComment" runat="server" CssClass="form-control form-control-sm" TextMode="Password"></asp:TextBox>
+                                                                        <asp:TextBox ID="TxtAuthComment" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                                                     </div>
                                                                 </div>
                                                             </asp:Panel>

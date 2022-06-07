@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="HA.HALo.WebApp.ManageFlexRuleList" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageFlexRuleList.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageRewardsRuleList" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.GridControls"
     TagPrefix="ig" %>
@@ -103,7 +103,7 @@
                             <div class="card">
                                 <div class="card-header">
                                     <div class="card-tools mb-2">
-                                        <asp:LinkButton ID="btnAddFlexRule" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Comp Item" OnClick="btnAddFlexRule_Click">
+                                        <asp:LinkButton ID="btnAddRewardsRule" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add Comp Item" OnClick="btnAddRewardsRule_Click">
                                             <i class="fa fa-plus"></i>     
                                         </asp:LinkButton>
                                     </div>
@@ -133,12 +133,12 @@
                                                 </ig:BoundDataField>
                                                 <ig:TemplateDataField Key="TemplateField_0" Width="60">
                                                     <ItemTemplate>
-                                                        <asp:ImageButton ID="btnFlexRuleEdit" runat="server" ImageUrl="<%# EditIcon() %>"
-                                                            Text="" Visible="true" OnClick="btnFlexRuleEdit_Click" />
-                                                        <asp:ImageButton ID="btnFlexRuleCopy" runat="server" ImageUrl="~/Images/icon-copy.png"
-                                                            OnClick="btnFlexRuleCopy_Click" ToolTip="Copy" />
-                                                        <asp:ImageButton ID="btnFlexRuleDelete" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png"
-                                                            Text="" Visible='<%# Eval("AllowDelete") %>' OnClick="btnFlexRuleDelete_Click" />
+                                                        <asp:ImageButton ID="btnRewardsRuleEdit" runat="server" ImageUrl="<%# EditIcon() %>"
+                                                            Text="" Visible="true" OnClick="btnRewardsRuleEdit_Click" />
+                                                        <asp:ImageButton ID="btnRewardsRuleCopy" runat="server" ImageUrl="~/Images/icon-copy.png"
+                                                            OnClick="btnRewardsRuleCopy_Click" ToolTip="Copy" />
+                                                        <asp:ImageButton ID="btnRewardsRuleDelete" runat="server" ImageUrl="~/Images/buttonDeleteGrid.png"
+                                                            Text="" Visible='<%# Eval("AllowDelete") %>' OnClick="btnRewardsRuleDelete_Click" />
                                                     </ItemTemplate>
                                                     <Header Text="Command" />
                                                 </ig:TemplateDataField>
@@ -149,7 +149,7 @@
                                             </Behaviors>
                                         </ig:WebDataGrid>
                                     </div>
-                                    <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" TypeName="HA.Flex.DAL.RulesDAL">
+                                    <asp:ObjectDataSource ID="odsRule" runat="server" SelectMethod="ListRules" TypeName="ATI.Loyalty.Rewards.DAL.RulesDAL">
                                         <SelectParameters>
                                             <asp:SessionParameter DefaultValue="" Name="RuleStatus" SessionField="RuleStatus"
                                                 Type="Int64" />
@@ -168,7 +168,7 @@
                                     <asp:LinkButton ID="btnDD" runat="server" CssClass="displayNone" OnClick="btnDD_Click"></asp:LinkButton>
 
 
-                                    <asp:HiddenField ID="hdnFlexId" runat="server" />
+                                    <asp:HiddenField ID="hdnRewardsId" runat="server" />
                                     <asp:HiddenField ID="hidStatus" runat="server" Value="1" />
                                     <asp:HiddenField ID="hdnIsCopy" runat="server" Value="0" />
                                 </div>

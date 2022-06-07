@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.GridControls;
 using System.Text;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class EVTEventScheduleSummary : System.Web.UI.Page
     {
@@ -180,8 +180,8 @@ namespace HA.HALo.WebApp.Event_Management
         private void PopulateEventTypeDropdown()
         {
             EventScheduleSummaryDAL dal = new EventScheduleSummaryDAL();
-            List<HA.HALo.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
-            HA.HALo.WebApp.Entity.EventType selectEventType = new HA.HALo.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
+            List<ATI.Loyalty.WebApp.Entity.EventType> eventTypeList = dal.GetEventTypes();
+            ATI.Loyalty.WebApp.Entity.EventType selectEventType = new ATI.Loyalty.WebApp.Entity.EventType { EventTypeName = "Select", EventTypeID = -1 };
             eventTypeList.Insert(0, selectEventType);
             ddlEventType.DataSource = eventTypeList;
             ddlEventType.DataTextField = "EventTypeName";

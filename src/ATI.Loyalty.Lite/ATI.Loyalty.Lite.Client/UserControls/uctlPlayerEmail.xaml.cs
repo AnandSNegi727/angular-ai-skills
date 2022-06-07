@@ -14,10 +14,10 @@ using System.Windows.Shapes;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerEmail.xaml
@@ -26,6 +26,10 @@ namespace HALo.SideCar.Client.UserControls
     {
         ClientManager clientManager = new ClientManager();
         private long hdnEmailPrimaryID = 0;
+        /// <summary>
+        /// The is credit or limited
+        /// </summary>
+        private bool IsCreditOrLimited = false;
         public uctlPlayerEmail()
         {
             InitializeComponent();
@@ -35,7 +39,13 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
+                {
+                    stkpnl.IsEnabled = false;
+                    lblTypeRequired.Visibility = Visibility.Collapsed;
+                    lblEmailTypeRequired.Visibility = Visibility.Collapsed;
+                    lblStatusRequired.Visibility = Visibility.Collapsed;
+                }
             }
             catch (Exception ex)
             {
@@ -49,6 +59,11 @@ namespace HALo.SideCar.Client.UserControls
         }
         public void BindData()
         {
+            PlayerEnrollmentInfo objEnrollmentInfo = clientManager.GetPlayerInfo(ClientManager.AccountDetails.PlayerId);
+            if ((objEnrollmentInfo.IsCredit) || (objEnrollmentInfo.IsLimited))
+            {
+                IsCreditOrLimited = true;
+            }
             BindEmailType(ClientManager.PropertyID, null);
             bindStatus();
             SetDefaultEmailType();
@@ -64,10 +79,10 @@ namespace HALo.SideCar.Client.UserControls
         {
             try
             {
-                List<Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
+                List<HALo.SideCar.Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
                 if (lst.Count > 0)
                 {
-                    lst.Insert(0, new Entity.EmailType { EmailTypeName = "-- Select One --" });
+                    lst.Insert(0, new HALo.SideCar.Entity.EmailType { EmailTypeName = "-- Select One --" });
                     TypeComboBox.ItemsSource = lst;
                     TypeComboBox.DisplayMemberPath = "EmailTypeName";
                     TypeComboBox.SelectedValuePath = "EmailTypeID";
@@ -91,7 +106,7 @@ namespace HALo.SideCar.Client.UserControls
                         case EnrollmentDefaultEnums.EmailType:
                             if (enrollmentDefault.Active && TypeComboBox.ItemsSource != null)
                             {
-                                List<Entity.EmailType> emailTypeList = (List<Entity.EmailType>)TypeComboBox.ItemsSource;
+                                List<HALo.SideCar.Entity.EmailType> emailTypeList = (List<HALo.SideCar.Entity.EmailType>)TypeComboBox.ItemsSource;
                                 if (!emailTypeList.IsNullOrEmpty())
                                 {
                                     var SelectedItem = emailTypeList.Where(x => x.EmailTypeMasterID == enrollmentDefault.EnrollmentDefaultValue).FirstOrDefault();
@@ -278,7 +293,7 @@ namespace HALo.SideCar.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((HALo.SideCar.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;

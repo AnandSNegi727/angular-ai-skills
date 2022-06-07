@@ -1,5 +1,5 @@
 using BUSINESS.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     public class PlayerAccessLogDAL
     {
         #region Variables, Properties & Objects
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         /// <summary>

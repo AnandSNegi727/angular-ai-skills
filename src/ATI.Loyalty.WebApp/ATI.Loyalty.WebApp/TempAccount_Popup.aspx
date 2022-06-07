@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TempAccount_Popup.aspx.cs" Inherits="HA.HALo.WebApp.TempAccount_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TempAccount_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.TempAccount_Popup" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>

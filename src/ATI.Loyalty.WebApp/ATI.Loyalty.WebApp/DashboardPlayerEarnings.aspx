@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardPlayerEarnings.aspx.cs" Inherits="HA.HALo.WebApp.DashboardPlayerEarnings" MaintainScrollPositionOnPostback="true" MasterPageFile="~/HA.HALo.WebApp.Master" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashboardPlayerEarnings.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashboardPlayerEarnings" MaintainScrollPositionOnPostback="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" %>
 
 <asp:Content ID="DashBoardContent" runat="server" ContentPlaceHolderID="head">
     <script type="text/javascript">

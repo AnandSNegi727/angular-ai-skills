@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace HA.HALo.WebApp.Enums
+namespace ATI.Loyalty.WebApp.Enums
 {
     public static class BucketTypes
     {

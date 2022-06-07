@@ -1,18 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Data;
-
-using Microsoft.Practices.EnterpriseLibrary.Data;
-
-using HA.Flex.DAL;
-using HA.Flex.DAL.Utilities;
-
-using HA.Flex.Data.Config;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.Rewards.Data.Config;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using System;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     class ConfigDAL
     {
@@ -21,7 +13,7 @@ namespace HA.Flex.DAL
         public ConfigDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         public ActivityServiceConfig GetActivityServiceConfig()

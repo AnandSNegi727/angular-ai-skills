@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
-using HA.Lounge.Common.Interfaces;
+using ATI.Loyalty.Doorman.Common.Interfaces;
 
-namespace HA.Lounge.Common.Sql
+namespace ATI.Loyalty.Doorman.Common.Sql
 {
     public class SqlDbConnect : IDbConnect
     {

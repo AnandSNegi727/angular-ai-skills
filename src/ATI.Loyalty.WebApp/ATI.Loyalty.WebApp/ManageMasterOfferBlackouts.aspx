@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true"
-    CodeBehind="ManageMasterOfferBlackouts.aspx.cs" Inherits="HA.HALo.WebApp.ManageMasterOfferBlackouts" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true"
+    CodeBehind="ManageMasterOfferBlackouts.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageMasterOfferBlackouts" %>
 
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="ucm" %>
 

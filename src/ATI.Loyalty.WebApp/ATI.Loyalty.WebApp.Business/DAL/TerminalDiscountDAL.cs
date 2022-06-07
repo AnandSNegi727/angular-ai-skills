@@ -4,11 +4,12 @@ using System.Data;
 using System.Data.Common;
 using System.Data.SqlTypes;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.DAL
 {
@@ -29,7 +30,7 @@ namespace BUSINESS.DAL
         public TerminalDiscountDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 

@@ -1,13 +1,13 @@
 using System;
 using System.Web.UI;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.Manager;
 using System.IO;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class UploadPropertyImage : System.Web.UI.Page
     {

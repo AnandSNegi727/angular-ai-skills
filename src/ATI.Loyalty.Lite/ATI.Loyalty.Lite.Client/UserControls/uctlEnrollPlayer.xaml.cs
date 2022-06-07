@@ -1,7 +1,16 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Manager;
+using HALo.SideCar.Client.Utilities;
+using HALo.SideCar.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Data.SqlTypes;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -10,20 +19,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using System.Data.SqlTypes;
-using ATI.Loyalty.Common.Shared.Enum;
-using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-using HALo.SideCar.Client.ViewModel;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlEnrollPlayer.xaml
@@ -42,6 +42,7 @@ namespace HALo.SideCar.Client.UserControls
         List<string> lstGetLengthFAL = new List<string>();
         private const string idExpiredErr = ",ID Expired";
         private const string DISPLAYCAPTUREIDIMAGE = "DISPLAYCAPTUREIDIMAGE";
+        private const string DUMMYBAS64VALUE = "0xFF";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
         private string ScandataKey = string.Empty;
@@ -177,7 +178,7 @@ namespace HALo.SideCar.Client.UserControls
 
                 if (Info.EnrollmentTypeId != 0)
                 {
-                    if ((Info.IsCredit) || (Info.IsLimited))
+                    if (Info.IsCredit || Info.IsLimited)
                     {
                         IsCreditOrLimited = true;
                     }
@@ -202,31 +203,12 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     EnrollmentTypeComboBox.IsEnabled = false;
                 }
-                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    if (Info.IsCredit)
-                    {
-                        lblHeaderMessage.Content = "Credit Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    else if (Info.IsLimited)
-                    {
-                        lblHeaderMessage.Content = "Limited Account. Update allowed with Permission only.";
-                        lblHeaderMessage.Visibility = Visibility.Visible;
-                    }
-                    labelIdentification.IsEnabled = false;
-                    labelAddress.IsEnabled = false;
-                    PrefixTypeComboBox.IsEnabled = false;
-                    EnrollmentPropertyComboBox.IsEnabled = false;
-                    txtFirstName.IsEnabled = false;
-                    txtInitialName.IsEnabled = false;
-                    txtLastName.IsEnabled = false;
-                    SuffixComboBox.IsEnabled = false;
-                    txtBirthDateEditor.IsEnabled = false;
-                    GenderComboBox.IsEnabled = false;
-                    txtSocialSecurity.IsEnabled = false;
-                    chkNonUsCitizen.IsEnabled = false;
-                    txtOccupation.IsEnabled = false;
+                    lblHeaderMessage.Content = Client.Resources.Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
+                    lblHeaderMessage.Visibility = Visibility.Visible;
+                    SetControlsEnable(false);
+                    SetRequiredMessageVisibility(Visibility.Collapsed);
                 }
                 else
                 {
@@ -249,6 +231,44 @@ namespace HALo.SideCar.Client.UserControls
                 BindEnrollmentTypeList();
             }
             this.addPlayerAuthPopUp.AuthorizationConfirmed += new uctlAuthorizationBox.authorizationconfirmed(addPlayerAuthPopUp_AuthorizationConfirmed);
+        }
+
+        private void SetRequiredMessageVisibility(Visibility visibility)
+        {
+            lblPrefixRequired.Visibility = visibility;
+            lblFirstRequired.Visibility = visibility;
+            lblMiddleRequired.Visibility = visibility;
+            lblLastRequired.Visibility = visibility;
+            lblSuffixRequired.Visibility = visibility;
+            lblBirthDateRequired.Visibility = visibility;
+            lblGenderRequired.Visibility = visibility;
+            lblOccupationRequired.Visibility = visibility;
+        }
+
+        private void SetControlsEnable(bool isEnabled)
+        {
+            labelIdentification.IsEnabled = isEnabled;
+            labelAddress.IsEnabled = isEnabled;
+            labelTelephone.IsEnabled = isEnabled;
+            labelHeaderSMS.IsEnabled = isEnabled;
+            labelSocialNetwork.IsEnabled = isEnabled;
+            labelEmailAddress.IsEnabled = isEnabled;
+            PrefixTypeComboBox.IsEnabled = isEnabled;
+            EnrollmentPropertyComboBox.IsEnabled = isEnabled;
+            txtFirstName.IsEnabled = isEnabled;
+            txtInitialName.IsEnabled = isEnabled;
+            txtLastName.IsEnabled = isEnabled;
+            SuffixComboBox.IsEnabled = isEnabled;
+            txtBirthDateEditor.IsEnabled = isEnabled;
+            GenderComboBox.IsEnabled = isEnabled;
+            txtSocialSecurity.IsEnabled = isEnabled;
+            chkNonUsCitizen.IsEnabled = isEnabled;
+            txtOccupation.IsEnabled = isEnabled;
+            PlayerImage.IsEnabled = isEnabled;
+            BtnClearRescan.IsEnabled = isEnabled;
+            BtnCaptureIDImage.IsEnabled = isEnabled;
+            EnrollmentTypeComboBox.IsEnabled = isEnabled;
+            stkpnlButttons.IsEnabled = isEnabled;
         }
 
         protected void GetMaxLenghtForFnLName()
@@ -1916,7 +1936,7 @@ namespace HALo.SideCar.Client.UserControls
                         string decryptionKey = ClientManager.EncryptionKey;
                         string Originalvalue = EncryptionUtil.Decrypt(identi.IDNumber, decryptionKey);
                         this.ExistingSSN = string.IsNullOrWhiteSpace(Originalvalue) ? ssnMaskedValue : this.FormatNumberToSSN(Originalvalue.Replace("-", string.Empty));
-                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                        if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                         {
                             txtSocialSecurity.IsEnabled = false;
                             chkNonUsCitizen.IsEnabled = false;
@@ -2340,7 +2360,7 @@ namespace HALo.SideCar.Client.UserControls
                 BtnClearRescan.Visibility = Visibility.Visible;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
-                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCMSCREDITACCOUNT") == null && IsCreditOrLimited)
+                    if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                     {
                         BtnClearRescan.IsEnabled = false;
                     }
@@ -2486,7 +2506,7 @@ namespace HALo.SideCar.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetHALoConnectionString() + "] [" + ScandataKey + "] [S]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + ScandataKey + "] [S]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {
@@ -2546,7 +2566,6 @@ namespace HALo.SideCar.Client.UserControls
                     //address.ComboState.SelectedValue
                     SuffixComboBox.SelectedIndex = 0;
                     PrefixTypeComboBox.SelectedValue = "0";
-                    EnrollmentPropertyComboBox.SelectedValue = "0";
                     txtSocialSecurity.Text = string.Empty;
                     //txtBirthDateEditor.Text = string.Empty;
                     identification.txtDOBDate.Text = string.Empty;
@@ -2679,40 +2698,62 @@ namespace HALo.SideCar.Client.UserControls
 
         private void CaptureIDImageScanProcess(string scannerOption)
         {
-            PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();          
-
-            string base64value = _viewModel.GetImageData(scannerOption);
-
-            if (!string.IsNullOrWhiteSpace(base64value))
+            try
             {
-                SetIdImageScan(base64value);
-            }
-            else
-            {
-                if (ClientManager.IsIdImageScanEnabled)
+                PlayerSearchShortcutVM _viewModel = new PlayerSearchShortcutVM();
+
+                string base64value = _viewModel.GetImageData(scannerOption);
+
+                if (!string.IsNullOrWhiteSpace(base64value))
                 {
-                    Thread.Sleep(5000);
-                    Application.Current.Dispatcher.BeginInvoke(
-                        DispatcherPriority.Background,
-                        new Action(() => CaptureIDImageScanProcess(scannerOption)));
+                    SetIdImageScan(base64value);
+                }
+                else
+                {
+                    if (ClientManager.IsIdImageScanEnabled)
+                    {
+                        Application.Current.Dispatcher.BeginInvoke(
+                            DispatcherPriority.Background,
+                            new Action(() => CaptureIDImageScanProcess(scannerOption)));
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  CaptureIDImageScanProcess OkButton_Click -->" + ex.Message);
+            }
+
 
         }
 
         private void SetIdImageScan(string base64value)
         {
-            IDImageBase64Value = base64value;
-            ClientManager.IsIdImageScanEnabled = false;
-            BitmapImage img = new BitmapImage();
-            img.BeginInit();
-            img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
-            img.CacheOption = BitmapCacheOption.OnLoad;
-            img.EndInit();
-            PlayerImage.Source = img;
-            ImagePopup.PlayerEnrollmentImage.Source = img;
-            ImagePopup.messageTextCaptureImage.Text = String.Empty;
-            PlayerImage.Visibility = Visibility.Visible;
+            try
+            {
+                if (!base64value.Equals(DUMMYBAS64VALUE))
+                {
+                    IDImageBase64Value = base64value;
+                    ClientManager.IsIdImageScanEnabled = false;
+                    BitmapImage img = new BitmapImage();
+                    img.BeginInit();
+                    img.StreamSource = new MemoryStream(System.Convert.FromBase64String(base64value));
+                    img.CacheOption = BitmapCacheOption.OnLoad;
+                    img.EndInit();
+                    PlayerImage.Source = img;
+                    ImagePopup.PlayerEnrollmentImage.Source = img;
+                    ImagePopup.messageTextCaptureImage.Text = String.Empty;
+                    PlayerImage.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    ClientManager.IsIdImageScanEnabled = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  SetIdImageScan OkButton_Click -->" + ex.Message);
+            }
+
         }
 
         #endregion

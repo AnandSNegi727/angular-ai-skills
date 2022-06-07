@@ -1,11 +1,11 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using HA.Flex.DAL.Interfaces;
-using HA.HALo.WebApp.Manager;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL.Interfaces;
+using ATI.Loyalty.WebApp.Manager;
+using ATI.Loyalty.Rewards.Data;
 using System.Collections.Generic;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.SqlClient;
 using System.Runtime.Serialization;
 

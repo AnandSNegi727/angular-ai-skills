@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
 namespace BUSINESS.Manager
 {

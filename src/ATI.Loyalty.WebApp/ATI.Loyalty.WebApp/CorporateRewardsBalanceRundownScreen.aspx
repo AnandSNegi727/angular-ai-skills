@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CorporateRewardsBalanceRundownScreen.aspx.cs" Inherits="HA.HALo.WebApp.CorporateRewardsBalanceRundownScreen" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CorporateRewardsBalanceRundownScreen.aspx.cs" Inherits="ATI.Loyalty.WebApp.CorporateRewardsBalanceRundownScreen" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
@@ -258,8 +258,8 @@
 
                         <div class="row form-group">
                             <div class="col-6 col-md-6">
-                                <asp:Label ID="lblFlexRuleID" Text="Rewards Rule ID" runat="server"></asp:Label>
-                                <asp:TextBox ID="txtFlexRuleID" CssClass="form-control form-control-sm" runat="server" ReadOnly="true"></asp:TextBox>
+                                <asp:Label ID="lblRewardsRuleID" Text="Rewards Rule ID" runat="server"></asp:Label>
+                                <asp:TextBox ID="txtRewardsRuleID" CssClass="form-control form-control-sm" runat="server" ReadOnly="true"></asp:TextBox>
 
                             </div>
                             <div class="col-6 col-md-6">

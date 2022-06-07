@@ -1,8 +1,8 @@
 using System;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.Utitlity
+namespace ATI.Loyalty.WebApp.Utitlity
 {
     public class StringModifier
     {

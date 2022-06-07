@@ -20,7 +20,7 @@ namespace BUSINESS.ExtendedBucketModels
 
 		public BucketViewDefaultBucketView(long sessionUserId)
 		{
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 			_bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId);
 		}
 

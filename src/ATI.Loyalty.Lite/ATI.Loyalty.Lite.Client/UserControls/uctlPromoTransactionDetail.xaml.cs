@@ -1,6 +1,6 @@
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +14,7 @@ using HALo.SideCar.Client.Entities;
 using System.Globalization;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPromoTransactionDetail.xaml

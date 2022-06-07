@@ -1,12 +1,14 @@
 using System.Data;
 using System.Web.UI;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
 using System;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
+using BUSINESS;
+using System.Reflection;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class BadProfile_PopUp : BasePage
     {
@@ -266,13 +268,28 @@ namespace HA.HALo.WebApp
         /// <param name="playerFlags">The player flags.</param>
         private void RemoveDeceasedFlag(PlayerStatusFlags playerFlags, string userName)
         {
-            long updateSuccess = objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(playerFlags);
-            objPlayerManager.AddRemoveDeaceasedFlag(playerID, false, userName);
-            var overrideDal = new OverrideDAL();
-            var overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
-            _accessControlManager.insertPlayerAccessLog(DateTime.Now, Session["str_UniversalPlayerID"].ToString(), userName, (overridetype.IsVisibleSecondaryUserAuthorization && overridetype.IsActiveSecondaryUserAuthorization && !userName.Equals(objSessionInfo.LoginName)) ? Convert.ToInt64(Session["SecondaryAuth_DefaultProp"]) : Convert.ToInt64(Session[DEFAULT_PROPERTY]), "Inactive", (updateSuccess > 0) ? false : true, (updateSuccess > 0) ? "Completed : DeceasedPlayerUnFlagged" : "Failed : LoyaltyWebApp_DeceasedPlayerUnFlagged");
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessDeseaced", "SuccessDeseaced();", true);
-            Session[PLAYER_FUNCTION] = null;
+            try
+            {
+                PublishHelper publishHelper = new PublishHelper();
+                var userLoginId = Convert.ToString(Session["LoginUserId"]);
+                long.TryParse(userLoginId, out long userId);
+
+                long updateSuccess = objPlayerStatusFlagsDAL.UpdatePlayerStatusFlags(playerFlags);
+                var data = objPlayerManager.AddRemoveDeaceasedFlag(playerID, false, userName);
+                if (data != null && data.Tables.Count > 0 && data.Tables[0].Rows.Count > 0)
+                {
+                    publishHelper.PublishMessageToOutbound(data, userId);
+                }
+                var overrideDal = new OverrideDAL();
+                var overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
+                _accessControlManager.insertPlayerAccessLog(DateTime.Now, Session["str_UniversalPlayerID"].ToString(), userName, (overridetype.IsVisibleSecondaryUserAuthorization && overridetype.IsActiveSecondaryUserAuthorization && !userName.Equals(objSessionInfo.LoginName)) ? Convert.ToInt64(Session["SecondaryAuth_DefaultProp"]) : Convert.ToInt64(Session[DEFAULT_PROPERTY]), "Inactive", (updateSuccess > 0) ? false : true, (updateSuccess > 0) ? "Completed : DeceasedPlayerUnFlagged" : "Failed : LoyaltyWebApp_DeceasedPlayerUnFlagged");
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessDeseaced", "SuccessDeseaced();", true);
+                Session[PLAYER_FUNCTION] = null;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, GetType().Name, ex.Message);
+            }
         }
 
         #endregion

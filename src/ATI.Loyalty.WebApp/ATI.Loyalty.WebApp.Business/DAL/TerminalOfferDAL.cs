@@ -4,11 +4,12 @@ using System.Data;
 using System.Data.Common;
 using System.Data.SqlTypes;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL;
 
 namespace BUSINESS.DAL
 {
@@ -26,7 +27,7 @@ namespace BUSINESS.DAL
         public TerminalOfferDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
 
@@ -73,7 +74,7 @@ namespace BUSINESS.DAL
         {
             var result = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_IsValidTerminalPOS");
             db.AddInParameter(dbCommand, "@TerminalPOSID", DbType.String, POSTerminalId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertyID);
@@ -151,7 +152,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_GetByID");
                 db.AddInParameter(dbCommand, "@TerminalID", DbType.Int64, terminalID);
                 ds = db.ExecuteDataSet(dbCommand);

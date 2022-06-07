@@ -2,9 +2,9 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -14,7 +14,7 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class HostIndicator_Popup : BasePage
     {
@@ -131,7 +131,7 @@ namespace HA.HALo.WebApp
             if (Session["DefaultProp"] != null)
             {
                 PropertyId = Convert.ToInt64(Session["DefaultProp"]);
-                _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                 primaryHostRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerId, Restrictions.AssignPrimaryHost, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                 hostRestricted = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerId, Restrictions.AssignHost, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
             }

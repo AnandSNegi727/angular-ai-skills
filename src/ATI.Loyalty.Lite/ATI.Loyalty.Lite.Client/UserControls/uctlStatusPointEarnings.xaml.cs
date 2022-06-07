@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System;
@@ -12,11 +12,12 @@ using ATI.Loyalty.Common.Shared;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.SearchOptions;
-using HALo.SideCar.Client.Common;
+using ATI.Loyalty.Lite.Client.Common;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Infragistics.Controls.Grids;
+using HALo.SideCar.Client;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlStatusPointEarnings.xaml

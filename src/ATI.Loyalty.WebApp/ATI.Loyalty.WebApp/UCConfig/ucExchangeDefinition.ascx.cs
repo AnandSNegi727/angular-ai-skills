@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
+using ATI.Loyalty.Doorman.Common;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ucExchangeDefinition : System.Web.UI.UserControl
     {
@@ -86,8 +86,8 @@ namespace HA.HALo.WebApp
         #region Add/Edit/Save/Delete
         private bool ValidConfig()
         {
-            if (Utility.IsSelected(ddlTier, "Tier", lblMessage)) return false;
-            if (Utility.IsValidInt(txtMaxPeriodExchange, "Maximum Monthly Exchange Value", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsSelected(ddlTier, "Tier", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtMaxPeriodExchange, "Maximum Monthly Exchange Value", lblMessage)) return false;
             return true;
         }
         protected void btnSave_Click(object sender, EventArgs e)

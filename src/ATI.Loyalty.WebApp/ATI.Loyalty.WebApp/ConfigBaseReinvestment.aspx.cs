@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.Rewards.DAL;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.DAL;
 using BUSINESS.Manager;
-using HA.Lounge.Common;
+using ATI.Loyalty.Doorman.Common;
 using BUSINESS.Utitlity;
 using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ConfigBaseReinvestment : BasePage
     {
@@ -607,8 +607,8 @@ namespace HA.HALo.WebApp
                         ID = !string.IsNullOrEmpty(hidID.Value) ? Convert.ToInt64(hidID.Value) : -1,
                         Name = txtBaseReinvestmentName.Text.Trim(),
                         Active = chkActive.Checked,
-                        FromDate = Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text),
-                        ToDate = Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text),
+                        FromDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedFromDate.Text, txtFixedFromTime.Text),
+                        ToDate = ATI.Loyalty.Doorman.Common.Utility.CombineDateAndTime(txtFixedToDate.Text, txtFixedToTime.Text),
                         PropertyID = Convert.ToInt64(ddlProperty.SelectedValue),
                         RatingTypeID = Convert.ToInt64(ddlRatingType.SelectedValue),
                         AccrualBasisTypeID = Convert.ToInt64(ddlAccrualBasis.SelectedValue),

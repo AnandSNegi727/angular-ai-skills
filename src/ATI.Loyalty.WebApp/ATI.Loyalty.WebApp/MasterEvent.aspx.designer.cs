@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp.EventManagement {
+namespace ATI.Loyalty.WebApp.EventManagement {
     
     
     public partial class MasterEvent {
@@ -721,7 +721,7 @@ namespace HA.HALo.WebApp.EventManagement {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucEventOfferSearch ucEventOfferSearch;
         
         /// <summary>
         /// wdwEventBlock control.
@@ -739,7 +739,7 @@ namespace HA.HALo.WebApp.EventManagement {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::HA.HALo.WebApp.Event_Management.ucEventBlock ucEventBlock;
+        protected global::ATI.Loyalty.WebApp.Event_Management.ucEventBlock ucEventBlock;
         
         /// <summary>
         /// wdwAddSchedule control.

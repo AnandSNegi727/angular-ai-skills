@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucMessage.ascx.cs"
-    Inherits="HA.HALo.WebApp.MessageControls.ucMessage" %>
+    Inherits="ATI.Loyalty.WebApp.MessageControls.ucMessage" %>
 
 <script>
     function ShowModalWindow(key, title, body) {

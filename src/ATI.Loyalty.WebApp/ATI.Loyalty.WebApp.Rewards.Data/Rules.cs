@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Flex.Data.Rules
+namespace ATI.Loyalty.Rewards.Data.Rules
 {
     public enum RuleStatus { Active = 1, PendingApproval = 2, InDevelopment = 3, Inactive = 4 }
 

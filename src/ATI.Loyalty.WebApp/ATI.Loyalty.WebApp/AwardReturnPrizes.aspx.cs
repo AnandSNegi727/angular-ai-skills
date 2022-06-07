@@ -1,3 +1,23 @@
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using BUSINESS.Utitlity;
+using Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
+using ATI.Loyalty.Doorman.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -7,36 +27,15 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using BUSINESS.Utitlity;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using ATI.Loyalty.PlayerPin;
-using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.Lounge.Common.Sql;
-using HA.Lounge.DAL;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using static System.String;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using TypeInfo = HA.HALo.WebApp.Entity.TypeInfo;
+using TypeInfo = ATI.Loyalty.WebApp.Entity.TypeInfo;
+using ATI.Loyalty.Common.Sql;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
-	public partial class AwardReturnPrizes : BasePage
+    public partial class AwardReturnPrizes : BasePage
 	{
 		#region Constants
 		private const string FUNCTION_NOT_ALLOWED = "Function not allowed due to account status.";
@@ -58,7 +57,7 @@ namespace HA.HALo.WebApp
 		GroupPermissionInfo _objGroupPermission;
 		readonly AwardPrizeReturnDAL _dal = new AwardPrizeReturnDAL();
 		readonly PrizeRedemptionDAL _dalPrizeRedemption = new PrizeRedemptionDAL();
-		readonly LoungeDAL _loungeDal = new LoungeDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString()));
+		readonly DoormanDAL _loungeDal = new DoormanDAL(new SqlDbConnectFactory(ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString()));
 		string prizelst = string.Empty;
 		UC_X_OverrideType overrideType = new UC_X_OverrideType();
 		PlayerManager objPlayerManager = new PlayerManager();
@@ -1028,7 +1027,7 @@ namespace HA.HALo.WebApp
 		/// Handles the OnOK event of the ucOverride1 control.
 		/// </summary>
 		/// <param name="sender">The source of the event.</param>
-		/// <param name="e">The <see cref="HA.HALo.WebApp.OverrideEventArgs" /> instance containing the event data.</param>
+		/// <param name="e">The <see cref="ATI.Loyalty.WebApp.OverrideEventArgs" /> instance containing the event data.</param>
 		protected void UpdateStatus_ReturnPrize()
 		{
 			try
@@ -1162,7 +1161,7 @@ namespace HA.HALo.WebApp
 		/// <returns></returns>
 		private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
 		{
-			_exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+			_exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
 			PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
 			return playerRestricted;
 		}
@@ -1260,9 +1259,9 @@ namespace HA.HALo.WebApp
 		{
 			try
 			{
-				PlayerPin objPin = new PlayerPin
+				ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin()
 				{
-					connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString(),
+					connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString(),
 					PlayerID = PlayerId,
 					EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
 				};
@@ -1302,7 +1301,7 @@ namespace HA.HALo.WebApp
 						objInfo = ConfigDetailsDAL.Get(GlobalConstants.LAWS_ENGINE_TOTAL_PLAYERMOD);
 						if (objInfo != null)
 						{
-							PlayerMode = (int)objPin.PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+							PlayerMode = (int)objPin.PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
 						}
 
 						if (lstTransType.Count > 0 && lstUniverseProp.Count > 0)

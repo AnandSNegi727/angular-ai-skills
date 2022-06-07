@@ -5,14 +5,14 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System.IO;
 using System.Data;
-using HA.HALo.WebApp.Utils;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerAssignment : System.Web.UI.Page
     {

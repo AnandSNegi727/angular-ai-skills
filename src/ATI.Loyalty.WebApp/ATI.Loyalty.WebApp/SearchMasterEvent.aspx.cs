@@ -9,7 +9,7 @@ using System.Data;
 using Entity;
 using BUSINESS.DAL;
 
-namespace HA.HALo.WebApp.EventManagement
+namespace ATI.Loyalty.WebApp.EventManagement
 {
     public partial class SearchMasterEvent : System.Web.UI.Page
     {

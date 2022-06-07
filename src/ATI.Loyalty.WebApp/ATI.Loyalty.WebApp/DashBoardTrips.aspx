@@ -1,10 +1,10 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardTrips.aspx.cs" MasterPageFile="~/HA.HALo.WebApp.Master" Inherits="HA.HALo.WebApp.DashBoardTrips" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardTrips.aspx.cs" MasterPageFile="~/ATI.Loyalty.WebApp.Master" Inherits="ATI.Loyalty.WebApp.DashBoardTrips" %>
 
-<%@ Import Namespace="HA.HALo.WebApp.App_Constants" %>
+<%@ Import Namespace="ATI.Loyalty.WebApp.App_Constants" %>
 <%@ Register Assembly="System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
     Namespace="System.Web.UI" TagPrefix="asp" %>
 <%@ Import Namespace="ATI.Loyalty.Common.Utility.Utilities" %>
-<%@ Import Namespace="HA.HALo.WebApp" %>
+<%@ Import Namespace="ATI.Loyalty.WebApp" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
@@ -571,7 +571,7 @@
                                                      %>
 
 
-                                                    <%HA.HALo.WebApp.Entity.GroupPermissionInfo objGroupPermission = (HA.HALo.WebApp.Entity.GroupPermissionInfo)Session["GROUPPERMISSIONS"];
+                                                    <%ATI.Loyalty.WebApp.Entity.GroupPermissionInfo objGroupPermission = (ATI.Loyalty.WebApp.Entity.GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                                                         bool isDap, isDeceased, isVictim, isTempPlayer, isArchieved;
                                                         bool isProfitabilityInfoHidden = !objGroupPermission.VIEWPROFITABILITYTAB
                                                             || (Session["DAP"] != null && bool.TryParse(Session["DAP"].ToString(), out isDap) && isDap)

@@ -79,7 +79,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="BaseClasses\ConfigFileManager.cs" />
-    <Compile Include="Service References\SideCarService\Reference.cs">
+    <Compile Include="Service References\ATILoyaltyLiteService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -135,341 +135,528 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AccountDetailsInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.AccountDetailsInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AddressType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ActiveDirectoryGroupInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ADGroupDepartmentXref.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ADCompLimitsList.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ADGroupFunctions.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.AddressType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AppMessages.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ADGroup.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.AssignedOffer.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ADGroupDepartmentXref.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ATIScreenDef.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ADGroupFunctions.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAward.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.AllBucketLimits.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAwardBalance.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.AppMessages.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketAwardDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.AssignedOffer.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.BucketDisplayName.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ATIScreenDef.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarning.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BalanceExpiration.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRating.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BlockAllocationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketAward.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingSlotDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketAwardBlackoutDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CashBackEarningRatingTableDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketAwardDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCompEarnings.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketBalanceDataStore.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCompTransactions.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketBalanceInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCreditEarningInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketDisplayName.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ChoiceCreditSpentHistory.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Comment.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketLookup.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CommentPriority.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketViewAdGroup.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CommentType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketViewInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompdetailsInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.BucketViewPropertyBucketBalance.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompItemInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CashBackEarning.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointEarningRating.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Comment.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CommentPriority.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingSlotDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CommentType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CompPointRatingTableDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CompItem.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactInformatio.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CompItemInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactSMS.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CompItemSearch.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ContactSocial.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ConfigDetailValues.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.CountryCode.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ContactInformatio.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DAPPlayerPlans.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ContactSMS.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DiscretionaryComps.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ContactSocial.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.DomainInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.CountryCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EmailType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Currencies.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EnrollmentException.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.DcompBalance.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.EnrollmentTypeCriteria.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.DomainInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ExecHostInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.DuplicateEnrollmentCriteria.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.FlagType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningHotelRating.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GetCurrentVersionResponse.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningParimutuelRating.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointEarningRating.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningRatingOtherDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningRatingSlotDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningRatingTableDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingSlotDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EarningRetailRatingDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.GiftPointRatingTableDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EmailType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.HurdleType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EnrollmentException.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.IdentificationTypeField.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EnrollmentSpyder.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.IncompleteProfileFlags.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EnrollmentTypeCriteria.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Interest.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EventBlockCount.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.LinkTypeInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EventBlocks.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.LockTypeInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EventSchedule.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.Offer.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.EventSheduleBlock.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OfferReasonCode.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ExclusionPlan1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OfferRestrictions.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ExclusionPlanName.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OtherCriteria.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ExecHostInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OutletInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ExpirationRule.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OveflowEarning.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.FlagType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OveflowEarningsDet.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.GetCurrentVersionResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.OverrideTypeInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.GuestList.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PageInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.HotelStay.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PendingEarning.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.IdentificationTypeField.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PhoneType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.IncompleteProfileFlags.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerAddress.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Interest.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerEmail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.KioskUrl.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerEnrollmentInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.LinkTypeInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerHost.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.LockTypeInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerHostDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.LoyaltyConfiguration.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerIdentification.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Offer.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OfferReasonCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerInfoSyncData.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OfferRestrictions.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerOfferData.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OtherCriteria.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerOptin.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Outlet.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerPhone.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OutletInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerPromotion.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OveflowEarningsDet.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerSearch.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.OverrideTypeInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PlayerSurvivorInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PageInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PreferenceCategory.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PhoneType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PreferenceProperty.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerAddress.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEvent.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerBucketBalanceInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventEntriesDetail.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerCompTransaction.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventPrize.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerCompTransactionDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PromotionEventPrizeCriteria.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerEarnings.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.propertyIdDet.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerEarningTransactions.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PropertyInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerEmail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.PushEnrollmentData.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerEnrollmentInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.ReasonCodeInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerExclusionFlagStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.RedeemRoomRates.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerFrozenBucket.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.RunningBalance.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerHost.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SetClientVersionResponse.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerHostDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SmsType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerIdentification.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.SocialType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerInf.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StateDetails.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusHistoryInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerInfoSyncData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerNonCompTransaction.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.StatusPoint.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerNonCompTransactionDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TheoreticalEarnings.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerOptin.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TierInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerPhone.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TierPointEarningRating.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerPin.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TransactionLimitValidate.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerProfitabilityData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.TypeInfo.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerPromotion.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALo.SideCar.Client.AutoUpdater.SideCarService.UC_X_BucketType.datasource">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerPromoTransactionDetail.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SideCarService\HALoSideCarService.wsdl" />
-    <None Include="Service References\SideCarService\SideCarService.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerPromoTransactions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerRestriction.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerSearch.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerSurvivorInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PlayerTransactionLogs.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PopupProperty.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PreferenceCategory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PreferenceProperty.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PromotionEvent.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PromotionEventEntriesDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PromotionEventPrize.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PromotionEventPrizeCriteria.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PropertyDAPPlayerPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.propertyIdDet.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PropertyInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.PushEnrollmentData.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ReasonCodeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.RedeemRoomRates.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Restrictions.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Rule.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.RunningBalance.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.RunningBalanceDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.SetClientVersionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.SmsType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.SocialType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.StateDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.StatusHistoryInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.StatusInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.StatusPoint.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.TierImageInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.TierInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.Tour.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.TransactionTypes.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.TypeInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.UC_X_Config.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.UC_X_ConfigPropDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.UC_X_Property.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.UserLoginDataStore.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ValueTupleOfbooleanstringlong.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\HALoSideCarService.wsdl" />
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService1.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService2.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService3.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService4.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService5.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService6.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SideCarService\SideCarService7.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService810.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService811.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService812.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService813.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService814.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService815.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService816.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService817.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService818.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService819.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService820.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService821.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService822.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService83.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService84.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService85.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService86.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService87.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService88.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService89.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="System.Data.DataSet.datasource" />
+    <None Include="System.Data.DataTable.datasource" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
@@ -492,19 +679,19 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\SideCarService\" />
+    <WCFMetadataStorage Include="Service References\ATILoyaltyLiteService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SideCarService\SideCarService.disco" />
+    <None Include="Service References\ATILoyaltyLiteService\SideCarService.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SideCarService\configuration91.svcinfo" />
+    <None Include="Service References\ATILoyaltyLiteService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SideCarService\configuration.svcinfo" />
+    <None Include="Service References\ATILoyaltyLiteService\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SideCarService\Reference.svcmap">
+    <None Include="Service References\ATILoyaltyLiteService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

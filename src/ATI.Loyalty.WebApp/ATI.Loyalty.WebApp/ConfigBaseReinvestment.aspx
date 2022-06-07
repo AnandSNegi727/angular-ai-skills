@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigBaseReinvestment.aspx.cs"
-    Inherits="HA.HALo.WebApp.ConfigBaseReinvestment" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigBaseReinvestment.aspx.cs"
+    Inherits="ATI.Loyalty.WebApp.ConfigBaseReinvestment" %>
 
 <asp:Content ID="ConfigBaseReinvestment" ContentPlaceHolderID="head" runat="server">
     <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>

@@ -1,11 +1,11 @@
 using System;
 using System.Web.UI;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using System.Collections.Generic;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ResetTier_Popup : System.Web.UI.Page
     {
@@ -259,7 +259,7 @@ namespace HA.HALo.WebApp
                 one.PropertyCode = dal.GetPropertyCode(lnPropId);
                 one.PropertyID = lnPropId;
                 ConfigInfo objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
-                one.PlayerMod = (objInfo==null)?0:one.MessageID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                one.PlayerMod = (objInfo==null)?0:one.MessageID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                 one.TransactionDateTime = DateTime.Now;
                 one.MessageVersion = "1.0.0";
                 one.TransactionType = "TIERRESET";

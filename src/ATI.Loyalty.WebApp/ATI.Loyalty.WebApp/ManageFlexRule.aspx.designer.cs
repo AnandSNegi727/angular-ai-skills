@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 
-    public partial class ManageFlexRule
+    public partial class ManageRewardsRule
     {
 
         /// <summary>
@@ -60,13 +60,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.Button btnCancel;
 
         /// <summary>
-        /// btnFlexRuleCopy control.
+        /// btnRewardsRuleCopy control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton btnFlexRuleCopy;
+        protected global::System.Web.UI.WebControls.ImageButton btnRewardsRuleCopy;
 
         /// <summary>
         /// lblRuleName control.
@@ -582,13 +582,13 @@ namespace HA.HALo.WebApp
         protected global::System.Web.UI.WebControls.ImageButton btnRefresh;
 
         /// <summary>
-        /// spanFlexRuleCopy control.
+        /// spanRewardsRuleCopy control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl spanFlexRuleCopy;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl spanRewardsRuleCopy;
 
         /// <summary>
         /// hidRuleID control.

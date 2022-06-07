@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ViewAvailableDiscountDetail.aspx.cs"
-    Inherits="HA.HALo.WebApp.ViewAvailableDiscountDetail" %>
+    Inherits="ATI.Loyalty.WebApp.ViewAvailableDiscountDetail" %>
 
 <!DOCTYPE html>
 

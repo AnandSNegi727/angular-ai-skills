@@ -1,14 +1,13 @@
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
-using BUSINESS.DAL;
-using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -18,7 +17,7 @@ using System.Threading;
 using System.Web;
 using System.Web.Services;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class AjaxUtility : BasePage
     {
@@ -177,8 +176,8 @@ namespace HA.HALo.WebApp
 
                 if (PlayerId != 0)
                 {
-                    PlayerPin objPin = new PlayerPin();
-                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
+                    ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
+                    objPin.connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
                     objPin.PlayerID = PlayerId;
                     objPin.EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                     objPin.GetPin();
@@ -426,7 +425,7 @@ namespace HA.HALo.WebApp
                                         {
                                             if (Session[PLAYER_PIN_INFO] != null)
                                             {
-                                                PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                                ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                                 if (!String.IsNullOrWhiteSpace(objPin.Pin))
                                                 {
                                                     if (Session["DisableotherFunctionsEditPatron"] == null)
@@ -446,7 +445,7 @@ namespace HA.HALo.WebApp
                                         }
                                         else if (Session[PLAYER_PIN_INFO] != null)
                                         {
-                                            PlayerPin objPin = (PlayerPin)Session[PLAYER_PIN_INFO];
+                                            ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
                                             if (String.IsNullOrWhiteSpace(objPin.Pin))
                                             {
                                                 strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
@@ -539,7 +538,7 @@ namespace HA.HALo.WebApp
                     }
                     else if (_MenuName.ContainsCaseCompared("PurgeException"))
                     {
-                        strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName.Replace("Comp Dollar", HA.HALo.WebApp.Global.DisplayName.DisplayNameComps) + CLOSING_TAGS;
+                        strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName.Replace("Comp Dollar", ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps) + CLOSING_TAGS;
                     }
                     //Custome Content
                     else if (customcontentID != 0)
@@ -576,7 +575,7 @@ namespace HA.HALo.WebApp
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestriction != null ? playerRestriction : new PlayerRestriction() { IsRestricted = false };
         }
