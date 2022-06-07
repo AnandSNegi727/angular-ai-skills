@@ -24,6 +24,7 @@ using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 
 namespace BUSINESS.Manager
 {
@@ -118,7 +119,7 @@ namespace BUSINESS.Manager
 
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-
+                RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
                 if (associatedOffer != null && associatedOffer.PromoAmount > 0 && bucketInfos.Any(x => x.IsFreeplay))
                 {
                     int promoBbucketId = bucketInfos.FirstOrDefault(x => x.IsActive && x.IsFreeplay).ID;
@@ -180,7 +181,7 @@ namespace BUSINESS.Manager
                 {
                     #region  // Issue comp to player.
 
-                    var compItem = bucketApiAccessLayer.GetCompItemByID(compItemId);
+                    var compItem = restApiAccessLayer.GetCompItemByID(compItemId);
 
                     DateTime compIssueDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
 

@@ -18,6 +18,7 @@ using System.Text;
 using static ATI.Loyalty.WebApp.Resources.Resource;
 using ATI.Loyalty.WebApp.CommonHelper;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -178,7 +179,7 @@ namespace ATI.Loyalty.WebApp
                     ADCompLimitsList compLimitsList = GetCompLimitsEntity();
                     if (compLimitsList != null)
                     {
-                        var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(compLimitsList);
+                        var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(compLimitsList);
                         int bucketViewId = Convert.ToInt32(rblBucketView.SelectedValue);
                         DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
                         DisplayCompBucketLimits(bucketViewId);
@@ -434,7 +435,7 @@ namespace ATI.Loyalty.WebApp
                         copyList.CompLimitsList = compLimits;
                         copyList.UserID = SessionUserId;
                         copyList.ADGroupID = Convert.ToInt64(ddlUsergrp.SelectedValue);
-                        var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(copyList);
+                        var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(copyList);
                         ResetCompLimits();
                         DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
                         lblCompLimitMsg.Text = (string)GetLocalResourceObject("SAVE_MESSAGE");
@@ -640,7 +641,7 @@ namespace ATI.Loyalty.WebApp
                 BindCompBucketViews();
                 AllOutlets = BucketApiHandler.ApiAccess.GetOutletsByFilter(new Ati.Buckets.Models.Messages.Request.GetOutletByFiltersRequestMessage() { Status =(char?)OutletStatusEnum.Active });                
                 BindOutlets(null, AllOutlets);
-                var compLimitsList = BucketApiHandler.ApiAccess.GetCompLimits(adGroupID);
+                var compLimitsList = ApiHelper.RestApiAccess.GetCompLimits(adGroupID);
                 var tupleList = ActiveCompBucketViews.Get(SessionUserId, Convert.ToInt64(ddlUsergrp.SelectedValue));
                 List<BucketViewInfo> bucketViews = new List<BucketViewInfo>();
                 if (tupleList != null)
@@ -1392,7 +1393,7 @@ namespace ATI.Loyalty.WebApp
         {
             var bulkCompLimits = BulkCompLimits;
             BulkCompLimits = null;
-            var result = BucketApiHandler.ApiAccess.AddOrUpdateCompLimits(bulkCompLimits);
+            var result = ApiHelper.RestApiAccess.AddOrUpdateCompLimits(bulkCompLimits);
             ResetCompLimits();
             DisplayComp(Convert.ToInt64(ddlUsergrp.SelectedValue));
             if (!string.IsNullOrEmpty(ErrorList))
