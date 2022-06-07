@@ -3,11 +3,11 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.Framework.Data;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class Operators : System.Web.UI.Page
     {

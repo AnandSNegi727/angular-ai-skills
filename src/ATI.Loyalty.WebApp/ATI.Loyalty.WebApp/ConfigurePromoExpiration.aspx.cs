@@ -3,9 +3,9 @@ using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Helpers;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Expiration Rule for Promo

@@ -1,18 +1,15 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Sql;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Prize;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Configuration;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Common.Sql;
-using System.Configuration;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.HALo.WebApp.Entity;
-using HA.Flex.Data.Prize;
-using ATI.Loyalty.Common.Shared;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ManagePrize : System.Web.UI.Page
     {
@@ -24,9 +21,8 @@ namespace LoungeTest
         #region ALL CODE
         protected void Page_Load(object sender, EventArgs e)
         {
-            string HALOcnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
-            //"data source=UNIV-MHG-DB1;initial catalog=HaloCoreDB;user id=haadmin;password=House.adv10;";
-            conn = new SqlDbConnectFactory(HALOcnn);
+            string LoyaltyConnString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();            
+            conn = new SqlDbConnectFactory(LoyaltyConnString);
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];

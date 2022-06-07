@@ -5,7 +5,7 @@ using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
@@ -14,7 +14,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Business.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -77,7 +77,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_X_OfferReason_Get);
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -106,7 +106,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_Get_ActiveByPlayer);
                 if (PlayerID != 0)
                     db.AddInParameter(dbCommand, PLAYER_ID_VAR_NAME, DbType.Int64, PlayerID);
@@ -148,7 +148,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_X_GetPropertyID);
                 db.AddInParameter(dbCommand, OFFER_MASTER_ID_PARAM_NAME, DbType.Int64, OfferMasterID);
                 db.AddInParameter(dbCommand, PLAYER_ID_VAR_NAME, DbType.Int64, playerId);
@@ -173,7 +173,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_X_OfferMaster_GetActive);
                 if (isPrivate.HasValue)
                     db.AddInParameter(dbCommand, "@IsPrivate", DbType.Boolean, isPrivate.Value);
@@ -201,7 +201,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(GET_ACTIVE_MASTER_OFFERS_PROCEDURE_NAME);
                 if (playerID != 0)
                     db.AddInParameter(dbCommand, PLAYER_ID_VAR_NAME, DbType.Int64, playerID);
@@ -262,7 +262,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_GetByPlayerOfferID);
                 if (PlayerOfferID != 0)
                     db.AddInParameter(dbCommand, PLAYER_OFFER_ID_PARAM, DbType.Int64, PlayerOfferID);
@@ -292,7 +292,7 @@ namespace HA.HALo.WebApp.Business
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand(OFR_UC_X_OfferMasterExclusion_GetByOfferId);
                 db.AddInParameter(dbCommand, OFFER_MASTER_ID_PARAM_NAME, DbType.Int64, OfferMasterPropertyId);
                 ds = db.ExecuteDataSet(dbCommand);
@@ -334,7 +334,7 @@ namespace HA.HALo.WebApp.Business
         public long usp_UC_PL_Offer_Insert(long OfferMasterId, long PlayerID, int PlayerMod, long? OutletID = null, string GamingDate = null, DateTime? TransactionDate = null, long? Quantity = null, decimal? GrossAmount = null, string Memo = null, DateTime? Expiration = null, long? Status = null, string UserID = null, DateTime? RedeemdDate = null, DateTime? VoidedDate = null, string UpdatedBy = null, string ValidationNumber = null, long? sourcePropertyID = null, string authorizerID = null)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_Insert);
@@ -378,7 +378,7 @@ namespace HA.HALo.WebApp.Business
         public int usp_UC_PL_Offer_RemoveOfferFromPlayer(long PlayerOfferID, string updatedBy, long? sourcePropertyID, string authorizerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_RemoveOfferFromPlayer);
@@ -414,7 +414,7 @@ namespace HA.HALo.WebApp.Business
         public int usp_UC_PL_Offer_ReserveOffer(long PlayerOfferID, bool isReserve, string updatedBy, long? sourcePropertyID, string authorizerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_Reserve);
@@ -447,7 +447,7 @@ namespace HA.HALo.WebApp.Business
         public int usp_UC_PL_Offer_VoidByOfferMasterId(long OfferId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_VoidByOfferMasterId);
@@ -482,7 +482,7 @@ namespace HA.HALo.WebApp.Business
         {
             var currDefaultPropertyTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, RedeemPropertyID);
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_OfferRedeem_Redeem);
@@ -525,7 +525,7 @@ namespace HA.HALo.WebApp.Business
         public int USP_UC_X_OfferMaster_VoidByOfferMasterId(long OfferId, long? sourcePropertyID, string userId, string authorizerID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_X_OfferMaster_VoidByOfferMasterId);
@@ -556,7 +556,7 @@ namespace HA.HALo.WebApp.Business
         public DateTime usp_UC_X_Property_CurrentDatetime(long propertyID)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(USP_UC_X_Property_CurrentDatetime);
@@ -585,7 +585,7 @@ namespace HA.HALo.WebApp.Business
         public DataSet AssignedOfferByBarcode(string barCode, long PlayerID, string UserID, long _lnPropId, string propertyIDs)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsData = new DataSet();
             try
@@ -617,7 +617,7 @@ namespace HA.HALo.WebApp.Business
         /// <returns></returns>
         public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
         {
-            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.HALOCoreCnnString);
+            Database db = DatabaseFactory.CreateDatabase(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
 
             dbCommand = db.GetStoredProcCommand(OFR_USP_UC_PL_Offer_Update);

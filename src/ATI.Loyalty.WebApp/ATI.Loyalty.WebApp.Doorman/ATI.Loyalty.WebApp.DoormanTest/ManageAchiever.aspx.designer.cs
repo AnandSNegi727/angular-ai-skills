@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LoungeTest {
+namespace DoormanTest {
     
     
     public partial class ManageAchiever {
@@ -1207,7 +1207,7 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucAVCriteria ucAVCriteria1;
+        protected global::DoormanTest.ucAVCriteria ucAVCriteria1;
         
         /// <summary>
         /// wdwUpload control.
@@ -1603,7 +1603,7 @@ namespace LoungeTest {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::LoungeTest.ucAVCriteria ucEVCriteria1;
+        protected global::DoormanTest.ucAVCriteria ucEVCriteria1;
         
         /// <summary>
         /// wdwAction control.

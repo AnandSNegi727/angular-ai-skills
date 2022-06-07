@@ -4,16 +4,16 @@ using System.Globalization;
 using System.Web.UI;
 using DAL = BUSINESS.DAL;
 using BUSINESS.ExtendedBucketModels;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Collections.Generic;
 using System.Linq;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using System.Web.UI.WebControls;
 using System.Reflection;
 using System.Drawing;
 using System.Web;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardTierHistory : System.Web.UI.Page
     {

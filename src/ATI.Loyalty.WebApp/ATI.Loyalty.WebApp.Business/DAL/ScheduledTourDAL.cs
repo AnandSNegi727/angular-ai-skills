@@ -8,8 +8,8 @@ using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -29,7 +29,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("BUS.usp_UC_X_RemoveManifestReason_Get");
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -52,7 +52,7 @@ namespace BUSINESS.DAL
             DataSet dsScheduledTourSummary = null;
             DataTable dt = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetAllScheduledTour]");
             if (criteria.StartDate != null && criteria.StartDate != DateTime.MinValue)
             {
@@ -115,7 +115,7 @@ namespace BUSINESS.DAL
             DataTable dtTourOfferDetails = null;
             DataTable dtTourPlayerDetails = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[usp_UCXTourDetails_sel]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             try
@@ -224,7 +224,7 @@ namespace BUSINESS.DAL
         {
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTourDetails]");
             db.AddInParameter(dbCommand, "@StartDate", DbType.DateTime, tour.StartDate);
             db.AddInParameter(dbCommand, "@EndDate", DbType.DateTime, tour.EndDate);
@@ -260,7 +260,7 @@ namespace BUSINESS.DAL
             TourPlayerDetails tourPlayerDetails = null;
             DataSet dsTourPlayerDetails = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetPlayerDetailsByUniversalID]");
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.StringFixedLength, universalID);
             try
@@ -326,7 +326,7 @@ namespace BUSINESS.DAL
         public bool RemovePlayerFromManifest(long tourId, string universalPlayerId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_RemovePlayerFromManifest]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@UniversalPlayerID", DbType.String, universalPlayerId);
@@ -394,7 +394,7 @@ namespace BUSINESS.DAL
         {
             List<PlayerSearchDetails> playerSearchDetail = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_PL_SearchPlayer]");
             if (!string.IsNullOrWhiteSpace(searchCriteria.FirstName))
             {
@@ -476,7 +476,7 @@ namespace BUSINESS.DAL
         public bool UpdateTourCommissionStrategy(long tourId, string commissionType, decimal amount, long? tieredStrategyId)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateTourCommissionStrategy]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@CommissionType", DbType.StringFixedLength, commissionType);
@@ -516,7 +516,7 @@ namespace BUSINESS.DAL
         {
             int result = -1;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_PLAYERBENEFITS_INS]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourId);
             db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
@@ -550,7 +550,7 @@ namespace BUSINESS.DAL
         {
             List<TourPlayerDetails> playerDetails = null;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetPlayerInATour]");
             db.AddInParameter(dbCommand, "@TourID", DbType.Int64, tourID);
             if (!String.IsNullOrEmpty(universalPlayerID))
@@ -603,7 +603,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[OFR].[USP_UC_X_GetAllActiveOffers]");
                 dsMasterOffers = db.ExecuteDataSet(dbCommand);
 

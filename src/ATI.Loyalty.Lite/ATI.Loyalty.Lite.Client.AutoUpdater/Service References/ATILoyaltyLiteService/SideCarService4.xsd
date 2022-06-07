@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Entity" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Entity" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" />
+  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="PlayerProfitabilityData">
+    <xs:sequence>
+      <xs:element name="_x003C_CurrencySymbol_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Expenses_x003E_k__BackingField" nillable="true" type="tns:ArrayOfExpenseRevenue" />
+      <xs:element name="_x003C_HasWrongBucketView_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Precision_x003E_k__BackingField" type="xs:short" />
+      <xs:element name="_x003C_Profitability_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Revenues_x003E_k__BackingField" nillable="true" type="tns:ArrayOfExpenseRevenue" />
+      <xs:element name="_x003C_TotalExpense_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TotalRevenue_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TripsCount_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_TruncatedProfitability_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TruncatedTotalExpense_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TruncatedTotalRevenue_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerProfitabilityData" nillable="true" type="tns:PlayerProfitabilityData" />
+  <xs:complexType name="ArrayOfExpenseRevenue">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ExpenseRevenue" nillable="true" type="tns:ExpenseRevenue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfExpenseRevenue" nillable="true" type="tns:ArrayOfExpenseRevenue" />
+  <xs:complexType name="ExpenseRevenue">
+    <xs:sequence>
+      <xs:element name="_x003C_Active_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Amount_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_BucketTypeId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_FormattedAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ID_x003E_k__BackingField" type="xs:unsignedByte" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ProfitabilityType_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TruncatedFormattedAmount_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TruncationLength_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExpenseRevenue" nillable="true" type="tns:ExpenseRevenue" />
+  <xs:complexType name="PlayerRestriction">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExclusionPlan" nillable="true" type="tns:ExclusionPlan" />
+      <xs:element minOccurs="0" name="IsRestricted" type="xs:boolean" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" minOccurs="0" name="Restriction" type="q1:Restrictions" />
+      <xs:element minOccurs="0" name="RestrictionAttribute" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerRestriction" nillable="true" type="tns:PlayerRestriction" />
+  <xs:complexType name="ExclusionPlan">
+    <xs:sequence>
+      <xs:element name="_x003C_ActiveText_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Active_x003E_k__BackingField" nillable="true" type="xs:boolean" />
+      <xs:element name="_x003C_Comment_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CreatedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CreatedPropertyID_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_EndDate_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ExclusionPlanDescription_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ExclusionPlanId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_ExclusionPlanName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Expiration_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsConfigurableExclusion_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsLocalExclusion_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_IsRemovable_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Operation_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Priority_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_PropertyDetail_x003E_k__BackingField" nillable="true" type="tns:ArrayOfPropertyDetails" />
+      <xs:element name="_x003C_Property_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" name="_x003C_Restrictions_x003E_k__BackingField" nillable="true" type="q2:ArrayOfRestrictions" />
+      <xs:element name="_x003C_SelectedCode_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_SelectedProperty_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_SortOrder_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_Source_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_StartDate_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Timeframe_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_UpdatedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Value_x003E_k__BackingField" nillable="true" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExclusionPlan" nillable="true" type="tns:ExclusionPlan" />
+  <xs:complexType name="ArrayOfPropertyDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PropertyDetails" nillable="true" type="tns:PropertyDetails" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPropertyDetails" nillable="true" type="tns:ArrayOfPropertyDetails" />
+  <xs:complexType name="PropertyDetails">
+    <xs:sequence>
+      <xs:element name="_x003C_CanSave_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_CorpProp_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DapPlanId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PropertyCode_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_StatusCode_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PropertyDetails" nillable="true" type="tns:PropertyDetails" />
+  <xs:complexType name="ArrayOfBucketViewAdGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketViewAdGroup" nillable="true" type="tns:BucketViewAdGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketViewAdGroup" nillable="true" type="tns:ArrayOfBucketViewAdGroup" />
+  <xs:complexType name="BucketViewAdGroup">
+    <xs:sequence>
+      <xs:element name="_x003C_AdGroupId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_IsActive_x003E_k__BackingField" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketViewAdGroup" nillable="true" type="tns:BucketViewAdGroup" />
+  <xs:complexType name="ArrayOfExclusionPlanName">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ExclusionPlanName" nillable="true" type="tns:ExclusionPlanName" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfExclusionPlanName" nillable="true" type="tns:ArrayOfExclusionPlanName" />
+  <xs:complexType name="ExclusionPlanName">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:short" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExclusionPlanName" nillable="true" type="tns:ExclusionPlanName" />
+  <xs:complexType name="ArrayOfTransactionTypes">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransactionTypes" nillable="true" type="tns:TransactionTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransactionTypes" nillable="true" type="tns:ArrayOfTransactionTypes" />
+  <xs:complexType name="TransactionTypes">
+    <xs:sequence>
+      <xs:element name="_x003C_Description_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsVisible_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_LedgerType_x003E_k__BackingField" type="ser:char" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_TransactionTypeID_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransactionTypes" nillable="true" type="tns:TransactionTypes" />
+  <xs:complexType name="ArrayOfRule">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Rule" nillable="true" type="tns:Rule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRule" nillable="true" type="tns:ArrayOfRule" />
+  <xs:complexType name="Rule">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="AllowDelete" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CombinableFlag" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CreatedDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeactivationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RuleID" type="xs:long" />
+      <xs:element minOccurs="0" name="RuleName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RuleString" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Rule" nillable="true" type="tns:Rule" />
+  <xs:complexType name="ArrayOfCompItemSearch">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompItemSearch" nillable="true" type="tns:CompItemSearch" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompItemSearch" nillable="true" type="tns:ArrayOfCompItemSearch" />
+  <xs:complexType name="CompItemSearch">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BucketName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BucketViewId" type="xs:int" />
+      <xs:element minOccurs="0" name="CompItemId" type="xs:long" />
+      <xs:element minOccurs="0" name="CompItemName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompTypeId" type="xs:long" />
+      <xs:element minOccurs="0" name="OutletId" type="xs:long" />
+      <xs:element minOccurs="0" name="OutletName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
+      <xs:element minOccurs="0" name="PropertyName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompItemSearch" nillable="true" type="tns:CompItemSearch" />
+</xs:schema>

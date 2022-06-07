@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigDetailsScreen.aspx.cs" Inherits="HA.HALo.WebApp.ConfigDetailsScreen" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ConfigDetailsScreen.aspx.cs" Inherits="ATI.Loyalty.WebApp.ConfigDetailsScreen" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
         function SearchList() {

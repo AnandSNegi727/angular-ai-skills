@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucAVCriteria : System.Web.UI.UserControl
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace HA.HALo.WebApp.Entity
+namespace ATI.Loyalty.WebApp.Entity
 {
     public class ConfigInfo
     {
@@ -271,7 +271,7 @@ namespace HA.HALo.WebApp.Entity
             set;
         }
 
-        public int LAWS_ENGINE_PLAYERMOD
+        public int PATRONLOGIX_ENGINE_PLAYERMOD
         {
             get;
             set;
@@ -312,7 +312,7 @@ namespace HA.HALo.WebApp.Entity
             get;set;
         }
         public long LOUNGE_CONFIG_ID { get; set; }
-        public string FLEXACTIVE { get; set; }
+        public string REWARDSACTIVE { get; set; }
 
         public bool SinglePropertyMode { get; set; }
         public bool UniversalMergeOnly { get; set; }

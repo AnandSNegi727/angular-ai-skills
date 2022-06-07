@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardAchiever_Popup.aspx.cs" Inherits="HA.HALo.WebApp.DashBoardAchiever_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DashBoardAchiever_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.DashBoardAchiever_Popup" %>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>

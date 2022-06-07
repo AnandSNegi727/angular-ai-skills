@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HA.HALo.WebApp.App_Constants
+namespace ATI.Loyalty.WebApp.App_Constants
 {
     public static class AppConstants
     {
@@ -27,8 +27,7 @@ namespace HA.HALo.WebApp.App_Constants
         internal const string DashBoard_Offer = "DashBoardOffer.aspx.cs";
         internal const string Warning = "WARNING!";
         internal const string Void = "Void";
-        internal const string User_SessionData = "UserSessionData";
-        internal const string Laws_Engine_Total_PlayerMod = "LAWS_ENGINE_TOTAL_PLAYERMOD";
+        internal const string User_SessionData = "UserSessionData";        
         internal const string Description = "description";
         internal const string Assigned = "Assigned";
         internal const string Active_Upr = "ACTIVE";
@@ -151,6 +150,14 @@ namespace HA.HALo.WebApp.App_Constants
         public const string DefaultCopyPath = @"~\Images\Images\";
         public const string CardArtImagePath = @"~\Images\CardArtImage\";
         public const string SideBarCardArtImagePath = @"Images/CardArtImage/";
+
+        #endregion
+
+        #region Trip Summary Views
+
+        public const string LastTripPeriodAttribute = "Last Trip";
+        public const string LastDaysPeriodAttribute = "Last Days";
+        public const string LastMonthPeriodAttribute = "Last Month";
 
         #endregion
     }

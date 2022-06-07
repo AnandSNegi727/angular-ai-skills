@@ -22,15 +22,15 @@ using Entity.Enums;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using DAL = BUSINESS.DAL;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashboardPlayerEarnings : BasePage
     {
@@ -904,10 +904,10 @@ namespace HA.HALo.WebApp
                 ddlTransactionType.DataBind();
 
                 //BindRewardRule
-                HA.Flex.DAL.RulesDAL rulesDAL = new HA.Flex.DAL.RulesDAL();
-                List<Flex.Data.Rules.Rule> rules = rulesDAL.GetRules(null, null, null, Int32.MaxValue, 1);
+                Rewards.DAL.RulesDAL rulesDAL = new Rewards.DAL.RulesDAL();
+                List<Rewards.Data.Rules.Rule> rules = rulesDAL.GetRules(null, null, null, Int32.MaxValue, 1);
                 rules = rules?.OrderBy(x => x.RuleName).ToList();
-                rules.Insert(0, new Flex.Data.Rules.Rule { RuleID = -1, RuleName = "-- Select Reward Rule --" });
+                rules.Insert(0, new Rewards.Data.Rules.Rule { RuleID = -1, RuleName = "-- Select Reward Rule --" });
                 ddlRewardRule.DataSource = rules;
                 ddlRewardRule.DataTextField = "RuleName";
                 ddlRewardRule.DataValueField = "RuleID";

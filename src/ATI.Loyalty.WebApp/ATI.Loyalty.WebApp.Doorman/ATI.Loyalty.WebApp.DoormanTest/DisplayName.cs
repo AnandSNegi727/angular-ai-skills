@@ -5,9 +5,9 @@ using System.Web;
 using System.Web.Compilation;
 using System.CodeDom;
 using System.Web.UI;
-using LoungeTest;
+using DoormanTest;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public class DisplayName : ExpressionBuilder
     {

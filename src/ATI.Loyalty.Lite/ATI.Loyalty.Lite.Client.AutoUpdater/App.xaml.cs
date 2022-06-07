@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace HALo.SideCar.Client.AutoUpdater
+namespace ATI.Loyalty.Lite.Client.AutoUpdater
 {
     /// <summary>
     /// Interaction logic for App.xaml

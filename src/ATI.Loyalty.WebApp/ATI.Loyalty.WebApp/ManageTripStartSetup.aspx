@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HA.HALo.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripStartSetup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripStartSetup" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="ManageTripStartSetup.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageTripStartSetup" %>
 
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 
@@ -239,6 +239,9 @@
                                 </div>
                             </div>
                         </asp:Panel>
+
+                        <asp:HiddenField ID="hdnSelectedTripId" Value="" runat="server" ClientIDMode="Static" />
+
                         <asp:UpdateProgress ID="updateProgress" runat="server">
                             <ProgressTemplate>
                                 <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">

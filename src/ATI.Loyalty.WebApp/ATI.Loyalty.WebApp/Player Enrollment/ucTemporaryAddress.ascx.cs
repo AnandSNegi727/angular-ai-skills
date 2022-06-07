@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucTemporaryAddress : System.Web.UI.UserControl
     {

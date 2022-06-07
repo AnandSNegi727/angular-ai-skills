@@ -2,10 +2,10 @@
 
 using System;
 using Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using System.Data;
 using ATI.Loyalty.Common.Shared;
@@ -33,7 +33,7 @@ namespace BUSINESS.DAL
         public CountDownDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion

@@ -1,7 +1,7 @@
 ﻿using Ati.Buckets.Models.BO.BucketView;
 using BUSINESS.Manager;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,14 +9,14 @@ using System.Web.UI.WebControls;
 using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Utils;
-using HA.Flex.DAL;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Common;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using BUSINESS.Utility;
 using BUSINESS.Enums;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Authentication;
 using System.Data;
 using System.Text;
@@ -88,6 +88,7 @@ namespace ATI.Loyalty.WebApp
                     SelectedTripId = tripId;
                 }
                 BindTripData();
+                hdnSelectedTripId.Value = SelectedTripId.ToString();
                 lstTrips.SelectedValue = SelectedTripId.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
             }
@@ -121,7 +122,7 @@ namespace ATI.Loyalty.WebApp
                     txtTripStartTripType.Text = txtTripStartTripType.ToolTip = tripDetails.TripTypeName;
                     chkCloseTrip.Checked = tripDetails.CloseAtCheckout;
                     IsTripStartCreate = true;
-
+                    hdnSelectedTripId.Value = $"{selectedTripID}";
                     //Bind Events
                     if (tripDetails.TripsEvents.Count > 0)
                     {
@@ -207,7 +208,7 @@ namespace ATI.Loyalty.WebApp
             foreach (ListItem item in lstBucketsIncluded.Items)
             {
                 long.TryParse(item.Value, out long id);
-                if (bucketEvents.Any(p => p.BucketViewID != id))
+                if (!bucketEvents.Any(p => p.BucketViewID != id))
                 {
                     isBucketChanged = true;
                     break;
@@ -280,6 +281,11 @@ namespace ATI.Loyalty.WebApp
                     errorMsg = Localize("Bucket_Select_Validation");
                 }
             }
+            if(!IsTripStartChanged())
+            {                             
+                isValidated = false;
+                errorMsg = Localize("NO_CHANGES_TO_SAVE");
+            }
             return isValidated;
         }
 
@@ -326,6 +332,8 @@ namespace ATI.Loyalty.WebApp
             lstBucketsNotIncluded.DataTextField = "DisplayName";
             lstBucketsNotIncluded.DataValueField = "Id";
             lstBucketsNotIncluded.DataBind();
+
+            hdnSelectedTripId.Value = "0";
 
             btnSave.Enabled = false;
         }
@@ -811,10 +819,10 @@ namespace ATI.Loyalty.WebApp
 
         private TripsModelsRef.TripStart GetTripStartModelData()
         {
-            HA.HALo.WebApp.Entity.SessionInfo sessionInfo = null;
+            ATI.Loyalty.WebApp.Entity.SessionInfo sessionInfo = null;
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
             }
 
             TripsModelsRef.TripStart tripStart = new TripsModelsRef.TripStart();
@@ -822,7 +830,7 @@ namespace ATI.Loyalty.WebApp
 
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (HA.HALo.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
                 tripStart.CreatedBy = sessionInfo.LoginName;
                 tripStart.CreatedDate = DateTime.Now.ToString();
             }
@@ -890,6 +898,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
+                hdnSelectedTripId.Value = result.ToString();
                 lstTrips.SelectedItem.Value = result.ToString();
                 lstTrips_SelectedIndexChanged(null, null);
                 lblErrorMsg.Text = Localize("TripStart_Save_Msg");

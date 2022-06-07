@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Config;
 using System.Configuration;
 using ATI.Loyalty.Common.Utility.Utilities;
@@ -16,7 +16,7 @@ using System.Web.Configuration;
 using ATI.Loyalty.Common.Shared;
 using System.Data.SqlClient;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class CompDAL
     {
@@ -27,7 +27,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsComp = new DataSet();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_getCompIssuedetailForPrint");
 
             if (CompDetailid != 0)
@@ -120,7 +120,7 @@ namespace HA.HALo.WebApp.Business
             {
                 if (dataReader != null)
                 {
-                    String connString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString].ConnectionString;
+                    String connString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                     while (dataReader.Read())
                     {
                         CompdetailsInfo objCompodetInfo = new CompdetailsInfo();
@@ -164,7 +164,7 @@ namespace HA.HALo.WebApp.Business
             DataSet dsComp = new DataSet();
             decimal dec_DiscretionaryComp = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_DiscComp_GroupByProperty");
 
             if (_lnplayerID != 0)
@@ -1424,7 +1424,7 @@ namespace HA.HALo.WebApp.Business
             List<CompItemSearch> lstCompItemSearch = new List<CompItemSearch>();
             try
             {
-                string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
 
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {

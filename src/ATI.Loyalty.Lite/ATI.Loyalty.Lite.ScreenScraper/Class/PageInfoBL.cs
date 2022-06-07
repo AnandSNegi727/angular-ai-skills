@@ -11,7 +11,7 @@ using System.Data.Common;
 using System.Data;
 using HALo.SideCar.Entity;
 
-namespace HALo.ScreenScraper
+namespace ATI.Loyalty.Lite.ScreenScraper
 {
     public class ScreenScraperBL
     {

@@ -4,8 +4,8 @@ using System.Web.UI;
 using BUSINESS.Manager;
 using System.Data;
 using Entity;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.ListControls;
 using System.Text.RegularExpressions;
 using ListItem = System.Web.UI.WebControls.ListItem;
@@ -14,10 +14,10 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Collections.Generic;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageSegmentPlayers : BasePage
     {
@@ -237,7 +237,7 @@ namespace HA.HALo.WebApp
                         ConfigInfo objInfo = ConfigDetailsDAL.Get("LAWS_ENGINE_TOTAL_PLAYERMOD");
                         if (objInfo != null)
                         {
-                            PlayerMode = (int)PlayerID % objInfo.LAWS_ENGINE_PLAYERMOD;
+                            PlayerMode = (int)PlayerID % objInfo.PATRONLOGIX_ENGINE_PLAYERMOD;
                         }
                         long ret = 0;
                         _lnPropId = Convert.ToInt64(Session[DEFAULT_PROP]);
@@ -639,7 +639,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private PlayerRestriction PlayerRestriction(long playerId, long propertyId, Restrictions restriction, bool overrideRestriction)
         {
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
             PlayerRestriction playerRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerId, restriction, DateTime.Now, overrideRestriction);
             return playerRestricted;
         }

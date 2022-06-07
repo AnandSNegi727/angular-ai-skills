@@ -8,13 +8,13 @@ using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS.Manager;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared;
 using Infragistics.Web.UI.ListControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class CustomButtonConfiguration : System.Web.UI.Page
     {
@@ -322,7 +322,7 @@ namespace HA.HALo.WebApp
                 {
 
                     bool universalDap = false;
-                    _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                     universalDap = _exclusionManager.IsPlayerDap(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]), txtUniversalPlayerID.Text);
 
                     Url = Url + "?UID=" + txtUniversalPlayerID.Text + "&dap=" + universalDap;

@@ -1,13 +1,8 @@
+using ATI.Loyalty.Rewards.Data.Achiever;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HA.Flex.DAL;
-using HA.Flex.Data;
-using HA.Flex.Data.Achiever;
-using HA.Flex.Data.ChoiceCredit;
 
-namespace HA.Flex.DAL.TestConsole
+namespace ATI.Loyalty.Rewards.DAL.TestConsole
 {
     class Program
     {

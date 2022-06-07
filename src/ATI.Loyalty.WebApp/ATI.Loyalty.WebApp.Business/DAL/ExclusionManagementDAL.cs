@@ -9,8 +9,8 @@ using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
@@ -19,7 +19,7 @@ namespace BUSINESS.DAL
     public class ExclusionManagementDAL : IExclusionManagementDAL
     {
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         private const string OUTPUT_PARAM = "@Success";
         private const int ExclusionTimeOut = 120; // set 2 minutes
         #endregion

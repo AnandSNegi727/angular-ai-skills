@@ -1,6 +1,6 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -14,7 +14,7 @@ using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlNotAssignedBucketAwards.xaml

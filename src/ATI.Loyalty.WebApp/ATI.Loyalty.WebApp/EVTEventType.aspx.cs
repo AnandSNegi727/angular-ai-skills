@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Entity;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
 
     public partial class EVTEventType : System.Web.UI.Page

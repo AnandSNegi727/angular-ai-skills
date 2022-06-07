@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ListBox.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_ListBox" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ListBox.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_ListBox" %>
 <script type="text/javascript">  
     $(document).ready(function () {
         validateListBox<%= FilterInfo.ParameterName %>();

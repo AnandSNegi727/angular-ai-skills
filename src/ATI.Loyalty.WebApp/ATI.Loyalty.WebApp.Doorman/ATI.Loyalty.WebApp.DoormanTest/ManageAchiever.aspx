@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageAchiever.aspx.cs" Inherits="LoungeTest.ManageAchiever" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManageAchiever.aspx.cs" Inherits="DoormanTest.ManageAchiever" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <%@ Register assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" namespace="Infragistics.Web.UI.LayoutControls" tagprefix="ig" %>
 <%@ Register src="ucAVCriteria.ascx" tagname="ucAVCriteria" tagprefix="uc1" %>
@@ -580,7 +580,7 @@
         </Header>
     </ig:WebDialogWindow>
     <asp:ObjectDataSource ID="odsList" runat="server" 
-        SelectMethod="GetInvitedPlayers" TypeName="HA.Flex.DAL.AchieverDAL" 
+        SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Rewards.DAL.AchieverDAL" 
         EnablePaging="True" MaximumRowsParameterName="maxRows" 
         SelectCountMethod="GetInvitedPlayersCount" 
         StartRowIndexParameterName="startRows">

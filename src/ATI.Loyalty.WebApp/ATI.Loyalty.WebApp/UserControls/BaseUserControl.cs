@@ -1,9 +1,9 @@
-using HA.HALo.WebApp.MessageControls;
+using ATI.Loyalty.WebApp.MessageControls;
 using System.Data;
 using System.Linq;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp.UserControls
+namespace ATI.Loyalty.WebApp.UserControls
 {
     public class BaseUserControl : UserControl
 	{

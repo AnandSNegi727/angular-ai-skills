@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using System.Data;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -313,7 +313,7 @@ namespace HA.HALo.WebApp.Business
         /// <param name="userName"></param>
         public void AddUpdateUserLogin(string domain, string userName, List<string> adGroups)
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             List<UserLoginDataStore> userLogins = new List<UserLoginDataStore>();
             UserLoginDataStore userLogin = new UserLoginDataStore();
             userLogin.Domain = domain;
@@ -326,7 +326,7 @@ namespace HA.HALo.WebApp.Business
 
         public UserLoginDataStore GetLoginDetails(string domain, string userName)
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             UserLoginDataStore details = new UserLoginDataStore();
             details = userLoginDAL.GetLoginDetails(domain, userName);
             return details;
@@ -334,7 +334,7 @@ namespace HA.HALo.WebApp.Business
 
         public IList<UserLoginDataStore> GetUserLogin()
         {
-            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.HALOCoreCnnString);
+            IUserLoginDAL userLoginDAL = new UserLoginDAL(GlobalConstants.LOYALTYCONNSTRING);
             IList<UserLoginDataStore> details = new List<UserLoginDataStore>();
             details = userLoginDAL.GetUserLogin();
             return details;

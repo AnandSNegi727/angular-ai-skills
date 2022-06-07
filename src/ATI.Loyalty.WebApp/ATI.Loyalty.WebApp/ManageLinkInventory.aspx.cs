@@ -4,25 +4,25 @@ using System.Data;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using TextBox = System.Web.UI.WebControls.TextBox;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 using System.Reflection;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using BUSINESS.Utitlity;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using BUSINESS.Enums;
 using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Utility;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utils;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageLinkInventory : BasePage
     {

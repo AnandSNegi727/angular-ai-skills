@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManagePrize.aspx.cs" Inherits="LoungeTest.ManagePrize" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ManagePrize.aspx.cs" Inherits="DoormanTest.ManagePrize" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="CSS/lounge.css" rel="stylesheet" type="text/css" />
 </asp:Content>

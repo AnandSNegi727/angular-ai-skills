@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucManageEventTabs.ascx.cs" Inherits="HA.HALo.WebApp.Event_Management.UcManageEventTabs" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucManageEventTabs.ascx.cs" Inherits="ATI.Loyalty.WebApp.Event_Management.UcManageEventTabs" %>
 
 <div class="card">
     <div class="card-header">

@@ -5,10 +5,10 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Text;
-using HA.HALo.WebApp.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Manager;
 using Entity;
 using Infragistics.Web.UI.EditorControls;
@@ -19,7 +19,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 using dBUtil = ATI.Loyalty.Common.Shared.Utilities.DBUtil;
 
-namespace HA.HALo.WebApp.Player_Enrollment
+namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerIdentification : System.Web.UI.UserControl
     {
@@ -593,7 +593,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 hdnId.Value = Convert.ToString(objIdentification.ID);
 
                 ddlType.SelectedValue = objIdentification.IdentificationTypeId.ToString();
-                txtID.Text = Convert.ToString(Originalvalue);
+                txtID.Text = Convert.ToString(!string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue);
                 txtDOB.Text = objIdentification.BirthDay != DateTime.MinValue ? objIdentification.BirthDay.ToShortDateString() : string.Empty;
                 txtExpireDate.Text = objIdentification.ExpireDate != DateTime.MinValue ? objIdentification.ExpireDate.ToShortDateString() : string.Empty;
                 ddlCountry.SelectedValue = objIdentification.CountryCodeId.ToString();
@@ -631,7 +631,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
             {
                 long id = 0;
                 string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
-                string hexvalue = EncryptionUtil.Encrypt(txtID.Text, encryptionKey);
+                string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper() : txtID.Text, encryptionKey);
                 DateTime dt = new DateTime();
                 PlayerIdentification playerIdentification = new PlayerIdentification();
                 playerIdentification.PlayerId = playerId;
@@ -901,7 +901,7 @@ namespace HA.HALo.WebApp.Player_Enrollment
                 if (ddlType.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtID.Text.Trim()))
                 {
                     identification.IdentificationTypeId = Convert.ToInt64(ddlType.SelectedItem.Value);
-                    identification.IDNumber = txtID.Text;
+                    identification.IDNumber = !string.IsNullOrEmpty(txtID.Text) ? txtID.Text.ToUpper() : txtID.Text;
                 }
             }
             catch (Exception ex)

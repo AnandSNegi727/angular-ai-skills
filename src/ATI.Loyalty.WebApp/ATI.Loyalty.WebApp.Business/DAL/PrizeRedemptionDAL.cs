@@ -6,10 +6,10 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Transactions;
 using Entity;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
 namespace BUSINESS.DAL
@@ -48,7 +48,7 @@ namespace BUSINESS.DAL
         public PrizeRedemptionDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            _db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            _db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             _logger = new LogDAL();
         }
         #endregion

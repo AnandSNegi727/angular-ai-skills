@@ -6,13 +6,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerIdentification.xaml
@@ -690,7 +690,7 @@ namespace HALo.SideCar.Client.UserControls
                     GetIdentificationRequiredField(IdentificationTypeMasterID);
                     RequiredLabelAndIsOptInPerferredVisiblity();
                 }
-                txtIDNumber.Text = Originalvalue;
+                txtIDNumber.Text = !string.IsNullOrEmpty(Originalvalue) ? Originalvalue.Trim().ToUpper() : Originalvalue;
                 if (objIdentification.BirthDay != DateTime.MinValue)
                     txtDOBDate.Text = Convert.ToString(objIdentification.BirthDay);
 
@@ -756,7 +756,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (Convert.ToString(lblhidnvalue.Content) != "delete")
                 {
                     string encryptionKey = ClientManager.EncryptionKey;
-                    string hexvalue = EncryptionUtil.Encrypt(txtIDNumber.Text, encryptionKey);
+                    string hexvalue = EncryptionUtil.Encrypt(!string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text, encryptionKey);
 
                     PlayerIdentification playerIdentification = new PlayerIdentification();
 
@@ -1056,7 +1056,7 @@ namespace HALo.SideCar.Client.UserControls
             if (TypeComboBox.SelectedIndex != -1 && !string.IsNullOrWhiteSpace(txtIDNumber.Text.Trim()))
             {
                 identification.IdentificationTypeId = Convert.ToInt32(TypeComboBox.SelectedValue); ;
-                identification.IDNumber = txtIDNumber.Text;
+                identification.IDNumber = !string.IsNullOrEmpty(txtIDNumber.Text) ? txtIDNumber.Text.Trim().ToUpper() : txtIDNumber.Text;
             }
 
             return identification;

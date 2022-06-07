@@ -11,11 +11,11 @@ using Ati.Buckets.Models.BO.Comp;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using HALo.SideCar.Entity;
 
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     public partial class App : Application
     {
@@ -587,7 +587,7 @@ namespace HALo.SideCar.Client
         /// <value>
         /// The type of the address.
         /// </value>
-        public static List<Entity.AddressType> AddressType { get; set; } = new List<Entity.AddressType>();
+        public static List<HALo.SideCar.Entity.AddressType> AddressType { get; set; } = new List<HALo.SideCar.Entity.AddressType>();
         /// <summary>
         /// Gets or sets the type of the enrollment.
         /// </summary>

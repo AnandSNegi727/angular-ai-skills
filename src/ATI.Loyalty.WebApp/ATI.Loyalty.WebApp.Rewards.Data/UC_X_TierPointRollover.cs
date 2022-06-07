@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HA.Flex.Data
+namespace ATI.Loyalty.Rewards.Data
 {
     public class UC_X_TierPointRollover
     {

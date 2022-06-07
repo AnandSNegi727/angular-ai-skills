@@ -14,14 +14,14 @@ using BUSINESS.Enums;
 using BUSINESS.Utility;
 using Entity;
 using ATI.Loyalty.Common.Authentication;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucEventBlock : System.Web.UI.UserControl
     {

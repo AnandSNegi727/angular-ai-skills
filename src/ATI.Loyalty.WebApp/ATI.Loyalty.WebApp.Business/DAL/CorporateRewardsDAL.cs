@@ -7,12 +7,12 @@ using System.Linq;
 using BUSINESS.Interfaces;
 using Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 
-namespace HA.HALo.WebApp.BUSINESS
+namespace ATI.Loyalty.WebApp.BUSINESS
 {
     /// <summary>
     /// Class CorporateRewardsDAL.
@@ -93,7 +93,7 @@ namespace HA.HALo.WebApp.BUSINESS
 
 
         #region Member Variables
-        private const string XCCnnString = "HALOCoreCnnString";
+        private const string XCCnnString = "LoyaltyConnString";
         #endregion
 
         #region Public Methods
@@ -106,7 +106,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long corporateRewardId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             string PropertyIDs = string.Empty;
@@ -162,7 +162,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<CorporateRewardInfo> lstCorporateRewardInfo = new List<CorporateRewardInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_CorporateReward_Get");
@@ -215,7 +215,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long corporateRewardId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             string PropertyIDs = string.Empty;
@@ -271,7 +271,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             string result = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyCorporateRewardMapping_Insert");
 
@@ -307,7 +307,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<Property> lstProperty = new List<Property>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_X_PropertyCorporateRewardMapping_Get");
@@ -343,7 +343,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long CorporateRewardAdjustmentID = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_CorporateRewardAdjustment_Insert");
@@ -380,7 +380,7 @@ namespace HA.HALo.WebApp.BUSINESS
             corporateReward.AssociatedProperties = new List<Property>();
             corporateReward.AssociatedPlayers = new List<PlayerInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerCorporateRewardMapping_Get");
             db.AddInParameter(dbCommand, "@CorporateRewardID", DbType.Int64, CorporateRewardID);
@@ -421,7 +421,7 @@ namespace HA.HALo.WebApp.BUSINESS
             List<RewardRunningBalance> balances = new List<RewardRunningBalance>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_BalanceRundown_Get");
             db.AddInParameter(dbCommand, "@CorporateRewardId", DbType.Int64, corporateRewardId);
@@ -463,7 +463,7 @@ namespace HA.HALo.WebApp.BUSINESS
             RewardRedemptionDetail detail = null;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_CorporateRewardRedemption_GetById");
             db.AddInParameter(dbCommand, "@TransactionId", DbType.Int64, transactionId);
@@ -503,7 +503,7 @@ namespace HA.HALo.WebApp.BUSINESS
             RewardEarningDetail detail = null;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_CorporateRewardEarning_GetById");
             db.AddInParameter(dbCommand, "@TransactionId", DbType.Int64, transactionId);
@@ -518,7 +518,7 @@ namespace HA.HALo.WebApp.BUSINESS
                     {
                         Amount = SafeDataUtil.SafeDecimal(reader["Earned"]),
                         ExpirationDate = SafeDataUtil.SafeDateTime(reader["ExpirationDateTime"]),
-                        FlexRuleId = SafeDataUtil.SafeLong(reader["FlexRuleId"]),
+                        RewardsRuleId = SafeDataUtil.SafeLong(reader["FlexRuleId"]),
                         GamingDate = SafeDataUtil.SafeDateTime(reader["GamingDate"]),
                         Location = SafeDataUtil.SafeString(reader["PropertyName"]),
                         OutletId = 0, //Earning doesn't contain OutletId
@@ -545,7 +545,7 @@ namespace HA.HALo.WebApp.BUSINESS
             RewardAdjustmentDetail detail = null;
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_CorporateRewardAdjustment_GetById");
             db.AddInParameter(dbCommand, "@TransactionId", DbType.Int64, transactionId);
@@ -581,7 +581,7 @@ namespace HA.HALo.WebApp.BUSINESS
             List<Property> lstProp = new List<Property>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Property_GetAll");
 
@@ -612,7 +612,7 @@ namespace HA.HALo.WebApp.BUSINESS
             List<Property> lstProp = new List<Property>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
             dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_CorporateReward_PropertyGroupProperty_Get");
             db.AddInParameter(dbCommand, "@PropertyIDs", DbType.Int64, corporateRewardID);
@@ -643,7 +643,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             string result = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("USP_UC_PL_PlayerCorporateRewardMapping_Insert");
@@ -678,7 +678,7 @@ namespace HA.HALo.WebApp.BUSINESS
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_CorporateRewardAdjustmentReason_Get");
                 ds = db.ExecuteDataSet(dbCommand);
             }
@@ -769,7 +769,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             long CorporateRewardMatrixID = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand;
 
             dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_CorporateRewardMatrix_InsUpd]");
@@ -801,7 +801,7 @@ namespace HA.HALo.WebApp.BUSINESS
             List<CorpRewardMatrix> lstRatingType = new List<CorpRewardMatrix>();
 
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_RatingTypes_GetAll");
             try
             {
@@ -831,7 +831,7 @@ namespace HA.HALo.WebApp.BUSINESS
         {
             List<CorpRewardEarningSource> lstCorporateRewardEarningSource = new List<CorpRewardEarningSource>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_CorporateRewardEarningSource_Get]");
             db.AddInParameter(dbCommand, "@RatingTypeID", DbType.Int64, ratingTypeID);
             try
@@ -864,7 +864,7 @@ namespace HA.HALo.WebApp.BUSINESS
         public static List<CorpRewardMatrix> GetCorpRewardMatrix(long? RewardMatrixID = null, long? corporateRewardID = null)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING);
             List<CorpRewardMatrix> lstCorpRewardMatrix = new List<CorpRewardMatrix>();
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[USP_UC_X_CorporateRewardMatrix_GetById]");
             if (RewardMatrixID != 0)

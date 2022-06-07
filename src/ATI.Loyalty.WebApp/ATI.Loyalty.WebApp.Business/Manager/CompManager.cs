@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using BUSINESS.DAL;
 using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.BUSINESS;
 using BUSINESS.Utitlity;
 using BUSINESS.Interface;
 using ATI.Loyalty.Common.Shared.Entity;
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     public class CompManager
     {

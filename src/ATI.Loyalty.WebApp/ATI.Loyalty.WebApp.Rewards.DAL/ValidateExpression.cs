@@ -8,7 +8,7 @@ using Microsoft.CSharp;
 using System.Data;
 using System.Text.RegularExpressions;
 
-namespace HA.Flex.DAL
+namespace ATI.Loyalty.Rewards.DAL
 {
     public class ValidationResult
     {

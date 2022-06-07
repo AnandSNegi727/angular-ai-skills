@@ -9,10 +9,10 @@ using Entity;
 using BUSINESS.Manager;
 using Infragistics.Web.UI.GridControls;
 using Infragistics.Web.UI.Framework.Data;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashboardViewDiscountDetails : System.Web.UI.Page
     {

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/HA.HALo.WebApp.Master" CodeBehind="ManageBucketAwardBlackouts.aspx.cs" Inherits="HA.HALo.WebApp.ManageBucketAwardBlackouts" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" MasterPageFile="~/ATI.Loyalty.WebApp.Master" CodeBehind="ManageBucketAwardBlackouts.aspx.cs" Inherits="ATI.Loyalty.WebApp.ManageBucketAwardBlackouts" %>
 <%@ Register Src="MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">

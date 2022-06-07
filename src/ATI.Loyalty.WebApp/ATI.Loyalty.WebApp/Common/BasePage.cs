@@ -4,10 +4,10 @@ using System.Linq;
 using System.Threading;
 using System.Web.UI;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.MessageControls;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.MessageControls;
 
-namespace HA.HALo.WebApp.CommonBase
+namespace ATI.Loyalty.WebApp.CommonBase
 {
 	public class BasePage : Page
 	{

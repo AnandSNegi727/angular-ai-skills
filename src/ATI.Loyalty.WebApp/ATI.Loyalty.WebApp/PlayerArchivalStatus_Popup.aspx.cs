@@ -1,29 +1,29 @@
 using BUSINESS.DAL;
 using BUSINESS.PlayerArchivalStatusModels;
-using HA.Flex.DAL;
-using HA.Flex.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.App_Constants;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using System.Reflection;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Utilities;
 using BUSINESS.Manager;
 using System.Linq;
 using Entity;
-using EncryptionUtil = HA.HALo.WebApp.Business.EncryptionUtil;
+using EncryptionUtil = ATI.Loyalty.WebApp.Business.EncryptionUtil;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class PlayerArchivalStatus_Popup : BasePage
     {
@@ -333,7 +333,8 @@ namespace HA.HALo.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId,dtPropertiesGamingDates);
                             if (result)
                             {
                                 FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerArchive, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
@@ -439,7 +440,8 @@ namespace HA.HALo.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId, dtPropertiesGamingDates);
                             if (result)
                             {
                                 FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerRecovery, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));

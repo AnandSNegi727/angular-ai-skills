@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using BUSINESS.Config;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Entity;
 using System.Data;
@@ -13,7 +13,7 @@ using ATI.Loyalty.Common.Shared;
 using System.Transactions;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
    public class PlayerStatusFlagsDAL
     {
@@ -22,7 +22,7 @@ namespace HA.HALo.WebApp.Business
         {
             DataSet dsSysnc = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_FlagType_GetAll");
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerid);
             try
@@ -42,7 +42,7 @@ namespace HA.HALo.WebApp.Business
         {
             long flagTypeId = 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             try
             {
                 using (TransactionScope scope = new TransactionScope())

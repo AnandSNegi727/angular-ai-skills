@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Entity;
 using ATI.Loyalty.Common.Shared;
@@ -21,7 +21,7 @@ namespace BUSINESS.DAL
         public static DataSet GetAllUserAssociatedProperties(string userName)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsCampaign = new DataSet();
             try
@@ -43,7 +43,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = USPUcXPeriodicAwardIns, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -91,7 +91,7 @@ namespace BUSINESS.DAL
         {
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = USPUcXPeriodicAwardUpd, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -139,7 +139,7 @@ namespace BUSINESS.DAL
             var objReturn = new List<PeriodicAward>();
             try
             {
-                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.HaloConnectionString))
+                using (SqlConnection connection = new SqlConnection(Config.ConnectionString.LoyaltyConnectionString))
                 {
                     using (SqlCommand command = new SqlCommand { CommandText = UspUcXPeriodicAwardGetAll, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
@@ -251,7 +251,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardType()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsPeriodicAwardType = new DataSet();
             try
@@ -268,7 +268,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardTimeframe()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsTimeframe = new DataSet();
             try
@@ -370,7 +370,7 @@ namespace BUSINESS.DAL
         public static DataSet GetPeriodicAwardBlackout(PeriodicAwardBlackout objEntity)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = null;
             DataSet dsperiodicAwardblackout = new DataSet();
             try

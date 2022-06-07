@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.Utitlity;
-namespace HA.HALo.WebApp.Utitlity
+namespace ATI.Loyalty.WebApp.Utitlity
 {
     public class TemplateParser
     {

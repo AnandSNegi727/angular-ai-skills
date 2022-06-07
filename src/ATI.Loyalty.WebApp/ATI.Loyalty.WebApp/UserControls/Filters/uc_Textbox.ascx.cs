@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace HA.HALo.WebApp.UserControls.Filters
+namespace ATI.Loyalty.WebApp.UserControls.Filters
 {
     public partial class uc_Textbox : System.Web.UI.UserControl, IReportUserControl
     {

@@ -5,11 +5,11 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
 

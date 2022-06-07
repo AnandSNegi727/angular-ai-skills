@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Authorization_Popup.aspx.cs" Inherits="HA.HALo.WebApp.Authorization_Popup" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Authorization_Popup.aspx.cs" Inherits="ATI.Loyalty.WebApp.Authorization_Popup" %>
 
 <!DOCTYPE html>
 

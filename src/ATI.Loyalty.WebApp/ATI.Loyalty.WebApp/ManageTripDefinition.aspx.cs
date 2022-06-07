@@ -15,23 +15,23 @@ using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
 using Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
 using Api.ResponseModel;
 using Ati.Buckets.Models.Enums;
 using System.Text.RegularExpressions;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared;
 using Ati.Buckets.Models.BO.TripConfiguration;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripDefinition : BasePage
     {
@@ -83,9 +83,8 @@ namespace HA.HALo.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {
-                    DisableControls();
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                {                    
+                    hidActiveFilter.Value = ActiveFilter.All.ToString();
                     SearchTrips();
                     lblMessageGroup.Text = string.Empty;
 
@@ -168,8 +167,7 @@ namespace HA.HALo.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
+        {            
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
             ResetControls();
@@ -194,8 +192,8 @@ namespace HA.HALo.WebApp
                     #region Trip 
                     TripDefinition tripDefinition = new TripDefinition
                     {
-                        Name = txtTripName.Text,
-                        Description = txtTripDescription.Text,
+                        Name = txtTripName.Text.Trim(),
+                        Description = txtTripDescription.Text.Trim(),
                         Active = chkActive.Checked,
                         InactivityDays = Convert.ToInt32(txtInactivity.Text),
                         MaxDays = Convert.ToInt32(txtMaxDays.Text),
@@ -308,11 +306,15 @@ namespace HA.HALo.WebApp
                 else
                 {
                     result = ApiHelper.RestApiAccess.CreateTrip(tripDefinition);
+                    hdnSelectedTripId.Value = result.ToString();
+                    //Redirect to trip start page.
+                    uc_ManageTripTabs.DoLinkActivation("btnTripStart");
                 }
 
                 if (result > 0)
                 {
                     SearchTrips();
+
                     lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
                     lstTrips_SelectedIndexChanged(null, null);
 
@@ -390,7 +392,11 @@ namespace HA.HALo.WebApp
                 lblMessageGroup.Text = Localize("SORT_ORDER_SHOULD_NOT_BE_ZERO");
                 return false;
             }
-
+            if(!IsTripDefinitionChanged())
+            {
+                lblMessageGroup.Text = Localize("NO_CHANGES_TO_SAVE");
+                return false;
+            }
             return true;
         }
 
@@ -450,7 +456,7 @@ namespace HA.HALo.WebApp
             foreach (ListItem item in lstTripPropertiesIncluded.Items)
             {
                 long.TryParse(item.Value, out long id);
-                if (propertyGroups.Any(p => p.ID != id))
+                if (!propertyGroups.Any(p => p.ID != id))
                 {
                     isPropertyChanged = true;
                     break;

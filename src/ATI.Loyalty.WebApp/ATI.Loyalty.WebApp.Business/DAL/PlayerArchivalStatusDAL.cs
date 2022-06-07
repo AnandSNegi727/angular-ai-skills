@@ -1,7 +1,7 @@
 using BUSINESS.PlayerArchivalStatusModels;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Interface;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Data;
@@ -51,6 +51,7 @@ namespace BUSINESS.DAL
         private const string IsUniverse = "@IsUniverse";
         private const string ArchiveFlag = "@ArchiveFlag";
         private const string PropertyID = "@PropertyID";
+        private const string PropertyGamingDate = "@PropertyGamingDate";
 
         #endregion
 
@@ -73,11 +74,11 @@ namespace BUSINESS.DAL
         /// <param name="archiveFlag">The achive flag identifier.</param>
         /// <param name="propertyId">The property identifier.</param>
 
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             var updateStatus = false;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            var db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             var database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -96,6 +97,7 @@ namespace BUSINESS.DAL
                         database.AddInParameter(dbCommand, AuthorizerID, DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, UserIDS, DbType.Int32, userId);
                         database.AddInParameter(dbCommand, OperationType, DbType.String, operationType);
+                        database.AddInParameter(dbCommand, PropertyGamingDate, SqlDbType.Structured, propertiesGamingDates);
                         var result = database.ExecuteNonQuery(dbCommand);
                         updateStatus = result == -1 ? true : false;
                         transScope.Complete();
@@ -126,7 +128,7 @@ namespace BUSINESS.DAL
         {
             _loggerDebug.WriteInfo("PlayerArchivalStatus.UpdateNotArchivePlayer.Start" + "Player Id:" + "" + _unarchiveObj.PlayerID);
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             bool updateNotArchiveStatus = false;
             int result = 0;
@@ -171,7 +173,7 @@ namespace BUSINESS.DAL
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {
@@ -198,7 +200,7 @@ namespace BUSINESS.DAL
             _loggerDebug.WriteInfo("PlayerArchivalStatus.FetchPlayerArchivalStatus.Start" + "Player Id:" + "" + playerId);
             var dt = new DataTable();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase database = new Microsoft.Practices.EnterpriseLibrary.Data.Sql.SqlDatabase(db.ConnectionString);
             try
             {

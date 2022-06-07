@@ -4,21 +4,21 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.Rules;
-using HA.HALo.WebApp.Entity;
-using HA.Lounge.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Rules;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.Doorman.Common;
 using System.Data;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using Infragistics.Web.UI.LayoutControls;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ManageFlexRule : System.Web.UI.Page
+    public partial class ManageRewardsRule : System.Web.UI.Page
     {
         #region Private constants
         /// <summary>
@@ -109,7 +109,7 @@ namespace HA.HALo.WebApp
                     {
                         EditMode = "Copy";
                         hidParentRuleID.Value = hidRuleID.Value;
-                        spanFlexRuleCopy.Visible = false;
+                        spanRewardsRuleCopy.Visible = false;
                     }
                     BindRule();
                 }
@@ -117,7 +117,7 @@ namespace HA.HALo.WebApp
             if (!objGroupPermission.BUILDPROPRULES && !objGroupPermission.BUILDRULES)
             {
                 btnSave.Enabled = false;
-                spanFlexRuleCopy.Visible = false;
+                spanRewardsRuleCopy.Visible = false;
             }
             else
             {
@@ -504,10 +504,10 @@ namespace HA.HALo.WebApp
         private bool ValidRule()
         {
             lblMessage.ForeColor = System.Drawing.Color.Red;
-            if (Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
-            if (Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
-            if (Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
-            if (Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRuleName, "Rule Name", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtRuleDescription, "Description", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtRuleFrom, "From Date", lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDateTime(txtRuleTo, "To Date", lblMessage)) return false;
 
             DateTime endDate = Convert.ToDateTime(txtRuleTo.Text).AddDays(1).AddSeconds(-1);
 
@@ -629,7 +629,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnFlexRuleCopy_Click(object sender, EventArgs e)
+        protected void btnRewardsRuleCopy_Click(object sender, EventArgs e)
         {
             lblConfirmText.Text = string.Format(COPY_RULE_CONFIRMATIONMESSAGE, hidRuleName.Value);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchRewardRulePopUp", "LaunchRewardRulePopUp('Manage Rewards Rules');", true);

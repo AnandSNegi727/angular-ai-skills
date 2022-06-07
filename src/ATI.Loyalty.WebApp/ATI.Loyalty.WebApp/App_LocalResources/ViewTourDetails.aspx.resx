@@ -403,7 +403,7 @@
     <value>attachment;filename=UserDetails.pdf</value>
   </data>
   <data name="ExportToPdImgPath" xml:space="preserve">
-    <value>~/Images/Halo 2.png</value>
+    <value>~/Images/Loyalty 2.png</value>
   </data>
   <data name="FirstLoginErrMsg" xml:space="preserve">
     <value>firstloginpopup('{0}');</value>

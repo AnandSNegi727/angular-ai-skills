@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPatronAccount.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucPatronAccount" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucPatronAccount.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucPatronAccount" %>
 
 <asp:Panel ID="pnlPatronAccount" runat="server">
     <asp:HiddenField ID="hndPlayerId" runat="server" />

@@ -1,6 +1,6 @@
-﻿using HA.HALo.WebApp;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.UserControls;
+﻿using ATI.Loyalty.WebApp;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.UserControls;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -142,13 +142,26 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/TripPropertyGroup.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripPropertyGroupPage = this.Page as TripPropertyGroup;
+                if (tripPropertyGroupPage != null && !tripPropertyGroupPage.IsPropertyGroupUnChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
             else
             {
                 DoLinkActivation(selected.ID);
             }
         }
 
-        private void DoLinkActivation(string selectedLinkButtonId)
+        public void DoLinkActivation(string selectedLinkButtonId)
         {
             btnTrip.CssClass = "nav-link";
             btnTripCriteria.CssClass = "nav-link";
@@ -171,7 +184,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripCriteria:
                     btnTripCriteria.AddCssClass("active");
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
+                    string selectedTripId = "0";
+                    if ((this.Parent.FindControl("hdnSelectedTripId") as HiddenField) != null)
+                    {
+                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
+                    }                    
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}");
                     break;
 
                 case BtnTripStart:
@@ -191,16 +209,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripViews:
                     btnTripViews.AddCssClass("active");
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     btnTripsDetailView.AddCssClass("active");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     btnTrip.AddCssClass("active");
                     break;
             }
@@ -219,7 +237,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripCriteria:
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3");
+                    string selectedTripId = "0";
+                    if ((this.Parent.FindControl("hdnSelectedTripId") as HiddenField) != null)
+                    {
+                        selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
+                    }
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}");                   
                     break;
 
                 case BtnTripStart:
@@ -236,15 +259,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case BtnTripViews:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
                     break;
 
             }

@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlActiveEventSchedules.xaml

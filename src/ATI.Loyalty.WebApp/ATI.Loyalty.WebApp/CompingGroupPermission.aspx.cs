@@ -1,18 +1,18 @@
 using System;
 using System.Data;
 using System.Web.UI.WebControls;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
 using System.Text;
 using BUSINESS.Manager;
 using Entity;
 using BUSINESS;
 using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Resources;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     /// <summary>
     /// Player Transaction Limits User Interface Logic.

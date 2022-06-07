@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using System.Data.Common;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Shared;
@@ -27,7 +27,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
                 db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, ID);
                 using (IDataReader dataReader = db.ExecuteReader(dbCommand))
@@ -57,7 +57,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<OperatorType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_GetOperatorType]");
 
             if (objEntity.ID > 0)
@@ -108,7 +108,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_InsertOperatorType]");
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);
                 db.AddInParameter(dbCommand, "@Description", DbType.String, operatorType.Description);
@@ -135,7 +135,7 @@ namespace BUSINESS.DAL
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+                Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
                 DbCommand dbCommand = db.GetStoredProcCommand("[BUS].[USP_UC_X_UpdateOperatorType]");
                 db.AddInParameter(dbCommand, "@OperatorTypeID", DbType.Int64, operatorType.ID);
                 db.AddInParameter(dbCommand, "@Name", DbType.String, operatorType.Name);

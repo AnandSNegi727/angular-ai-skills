@@ -1,15 +1,15 @@
 using System;
 using System.Data;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System.Text.RegularExpressions;
-using HA.HALo.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.App_Constants;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utility.Utilities;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardCashbackRatings_Popup : System.Web.UI.Page
     {
@@ -292,7 +292,7 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private DataSet FormatCashBackEarnings(DataSet ds)
         {
-            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+            String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             for (int i = 0; i < ds.Tables.Count; i++)
             {
                 DataTable table = ds.Tables[i];

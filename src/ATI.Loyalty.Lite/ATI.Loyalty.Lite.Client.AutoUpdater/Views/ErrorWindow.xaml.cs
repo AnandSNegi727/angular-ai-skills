@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace HALo.SideCar.Client.AutoUpdater.Views
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.Views
 {
     /// <summary>
     /// Interaction logic for ErrorWindow.xaml

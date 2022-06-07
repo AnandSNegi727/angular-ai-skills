@@ -6,15 +6,15 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Infragistics.Web.UI.GridControls;
 using System.Data;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
 using BUSINESS.DAL;
 using Entity;
 using System.IO;
 using System.Globalization;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Utitlity;
 
-namespace HA.HALo.WebApp.EventManagement
+namespace ATI.Loyalty.WebApp.EventManagement
 {
     public partial class MasterEvent : System.Web.UI.Page
     {

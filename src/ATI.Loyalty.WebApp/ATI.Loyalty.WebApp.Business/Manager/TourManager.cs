@@ -19,8 +19,8 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
@@ -53,10 +53,10 @@ namespace BUSINESS.Manager
         {
             _scheduleTourDal = new ScheduledTourDAL();
             _agreementDal = new AgreementsDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
             _configBucketDAL = new ConfigBucketDetailDAL();
             _timeZoneWrapper = new TimeZoneWrapper();
-            _exclusionManager = new ExclusionManager(GlobalConstants.HALOCoreCnnString);
+            _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace BUSINESS.Manager
                     associatedPlayers.Add(new TourPlayerDetails() { PlayerID = playerID.Value });
                 }
 
-                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
 
                 if (associatedOffer != null && associatedOffer.PromoAmount > 0 && bucketInfos.Any(x => x.IsFreeplay))

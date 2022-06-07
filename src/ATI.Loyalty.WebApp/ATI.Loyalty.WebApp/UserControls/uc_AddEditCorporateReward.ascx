@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_AddEditCorporateReward.ascx.cs"
-    Inherits="HA.HALo.WebApp.UserControls.uc_AddEditCorporateReward" %>
+    Inherits="ATI.Loyalty.WebApp.UserControls.uc_AddEditCorporateReward" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 

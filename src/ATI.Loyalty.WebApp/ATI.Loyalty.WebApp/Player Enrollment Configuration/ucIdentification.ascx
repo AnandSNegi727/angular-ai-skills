@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucIdentification.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment_Configuration.ucIdentification" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucIdentification.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment_Configuration.ucIdentification" %>
 
 <script type="text/javascript">
     //Search Filter TextBox

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Entity;
-using HA.Flex.DAL;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.Common.Authentication;
 using System.Linq;
@@ -42,7 +42,7 @@ namespace BUSINESS.DAL
         {
             DataSet dsOffer = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_GetAll");
             db.AddInParameter(dbCommand, "@Name", DbType.String, OfferTypeName);
             db.AddInParameter(dbCommand, "@Active", DbType.Boolean, Active);
@@ -134,7 +134,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<OfferType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferType_GetAll");
 
             if (objEntity.OfferTypeId > 0)
@@ -182,7 +182,7 @@ namespace BUSINESS.DAL
         {
             var objReturn = new List<OfferSubType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("OFR.usp_UC_X_OfferSubType_GetAll");
 
             if (objEntity.OfferSubTypeId > 0)

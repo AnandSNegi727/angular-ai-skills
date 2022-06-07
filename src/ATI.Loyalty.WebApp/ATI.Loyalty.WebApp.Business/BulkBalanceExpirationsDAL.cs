@@ -7,10 +7,10 @@ using System.Data.SqlClient;
 using System.Transactions;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Utilities;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using static BUSINESS.DAL.BulkBalanceExpirationDAL;
 
@@ -89,7 +89,7 @@ namespace BUSINESS
 
             try
             {
-                string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                string strConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 if (!int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"], out int timeout) || timeout <= 0)
                 {
                     timeout = 300;
@@ -199,7 +199,7 @@ namespace BUSINESS
         {
             DataSet dataSet = new DataSet();
              DatabaseProviderFactory factory = new DatabaseProviderFactory();
-             Database db = factory.Create(GlobalConstants.HALOCoreCnnString);
+             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCMUBalanceExpirationExceptions_sel");
             db.AddInParameter(dbCommand, "@RunID", DbType.Int64, runId);
             dataSet = db.ExecuteDataSet(dbCommand);
@@ -221,7 +221,7 @@ namespace BUSINESS
                 {
                     if (dataReader != null)
                     {
-                        String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ConnectionString;
+                        String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         while (dataReader.Read())
                         {
                             bulkErrors = new BulkErrors()

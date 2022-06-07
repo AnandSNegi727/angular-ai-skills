@@ -15,24 +15,23 @@ using BUSINESS.Manager;
 using BUSINESS.Utility;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.CommonBase;
-using HA.HALo.WebApp.CommonHelper;
-using HA.HALo.WebApp.Entity;
-using HA.HALo.WebApp.Utils;
-using HA.Lounge.Common;
-using HA.Lounge.Common.Sql;
-using HA.Lounge.DAL;
-using HA.Lounge.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.Doorman.DAL;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Common.Sql;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
 
     /// <summary>
     /// 
     /// </summary>
     /// <seealso cref="System.Web.UI.Page" />
-    public partial class ManageLoungeCalendar : BasePage
+    public partial class ManageDoormanCalendar : BasePage
     {
 
         #region " Private Constants"
@@ -128,8 +127,8 @@ namespace HA.HALo.WebApp
         {
             try
             {
-                string loungecnn = ConfigurationManager.ConnectionStrings[GlobalConstants.HALOCoreCnnString].ToString();
-                conn = new SqlDbConnectFactory(loungecnn);
+                string doormancnn = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ToString();
+                conn = new SqlDbConnectFactory(doormancnn);
                 if (hidCurrentMonth.Value == "")
                 {
                     hidCurrentMonth.Value = DateTime.Now.Date.ToString();
@@ -195,10 +194,10 @@ namespace HA.HALo.WebApp
         private void ResetTab()
         {
             btnNormal.CssClass = Localize("CssClassNavLnk");
-            btnManageLounge.CssClass = Localize("CssClassNavLnk");
+            btnManageDoorman.CssClass = Localize("CssClassNavLnk");
             btnOverride.CssClass = Localize("CssClassNavLnk");
-            btnManageLoungeTier.CssClass = Localize("CssClassNavLnk");
-            btnManageLoungeList.CssClass = Localize("CssClassNavLnk");
+            btnManageDoormanTier.CssClass = Localize("CssClassNavLnk");
+            btnManageDoormanList.CssClass = Localize("CssClassNavLnk");
             pnlManageCost.Visible = false;
             pnlManageLounge.Visible = false;
             pnlManageTier.Visible = false;
@@ -278,7 +277,7 @@ namespace HA.HALo.WebApp
                     }
                     setPermissions();
                     break;
-                case "Lounge":
+                case "Doorman":
                     pnlButtons.Visible = false;
                     pnlManageCost.Visible = true;
                     ddlLounge.Visible = false;
@@ -303,7 +302,7 @@ namespace HA.HALo.WebApp
                     //pnlTierDetail.Visible = true;
                     setPermissions();
                     break;
-                case "LoungeList":
+                case "DoormanList":
                     pnlButtons.Visible = false;
                     pnlManageCost.Visible = true;
                     ddlLounge.Visible = false;
@@ -351,12 +350,12 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnManageLounge_Click(object sender, EventArgs e)
+        protected void btnManageDoorman_Click(object sender, EventArgs e)
         {
             lblSubHeader.Text = DOORMAN_CALENDAR_MANAGE_DOORMAN;
             ResetTab();
-            btnManageLounge.AddCssClass(Localize("CssClassNavLnkActive"));
-            hidActiveTab.Value = Localize("hdValueLounge");
+            btnManageDoorman.AddCssClass(Localize("CssClassNavLnkActive"));
+            hidActiveTab.Value = Localize("hdValueDoorman");
             DisplayTab();
 
             btnSaveLounge.Visible = false;
@@ -373,11 +372,11 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnManageLoungeTier_Click(object sender, EventArgs e)
+        protected void btnManageDoormanTier_Click(object sender, EventArgs e)
         {
             lblSubHeader.Text = DOORMAN_CALENDAR_MANAGE_TIER;
             ResetTab();
-            btnManageLoungeTier.AddCssClass(Localize("CssClassNavLnkActive"));
+            btnManageDoormanTier.AddCssClass(Localize("CssClassNavLnkActive"));
             BindTier();
             btnCancelTier_Click(null, null);
             hidActiveTab.Value = Localize("hdValueTier");
@@ -393,12 +392,12 @@ namespace HA.HALo.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnManageLoungeList_Click(object sender, EventArgs e)
+        protected void btnManageDoormanList_Click(object sender, EventArgs e)
         {
             lblSubHeader.Text = DOORMAN_CALENDAR_MANAGE_WHITELIST;
             ResetTab();
-            btnManageLoungeList.AddCssClass(Localize("CssClassNavLnkActive"));
-            hidActiveTab.Value = Localize("hdValueLoungeList");
+            btnManageDoormanList.AddCssClass(Localize("CssClassNavLnkActive"));
+            hidActiveTab.Value = Localize("hdValueDoormanList");
             DisplayTab();
         }
         #endregion
@@ -409,7 +408,7 @@ namespace HA.HALo.WebApp
         private void displaymonth()
         {
             month.month = Convert.ToDateTime(hidCurrentMonth.Value);
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             if (rblAccessType.SelectedValue == "R")
             {
                 month.SetSchedule(new ScheduleObject());
@@ -457,7 +456,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void BindProperty()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             string adsgroup = Session["ADGroupList"] as string;
             List<LocationObject> list = dal.GetLocationList(adsgroup);
             ddlLocation.DataSource = list;
@@ -473,8 +472,8 @@ namespace HA.HALo.WebApp
         /// <param name="PropertyID">The property identifier.</param>
         private void BindLounge(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> list = dal.GetLoungeList(null, PropertyID);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
             ddlLounge.DataSource = list;
             ddlLounge.DataTextField = "Name";
             ddlLounge.DataValueField = "ID";
@@ -685,9 +684,9 @@ namespace HA.HALo.WebApp
                 pnlTierDetail.Visible = false;
                 lstTier.SelectedIndex = -1;
 
-                LoungeDAL dal = new LoungeDAL(conn);
+                DoormanDAL dal = new DoormanDAL(conn);
                 {
-                    List<LoungeObject> oneL = dal.GetLoungeList(Convert.ToInt64(ddlLounge.SelectedValue), null);
+                    List<DoormanObject> oneL = dal.GetLoungeList(Convert.ToInt64(ddlLounge.SelectedValue), null);
                     hidAccessType.Value = oneL[0].AccessType;
                     rblAccessType.SelectedValue = hidAccessType.Value == "R" ? "R" : "C";
                 }
@@ -749,7 +748,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void DisplaySelectedTierRule()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<UC_X_LoungeTierRule> ones = dal.GetLoungeTierRule(Convert.ToInt64(ddlRuleTier.SelectedValue), Convert.ToInt64(ddlLounge.SelectedValue));
             if (ones == null || ones.Count == 0)
             {
@@ -765,7 +764,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void DisplaySelectedOverrideTierRule()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<UC_X_LoungeOverrideTierRule> ones = dal.GetLoungeOverrideTierRule(null, Convert.ToInt64(ddlLounge.SelectedValue));
             BindOverrideTierRuleList(ones);
         }
@@ -808,7 +807,7 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void DisplaySelectedLoungeSchedule()
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<ScheduleObject> ones = dal.GetLoungeSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
             ScheduleObject one;
             if (ones == null || ones.Count == 0)
@@ -852,14 +851,14 @@ namespace HA.HALo.WebApp
             if (rblAccessType.SelectedValue == "R")
             {
                 hidLoungeOverrideTierRuleID.Value = lstOverrideEvent.SelectedValue;
-                LoungeDAL dal = new LoungeDAL(conn);
+                DoormanDAL dal = new DoormanDAL(conn);
                 List<UC_X_LoungeOverrideTierRule> ones = dal.GetLoungeOverrideTierRule(null, null, Convert.ToInt64(hidLoungeOverrideTierRuleID.Value));
                 BindOverrideTierRule(ones[0]);
             }
             else
             {
                 hidLoungeOverrideScheduleID.Value = lstOverrideEvent.SelectedValue;
-                LoungeDAL dal = new LoungeDAL(conn);
+                DoormanDAL dal = new DoormanDAL(conn);
                 List<OverrideScheduleObject> ones = dal.GetLoungeOverrideSchedule(Convert.ToInt64(hidLoungeOverrideScheduleID.Value), null);
                 txtEventName.Text = ones[0].Name;
                 txtFrom.Text = string.Format("{0:MM/dd/yyyy hh:mm tt}", ones[0].StartTime);
@@ -887,7 +886,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnDeleteEvent_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             if (rblAccessType.SelectedValue == "R")
             {
                 UC_X_LoungeOverrideTierRule one = new UC_X_LoungeOverrideTierRule();
@@ -941,7 +940,7 @@ namespace HA.HALo.WebApp
                 return false;
             }
 
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<UC_X_LoungeOverrideTierRule> twos = dal.GetLoungeOverrideTierRule(Convert.ToInt64(ddlRuleTierO.SelectedValue), Convert.ToInt64(ddlLounge.SelectedValue));
             foreach (UC_X_LoungeOverrideTierRule two in twos)
             {
@@ -964,12 +963,12 @@ namespace HA.HALo.WebApp
                     }
                 }
             }
-            if (Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false; 
-            if (Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false; 
+            if (Doorman.Common.Utility.IsValidDecimal(txtEarnedPointsO, Localize("EarnedPointsErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEarnedTripsCountO, Localize("TripCountErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtLostAmountO, Localize("LoseDollarErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtLostInDaysO, Localize("SingleTripDaysErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtDisplayPointsForTripsO, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDayO, Localize("GuestPerVisitErrMsg"), lblMessage)) return false; 
             return true;
         }
         /// <summary>
@@ -978,11 +977,11 @@ namespace HA.HALo.WebApp
         /// <returns></returns>
         private bool ValidTierRule()
         {
-            if (Utility.IsValidDecimal(txtEarnedPoints, Localize("EarnedPointsErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtEarnedTripsCount, Localize("TripCountErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidDecimal(txtLostAmount, Localize("LoseDollarErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtLostInDays, Localize("SingleTripDaysErrMsg"), lblMessage)) return false;
-            if (Utility.IsValidInt(txtDisplayPointsForTrips, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtEarnedPoints, Localize("EarnedPointsErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEarnedTripsCount, Localize("TripCountErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidDecimal(txtLostAmount, Localize("LoseDollarErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtLostInDays, Localize("SingleTripDaysErrMsg"), lblMessage)) return false;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtDisplayPointsForTrips, Localize("DisplayPointsTripsErrMsg"), lblMessage)) return false;
             return true;
         }
         /// <summary>
@@ -992,8 +991,8 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            LoungeObject lounge = dal.GetLoungeList(Convert.ToInt64(ddlLounge.SelectedValue), null).FirstOrDefault();
+            DoormanDAL dal = new DoormanDAL(conn);
+            DoormanObject lounge = dal.GetLoungeList(Convert.ToInt64(ddlLounge.SelectedValue), null).FirstOrDefault();
             hidAccessType.Value = lounge.AccessType;
             lblMessage.ForeColor = System.Drawing.Color.Red;
             if (rblAccessType.SelectedValue == "R")
@@ -1196,7 +1195,7 @@ namespace HA.HALo.WebApp
                 return false;
             }
 
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<OverrideScheduleObject> twos = dal.GetLoungeOverrideSchedule(null, Convert.ToInt64(ddlLounge.SelectedValue));
             foreach (OverrideScheduleObject two in twos)
             {
@@ -1242,9 +1241,9 @@ namespace HA.HALo.WebApp
         /// </summary>
         private void setPermissions()
         {
-            btnManageLounge.Visible = objGroupPermission.EDITLOUNGES;
-            btnManageLoungeTier.Visible = objGroupPermission.EDITLOUNGETIER;
-            btnManageLoungeList.Visible = objGroupPermission.EDITLOUNGELIST;
+            btnManageDoorman.Visible = objGroupPermission.EDITLOUNGES;
+            btnManageDoormanTier.Visible = objGroupPermission.EDITLOUNGETIER;
+            btnManageDoormanList.Visible = objGroupPermission.EDITLOUNGELIST;
             if (!pnlOverride.Visible)
             {
                 if (!objGroupPermission.EDITLOUNGESCHEDULE)
@@ -1296,8 +1295,8 @@ namespace HA.HALo.WebApp
         /// <param name="PropertyID">The property identifier.</param>
         private void BindManageLounge(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> list = dal.GetLoungeList(null, PropertyID);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
             lstLounge.DataSource = list;
             lstLounge.DataTextField = "Name";
             lstLounge.DataValueField = "ID";
@@ -1315,8 +1314,8 @@ namespace HA.HALo.WebApp
         protected void lstLounge_SelectedIndexChanged(object sender, EventArgs e)
         {
             hidLoungeID.Value = lstLounge.SelectedValue;
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> ones = dal.GetLoungeList(Convert.ToInt64(hidLoungeID.Value), null);
             txtLoungeName.Text = ones[0].Name;
             txtNonGamingCompPrice.Text = string.Format("{0}", ones[0].NonGamingCompPrice);
             txtRevenueCenter.Text = ones[0].RevenueCenter;
@@ -1360,9 +1359,9 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnDeleteLounge_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
 
-            LoungeObject one = new LoungeObject();
+            DoormanObject one = new DoormanObject();
             one.ID = Convert.ToInt64(hidLoungeID.Value);
             one.Active = false;
             one.UpdatedBy = objSessionInfo.LoginName;
@@ -1371,7 +1370,7 @@ namespace HA.HALo.WebApp
             BindLounge(Convert.ToInt64(ddlLocation.SelectedValue));
             ddlLounge_SelectedIndexChanged(null, null);
             ResetLounge();
-            lblMessage2.Text = Localize("LoungeDeletedMsg");
+            lblMessage2.Text = Localize("DoormanDeletedMsg");
         }
         /// <summary>
         /// Handles the Click event of the btnSaveLounge control.
@@ -1380,11 +1379,11 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnSaveLounge_Click(object sender, EventArgs e)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             lblMessage2.ForeColor = System.Drawing.Color.Red;
             if (ValidLounge())
             {
-                LoungeObject one = new LoungeObject();
+                DoormanObject one = new DoormanObject();
                 if (hidLoungeID.Value == "")
                 {
                     one.ID = 0;
@@ -1432,7 +1431,7 @@ namespace HA.HALo.WebApp
         {
             if (txtLoungeName.Text == "")
             {
-                lblMessage2.Text = Localize("LoungeNameReqErrMsg"); 
+                lblMessage2.Text = Localize("DoormanNameReqErrMsg"); 
                 return false;
             }
             decimal tmp;
@@ -1467,7 +1466,7 @@ namespace HA.HALo.WebApp
             long tierID = Convert.ToInt64(lstTier.SelectedValue);
             long propertyID = Convert.ToInt64(ddlLocation.SelectedValue);
             long loungeID = Convert.ToInt64(ddlLounge.SelectedValue);
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<LoungeTier> list = dal.GetLoungeTier(null, tierID, propertyID, loungeID);
             if (list == null || list.Count() == 0)
             {
@@ -1490,9 +1489,9 @@ namespace HA.HALo.WebApp
         private bool ValidTier()
         {
             if (txtEntriesPerDay.Text.Trim() == "0") return true;
-            if (Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtEntriesPerDay, Localize("GuestsperDayErrMsg"), lblMessageTier)) return false; 
             if (txtCompanionsPerDay.Text.Trim() == "0") return true;
-            if (Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false; 
+            if (ATI.Loyalty.Doorman.Common.Utility.IsValidInt(txtCompanionsPerDay, Localize("CompanionGuestsperDayErrMsg"), lblMessageTier)) return false; 
             return true;
         }
         /// <summary>
@@ -1513,7 +1512,7 @@ namespace HA.HALo.WebApp
                 one.EntriesPerDay = Convert.ToInt32(txtEntriesPerDay.Text);
                 one.CompanionsPerDay = Convert.ToInt32(txtCompanionsPerDay.Text);
                 one.UpdatedBy = objSessionInfo.LoginName;
-                LoungeDAL dal = new LoungeDAL(conn);
+                DoormanDAL dal = new DoormanDAL(conn);
                 if (dal.UpdLoungeTier(one))
                 {
                     lblMessageTier.Text = Localize("TierSaveMsg"); 
@@ -1588,7 +1587,7 @@ namespace HA.HALo.WebApp
         /// <param name="PropertyID">The property identifier.</param>
         private void BindOutletList(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
+            DoormanDAL dal = new DoormanDAL(conn);
             List<Outlet> list = dal.GetOutletListActive(null, PropertyID);
             ddlOutletList.DataSource = list;
             ddlOutletList.DataTextField = "OutletName";
@@ -1602,8 +1601,8 @@ namespace HA.HALo.WebApp
         /// <param name="PropertyID">The property identifier.</param>
         private void BindManageLoungeList(long PropertyID)
         {
-            LoungeDAL dal = new LoungeDAL(conn);
-            List<LoungeObject> list = dal.GetLoungeList(null, PropertyID);
+            DoormanDAL dal = new DoormanDAL(conn);
+            List<DoormanObject> list = dal.GetLoungeList(null, PropertyID);
             lstLoungeList.DataSource = list;
             lstLoungeList.DataTextField = "Name";
             lstLoungeList.DataValueField = "ID";
@@ -1781,7 +1780,7 @@ namespace HA.HALo.WebApp
                 long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);
                 string[] line = uploadfilecontent.Split(Environment.NewLine.ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
 
-                LoungePatronsRun oneRun = new LoungePatronsRun();
+                DoormanPatronsRun oneRun = new DoormanPatronsRun();
                 oneRun.ListFile = FileUpload1.FileName;
                 oneRun.LoungeID = LoungeID;
                 oneRun.RunDate = DateTime.Now;
@@ -1898,7 +1897,7 @@ namespace HA.HALo.WebApp
         protected void btnAddPlayerSave_Click(object sender, EventArgs e)
         {
             lblAddPlayerMessage.ForeColor = System.Drawing.Color.Red;
-            if (Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtAddPlayerPlayerID, "Player ID", lblAddPlayerMessage)) return;
             if (lstLoungeList.SelectedItem != null)
             {
                 string externalPlayerID = string.Empty;
@@ -1956,7 +1955,7 @@ namespace HA.HALo.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnFindPlayerSave_Click(object sender, EventArgs e)
         {
-            if (Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
+            if (ATI.Loyalty.Doorman.Common.Utility.IsRequired(txtFindPlayerPlayerID, "Player ID", lblFindPlayerMessage)) return;
             if (lstLoungeList.SelectedItem != null)
             {
                 long LoungeID = Convert.ToInt64(lstLoungeList.SelectedValue);

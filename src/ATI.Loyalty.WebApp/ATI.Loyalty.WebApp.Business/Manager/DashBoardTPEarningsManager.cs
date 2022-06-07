@@ -3,7 +3,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Data;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// 
@@ -30,7 +30,7 @@ namespace HA.HALo.WebApp.Business
         public DashBoardTPEarningsManager()
         {
             _dashboardTPEarningDAL = new DashBoardTPEarningsDAL();
-            _balanceDAL = new BalanceDAL(GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(GlobalConstants.LOYALTYCONNSTRING);
         }
 
         /// <summary>

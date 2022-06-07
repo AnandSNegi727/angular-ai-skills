@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="crFlagPopUp.aspx.cs" Inherits="HA.HALo.WebApp.crFlagPopUp" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="crFlagPopUp.aspx.cs" Inherits="ATI.Loyalty.WebApp.crFlagPopUp" %>
 
 <!DOCTYPE html>
 

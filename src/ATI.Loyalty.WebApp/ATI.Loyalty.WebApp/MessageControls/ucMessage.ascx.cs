@@ -1,8 +1,8 @@
-using HA.HALo.WebApp.Enums;
+using ATI.Loyalty.WebApp.Enums;
 using System;
 using System.Web.UI;
 
-namespace HA.HALo.WebApp.MessageControls
+namespace ATI.Loyalty.WebApp.MessageControls
 {
     public partial class ucMessage : System.Web.UI.UserControl
     {

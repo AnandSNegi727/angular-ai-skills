@@ -12,7 +12,7 @@ using System.Web.Configuration;
 //using System.Windows.Forms;
 
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     [RunInstaller(true)]
     public partial class PUMAInstaller : Installer
@@ -82,7 +82,7 @@ namespace HA.HALo.WebApp
 
             // Create and add new connection string setting for web.config
             ConnectionStringSettings appDatabase = new ConnectionStringSettings();
-            appDatabase.Name = GlobalConstants.HALOCoreCnnString;
+            appDatabase.Name = GlobalConstants.LOYALTYCONNSTRING;
             appDatabase.ProviderName = PROVIDE_NMAE;
             appDatabase.ConnectionString = connectionString.Replace(@"\", "\\");
 

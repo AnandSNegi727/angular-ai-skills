@@ -1,12 +1,12 @@
-using HALo.SideCar.Client.AutoUpdater.ViewModels;
-using HALo.SideCar.Client.AutoUpdater.Views;
+using ATI.Loyalty.Lite.Client.AutoUpdater.ViewModels;
+using ATI.Loyalty.Lite.Client.AutoUpdater.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.AutoUpdater.Services
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.Services
 {
     public class DialogService
     {

@@ -9,12 +9,12 @@ using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Shared = ATI.Loyalty.Common.Shared;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using BusinessObjects =  Ati.Buckets.Models.BO;
 
-namespace HA.HALo.WebApp.Business
+namespace ATI.Loyalty.WebApp.Business
 {
     /// <summary>
     /// Class PlayerManager.
@@ -66,7 +66,7 @@ namespace HA.HALo.WebApp.Business
         public PlayerManager()
         {
             _playerDal = new PlayerDAL();
-            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.HALOCoreCnnString);
+            _balanceDAL = new BalanceDAL(Shared.GlobalConstants.LOYALTYCONNSTRING);
             _universalDAL = new PennUnivDBDB();
         }
 
@@ -240,7 +240,7 @@ namespace HA.HALo.WebApp.Business
             return _playerDal.GetSyncPropertyByPropertyIdList(PropertyIdList);
         }
 
-        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
         {
             return _playerDal.GetAvailablePropertiesForPropertyGroups(interfaceId);
         }
@@ -490,7 +490,7 @@ namespace HA.HALo.WebApp.Business
         /// </returns>
         public bool GetPlayer_WalletAccountInfo(long PlayerID)
         {
-            return PlayerDAL.GetPlayer_WalletAccountInfo(PlayerID);
+            return PlayerDAL.IsPlayerAccountWallet(PlayerID);
         }
 
         /// <summary>

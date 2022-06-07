@@ -1,14 +1,11 @@
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.ChoiceCredit;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Flex.DAL;
-using HA.Flex.Data.ChoiceCredit;
-using HA.Lounge.Common;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class ucExchangeDefinition : System.Web.UI.UserControl
     {

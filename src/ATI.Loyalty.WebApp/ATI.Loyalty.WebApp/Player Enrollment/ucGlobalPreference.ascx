@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucGlobalPreference.ascx.cs" Inherits="HA.HALo.WebApp.Player_Enrollment.ucGlobalPreference" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ucGlobalPreference.ascx.cs" Inherits="ATI.Loyalty.WebApp.Player_Enrollment.ucGlobalPreference" %>
 
 <style type="text/css">
     .tableLabel {

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Text;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 using System.Data;
 using Entity;
 
@@ -14,7 +14,7 @@ namespace BUSINESS.DAL
     {
         #region Private Members
 
-        private const string XcCnnString = "HALOCoreCnnString";
+        private const string XcCnnString = "LoyaltyConnString";
 
         #endregion
 

@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Calender.ascx.cs" Inherits="HA.HALo.WebApp.UserControls.Filters.uc_Calender" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_Calender.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.Filters.uc_Calender" %>
 <style type="text/css">
     .pnlEarningTimePeriod {
         border-color: #e6e6e6;

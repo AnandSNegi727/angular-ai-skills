@@ -8,10 +8,10 @@ using Entity;
 using Infragistics.Web.UI.GridControls;
 using System.IO;
 using BUSINESS.Manager;
-using HA.Flex.DAL;
+using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp.Event_Management
+namespace ATI.Loyalty.WebApp.Event_Management
 {
     public partial class ucOfferSearch : System.Web.UI.UserControl
     {

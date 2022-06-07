@@ -8,12 +8,12 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using BUSINESS.DAL;
 using ATI.Loyalty.Common.Shared;
-using HA.HALo.WebApp.Business;
-using HA.HALo.WebApp.BUSINESS;
-using HA.HALo.WebApp.Entity;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using System.Reflection;
-using HA.HALo.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonBase;
 using BUSINESS.Utitlity;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared.Entity;
@@ -21,7 +21,7 @@ using Serilog;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HA.HALo.WebApp
+namespace ATI.Loyalty.WebApp
 {
     public partial class EditGroupPermissions : BasePage
     {

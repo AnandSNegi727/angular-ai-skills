@@ -1,6 +1,6 @@
 using HALo.SideCar.Client.Properties;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class CardSwipeConfig
     {

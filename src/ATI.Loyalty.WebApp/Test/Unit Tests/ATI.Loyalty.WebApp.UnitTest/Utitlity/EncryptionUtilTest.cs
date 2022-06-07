@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BUSINESS.Utitlity;
-using HA.HALo.WebApp.Business;
+using ATI.Loyalty.WebApp.Business;
 
 namespace WebApp.UnitTest.Utitlity
 {

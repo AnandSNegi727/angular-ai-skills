@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="AuthorizeExt.ascx.cs"
-    Inherits="HA.HALo.WebApp.UCConfig.AuthorizeExt" %>
+    Inherits="ATI.Loyalty.WebApp.UCConfig.AuthorizeExt" %>
 <%--<asp:UpdatePanel ID="UpdatePanel2" runat="server">
     <ContentTemplate>--%>
 <div class="modal-body">

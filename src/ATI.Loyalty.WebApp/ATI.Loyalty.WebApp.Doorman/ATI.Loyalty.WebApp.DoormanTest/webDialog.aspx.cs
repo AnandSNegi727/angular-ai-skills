@@ -4,11 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HA.Lounge.Data;
-using HA.Flex.DAL;
-using HA.Flex.Data.Achiever;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.Rewards.Data.Achiever;
 
-namespace LoungeTest
+namespace DoormanTest
 {
     public partial class webDialog : System.Web.UI.Page
     {
@@ -36,7 +36,7 @@ namespace LoungeTest
             //Label1.Text = TextBox1.Text;
         }
 
-        protected void ucAC_OnCriteria(object sender, LoungeTest.ucAVCriteria.CriteriaEventArgs e)
+        protected void ucAC_OnCriteria(object sender, DoormanTest.ucAVCriteria.CriteriaEventArgs e)
         {
             if (e != null)
             {
