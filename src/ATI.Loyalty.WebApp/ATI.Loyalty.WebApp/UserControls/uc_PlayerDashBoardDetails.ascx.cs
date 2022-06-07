@@ -590,15 +590,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                         lblOccupation.ToolTip = lstPlayerInfo[0].Occupation;
                         lblOccupation.Text = lblOccupation.Text + lstPlayerInfo[0].Occupation;
                         lblDOB.Text = lstPlayerInfo[0].DATEOFBIRTH == DateTime.MinValue ? string.Empty : lstPlayerInfo[0].DATEOFBIRTH.ToShortDateString();
-                        if (lstPlayerInfo[0].IsCredit)
-                            btnCr.Visible = true;
-                        else
-                            btnCr.Visible = false;
-
-                        if (lstPlayerInfo[0].IsLimited)
-                            btnLt.Visible = true;
-                        else
-                            btnLt.Visible = false;
+                        
+                        btnCr.Visible = lstPlayerInfo[0].IsCredit;
+                        btnLt.Visible = lstPlayerInfo[0].IsLimited;
 
                         hiPropertyId.Value = lstPlayerInfo[0].EnrollmentPropertyId.ToString();
                     }
