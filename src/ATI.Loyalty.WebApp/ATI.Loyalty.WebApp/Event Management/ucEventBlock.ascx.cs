@@ -283,6 +283,7 @@ namespace HA.HALo.WebApp.Event_Management
             if (FormValidator.IsRequired(txtAddBlockName, lblAddErrorMsg, "Block Name")) return false;
             if (FormValidator.IsRequired(txtAddBlockCount, lblAddErrorMsg, "Block Count")) return false;
             if (FormValidator.IsRequired(txtAddMaxAlowed, lblAddErrorMsg, "Max # Allowed")) return false;
+            if (FormValidator.IsRequired(txtCostToPatron, lblAddErrorMsg, "Cost To Patron")) return false;
             if (FormValidator.IsDropdownSelected(ddlBucketToCharge, lblAddErrorMsg, "Bucket/Consolidated To Charge")) return false;
             if (FormValidator.IsValidEmail(txtAddNotificationEmailAddress.Text, lblAddErrorMsg, "Notification Email Address")) return false;
             if (txtAddReservationStart.Enabled && txtAddReservationEnd.Enabled && !string.IsNullOrEmpty(txtAddReservationStart.Text) && !string.IsNullOrEmpty(txtAddReservationEnd.Text))

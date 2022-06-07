@@ -3,15 +3,12 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.Messages;
-using Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS;
@@ -39,6 +36,8 @@ using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Business.Utilities;
 using static ATI.Loyalty.WebApp.Business.Enums.OfferStatus;
+using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
+using ATI.Loyalty.WebApp.Common;
 
 namespace HA.HALo.WebApp
 {
@@ -548,39 +547,37 @@ namespace HA.HALo.WebApp
                         string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
                         List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
                         PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
-
+                        OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
                         if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
                             (statusVal == 1 || statusVal == 2 || statusVal == 7))
                         {
 
                             if (patronOffer != null)
                             {
-                                patronOffer.PlayerId = Convert.ToInt64(playerId);
-                                long rst = _objOffer.AssignOfferToPlayer(patronOffer);
+                                List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                                offerInsertPlayer.PlayerId = playerId;
+                                lPlayerIds.Add(offerInsertPlayer);
+                                patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+
+                                DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
+                                if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                                {
+                                    ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                }
                             }
                         }
                         else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
                         {
-                            //Void the assigned offer
-                            DataSet dsOffer = _objOffer.GetOffer(SafeDataUtil.SafeLong(playerId), "1,2,3,4,5,6", defaultPropertyID.ToString(), defaultPropertyID, 0, 1000, "", null, null);
-                            if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[0] != null)
-                            {
-                                List<PlayerOffer> lstPlayerOffers = GetMapPlayerOffer(dsOffer.Tables[0]);
-                                var offer = lstPlayerOffers.OrderByDescending(o => o.PlayerOfferId).FirstOrDefault(o => o.OfferMasterId == lstBlockDetails[0].OfferID);
+                            List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                            OfferInsertPlayer offerRemovetlayer = new OfferInsertPlayer();
+                            offerRemovetlayer.PlayerId = playerId;
+                            lPlayerIds.Add(offerRemovetlayer);
+                            DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock");
 
-                                if (offer != null)
-                                {
-                                    if (offer.OfferStatus.Equals(enmPlayerOfferStatus.Active.ToString(), StringComparison.InvariantCultureIgnoreCase))
-                                    {
-                                        _objOffer.USP_UC_PL_Offer_Update(offer.OfferMasterId, offer.PlayerOfferId, Convert.ToInt64(playerId), objSessionInfo.LoginName, (int)enmPlayerOfferStatus.Void, DateTime.Now);
-                                    }
-                                    else
-                                    {
-                                        LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be voided as the offer is already {2};", playerId, offer.OfferName, offer.OfferStatus));
+                            if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult);
 
-                                    }
-                                }
-                            }
                         }
                     }
                 }

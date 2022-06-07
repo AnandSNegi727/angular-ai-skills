@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 
@@ -11,9 +10,9 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
 using Entity;
-using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Business.Utilities;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 
 namespace HA.HALo.WebApp.Business
 {
@@ -62,6 +61,8 @@ namespace HA.HALo.WebApp.Business
         private const string USP_UC_X_Property_CurrentDatetime = "dbo.usp_UC_X_Property_CurrentDatetime";
         private const string OFR_USP_UC_PL_AssignedOfferByBarcode = "OFR.USP_UC_PL_AssignedOfferByBarcode";
         private const string OFR_USP_UC_PL_Offer_Update = "OFR.usp_UC_PL_Offer_Update";
+        private const string OFR_USP_PlayerOfferBulkUpload_Ins = "OFR.USP_PlayerOfferBulkUpload_Ins";
+        private const string OFR_USP_PlayerOfferBulk_upd = "OFR.USP_PlayerOfferBulk_upd";
 
         #endregion
         #region GetOfferByPlayerID
@@ -638,6 +639,86 @@ namespace HA.HALo.WebApp.Business
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
                 return 0;
             }
+        }
+        /// <summary>
+        /// insert an offer aginst multiple plaers
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns></returns>
+        public DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(GlobalConstants.HALOCoreCnnString);
+            SqlDatabase db = new SqlDatabase(database.ConnectionString);
+
+            DbCommand dbCommand = null;
+            DataSet ds = new DataSet();
+            dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulkUpload_Ins);
+            try
+            {
+                db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, patronOffer.OfferMasterId);
+                db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, patronOffer.PlayerIds);
+                db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, patronOffer.PlayerMode);
+                db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, patronOffer.OutletId);
+                db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, patronOffer.GamingDate);
+                db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, patronOffer.TransactionDate);
+                db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, patronOffer.Quantity);
+                db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, patronOffer.Amount);
+                db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, patronOffer.Memo);
+                db.AddInParameter(dbCommand, "@Status", DbType.Int64, patronOffer.Status);
+                db.AddInParameter(dbCommand, "@UserID", DbType.AnsiString, patronOffer.UserId);
+                db.AddInParameter(dbCommand, "@Source", DbType.String, Entity.StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@AssignmentSource", DbType.String,patronOffer.AssignmentSource);
+                db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, patronOffer.SourcePropertyId);
+                db.AddInParameter(dbCommand, "@AuthorizerID", DbType.String, patronOffer.AuthorizerId);
+
+                ds = db.ExecuteDataSet(dbCommand);
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ds;
+        }
+        /// <summary>
+        /// Removes an offer form  multiple players
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <param name="assignmentSource"></param>
+        /// <returns></returns>
+        public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource)
+        {
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database database = factory.Create(GlobalConstants.HALOCoreCnnString);
+            SqlDatabase db = new SqlDatabase(database.ConnectionString);
+
+            DbCommand dbCommand = null;
+            DataSet ds = new DataSet();
+            dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulk_upd);
+            try
+            {
+                db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
+                db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
+                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
+                db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
+                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
+
+                ds = db.ExecuteDataSet(dbCommand);
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return ds;
         }
     }
 }

@@ -301,6 +301,7 @@
                         </div>
                         <div class="form-group col-4 col-md-4">
                             <asp:Label ID="lblCostToPatron" runat="server" Text="Cost To Patron"></asp:Label>
+                            <span style="color:red">*</span>
                             <asp:TextBox ID="txtCostToPatron" class="decimal" CssClass="form-control form-control-sm" MaxLength="9" runat="server" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);"></asp:TextBox>
                         </div>
                         <div class="form-group col-4 col-md-4">

@@ -656,6 +656,7 @@
     <Compile Include="Manager\MergeAccountVerifcationManager.cs" />
     <Compile Include="PlayerArchivalStatusModels\PlayerAchiveData.cs" />
     <Compile Include="PlayerArchivalStatusModels\PlayerUnArchive.cs" />
+    <Compile Include="PlayerArchiveModels\OfferInsertPlayer.cs" />
     <Compile Include="PlayerArchiveModels\PlayerArchivingRuleEvents.cs" />
     <Compile Include="PlayerArchiveModels\PlayerArchivingSchedule.cs" />
     <Compile Include="PublishHelper.cs" />

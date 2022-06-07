@@ -291,7 +291,7 @@ namespace HA.HALo.WebApp.Business
             table.Rows.Add(1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "");
             return table;
         }
-       
+
         /// <summary>
         /// update the status of the offer assigned to player
         /// </summary>
@@ -306,6 +306,30 @@ namespace HA.HALo.WebApp.Business
         public int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate)
         {
             return _dashboardOfferDAL.USP_UC_PL_Offer_Update(offerID, playerOfferId, playerId, userId, status, transactionDate);
+        }
+
+        /// <summary>
+        /// assign an offer to multiple players
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns>dataset containg the error results during assignment if any</returns>
+        public DataSet AssignSameOffertoMultiplePatron(PatronOffer patronOffer)
+
+        {
+            return _dashboardOfferDAL.USP_PlayerOfferBulkUpload_Ins(patronOffer);
+        }
+        /// <summary>
+        ///  remove an offer from multiple players
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns></returns>
+        public DataSet RemoveOfferFromMultiPlePlayers(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource)
+        {
+            return _dashboardOfferDAL.USP_PlayerOfferBulk_upd(offerMasterId, playerIds, updatedBy, sourcePropertyID, authorizerID, assignmentSource);
         }
         #endregion
     }
