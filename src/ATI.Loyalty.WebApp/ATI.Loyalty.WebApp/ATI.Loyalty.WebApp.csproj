@@ -63,7 +63,7 @@
       <HintPath>..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-15\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="Ati.Buckets.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-31-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\Ati.Buckets.Models.1.0.0-43-Daily\lib\netstandard2.0\Ati.Buckets.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
@@ -78,10 +78,10 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-13-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-36-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-44-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-18-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-19-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -8408,7 +8408,9 @@
     <Content Include="App_LocalResources\AwardDefinition_Popup.aspx.resx" />
     <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx" />
     <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx" />
-    <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx" />
+    <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\PlayerArchivalStatus_Popup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
