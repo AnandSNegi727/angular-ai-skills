@@ -40,6 +40,7 @@ using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 using static System.Reflection.MethodBase;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
 using TypeInfo = ATI.Loyalty.WebApp.Entity.TypeInfo;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -1765,7 +1766,7 @@ namespace ATI.Loyalty.WebApp
                 if (_compLimits == null)
                 {
                     // getting complimit by adgroupId
-                    _compLimits = BucketApiHandler.ApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
+                    _compLimits = ApiHelper.RestApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
                 }
 
                 // getting authorized outlets
@@ -1830,7 +1831,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (_compItems == null)
                 {
-                    _compItems = BucketApiHandler.ApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
+                    _compItems = ApiHelper.RestApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
                 }
 
                 if (_compItems != null)
@@ -2419,7 +2420,7 @@ namespace ATI.Loyalty.WebApp
                     Dictionary<int, long> dictAuthorizedOutletsAndBuckets = new Dictionary<int, long>();
                     if (_compLimits == null)
                     {
-                        _compLimits = BucketApiHandler.ApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
+                        _compLimits = ApiHelper.RestApiAccess.GetCompLimits(ADUserGroupId)?.CompLimitsList;
                     }
                     var compLimits = _compLimits?.Where(comp => comp.AuthorizedOutlets.Any(aOut => aOut.OutletID.Equals(compItemSearch.OutletId))).ToList();
 
