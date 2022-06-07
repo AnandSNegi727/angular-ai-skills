@@ -537,6 +537,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                lblTripCriteriaErrorMessage.Text = string.Empty;
                 long selectedCountryID = Convert.ToInt64(ddlcountry.SelectedValue);
                 FillStatesNotIncluded(selectedCountryID);
             }
@@ -707,7 +708,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             isChanged = true;
                         }
-                        else if(Convert.ToInt64(ddlcountry.SelectedValue) > 0)
+                        else if(tripCriteria.Country == null && Convert.ToInt64(ddlcountry.SelectedValue) > 0)
                         {
                             isChanged = true;
                         }
