@@ -32,12 +32,7 @@ namespace ATI.Loyalty.WebApp
 
         #region " Variable, Properties and View State "
 
-        //string balance_AdjustmentValue = "7";
-        const char default_tripDataPointType = 'B';
-        const string dateRangeDayValue = "2";
-        const string dateRangeMonthValue = "3";
-        const string dateRangeYearValue = "4";
-
+        const char default_tripDataPointType = 'D';
 
         #endregion
 
@@ -60,12 +55,24 @@ namespace ATI.Loyalty.WebApp
         {
             txtDateRngInput.Text = string.Empty;
             txtDateRngInput.Visible = false;
-            if (ddlDateRange.SelectedValue.Equals(dateRangeDayValue) 
-                || ddlDateRange.SelectedValue.Equals(dateRangeMonthValue) 
-                || ddlDateRange.SelectedValue.Equals(dateRangeYearValue))
+            //to do - Will change hard coded value
+            if (ddlDateRange.SelectedValue.Equals("3"))
             {
-                txtDateRngInput.Text = string.Empty;
                 txtDateRngInput.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-550");
+                hdnMaxValue.Value = "550";
+            }
+            else if (ddlDateRange.SelectedValue.Equals("4"))
+            {
+                txtDateRngInput.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-18");
+                hdnMaxValue.Value = "18";
+            }
+            else if (ddlDateRange.SelectedValue.Equals("2"))
+            {
+                txtDateRngInput.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1 - 999");
+                hdnMaxValue.Value = "999";
             }
         }
         #endregion
@@ -181,6 +188,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<TripDataPoints> periodAttributes = ApiHelper.RestApiAccess.GetAllTripDataPoints().Where(x => x.TripDataPointType == default_tripDataPointType).ToList();
 
+                pnlTrpDtaPnt.Enabled = (periodAttributes.Count > 0);
                 lstDtaPntNotIncluded.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
                 {
@@ -412,7 +420,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-        
+
         #endregion
 
         #endregion

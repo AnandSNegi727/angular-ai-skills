@@ -146,6 +146,7 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField id="hdnMaxValue" runat="server"/>
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
@@ -197,10 +198,13 @@
                                                             <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
                                                         </div>
                                                         <div class="col-4 col-md-4">
-                                                            <asp:TextBox ID="txtDateRngInput" placeholder="Date Range Input" CssClass="numeric form-control form-control-sm" Visible="false" runat="server"></asp:TextBox>
+                                                            <asp:TextBox ID="txtDateRngInput" type="number" min="1" max='<%#hdnMaxValue.Value %>' CssClass="numeric form-control form-control-sm" Visible="false" runat="server"></asp:TextBox>
                                                         </div>
                                                     </div>
 
+                                                    <div class="row form-group">
+
+                                                    </div>
                                                     <asp:Panel ID="pnlTrpDtaPnt" runat="server" CssClass="pnlExtSelectBuckt">
                                                         <asp:Label runat="server" Text="Trip Data Points" CssClass="text-bold" />
                                                         <div class="row">
