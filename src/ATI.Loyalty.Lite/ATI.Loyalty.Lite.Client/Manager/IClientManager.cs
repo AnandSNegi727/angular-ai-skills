@@ -8,7 +8,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using HALo.SideCar.Entity;
 
-namespace HALo.SideCar.Client.Manager
+namespace ATI.Loyalty.Lite.Client.Manager
 {
     public interface IClientManager
     {

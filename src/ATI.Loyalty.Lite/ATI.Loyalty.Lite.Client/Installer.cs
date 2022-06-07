@@ -72,7 +72,7 @@ namespace HALo.SideCar.Client
 
             try
             {
-                string configPath = Path.Combine(Path.Combine(targetdir, "AutoUpdater"), "HALo.SideCar.Client.AutoUpdater.exe.config");
+                string configPath = Path.Combine(Path.Combine(targetdir, "AutoUpdater"), "ATI.Loyalty.Lite.Client.AutoUpdater.exe.config");
 
                 string text = File.ReadAllText(configPath);
 

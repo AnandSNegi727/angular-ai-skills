@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HALo.SideCar.Client.UserControls.uctlPlayerAddress"
+﻿<UserControl x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlPlayerAddress"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,7 +6,7 @@
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"                           
              xmlns:igDP="http://infragistics.com/DataPresenter"
              xmlns:igEditors="http://infragistics.com/Editors"
-             xmlns:acv="clr-namespace:HALo.SideCar.Client.UserControls" 
+             xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" 
              mc:Ignorable="d" 
               Height="auto" d:DesignHeight="500"  d:DesignWidth="500" Width="500" Loaded="UctlPlayerAddress_OnLoaded" Unloaded="UctlPlayerAddress_OnUnloaded">
     <Grid>

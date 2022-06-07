@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPatronMatch.xaml

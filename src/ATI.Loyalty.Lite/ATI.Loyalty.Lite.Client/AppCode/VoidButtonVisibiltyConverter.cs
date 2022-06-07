@@ -2,7 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Data;
 
-namespace HALo.SideCar.Client.AppCode
+namespace ATI.Loyalty.Lite.Client.AppCode
 {
     public class VoidButtonVisibiltyConverter : IValueConverter
     {

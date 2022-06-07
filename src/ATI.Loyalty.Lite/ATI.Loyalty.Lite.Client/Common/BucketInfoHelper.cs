@@ -1,13 +1,13 @@
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
-using HALo.SideCar.Business.Enums;
+using ATI.Loyalty.Lite.Business.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.Common
+namespace ATI.Loyalty.Lite.Client.Common
 {
     public static class BucketInfoHelper
     {

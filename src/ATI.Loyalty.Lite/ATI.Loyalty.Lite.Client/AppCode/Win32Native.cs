@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.AppCode
+namespace ATI.Loyalty.Lite.Client.AppCode
 {
     public class Win32Native
     {

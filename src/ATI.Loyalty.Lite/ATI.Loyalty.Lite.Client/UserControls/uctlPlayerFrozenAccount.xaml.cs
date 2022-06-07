@@ -1,7 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using System.Data;
 using HALo.SideCar.Entity;
@@ -14,7 +14,7 @@ using System.Linq;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using System.ComponentModel;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerFrozenAccount.xaml

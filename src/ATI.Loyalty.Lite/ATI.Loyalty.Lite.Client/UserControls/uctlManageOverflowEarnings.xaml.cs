@@ -4,7 +4,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Constants.Global;
 using ATI.Loyalty.Common.Shared.Entity;
 using HALo.SideCar.Client.Entities;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using Infragistics.Controls.Grids;
@@ -16,7 +16,7 @@ using System.Windows;
 using System.Windows.Controls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlManageOverflowEarning.xaml

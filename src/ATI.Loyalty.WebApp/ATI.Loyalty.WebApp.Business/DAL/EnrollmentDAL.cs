@@ -12,11 +12,10 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
-using System.Data.SqlTypes;
 using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.Business.Enums;
+using ATI.Loyalty.Common.Shared.Enum;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -666,10 +665,10 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
-        /// Gets the player information.
+        /// Validates whether the player account is of wallet type or not
         /// </summary>
-        /// <param name="playerId">The player identifier.</param>
-        /// <returns></returns>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns><c>true</c> if player account is of wallet type; otherwise <c>false</c></returns>
         public static PlayerInfo GetPlayerInfo(long playerId)
         {
             PlayerInfo objPlayerInfo = new PlayerInfo();
@@ -690,16 +689,13 @@ namespace ATI.Loyalty.WebApp.Business
 
                 if (objPlayerInfo.EnrollmentTypeId > 0)
                 {
-                    DataSet ds = PlayerDAL.GetPlayerFlagTypes(objPlayerInfo.PlayerId);
-                    if (ds != null && ds.Tables[0].Rows.Count > 0)
+                    var playerFlags = PlayerDAL.GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+                    foreach (var flag in playerFlags)
                     {
-                        foreach (DataRow row in ds.Tables[0].Rows)
-                        {
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.Credit.GetDescription())
-                                objPlayerInfo.IsCredit = true;
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.CreditLimited.GetDescription())
-                                objPlayerInfo.IsLimited = true;
-                        }
+                        if (flag == PlayerFlagType.Credit.GetDescription())
+                            objPlayerInfo.IsCredit = true;
+                        if (flag == PlayerFlagType.CreditLimited.GetDescription())
+                            objPlayerInfo.IsLimited = true;
                     }
                 }
             }
