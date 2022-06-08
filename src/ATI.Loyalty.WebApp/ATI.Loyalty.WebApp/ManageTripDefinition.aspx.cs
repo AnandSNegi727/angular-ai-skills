@@ -487,16 +487,21 @@ namespace ATI.Loyalty.WebApp
         {
             var isPropertyChanged = false;
             if (lstTripPropertiesIncluded.Items.Count != propertyGroups.Count) { isPropertyChanged = true; return isPropertyChanged; }
-
-            foreach (ListItem item in lstTripPropertiesIncluded.Items)
+            
+            var propertyGroupIds = propertyGroups.Select(p => p.ID);
+            if(propertyGroupIds != null)
             {
-                long.TryParse(item.Value, out long id);
-                if (!propertyGroups.Any(p => p.ID != id))
+                foreach (ListItem item in lstTripPropertiesIncluded.Items)
                 {
-                    isPropertyChanged = true;
-                    break;
+                    long.TryParse(item.Value, out long id);
+
+                    if (!propertyGroupIds.Contains(id))
+                    {
+                        isPropertyChanged = true;
+                        break;
+                    }                    
                 }
-            }
+            }            
             return isPropertyChanged;
 
         }

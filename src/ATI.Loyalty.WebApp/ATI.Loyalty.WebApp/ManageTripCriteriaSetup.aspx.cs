@@ -75,8 +75,7 @@ namespace ATI.Loyalty.WebApp
                         SelectedTripId = tripId;
                     }
                     SearchTrips();
-                    BindCountry();
-                    SetControl(false);
+                    BindCountry();                    
                     lstTrips.SelectedValue = SelectedTripId.ToString();
                     lstTrips_SelectedIndexChanged(null, null);
                 }
@@ -255,6 +254,7 @@ namespace ATI.Loyalty.WebApp
                 //Reset All the Controls
                 ResetControls();
                 SetDefaultCountry();
+                SetControlCityPanel(false);
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -299,11 +299,7 @@ namespace ATI.Loyalty.WebApp
                             UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.Cities.Select(x => x.CityCodeID).ToList(), lstCityNotIncluded);
                         }
                     }
-                }        
-                else
-                {
-                    DisableControls();
-                }
+                }                        
             }
             catch(Exception ex)
             {
@@ -618,6 +614,11 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateTriptCriteriaSetup()
         {
             lblTripCriteriaErrorMessage.ForeColor = Color.Red;
+            if(lstTrips.SelectedIndex == -1)
+            {
+                lblTripCriteriaErrorMessage.Text = Localize("PLEASE_SELECT_TRIP");
+                return false;
+            }
             if (ddlcountry.SelectedValue == GlobalConstants.NEGONE)
             {
                 lblTripCriteriaErrorMessage.Text = Localize("COUNTRY_REQUIRED");
@@ -633,10 +634,11 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
-            btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+        {           
+            ResetControls();
+            BindCountry();
+            SetDefaultCountry();
+            SetControlCityPanel(false);
         }
 
         private bool HasStatesInTripCriteriaChanged(List<State> States)
