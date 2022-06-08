@@ -560,7 +560,7 @@ namespace ATI.Loyalty.WebApp
                                 patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
 
                                 DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
-                                if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                                if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                                 {
                                     ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
                                 }
@@ -575,7 +575,7 @@ namespace ATI.Loyalty.WebApp
                             DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
                             DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock");
 
-                            if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                                 ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult);
 
                         }

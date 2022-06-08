@@ -874,8 +874,8 @@ namespace ATI.Loyalty.WebApp
                     List<EventScheduleWaitList> objeventSchedule = (List<EventScheduleWaitList>)Session["EventScheduleWaitList"];
                     PatronOffer patronOffer = CreatePatronOfferObj();
                     OfferInsertPlayer offerInsertPlayers = null;
-                    List<OfferInsertPlayer> lPlayeridsToAssignOffer = new List<OfferInsertPlayer>();
-                    List<OfferInsertPlayer> lPlayeridsToRemoveOffer = new List<OfferInsertPlayer>();
+                    List<OfferInsertPlayer> lstPlayeridsToAssignOffer = new List<OfferInsertPlayer>();
+                    List<OfferInsertPlayer> lstPlayeridsToRemoveOffer = new List<OfferInsertPlayer>();
                     List<PlayerOffer> lstPlayerOffers = new List<PlayerOffer>();
 
                     string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
@@ -889,32 +889,32 @@ namespace ATI.Loyalty.WebApp
                             if (patronOffer != null)
                             {
                                 offerInsertPlayers = new OfferInsertPlayer { PlayerId = Convert.ToInt64(playerId) };
-                                lPlayeridsToAssignOffer.Add(offerInsertPlayers);
+                                lstPlayeridsToAssignOffer.Add(offerInsertPlayers);
                             }
                         }
                         else if (eventScheduleWaitList != null && statusWithOffer.Contains(eventScheduleWaitList.AllocationStatus)
                             && (drpStatusList.SelectedValue.Equals("3") || drpStatusList.SelectedValue.Equals("4") || drpStatusList.SelectedValue.Equals("8")))
                         {
                             offerInsertPlayers = new OfferInsertPlayer { PlayerId = Convert.ToInt64(playerId) };
-                            lPlayeridsToRemoveOffer.Add(offerInsertPlayers);
+                            lstPlayeridsToRemoveOffer.Add(offerInsertPlayers);
                         }
                     }
 
-                    if (lPlayeridsToAssignOffer.Any())
+                    if (lstPlayeridsToAssignOffer.Any())
                     {
-                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayeridsToAssignOffer);
+                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer);
                         DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
 
-                        if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                        if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
                             ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
 
                     }
-                    if (lPlayeridsToRemoveOffer.Any())
+                    if (lstPlayeridsToRemoveOffer.Any())
                     {
-                        DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayeridsToRemoveOffer);
+                        DataTable dtPlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToRemoveOffer);
                         DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock");
 
-                        if (dsResult != null && dsResult.Tables[0].Rows.Count > 0)
+                        if (dsResult != null && dsResult.Tables != null&& dsResult.Tables[0].Rows.Count > 0)
                             ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult);
                     }
 

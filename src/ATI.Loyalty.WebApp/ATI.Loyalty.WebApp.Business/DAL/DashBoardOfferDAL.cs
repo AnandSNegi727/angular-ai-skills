@@ -648,7 +648,7 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database database = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase db = new SqlDatabase(database.ConnectionString);
 
             DbCommand dbCommand = null;
@@ -694,7 +694,7 @@ namespace ATI.Loyalty.WebApp.Business
         public DataSet USP_PlayerOfferBulk_upd(long offerMasterId, DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID, string assignmentSource)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database database = factory.Create(GlobalConstants.HALOCoreCnnString);
+            Database database = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             SqlDatabase db = new SqlDatabase(database.ConnectionString);
 
             DbCommand dbCommand = null;
