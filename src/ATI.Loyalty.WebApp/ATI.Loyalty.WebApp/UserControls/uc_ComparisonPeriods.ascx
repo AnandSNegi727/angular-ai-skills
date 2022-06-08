@@ -285,8 +285,7 @@
             nSelectedText: 'Selected',
             allSelectedText: 'All Properties',
             selectAllText: 'Select All'
-        })
-            .multiselect('selectAll', false);
+        });
 
         $('#<%=ddlRatingType.ClientID%>').multiselect({
             buttonClass: 'form-control form-control-sm',
@@ -300,8 +299,7 @@
             nSelectedText: 'Selected',
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select All'
-        })
-            .multiselect('selectAll', false);
+        });
     }
 
     function minmax(value, min, max) {

@@ -2,15 +2,16 @@
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.UserControls;
 using BUSINESS.ExtendedBucketModels;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Web;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
@@ -40,7 +41,6 @@ namespace ATI.Loyalty.WebApp
 
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
-                GetSummaryView();
             }
             else
             {
@@ -56,22 +56,17 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-
-           
-            TripSummaryView tripSummaryView = CreateSummaryView();
-            string req = JsonConvert.SerializeObject(tripSummaryView);
-            ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
+                if (IsValidTripSummaryView())
+                {
+                    TripSummaryView tripSummaryView = CreateSummaryView();
+                    ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
+                    ShowMessage(true, "Configuration saved successfully");
+                }
             }
             catch (Exception ex)
             {
-
-                throw;
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-        }
-
-        protected void btnOKSypder_Click(object sender, EventArgs e)
-        {
-
         }
 
         private TripSummaryView CreateSummaryView()
@@ -107,7 +102,7 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewProertySettingKey,
+                        SettingKey = AppConstants.SummaryViewPropertySettingKey,
                         SettingValue = propertyId.PropertyId.ToString(),
                         TripConfigurationType= AppConstants.SummaryViewIdentifier
                     });
@@ -139,16 +134,16 @@ namespace ATI.Loyalty.WebApp
             return tripSummaryView;
         }
 
-        private DropDownList FindDropDownSelectedValue(string ddlId)
+        private DropDownList FindDropDownControl(string ddlId)
         {
             DropDownList ddl = ucComparisonPeriods.FindControl(ddlId) as DropDownList;
 
             return ddl;
         }
 
-        private ListBox FindListBoxItems(string lstBoxId)
+        private ListBox FindListBoxItems(UserControl userControl, string lstBoxId)
         {
-            ListBox lstBox = ucTripDataPoints.FindControl(lstBoxId) as ListBox;
+            ListBox lstBox = userControl.FindControl(lstBoxId) as ListBox;
 
             return lstBox;
         }
@@ -163,7 +158,7 @@ namespace ATI.Loyalty.WebApp
         private TripPeriodMappingAttributeValues GetTripPeriodMappingAttributes(string ddlId, string textBoxId,byte sortOrder)
         {
             TripPeriodMappingAttributeValues tripPeriodMappingAttributeValues = null;
-            DropDownList ddlPeriod = FindDropDownSelectedValue(ddlId);
+            DropDownList ddlPeriod = FindDropDownControl(ddlId);
             byte ddl1SelectedValue = Convert.ToByte(ddlPeriod.SelectedValue);
             if (ddl1SelectedValue > 0)
             {
@@ -182,7 +177,7 @@ namespace ATI.Loyalty.WebApp
         private List<TripDataPointUserAttributeMapping> GetTripDataPointAttributes(string lstDisplay)
         {
             List<TripDataPointUserAttributeMapping> lstTripDataPoints  = new List<TripDataPointUserAttributeMapping>();
-            ListBox lstBoxDataPoint = FindListBoxItems(lstDisplay);
+            ListBox lstBoxDataPoint = FindListBoxItems(ucTripDataPoints,lstDisplay);
             if (lstBoxDataPoint != null && lstBoxDataPoint.Items.Count > 0)
             {
                 for(byte i = 0; i< lstBoxDataPoint.Items.Count;i++)
@@ -211,10 +206,105 @@ namespace ATI.Loyalty.WebApp
             return menuId;
         }
 
-        private void GetSummaryView()
+        private bool IsValidTripSummaryView()
         {
-            // To Do : Working on it will remove once completed
-            //TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+            lblMessage.Text = string.Empty;
+            List<PropertyIds> propertyIds = ucComparisonPeriods.GetSelectedPropertyGroups();
+            List<RatingIds> ratingIds = ucComparisonPeriods.GetSelectedRatingTypes();
+            string precission = FindTextBoxValue("txtPrecision");
+
+            if (propertyIds == null || propertyIds.Count == 0)
+            {
+                ShowMessage(false, "Please select Property.");
+                return false;
+            }
+
+            if (ratingIds == null || ratingIds.Count == 0)
+            {
+                ShowMessage(false, "Please select Rating Type.");
+                return false;
+            }
+            if (string.IsNullOrEmpty(precission))
+            {
+                ShowMessage(false, "Precission should be in range 1-4.");
+                return false;
+            }
+
+            List<string> selectedPeriods = new List<string>();
+            string rangeValue = "";
+            for (int i = 1; i <= AppConstants.ComparisionPeriodCount; i++)
+            {
+                var ddlPeriod = FindDropDownControl($"ddlPeriod{i}");
+                if (ddlPeriod.SelectedIndex > 0)
+                {
+                    selectedPeriods.Add(ddlPeriod.SelectedValue);
+
+                    switch (ddlPeriod.SelectedItem.Text)
+                    {
+                        case AppConstants.LastDaysPeriodAttribute:
+                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
+                            if(Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
+                            {
+                                ShowMessage(false, $"Maximum {AppConstants.MaxDaysAllowed} days allowed");
+                                return false;
+                            }
+                            break;
+
+                        case AppConstants.LastMonthPeriodAttribute:
+                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
+                            if (Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
+                            {
+                                ShowMessage(false, $"Maximum {AppConstants.MaxMonthAllowed} months allowed");
+                                return false;
+                            }
+                            break;
+                        case AppConstants.LastTripPeriodAttribute:
+                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
+                            if (Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
+                            {
+                                ShowMessage(false, $"Maximum {AppConstants.MaxTripCountAllowed} trips allowed");
+                                return false;
+                            }
+                            break;
+                    }
+                }
+            }
+
+            if (selectedPeriods.Count == 0)
+            {
+                ShowMessage(false, "At least one comparison period should be selected");
+                return false;
+            }
+
+            var dataPoints = GetTripDataPointAttributes("lstDisplay");
+            if (dataPoints == null || dataPoints.Count == 0)
+            {
+                ShowMessage(false, "At least one data point should be selected");
+                return false;
+            }
+            else if(dataPoints.Count > AppConstants.MaxDataPointsCount)
+            {
+                ShowMessage(false, "Maximum 12 datapoints allowed");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ShowMessage(bool isSuccess, string message)
+        {
+            lblMessage.RemoveCssClass("error");
+            lblMessage.RemoveCssClass("success");
+            lblMessage.Text = message;
+
+            if (isSuccess)
+            {
+                lblMessage.AddCssClass("success");
+            }
+            else
+            {
+                lblMessage.AddCssClass("error");
+            }
         }
     }
 }

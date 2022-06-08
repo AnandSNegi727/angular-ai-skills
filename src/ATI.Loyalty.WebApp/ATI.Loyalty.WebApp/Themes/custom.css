@@ -118,6 +118,9 @@ a:hover {
     color: red;
 }
 
+.success {
+    color: green;
+}
 /* tabs button */
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
     color: #fff;
