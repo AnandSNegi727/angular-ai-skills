@@ -65,7 +65,7 @@
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-49-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-51-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-19-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -3140,10 +3140,6 @@
     <Content Include="Site.Master" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
-      <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
-      <Name>ATI.Loyalty.WebApp.Business</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-CA37-425D-B663-1F830FDD9419}</Project>
       <Name>ATI.Loyalty.WebApp.Entity</Name>

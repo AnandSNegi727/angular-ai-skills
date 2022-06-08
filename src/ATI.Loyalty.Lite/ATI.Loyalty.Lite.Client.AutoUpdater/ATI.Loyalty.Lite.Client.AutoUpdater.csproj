@@ -561,98 +561,98 @@
     <None Include="Service References\ATILoyaltyLiteService\ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService.ValueTupleOfbooleanstringlong.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\HALoSideCarService.wsdl" />
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService.wsdl" />
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService1.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService2.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService3.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService4.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService5.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService13.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService6.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService14.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService7.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService15.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService8.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService16.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService81.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService17.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService810.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService18.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService811.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService19.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService812.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService813.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService20.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService814.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService21.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService815.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService22.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService816.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService817.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService24.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService818.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService25.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService819.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService26.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService82.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService27.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService820.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService28.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService821.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService29.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService822.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService83.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService30.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService84.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService85.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService86.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService87.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService88.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService89.xsd">
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService9.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="System.Data.DataSet.datasource" />
@@ -682,9 +682,6 @@
     <WCFMetadataStorage Include="Service References\ATILoyaltyLiteService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\ATILoyaltyLiteService\SideCarService.disco" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ATILoyaltyLiteService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
@@ -695,6 +692,9 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ATILoyaltyLiteService\ATILoyaltyLiteService.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -65,7 +65,7 @@
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-13-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-49-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
+      <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-51-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-19-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -398,10 +398,6 @@
     <Compile Include="Utitlity\ValidatePinTest.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
-      <Project>{a36ea930-5365-460d-8458-2ab2b361e17c}</Project>
-      <Name>ATI.Loyalty.WebApp.Business</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Entity\ATI.Loyalty.WebApp.Entity.csproj">
       <Project>{63088132-ca37-425d-b663-1f830fdd9419}</Project>
       <Name>ATI.Loyalty.WebApp.Entity</Name>
@@ -413,10 +409,6 @@
     <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp.Rewards.Data\ATI.Loyalty.WebApp.Rewards.Data.csproj">
       <Project>{47654750-2630-49c7-82c3-ab6b9915c8de}</Project>
       <Name>ATI.Loyalty.WebApp.Rewards.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\ATI.Loyalty.WebApp\ATI.Loyalty.WebApp.csproj">
-      <Project>{857694fb-51a1-457d-91b4-70e0166711b1}</Project>
-      <Name>ATI.Loyalty.WebApp</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
