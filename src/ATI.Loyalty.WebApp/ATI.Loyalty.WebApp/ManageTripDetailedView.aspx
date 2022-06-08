@@ -205,6 +205,7 @@
                                                     <div class="row form-group">
 
                                                     </div>
+
                                                     <asp:Panel ID="pnlTrpDtaPnt" runat="server" CssClass="pnlExtSelectBuckt">
                                                         <asp:Label runat="server" Text="Trip Data Points" CssClass="text-bold" />
                                                         <div class="row">
@@ -263,7 +264,7 @@
                                             </div>
                                             <div class="card-footer text-right">
                                                 <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" />
+                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" CssClass="btn btn-sm btn-info" OnClick="btnSave_Click" />
                                             </div>
                                         </div>
                                     </div>
