@@ -10,11 +10,16 @@ using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.WebApp.App_Constants;
+using BUSINESS.ExtendedBucketModels;
+using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
+        public char TripPrdAttributeType { get; set; }
+
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if(!IsPostBack)
@@ -55,7 +60,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
-        {
+        {            
             dropDown.DataSource = tripPeriodAttributes;
             dropDown.DataTextField = "TripPeriodAttributeDisplayName";
             dropDown.DataValueField = "TripPeriodAttributeID";
@@ -63,7 +68,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             dropDown.SelectedIndex = 0;
         }
-
 
         protected void ddlPeriod_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -226,9 +230,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             divPeriod6.Visible = false;
             divPeriod61.Visible = false;
             divPeriod62.Visible = false;
-        }
-
-        
+        }        
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -245,7 +247,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
             try
             {
-                tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes();
+                tripPeriodAttributes.Add(new TripPeriodAttributes { TripPeriodAttributeID = 0, TripPeriodAttributeDisplayName = "--Select--" });
+                List<TripPeriodAttributes> lstTripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
+                if(lstTripPeriodAttributes != null && lstTripPeriodAttributes.Count > 0)
+                {
+                    tripPeriodAttributes.AddRange(lstTripPeriodAttributes);
+                }
             }
             catch (Exception ex)
             {
@@ -322,6 +329,44 @@ namespace ATI.Loyalty.WebApp.UserControls
                 placeHolderText = "Range 1-18";
             }
             textBox.Attributes.Add("placeholder", placeHolderText);
+        }
+
+        public List<PropertyIds> GetSelectedPropertyGroups()
+        {
+            List<PropertyIds> selectedPropertyGroups = new List<PropertyIds>();
+            var propertiesSelected = ddlProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (propertiesSelected > 0)
+            {
+                foreach (ListItem item in ddlProperty.Items)
+                {
+                    if (item.Selected)
+                    {
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        selectedPropertyGroups.Add(propertyIds);
+                    }
+                }
+            }
+            return selectedPropertyGroups;
+        }
+
+        public List<RatingIds> GetSelectedRatingTypes()
+        {
+            List<RatingIds> selectedRatingIds = new List<RatingIds>();
+            var ratingsSelected = ddlRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (ratingsSelected > 0)
+            {
+                foreach (ListItem item in ddlRatingType.Items)
+                {
+                    if (item.Selected)
+                    {
+                        RatingIds ratingIds = new RatingIds { RatingId = Convert.ToInt32(item.Value) };
+                        selectedRatingIds.Add(ratingIds);
+                    }
+                }
+            }
+            return selectedRatingIds;
         }
     }
 }

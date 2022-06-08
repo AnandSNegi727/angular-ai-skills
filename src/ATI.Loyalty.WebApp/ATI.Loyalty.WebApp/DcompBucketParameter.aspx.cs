@@ -4,6 +4,7 @@ using Ati.Buckets.Models.BO.Dcomp;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
@@ -109,7 +110,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    var pitParams = BucketApiHandler.ApiAccess.GetPitBucketParams(bucketViewId, propertyId);
+                    var pitParams = ApiHelper.RestApiAccess.GetPitBucketParams(bucketViewId, propertyId);
                     ddlCompBasis.SelectedValue = pitParams.CompBasisID.ToString();
                     ddlCompMethod.SelectedValue = pitParams.CompMethodID.ToString();
                     txtBasisQuantity.Text = pitParams.BasisQty.ToString();
@@ -188,7 +189,7 @@ namespace ATI.Loyalty.WebApp
                         CreatedBy = sessionInfo.LoginName,
                         CreatedDate = DateTime.Now
                     };
-                    (bool isSuccess, string message) = BucketApiHandler.ApiAccess.AddOrUpdatePitBucketParams(pitConfigurations);
+                    (bool isSuccess, string message) = ApiHelper.RestApiAccess.AddOrUpdatePitBucketParams(pitConfigurations);
                     if (isSuccess)
                     {
                         SetMessage(false, true, Localize("SaveMessage"));

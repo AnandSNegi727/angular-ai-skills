@@ -28,7 +28,12 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class ManageTripDetailedView : BasePage
     {
+
+
         //TO DO- will remove commented code which is not required for Detailed View --- Updated page level events
+
+        private const char TripPrdAttributeType = 'D';
+        private const char TripDataPntType = 'D';
 
         #region " Variable, Properties and View State "
 
@@ -165,7 +170,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes();
+                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
 
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
@@ -186,7 +191,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripDataPoints> periodAttributes = ApiHelper.RestApiAccess.GetAllTripDataPoints().Where(x => x.TripDataPointType == default_tripDataPointType).ToList();
+                List<TripDataPoints> periodAttributes = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPntType).Where(x => x.TripDataPointType == default_tripDataPointType).ToList();
 
                 pnlTrpDtaPnt.Enabled = (periodAttributes.Count > 0);
                 lstDtaPntNotIncluded.Items.Clear();
