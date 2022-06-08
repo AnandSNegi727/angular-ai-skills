@@ -525,9 +525,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            SetControl(false);
-            SearchTrips();
+        {                       
+            SearchTrips();            
+            lstTrips_SelectedIndexChanged(null, null);
         }
         
         protected void ddlcountry_SelectedIndexChanged(object sender, EventArgs e)
@@ -634,11 +634,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {           
-            ResetControls();
-            BindCountry();
-            SetDefaultCountry();
-            SetControlCityPanel(false);
+        {            
+            lstTrips_SelectedIndexChanged(null, null);
         }
 
         private bool HasStatesInTripCriteriaChanged(List<State> States)
