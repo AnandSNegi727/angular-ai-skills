@@ -18,6 +18,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
@@ -9995,7 +9996,7 @@ namespace ATI.Loyalty.Lite.Service
             var result = new ADCompLimitsList();
             try
             {
-                result = AtiBucketApiHandler.AccessApi(sessionUserId).GetCompLimits(adGroupId);
+                result = AtiBackendApiHelper.AccessApi(sessionUserId).GetCompLimits(adGroupId);
             }
             catch (Exception ex)
             {
@@ -10017,7 +10018,7 @@ namespace ATI.Loyalty.Lite.Service
             var result = new List<CompItem>();
             try
             {
-                result = AtiBucketApiHandler.AccessApi(sessionUserId).GetCompItems();
+                result = AtiBackendApiHelper.AccessApi(sessionUserId).GetCompItems();
             }
             catch (Exception ex)
             {

@@ -27,4 +27,10 @@ namespace BUSINESS.ExtendedBucketModels
     {
         public int BucketId { get; set; }
     }
+
+    [Serializable]
+    public class RatingIds
+    {
+        public long RatingId { get; set; }
+    }
 }

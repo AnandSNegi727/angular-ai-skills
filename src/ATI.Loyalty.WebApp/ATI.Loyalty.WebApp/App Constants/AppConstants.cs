@@ -158,6 +158,11 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
+        public const int ComparisionPeriodCount = 6;
+        public const string SummaryViewProertySettingKey = "Property";
+        public const string SummaryViewRatingSettingKey = "RatingType";
+        public const string SummaryViewPrecisionSettingKey = "Precision";
+        public const char SummaryViewIdentifier = 'S';
 
         #endregion
     }

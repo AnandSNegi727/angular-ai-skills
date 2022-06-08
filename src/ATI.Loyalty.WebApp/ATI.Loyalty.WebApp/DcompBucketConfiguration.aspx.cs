@@ -3,6 +3,7 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Dcomp;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using System;
@@ -46,7 +47,7 @@ namespace ATI.Loyalty.WebApp
                 BindAdtRangeGroup();
                 SetMessage(false, false, string.Empty);
                 int.TryParse(lstPitBucket.SelectedValue, out int bucketViewId);
-                DcompBucketAdtRange adtRangeMapping = BucketApiHandler.ApiAccess.GetPitBucketAdtMapping(bucketViewId);
+                DcompBucketAdtRange adtRangeMapping = ApiHelper.RestApiAccess.GetPitBucketAdtMapping(bucketViewId);
                 if (adtRangeMapping != null && adtRangeMapping.ADTRangeGroupID > 0)
                 {
                     ddlAdtRangeGroup.SelectedValue = adtRangeMapping.ADTRangeGroupID.ToString();
@@ -121,7 +122,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    (var success, var message) = BucketApiHandler.ApiAccess.AddOrUpdatePitBucketAdtRange(new DcompBucketAdtRange() { BucketViewID = bucketViewId, CalculationBasis = calculationBasis[0], ADTRangeGroupID = adtRangeGroupId, CalculationType = calculationType[0] });
+                    (var success, var message) = ApiHelper.RestApiAccess.AddOrUpdatePitBucketAdtRange(new DcompBucketAdtRange() { BucketViewID = bucketViewId, CalculationBasis = calculationBasis[0], ADTRangeGroupID = adtRangeGroupId, CalculationType = calculationType[0] });
                     if (success)
                         SetMessage(false, true, Localize("SaveMessage"));
                     else
@@ -146,7 +147,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<ADTGroup> adtGroups = BucketApiHandler.ApiAccess.GetADTGroups();
+                List<ADTGroup> adtGroups = ApiHelper.RestApiAccess.GetADTGroups();
                 adtGroups = adtGroups.FindAll(x => x.Active);
                 ddlAdtRangeGroup.DataSource = adtGroups;
                 ddlAdtRangeGroup.DataTextField = "ADTRangeGroupName";
