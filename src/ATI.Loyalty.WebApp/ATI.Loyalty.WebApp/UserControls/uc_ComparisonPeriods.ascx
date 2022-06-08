@@ -43,8 +43,7 @@
                     <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod1" runat="server">
-                    <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" Text ="123"
-                        runat="server"></asp:TextBox>
+                    <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" runat="server"></asp:TextBox>
                 </div>
                 <div class="col-3 col-md-3">
                     <asp:Label runat="server" ID="lblErrorPeriod1" Text="Invalid Range" CssClass="error" Visible ="false"></asp:Label>

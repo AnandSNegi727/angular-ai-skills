@@ -187,7 +187,7 @@ namespace ATI.Loyalty.WebApp
                         IsVisibleOnUI = true,
                         SortOrder = (byte)(i+1),
                         TripDataPointID = Convert.ToByte(lstBoxDataPoint.Items[i].Value),
-                        TripDataPointType = "S"
+                        TripDataPointType = AppConstants.SummaryViewIdentifier.ToString()
                     });
                 }
             }

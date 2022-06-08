@@ -296,6 +296,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType 
+                || x.RatingTypeName == AppConstants.ManTableRatingType
+                || x.RatingTypeName == AppConstants.CardSpendRatingType
+                || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.OtherRatingType);
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
