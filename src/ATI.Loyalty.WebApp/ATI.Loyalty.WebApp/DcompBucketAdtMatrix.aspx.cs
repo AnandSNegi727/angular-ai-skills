@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Web;
 using System.Web.UI.WebControls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -208,7 +209,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                var matrixData = BucketApiHandler.ApiAccess.GetPitBucketAdtMatrix(bucketViewId, propertyId, tierId);
+                var matrixData = ApiHelper.RestApiAccess.GetPitBucketAdtMatrix(bucketViewId, propertyId, tierId);
                 if (matrixData?.Any() == true)
                 {
                     matrixData = matrixData.Where(x => AdtLimits.Any(y => y == x.ADTLevelID)).ToList();
@@ -438,7 +439,7 @@ namespace ATI.Loyalty.WebApp
                         CreatedDate = DateTime.Now,
                         TierID = tierId == 0 ? (long?)null : tierId
                     };
-                    (bool isSuccess, string message) = BucketApiHandler.ApiAccess.AddOrUpdatePitBucketAdtMatrix(pitConfigurations);
+                    (bool isSuccess, string message) = ApiHelper.RestApiAccess.AddOrUpdatePitBucketAdtMatrix(pitConfigurations);
                     if (isSuccess)
                     {
                         SetMessage(false, true, Localize("SaveMessage"));
@@ -584,10 +585,10 @@ namespace ATI.Loyalty.WebApp
         {
             SetMessage(false, false, string.Empty);
             int.TryParse(lstPitBucket.SelectedValue, out int bucketViewId);
-            DcompBucketAdtRange adtRangeMapping = BucketApiHandler.ApiAccess.GetPitBucketAdtMapping(bucketViewId);
+            DcompBucketAdtRange adtRangeMapping = ApiHelper.RestApiAccess.GetPitBucketAdtMapping(bucketViewId);
             if (adtRangeMapping != null && adtRangeMapping.ADTRangeGroupID > 0)
             {
-                var limits = BucketApiHandler.ApiAccess.GetADTLimitsByID(adtRangeMapping.ADTRangeGroupID);
+                var limits = ApiHelper.RestApiAccess.GetADTLimitsByID(adtRangeMapping.ADTRangeGroupID);
                 limits = limits.OrderBy(x => x.ADTMin).ToList();
                 var data = new List<long>();
                 limits.ForEach(x => data.Add(x.ADTLevelID.Value));
@@ -824,7 +825,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
-                    DcompAdtMapping = BucketApiHandler.ApiAccess.GetAllDcompAdtMappings();
+                    DcompAdtMapping = ApiHelper.RestApiAccess.GetAllDcompAdtMappings();
                     return DcompAdtMapping;
                 }
             }
@@ -908,7 +909,7 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     //Copy Matrix if Source Bucket has appropriate matrix associated with it.
-                    var matrixData = BucketApiHandler.ApiAccess.GetPitBucketAdtMatrix(sourceBucketViewId, sourcePropertyId, sourceTierId);
+                    var matrixData = ApiHelper.RestApiAccess.GetPitBucketAdtMatrix(sourceBucketViewId, sourcePropertyId, sourceTierId);
                     if (matrixData?.Any() == true)
                     {
                         DcompBucketConfigurations pitConfigurations = new DcompBucketConfigurations()
@@ -921,7 +922,7 @@ namespace ATI.Loyalty.WebApp
                             CreatedDate = DateTime.Now,
                             TierID = targetTierId == 0 ? (long?)null : targetTierId
                         };
-                        (bool isSuccess, string message) = BucketApiHandler.ApiAccess.AddOrUpdatePitBucketAdtMatrix(pitConfigurations);
+                        (bool isSuccess, string message) = ApiHelper.RestApiAccess.AddOrUpdatePitBucketAdtMatrix(pitConfigurations);
                         if (isSuccess)
                         {
                             SetPopUpMessage(false, true, Localize("CopyMessage"));
