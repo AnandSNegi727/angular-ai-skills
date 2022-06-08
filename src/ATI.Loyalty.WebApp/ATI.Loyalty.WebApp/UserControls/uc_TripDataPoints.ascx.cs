@@ -11,9 +11,7 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class uc_TripDataPoints : System.Web.UI.UserControl
     {
-        //TO DO : need to move in common shared 
-        private const char TripDataPntType = 'S';
-
+        public char TripDataPointType { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -187,7 +185,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
 
-                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPntType).ToList();
+                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPointType).ToList();
                 lstDoNotDisplay.Items.Clear();
                 if (tripDataPoints != null && tripDataPoints.Count > 0)
                 {
