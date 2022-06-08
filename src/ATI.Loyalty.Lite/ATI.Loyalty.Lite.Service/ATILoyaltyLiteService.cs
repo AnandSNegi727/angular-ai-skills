@@ -1454,8 +1454,8 @@ namespace ATI.Loyalty.Lite.Service
                 transactionObject.PropertyCode = property.CorpProp;
                 transactionObject.PlayerID = playerId;
 
-                BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+                RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
             }
         }
 
@@ -9152,8 +9152,8 @@ namespace ATI.Loyalty.Lite.Service
                 {
                     string routingKey = BusConstant.RoutingKey.OutboundMessage;
                     routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
-                    BucketApiAccessLayer bucketApiAccessLayer = AtiBucketApiHandler.AccessApi(sessionUserId);
-                    bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    RestApiHelper restApiAccessLayer = AtiBackendApiHelper.AccessApi(sessionUserId);
+                    restApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
             catch (Exception ex)
@@ -9765,7 +9765,7 @@ namespace ATI.Loyalty.Lite.Service
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
             }
-            AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+            AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
         }
 
         [OperationBehavior]
@@ -10589,7 +10589,7 @@ namespace ATI.Loyalty.Lite.Service
             bool isSuccess = false;
             try
             {
-                var result = AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
+                var result = AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
                 transactionId = result.Item1;
                 isSuccess = result.Item2;
             }
@@ -10642,7 +10642,7 @@ namespace ATI.Loyalty.Lite.Service
                     transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                     transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                     routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
-                    AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                    AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject,routingKey , ((ATI.Loyalty.Common.Shared.BusinessObjects.Transaction.TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
                 }
             }
             catch(Exception ex)

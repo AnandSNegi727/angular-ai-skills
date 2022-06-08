@@ -10,6 +10,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
@@ -1348,7 +1349,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
         public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["HALoCoreDB"].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
+            RestApiHelper resttApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
                 string routingKey = BusConstant.RoutingKey.OutboundMessage;
@@ -1377,7 +1378,7 @@ namespace BatchEnrollCardPrint.SyncPlayer
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey = routingKey + ".property" + transactionObject.PropertyID.ToString();
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                resttApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
         }
     }
