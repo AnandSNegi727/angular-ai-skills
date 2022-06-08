@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" />
   <xs:complexType name="AdjustmentRequestMessage">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" base="q1:RequestMessage">

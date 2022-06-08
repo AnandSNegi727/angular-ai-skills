@@ -10,6 +10,7 @@ using Ati.Buckets.Models.Messages.Request.BulkUploads;
 using Ati.BulkUpdateUtility.API_Helper;
 using Ati.BulkUpdateUtility.Entities.Enums;
 using ATI.Loyalty.Common.Bus;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
@@ -29,6 +30,7 @@ namespace HALo.BulkUpdateUtility.API_Helper
         }
 
         private BucketApiAccessLayer BucketApiAccessLayer => new BucketApiAccessLayer(ConnectionString, this._userId);
+        private RestApiHelper RestApiHelper => new RestApiHelper(ConnectionString, LoggingManagerSerilog.Log, this._userId);
 
         #region " Get Bucket View With Condition "
 
@@ -207,7 +209,7 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(updateRequestMessage, BusConstant.RoutingKey.BulkTierRoutingKey, "MASSTIERUPDATE");
+                RestApiHelper.PostPublisherMessage(updateRequestMessage, BusConstant.RoutingKey.BulkTierRoutingKey, "MASSTIERUPDATE");
             }
             catch (Exception)
             {
@@ -221,7 +223,7 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(transactionObject, routingKey, transactionType);
+                RestApiHelper.PostPublisherMessage(transactionObject, routingKey, transactionType);
             }
             catch (Exception)
             {
@@ -235,7 +237,7 @@ namespace HALo.BulkUpdateUtility.API_Helper
             long result = 1;
             try
             {
-                BucketApiAccessLayer.PostPublisherMessage(reprocessRetransmitRequestMessage, BusConstant.RoutingKey.BulkUpdatesRoutingKey, "MASSTIERUPDATE");
+                RestApiHelper.PostPublisherMessage(reprocessRetransmitRequestMessage, BusConstant.RoutingKey.BulkUpdatesRoutingKey, "MASSTIERUPDATE");
             }
             catch (Exception)
             {

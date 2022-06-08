@@ -8,6 +8,7 @@ using System;
 using System.Configuration;
 using System.Data;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 
 namespace BUSINESS
 {
@@ -34,8 +35,8 @@ namespace BUSINESS
 
             }
             var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-            bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
+            restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
         }
 
         /// <summary>
@@ -64,8 +65,8 @@ namespace BUSINESS
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
                 var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.RewardService, transactionObject.TransactionType);
+                RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
+                restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.RewardService, transactionObject.TransactionType);
             }
 
         }
@@ -73,14 +74,14 @@ namespace BUSINESS
         public (long, bool) PublishMessageForRedeemption(PointInfo redeemRequestMessage, long? sessionUserId, out string message)
         {
             var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
-            return bucketApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
+            return restApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
         }
 
         public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            BucketApiAccessLayer bucketApiAccessLayer = new BucketApiAccessLayer(connectionString, sessionUserId ?? 0);
+            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
                 string routingKey = BusConstant.RoutingKey.OutboundMessage;
@@ -109,7 +110,7 @@ namespace BUSINESS
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
-                bucketApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                restApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
         }
 
