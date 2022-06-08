@@ -135,8 +135,8 @@
   <data name="ERROR_SEE_LOG_FOR_MORE_DETAILS" xml:space="preserve">
     <value>Error, see log for more details.</value>
   </data>
-  <data name="INCLUDE" xml:space="preserve">
-    <value>Include</value>
+  <data name="INCLUDE_ALL" xml:space="preserve">
+    <value>Include All</value>
   </data>
   <data name="INCLUDED_BUCKETS" xml:space="preserve">
     <value>Included Adjustment Buckets</value>
@@ -188,5 +188,14 @@
   </data>
   <data name="PLEASE_SELECT_TRIP" xml:space="preserve">
     <value>Please select a trip from trip list.</value>
+  </data>
+  <data name="EXCLUDE_ALL" xml:space="preserve">
+    <value>Exclude All</value>
+  </data>
+  <data name="EXCLUDE" xml:space="preserve">
+    <value>Exclude</value>
+  </data>
+  <data name="INCLUDE" xml:space="preserve">
+    <value>Include</value>
   </data>
 </root>
