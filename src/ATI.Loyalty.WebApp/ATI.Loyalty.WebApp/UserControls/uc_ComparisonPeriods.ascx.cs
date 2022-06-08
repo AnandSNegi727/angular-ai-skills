@@ -15,6 +15,9 @@ namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
+        //TO DO : need to move in common shared 
+        private const char TripPrdAttributeType = 'S';
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if(!IsPostBack)
@@ -245,7 +248,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
             try
             {
-                tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes();
+                tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
             }
             catch (Exception ex)
             {
