@@ -4,6 +4,7 @@ using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.ExtendedBucketModels;
 using System;
@@ -16,7 +17,7 @@ using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class TripViewsConfiguration : System.Web.UI.Page
+    public partial class TripViewsConfiguration : BasePage
     {
         #region Properties
 
@@ -60,12 +61,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     TripSummaryView tripSummaryView = CreateSummaryView();
                     ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
-                    ShowMessage(true, "Configuration saved successfully");
+                    ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ShowMessage(true, Localize("TripSummaryView_UnkonwnError"));
             }
         }
 
@@ -215,18 +217,18 @@ namespace ATI.Loyalty.WebApp
 
             if (propertyIds == null || propertyIds.Count == 0)
             {
-                ShowMessage(false, "Please select Property.");
+                ShowMessage(false, Localize("TripSummaryView_PropertyNotSelected"));
                 return false;
             }
 
             if (ratingIds == null || ratingIds.Count == 0)
             {
-                ShowMessage(false, "Please select Rating Type.");
+                ShowMessage(false, Localize("TripSummaryView_RatingTypeNotSelected"));
                 return false;
             }
             if (string.IsNullOrEmpty(precission))
             {
-                ShowMessage(false, "Precission should be in range 1-4.");
+                ShowMessage(false, Localize("TripSummaryView_PrecissionEmpty"));
                 return false;
             }
 
@@ -245,7 +247,7 @@ namespace ATI.Loyalty.WebApp
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
                             if(Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
                             {
-                                ShowMessage(false, $"Maximum {AppConstants.MaxDaysAllowed} days allowed");
+                                ShowMessage(false, string.Format(Localize("TripSummaryView_MaxDaysAllowed"), AppConstants.MaxDaysAllowed));
                                 return false;
                             }
                             break;
@@ -254,7 +256,7 @@ namespace ATI.Loyalty.WebApp
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
                             if (Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
                             {
-                                ShowMessage(false, $"Maximum {AppConstants.MaxMonthAllowed} months allowed");
+                                ShowMessage(false, string.Format(Localize("TripSummaryView_MaxMonthsAllowed"), AppConstants.MaxMonthAllowed));
                                 return false;
                             }
                             break;
@@ -262,7 +264,7 @@ namespace ATI.Loyalty.WebApp
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
                             if (Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
                             {
-                                ShowMessage(false, $"Maximum {AppConstants.MaxTripCountAllowed} trips allowed");
+                                ShowMessage(false, string.Format(Localize("TripSummaryView_MaxCountAllowed"), AppConstants.MaxTripCountAllowed));
                                 return false;
                             }
                             break;
@@ -272,19 +274,19 @@ namespace ATI.Loyalty.WebApp
 
             if (selectedPeriods.Count == 0)
             {
-                ShowMessage(false, "At least one comparison period should be selected");
+                ShowMessage(false, Localize("TripSummaryView_ComparisionPeriod"));
                 return false;
             }
 
             var dataPoints = GetTripDataPointAttributes("lstDisplay");
             if (dataPoints == null || dataPoints.Count == 0)
             {
-                ShowMessage(false, "At least one data point should be selected");
+                ShowMessage(false, Localize("TripSummaryView_DataPoints"));
                 return false;
             }
             else if(dataPoints.Count > AppConstants.MaxDataPointsCount)
             {
-                ShowMessage(false, "Maximum 12 datapoints allowed");
+                ShowMessage(false, string.Format(Localize("TripSummaryView_DataPointsAllowed"), AppConstants.MaxDataPointsCount));
                 return false;
             }
 
