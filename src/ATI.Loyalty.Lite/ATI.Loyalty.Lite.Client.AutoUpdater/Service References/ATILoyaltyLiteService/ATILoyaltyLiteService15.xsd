@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="ArrayOfUC_X_Config">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="UC_X_Config" nillable="true" type="tns:UC_X_Config" />

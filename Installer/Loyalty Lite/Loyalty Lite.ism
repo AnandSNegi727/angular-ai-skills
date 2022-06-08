@@ -4356,7 +4356,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1411</td><td>1033</td><td>maxReceivedMessageSize</td><td>0</td><td/><td>992294315</td></row>
 		<row><td>ID_STRING1412</td><td>1033</td><td>2147483647</td><td>0</td><td/><td>992296363</td></row>
 		<row><td>ID_STRING1413</td><td>1033</td><td>name</td><td>0</td><td/><td>992296363</td></row>
-		<row><td>ID_STRING1414</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>992298411</td></row>
+		<row><td>ID_STRING1414</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>992298411</td></row>
 		<row><td>ID_STRING1415</td><td>1033</td><td>openTimeout</td><td>0</td><td/><td>992300459</td></row>
 		<row><td>ID_STRING1416</td><td>1033</td><td>00:01:00</td><td>0</td><td/><td>992300459</td></row>
 		<row><td>ID_STRING1417</td><td>1033</td><td>receiveTimeout</td><td>0</td><td/><td>992302507</td></row>
@@ -4366,7 +4366,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1420</td><td>1033</td><td>00:01:00</td><td>0</td><td/><td>992304555</td></row>
 		<row><td>ID_STRING1421</td><td>1033</td><td>useDefaultWebProxy</td><td>0</td><td/><td>992306603</td></row>
 		<row><td>ID_STRING1422</td><td>1033</td><td>true</td><td>0</td><td/><td>992306603</td></row>
-		<row><td>ID_STRING1423</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="00:01:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IHALoSideCarService" and @openTimeout="00:01:00" and @receiveTimeout="00:01:00" and @sendTimeout="00:01:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>992308651</td></row>
+		<row><td>ID_STRING1423</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="00:01:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IATILoyaltyLiteService" and @openTimeout="00:01:00" and @receiveTimeout="00:01:00" and @sendTimeout="00:01:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>992308651</td></row>
 		<row><td>ID_STRING1424</td><td>1033</td><td>client</td><td>0</td><td/><td>992308651</td></row>
 		<row><td>ID_STRING1425</td><td>1033</td><td>address</td><td>0</td><td/><td>992310699</td></row>
 		<row><td>ID_STRING1426</td><td>1033</td><td>[EDIT_PROTOCOL]://[EDIT_SERVICE_IP]/[EDIT_SERVICE_NAME]</td><td>0</td><td/><td>992314798</td></row>
@@ -4374,12 +4374,12 @@ if Protocol="https" then
 		<row><td>ID_STRING1428</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>992314795</td></row>
 		<row><td>ID_STRING1429</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>992314795</td></row>
 		<row><td>ID_STRING143</td><td>1033</td><td>Connector_Service_Instance_2</td><td>0</td><td/><td>581285454</td></row>
-		<row><td>ID_STRING1430</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>992316843</td></row>
+		<row><td>ID_STRING1430</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>992316843</td></row>
 		<row><td>ID_STRING1431</td><td>1033</td><td>contract</td><td>0</td><td/><td>992316843</td></row>
-		<row><td>ID_STRING1432</td><td>1033</td><td>SideCarService.IHALoSideCarService</td><td>0</td><td/><td>992318891</td></row>
+		<row><td>ID_STRING1432</td><td>1033</td><td>ATILoyaltyLiteService.IATILoyaltyLiteService</td><td>0</td><td/><td>992318891</td></row>
 		<row><td>ID_STRING1433</td><td>1033</td><td>name</td><td>0</td><td/><td>992320939</td></row>
-		<row><td>ID_STRING1434</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>992320939</td></row>
-		<row><td>ID_STRING1435</td><td>1033</td><td>endpoint[@address="http://localhost:35319/SideCarService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IHALoSideCarService" and @contract="SideCarService.IHALoSideCarService" and @name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>992322987</td></row>
+		<row><td>ID_STRING1434</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>992320939</td></row>
+		<row><td>ID_STRING1435</td><td>1033</td><td>endpoint[@address="http://localhost:35319/ATILoyaltyLiteService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IATILoyaltyLiteService" and @contract="ATILoyaltyLiteService.IATILoyaltyLiteService" and @name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>992322987</td></row>
 		<row><td>ID_STRING1436</td><td>1033</td><td>applicationSettings</td><td>0</td><td/><td>992322987</td></row>
 		<row><td>ID_STRING1437</td><td>1033</td><td>HALo.SideCar.Client.Properties.Settings</td><td>0</td><td/><td>992325035</td></row>
 		<row><td>ID_STRING1438</td><td>1033</td><td>name</td><td>0</td><td/><td>992327083</td></row>
@@ -4529,7 +4529,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1568</td><td>1033</td><td>2147483647</td><td>0</td><td/><td>1663394032</td></row>
 		<row><td>ID_STRING1569</td><td>1033</td><td>name</td><td>0</td><td/><td>1663394032</td></row>
 		<row><td>ID_STRING157</td><td>1033</td><td>Oasis_Loyalty_Laws_Service_Instance_1</td><td>0</td><td/><td>1118113322</td></row>
-		<row><td>ID_STRING1570</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663394032</td></row>
+		<row><td>ID_STRING1570</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663394032</td></row>
 		<row><td>ID_STRING1571</td><td>1033</td><td>openTimeout</td><td>0</td><td/><td>1663394032</td></row>
 		<row><td>ID_STRING1572</td><td>1033</td><td>01:10:00</td><td>0</td><td/><td>1663394032</td></row>
 		<row><td>ID_STRING1573</td><td>1033</td><td>receiveTimeout</td><td>0</td><td/><td>1663394032</td></row>
@@ -4538,7 +4538,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1576</td><td>1033</td><td>01:10:00</td><td>0</td><td/><td>1663396080</td></row>
 		<row><td>ID_STRING1577</td><td>1033</td><td>useDefaultWebProxy</td><td>0</td><td/><td>1663396080</td></row>
 		<row><td>ID_STRING1578</td><td>1033</td><td>true</td><td>0</td><td/><td>1663396080</td></row>
-		<row><td>ID_STRING1579</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="01:10:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IHALoSideCarService" and @openTimeout="01:10:00" and @receiveTimeout="01:10:00" and @sendTimeout="01:10:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>1663396080</td></row>
+		<row><td>ID_STRING1579</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="01:10:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IATILoyaltyLiteService" and @openTimeout="01:10:00" and @receiveTimeout="01:10:00" and @sendTimeout="01:10:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>1663396080</td></row>
 		<row><td>ID_STRING158</td><td>1033</td><td>Laws_Service_Instance_1</td><td>0</td><td/><td>1118170410</td></row>
 		<row><td>ID_STRING1580</td><td>1033</td><td>client</td><td>0</td><td/><td>1663398128</td></row>
 		<row><td>ID_STRING1581</td><td>1033</td><td>address</td><td>0</td><td/><td>1663398128</td></row>
@@ -4546,13 +4546,13 @@ if Protocol="https" then
 		<row><td>ID_STRING1583</td><td>1033</td><td>binding</td><td>0</td><td/><td>1663398128</td></row>
 		<row><td>ID_STRING1584</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1663398128</td></row>
 		<row><td>ID_STRING1585</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1663398128</td></row>
-		<row><td>ID_STRING1586</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663400176</td></row>
+		<row><td>ID_STRING1586</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663400176</td></row>
 		<row><td>ID_STRING1587</td><td>1033</td><td>contract</td><td>0</td><td/><td>1663400176</td></row>
-		<row><td>ID_STRING1588</td><td>1033</td><td>SideCarService.IHALoSideCarService</td><td>0</td><td/><td>1663400176</td></row>
+		<row><td>ID_STRING1588</td><td>1033</td><td>ATILoyaltyLiteService.IATILoyaltyLiteService</td><td>0</td><td/><td>1663400176</td></row>
 		<row><td>ID_STRING1589</td><td>1033</td><td>name</td><td>0</td><td/><td>1663400176</td></row>
 		<row><td>ID_STRING159</td><td>1033</td><td>Oasis_Loyalty_Laws_Service_Instance_2</td><td>0</td><td/><td>1118115370</td></row>
-		<row><td>ID_STRING1590</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663400176</td></row>
-		<row><td>ID_STRING1591</td><td>1033</td><td>endpoint[@address="http://localhost:35319/SideCarService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IHALoSideCarService" and @contract="SideCarService.IHALoSideCarService" and @name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>1663400176</td></row>
+		<row><td>ID_STRING1590</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663400176</td></row>
+		<row><td>ID_STRING1591</td><td>1033</td><td>endpoint[@address="http://localhost:35319/ATILoyaltyLiteService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IATILoyaltyLiteService" and @contract="ATILoyaltyLiteService.IATILoyaltyLiteService" and @name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>1663400176</td></row>
 		<row><td>ID_STRING1592</td><td>1033</td><td>applicationSettings</td><td>0</td><td/><td>1663402224</td></row>
 		<row><td>ID_STRING1593</td><td>1033</td><td>HALo.SideCar.Client.Properties.Settings</td><td>0</td><td/><td>1663402224</td></row>
 		<row><td>ID_STRING1594</td><td>1033</td><td>name</td><td>0</td><td/><td>1663402224</td></row>
@@ -4679,8 +4679,8 @@ if Protocol="https" then
 		<row><td>ID_STRING1702</td><td>1033</td><td>bindings</td><td>0</td><td/><td>1663401392</td></row>
 		<row><td>ID_STRING1703</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1663403440</td></row>
 		<row><td>ID_STRING1704</td><td>1033</td><td>name</td><td>0</td><td/><td>1663403440</td></row>
-		<row><td>ID_STRING1705</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663403440</td></row>
-		<row><td>ID_STRING1706</td><td>1033</td><td>binding[@name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>1663403440</td></row>
+		<row><td>ID_STRING1705</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663403440</td></row>
+		<row><td>ID_STRING1706</td><td>1033</td><td>binding[@name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>1663403440</td></row>
 		<row><td>ID_STRING1707</td><td>1033</td><td>client</td><td>0</td><td/><td>1663403440</td></row>
 		<row><td>ID_STRING1708</td><td>1033</td><td>address</td><td>0</td><td/><td>1663405488</td></row>
 		<row><td>ID_STRING1709</td><td>1033</td><td>[EDIT_PROTOCOL]://[EDIT_SERVICE_IP]/[EDIT_SERVICE_NAME]</td><td>0</td><td/><td>1797597962</td></row>
@@ -4688,12 +4688,12 @@ if Protocol="https" then
 		<row><td>ID_STRING1710</td><td>1033</td><td>binding</td><td>0</td><td/><td>1663405488</td></row>
 		<row><td>ID_STRING1711</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>1663405488</td></row>
 		<row><td>ID_STRING1712</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>1663405488</td></row>
-		<row><td>ID_STRING1713</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663407536</td></row>
+		<row><td>ID_STRING1713</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663407536</td></row>
 		<row><td>ID_STRING1714</td><td>1033</td><td>contract</td><td>0</td><td/><td>1663407536</td></row>
-		<row><td>ID_STRING1715</td><td>1033</td><td>SideCarService.IHALoSideCarService</td><td>0</td><td/><td>1663407536</td></row>
+		<row><td>ID_STRING1715</td><td>1033</td><td>ATILoyaltyLiteService.IATILoyaltyLiteService</td><td>0</td><td/><td>1663407536</td></row>
 		<row><td>ID_STRING1716</td><td>1033</td><td>name</td><td>0</td><td/><td>1663407536</td></row>
-		<row><td>ID_STRING1717</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>1663409584</td></row>
-		<row><td>ID_STRING1718</td><td>1033</td><td>endpoint[@address="*PROTOCOL*://*SERVER*/*SERVICEDIR*/SideCarService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IHALoSideCarService" and @contract="SideCarService.IHALoSideCarService" and @name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>1663409584</td></row>
+		<row><td>ID_STRING1717</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>1663409584</td></row>
+		<row><td>ID_STRING1718</td><td>1033</td><td>endpoint[@address="*PROTOCOL*://*SERVER*/*SERVICEDIR*/ATILoyaltyLiteService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IATILoyaltyLiteService" and @contract="ATILoyaltyLiteService.IATILoyaltyLiteService" and @name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>1663409584</td></row>
 		<row><td>ID_STRING1719</td><td>1033</td><td>system.web</td><td>0</td><td/><td>1663409584</td></row>
 		<row><td>ID_STRING172</td><td>1033</td><td>Laws_Service_Instance_8</td><td>0</td><td/><td>1118150122</td></row>
 		<row><td>ID_STRING1720</td><td>1033</td><td>defaultProvider</td><td>0</td><td/><td>1663409584</td></row>
@@ -4859,7 +4859,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1865</td><td>1033</td><td>maxReceivedMessageSize</td><td>0</td><td/><td>-1549353813</td></row>
 		<row><td>ID_STRING1866</td><td>1033</td><td>2147483647</td><td>0</td><td/><td>-1549353813</td></row>
 		<row><td>ID_STRING1867</td><td>1033</td><td>name</td><td>0</td><td/><td>-1549353813</td></row>
-		<row><td>ID_STRING1868</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549353813</td></row>
+		<row><td>ID_STRING1868</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549353813</td></row>
 		<row><td>ID_STRING1869</td><td>1033</td><td>openTimeout</td><td>0</td><td/><td>-1549351765</td></row>
 		<row><td>ID_STRING187</td><td>1033</td><td>sectionGroup[@name="applicationSettings" and @type="System.Configuration.ApplicationSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"]</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING1870</td><td>1033</td><td>01:10:00</td><td>0</td><td/><td>-1549351765</td></row>
@@ -4869,7 +4869,7 @@ if Protocol="https" then
 		<row><td>ID_STRING1874</td><td>1033</td><td>01:10:00</td><td>0</td><td/><td>-1549349717</td></row>
 		<row><td>ID_STRING1875</td><td>1033</td><td>useDefaultWebProxy</td><td>0</td><td/><td>-1549349717</td></row>
 		<row><td>ID_STRING1876</td><td>1033</td><td>true</td><td>0</td><td/><td>-1549349717</td></row>
-		<row><td>ID_STRING1877</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="01:10:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IHALoSideCarService" and @openTimeout="01:10:00" and @receiveTimeout="01:10:00" and @sendTimeout="01:10:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>-1549347669</td></row>
+		<row><td>ID_STRING1877</td><td>1033</td><td>binding[@allowCookies="false" and @bypassProxyOnLocal="false" and @closeTimeout="01:10:00" and @maxBufferPoolSize="2147483647" and @maxReceivedMessageSize="2147483647" and @name="BasicHttpBinding_IATILoyaltyLiteService" and @openTimeout="01:10:00" and @receiveTimeout="01:10:00" and @sendTimeout="01:10:00" and @useDefaultWebProxy="true"]</td><td>0</td><td/><td>-1549347669</td></row>
 		<row><td>ID_STRING1878</td><td>1033</td><td>client</td><td>0</td><td/><td>-1549347669</td></row>
 		<row><td>ID_STRING1879</td><td>1033</td><td>address</td><td>0</td><td/><td>-1549347669</td></row>
 		<row><td>ID_STRING188</td><td>1033</td><td>name</td><td>0</td><td/><td>1118129802</td></row>
@@ -4877,12 +4877,12 @@ if Protocol="https" then
 		<row><td>ID_STRING1881</td><td>1033</td><td>binding</td><td>0</td><td/><td>-1549345621</td></row>
 		<row><td>ID_STRING1882</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-1549345621</td></row>
 		<row><td>ID_STRING1883</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>-1549345621</td></row>
-		<row><td>ID_STRING1884</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549345621</td></row>
+		<row><td>ID_STRING1884</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549345621</td></row>
 		<row><td>ID_STRING1885</td><td>1033</td><td>contract</td><td>0</td><td/><td>-1549343573</td></row>
-		<row><td>ID_STRING1886</td><td>1033</td><td>SideCarService.IHALoSideCarService</td><td>0</td><td/><td>-1549343573</td></row>
+		<row><td>ID_STRING1886</td><td>1033</td><td>ATILoyaltyLiteService.IATILoyaltyLiteService</td><td>0</td><td/><td>-1549343573</td></row>
 		<row><td>ID_STRING1887</td><td>1033</td><td>name</td><td>0</td><td/><td>-1549343573</td></row>
-		<row><td>ID_STRING1888</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549343573</td></row>
-		<row><td>ID_STRING1889</td><td>1033</td><td>endpoint[@address="http://localhost:35319/SideCarService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IHALoSideCarService" and @contract="SideCarService.IHALoSideCarService" and @name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>-1549343573</td></row>
+		<row><td>ID_STRING1888</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549343573</td></row>
+		<row><td>ID_STRING1889</td><td>1033</td><td>endpoint[@address="http://localhost:35319/ATILoyaltyLiteService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IATILoyaltyLiteService" and @contract="ATILoyaltyLiteService.IATILoyaltyLiteService" and @name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>-1549343573</td></row>
 		<row><td>ID_STRING189</td><td>1033</td><td>HA.HALo.Common.Data.Properties.Settings</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING1890</td><td>1033</td><td>applicationSettings</td><td>0</td><td/><td>-1549341525</td></row>
 		<row><td>ID_STRING1891</td><td>1033</td><td>HALo.SideCar.Client.Properties.Settings</td><td>0</td><td/><td>-1549341525</td></row>
@@ -5033,8 +5033,8 @@ if Protocol="https" then
 		<row><td>ID_STRING2020</td><td>1033</td><td>bindings</td><td>0</td><td/><td>-1549347413</td></row>
 		<row><td>ID_STRING2021</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-1549347413</td></row>
 		<row><td>ID_STRING2022</td><td>1033</td><td>name</td><td>0</td><td/><td>-1549347413</td></row>
-		<row><td>ID_STRING2023</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549347413</td></row>
-		<row><td>ID_STRING2024</td><td>1033</td><td>binding[@name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>-1549345365</td></row>
+		<row><td>ID_STRING2023</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549347413</td></row>
+		<row><td>ID_STRING2024</td><td>1033</td><td>binding[@name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>-1549345365</td></row>
 		<row><td>ID_STRING2025</td><td>1033</td><td>client</td><td>0</td><td/><td>-1549345365</td></row>
 		<row><td>ID_STRING2026</td><td>1033</td><td>address</td><td>0</td><td/><td>-1549345365</td></row>
 		<row><td>ID_STRING2027</td><td>1033</td><td>[EDIT_PROTOCOL]://[EDIT_SERVICE_IP]/[EDIT_SERVICE_NAME]</td><td>0</td><td/><td>-1549378101</td></row>
@@ -5042,12 +5042,12 @@ if Protocol="https" then
 		<row><td>ID_STRING2029</td><td>1033</td><td>basicHttpBinding</td><td>0</td><td/><td>-1549343317</td></row>
 		<row><td>ID_STRING203</td><td>1033</td><td>defaultCategory</td><td>0</td><td/><td>1118129802</td></row>
 		<row><td>ID_STRING2030</td><td>1033</td><td>bindingConfiguration</td><td>0</td><td/><td>-1549343317</td></row>
-		<row><td>ID_STRING2031</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549343317</td></row>
+		<row><td>ID_STRING2031</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549343317</td></row>
 		<row><td>ID_STRING2032</td><td>1033</td><td>contract</td><td>0</td><td/><td>-1549341269</td></row>
-		<row><td>ID_STRING2033</td><td>1033</td><td>SideCarService.IHALoSideCarService</td><td>0</td><td/><td>-1549341269</td></row>
+		<row><td>ID_STRING2033</td><td>1033</td><td>ATILoyaltyLiteService.IATILoyaltyLiteService</td><td>0</td><td/><td>-1549341269</td></row>
 		<row><td>ID_STRING2034</td><td>1033</td><td>name</td><td>0</td><td/><td>-1549341269</td></row>
-		<row><td>ID_STRING2035</td><td>1033</td><td>BasicHttpBinding_IHALoSideCarService</td><td>0</td><td/><td>-1549341269</td></row>
-		<row><td>ID_STRING2036</td><td>1033</td><td>endpoint[@address="*PROTOCOL*://*SERVER*/*SERVICEDIR*/SideCarService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IHALoSideCarService" and @contract="SideCarService.IHALoSideCarService" and @name="BasicHttpBinding_IHALoSideCarService"]</td><td>0</td><td/><td>-1549400629</td></row>
+		<row><td>ID_STRING2035</td><td>1033</td><td>BasicHttpBinding_IATILoyaltyLiteService</td><td>0</td><td/><td>-1549341269</td></row>
+		<row><td>ID_STRING2036</td><td>1033</td><td>endpoint[@address="*PROTOCOL*://*SERVER*/*SERVICEDIR*/ATILoyaltyLiteService.svc" and @binding="basicHttpBinding" and @bindingConfiguration="BasicHttpBinding_IATILoyaltyLiteService" and @contract="ATILoyaltyLiteService.IATILoyaltyLiteService" and @name="BasicHttpBinding_IATILoyaltyLiteService"]</td><td>0</td><td/><td>-1549400629</td></row>
 		<row><td>ID_STRING2037</td><td>1033</td><td>add[@key="OasisLoyaltyAssistExecutablePath32Bit" and @value="C:\Program Files (x86)\Aristocrat\OASIS LOYALTY\LoyaltyAssist\HALaunch.exe"]</td><td>0</td><td/><td>472259405</td></row>
 		<row><td>ID_STRING2038</td><td>1033</td><td>add[@key="OasisLoyaltyAssistExecutablePath64Bit" and @value="C:\Program Files\Aristocrat\OASIS LOYALTY\LoyaltyAssist\HALaunch.exe"]</td><td>0</td><td/><td>472269645</td></row>
 		<row><td>ID_STRING2039</td><td>1033</td><td>key</td><td>0</td><td/><td>472296269</td></row>
@@ -7498,7 +7498,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_NUM_INSTANCES</td><td>1</td><td/></row>
 		<row><td>EDIT_PROTOCOL</td><td>https</td><td/></row>
 		<row><td>EDIT_SERVICE_IP</td><td/><td/></row>
-		<row><td>EDIT_SERVICE_NAME</td><td>Loyalty.Lite.Service/SideCarService.svc</td><td/></row>
+		<row><td>EDIT_SERVICE_NAME</td><td>Loyalty.Lite.Service/ATILoyaltyLiteService.svc</td><td/></row>
 		<row><td>EDIT_SERVICE_PASSWORD</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_PORT</td><td/><td/></row>
 		<row><td>EDIT_SERVICE_USER</td><td/><td/></row>

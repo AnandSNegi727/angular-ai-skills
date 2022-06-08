@@ -18,42 +18,42 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost:35319/SideCarService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://localhost:35319/ATILoyaltyLiteService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="SideCarService8.xsd" MetadataType="Schema" ID="bd6bf0c1-5b0d-4706-91a9-e588bb0496ff" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd30" />
-    <MetadataFile FileName="SideCarService81.xsd" MetadataType="Schema" ID="b630f4e6-f6b6-43bf-8c71-a92407a682e4" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd19" />
-    <MetadataFile FileName="SideCarService6.xsd" MetadataType="Schema" ID="f632d999-2857-4019-bd37-4dda55b9082c" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd4" />
-    <MetadataFile FileName="HALoSideCarService.wsdl" MetadataType="Wsdl" ID="ea416b5e-25e0-4efe-9738-10cd68188797" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?wsdl" />
-    <MetadataFile FileName="SideCarService7.xsd" MetadataType="Schema" ID="c45119ac-6d55-446d-b1c0-a016db41f97b" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd5" />
-    <MetadataFile FileName="SideCarService4.xsd" MetadataType="Schema" ID="ba7f0722-45d7-4690-b02b-17a41847e370" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd6" />
-    <MetadataFile FileName="SideCarService82.xsd" MetadataType="Schema" ID="b164be40-8849-4998-be65-e0087e3c1764" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd27" />
-    <MetadataFile FileName="SideCarService83.xsd" MetadataType="Schema" ID="2e0d3dbf-f848-4f82-8cd6-eeaa1c501caf" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd13" />
-    <MetadataFile FileName="SideCarService84.xsd" MetadataType="Schema" ID="77021beb-9e43-4803-9c3e-211d53764835" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd8" />
-    <MetadataFile FileName="SideCarService85.xsd" MetadataType="Schema" ID="28ad9b00-12e3-410e-9e00-6176d1a61c96" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd9" />
-    <MetadataFile FileName="SideCarService86.xsd" MetadataType="Schema" ID="cbe5dadd-61d6-402f-bcef-1bf2392081aa" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd26" />
-    <MetadataFile FileName="SideCarService2.xsd" MetadataType="Schema" ID="f581dd5d-e1f6-4133-848e-41cfc4457ffe" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd0" />
-    <MetadataFile FileName="SideCarService87.xsd" MetadataType="Schema" ID="9dbe01f4-66a4-4fa9-b2b0-3b1f68fb83d4" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd29" />
-    <MetadataFile FileName="SideCarService88.xsd" MetadataType="Schema" ID="26a3b61b-c60d-4ccd-9e4b-5a4fcf22f3b0" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd25" />
-    <MetadataFile FileName="SideCarService.xsd" MetadataType="Schema" ID="7394b9ec-0f1f-45ba-8198-63e16a29e404" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd2" />
-    <MetadataFile FileName="SideCarService89.xsd" MetadataType="Schema" ID="d45d9285-a7e3-4c52-8a09-092a6d9d80a3" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd11" />
-    <MetadataFile FileName="SideCarService810.xsd" MetadataType="Schema" ID="36534cb6-1bb4-48bb-9de9-9728dc759112" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd28" />
-    <MetadataFile FileName="SideCarService811.xsd" MetadataType="Schema" ID="f6ad4804-ea2b-4bfb-8e97-b823e25735a2" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd17" />
-    <MetadataFile FileName="SideCarService812.xsd" MetadataType="Schema" ID="f22c8cc0-3a3f-4bff-9019-886c99a30043" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd24" />
-    <MetadataFile FileName="SideCarService813.xsd" MetadataType="Schema" ID="33c11036-34d7-44e9-9e7a-cfbe82590ee1" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd10" />
-    <MetadataFile FileName="SideCarService.disco" MetadataType="Disco" ID="a084ee16-abd8-4b23-b3c8-da4c798a9589" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?disco" />
-    <MetadataFile FileName="SideCarService1.xsd" MetadataType="Schema" ID="221f5e1f-7ea8-44d3-9926-e20fbaa33ca3" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd3" />
-    <MetadataFile FileName="SideCarService5.xsd" MetadataType="Schema" ID="dc26d036-07c2-4147-aab1-78f9c427fd81" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd7" />
-    <MetadataFile FileName="SideCarService3.xsd" MetadataType="Schema" ID="d3b71ac2-369f-476e-9c2b-08f2db12cdbb" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd1" />
-    <MetadataFile FileName="SideCarService814.xsd" MetadataType="Schema" ID="be63afd3-96a4-49c0-b7d7-4dde87a2863b" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd16" />
-    <MetadataFile FileName="SideCarService815.xsd" MetadataType="Schema" ID="14d0ca01-4065-4665-b819-edbf22c525bd" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd15" />
-    <MetadataFile FileName="SideCarService816.xsd" MetadataType="Schema" ID="b6502874-9524-4845-8095-980d01c37b94" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd14" />
-    <MetadataFile FileName="SideCarService817.xsd" MetadataType="Schema" ID="86bc7d45-c7ba-43b8-b1a5-12314143054f" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd18" />
-    <MetadataFile FileName="SideCarService818.xsd" MetadataType="Schema" ID="49c7f4ab-39ba-4777-9cc7-483978c5d7ec" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd12" />
-    <MetadataFile FileName="SideCarService819.xsd" MetadataType="Schema" ID="bb46fbd0-828a-4271-87a4-6460e4f1c1cc" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd23" />
-    <MetadataFile FileName="SideCarService820.xsd" MetadataType="Schema" ID="1b7de711-90eb-41be-951a-2eb16022b398" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd22" />
-    <MetadataFile FileName="SideCarService821.xsd" MetadataType="Schema" ID="7773659c-6e33-4e5b-8403-c073fd05b1b2" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd21" />
-    <MetadataFile FileName="SideCarService822.xsd" MetadataType="Schema" ID="7392e177-b28c-46c0-a25a-67416b1d3a3d" SourceId="1" SourceUrl="http://localhost:35319/SideCarService.svc?xsd=xsd20" />
+    <MetadataFile FileName="ATILoyaltyLiteService.xsd" MetadataType="Schema" ID="5a78df53-f769-4115-b845-a9247f36f311" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd25" />
+    <MetadataFile FileName="ATILoyaltyLiteService1.xsd" MetadataType="Schema" ID="97acea5f-1a6b-41f8-81e0-8e88a002c12d" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ATILoyaltyLiteService2.xsd" MetadataType="Schema" ID="05e67a0d-d77d-4008-8c42-63ed05be19a9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd24" />
+    <MetadataFile FileName="ATILoyaltyLiteService3.xsd" MetadataType="Schema" ID="fb3d7459-4f3f-4f74-8898-6384fc8571e9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd23" />
+    <MetadataFile FileName="ATILoyaltyLiteService.wsdl" MetadataType="Wsdl" ID="271aa59b-b2cc-458a-876c-c9265de55826" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?wsdl" />
+    <MetadataFile FileName="ATILoyaltyLiteService.disco" MetadataType="Disco" ID="f7524e3f-0eff-40dc-bcaa-eea5b44eb8d8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?disco" />
+    <MetadataFile FileName="ATILoyaltyLiteService4.xsd" MetadataType="Schema" ID="fe093b7f-2415-44cf-b28f-073de111b6f1" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd17" />
+    <MetadataFile FileName="ATILoyaltyLiteService5.xsd" MetadataType="Schema" ID="3cad5422-1724-4ba6-9905-bbcd7f21aef0" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd27" />
+    <MetadataFile FileName="ATILoyaltyLiteService6.xsd" MetadataType="Schema" ID="c70aef50-dcee-4b27-8943-d9c5fc255a61" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ATILoyaltyLiteService7.xsd" MetadataType="Schema" ID="b16a0512-84ad-4168-b1ac-feb4a1f1626f" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ATILoyaltyLiteService8.xsd" MetadataType="Schema" ID="352d45a2-7dd6-4116-bb6d-9eb2f677af3d" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ATILoyaltyLiteService9.xsd" MetadataType="Schema" ID="419f4189-18d3-4dcf-977f-1f5751d0fe43" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd6" />
+    <MetadataFile FileName="ATILoyaltyLiteService10.xsd" MetadataType="Schema" ID="e3d660cd-b1db-4c82-ae23-af4ffff39ad9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ATILoyaltyLiteService11.xsd" MetadataType="Schema" ID="f75bf844-ab89-4280-b4d0-ce7ec95032ee" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ATILoyaltyLiteService12.xsd" MetadataType="Schema" ID="091f6a06-18b9-4532-a0e0-ad6bcb36f4a8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ATILoyaltyLiteService13.xsd" MetadataType="Schema" ID="1143aa9d-eef5-468e-b465-a673ac2cd50b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ATILoyaltyLiteService14.xsd" MetadataType="Schema" ID="28ee9ecf-2b70-43d9-b40f-86f8af59d6e3" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd9" />
+    <MetadataFile FileName="ATILoyaltyLiteService15.xsd" MetadataType="Schema" ID="43f0ed00-719a-4681-8ca2-8500ba8d3c6b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd8" />
+    <MetadataFile FileName="ATILoyaltyLiteService16.xsd" MetadataType="Schema" ID="387823e8-ee1a-4f21-ba1a-835dc319b5d3" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd19" />
+    <MetadataFile FileName="ATILoyaltyLiteService17.xsd" MetadataType="Schema" ID="2e7045eb-d971-42a0-8fc4-3144917fcba6" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd18" />
+    <MetadataFile FileName="ATILoyaltyLiteService18.xsd" MetadataType="Schema" ID="da54137c-2e6a-4d2d-8ef5-5b5375528176" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd29" />
+    <MetadataFile FileName="ATILoyaltyLiteService19.xsd" MetadataType="Schema" ID="286c1502-53a9-421f-a237-338b5be5cc5b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd28" />
+    <MetadataFile FileName="ATILoyaltyLiteService20.xsd" MetadataType="Schema" ID="fd650e1e-42c6-4196-bde1-af293afff150" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd12" />
+    <MetadataFile FileName="ATILoyaltyLiteService21.xsd" MetadataType="Schema" ID="948b8d7b-0206-482b-8dd6-c21b318bf84e" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd11" />
+    <MetadataFile FileName="ATILoyaltyLiteService22.xsd" MetadataType="Schema" ID="554cc7ac-bfd5-4f2f-8bf4-4a922f1de5f8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd22" />
+    <MetadataFile FileName="ATILoyaltyLiteService23.xsd" MetadataType="Schema" ID="e112533e-5f84-4efa-9fe6-757466659610" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd10" />
+    <MetadataFile FileName="ATILoyaltyLiteService24.xsd" MetadataType="Schema" ID="01c8127e-4251-4812-9dc4-4d6cbb979b55" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd21" />
+    <MetadataFile FileName="ATILoyaltyLiteService25.xsd" MetadataType="Schema" ID="fb0b7689-1992-4d85-badd-948c995d42a5" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd30" />
+    <MetadataFile FileName="ATILoyaltyLiteService26.xsd" MetadataType="Schema" ID="ecb09e96-6f4e-4789-90db-1d0673479dab" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd20" />
+    <MetadataFile FileName="ATILoyaltyLiteService27.xsd" MetadataType="Schema" ID="330ef583-01dd-4491-ab53-9212e7d0e7c9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd16" />
+    <MetadataFile FileName="ATILoyaltyLiteService28.xsd" MetadataType="Schema" ID="fd41ce63-0e3c-468a-badd-e9148c2b8145" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd15" />
+    <MetadataFile FileName="ATILoyaltyLiteService29.xsd" MetadataType="Schema" ID="47b86452-7746-4504-a33f-9f132301b4b2" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd26" />
+    <MetadataFile FileName="ATILoyaltyLiteService30.xsd" MetadataType="Schema" ID="dbc4e8e5-f55f-4818-8b3b-c7ad7bcd787e" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd14" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
