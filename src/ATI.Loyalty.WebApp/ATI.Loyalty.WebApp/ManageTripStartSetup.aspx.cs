@@ -241,7 +241,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     foreach (var trip in trips)
                     {
-                        trip.Name = $"{trip.Name} ({trip.SortOrder})";
+                        trip.Name = trip.Active ? $"{trip.Name} ({trip.SortOrder})" : trip.Name;
                         tripDefinitions.Add(trip);
                     }
                 }

@@ -530,6 +530,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            SetControl(false);
             SearchTrips();
         }
         

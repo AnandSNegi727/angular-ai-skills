@@ -238,6 +238,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (pnlTrip.Visible)
             {
+                ResetControls();
                 SearchTrips();
             }
         }
@@ -314,9 +315,7 @@ namespace ATI.Loyalty.WebApp
                 if (result > 0)
                 {
                     SearchTrips();
-
-                    lstTrips.SelectedValue = tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString();
-                    lstTrips_SelectedIndexChanged(null, null);
+                    SetSelectedItemInTripsLbox(tripDefinition.Active, tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString());                    
 
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
@@ -339,6 +338,42 @@ namespace ATI.Loyalty.WebApp
                     CommonSharedRef.LoggingManager.WriteError(ex);
                 }
             }
+        }
+
+        private void SetSelectedItemInTripsLbox(bool Active, string Id)
+        {
+            var SelectedFilter = (ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString());
+            switch(SelectedFilter)
+            {
+                case ActiveFilter.All:
+                    lstTrips.SelectedValue = Id;
+                    lstTrips_SelectedIndexChanged(null, null);
+                    break;
+
+                case ActiveFilter.Active:
+                    if(Active)
+                    {
+                        lstTrips.SelectedValue = Id;
+                        lstTrips_SelectedIndexChanged(null, null);
+                    }
+                    else
+                    {
+                        ResetControls();
+                    }
+                    break;
+
+                case ActiveFilter.Inactive:
+                    if(!Active)
+                    {
+                        lstTrips.SelectedValue = Id;
+                        lstTrips_SelectedIndexChanged(null, null);
+                    }
+                    else
+                    {
+                        ResetControls();
+                    }
+                    break;
+            }            
         }
 
         #region Validation
