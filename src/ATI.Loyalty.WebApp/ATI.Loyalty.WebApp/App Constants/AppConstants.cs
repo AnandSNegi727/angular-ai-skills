@@ -173,6 +173,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
 
+        public const char DetailViewIdentifier = 'D';
 
         #endregion
     }
