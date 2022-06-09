@@ -9,7 +9,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%=Localize("MANAGE_TRIP_DEFINITIONS")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -23,8 +23,8 @@
                                 <div class="row form-group">
                                     <div class="col-3" id="divTripsSearch" runat="server">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="<%$Resources:Global, All%>" Value="All" Selected="true"></asp:ListItem>
-                                            <asp:ListItem Text="<%$Resources:Global, Active%>" Value="Active" ></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:Global, All%>" Value="All"></asp:ListItem>
+                                            <asp:ListItem Text="<%$Resources:Global, Active%>" Value="Active" Selected="true" ></asp:ListItem>
                                             <asp:ListItem Text="<%$Resources:Global, InActive%>" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
@@ -54,7 +54,8 @@
                                                             <asp:Label ID="lblTripCriteriaTripType" runat="server" Text='<%$Resources:TRIP_TYPE%>'></asp:Label>
                                                             <asp:TextBox ID="txtTripCriteriaTripType" Readonly="true" CssClass="form-control form-control-sm" runat="server"></asp:TextBox>
                                                         </div>
-                                                    </div>                                                    
+                                                    </div>  
+                                                    
                                                     <asp:Panel ID="pnlCountry" runat="server" CssClass="row">
                                                         <div class="col-5 col-md-5">
                                                           <asp:Label ID="countryLbl" runat="server" Text="<%$Resources:COUNTRY%>"></asp:Label>  
@@ -63,13 +64,13 @@
                                                         </div>                                                        
                                                     </asp:Panel>
 
-                                                    <div class="row" style="margin-top: 10px">
-                                                        <div class="form-group col-5 col-md-5">
+                                                    <div class="row pt-2" style="margin-top: 10px">
+                                                        <div class="col-5 col-md-5 " >
                                                             <asp:Label ID="Label6" runat="server" Text="<%$Resources:STATE%>"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <asp:Panel ID="pnlState" runat="server" CssClass="row">
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">                                                            
                                                             <asp:TextBox ID="txtStateNotIncluded" TextMode="Search" CssClass="form-control form-control-sm"
                                                                 MaxLength="80" runat="server" onsearch="SearchMechanism('StateNotIncluded')" onkeyup="SearchMechanism('StateNotIncluded')" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstStateNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" OnSelectedIndexChanged="lstStateNotIncluded_SelectedIndexChanged" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -77,30 +78,30 @@
 
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOneState" runat="server" CommandArgument="State" OnCommand="imgAddOne_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnAddOneState" runat="server" CommandArgument="State" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                             </div>                                                            
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveOneState" runat="server" CommandArgument="State" OnCommand="imgRemoveOne_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnRemoveOneState" runat="server" CommandArgument="State" OnClick="btnRemoveOne_Click" ToolTip="<%$Resources:EXCLUDE%>" CssClass="btn btn-sm">
                                                              <i class="fa fa-2x fa-angle-left text-info"></i>
                                                                 </asp:LinkButton>
                                                             </div>
                                                         </div>
 
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">                                                            
                                                             <asp:TextBox ID="txtStateIncluded" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" onsearch="SearchMechanism('StateIncluded')" onkeyup="SearchMechanism('StateIncluded')" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstStateIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
                                                     </asp:Panel>
                                                    
-                                                      <div class="row" style="margin-top: 10px">
-                                                        <div class="form-group col-5 col-md-5">
+                                                      <div class="row pt-2" style="margin-top: 10px">
+                                                        <div class="col-5 col-md-5">
                                                             <asp:Label ID="Label1" runat="server" Text="<%$Resources:CITY%>"></asp:Label>
                                                         </div>
                                                     </div>
                                                     <asp:Panel ID="pnlCity" runat="server" CssClass="row">
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">                                                           
                                                             <asp:TextBox ID="txtCityNotIncluded" TextMode="Search" CssClass="form-control form-control-sm"
                                                                 MaxLength="80" onsearch="SearchMechanism('CityNotIncluded')" onkeyup="SearchMechanism('CityNotIncluded')" runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstCityNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -108,27 +109,27 @@
 
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandArgument="City" OnCommand="imgAddOne_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandArgument="City" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                             </div>
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddAllCity" runat="server" CommandArgument="City" OnCommand="imgAddAll_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnAddAllCity" runat="server" CommandArgument="City" OnClick="btnAddAll_Click" ToolTip="<%$Resources:INCLUDE_ALL%>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-right text-info"></i>        
                                                                 </asp:LinkButton>
                                                             </div>
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveAllCity" runat="server" CommandArgument="City" OnCommand="imgRemoveAll_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnRemoveAllCity" runat="server" CommandArgument="City" OnClick="btnRemoveAll_Click"   ToolTip="<%$Resources:EXCLUDE_ALL %>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-double-left text-info"></i>
                                                                 </asp:LinkButton>
                                                             </div>
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnRemoveOneCity" runat="server" CommandArgument="City" OnCommand="imgRemoveOne_Command" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnRemoveOneCity" runat="server" CommandArgument="City" OnClick="btnRemoveOne_Click" ToolTip="<%$Resources:EXCLUDE %>" CssClass="btn btn-sm">
                                                              <i class="fa fa-2x fa-angle-left text-info"></i>
                                                                 </asp:LinkButton>
                                                             </div>
                                                         </div>
 
-                                                        <div class="col-5 col-md-5">
+                                                        <div class="col-5 col-md-5">                                                           
                                                             <asp:TextBox ID="txtCityIncluded" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
                                                                 runat="server" onsearch="SearchMechanism('CityIncluded')" onkeyup="SearchMechanism('CityIncluded')" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstCityIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
@@ -172,7 +173,11 @@
         function SearchMechanism(sender) {
             var selectionEl;
             var tb;
-            if (sender == 'StateNotIncluded') {
+            if (sender == 'TripDefinition') {
+                selectionEl = document.getElementById('<%= lstTrips.ClientID %>');
+                tb = document.getElementById('<%= txtFilter.ClientID %>');
+            }
+            else if (sender == 'StateNotIncluded') {
                 selectionEl = document.getElementById('<%= lstStateNotIncluded.ClientID %>');
                 tb = document.getElementById('<%= txtStateNotIncluded.ClientID %>');
             }

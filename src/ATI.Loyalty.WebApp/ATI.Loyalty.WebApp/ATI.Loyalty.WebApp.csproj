@@ -3616,6 +3616,7 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Common\BucketApiHandler.cs" />
+    <Compile Include="Common\ErrorLogHelper.cs" />
     <Compile Include="ComparisionPeriods.aspx.cs">
       <DependentUpon>ComparisionPeriods.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -8477,6 +8478,7 @@
     <Content Include="App_LocalResources\ManageTripCriteriaSetup.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\TripViewsConfiguration.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

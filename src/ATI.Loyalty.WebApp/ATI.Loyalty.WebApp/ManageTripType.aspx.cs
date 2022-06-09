@@ -78,9 +78,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {            
-            btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+        {
+            ResetControls();            
         }
 
         #endregion
