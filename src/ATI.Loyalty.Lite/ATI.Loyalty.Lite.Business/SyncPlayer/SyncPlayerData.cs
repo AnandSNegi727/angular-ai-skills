@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
@@ -1851,7 +1852,7 @@ namespace BUSINESS.SyncPlayer
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey = routingKey  +".property" + transactionObject.PropertyID.ToString();
-                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
            
         }
