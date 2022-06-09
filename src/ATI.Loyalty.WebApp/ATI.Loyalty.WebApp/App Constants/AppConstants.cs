@@ -163,6 +163,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string SummaryViewRatingSettingKey = "RatingType";
         public const string SummaryViewPrecisionSettingKey = "Precision";
         public const char SummaryViewIdentifier = 'S';
+        public const char DetailViewIdentifier = 'D';
 
         #endregion
     }
