@@ -1,9 +1,7 @@
-using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
-using ATI.Loyalty.Lite.Entity;
 namespace ATI.Loyalty.Lite.Client.Interfaces
 {
     public interface IClientManagerWrapper

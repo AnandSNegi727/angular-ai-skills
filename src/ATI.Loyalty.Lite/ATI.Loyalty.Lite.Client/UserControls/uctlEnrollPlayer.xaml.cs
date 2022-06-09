@@ -2,9 +2,9 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
@@ -22,7 +22,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

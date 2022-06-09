@@ -5,12 +5,11 @@ using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Business.Enums;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,7 +25,6 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

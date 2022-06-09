@@ -1,15 +1,14 @@
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using ATI.Loyalty.Lite.Client.Manager;
-using System.ComponentModel;
-using ATI.Loyalty.Lite.Entity;
-using System.Collections.Generic;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

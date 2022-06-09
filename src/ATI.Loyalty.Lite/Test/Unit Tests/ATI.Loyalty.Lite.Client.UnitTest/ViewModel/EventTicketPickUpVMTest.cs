@@ -1,12 +1,11 @@
-using System;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using ATI.Loyalty.Lite.Client.ViewModel;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Client.Interfaces;
+using System;
 using System.Collections.Generic;
-using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Lite.Entity;
 
 namespace SideCar.Client.UnitTest.ViewModel
 {

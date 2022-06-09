@@ -1,3 +1,11 @@
+using Ati.Buckets.Models.Enums;
+using Ati.Buckets.Models.Messages.Request.Transactions;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,17 +16,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.Messages.Request.Transactions;
-using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Client.Utilities;
-using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.Lite.Entity;
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>

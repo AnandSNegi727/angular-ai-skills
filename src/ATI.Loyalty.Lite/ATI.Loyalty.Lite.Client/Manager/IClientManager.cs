@@ -1,13 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using Ati.Buckets.Models.BO.Dcomp;
 using Ati.Buckets.Models.BO.Transactions;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {

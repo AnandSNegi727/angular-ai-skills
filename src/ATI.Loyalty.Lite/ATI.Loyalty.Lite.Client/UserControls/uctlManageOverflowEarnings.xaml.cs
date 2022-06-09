@@ -1,9 +1,7 @@
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Constants.Global;
 using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Lite.Client.Entities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Entity;
@@ -14,8 +12,6 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

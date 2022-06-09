@@ -1,3 +1,8 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,13 +10,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using System.Windows.Media;
-using ATI.Loyalty.Lite.Entity;
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>

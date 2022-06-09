@@ -1,10 +1,10 @@
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
-using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +13,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

@@ -1,22 +1,19 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Reflection;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
-using ATI.Loyalty.Common.Shared.Enum;
-using static ATI.Loyalty.Lite.Client.Resources.Resource;
-using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

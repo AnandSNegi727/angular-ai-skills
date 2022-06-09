@@ -1,14 +1,11 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Client.Utilities;
-using ATI.Loyalty.Lite.Entity;
-using System.ComponentModel;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

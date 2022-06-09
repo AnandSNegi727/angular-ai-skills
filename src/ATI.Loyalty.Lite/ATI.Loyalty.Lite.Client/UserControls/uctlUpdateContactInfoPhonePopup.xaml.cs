@@ -1,3 +1,7 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,11 +9,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Lite.Client.Manager;
-using ATI.Loyalty.Lite.Client.Utilities;
-using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

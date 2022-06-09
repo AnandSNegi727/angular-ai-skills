@@ -1,10 +1,8 @@
 using ATI.Loyalty.Lite.Client.Interfaces;
-using System;
-using System.Collections.Generic;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Collections.Generic;
 
 namespace ATI.Loyalty.Lite.Client.BusinessLogics
 {

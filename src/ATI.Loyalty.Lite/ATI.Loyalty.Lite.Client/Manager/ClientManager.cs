@@ -21,10 +21,10 @@ using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Lite.Business.Enums;
 using ATI.Loyalty.Lite.Client.AppCode;
 using ATI.Loyalty.Lite.Client.Common;
-using ATI.Loyalty.Lite.Entity.ServiceInterface;
-using ATI.Loyalty.Lite.Entity;
-using ATI.Loyalty.Lite.ScreenScraper;
 using ATI.Loyalty.Lite.Client.Connection;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Entity.ServiceInterface;
+using ATI.Loyalty.Lite.ScreenScraper;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -45,7 +45,6 @@ using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using Model = ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
 using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.Manager
 {
