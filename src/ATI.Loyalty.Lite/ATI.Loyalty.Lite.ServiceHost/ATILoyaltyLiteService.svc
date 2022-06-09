@@ -1,0 +1,2 @@
+﻿<%@ Assembly Name="ATI.Loyalty.Lite.Service" %>
+<%@ ServiceHost Service="ATI.Loyalty.Lite.Service.ATILoyaltyLiteService"%>

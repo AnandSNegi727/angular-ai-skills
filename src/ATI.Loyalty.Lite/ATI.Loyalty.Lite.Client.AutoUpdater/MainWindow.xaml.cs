@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace HALo.SideCar.Client.AutoUpdater
+namespace ATI.Loyalty.Lite.Client.AutoUpdater
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

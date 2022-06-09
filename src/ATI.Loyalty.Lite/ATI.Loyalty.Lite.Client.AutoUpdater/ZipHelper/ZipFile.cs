@@ -7,7 +7,7 @@ using ICSharpCode.SharpZipLib.Zip;
 using System.Collections;
 using System.Configuration;
 
-namespace HALo.SideCar.Client.AutoUpdater.ZipHelper
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.ZipHelper
 {
     public class ZipFile
     {

@@ -1,14 +1,26 @@
-﻿using System;
+﻿using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
+using System.Reflection;
 using System.Web.UI.WebControls;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.WebApp.App_Constants;
+using BUSINESS.ExtendedBucketModels;
+using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
+using System.Web.UI;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
+        public char TripPrdAttributeType { get; set; }
+
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if(!IsPostBack)
@@ -19,8 +31,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         private void GetTripViewForEnterpriseLevel()
         {
+            BindPropertyGroup();            
+            BindRatingTypes();
             //Get the period Attributes
-            List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes = new List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes>();
+            List<TripPeriodAttributes> tripPeriodAttributes = GetTripPeriodAttributes();
+
             if (tripPeriodAttributes != null && tripPeriodAttributes.Count > 0)
             {
                 PopulateDropDownsForPeriodAttributes(ddlPeriod1, tripPeriodAttributes);
@@ -32,7 +47,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             //Setting the period attribute values
-            Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews tripViewAttributes = new Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripViews();
+            TripSummaryView tripViewAttributes = new TripSummaryView();
             if (tripViewAttributes != null && tripViewAttributes.PeriodAttributeValues != null && tripViewAttributes.PeriodAttributeValues.Count > 0)
             {
                 ddlPeriod1.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 1)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
@@ -42,39 +57,38 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
                 ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
             }
+
+            BindGetTripView();
         }
 
-        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<Ati.Buckets.Models.BO.TripConfiguration.TripViews.TripPeriodAttributes> tripPeriodAttributes)
-        {
-            //dropDown.DataSource = tripPeriodAttributes;
-            //dropDown.DataTextField = "TripPeriodAttributeDisplayName";
-            //dropDown.DataValueField = "TripPeriodAttributeID";
-            //dropDown.DataBind();
-            dropDown.Items.Insert(0, "-Select-");
-            dropDown.Items.Insert(1, "Current Trip");
-            dropDown.Items.Insert(2, "Last Trip");
-            dropDown.Items.Insert(3, "Last Days");
-            dropDown.Items.Insert(4, "Last Month");
-            dropDown.Items.Insert(5, "Custom Date");
+        private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripPeriodAttributes> tripPeriodAttributes)
+        {            
+            dropDown.DataSource = tripPeriodAttributes;
+            dropDown.DataTextField = "TripPeriodAttributeDisplayName";
+            dropDown.DataValueField = "TripPeriodAttributeID";
+            dropDown.DataBind();
 
             dropDown.SelectedIndex = 0;
         }
-
 
         protected void ddlPeriod_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (sender != null)
             {
                 DropDownList selectedControl = (sender as DropDownList);
-                string control = selectedControl.ID;
-                bool isReset = selectedControl.SelectedValue.Equals("-Select-", StringComparison.OrdinalIgnoreCase);
+                bool isReset = ! ( selectedControl.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.OrdinalIgnoreCase)
+                    || selectedControl.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.OrdinalIgnoreCase)
+                    || selectedControl.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.OrdinalIgnoreCase));
+                
                 bool isDatePicker = selectedControl.SelectedItem.Text.Equals("Custom Date", StringComparison.OrdinalIgnoreCase);
-                ControlsToEnableDisable(control, isDatePicker, isReset);
+                
+                ControlsToEnableDisable(selectedControl, isDatePicker, isReset);
             }
         }
 
-        private void ControlsToEnableDisable(string control, bool isDatePicker = false, bool isReset = false)
+        private void ControlsToEnableDisable(DropDownList selectedControl, bool isDatePicker = false, bool isReset = false)
         {
+            string control = selectedControl.ID;
             switch (control)
             {
                 case "ddlPeriod1":
@@ -89,6 +103,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod1.Visible = !isDatePicker;
                         divPeriod11.Visible = isDatePicker;
                         divPeriod12.Visible = isDatePicker;
+                        if(!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod1, selectedControl.SelectedItem.Text);
+                        }
                     }
 
                     break;
@@ -105,6 +123,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod2.Visible = !isDatePicker;
                         divPeriod21.Visible = isDatePicker;
                         divPeriod22.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod2, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod3":
@@ -120,6 +142,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod3.Visible = !isDatePicker;
                         divPeriod31.Visible = isDatePicker;
                         divPeriod32.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod3, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod4":
@@ -135,6 +161,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod4.Visible = !isDatePicker;
                         divPeriod41.Visible = isDatePicker;
                         divPeriod42.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod4, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod5":
@@ -150,6 +180,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod5.Visible = !isDatePicker;
                         divPeriod51.Visible = isDatePicker;
                         divPeriod52.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod5, selectedControl.SelectedItem.Text);
+                        }
                     }
                     break;
                 case "ddlPeriod6":
@@ -164,6 +198,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         divPeriod6.Visible = !isDatePicker;
                         divPeriod61.Visible = isDatePicker;
                         divPeriod62.Visible = isDatePicker;
+                        if (!isDatePicker)
+                        {
+                            SetPlaceHolderString(txtPeriod6, selectedControl.SelectedItem.Text);
+                        }
                     }
 
                     break;
@@ -194,9 +232,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             divPeriod6.Visible = false;
             divPeriod61.Visible = false;
             divPeriod62.Visible = false;
-        }
-
-        
+            txtPeriod1.Text = string.Empty;
+            txtPeriod2.Text = string.Empty;
+            txtPeriod3.Text = string.Empty;
+            txtPeriod4.Text = string.Empty;
+            txtPeriod5.Text = string.Empty;
+            txtPeriod6.Text = string.Empty;
+        }        
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -207,5 +249,205 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
 
         }
+
+        private List<TripPeriodAttributes> GetTripPeriodAttributes()
+        {
+            List<TripPeriodAttributes> tripPeriodAttributes = new List<TripPeriodAttributes>();
+            try
+            {
+                tripPeriodAttributes.Add(new TripPeriodAttributes { TripPeriodAttributeID = 0, TripPeriodAttributeDisplayName = "--Select--" });
+                List<TripPeriodAttributes> lstTripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
+                if(lstTripPeriodAttributes != null && lstTripPeriodAttributes.Count > 0)
+                {
+                    tripPeriodAttributes.AddRange(lstTripPeriodAttributes);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return tripPeriodAttributes;
+        }
+        private void BindPropertyGroup()
+        {
+            try
+            {
+                List<PropertyGroups> properties = new List<PropertyGroups>();
+                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+                properties.AddRange(propertyGroups);
+
+                ddlProperty.Items.Clear();
+                if (properties != null && properties.Count != 0)
+                {
+                    ddlProperty.DataSource = properties.OrderBy(p => p.Name);
+                    ddlProperty.DataTextField = "Name";
+                    ddlProperty.DataValueField = "ID";
+                    ddlProperty.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void BindRatingTypes()
+        {
+            try
+            {
+                List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType 
+                || x.RatingTypeName == AppConstants.ManTableRatingType
+                || x.RatingTypeName == AppConstants.CardSpendRatingType
+                || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.OtherRatingType);
+
+                ddlRatingType.Items.Clear();
+                if (ratingTypes != null && ratingTypes.Count != 0)
+                {
+                    ddlRatingType.DataSource = ratingTypes;
+                    ddlRatingType.DataTextField = "RatingTypeName";
+                    ddlRatingType.DataValueField = "RatingTypeID";
+                    ddlRatingType.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void SetPlaceHolderString(TextBox textBox, string periodAttribute)
+        {
+            string placeHolderText = "";
+            if(periodAttribute.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-550";
+            }
+            if (periodAttribute.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-999";
+            }
+            if (periodAttribute.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                placeHolderText = "Range 1-18";
+            }
+            textBox.Attributes.Add("placeholder", placeHolderText);
+        }
+
+        public List<PropertyIds> GetSelectedPropertyGroups()
+        {
+            List<PropertyIds> selectedPropertyGroups = new List<PropertyIds>();
+            var propertiesSelected = ddlProperty.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (propertiesSelected > 0)
+            {
+                foreach (ListItem item in ddlProperty.Items)
+                {
+                    if (item.Selected)
+                    {
+                        PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(item.Value) };
+                        selectedPropertyGroups.Add(propertyIds);
+                    }
+                }
+            }
+            return selectedPropertyGroups;
+        }
+
+        public List<RatingIds> GetSelectedRatingTypes()
+        {
+            List<RatingIds> selectedRatingIds = new List<RatingIds>();
+            var ratingsSelected = ddlRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (ratingsSelected > 0)
+            {
+                foreach (ListItem item in ddlRatingType.Items)
+                {
+                    if (item.Selected)
+                    {
+                        RatingIds ratingIds = new RatingIds { RatingId = Convert.ToInt32(item.Value) };
+                        selectedRatingIds.Add(ratingIds);
+                    }
+                }
+            }
+            return selectedRatingIds;
+        }
+
+        public void BindGetTripView()
+        {
+            TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+            if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
+            {
+                List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+                List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                List<TripPeriodMappingAttributeValues> periodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
+                TripConfigurationSetting precission = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+
+                foreach (var property in properties)
+                {
+                    foreach (ListItem propertylistItem in ddlProperty.Items)
+                    {
+                        if (property.SettingValue == propertylistItem.Value)
+                        {
+                            propertylistItem.Selected = true;
+                            break;
+                        }
+                    }
+                }
+
+                foreach (var rating in ratings)
+                {
+                    foreach (ListItem ratingType in ddlRatingType.Items)
+                    {
+                        if (rating.SettingValue == ratingType.Value)
+                        {
+                            ratingType.Selected = true;
+                            break;
+                        }
+                    }
+                }
+
+                if(precission != null)
+                    txtPrecision.Text = precission.SettingValue;
+
+                for(int i = 0; i<periodAttributes.Count;i++)
+                {
+                    SelectPeriodAttributes(i, periodAttributes[i].TripPeriodAttributeID.ToString(), periodAttributes[i].Value1.ToString());
+                }
+
+            }
+            else
+            {
+                CheckedAllListItems(ddlProperty);
+                CheckedAllListItems(ddlRatingType);
+            }
+        }
+
+        private void CheckedAllListItems(ListBox listBoxItems)
+        {
+            foreach (ListItem item in listBoxItems.Items)
+            {
+                item.Selected = true;
+            }
+        }
+
+        private void SelectPeriodAttributes(int index,string selectedValue,string textboxValue)
+        {
+            int controlOrderName = index + 1;
+            DropDownList ddl = this.FindControl($"ddlPeriod{controlOrderName}") as DropDownList;
+            ddl.SelectedValue = selectedValue;
+            switch (ddl.SelectedItem.Text)
+            {
+                case AppConstants.LastDaysPeriodAttribute:
+                case AppConstants.LastMonthPeriodAttribute:
+                case AppConstants.LastTripPeriodAttribute:
+                    TextBox textBox =this.FindControl($"txtPeriod{controlOrderName}") as TextBox;
+                    textBox.Text = textboxValue;
+                    Control divControl = this.FindControl($"divPeriod{controlOrderName}");
+                    divControl.Visible = true;
+                    break;
+            }
+        }
+
     }
 }

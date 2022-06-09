@@ -8,9 +8,9 @@ using System.ComponentModel;
 using System.Xml;
 using System.IO;
 using System.Data;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 
-namespace HALo.SideCar.Client.AppCode
+namespace ATI.Loyalty.Lite.Client.AppCode
 {
     class CompPrint : DocumentPaginator
     {

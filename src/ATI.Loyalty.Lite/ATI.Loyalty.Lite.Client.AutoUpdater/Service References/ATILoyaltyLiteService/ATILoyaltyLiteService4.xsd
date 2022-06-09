@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Comp" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Comp" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+  <xs:complexType name="ADCompLimitsList">
+    <xs:sequence>
+      <xs:element name="_x003C_ADGroupID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_CompLimitsList_x003E_k__BackingField" nillable="true" type="tns:ArrayOfCompLimits" />
+      <xs:element name="_x003C_UserID_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ADCompLimitsList" nillable="true" type="tns:ADCompLimitsList" />
+  <xs:complexType name="ArrayOfCompLimits">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompLimits" nillable="true" type="tns:CompLimits" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompLimits" nillable="true" type="tns:ArrayOfCompLimits" />
+  <xs:complexType name="CompLimits">
+    <xs:sequence>
+      <xs:element name="_x003C_AuthorizedOutlets_x003E_k__BackingField" nillable="true" type="tns:ArrayOfADGroupOutlet" />
+      <xs:element name="_x003C_BucketViewID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_LimitsPerGuest_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_LimitsPerTransaction_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_LimitsPerUser_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_MaxNegativeLimits_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_OverrideLimitsPerGuest_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_OverrideLimitsPerTransaction_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_OverrideLimitsPerUser_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_OverrideMaxNegativeLimits_x003E_k__BackingField" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompLimits" nillable="true" type="tns:CompLimits" />
+  <xs:complexType name="ArrayOfADGroupOutlet">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ADGroupOutlet" nillable="true" type="tns:ADGroupOutlet" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfADGroupOutlet" nillable="true" type="tns:ArrayOfADGroupOutlet" />
+  <xs:complexType name="ADGroupOutlet">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketViewID_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_OutletID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_OutletName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ADGroupOutlet" nillable="true" type="tns:ADGroupOutlet" />
+  <xs:complexType name="ArrayOfCompItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompItem" nillable="true" type="tns:CompItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompItem" nillable="true" type="tns:ArrayOfCompItem" />
+  <xs:complexType name="CompItem">
+    <xs:sequence>
+      <xs:element name="_x003C_Active_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_BucketViews_x003E_k__BackingField" nillable="true" type="tns:ArrayOfBucketViews" />
+      <xs:element name="_x003C_CMSCompID_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CustomerValue_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_Description_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_InternalValue_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_Name_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_OutletID_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_UserId_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompItem" nillable="true" type="tns:CompItem" />
+  <xs:complexType name="ArrayOfBucketViews">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BucketViews" nillable="true" type="tns:BucketViews" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBucketViews" nillable="true" type="tns:ArrayOfBucketViews" />
+  <xs:complexType name="BucketViews">
+    <xs:sequence>
+      <xs:element name="_x003C_BucketViewID_x003E_k__BackingField" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BucketViews" nillable="true" type="tns:BucketViews" />
+  <xs:complexType name="CompIssueInfo">
+    <xs:sequence>
+      <xs:element name="_x003C_ADGroupID_x003E_k__BackingField" type="xs:long" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" name="_x003C_ADGroupIDs_x003E_k__BackingField" nillable="true" type="q1:ArrayOflong" />
+      <xs:element name="_x003C_AutoSet_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_Comments_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CompCount_x003E_k__BackingField" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System" name="_x003C_CompIssueDTO_x003E_k__BackingField" nillable="true" type="q2:DateTimeOffset" />
+      <xs:element name="_x003C_CompItemId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_CompValue_x003E_k__BackingField" type="xs:decimal" />
+      <xs:element name="_x003C_HasDapOverridePermission_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" name="_x003C_InterfaceId_x003E_k__BackingField" type="q3:InterfacesEnum" />
+      <xs:element name="_x003C_OverrideTypeId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PasswordUsed_x003E_k__BackingField" nillable="true" type="xs:boolean" />
+      <xs:element name="_x003C_PlayerId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PropertyId_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ReasonId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_SupervisorAdGroupId_x003E_k__BackingField" type="xs:long" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" name="_x003C_SupervisorAdGroupIds_x003E_k__BackingField" nillable="true" type="q4:ArrayOflong" />
+      <xs:element name="_x003C_SupervisorComments_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_SupervisorUserId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_TourId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_UserId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_UserIp_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_UserPropertyId_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompIssueInfo" nillable="true" type="tns:CompIssueInfo" />
+  <xs:complexType name="CompIssueReversal">
+    <xs:sequence>
+      <xs:element name="_x003C_Amount_x003E_k__BackingField" nillable="true" type="xs:decimal" />
+      <xs:element name="_x003C_ApprovedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BeforeBalance_x003E_k__BackingField" nillable="true" type="xs:decimal" />
+      <xs:element name="_x003C_BucketViewId_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_Comments_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DefaultPropertyId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_ExternalTransactionDate_x003E_k__BackingField" nillable="true" type="xs:dateTime" />
+      <xs:element name="_x003C_ExternalTransactionId_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" name="_x003C_InterfaceId_x003E_k__BackingField" type="q5:InterfacesEnum" />
+      <xs:element name="_x003C_IsAccountFrozen_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_OutletId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_OverrideTypeId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element name="_x003C_ParentTransactionId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PlayerId_x003E_k__BackingField" type="xs:long" />
+      <xs:element name="_x003C_PostedBy_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ReasonId_x003E_k__BackingField" nillable="true" type="xs:long" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" name="_x003C_TransactionInitiator_x003E_k__BackingField" type="q6:TransactionInitiatorsEnum" />
+      <xs:element name="_x003C_UserId_x003E_k__BackingField" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompIssueReversal" nillable="true" type="tns:CompIssueReversal" />
+</xs:schema>

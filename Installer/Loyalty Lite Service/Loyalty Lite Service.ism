@@ -3481,7 +3481,7 @@ end function</td><td/><td/></row>
 		<col def="I4">ISAttributes</col>
 		<col def="S72">ISComponentSubFolder_</col>
 		<row><td>ati.loyalty.lite.update.zip1</td><td>WebServiceComponent</td><td>ATILOY~1.ZIP|ATI.Loyalty.Lite.Update.zip</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_RELEASE_FILES&gt;\ATI.Loyalty.Lite.Update.zip</td><td>1</td><td/></row>
-		<row><td>sidecarservice.svc</td><td>WebServiceComponent</td><td>SIDECA~1.SVC|SideCarService.svc</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_HALO.SIDECAR.SE_FILES&gt;\SideCarService.svc</td><td>1</td><td/></row>
+		<row><td>sidecarservice.svc</td><td>WebServiceComponent</td><td>SIDECA~1.SVC|ATILoyaltyLiteService.svc</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_HALO.SIDECAR.SE_FILES&gt;\ATILoyaltyLiteService.svc</td><td>1</td><td/></row>
 		<row><td>web.config</td><td>WebServiceComponent</td><td>WEB~1.CON|web.config</td><td>0</td><td/><td/><td/><td>1</td><td>&lt;PATH_TO_HALO.SIDECAR.SE_FILES&gt;\web.config</td><td>1</td><td/></row>
 	</table>
 
@@ -6251,7 +6251,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_WEBSITE_NAME_VALID</td><td>"False"</td><td/></row>
 		<row><td>InstallChoice</td><td>AR</td><td/></row>
 		<row><td>KBINSTALLED</td><td>FALSE</td><td/></row>
-		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>
+		<row><td>Manufacturer</td><td>##COMPANY_NAME##</td><td/></row>		
 		<row><td>NEW_WEBSITE</td><td>1</td><td/></row>
 		<row><td>NewProperty1</td><td>0</td><td/></row>
 		<row><td>NewProperty10</td><td>0</td><td/></row>

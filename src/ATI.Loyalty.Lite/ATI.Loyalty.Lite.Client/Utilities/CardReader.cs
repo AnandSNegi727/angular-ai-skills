@@ -1,5 +1,5 @@
 using ATI.Loyalty.Common.CardReader;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;

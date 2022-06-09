@@ -7,7 +7,7 @@ using System.Threading;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace HALo.SideCar.Client.AutoUpdater.BaseClasses
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.BaseClasses
 {
     internal class ConfigFileManager
     {

@@ -7,7 +7,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using HALo.SideCar.Client.BusinessLogics;
 using HALo.SideCar.Client.Entities;
 using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using System;
@@ -17,9 +17,9 @@ using System.Windows;
 using System.Windows.Controls;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using static System.String;
-using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
+using TransactionType = ATI.Loyalty.Lite.Entity.Enums.TransactionType;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPromoTransactions.xaml

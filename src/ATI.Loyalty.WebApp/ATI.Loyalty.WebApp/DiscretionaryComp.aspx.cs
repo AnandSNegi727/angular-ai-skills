@@ -1,6 +1,7 @@
 using Ati.Buckets.Models.BO.Comp;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
@@ -76,7 +77,7 @@ namespace ATI.Loyalty.WebApp
         {
             ResetAdtGroup();
 
-            var limits = BucketApiHandler.ApiAccess.GetADTLimitsByID(adtRangeGroupId);
+            var limits = ApiHelper.RestApiAccess.GetADTLimitsByID(adtRangeGroupId);
             AdtLimits = limits.Where(x => x.Active).OrderBy(x => x.ADTMin).ToList();
             txtADTRangeGroupName.Text = hdnAdtGroupName.Value;
             chkActive.Checked = AdtGroupRanges?.FirstOrDefault(x => x.ADTRangeGroupID == adtRangeGroupId)?.Active == true;
@@ -117,7 +118,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<ADTGroup> adtGroups = BucketApiHandler.ApiAccess.GetADTGroups();
+                List<ADTGroup> adtGroups = ApiHelper.RestApiAccess.GetADTGroups();
                 AdtGroupRanges = adtGroups;
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text))
                 {
@@ -353,7 +354,7 @@ namespace ATI.Loyalty.WebApp
                         Active = chkActive.Checked
                     };
 
-                    (bool isSuccess, string message) = BucketApiHandler.ApiAccess.AddOrUpdateADTLimits(one);
+                    (bool isSuccess, string message) = ApiHelper.RestApiAccess.AddOrUpdateADTLimits(one);
                     if (isSuccess)
                     {
                         SearchADTLevel();

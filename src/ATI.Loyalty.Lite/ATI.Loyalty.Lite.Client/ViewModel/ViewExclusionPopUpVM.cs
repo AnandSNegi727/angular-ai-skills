@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
 using Prism.Mvvm;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class ViewExclusionPopUpVM : BindableBase
     {
@@ -30,7 +30,7 @@ namespace HALo.SideCar.Client.ViewModel
         public ViewExclusionPopUpVM()
         {
             this.ConfirmationPopupVisibility = Visibility.Collapsed;
-            ClientManager manager = new Manager.ClientManager();
+            ClientManager manager = new ATI.Loyalty.Lite.Client.Manager.ClientManager();
             IsAuthorisationBoxVisible = Visibility.Collapsed;
             ADGroupFunctions function = ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper().Trim() == "SC_ADDCONFIGUREDEXCLUSIONPLAYER");
 

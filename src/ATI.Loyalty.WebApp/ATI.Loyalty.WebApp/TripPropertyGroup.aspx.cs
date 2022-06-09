@@ -36,6 +36,7 @@ namespace ATI.Loyalty.WebApp
                 if (!IsPostBack)
                 {                    
                     SearchTripPropertyGroup();
+                    chkPropertyGroupActive.Checked = true;
                     PopulateProperty(lstPropertyGroupsExclude);
                     lblTripPropertyGroupErrorMessage.Text = string.Empty;
                 }
@@ -70,7 +71,7 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.DataBind();
             PopulateProperty(lstPropertyGroupsExclude);
         }
-        private void PopulateProperty(ListBox lstBox)
+        private void PopulateProperty(ListBox lstBox, List<TripsModelsRef.Property> propertyIds = null)
         {
             short interfaceId = -1;
             List<Ati.Buckets.Models.BO.LoyaltyInterface> lstLoyaltyInterface = objPlayerManager.GetLoyaltyInterfaces();
@@ -78,10 +79,21 @@ namespace ATI.Loyalty.WebApp
             {
                 interfaceId = (Int16)lstLoyaltyInterface.Where(x => x.InterfaceName == "Trip").FirstOrDefault().InterfaceId;
             }
-            var dsProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
-            if (dsProperties != null && dsProperties.Tables != null && dsProperties.Tables.Count > 0)
+            List<TripsModelsRef.Property> availableProperties = objPlayerManager.GetAvailablePropertiesForPropertyGroups(interfaceId);
+            List<TripsModelsRef.Property> validAvailableProperties = availableProperties;
+            if (availableProperties != null && availableProperties.Any())
             {
-                lstBox.DataSource = dsProperties.SortDataSetByColumn("PropertyName");
+                if(propertyIds != null && propertyIds.Any())
+                {
+                    foreach(var property in propertyIds)
+                    {
+                        if(availableProperties.Where(x => x.PropertyId == property.PropertyId).Any())
+                        {
+                            validAvailableProperties = validAvailableProperties.Where(x => x.PropertyId != property.PropertyId).ToList();
+                        }
+                    }
+                }
+                lstBox.DataSource = validAvailableProperties.OrderBy(p => p.PropertyName);
                 lstBox.DataTextField = "PropertyName";
                 lstBox.DataValueField = "PropertyID";
                 lstBox.DataBind();
@@ -154,6 +166,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            ResetControls();
             SearchTripPropertyGroup();
         }
 
@@ -305,7 +318,7 @@ namespace ATI.Loyalty.WebApp
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            PopulateProperty(lstPropertyGroupsExclude);
+            PopulateProperty(lstPropertyGroupsExclude,tripPropertyGroup.PropertyGroupsProperties);
             lstPropertyGroupsInclude.DataSource = tripPropertyGroup.PropertyGroupsProperties;
             lstPropertyGroupsInclude.DataTextField = "PropertyName";
             lstPropertyGroupsInclude.DataValueField = "PropertyId";
@@ -333,9 +346,7 @@ namespace ATI.Loyalty.WebApp
                 if (result > 0)
                 {                    
                     SearchTripPropertyGroup();
-
-                    lstPropertyGroupSearch.SelectedValue = propertyGroups.ID != 0 ? propertyGroups.ID.ToString() : result.ToString();
-                    lstPropertyGroupSearch_SelectedIndexChanged(null, null);
+                    SetUpdatedValueInPropertyLbox(propertyGroups.Active, propertyGroups.ID != 0 ? propertyGroups.ID.ToString() : result.ToString());
 
                     lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripPropertyGroupErrorMessage.Text = Localize("PROPERTY_GROUP_SAVE_SUCCESS");
@@ -363,6 +374,44 @@ namespace ATI.Loyalty.WebApp
                 }
             }
         }
+
+        private void SetUpdatedValueInPropertyLbox(bool Active, string Id)
+        {
+            var SelectedFilter = (ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString());
+            switch(SelectedFilter)
+            {
+                case ActiveFilter.All:
+                    lstPropertyGroupSearch.SelectedValue = Id;
+                    lstPropertyGroupSearch_SelectedIndexChanged(null, null);
+                    break;
+
+                case ActiveFilter.Active:
+                    if(Active)
+                    {
+                        lstPropertyGroupSearch.SelectedValue = Id;
+                        lstPropertyGroupSearch_SelectedIndexChanged(null, null);
+                    }
+                    else
+                    {
+                        ResetControls();
+                    }
+                    break;
+
+                case ActiveFilter.Inactive:
+                    if(!Active)
+                    {
+                        lstPropertyGroupSearch.SelectedValue = Id;
+                        lstPropertyGroupSearch_SelectedIndexChanged(null, null);
+                    }
+                    else
+                    {
+                        ResetControls();
+                    }
+                    break;
+            }            
+        }
+
+
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
         {
             bool ParseSucess = false;

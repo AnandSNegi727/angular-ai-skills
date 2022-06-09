@@ -7,16 +7,16 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using HALo.SideCar.Client.Utilities;
 using HALo.SideCar.Entity;
-using HALo.SideCar.Entity.Enum;
+using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Common.Shared.Enum;
-using dataAccess = HALo.SideCar.Business.HALoSideCarDataAccess;
+using dataAccess = HALo.SideCar.Business.ATILoyaltyLiteDataAccess;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
-    public delegate bool LinkPlayerdel(LinkInfo objLinkinfo, HALo.SideCar.Client.Manager.ClientManager.OverRideType overRideType);
+    public delegate bool LinkPlayerdel(LinkInfo objLinkinfo, ATI.Loyalty.Lite.Client.Manager.ClientManager.OverRideType overRideType);
     public delegate List<PlayerSearch> PlayerSearchListdel(PlayerInfo Player);
     public delegate PlayerInf PlayerInfdel(string universalplayerid);
     /// <summary>

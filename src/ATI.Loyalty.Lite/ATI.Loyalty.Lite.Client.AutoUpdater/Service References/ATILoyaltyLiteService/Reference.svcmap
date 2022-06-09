@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="429d67f7-1476-46ac-9c7b-d09fbfc9b16a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:35319/ATILoyaltyLiteService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ATILoyaltyLiteService.xsd" MetadataType="Schema" ID="5a78df53-f769-4115-b845-a9247f36f311" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd25" />
+    <MetadataFile FileName="ATILoyaltyLiteService1.xsd" MetadataType="Schema" ID="97acea5f-1a6b-41f8-81e0-8e88a002c12d" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ATILoyaltyLiteService2.xsd" MetadataType="Schema" ID="05e67a0d-d77d-4008-8c42-63ed05be19a9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd24" />
+    <MetadataFile FileName="ATILoyaltyLiteService3.xsd" MetadataType="Schema" ID="fb3d7459-4f3f-4f74-8898-6384fc8571e9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd23" />
+    <MetadataFile FileName="ATILoyaltyLiteService.wsdl" MetadataType="Wsdl" ID="271aa59b-b2cc-458a-876c-c9265de55826" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?wsdl" />
+    <MetadataFile FileName="ATILoyaltyLiteService.disco" MetadataType="Disco" ID="f7524e3f-0eff-40dc-bcaa-eea5b44eb8d8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?disco" />
+    <MetadataFile FileName="ATILoyaltyLiteService4.xsd" MetadataType="Schema" ID="fe093b7f-2415-44cf-b28f-073de111b6f1" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd17" />
+    <MetadataFile FileName="ATILoyaltyLiteService5.xsd" MetadataType="Schema" ID="3cad5422-1724-4ba6-9905-bbcd7f21aef0" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd27" />
+    <MetadataFile FileName="ATILoyaltyLiteService6.xsd" MetadataType="Schema" ID="c70aef50-dcee-4b27-8943-d9c5fc255a61" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ATILoyaltyLiteService7.xsd" MetadataType="Schema" ID="b16a0512-84ad-4168-b1ac-feb4a1f1626f" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ATILoyaltyLiteService8.xsd" MetadataType="Schema" ID="352d45a2-7dd6-4116-bb6d-9eb2f677af3d" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ATILoyaltyLiteService9.xsd" MetadataType="Schema" ID="419f4189-18d3-4dcf-977f-1f5751d0fe43" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd6" />
+    <MetadataFile FileName="ATILoyaltyLiteService10.xsd" MetadataType="Schema" ID="e3d660cd-b1db-4c82-ae23-af4ffff39ad9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ATILoyaltyLiteService11.xsd" MetadataType="Schema" ID="f75bf844-ab89-4280-b4d0-ce7ec95032ee" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ATILoyaltyLiteService12.xsd" MetadataType="Schema" ID="091f6a06-18b9-4532-a0e0-ad6bcb36f4a8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ATILoyaltyLiteService13.xsd" MetadataType="Schema" ID="1143aa9d-eef5-468e-b465-a673ac2cd50b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ATILoyaltyLiteService14.xsd" MetadataType="Schema" ID="28ee9ecf-2b70-43d9-b40f-86f8af59d6e3" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd9" />
+    <MetadataFile FileName="ATILoyaltyLiteService15.xsd" MetadataType="Schema" ID="43f0ed00-719a-4681-8ca2-8500ba8d3c6b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd8" />
+    <MetadataFile FileName="ATILoyaltyLiteService16.xsd" MetadataType="Schema" ID="387823e8-ee1a-4f21-ba1a-835dc319b5d3" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd19" />
+    <MetadataFile FileName="ATILoyaltyLiteService17.xsd" MetadataType="Schema" ID="2e7045eb-d971-42a0-8fc4-3144917fcba6" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd18" />
+    <MetadataFile FileName="ATILoyaltyLiteService18.xsd" MetadataType="Schema" ID="da54137c-2e6a-4d2d-8ef5-5b5375528176" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd29" />
+    <MetadataFile FileName="ATILoyaltyLiteService19.xsd" MetadataType="Schema" ID="286c1502-53a9-421f-a237-338b5be5cc5b" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd28" />
+    <MetadataFile FileName="ATILoyaltyLiteService20.xsd" MetadataType="Schema" ID="fd650e1e-42c6-4196-bde1-af293afff150" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd12" />
+    <MetadataFile FileName="ATILoyaltyLiteService21.xsd" MetadataType="Schema" ID="948b8d7b-0206-482b-8dd6-c21b318bf84e" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd11" />
+    <MetadataFile FileName="ATILoyaltyLiteService22.xsd" MetadataType="Schema" ID="554cc7ac-bfd5-4f2f-8bf4-4a922f1de5f8" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd22" />
+    <MetadataFile FileName="ATILoyaltyLiteService23.xsd" MetadataType="Schema" ID="e112533e-5f84-4efa-9fe6-757466659610" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd10" />
+    <MetadataFile FileName="ATILoyaltyLiteService24.xsd" MetadataType="Schema" ID="01c8127e-4251-4812-9dc4-4d6cbb979b55" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd21" />
+    <MetadataFile FileName="ATILoyaltyLiteService25.xsd" MetadataType="Schema" ID="fb0b7689-1992-4d85-badd-948c995d42a5" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd30" />
+    <MetadataFile FileName="ATILoyaltyLiteService26.xsd" MetadataType="Schema" ID="ecb09e96-6f4e-4789-90db-1d0673479dab" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd20" />
+    <MetadataFile FileName="ATILoyaltyLiteService27.xsd" MetadataType="Schema" ID="330ef583-01dd-4491-ab53-9212e7d0e7c9" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd16" />
+    <MetadataFile FileName="ATILoyaltyLiteService28.xsd" MetadataType="Schema" ID="fd41ce63-0e3c-468a-badd-e9148c2b8145" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd15" />
+    <MetadataFile FileName="ATILoyaltyLiteService29.xsd" MetadataType="Schema" ID="47b86452-7746-4504-a33f-9f132301b4b2" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd26" />
+    <MetadataFile FileName="ATILoyaltyLiteService30.xsd" MetadataType="Schema" ID="dbc4e8e5-f55f-4818-8b3b-c7ad7bcd787e" SourceId="1" SourceUrl="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd14" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

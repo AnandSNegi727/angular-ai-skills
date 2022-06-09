@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlGuestPreferencesPreview.xaml
@@ -24,21 +24,21 @@ namespace HALo.SideCar.Client.UserControls
         {
             InitializeComponent();
         }
-        public List<Entity.CurrentPreferenceDetails> CurrentPreferenceDetails
+        public List<HALo.SideCar.Entity.CurrentPreferenceDetails> CurrentPreferenceDetails
         {
-            get { return (List<Entity.CurrentPreferenceDetails>)GetValue(PreferencesEntryProperty); }
+            get { return (List<HALo.SideCar.Entity.CurrentPreferenceDetails>)GetValue(PreferencesEntryProperty); }
             set { SetValue(PreferencesEntryProperty, value); }
         }
 
         public static readonly DependencyProperty PreferencesEntryProperty =
-            DependencyProperty.Register("CurrentPreferenceDetails", typeof(List<Entity.CurrentPreferenceDetails>), typeof(uctlGuestPreferencesPreview), new FrameworkPropertyMetadata(OnPreferenceChanged));
+            DependencyProperty.Register("CurrentPreferenceDetails", typeof(List<HALo.SideCar.Entity.CurrentPreferenceDetails>), typeof(uctlGuestPreferencesPreview), new FrameworkPropertyMetadata(OnPreferenceChanged));
 
         private static void OnPreferenceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((uctlGuestPreferencesPreview)d).LoadItem((List<Entity.CurrentPreferenceDetails>)e.NewValue);
+            ((uctlGuestPreferencesPreview)d).LoadItem((List<HALo.SideCar.Entity.CurrentPreferenceDetails>)e.NewValue);
         }
 
-        private void LoadItem(List<Entity.CurrentPreferenceDetails> entries)
+        private void LoadItem(List<HALo.SideCar.Entity.CurrentPreferenceDetails> entries)
         {
             try
             {

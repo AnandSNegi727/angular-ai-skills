@@ -53,7 +53,7 @@
                 <div class="col-2 col-md-2">
                 </div>
                 <div class="col-5 col-md-5">
-                    <asp:Label ID="lblDisplay" runat="server" Text="Display"></asp:Label>
+                    <asp:Label ID="lblDisplay" runat="server" Text="Display" ToolTip="Maximum 12 datapoints allowed"></asp:Label>
                 </div>
             </div>
             <div class="row">
@@ -85,7 +85,7 @@
                 </div>
                 <div class="col-4 col-md-4">
                     <asp:TextBox ID="txtDisplay" onsearch="SearchMechanism('TripViewsIncluded')" onkeyup="SearchMechanism('TripViewsIncluded')" TextMode="Search" CssClass="form-control form-control-sm" MaxLength="80"
-                        runat="server" placeholder="Search"></asp:TextBox>
+                        runat="server" placeholder="Search" ></asp:TextBox>
                     <asp:ListBox ID="lstDisplay" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                 </div>
                 <div class="col-2 col-md-2">

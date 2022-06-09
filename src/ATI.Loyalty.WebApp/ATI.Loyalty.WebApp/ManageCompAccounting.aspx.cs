@@ -35,6 +35,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using TransactionType = Entity.Enums.TransactionType;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -670,7 +671,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (CompItems == null)
                 {
-                    CompItems = BucketApiHandler.ApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
+                    CompItems = ApiHelper.RestApiAccess.GetCompItems()?.Where(c => c.Active).ToList();
                 }
                 if (CompItems != null)
                 {

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+  <xs:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" />
+  <xs:complexType name="AdjustmentRequestMessage">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" base="q1:RequestMessage">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ADGroupIDs" nillable="true" type="q2:ArrayOflong" />
+          <xs:element minOccurs="0" name="AdGroupId" type="xs:long" />
+          <xs:element minOccurs="0" name="AllowComps" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="ApprovedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Balance" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="BucketAwardID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="BucketId" type="xs:int" />
+          <xs:element minOccurs="0" name="BucketViewId" type="xs:int" />
+          <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CompCount" type="xs:int" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="CompIssueDTO" nillable="true" type="q3:DateTimeOffset" />
+          <xs:element minOccurs="0" name="CompItemId" type="xs:long" />
+          <xs:element minOccurs="0" name="DefaultPropertyId" nillable="true" type="xs:long" />
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDTO" nillable="true" type="q4:DateTimeOffset" />
+          <xs:element minOccurs="0" name="ExternalTransactionDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ExternalTransactionId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="HasDapOverridePermission" type="xs:boolean" />
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="InterfaceId" type="q5:InterfacesEnum" />
+          <xs:element minOccurs="0" name="IsDcomp" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsVoid" type="xs:boolean" />
+          <xs:element minOccurs="0" name="MachineId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="Memo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OldSalt" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="OldSauron" nillable="true" type="xs:base64Binary" />
+          <xs:element minOccurs="0" name="OutletId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="OverrideTypeId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="ParentTransactionId" type="xs:long" />
+          <xs:element minOccurs="0" name="PasswordUsed" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PatronAdjustmentId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="PlayerId" type="xs:long" />
+          <xs:element minOccurs="0" name="PostedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PropertyGroupList" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PropertyId" type="xs:long" />
+          <xs:element minOccurs="0" name="RatingID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="ReasonID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="RuleID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="SupervisorAdGroupId" type="xs:long" />
+          <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SupervisorAdGroupIds" nillable="true" type="q6:ArrayOflong" />
+          <xs:element minOccurs="0" name="SupervisorComments" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SupervisorUserId" type="xs:long" />
+          <xs:element minOccurs="0" name="TourId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="TransId" nillable="true" type="xs:long" />
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionInitiatorId" type="q7:TransactionInitiatorsEnum" />
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionInitiatorStatusId" type="q8:TransactionInitiatorStatusEnum" />
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionTypeId" type="q9:TransactionTypesEnum" />
+          <xs:element minOccurs="0" name="UserId" type="xs:long" />
+          <xs:element minOccurs="0" name="UserIp" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AdjustmentRequestMessage" nillable="true" type="tns:AdjustmentRequestMessage" />
+  <xs:complexType name="PromoAdjustmentRequestMessage">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q10="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" base="q10:RequestMessage">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AdGroupId" type="xs:long" />
+          <xs:element minOccurs="0" name="AdjustmentAmount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="ApprovedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BucketID" type="xs:int" />
+          <xs:element minOccurs="0" name="BucketViewID" type="xs:int" />
+          <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DefaultPropertyId" nillable="true" type="xs:long" />
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="ExpirationDTO" nillable="true" type="q11:DateTimeOffset" />
+          <xs:element minOccurs="0" name="ExternalTransactionDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ExternalTransactionId" nillable="true" type="xs:string" />
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="InterfaceId" type="q12:InterfacesEnum" />
+          <xs:element minOccurs="0" name="IsDefaultExpiration" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsUniversalPromo" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsVoid" type="xs:boolean" />
+          <xs:element minOccurs="0" name="MachineId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="OfferId" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="OverrideTypeId" type="xs:long" />
+          <xs:element minOccurs="0" name="PasswordUsed" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PatronAdjustmentId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="PlayerID" type="xs:long" />
+          <xs:element minOccurs="0" name="PostedBy" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PropertyGroupList" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PropertyID" type="xs:long" />
+          <xs:element minOccurs="0" name="RatingID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="ReasonID" nillable="true" type="xs:long" />
+          <xs:element minOccurs="0" name="TourId" nillable="true" type="xs:long" />
+          <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionInitiatorId" type="q13:TransactionInitiatorsEnum" />
+          <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" minOccurs="0" name="TransactionTypeId" type="q14:TransactionTypesEnum" />
+          <xs:element minOccurs="0" name="UserId" type="xs:int" />
+          <xs:element minOccurs="0" name="UserIp" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PromoAdjustmentRequestMessage" nillable="true" type="tns:PromoAdjustmentRequestMessage" />
+</xs:schema>
