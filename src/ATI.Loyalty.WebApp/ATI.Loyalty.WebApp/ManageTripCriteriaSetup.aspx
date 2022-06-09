@@ -109,7 +109,7 @@
 
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandName="City" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandArgument="City" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                             </div>
                                                             <div class="form-group text-center">
