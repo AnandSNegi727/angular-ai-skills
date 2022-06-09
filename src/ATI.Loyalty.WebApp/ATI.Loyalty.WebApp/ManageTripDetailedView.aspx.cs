@@ -113,12 +113,12 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
 
-                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewProertySettingKey)))
+                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey)))
                     {
                         foreach (ListItem property in ddlPropertyGroup.Items)
                         {
                             bool IsPropertySelected = false;
-                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewProertySettingKey) && x.SettingValue.Equals(property.Value));
+                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey) && x.SettingValue.Equals(property.Value));
                             property.Selected = IsPropertySelected;
                         }
                     }
@@ -570,7 +570,7 @@ namespace ATI.Loyalty.WebApp
 
                         new TripConfigurationSetting
                         {
-                            SettingKey = AppConstants.SummaryViewProertySettingKey,
+                            SettingKey = AppConstants.SummaryViewPropertySettingKey,
                             SettingValue = propertyId.PropertyId.ToString(),
                             TripConfigurationType = AppConstants.DetailViewIdentifier
                         });
