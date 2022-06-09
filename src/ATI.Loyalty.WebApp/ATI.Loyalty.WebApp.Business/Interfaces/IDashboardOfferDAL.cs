@@ -149,5 +149,23 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
          int USP_UC_PL_Offer_Update(long offerID, long playerOfferId, long playerId, string userId, int status, DateTime transactionDate);
 
+        /// <summary>
+        /// this method assign an offer to multiple players based on playerIds
+        /// </summary>
+        /// <param name="patronOffer"></param>
+        /// <returns></returns>
+        DataSet USP_PlayerOfferBulkUpload_Ins(PatronOffer patronOffer);
+
+        /// <summary>
+        /// remove an offer assigned to multiple players
+        /// </summary>
+        /// <param name="offerMasterId"></param>
+        /// <param name="playerIds"></param>
+        /// <param name="updatedBy"></param>
+        /// <param name="sourcePropertyID"></param>
+        /// <param name="authorizerID"></param>
+        /// <returns>data set containing the errors during the removal </returns>
+        DataSet USP_PlayerOfferBulk_upd(long offerMasterId,DataTable playerIds, string updatedBy, long? sourcePropertyID, string authorizerID,string assignmentSource);
+
     }
 }
