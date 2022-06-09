@@ -46,37 +46,47 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            BindAndResetPageControls();
+            BindAndResetPageControls(new TripDetailedView());
         }
 
         protected void ddlDateRange_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtDateRngInput.Text = string.Empty;
-            txtDateRngInput.Visible = false;
-
-            if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                txtDateRngInput.Visible = true;
-                txtDateRngInput.Attributes.Add("placeholder", "Range 1-550");
-                hdnMaxValue.Value = "550";
-            }
-            else if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                txtDateRngInput.Visible = true;
-                txtDateRngInput.Attributes.Add("placeholder", "Range 1-18");
-                hdnMaxValue.Value = "18";
-            }
-            else if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
-            {
-                txtDateRngInput.Visible = true;
-                txtDateRngInput.Attributes.Add("placeholder", "Range 1 - 999");
-                hdnMaxValue.Value = "999";
-            }
+            dvDteRnge.Visible = false;
+            ClearSearchBoxAndMsg();
+            SetDateRangeInputFieldAttributes(ddlDateRange.SelectedItem.Text);
         }
         #endregion
 
         #region " Page level functions "
-
+        private void ClearSearchBoxAndMsg()
+        {
+            txtDtaPntNotIncluded.Text = String.Empty;
+            txtDtaPntIncluded.Text = String.Empty;
+            lblErrorMsg.Text = String.Empty;
+        }
+        private void SetDateRangeInputFieldAttributes(string ddlSelectedItemText)
+        {
+            //Last trips(Range 1 - 999), Last days(Range 1 - 550), Last months(Range 1 - 18), MTD, YTD, LTD(18months)
+            if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                dvDteRnge.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-550");
+                hdnMaxValue.Value = "550";
+            }
+            else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                dvDteRnge.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-18");
+                hdnMaxValue.Value = "18";
+            }
+            else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
+            {
+                dvDteRnge.Visible = true;
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1 - 999");
+                hdnMaxValue.Value = "999";
+            }
+        }
         private void BindAndResetPageControls(TripDetailedView tripDetailedView = null)
         {
             ResetAllControls();
@@ -96,7 +106,8 @@ namespace ATI.Loyalty.WebApp
             txtDtaPntNotIncluded.Text = String.Empty;
             txtDtaPntIncluded.Text = String.Empty;
             txtDateRngInput.Text = string.Empty;
-            txtDateRngInput.Visible = false;
+            dvDteRnge.Visible = false;
+            lblErrorMsg.Text = String.Empty;
         }
 
         private void BindPropertyGroup(List<TripConfigurationSetting> tripConfigurations = null)
@@ -206,14 +217,14 @@ namespace ATI.Loyalty.WebApp
                     foreach (ListItem item in ddlDateRange.Items)
                     {
                         dateRangeInputValue = tripPeriodMappings.FirstOrDefault(x => x.TripPeriodAttributeID == Convert.ToByte(item.Value))?.Value1;
-                        if (!string.IsNullOrEmpty(dateRangeInputValue))
+                        if (!string.IsNullOrEmpty(dateRangeInputValue) && !dateRangeInputValue.Equals(0))
                         {
-                            txtDateRngInput.Visible = true;
                             dateRangeValue = item.Value;
                             break;
                         }
                     }
                     ddlDateRange.SelectedValue = dateRangeValue;
+                    SetDateRangeInputFieldAttributes(ddlDateRange.SelectedItem.Text);
                     txtDateRngInput.Text = dateRangeInputValue;
                 }
             }
@@ -229,7 +240,6 @@ namespace ATI.Loyalty.WebApp
             {
                 List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPntType);
 
-                pnlTrpDtaPnt.Enabled = (tripDataPoints.Count > 0);
                 lstDtaPntNotIncluded.Items.Clear();
                 if (tripDataPoints != null && tripDataPoints.Count != 0)
                 {
@@ -272,6 +282,7 @@ namespace ATI.Loyalty.WebApp
 
         private void MoveUp()
         {
+            ClearSearchBoxAndMsg();
             if (lstDtPntIncluded.Items.Count == 1)
             {
                 return;
@@ -315,6 +326,7 @@ namespace ATI.Loyalty.WebApp
 
         private void MoveDown()
         {
+            ClearSearchBoxAndMsg();
             if (lstDtPntIncluded.Items.Count == 1)
             {
                 return;
@@ -359,15 +371,33 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                ClearSearchBoxAndMsg();
                 if (isAdd)// means if you add items to the right box
                 {
+                    if ((lstDtaPntNotIncluded.GetSelectedIndices().Count() + lstDtPntIncluded.Items.Count) > AppConstants.DetailViewMaxDataPointAllowed)
+                    {
+                        lblErrorMsg.Text = "Maximum Number of Datapoints Allowed : 20";
+                        lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                        lstDtaPntNotIncluded.ClearSelection();
+                        return;
+                    }
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         if (lstDtaPntNotIncluded.Items[i].Selected)
                         {
-                            lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
-                            lstDtPntIncluded.ClearSelection();
-                            lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
+                            if (lstDtPntIncluded.Items.Count >= AppConstants.DetailViewMaxDataPointAllowed)
+                            {
+                                lblErrorMsg.Text = "Maximum Number of Datapoints Allowed : 20";
+                                lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                                lstDtaPntNotIncluded.ClearSelection();
+                                return;
+                            }
+                            else
+                            {
+                                lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
+                                lstDtPntIncluded.ClearSelection();
+                                lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
+                            }
                         }
                     }
                 }
@@ -394,8 +424,17 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                ClearSearchBoxAndMsg();
                 if (isAddAll)// means if you add ALL items to the right box
                 {
+                    if (lstDtaPntNotIncluded.Items.Count > AppConstants.DetailViewMaxDataPointAllowed
+                        || lstDtPntIncluded.Items.Count == AppConstants.DetailViewMaxDataPointAllowed
+                        || (lstDtaPntNotIncluded.Items.Count + lstDtPntIncluded.Items.Count) > AppConstants.DetailViewMaxDataPointAllowed)
+                    {
+                        lblErrorMsg.Text = "Maximum Number of Datapoints Allowed : 20";
+                        lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                        return;
+                    }
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
@@ -517,6 +556,10 @@ namespace ATI.Loyalty.WebApp
             {
                 dateRange = txtDateRngInput.Text;
             }
+            else
+            {
+                dateRange = "0";
+            }
 
             return dateRange;
         }
@@ -624,16 +667,17 @@ namespace ATI.Loyalty.WebApp
             if (GetSelectedPropertyGroups().Count == 0)
             {
                 isValidated = false;
-                errorMsg = "Please select atleast one property group.";
+                errorMsg = "Please select at least one property.";
                 return isValidated;
             }
-            else if (GetSelectedRatingTypes().Count == 0)
+            if (GetSelectedRatingTypes().Count == 0)
             {
                 isValidated = false;
-                errorMsg = "Please select atlest one rating type.";
+                errorMsg = "Please select at least one rating type.";
                 return isValidated;
             }
-            else if (string.IsNullOrEmpty(GetDateRangeInputValue(ddlDateRange.SelectedItem.Text)))
+            string dateRangeVlue = GetDateRangeInputValue(ddlDateRange.SelectedItem.Text);
+            if (string.IsNullOrEmpty(dateRangeVlue) && !dateRangeVlue.Equals("0"))
             {
                 isValidated = false;
                 errorMsg = "Please enter date range input value.";
@@ -642,7 +686,7 @@ namespace ATI.Loyalty.WebApp
             if (lstDtPntIncluded.Items.Count == 0)
             {
                 isValidated = false;
-                errorMsg = "Please select atleast one data point.";
+                errorMsg = "Please select at least one data point.";
                 return isValidated;
             }
             return isValidated;
@@ -682,7 +726,7 @@ namespace ATI.Loyalty.WebApp
             long result = ApiHelper.RestApiAccess.CreateUpdateTripDetail(tripDetailedView);
             if (result == -1)
             {
-                lblErrorMsg.Text = "Trip detailed saved successfully.";
+                lblErrorMsg.Text = "trip detailed view saved successfully.";
                 lblErrorMsg.ForeColor = System.Drawing.Color.Green;
             }
             else
