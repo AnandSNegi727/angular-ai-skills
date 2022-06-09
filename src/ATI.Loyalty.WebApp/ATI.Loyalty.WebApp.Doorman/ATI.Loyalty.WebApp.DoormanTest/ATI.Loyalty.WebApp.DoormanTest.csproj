@@ -3140,7 +3140,7 @@
     <Content Include="Site.Master" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
+        <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
       <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
       <Name>ATI.Loyalty.WebApp.Business</Name>
     </ProjectReference>
