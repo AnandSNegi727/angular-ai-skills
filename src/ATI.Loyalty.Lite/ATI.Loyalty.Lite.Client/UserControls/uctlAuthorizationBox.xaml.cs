@@ -5,10 +5,11 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using ATI.Loyalty.Lite.Client.Manager;
 using System.ComponentModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.Collections.Generic;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

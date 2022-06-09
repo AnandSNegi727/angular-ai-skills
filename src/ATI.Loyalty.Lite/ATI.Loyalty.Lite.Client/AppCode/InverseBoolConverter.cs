@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Windows.Data;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     public class InverseBoolConverter : IValueConverter
     {

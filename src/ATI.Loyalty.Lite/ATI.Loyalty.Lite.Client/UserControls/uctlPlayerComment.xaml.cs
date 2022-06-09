@@ -4,9 +4,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -291,7 +292,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (e.AddedItems != null && e.AddedItems.Count > 0)
             {
                 ChangeMode(Mode.View);
-                HALo.SideCar.Entity.Comment comment = (HALo.SideCar.Entity.Comment)e.AddedItems[0];
+                ATI.Loyalty.Lite.Entity.Comment comment = (ATI.Loyalty.Lite.Entity.Comment)e.AddedItems[0];
                 lstComments.ItemsSource = comment.CommentEntry;
                 comboPriority.SelectedValue = comment.PriorityID;
                 ExpirationDateEditor.Text = comment.ExpireDate.ToShortDateString();

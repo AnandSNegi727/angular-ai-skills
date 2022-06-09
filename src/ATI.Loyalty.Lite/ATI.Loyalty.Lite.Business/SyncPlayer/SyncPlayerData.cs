@@ -18,9 +18,10 @@ using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Business;
 using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using static HALo.SideCar.Entity.Constants;
+using ATI.Loyalty.Lite.Entity;
+using static ATI.Loyalty.Lite.Entity.Constants;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace BUSINESS.SyncPlayer

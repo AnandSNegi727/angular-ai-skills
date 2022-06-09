@@ -4,7 +4,7 @@ using System.Drawing.Printing;
 using System.Text;
 using namespace_PADLL_DOT_NET;  // Remeber we need PADLL.DLL as well
 
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
     /// <summary>
     /// kiTX series Printer Wrapper class

@@ -13,7 +13,8 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client
 {
@@ -587,7 +588,7 @@ namespace ATI.Loyalty.Lite.Client
         /// <value>
         /// The type of the address.
         /// </value>
-        public static List<HALo.SideCar.Entity.AddressType> AddressType { get; set; } = new List<HALo.SideCar.Entity.AddressType>();
+        public static List<ATI.Loyalty.Lite.Entity.AddressType> AddressType { get; set; } = new List<ATI.Loyalty.Lite.Entity.AddressType>();
         /// <summary>
         /// Gets or sets the type of the enrollment.
         /// </summary>

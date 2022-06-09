@@ -6,9 +6,10 @@ using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -383,7 +384,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (AddressTypeComboBox.SelectedValue != null && AddressTypeComboBox.SelectedIndex != -1)
             {
-                List<HALo.SideCar.Entity.AddressType> address = clientManager.GetAddressTypeList(ClientManager.PropertyID, null);
+                List<ATI.Loyalty.Lite.Entity.AddressType> address = clientManager.GetAddressTypeList(ClientManager.PropertyID, null);
                 string AddressType = string.Empty;
                 var AddressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(AddressTypeComboBox.SelectedValue));
                 if (AddressMasterTypeId != null)

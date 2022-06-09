@@ -6,7 +6,7 @@
              mc:Ignorable="d"
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              xmlns:igDP="http://infragistics.com/DataPresenter" 
-             xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              Height="Auto" Width="900" d:DesignWidth="900" Background="Transparent" Loaded="UserControl_Loaded"
              xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"   
              >

@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public class CardReader
     {

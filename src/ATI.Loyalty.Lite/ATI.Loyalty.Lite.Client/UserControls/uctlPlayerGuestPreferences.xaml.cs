@@ -5,9 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -355,7 +356,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             if (e.AddedItems != null && e.AddedItems.Count > 0)
             {
                 ChangeMode(Mode.View);
-                HALo.SideCar.Entity.PreferenceEntity comment = (HALo.SideCar.Entity.PreferenceEntity)e.AddedItems[0];
+                ATI.Loyalty.Lite.Entity.PreferenceEntity comment = (ATI.Loyalty.Lite.Entity.PreferenceEntity)e.AddedItems[0];
                 lstPreferences.ItemsSource = comment.CurrentPreferenceDetails;
                 changePropertyByInteraction = false;
                 comboPropertyType.SelectedValue = comment.PropertyID;
@@ -402,8 +403,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (e.AddedItems != null && e.AddedItems.Count > 0)
             {
-                ClientManager.PrefernceEntryID = ((HALo.SideCar.Entity.CurrentPreferenceDetails)(((object[])(e.AddedItems))[0])).PreferenceEntryID;
-                ClientManager.PrefernceID = ((HALo.SideCar.Entity.CurrentPreferenceDetails)(((object[])(e.AddedItems))[0])).PreferenceID;
+                ClientManager.PrefernceEntryID = ((ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails)(((object[])(e.AddedItems))[0])).PreferenceEntryID;
+                ClientManager.PrefernceID = ((ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails)(((object[])(e.AddedItems))[0])).PreferenceID;
                 CurrentPreferenceDetails commentEntry = lstPreferences.SelectedItem as CurrentPreferenceDetails;
                 IsValidateAdGroup();
                 SetPermissions();

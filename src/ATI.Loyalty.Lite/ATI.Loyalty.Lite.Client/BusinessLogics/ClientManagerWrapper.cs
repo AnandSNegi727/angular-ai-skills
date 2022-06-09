@@ -1,16 +1,17 @@
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using System;
 using System.Collections.Generic;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.SideCar.Client.BusinessLogics
+namespace ATI.Loyalty.Lite.Client.BusinessLogics
 {
     /// <summary>
     /// Client Manager Wrapper
     /// </summary>
-    /// <seealso cref="HALo.SideCar.Client.Interfaces.IClientManagerWrapper" />
+    /// <seealso cref="ATI.Loyalty.Lite.Client.Interfaces.IClientManagerWrapper" />
     public class ClientManagerWrapper : IClientManagerWrapper
     {
         #region Variable Declaration

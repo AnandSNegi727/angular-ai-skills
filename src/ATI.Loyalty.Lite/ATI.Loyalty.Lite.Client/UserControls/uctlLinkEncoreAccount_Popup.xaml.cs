@@ -8,7 +8,7 @@ using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Common.CardReader.Factory;
 using ATI.Loyalty.Common.CardReader.Serial;
 using ATI.Loyalty.Common.CardReader.Parser;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System.Windows.Media;
 using System.Data;
 

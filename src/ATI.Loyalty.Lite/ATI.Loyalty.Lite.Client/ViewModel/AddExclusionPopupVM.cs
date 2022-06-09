@@ -10,10 +10,10 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using ATI.Loyalty.Lite.Client;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-
+using ATI.Loyalty.Lite.Entity;
 namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class AddExclusionPopupVM : ViewModelBase

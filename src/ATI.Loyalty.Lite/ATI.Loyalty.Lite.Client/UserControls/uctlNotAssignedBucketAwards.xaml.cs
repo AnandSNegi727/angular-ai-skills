@@ -1,7 +1,7 @@
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

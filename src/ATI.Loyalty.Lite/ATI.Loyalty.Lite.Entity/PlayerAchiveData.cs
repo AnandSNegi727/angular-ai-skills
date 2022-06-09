@@ -1,6 +1,6 @@
 using System;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [Serializable]
     public class PlayerAchiveData

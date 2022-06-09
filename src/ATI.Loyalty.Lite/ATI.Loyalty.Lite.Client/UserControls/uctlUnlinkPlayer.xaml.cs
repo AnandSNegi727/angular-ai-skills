@@ -8,11 +8,11 @@ using System.Windows.Input;
 using System.Windows.Media;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
-using dataAccess = HALo.SideCar.Business.ATILoyaltyLiteDataAccess;
-
+using dataAccess = ATI.Loyalty.Lite.Business.ATILoyaltyLiteDataAccess;
+using ATI.Loyalty.Lite.Entity;
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public delegate bool UnLinkPlayerdel(LinkInfo objLinkinfo, ATI.Loyalty.Lite.Client.Manager.ClientManager.OverRideType overRideType);

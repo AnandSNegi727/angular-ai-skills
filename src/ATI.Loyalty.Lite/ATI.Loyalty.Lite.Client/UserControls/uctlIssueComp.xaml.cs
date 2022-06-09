@@ -8,8 +8,8 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Business.Enums;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
@@ -25,7 +25,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
-using PropertyInfo = HALo.SideCar.Entity.PropertyInfo;
+using PropertyInfo = ATI.Loyalty.Lite.Entity.PropertyInfo;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -653,7 +654,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             if (cmbCompType.ItemsSource != null && cmbCompType.SelectedValue != null)
             {
-                if (((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID.Equals(0)) return;
+                if (((ATI.Loyalty.Lite.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID.Equals(0)) return;
                 IsLoad = true;
                 ResetControls(true);
                 BindOutlets();
@@ -989,7 +990,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 if (cmbCompType.ItemsSource != null)
                 {
-                    var outletTypeId = ((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
+                    var outletTypeId = ((ATI.Loyalty.Lite.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     var propertyId = Convert.ToInt64(cmbProperty.SelectedValue);
                     var lstOutlets = new List<Outlet>();
 
@@ -1635,7 +1636,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     App.CompValue = totalCompValue;
                     App.CompItemId = selectedCompItem.ID;
                     App.OutletId = outletId;
-                    App.CompTypeId = ((HALo.SideCar.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
+                    App.CompTypeId = ((ATI.Loyalty.Lite.Entity.TypeInfo)cmbCompType.SelectedValue).TypeID;
                     ClientManager.OverrideType = ClientManager.OverRideType.IssueComp;
                     ClientManager.SecondaryAuthOperation = AUTHOPERATION_ISSUECOMP;
                     this.issueComp.Visibility = System.Windows.Visibility.Visible;
@@ -1927,9 +1928,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private void AutocompleteDropdowns(CompItemSearch compItemSearch)
         {
-            cmbCompType.SelectedItem = cmbCompType.Items.Cast<HALo.SideCar.Entity.TypeInfo>().Select(item => item).ToList().FirstOrDefault(x => x.TypeID == compItemSearch.CompTypeId);
+            cmbCompType.SelectedItem = cmbCompType.Items.Cast<ATI.Loyalty.Lite.Entity.TypeInfo>().Select(item => item).ToList().FirstOrDefault(x => x.TypeID == compItemSearch.CompTypeId);
             cmbCompType_SelectionChanged(null, null);
-            cmbProperty.SelectedItem = cmbProperty.Items.Cast<HALo.SideCar.Entity.PropertyInfo>().Select(item => item).ToList().FirstOrDefault(x => x.PropertyId == compItemSearch.PropertyId); ;
+            cmbProperty.SelectedItem = cmbProperty.Items.Cast<ATI.Loyalty.Lite.Entity.PropertyInfo>().Select(item => item).ToList().FirstOrDefault(x => x.PropertyId == compItemSearch.PropertyId); ;
             cmbProperty_SelectionChanged(null, null);
             cmbOutlet.SelectedItem = cmbOutlet.Items.Cast<Outlet>().Select(item => item).ToList().FirstOrDefault(x => x.ID == compItemSearch.OutletId);
             cmbOutlet_SelectionChanged(null, null);

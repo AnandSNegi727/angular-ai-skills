@@ -2,8 +2,8 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
 using System.Collections.Generic;
@@ -105,11 +105,11 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                List<HALo.SideCar.Entity.AddressType> lst = clientManager.GetAddressTypeList(propertyId, addressTypeId);
+                List<ATI.Loyalty.Lite.Entity.AddressType> lst = clientManager.GetAddressTypeList(propertyId, addressTypeId);
                 App.AddressType = lst;
                 if (lst.Count > 0)
                 {
-                    lst.Insert(0, new HALo.SideCar.Entity.AddressType { AddressTypeName = "-- Select One --" });
+                    lst.Insert(0, new ATI.Loyalty.Lite.Entity.AddressType { AddressTypeName = "-- Select One --" });
                     TypeComboBox.ItemsSource = lst;
                     TypeComboBox.DisplayMemberPath = "AddressTypeName";
                     TypeComboBox.SelectedValuePath = "AddressTypeID";
@@ -277,7 +277,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 EnrollmentTypeCriteria enrollmentTypeCriteria = App.EnrollmentTypeCriteriaList;
                 var enrollmentTypeField = enrollmentTypeCriteria.EnrollmentTypeFieldList.FirstOrDefault(a => a.FieldName == "Address");
                 bool isRequiredCheck = enrollmentTypeField != null && enrollmentTypeField.IsRequired;
-                List<HALo.SideCar.Entity.AddressType> address = App.AddressType;
+                List<ATI.Loyalty.Lite.Entity.AddressType> address = App.AddressType;
                 var addressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(TypeComboBox.SelectedValue));
                 string[] poBoxMasterId = App.OtherCriteria.POBox.Split(',');
                 if (addressMasterTypeId != null)
@@ -559,7 +559,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((HALo.SideCar.Entity.AddressType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).AddressTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.AddressType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).AddressTypeID) > 0)
                         {
                             playerAddress.CreatedBy = App.UserName;
                             playerAddress.CreatedDate = DateTime.Now;
@@ -765,7 +765,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         /// <param name="e">The <see cref="SelectionChangedEventArgs"/> instance containing the event data.</param>
         private void TypeComboBox_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            List<HALo.SideCar.Entity.AddressType> address = App.AddressType;
+            List<ATI.Loyalty.Lite.Entity.AddressType> address = App.AddressType;
             var AddressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(TypeComboBox.SelectedValue));
             string AddressType = AddressMasterTypeId.AddressTypeName;
             //string[] PoBoxMasterId = App.OtherCriteria.POBox.Split(',');

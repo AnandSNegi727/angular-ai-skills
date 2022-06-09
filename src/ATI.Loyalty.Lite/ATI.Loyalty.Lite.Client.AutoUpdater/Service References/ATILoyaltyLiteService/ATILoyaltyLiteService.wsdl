@@ -22,7 +22,7 @@
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Comp" />
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Cache.Limits" />
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Dcomp" />
-      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity" />
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd21" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Transactions" />
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd22" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
       <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd23" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" />

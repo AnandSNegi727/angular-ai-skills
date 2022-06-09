@@ -7,10 +7,10 @@ using ATI.Loyalty.Lite.ScreenScraper;
 using ATI.Loyalty.Lite.Client.AppCode;
 using System.Windows.Forms;
 using System.Windows.Input;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client;
 
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -45,13 +45,13 @@ namespace HALo.SideCar.Client
         {
             try
             {
-                homeCtrl.ModalPopUpHolder.Visibility = Visibility.Visible;   
+                homeCtrl.ModalPopUpHolder.Visibility = Visibility.Visible;
                 this.Width = Screen.PrimaryScreen.WorkingArea.Width;
                 this.Height = Screen.PrimaryScreen.WorkingArea.Height;
-                this.Left = 0;
+                this.Left = Screen.PrimaryScreen.WorkingArea.Right;
                 this.Top = 0;
                 this.WindowState = WindowState.Normal;
-                this.Topmost = (App.ApplicationMode == AppMode.Docked) ? true : false;
+                App.ApplicationMode = AppMode.Docked;
                 this.KeyDown += MainWindow_KeyDown;
                 ClientManager.logEvent(LogLevel.INFO, "MainWindow.xaml loaded.");
             }

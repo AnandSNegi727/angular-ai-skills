@@ -8,7 +8,7 @@ using System.Windows.Data;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     public class TransactionTypeToBoolConverter: IValueConverter
     {
