@@ -1,4 +1,6 @@
-﻿using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+﻿using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using System;
@@ -26,7 +28,7 @@ namespace ATI.Loyalty.WebApp
 
             for (int i = lstDoNotDisplay.Items.Count - 1; i >= 0; i--)
             {
-                if (lstDoNotDisplay.Items[i].Selected)
+                if (lstDoNotDisplay.Items[i].Selected && lstDisplay.Items.Count < AppConstants.MaxDataPointsCount)
                 {
                     lstDisplay.Items.Add(lstDoNotDisplay.Items[i]);
                     lstDisplay.ClearSelection();
@@ -193,6 +195,33 @@ namespace ATI.Loyalty.WebApp
                     lstDoNotDisplay.DataTextField = "TripDataPointDisplayName";
                     lstDoNotDisplay.DataValueField = "TripDataPointID";
                     lstDoNotDisplay.DataBind();
+                }
+
+                TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
+                {
+                    List<TripDataPointUserAttributeMapping> dataPointsDisplay = tripSummaryView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
+                    List<TripDataPoints> selectedDataPoints = new List<TripDataPoints>();
+                    foreach (TripDataPointUserAttributeMapping dataPoint in dataPointsDisplay)
+                    {
+                        selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                    }
+
+                    lstDisplay.DataSource = selectedDataPoints;
+                    lstDisplay.DataTextField = "TripDataPointDisplayName";
+                    lstDisplay.DataValueField = "TripDataPointID";
+                    lstDisplay.DataBind();
+
+                    List<TripDataPoints> dataPointsDoNotDisplay = tripDataPoints.Except(selectedDataPoints).ToList();
+                    lstDoNotDisplay.Items.Clear();
+                    if (dataPointsDoNotDisplay != null && dataPointsDoNotDisplay.Count > 0)
+                    {
+                        lstDoNotDisplay.DataSource = dataPointsDoNotDisplay.OrderBy(t => t.TripDataPointDisplayName);
+                        lstDoNotDisplay.DataTextField = "TripDataPointDisplayName";
+                        lstDoNotDisplay.DataValueField = "TripDataPointID";
+                        lstDoNotDisplay.DataBind();
+                    }
+
                 }
             }
             catch (Exception ex)
