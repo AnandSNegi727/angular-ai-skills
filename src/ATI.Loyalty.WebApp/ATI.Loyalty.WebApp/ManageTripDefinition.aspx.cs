@@ -1,35 +1,19 @@
+using Api.ResponseModel;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Reflection;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using System.Windows;
-using Ati.Buckets.Models.BO.BucketView;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.WebApp.Entity;
-using BUSINESS.Enums;
-using BUSINESS.Manager;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 using CommonSharedRef = ATI.Loyalty.Common.Shared;
-using Api.ResponseModel;
-using Ati.Buckets.Models.Enums;
-using System.Text.RegularExpressions;
-using ATI.Loyalty.Rewards.DAL;
-using BUSINESS.DAL;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.Common.Shared;
-using Ati.Buckets.Models.BO.TripConfiguration;
+using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -83,7 +67,7 @@ namespace ATI.Loyalty.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {                    
+                {
                     hidActiveFilter.Value = ActiveFilter.All.ToString();
                     SearchTrips();
                     lblMessageGroup.Text = string.Empty;
@@ -246,16 +230,21 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddOneProperty_Command(object sender, CommandEventArgs e)
         {
-            var selectedItem = lstTripPropertiesNotIncluded.SelectedItem;
-            if (selectedItem != null)
+            for (int i = lstTripPropertiesNotIncluded.Items.Count - 1; i >= 0; i--)
             {
-                lstTripPropertiesIncluded.Items.Add(selectedItem);
-                lstTripPropertiesNotIncluded.Items.Remove(selectedItem);
+                if (lstTripPropertiesNotIncluded.Items[i].Selected)
+                {
+                    lstTripPropertiesIncluded.Items.Add(lstTripPropertiesNotIncluded.Items[i]);
+                    lstTripPropertiesIncluded.ClearSelection();
+                    lstTripPropertiesNotIncluded.Items.Remove(lstTripPropertiesNotIncluded.Items[i]);
+                    ClearSearchText();
+                }
             }
         }
 
         protected void btnAddAllProperty_Command(object sender, CommandEventArgs e)
         {
+
             while (lstTripPropertiesNotIncluded.Items.Count != 0)
             {
                 for (int i = 0; i < lstTripPropertiesNotIncluded.Items.Count; i++)
@@ -264,6 +253,8 @@ namespace ATI.Loyalty.WebApp
                     lstTripPropertiesNotIncluded.Items.Remove(lstTripPropertiesNotIncluded.Items[i]);
                 }
             }
+            lstTripPropertiesIncluded.ClearSelection();
+            ClearSearchText();
         }
 
         protected void btnRemoveAllProperty_Command(object sender, CommandEventArgs e)
@@ -276,16 +267,22 @@ namespace ATI.Loyalty.WebApp
                     lstTripPropertiesIncluded.Items.Remove(lstTripPropertiesIncluded.Items[i]);
                 }
             }
+            ClearSearchText();
         }
 
         protected void btnRemoveOneProperty_Command(object sender, CommandEventArgs e)
         {
-            var selectedItem = lstTripPropertiesIncluded.SelectedItem;
-            if (selectedItem != null)
+            for (int i = lstTripPropertiesIncluded.Items.Count - 1; i >= 0; i--)
             {
-                lstTripPropertiesNotIncluded.Items.Add(selectedItem);
-                lstTripPropertiesIncluded.Items.Remove(selectedItem);
+                if (lstTripPropertiesIncluded.Items[i].Selected)
+                {
+                    ListItem item = lstTripPropertiesIncluded.Items[i];
+                    lstTripPropertiesNotIncluded.Items.Add(item);
+                    lstTripPropertiesNotIncluded.ClearSelection();
+                    lstTripPropertiesIncluded.Items.Remove(item);
+                }
             }
+            ClearSearchText();
         }
 
         protected void lstTripSearch_SelectedIndexChanged(object sender, EventArgs e)
@@ -316,7 +313,7 @@ namespace ATI.Loyalty.WebApp
                 if (result > 0)
                 {
                     SearchTrips();
-                    SetSelectedItemInTripsLbox(tripDefinition.Active, tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString());                    
+                    SetSelectedItemInTripsLbox(tripDefinition.Active, tripDefinition.ID != 0 ? tripDefinition.ID.ToString() : result.ToString());
 
                     lblMessageGroup.ForeColor = System.Drawing.Color.Green;
                     lblMessageGroup.Text = tripDefinition.ID != 0 ? Localize("TRIP_DEFINITION_UPDATED_SUCCESSFULLY") : Localize("TRIP_DEFINITION_SAVED_SUCCESSFULLY");
@@ -344,7 +341,7 @@ namespace ATI.Loyalty.WebApp
         private void SetSelectedItemInTripsLbox(bool Active, string Id)
         {
             var SelectedFilter = (ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString());
-            switch(SelectedFilter)
+            switch (SelectedFilter)
             {
                 case ActiveFilter.All:
                     lstTrips.SelectedValue = Id;
@@ -352,7 +349,7 @@ namespace ATI.Loyalty.WebApp
                     break;
 
                 case ActiveFilter.Active:
-                    if(Active)
+                    if (Active)
                     {
                         lstTrips.SelectedValue = Id;
                         lstTrips_SelectedIndexChanged(null, null);
@@ -364,7 +361,7 @@ namespace ATI.Loyalty.WebApp
                     break;
 
                 case ActiveFilter.Inactive:
-                    if(!Active)
+                    if (!Active)
                     {
                         lstTrips.SelectedValue = Id;
                         lstTrips_SelectedIndexChanged(null, null);
@@ -374,7 +371,7 @@ namespace ATI.Loyalty.WebApp
                         ResetControls();
                     }
                     break;
-            }            
+            }
         }
 
         #region Validation
@@ -428,7 +425,7 @@ namespace ATI.Loyalty.WebApp
                 lblMessageGroup.Text = Localize("SORT_ORDER_SHOULD_NOT_BE_ZERO");
                 return false;
             }
-            if(!IsTripDefinitionChanged())
+            if (!IsTripDefinitionChanged())
             {
                 lblMessageGroup.Text = Localize("NO_CHANGES_TO_SAVE");
                 return false;
@@ -484,13 +481,20 @@ namespace ATI.Loyalty.WebApp
 
         #region Private Methods      
 
+        private void ClearSearchText()
+        {
+            txtNotIncludedTripProperties.Text = string.Empty;
+            txtIncludedTripProperties.Text = string.Empty;
+            lblMessage.Text = string.Empty;
+        }
+
         private bool IsPropertyChanged(List<TripsModelsRef.PropertyGroups> propertyGroups)
         {
             var isPropertyChanged = false;
             if (lstTripPropertiesIncluded.Items.Count != propertyGroups.Count) { isPropertyChanged = true; return isPropertyChanged; }
-            
+
             var propertyGroupIds = propertyGroups.Select(p => p.ID);
-            if(propertyGroupIds != null)
+            if (propertyGroupIds != null)
             {
                 foreach (ListItem item in lstTripPropertiesIncluded.Items)
                 {
@@ -500,9 +504,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         isPropertyChanged = true;
                         break;
-                    }                    
+                    }
                 }
-            }            
+            }
             return isPropertyChanged;
 
         }
@@ -581,41 +585,6 @@ namespace ATI.Loyalty.WebApp
             }
             lblMessageGroup.Text = string.Empty;
             btnSave.Visible = true;
-        }
-
-        private void DisableControls()
-        {
-            if (pnlTrip.Visible)
-            {
-                txtTripName.Text = String.Empty;
-                txtTripName.Enabled = false;
-                txtTripDescription.Text = String.Empty;
-                txtTripDescription.Enabled = false;
-                txtInactivity.Text = String.Empty;
-                txtInactivity.Enabled = false;
-                txtMaxDays.Text = String.Empty;
-                txtMaxDays.Enabled = false;
-                txtSortOrder.Text = String.Empty;
-                txtSortOrder.Enabled = false;
-                ddlTripType.Enabled = false;
-                ddlTripType.SelectedIndex = 0;
-                chkActive.Checked = false;
-                chkActive.Enabled = false;
-                chkGamingDate.Checked = false;
-                chkGamingDate.Enabled = false;
-                btnSave.Enabled = false;
-                btnSave.Visible = false;
-                btnCancel.Enabled = false;
-                lstTripPropertiesNotIncluded.Enabled = false;
-                lstTripPropertiesIncluded.Enabled = false;
-                lstTripPropertiesIncluded.Items.Clear();
-                txtIncludedTripProperties.Text = string.Empty;
-                txtIncludedTripProperties.Enabled = false;
-                txtNotIncludedTripProperties.Text = string.Empty;
-                txtNotIncludedTripProperties.Enabled = false;
-
-                pnlTrip.Enabled = false;
-            }
         }
 
         /// <summary>
