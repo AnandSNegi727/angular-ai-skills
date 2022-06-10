@@ -171,7 +171,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {            
+        {
+            lstPropertyGroupSearch.SelectedIndex = -1;
+            ResetControls();
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
         }
