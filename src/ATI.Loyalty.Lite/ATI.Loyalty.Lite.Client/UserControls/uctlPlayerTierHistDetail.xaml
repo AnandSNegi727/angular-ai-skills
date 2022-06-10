@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-             xmlns:cnvrtr="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:cnvrtr="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              mc:Ignorable="d" Width="350" Background="GhostWhite"  Height="210">
     <!--Margin="0, 0 ,0, 90"-->
     <i:Interaction.Triggers>

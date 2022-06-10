@@ -670,6 +670,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {            
+            lstTrips.SelectedIndex = -1;
             lstTrips_SelectedIndexChanged(null, null);
         }
 

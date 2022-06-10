@@ -48,11 +48,6 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("Error.aspx");
             }
         }
-
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-           
-        }
         protected void btnSave_Click(object sender, EventArgs e)
         {
             try
@@ -245,7 +240,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         case AppConstants.LastDaysPeriodAttribute:
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if(Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
+                            if(string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxDaysAllowed"), AppConstants.MaxDaysAllowed));
                                 return false;
@@ -254,7 +249,7 @@ namespace ATI.Loyalty.WebApp
 
                         case AppConstants.LastMonthPeriodAttribute:
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if (Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
+                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxMonthsAllowed"), AppConstants.MaxMonthAllowed));
                                 return false;
@@ -262,7 +257,7 @@ namespace ATI.Loyalty.WebApp
                             break;
                         case AppConstants.LastTripPeriodAttribute:
                             rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if (Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
+                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxCountAllowed"), AppConstants.MaxTripCountAllowed));
                                 return false;

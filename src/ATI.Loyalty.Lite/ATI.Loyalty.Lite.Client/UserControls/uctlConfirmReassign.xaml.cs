@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Threading;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

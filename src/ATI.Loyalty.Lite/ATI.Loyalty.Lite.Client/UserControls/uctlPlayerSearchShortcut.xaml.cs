@@ -1,11 +1,11 @@
 using ATI.Loyalty.Common.Shared.Helpers;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.MessageHelper;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.MessageHelper;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;

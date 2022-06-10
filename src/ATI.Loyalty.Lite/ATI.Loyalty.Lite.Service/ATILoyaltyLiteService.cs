@@ -30,12 +30,11 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Helpers;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
-using ATI.Loyalty.PlayerPin;
-using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Business;
+using ATI.Loyalty.Lite.Business.Interface;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.Entity.ServiceInterface;
-using ATI.Loyalty.Lite.Business.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -51,11 +50,12 @@ using CommonAuthentication = ATI.Loyalty.Common.Authentication;
 using CommonUtility = ATI.Loyalty.Common.Business.Utilities;
 using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
-using ExpirationRule = HALo.SideCar.Entity.ExpirationRule;
+using ExpirationRule = ATI.Loyalty.Lite.Entity.ExpirationRule;
 using ExpirationRuleInfo = ATI.Loyalty.Common.Shared.Entity.ExpirationRuleInfo;
 using reflection = System.Reflection;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
+
 
 namespace ATI.Loyalty.Lite.Service
 {
@@ -1829,11 +1829,11 @@ namespace ATI.Loyalty.Lite.Service
         /// Gets the player un selected interest.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
-        /// <returns>List&lt;HALo.SideCar.Entity.Interest&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.Interest&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.Interest> GetPlayerUnSelectedInterest(long playerID)
+        public List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerUnSelectedInterest(long playerID)
         {
-            List<HALo.SideCar.Entity.Interest> result = new List<HALo.SideCar.Entity.Interest>();
+            List<ATI.Loyalty.Lite.Entity.Interest> result = new List<ATI.Loyalty.Lite.Entity.Interest>();
 
             try
             {
@@ -1857,11 +1857,11 @@ namespace ATI.Loyalty.Lite.Service
         /// Gets the player selected interest.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
-        /// <returns>List&lt;HALo.SideCar.Entity.Interest&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.Interest&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.Interest> GetPlayerSelectedInterest(long playerID)
+        public List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerSelectedInterest(long playerID)
         {
-            List<HALo.SideCar.Entity.Interest> result = new List<HALo.SideCar.Entity.Interest>();
+            List<ATI.Loyalty.Lite.Entity.Interest> result = new List<ATI.Loyalty.Lite.Entity.Interest>();
 
             try
             {
@@ -3409,9 +3409,9 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="ID">The identifier.</param>
         /// <returns>List&lt;TypeInfo&gt;.</returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetOutletType(long ID = 0)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetOutletType(long ID = 0)
         {
-            var output = new List<HALo.SideCar.Entity.TypeInfo>();
+            var output = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 output = ATILoyaltyLiteDataAccess.GetOutletType(ID);
@@ -3712,9 +3712,9 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="ID">The identifier.</param>
         /// <returns>List&lt;TypeInfo&gt;.</returns>
-        public List<HALo.SideCar.Entity.TypeInfo> GetForms(long ID = 0)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetForms(long ID = 0)
         {
-            var output = new List<HALo.SideCar.Entity.TypeInfo>();
+            var output = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 output = ATILoyaltyLiteDataAccess.GetForms(ID);
@@ -5191,11 +5191,11 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="AddressTypeID">The address type identifier.</param>
-        /// <returns>List&lt;HALo.SideCar.Entity.AddressType&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.AddressType&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID)
+        public List<ATI.Loyalty.Lite.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID)
         {
-            List<HALo.SideCar.Entity.AddressType> dsAddressType = new List<HALo.SideCar.Entity.AddressType>();
+            List<ATI.Loyalty.Lite.Entity.AddressType> dsAddressType = new List<ATI.Loyalty.Lite.Entity.AddressType>();
             try
             {
                 dsAddressType = ATILoyaltyLiteDataAccess.GetAddressTypeList(propertyId, AddressTypeID);
@@ -5244,11 +5244,11 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="EmailTypeID">The email type identifier.</param>
-        /// <returns>List&lt;HALo.SideCar.Entity.EmailType&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.EmailType&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID)
+        public List<ATI.Loyalty.Lite.Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID)
         {
-            List<HALo.SideCar.Entity.EmailType> dsEmailType = new List<HALo.SideCar.Entity.EmailType>();
+            List<ATI.Loyalty.Lite.Entity.EmailType> dsEmailType = new List<ATI.Loyalty.Lite.Entity.EmailType>();
             try
             {
                 dsEmailType = ATILoyaltyLiteDataAccess.GetEmailTypeList(propertyId, EmailTypeID);
@@ -5270,11 +5270,11 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="phoneTypeID">The phone type identifier.</param>
-        /// <returns>List&lt;HALo.SideCar.Entity.PhoneType&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.PhoneType&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID)
+        public List<ATI.Loyalty.Lite.Entity.PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID)
         {
-            List<HALo.SideCar.Entity.PhoneType> dsPhoneType = new List<HALo.SideCar.Entity.PhoneType>();
+            List<ATI.Loyalty.Lite.Entity.PhoneType> dsPhoneType = new List<ATI.Loyalty.Lite.Entity.PhoneType>();
             try
             {
                 dsPhoneType = ATILoyaltyLiteDataAccess.GetPhoneTypeList(propertyId, phoneTypeID);
@@ -5295,11 +5295,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <summary>
         /// Gets the social type list.
         /// </summary>
-        /// <returns>List&lt;HALo.SideCar.Entity.SocialType&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.SocialType&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.SocialType> GetSocialTypeList()
+        public List<ATI.Loyalty.Lite.Entity.SocialType> GetSocialTypeList()
         {
-            List<HALo.SideCar.Entity.SocialType> dsSocialType = new List<HALo.SideCar.Entity.SocialType>();
+            List<ATI.Loyalty.Lite.Entity.SocialType> dsSocialType = new List<ATI.Loyalty.Lite.Entity.SocialType>();
             try
             {
                 dsSocialType = ATILoyaltyLiteDataAccess.GetSocialTypeList();
@@ -5319,11 +5319,11 @@ namespace ATI.Loyalty.Lite.Service
         /// <summary>
         /// Gets the SMS type list.
         /// </summary>
-        /// <returns>List&lt;HALo.SideCar.Entity.SmsType&gt;.</returns>
+        /// <returns>List&lt;ATI.Loyalty.Lite.Entity.SmsType&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.SmsType> GetSMSTypeList()
+        public List<ATI.Loyalty.Lite.Entity.SmsType> GetSMSTypeList()
         {
-            List<HALo.SideCar.Entity.SmsType> dsSMSType = new List<HALo.SideCar.Entity.SmsType>();
+            List<ATI.Loyalty.Lite.Entity.SmsType> dsSMSType = new List<ATI.Loyalty.Lite.Entity.SmsType>();
             try
             {
                 dsSMSType = ATILoyaltyLiteDataAccess.GetSMSTypeList();
@@ -6155,9 +6155,9 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <returns>List&lt;TypeInfo&gt;.</returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.TypeInfo> GetGenderType()
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetGenderType()
         {
-            List<HALo.SideCar.Entity.TypeInfo> genders = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> genders = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 genders = ATILoyaltyLiteDataAccess.GetGenderType();
@@ -8836,9 +8836,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="str_TransactionType">Type of the string transaction.</param>
         /// <returns></returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.TypeInfo> GetType(string str_TransactionType)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetType(string str_TransactionType)
         {
-            List<HALo.SideCar.Entity.TypeInfo> lstTypeInfo = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 lstTypeInfo = ATILoyaltyLiteDataAccess.GetType(str_TransactionType);
@@ -8862,9 +8862,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="IsUniverse">if set to <c>true</c> [is universe].</param>
         /// <returns></returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
+        public List<ATI.Loyalty.Lite.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
         {
-            List<HALo.SideCar.Entity.TypeInfo> lstTypeInfo = new List<HALo.SideCar.Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 lstTypeInfo = ATILoyaltyLiteDataAccess.GetUniversePropCode(IsUniverse);
@@ -9173,9 +9173,9 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
-            List<HALo.SideCar.Entity.ExclusionPlan> lstExclusionPlan = new List<HALo.SideCar.Entity.ExclusionPlan>();
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = new List<ATI.Loyalty.Lite.Entity.ExclusionPlan>();
             try
             {
                 lstExclusionPlan = _dataAccessLayer.GetAllConfigurableExclusion(exclusionId, isIncludeRestrictedList, active, adGroups, patronId);
@@ -9202,7 +9202,7 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public long AssignExclusionToPatron(HALo.SideCar.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
+        public long AssignExclusionToPatron(ATI.Loyalty.Lite.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
         {
             long result = 0;
             try
@@ -9232,9 +9232,9 @@ namespace ATI.Loyalty.Lite.Service
         /// <param name="isIncludeRestrictedList">if set to <c>true</c> [is include restricted list].</param>
         /// <returns></returns>
         [OperationBehavior]
-        public List<HALo.SideCar.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
         {
-            List<HALo.SideCar.Entity.ExclusionPlan> lstExclusionPlan = new List<HALo.SideCar.Entity.ExclusionPlan>();
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = new List<ATI.Loyalty.Lite.Entity.ExclusionPlan>();
             try
             {
                 lstExclusionPlan = _dataAccessLayer.GetPatronExclusions(patronId, currentDate.DateTime, userGroup, active, isIncludeRestrictedList);

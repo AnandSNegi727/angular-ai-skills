@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Ati.Buckets.Models.BO.Comp;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

@@ -7,9 +7,9 @@
              xmlns:igEditors="http://infragistics.com/Editors"
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              xmlns:igDP="http://infragistics.com/DataPresenter"
-             xmlns:l="clr-namespace:HALo.SideCar.Client"
+             xmlns:l="clr-namespace:ATI.Loyalty.Lite.Client"
              xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
-             xmlns:converter="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:converter="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:shared="clr-namespace:ATI.Loyalty.Common.Shared;assembly=ATI.Loyalty.Common.Shared"
              xmlns:commonConverters="clr-namespace:ATI.Loyalty.Common.Shared.WPFCommonSupport.Converters;assembly=ATI.Loyalty.Common.Shared"
              Height="auto" Width="auto" Loaded="UserControl_Loaded" Background="Transparent"   BorderThickness="0" BorderBrush="Transparent" Unloaded="UserControl_Unloaded">
@@ -64,7 +64,11 @@
                 <Setter Property="FontWeight" Value="Bold"/>
             </Style>
         </Grid.Resources>
-        <acv:DockableContainer IsLoggedIn="False" IsAppLocked="True" IsUserLocked="True" x:Name="DockableControl">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="85*"/>
+            <ColumnDefinition Width="37*"/>
+        </Grid.ColumnDefinitions>
+        <acv:DockableContainer IsLoggedIn="False" IsAppLocked="True" IsUserLocked="True" x:Name="DockableControl" Grid.ColumnSpan="2">
             <acv:DockableContainer.RightPanelContent>
                 <Border Grid.Column="1" BorderBrush="#DAD9D9" BorderThickness="2" Background="#DAD9D9" Width="236" Height="auto" Name="BorderSideCar">
                     <Grid Name="gridMenu" StackPanel.MouseDown="Grid_MouseDown" Width=" auto" Height="auto">
@@ -1251,7 +1255,7 @@
                 </Grid>
             </acv:DockableContainer.LeftPanelContent>
         </acv:DockableContainer>
-        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed"  IsVisibleChanged="ConfirmBox_IsVisibleChanged"></acv:uctlConfirmationBox>
+        <acv:uctlConfirmationBox x:Name="ConfirmBox" Visibility="Hidden" UserConfirmed="ConfirmBox_UserConfirmed"  IsVisibleChanged="ConfirmBox_IsVisibleChanged" Grid.ColumnSpan="2"></acv:uctlConfirmationBox>
     </Grid>
 
 

@@ -1,4 +1,4 @@
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     public class PageInfo
     {

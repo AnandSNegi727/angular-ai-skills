@@ -15,7 +15,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -79,10 +79,10 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                List<HALo.SideCar.Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
+                List<ATI.Loyalty.Lite.Entity.EmailType> lst = clientManager.GetEmailTypeList(propertyId, emailTypeId);
                 if (lst.Count > 0)
                 {
-                    lst.Insert(0, new HALo.SideCar.Entity.EmailType { EmailTypeName = "-- Select One --" });
+                    lst.Insert(0, new ATI.Loyalty.Lite.Entity.EmailType { EmailTypeName = "-- Select One --" });
                     TypeComboBox.ItemsSource = lst;
                     TypeComboBox.DisplayMemberPath = "EmailTypeName";
                     TypeComboBox.SelectedValuePath = "EmailTypeID";
@@ -106,7 +106,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         case EnrollmentDefaultEnums.EmailType:
                             if (enrollmentDefault.Active && TypeComboBox.ItemsSource != null)
                             {
-                                List<HALo.SideCar.Entity.EmailType> emailTypeList = (List<HALo.SideCar.Entity.EmailType>)TypeComboBox.ItemsSource;
+                                List<ATI.Loyalty.Lite.Entity.EmailType> emailTypeList = (List<ATI.Loyalty.Lite.Entity.EmailType>)TypeComboBox.ItemsSource;
                                 if (!emailTypeList.IsNullOrEmpty())
                                 {
                                     var SelectedItem = emailTypeList.Where(x => x.EmailTypeMasterID == enrollmentDefault.EnrollmentDefaultValue).FirstOrDefault();
@@ -293,7 +293,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     }
                     else
                     {
-                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((HALo.SideCar.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
+                        if (Convert.ToInt64(TypeComboBox.SelectedIndex) > 0 && Convert.ToInt64(((ATI.Loyalty.Lite.Entity.EmailType)(TypeComboBox.Items[TypeComboBox.SelectedIndex])).EmailTypeID) > 0)
                         {
                             playerEmail.CreatedBy = App.UserName;
                             playerEmail.CreatedDate = DateTime.Now;

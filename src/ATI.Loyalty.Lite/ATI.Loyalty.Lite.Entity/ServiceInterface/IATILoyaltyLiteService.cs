@@ -27,7 +27,8 @@ using EbBucketStore = Ati.Buckets.Models.BO.BucketStore;
 using EbBucketView = Ati.Buckets.Models.BO.BucketView;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using Transactions = Ati.Buckets.Models.Messages.Request.Transactions;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
+
 
 namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 {
@@ -42,7 +43,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.DomainInfo> getADDomain();
+        List<DomainInfo> getADDomain();
 
         /// <summary>
         /// Authenticates the user.
@@ -575,7 +576,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.Interest> GetPlayerUnSelectedInterest(long playerID);
+        List<Interest> GetPlayerUnSelectedInterest(long playerID);
 
         /// <summary>
         /// Gets the player selected interest.
@@ -583,7 +584,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.Interest> GetPlayerSelectedInterest(long playerID);
+        List<Interest> GetPlayerSelectedInterest(long playerID);
 
         /// <summary>
         /// Gets the player hosts by player identifier.
@@ -1023,7 +1024,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ID">The identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.TypeInfo> GetOutletType(long ID = 0);
+        List<ATI.Loyalty.Lite.Entity.TypeInfo> GetOutletType(long ID = 0);
 
         /// <summary>
         /// Gets the type of the comp items by outlet.
@@ -1136,7 +1137,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="ID">The identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.TypeInfo> GetForms(long ID = 0);
+        List<ATI.Loyalty.Lite.Entity.TypeInfo> GetForms(long ID = 0);
 
         /// <summary>
         /// Inserts the overriding log.
@@ -1552,7 +1553,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="AddressTypeID">The address type identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID);
+        List<ATI.Loyalty.Lite.Entity.AddressType> GetAddressTypeList(long? propertyId, long? AddressTypeID);
 
         /// <summary>
         /// Gets the country code list.
@@ -1561,7 +1562,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="CountryCodeId">The country code identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "");
+        List<ATI.Loyalty.Lite.Entity.CountryCode> GetCountryCodeList(long? propertyId, long? CountryCodeId, string countryCode = "");
 
         /// <summary>
         /// Gets the email type list.
@@ -1570,7 +1571,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="EmailTypeID">The email type identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID);
+        List<ATI.Loyalty.Lite.Entity.EmailType> GetEmailTypeList(long? propertyId, long? EmailTypeID);
 
         /// <summary>
         /// Gets the phone type list.
@@ -1579,21 +1580,21 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="phoneTypeID">The phone type identifier.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID);
+        List<PhoneType> GetPhoneTypeList(long? propertyId, long? phoneTypeID);
 
         /// <summary>
         /// Gets the social type list.
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.SocialType> GetSocialTypeList();
+        List<SocialType> GetSocialTypeList();
 
         /// <summary>
         /// Gets the SMS type list.
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.SmsType> GetSMSTypeList();
+        List<SmsType> GetSMSTypeList();
 
         /// <summary>
         /// Updates the contact information address.
@@ -1851,7 +1852,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.TypeInfo> GetGenderType();
+        List<ATI.Loyalty.Lite.Entity.TypeInfo> GetGenderType();
 
         /// <summary>
         /// Gets the next univeral player identifier.
@@ -2760,7 +2761,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="str_TransactionType">Type of the string transaction.</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.TypeInfo> GetType(string str_TransactionType);
+        List<ATI.Loyalty.Lite.Entity.TypeInfo> GetType(string str_TransactionType);
 
         /// <summary>
         /// Gets the universe property code.
@@ -2768,7 +2769,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="IsUniverse">if set to <c>true</c> [is universe].</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse);
+        List<ATI.Loyalty.Lite.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse);
 
         /// <summary>
         /// Transactions the insert.
@@ -2854,10 +2855,10 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         bool PublishRequestToOutbound(List<UC_ST_OutboundTransaction> data, long? SessionUserId);
         [OperationContract]
-        List<HALo.SideCar.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
+        List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
 
         [OperationContract]
-        long AssignExclusionToPatron(HALo.SideCar.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
+        long AssignExclusionToPatron(ATI.Loyalty.Lite.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
 
         /// <summary>
         /// Gets the patron exclusions.
@@ -2869,7 +2870,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <param name="isIncludeRestrictedList">if set to <c>true</c> [is include restricted list].</param>
         /// <returns></returns>
         [OperationContract]
-        List<HALo.SideCar.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
+        List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTimeOffset currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
         [OperationContract]
         /// <summary>
         /// Gets the player archival activity.

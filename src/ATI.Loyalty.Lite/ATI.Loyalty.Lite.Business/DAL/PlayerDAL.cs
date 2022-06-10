@@ -1,14 +1,15 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Business.DAL.Interfaces;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Reflection;
 using System.Transactions;
+using HALo.SideCar.Business;
 
-namespace HALo.SideCar.Business.DAL
+namespace ATI.Loyalty.Lite.Business.DAL
 {
     public class PlayerDAL : IPlayerDAL
     {

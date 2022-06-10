@@ -1,23 +1,18 @@
-using ATI.Loyalty.PlayerPin;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.PlayerPin;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ATI.Loyalty.Common.Bus;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
-using ATI.Loyalty.Common.Utility.Utilities;
-using System.Linq;
-using HALo.SideCar.Client;
-
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

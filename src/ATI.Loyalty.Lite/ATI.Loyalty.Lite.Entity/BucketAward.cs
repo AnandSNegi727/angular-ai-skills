@@ -5,7 +5,7 @@ using System.Text;
 using System.Runtime.Serialization;
 using System.Globalization;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class BucketAward
