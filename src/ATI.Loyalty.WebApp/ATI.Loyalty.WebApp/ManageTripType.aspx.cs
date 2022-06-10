@@ -79,7 +79,8 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ResetControls();            
+            ResetControls();
+            lstTripTypeSearch.SelectedIndex = -1;
         }
 
         #endregion
