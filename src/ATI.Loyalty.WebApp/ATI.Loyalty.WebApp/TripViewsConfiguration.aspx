@@ -1,14 +1,15 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" AutoEventWireup="true" CodeBehind="TripViewsConfiguration.aspx.cs" Inherits="ATI.Loyalty.WebApp.TripViewsConfiguration" %>
+
 <%@ Register Src="~/UserControls/uc_ComparisonPeriods.ascx" TagName="ucComparisonPeriods" TagPrefix="uc1" %>
 <%@ Register Src="~/UserControls/uc_TripDataPoints.ascx" TagName="ucTripDataPoints" TagPrefix="uc1" %>
 <%@ Register Src="~/UserControls/uc_ManageTripTabs.ascx" TagPrefix="uc1" TagName="uc_ManageTripTabs" %>
 
 <asp:Content ID="ManageTripViewsConfiguration" ContentPlaceHolderID="head" runat="server">
-     <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="Themes/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
 
 
-       <!-- jQuery/ jQuery UI 1.11.4 -->
+    <!-- jQuery/ jQuery UI 1.11.4 -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="Themes/plugins/jquery-ui/jquery-ui.min.js"></script>
     <script type="text/javascript"></script>
@@ -37,23 +38,30 @@
                                                     <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                 </div>
                                             </div>
-                                            <div class="card-body">
-                                                <div class="row form-group">
-                                                    <div class="col-12 col-md-12">
-                                                        <div id="divPeriods" runat="server">
-                                                            <uc1:ucComparisonPeriods ID="ucComparisonPeriods" runat="server" />
+                                            <asp:Panel runat="server" ID="pnlTripSummaryConfiguration" CssClass="clear">
+                                                <div class="card-body">
+                                                    <div class="row form-group">
+                                                        <div class="col-12 col-md-12">
+                                                            <div id="divPeriods" runat="server">
+                                                                <uc1:ucComparisonPeriods ID="ucComparisonPeriods" TripPrdAttributeType="S" runat="server" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-12">
+                                                            <div id="divDataPoints" runat="server">
+                                                                <uc1:ucTripDataPoints ID="ucTripDataPoints" TripDataPointType="S" runat="server" />
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-12 col-md-12">
-                                                        <div id="divDataPoints" runat="server">
-                                                            <uc1:ucTripDataPoints ID="ucTripDataPoints" runat="server" />
+                                                    <div class="row form-group" id="divMessage" runat="server">
+                                                        <div class="col col-md text-center">
+                                                            <asp:Label runat="server" ID="lblMessage"></asp:Label>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </asp:Panel>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click"/>
-                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info"/>
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>
                                     </div>
@@ -69,7 +77,7 @@
                         </asp:UpdateProgress>
                     </ContentTemplate>
                 </asp:UpdatePanel>
-            </div>
+            </div>            
         </div>
-    </div>
+    </div>    
 </asp:Content>

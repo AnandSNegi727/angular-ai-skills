@@ -158,6 +158,27 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
+        public const int ComparisionPeriodCount = 6;
+        public const int MaxDataPointsCount = 12;
+        public const string SummaryViewPropertySettingKey = "Property";
+        public const string SummaryViewRatingSettingKey = "RatingType";
+        public const string SummaryViewPrecisionSettingKey = "Precision";
+        public const char SummaryViewIdentifier = 'S';
+        public const int MaxTripCountAllowed = 999;
+        public const int MaxDaysAllowed = 550;
+        public const int MaxMonthAllowed = 18;
+        public const string ManTableRatingType = "Man.Table";
+        public const string ManSlotRatingType = "Man.Slot";
+        public const string VoidTableRatingType = "Void Table";
+        public const string OtherRatingType = "Other";
+        public const string CardSpendRatingType = "CardSpend";
+
+        public const char DetailViewIdentifier = 'D';
+        public const int DetailViewMaxDataPointAllowed = 20;
+        public const int DetailViewMaxLastTripAllowed = 999;
+        public const int DetailViewMaxLastDaysAllowed = 550;
+        public const int DetailViewMaxLastMonthAllowed = 18;
+
 
         #endregion
     }

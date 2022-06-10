@@ -2,37 +2,37 @@
 <wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="ATILoyaltyLiteService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Entity" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketStore" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketView" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.SearchOptions" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Outlet" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Comp" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Cache.Limits" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Dcomp" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd21" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Transactions" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd22" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd23" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd24" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd25" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd26" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.TVParameters" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd27" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Point" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd28" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Univ" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd29" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.PlayerPin" />
-      <xsd:import schemaLocation="http://localhost:35319/SideCarService.svc?xsd=xsd30" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity.Enum" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Entity" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.Enum" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketStore" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.BucketView" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request.Transactions" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Messages.Request" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.Enums" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.SearchOptions" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Outlet" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Comp" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Cache.Limits" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Dcomp" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd21" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Transactions" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd22" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd23" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Earnings" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd24" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd25" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd26" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.TVParameters" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd27" namespace="http://schemas.datacontract.org/2004/07/Ati.Buckets.Models.BO.Point" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd28" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Shared.BusinessObjects.Univ" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd29" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.PlayerPin" />
+      <xsd:import schemaLocation="http://localhost:35319/ATILoyaltyLiteService.svc?xsd=xsd30" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity.Enum" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IATILoyaltyLiteService_GetArchivalLastActivity_InputMessage">
@@ -7642,7 +7642,7 @@
   </wsdl:binding>
   <wsdl:service name="ATILoyaltyLiteService">
     <wsdl:port name="BasicHttpBinding_IATILoyaltyLiteService" binding="tns:BasicHttpBinding_IATILoyaltyLiteService">
-      <soap:address location="http://localhost:35319/SideCarService.svc" />
+      <soap:address location="http://localhost:35319/ATILoyaltyLiteService.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

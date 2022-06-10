@@ -75,8 +75,7 @@ namespace ATI.Loyalty.WebApp
                         SelectedTripId = tripId;
                     }
                     SearchTrips();
-                    BindCountry();
-                    SetControl(false);
+                    BindCountry();                    
                     lstTrips.SelectedValue = SelectedTripId.ToString();
                     lstTrips_SelectedIndexChanged(null, null);
                 }
@@ -255,6 +254,7 @@ namespace ATI.Loyalty.WebApp
                 //Reset All the Controls
                 ResetControls();
                 SetDefaultCountry();
+                SetControlCityPanel(false);
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -277,7 +277,7 @@ namespace ATI.Loyalty.WebApp
                             ddlcountry.SelectedValue = tripDetails.Country.CountryCodeId.ToString();
                             FillStatesNotIncluded(tripDetails.Country.CountryCodeId);
                             pnlState.Enabled = true;
-                        }                        
+                        }                           
 
                         if(tripDetails.States != null && tripDetails.States.Count > 0)
                         {
@@ -299,11 +299,7 @@ namespace ATI.Loyalty.WebApp
                             UIUtility.RemoveAlreadyExistingItemsFromListbox(tripDetails.Cities.Select(x => x.CityCodeID).ToList(), lstCityNotIncluded);
                         }
                     }
-                }        
-                else
-                {
-                    DisableControls();
-                }
+                }                        
             }
             catch(Exception ex)
             {
@@ -400,102 +396,106 @@ namespace ATI.Loyalty.WebApp
         }        
         
         private void DoListboxItemsMoveOperation(ListBox first, ListBox Second, ListBoxOperationType listBoxOperationType)
-        {
-            int Count = first.Items.Count - 1;
-            for (int i = 0; i <= Count; i++)
-            {
-                switch(listBoxOperationType)
+        {          
+            switch(listBoxOperationType)
                 {
                     case ListBoxOperationType.AddOne:
-                        if (i < first.Items.Count && first.Items[i].Selected)
+                    for (int i = first.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (first.Items[i].Selected)
                         {
                             Second.Items.Add(first.Items[i]);
                             Second.ClearSelection();
                             first.Items.Remove(first.Items[i]);
-                            break;
                         }
-                        break;
+                    }                    
+                    break;
 
                     case ListBoxOperationType.AddAll:
-                        Second.Items.Add(first.Items[Count - i]);
-                        first.Items.Remove(first.Items[Count - i]);
-                        break;
+                    while (first.Items.Count != 0)
+                    {
+                        for (int i = 0; i < first.Items.Count; i++)
+                        {
+                            Second.Items.Add(first.Items[i]);
+                            first.Items.Remove(first.Items[i]);
+                        }
+                    }                    
+                    break;
 
                     case ListBoxOperationType.RemoveOne:
-                        if (i < first.Items.Count && first.Items[i].Selected)
+                    for (int i = Second.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (Second.Items[i].Selected)
                         {
-                            ListItem item = first.Items[i];
-                            Second.Items.Add(item);
-                            Second.ClearSelection();
-                            first.Items.Remove(item);
-                            break;
+                            ListItem item = Second.Items[i];
+                            first.Items.Add(item);
+                            first.ClearSelection();
+                            Second.Items.Remove(item);
                         }
-                        break;
+                    }
+                    break;
 
                     case ListBoxOperationType.RemoveAll:
-                        Second.Items.Add(first.Items[Count - i]);
-                        first.Items.Remove(first.Items[Count - i]);
-                        break;
-                }
-                
-            }
+                    while (Second.Items.Count != 0)
+                    {
+                        for (int i = 0; i < Second.Items.Count; i++)
+                        {
+                            first.Items.Add(Second.Items[i]);
+                            Second.Items.Remove(Second.Items[i]);
+                        }
+                    }
+                    break;
+                }                          
         }
 
-        protected void imgAddAll_Command(object sender, CommandEventArgs e)
+        protected void btnAddOne_Click(object sender, EventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();            
-            List<ListBox> lstBox = GetListBox(parameter);
-            if (lstBox != null && lstBox.Any())
-            {
-                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddAll);                
-                if (parameter == STATE)
-                {
-                    FillCityNotIncludedBasedOnStateIncluded();
-                }
-            }
+            MoveItems(sender, ListBoxOperationType.AddOne);
+        }       
+        protected void btnAddAll_Click(object sender, EventArgs e)
+        {
+            MoveItems(sender, ListBoxOperationType.AddAll);
         }
 
-        protected void imgAddOne_Command(object sender, CommandEventArgs e)
+        protected void btnRemoveAll_Click(object sender, EventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();            
-            List<ListBox> lstBox = GetListBox(parameter);
-            if (lstBox != null && lstBox.Any())
-            {
-                DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddOne);                
-                if (parameter == STATE)
-                {
-                    FillCityNotIncludedBasedOnStateIncluded();
-                }
-            }
+            MoveItems(sender, ListBoxOperationType.RemoveAll);
         }
 
-        protected void imgRemoveAll_Command(object sender, CommandEventArgs e)
+        protected void btnRemoveOne_Click(object sender, EventArgs e)
         {
-            string parameter = e.CommandArgument.ToString();            
-            List<ListBox> lstBox = GetListBox(parameter);
-            if (lstBox != null && lstBox.Any())
-            {
-                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveAll);                
-                if (parameter == STATE)
-                {
-                    FillCityNotIncludedBasedOnStateIncluded();
-                }
-            }
+            MoveItems(sender, ListBoxOperationType.RemoveOne);
         }
 
-        protected void imgRemoveOne_Command(object sender, CommandEventArgs e)
+        private void MoveItems(object sender, ListBoxOperationType listBoxOperationType)
         {
-            string parameter = e.CommandArgument.ToString();            
-            List<ListBox> lstBox = GetListBox(parameter);
-            if (lstBox != null && lstBox.Any())
+            try
             {
-                DoListboxItemsMoveOperation(lstBox[1], lstBox[0], ListBoxOperationType.RemoveOne);                
-                if (parameter == STATE)
+                LinkButton lBtn = sender as LinkButton;
+                if (lBtn != null)
                 {
-                    FillCityNotIncludedBasedOnStateIncluded();
+                    string parameter = lBtn.CommandArgument;
+                    List<ListBox> lstBox = GetListBox(parameter);                    
+                    if (lstBox != null && lstBox.Any())
+                    {
+                        DoListboxItemsMoveOperation(lstBox[0], lstBox[1], listBoxOperationType);
+                        if (parameter == STATE)
+                        {
+                            ClearSearchTextState();
+                            FillCityNotIncludedBasedOnStateIncluded();
+                        }
+                        else
+                        {
+                            ClearSearchTextCity();
+                        }
+                    }
                 }
             }
-        }        
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }            
+        }
 
         private void FillCityNotIncludedBasedOnStateIncluded()
         {
@@ -529,8 +529,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            SearchTrips();
+        {                       
+            SearchTrips();            
+            lstTrips_SelectedIndexChanged(null, null);
         }
         
         protected void ddlcountry_SelectedIndexChanged(object sender, EventArgs e)
@@ -545,6 +546,18 @@ namespace ATI.Loyalty.WebApp
             {
                 LoggingManager.WriteError(ex);
             }
+        }
+
+        private void ClearSearchTextState()
+        {
+            txtStateIncluded.Text = string.Empty;
+            txtStateNotIncluded.Text = string.Empty;
+        }
+
+        private void ClearSearchTextCity()
+        {
+            txtCityIncluded.Text = string.Empty;
+            txtCityNotIncluded.Text= string.Empty;
         }
 
         #endregion
@@ -562,8 +575,15 @@ namespace ATI.Loyalty.WebApp
                 tripCriteria.TripTypeName = txtTripCriteriaTripType.Text;
 
                 List<Country> countryDetails = new List<Country>();
-                long CountryCodeId = Convert.ToInt64(ddlcountry.SelectedValue);                
-                tripCriteria.Country = new Country() { CountryCodeId = CountryCodeId };
+                long CountryCodeId = Convert.ToInt64(ddlcountry.SelectedValue); 
+                if(CountryCodeId > 0)
+                {
+                    tripCriteria.Country = new Country() { CountryCodeId = CountryCodeId };
+                }      
+                else
+                {
+                    tripCriteria.Country = new Country();
+                }
 
                 List<State> stateDetails = new List<State>();
                 for (int i = 0; i < lstStateIncluded.Items.Count; i++)
@@ -577,9 +597,17 @@ namespace ATI.Loyalty.WebApp
                 {
                     cityDetails.Add(new City { CityCodeID = Convert.ToInt64(lstCityIncluded.Items[i].Value) });
                 }
-                tripCriteria.Cities = cityDetails;               
-
-                InsertOrUpdateTripCriteria(tripCriteria);
+                tripCriteria.Cities = cityDetails; 
+                
+                if(!HasTripCriteriaChanged() && tripCriteria.Country.CountryCodeId == 0 && tripCriteria.States.Count == 0 && tripCriteria.Cities.Count == 0)
+                {
+                    lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Red;
+                    lblTripCriteriaErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
+                }
+                else
+                {
+                    InsertOrUpdateTripCriteria(tripCriteria);
+                }                
             }
         }
 
@@ -594,8 +622,17 @@ namespace ATI.Loyalty.WebApp
                 {                    
                     SearchTrips();
 
-                    lstTrips.SelectedValue = tripCriteria.TripDefinitionID != 0 ? tripCriteria.TripDefinitionID.ToString() : result.ToString();
-                    lstTrips_SelectedIndexChanged(null, null);
+                    if(tripCriteria.Country.CountryCodeId == 0)
+                    {
+                        lstTrips.SelectedValue = tripCriteria.TripDefinitionID != 0 ? tripCriteria.TripDefinitionID.ToString() : result.ToString();
+                        ddlcountry.SelectedIndex = 0;
+                        ddlcountry_SelectedIndexChanged(null, null);
+                    }
+                    else
+                    {
+                        lstTrips.SelectedValue = tripCriteria.TripDefinitionID != 0 ? tripCriteria.TripDefinitionID.ToString() : result.ToString();
+                        lstTrips_SelectedIndexChanged(null, null);
+                    }                                       
 
                     lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Green;
                     lblTripCriteriaErrorMessage.Text = Localize("TRIP_CRITERIA_SAVED_SUCCESSFULLY");
@@ -617,25 +654,23 @@ namespace ATI.Loyalty.WebApp
         private bool ValidateTriptCriteriaSetup()
         {
             lblTripCriteriaErrorMessage.ForeColor = Color.Red;
-            if (ddlcountry.SelectedValue == GlobalConstants.NEGONE)
+            if(lstTrips.SelectedIndex == -1)
             {
-                lblTripCriteriaErrorMessage.Text = Localize("COUNTRY_REQUIRED");
+                lblTripCriteriaErrorMessage.Text = Localize("PLEASE_SELECT_TRIP");
                 return false;
-            }
+            }            
             if(!HasTripCriteriaChanged())
             {
                 lblTripCriteriaErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                 return false;
-            }
+            }            
 
             return true;
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            DisableControls();
-            btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+        {            
+            lstTrips_SelectedIndexChanged(null, null);
         }
 
         private bool HasStatesInTripCriteriaChanged(List<State> States)
@@ -730,8 +765,7 @@ namespace ATI.Loyalty.WebApp
             return isChanged;
         }
 
-        #endregion
 
-       
+        #endregion        
     }
 }
