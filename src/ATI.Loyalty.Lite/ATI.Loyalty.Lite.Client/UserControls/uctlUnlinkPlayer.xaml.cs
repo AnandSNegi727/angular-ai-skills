@@ -1,3 +1,6 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Data;
 using System.Linq;
@@ -6,13 +9,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Lite.Entity.Enum;
-using dataAccess = HALo.SideCar.Business.ATILoyaltyLiteDataAccess;
-
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public delegate bool UnLinkPlayerdel(LinkInfo objLinkinfo, ATI.Loyalty.Lite.Client.Manager.ClientManager.OverRideType overRideType);

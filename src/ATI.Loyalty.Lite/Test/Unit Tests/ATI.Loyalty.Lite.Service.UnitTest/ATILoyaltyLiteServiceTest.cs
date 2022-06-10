@@ -10,10 +10,10 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Lite.Service;
+using ATI.Loyalty.Lite.Business;
 using ATI.Loyalty.Lite.Business.Interface;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Service;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
@@ -24,8 +24,9 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Runtime.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using ExclusionPlan = HALo.SideCar.Entity.ExclusionPlan;
+using ExclusionPlan = ATI.Loyalty.Lite.Entity.ExclusionPlan;
 using RestrictionNamespace = ATI.Loyalty.Common.Shared.Entity;
+
 
 namespace ATI.Loyalty.Test.Lite.Service
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [Serializable]
     public class ExclusionPlan

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class Offer

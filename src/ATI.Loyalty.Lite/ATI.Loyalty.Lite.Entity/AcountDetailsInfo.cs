@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Runtime.Serialization;
 using System.ComponentModel;
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class AcountDetailsInfo

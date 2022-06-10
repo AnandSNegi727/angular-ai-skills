@@ -1,23 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Utilities;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 using ATI.Loyalty.Common.Shared.Helpers;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using System;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

@@ -408,7 +408,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ViewModels
             if (_token.IsCancellationRequested) return;
 
             bool processKilled = false;
-            var processes = Process.GetProcessesByName("HALo.SideCar.Client");
+            var processes = Process.GetProcessesByName("ATI.Loyalty.Lite.Client");
 
             foreach (var process in processes)
             {

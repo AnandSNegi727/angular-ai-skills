@@ -1,5 +1,5 @@
 using ATI.Loyalty.Lite.Client.Manager;
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public class StringModifier
     {

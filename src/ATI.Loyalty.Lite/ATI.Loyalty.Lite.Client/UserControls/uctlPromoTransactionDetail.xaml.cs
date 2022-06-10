@@ -1,5 +1,5 @@
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
 using System;
 using System.Windows;
@@ -10,7 +10,7 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using Ati.Buckets.Models.BO;
-using HALo.SideCar.Client.Entities;
+using ATI.Loyalty.Lite.Client.Entities;
 using System.Globalization;
 using ATI.Loyalty.Common.Shared.Utilities;
 

@@ -1,18 +1,12 @@
+using ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using System.Data;
-using HALo.SideCar.Entity;
-using System.Collections.Generic;
-using ATI.Loyalty.Common.Shared.BusinessObjects;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using ATI.Loyalty.Common.Business.Utilities;
-using ATI.Loyalty.Common.Shared.Entity;
-using System.Linq;
-using ATI.Loyalty.Common.Shared.WPFCommonSupport.Models;
-using System.ComponentModel;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

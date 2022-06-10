@@ -1,20 +1,22 @@
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.DAL;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Data.TVPs;
 using ATI.Loyalty.Common.Enrollment;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.PlayerPin;
+using ATI.Loyalty.Lite.Business.Interface;
+using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.ScreenScraper;
+using HALo.SideCar.Business;
 using HALo.SideCar.Business.SideCarTableAdapters;
 using HALo.SideCar.Business.SpyderService;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Lite.Entity.Enum;
-using ATI.Loyalty.Lite.Business.Interface;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using Microsoft.SqlServer.Server;
@@ -36,12 +38,12 @@ using System.Threading;
 using System.Transactions;
 using System.Xml;
 using System.Xml.Serialization;
-using ATI.Loyalty.Common.Data.DAL;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 
-namespace HALo.SideCar.Business
+
+
+namespace ATI.Loyalty.Lite.Business
 {
 
     public class ATILoyaltyLiteDataAccess : IATILoyaltyLiteDataAccess
@@ -838,19 +840,19 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// A list of domain details
         /// </returns>
-        public static List<Entity.DomainInfo> getAllDomain()
+        public static List<ATI.Loyalty.Lite.Entity.DomainInfo> getAllDomain()
         {
-            List<Entity.DomainInfo> objDomaininfo = new List<Entity.DomainInfo>();
+            List<ATI.Loyalty.Lite.Entity.DomainInfo> objDomaininfo = new List<ATI.Loyalty.Lite.Entity.DomainInfo>();
 
             try
             {
-                SideCarTableAdapters.ADDomains_GetAllTableAdapter objAdptr = new SideCarTableAdapters.ADDomains_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.ADDomains_GetAllTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.ADDomains_GetAllTableAdapter();
                 SideCar.ADDomains_GetAllDataTable objADTble = new SideCar.ADDomains_GetAllDataTable();
                 objAdptr.Fill(objADTble);
 
                 foreach (var item in objADTble)
                 {
-                    Entity.DomainInfo objInfo = new Entity.DomainInfo();
+                    ATI.Loyalty.Lite.Entity.DomainInfo objInfo = new ATI.Loyalty.Lite.Entity.DomainInfo();
                     objInfo.DomainId = item.ADDomainID;
                     objInfo.DomainName = item["ADDomainName"] == DBNull.Value ? "" : item.ADDomainName;
                     objDomaininfo.Add(objInfo);
@@ -874,22 +876,22 @@ namespace HALo.SideCar.Business
         /// Method to list all the properties
         /// </summary>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.PropertyInfo&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.PropertyInfo&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.PropertyInfo> GetPropertyListActive()
+        public static List<ATI.Loyalty.Lite.Entity.PropertyInfo> GetPropertyListActive()
         {
-            List<HALo.SideCar.Entity.PropertyInfo> objPorperty = new List<HALo.SideCar.Entity.PropertyInfo>();
+            List<ATI.Loyalty.Lite.Entity.PropertyInfo> objPorperty = new List<ATI.Loyalty.Lite.Entity.PropertyInfo>();
             try
             {
 
-                SideCarTableAdapters.PropertyList_GetActiveTableAdapter objPropAdr = new SideCarTableAdapters.PropertyList_GetActiveTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.PropertyList_GetActiveTableAdapter objPropAdr = new HALo.SideCar.Business.SideCarTableAdapters.PropertyList_GetActiveTableAdapter();
                 SideCar.PropertyList_GetActiveDataTable objPropertTbl = new SideCar.PropertyList_GetActiveDataTable();
                 objPropAdr.Fill(objPropertTbl);
 
 
                 foreach (var items in objPropertTbl)
                 {
-                    HALo.SideCar.Entity.PropertyInfo objprop = new HALo.SideCar.Entity.PropertyInfo();
+                    ATI.Loyalty.Lite.Entity.PropertyInfo objprop = new ATI.Loyalty.Lite.Entity.PropertyInfo();
                     objprop.Active = items.Active;
                     objprop.CalcComps = items.CalcComps;
                     objprop.CalcPoints = items.CalcPoints;
@@ -1043,7 +1045,7 @@ namespace HALo.SideCar.Business
             List<TierInfo> objTierlist = new List<TierInfo>();
             try
             {
-                SideCarTableAdapters.Tier_GetTableAdapter objtierAdr = new SideCarTableAdapters.Tier_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.Tier_GetTableAdapter objtierAdr = new HALo.SideCar.Business.SideCarTableAdapters.Tier_GetTableAdapter();
                 SideCar.Tier_GetDataTable objTierTbl = new SideCar.Tier_GetDataTable();
                 objtierAdr.Fill(objTierTbl, objTier.TierId, objTier.TierName, objTier.TierThreshold, objTier.AutoPromote, objTier.AutoDemote, objTier.InvitationOnly, objTier.Visible, objTier.Active, objTier.SortOrder, objTier.CreatedDate, objTier.CreatedBy, objTier.UpdatedDate, objTier.UpdatedBy);
                 foreach (var item in objTierTbl)
@@ -1105,7 +1107,7 @@ namespace HALo.SideCar.Business
                     objInfo.CurrentDate = DateTimeOffset.Now;
                 }
 
-                SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter objPlayerAdtr = new SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter objPlayerAdtr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Player_listTableAdapter();
                 SideCar.usp_UC_PL_Player_listDataTable objPlayerTbl = new SideCar.usp_UC_PL_Player_listDataTable();
                 objPlayerAdtr.Fill(objPlayerTbl, objInfo.UniversalPlayerId, objInfo.FirstName, objInfo.MiddleName, objInfo.LastName, objInfo.City, objInfo.State, objInfo.DateOfBirth, objInfo.PropertyId, objInfo.TierId, "DASHBOARDADDRESS", objInfo.EmailAddress, objInfo.PhoneNumber, objInfo.InHouse, objInfo.CurrentDate.DateTime, objInfo.RecordCount, objInfo.IncludeArchived, objInfo.FirstName);
                 foreach (var item in objPlayerTbl)
@@ -1341,7 +1343,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.ADGroupFunctions_GetAllTableAdapter objFadptr = new SideCarTableAdapters.ADGroupFunctions_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.ADGroupFunctions_GetAllTableAdapter objFadptr = new HALo.SideCar.Business.SideCarTableAdapters.ADGroupFunctions_GetAllTableAdapter();
                 SideCar.ADGroupFunctions_GetAllDataTable objFTbl = new SideCar.ADGroupFunctions_GetAllDataTable();
                 objFadptr.Fill(objFTbl, GroupNames);
                 foreach (var ft in objFTbl)
@@ -1386,7 +1388,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.USP_UC_X_FunctionGroups_RestrcitedlstTableAdapter objFadptr = new SideCarTableAdapters.USP_UC_X_FunctionGroups_RestrcitedlstTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_X_FunctionGroups_RestrcitedlstTableAdapter objFadptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_X_FunctionGroups_RestrcitedlstTableAdapter();
                 SideCar.USP_UC_X_FunctionGroups_RestrcitedlstDataTable objFTbl = new SideCar.USP_UC_X_FunctionGroups_RestrcitedlstDataTable();
                 objFadptr.Fill(objFTbl, GroupNames, string.Empty);
                 foreach (var ft in objFTbl)
@@ -1430,7 +1432,7 @@ namespace HALo.SideCar.Business
             logEvent(objevent);
             try
             {
-                SideCarTableAdapters.usp_UC_X_ADGroupPropXref_GetTableAdapter objadptr = new SideCarTableAdapters.usp_UC_X_ADGroupPropXref_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_ADGroupPropXref_GetTableAdapter objadptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_ADGroupPropXref_GetTableAdapter();
                 SideCar.usp_UC_X_ADGroupPropXref_GetDataTable objPropTbl = new SideCar.usp_UC_X_ADGroupPropXref_GetDataTable();
                 objadptr.Fill(objPropTbl, null, GroupNames);
 
@@ -2521,7 +2523,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.PlayerBasic_GetTableAdapter imgAdptr = new SideCarTableAdapters.PlayerBasic_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.PlayerBasic_GetTableAdapter imgAdptr = new HALo.SideCar.Business.SideCarTableAdapters.PlayerBasic_GetTableAdapter();
                 SideCar.PlayerBasic_GetDataTable objNmeTbl = new SideCar.PlayerBasic_GetDataTable();
                 imgAdptr.Fill(objNmeTbl, null, universalplayerid, null, null, null, null, null, null, null, null, null, null, null, null, null);
                 foreach (var item in objNmeTbl)
@@ -2569,7 +2571,7 @@ namespace HALo.SideCar.Business
             try
             {
                 PlayerId = Convert.ToInt64(playerId);
-                SideCarTableAdapters.PlayerStatus_GetAllTableAdapter imgAdptr = new SideCarTableAdapters.PlayerStatus_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.PlayerStatus_GetAllTableAdapter imgAdptr = new HALo.SideCar.Business.SideCarTableAdapters.PlayerStatus_GetAllTableAdapter();
                 SideCar.PlayerStatus_GetAllDataTable objNmeTbl = new SideCar.PlayerStatus_GetAllDataTable();
                 imgAdptr.Fill(objNmeTbl, null, PlayerId, null, null, null, null, null);
                 foreach (var item in objNmeTbl)
@@ -2607,7 +2609,7 @@ namespace HALo.SideCar.Business
             try
             {
                 playerId = Convert.ToInt64(PlayerId);
-                SideCarTableAdapters.USP_UC_PL_TierProgress_getTableAdapter imgAdptr = new SideCarTableAdapters.USP_UC_PL_TierProgress_getTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_TierProgress_getTableAdapter imgAdptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_TierProgress_getTableAdapter();
                 SideCar.USP_UC_PL_TierProgress_getDataTable objNmeTbl = new SideCar.USP_UC_PL_TierProgress_getDataTable();
                 imgAdptr.Fill(objNmeTbl, playerId);
                 foreach (var item in objNmeTbl)
@@ -2696,7 +2698,7 @@ namespace HALo.SideCar.Business
                 {
                     playerId = Convert.ToInt64(PlayerId);
                 }
-                SideCarTableAdapters.PlayerMissingInfoTableAdapter PlyrAdptr = new SideCarTableAdapters.PlayerMissingInfoTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.PlayerMissingInfoTableAdapter PlyrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.PlayerMissingInfoTableAdapter();
                 SideCar.PlayerMissingInfoDataTable objPlTbl = new SideCar.PlayerMissingInfoDataTable();
                 PlyrAdptr.Fill(objPlTbl, playerId);
                 foreach (var item in objPlTbl)
@@ -2749,7 +2751,7 @@ namespace HALo.SideCar.Business
                 {
                     playerId = Convert.ToInt64(PlayerId);
                 }
-                SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter PlyrAdptr = new SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter PlyrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter();
                 SideCar.usp_UC_PL_ProgramAchieverHorizonList_GetDataTable objPlTbl = new SideCar.usp_UC_PL_ProgramAchieverHorizonList_GetDataTable();
                 PlyrAdptr.Fill(objPlTbl, playerId, 10);
                 foreach (var item in objPlTbl)
@@ -2793,7 +2795,7 @@ namespace HALo.SideCar.Business
                 {
                     playerId = Convert.ToInt64(PlayerId);
                 }
-                SideCarTableAdapters.StatusCode_GetAllTableAdapter PlyrAdptr = new SideCarTableAdapters.StatusCode_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.StatusCode_GetAllTableAdapter PlyrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.StatusCode_GetAllTableAdapter();
                 SideCar.StatusCode_GetAllDataTable objPlTbl = new SideCar.StatusCode_GetAllDataTable();
                 PlyrAdptr.Fill(objPlTbl, null, playerId, null, null, null, null, null, null, null, null, null, null);
                 foreach (var item in objPlTbl)
@@ -2981,7 +2983,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.usp_UC_X_ReasonCode_GetTableAdapter objReasnAdptr = new SideCarTableAdapters.usp_UC_X_ReasonCode_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_ReasonCode_GetTableAdapter objReasnAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_ReasonCode_GetTableAdapter();
                 SideCar.usp_UC_X_ReasonCode_GetDataTable objRsnTble = new SideCar.usp_UC_X_ReasonCode_GetDataTable();
                 objReasnAdptr.Fill(objRsnTble, id);
                 foreach (var item in objRsnTble)
@@ -3210,11 +3212,11 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="strPropertyList">The string property list.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.PropertyInfo&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.PropertyInfo&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.PropertyInfo> GetAllProperties(string strPropertyList, bool isGlobal = false)
+        public static List<ATI.Loyalty.Lite.Entity.PropertyInfo> GetAllProperties(string strPropertyList, bool isGlobal = false)
         {
-            List<HALo.SideCar.Entity.PropertyInfo> propList = new List<HALo.SideCar.Entity.PropertyInfo>();
+            List<ATI.Loyalty.Lite.Entity.PropertyInfo> propList = new List<ATI.Loyalty.Lite.Entity.PropertyInfo>();
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -3228,7 +3230,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.PropertyInfo objpr = new HALo.SideCar.Entity.PropertyInfo();
+                        ATI.Loyalty.Lite.Entity.PropertyInfo objpr = new ATI.Loyalty.Lite.Entity.PropertyInfo();
                         objpr.PropertyName = DataParser.GetSafeString(reader, "PropertyName", string.Empty);
                         objpr.PBTPromoMethod = DataParser.GetSafeString(reader, "PBTPromoMethod", string.Empty);
                         objpr.CorpProp = DataParser.GetSafeString(reader, "CorpProp", string.Empty);
@@ -3252,9 +3254,9 @@ namespace HALo.SideCar.Business
             return propList;
         }
 
-        public static HALo.SideCar.Entity.DuplicateEnrollmentCriteria GetDuplicateEnrollmentCriteria()
+        public static ATI.Loyalty.Lite.Entity.DuplicateEnrollmentCriteria GetDuplicateEnrollmentCriteria()
         {
-            HALo.SideCar.Entity.DuplicateEnrollmentCriteria duplicateEnrollmentCriteria = new HALo.SideCar.Entity.DuplicateEnrollmentCriteria();
+            ATI.Loyalty.Lite.Entity.DuplicateEnrollmentCriteria duplicateEnrollmentCriteria = new ATI.Loyalty.Lite.Entity.DuplicateEnrollmentCriteria();
             try
             {
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -3373,7 +3375,7 @@ namespace HALo.SideCar.Business
             List<StateDetails> states = new List<StateDetails>();
             try
             {
-                SideCarTableAdapters.StateCode_GetAllTableAdapter objstAdptr = new SideCarTableAdapters.StateCode_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.StateCode_GetAllTableAdapter objstAdptr = new HALo.SideCar.Business.SideCarTableAdapters.StateCode_GetAllTableAdapter();
                 SideCar.StateCode_GetAllDataTable stateTbl = new SideCar.StateCode_GetAllDataTable();
                 objstAdptr.Fill(stateTbl, countryCodeId, null, null, null, null, null, null, null, null);
 
@@ -3417,7 +3419,7 @@ namespace HALo.SideCar.Business
             List<TierName> TierList = new List<TierName>();
             try
             {
-                SideCarTableAdapters.AdjustTier_GetTableAdapter objTrAdptr = new SideCarTableAdapters.AdjustTier_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.AdjustTier_GetTableAdapter objTrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.AdjustTier_GetTableAdapter();
                 SideCar.AdjustTier_GetDataTable TierTbl = new SideCar.AdjustTier_GetDataTable();
                 objTrAdptr.Fill(TierTbl, null, null, null, null, null, null, null, null, null, null, null, null, null);
                 foreach (var item in TierTbl)
@@ -3455,7 +3457,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.TIERREASON_GetTableAdapter objTrAdptr = new SideCarTableAdapters.TIERREASON_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.TIERREASON_GetTableAdapter objTrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.TIERREASON_GetTableAdapter();
                 SideCar.TIERREASON_GetDataTable TierTbl = new SideCar.TIERREASON_GetDataTable();
                 objTrAdptr.Fill(TierTbl);
                 foreach (var item in TierTbl)
@@ -3499,7 +3501,7 @@ namespace HALo.SideCar.Business
             List<LockTypeInfo> lstLockType = new List<LockTypeInfo>();
             try
             {
-                SideCarTableAdapters.TIERLOCKTYPE_GetTableAdapter objTrAdptr = new SideCarTableAdapters.TIERLOCKTYPE_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.TIERLOCKTYPE_GetTableAdapter objTrAdptr = new HALo.SideCar.Business.SideCarTableAdapters.TIERLOCKTYPE_GetTableAdapter();
                 SideCar.TIERLOCKTYPE_GetDataTable TierTbl = new SideCar.TIERLOCKTYPE_GetDataTable();
                 objTrAdptr.Fill(TierTbl);
                 foreach (var item in TierTbl)
@@ -3597,7 +3599,7 @@ namespace HALo.SideCar.Business
             List<ReasonCodeInfo> objLinkRsn = new List<ReasonCodeInfo>();
             try
             {
-                SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter objLrsn = new SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter objLrsn = new HALo.SideCar.Business.SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter();
                 SideCar.LinkedPlayerReason_GetDataTable objTble = new SideCar.LinkedPlayerReason_GetDataTable();
                 objLrsn.Fill(objTble);
                 foreach (var item in objTble)
@@ -3642,7 +3644,7 @@ namespace HALo.SideCar.Business
             List<ReasonCodeInfo> objLinkRsn = new List<ReasonCodeInfo>();
             try
             {
-                SideCarTableAdapters.usp_UC_X_OverrideReason_GetTableAdapter objLrsn = new SideCarTableAdapters.usp_UC_X_OverrideReason_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_OverrideReason_GetTableAdapter objLrsn = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_OverrideReason_GetTableAdapter();
                 SideCar.usp_UC_X_OverrideReason_GetDataTable objTble = new SideCar.usp_UC_X_OverrideReason_GetDataTable();
                 objLrsn.Fill(objTble, OverrideTypeId);
                 foreach (var item in objTble)
@@ -3754,7 +3756,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.usp_getTierStatusHistoryTableAdapter objgetStatusHistoryAdptr = new SideCarTableAdapters.usp_getTierStatusHistoryTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_getTierStatusHistoryTableAdapter objgetStatusHistoryAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_getTierStatusHistoryTableAdapter();
                 SideCar.usp_getTierStatusHistoryDataTable objStatusTbl = new SideCar.usp_getTierStatusHistoryDataTable();
                 objStatusTbl.Clear();
                 objStatusTbl.Rows.Clear();
@@ -3811,7 +3813,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.USP_UC_PL_TierHist_GetTableAdapter objgetStatusHistoryAdptr = new SideCarTableAdapters.USP_UC_PL_TierHist_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_TierHist_GetTableAdapter objgetStatusHistoryAdptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_TierHist_GetTableAdapter();
                 SideCar.USP_UC_PL_TierHist_GetDataTable objStatusTbl = new SideCar.USP_UC_PL_TierHist_GetDataTable();
                 objgetStatusHistoryAdptr.Fill(objStatusTbl, PlayerId);
 
@@ -3938,7 +3940,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.SideCar_Messages_ListTableAdapter objstAdptr = new SideCarTableAdapters.SideCar_Messages_ListTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.SideCar_Messages_ListTableAdapter objstAdptr = new HALo.SideCar.Business.SideCarTableAdapters.SideCar_Messages_ListTableAdapter();
                 SideCar.SideCar_Messages_ListDataTable msgTbl = new SideCar.SideCar_Messages_ListDataTable();
                 objstAdptr.Fill(msgTbl, null, null);
 
@@ -4032,7 +4034,7 @@ namespace HALo.SideCar.Business
                 List<AchievementHorizonInfo> AchievementHorizonInfoLst = new List<AchievementHorizonInfo>();
                 try
                 {
-                    SideCarTableAdapters.usp_UC_PL_PersonalAchieverHorizonList_GetTableAdapter objstAdptr = new SideCarTableAdapters.usp_UC_PL_PersonalAchieverHorizonList_GetTableAdapter();
+                    HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_PersonalAchieverHorizonList_GetTableAdapter objstAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_PersonalAchieverHorizonList_GetTableAdapter();
                     SideCar.usp_UC_PL_PersonalAchieverHorizonList_GetDataTable msgTbl = new SideCar.usp_UC_PL_PersonalAchieverHorizonList_GetDataTable();
                     msgTbl = objstAdptr.GetData(PlayerID, maxcount);
 
@@ -4061,7 +4063,7 @@ namespace HALo.SideCar.Business
                 }
                 try
                 {
-                    SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter objstAdptr2 = new SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter();
+                    HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter objstAdptr2 = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_ProgramAchieverHorizonList_GetTableAdapter();
                     SideCar.usp_UC_PL_ProgramAchieverHorizonList_GetDataTable msgTbl2 = new SideCar.usp_UC_PL_ProgramAchieverHorizonList_GetDataTable();
                     objstAdptr2.Fill(msgTbl2, PlayerID, maxcount);
                     foreach (var item in msgTbl2)
@@ -4921,7 +4923,7 @@ namespace HALo.SideCar.Business
             {
                 try
                 {
-                    SideCarTableAdapters.USP_UC_PL_BucketRedeemHotel_ConfirmStatusTableAdapter objgetStatusHistoryAdptr = new SideCarTableAdapters.USP_UC_PL_BucketRedeemHotel_ConfirmStatusTableAdapter();
+                    HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_BucketRedeemHotel_ConfirmStatusTableAdapter objgetStatusHistoryAdptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_BucketRedeemHotel_ConfirmStatusTableAdapter();
                     SideCar.USP_UC_PL_BucketRedeemHotel_ConfirmStatusDataTable objStatusTbl = new SideCar.USP_UC_PL_BucketRedeemHotel_ConfirmStatusDataTable();
                     objgetStatusHistoryAdptr.Fill(objStatusTbl, Reservation, PlayerID);
 
@@ -4972,7 +4974,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.UC_X_ATIScreenDef_getActiveTableAdapter objAdptr = new SideCarTableAdapters.UC_X_ATIScreenDef_getActiveTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.UC_X_ATIScreenDef_getActiveTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.UC_X_ATIScreenDef_getActiveTableAdapter();
                 SideCar.UC_X_ATIScreenDef_getActiveDataTable objADTble = new SideCar.UC_X_ATIScreenDef_getActiveDataTable();
                 objAdptr.Fill(objADTble);
 
@@ -5014,7 +5016,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_X_BucketDisplayName_GetTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_X_BucketDisplayName_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_BucketDisplayName_GetTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_BucketDisplayName_GetTableAdapter();
                 SideCar.usp_UC_X_BucketDisplayName_GetDataTable objADTble = new SideCar.usp_UC_X_BucketDisplayName_GetDataTable();
                 objAdptr.Fill(objADTble, null);
 
@@ -5073,7 +5075,7 @@ namespace HALo.SideCar.Business
             {
 
                 SideCar.USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusDataTable objtble = new SideCar.USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusDataTable();
-                SideCarTableAdapters.USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusTableAdapter objadptr = new USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusTableAdapter objadptr = new USP_UC_PL_BucketRedeemDetailHotel_RedemptionStatusTableAdapter();
                 objadptr.Fill(objtble, PlayerID, dateres, reservationId, rateplancode, invBlockCode, roomTypeCode);
                 foreach (var item in objtble)
                 {
@@ -5159,7 +5161,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_X_CommentPriority_GetAllTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_X_CommentPriority_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_CommentPriority_GetAllTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_CommentPriority_GetAllTableAdapter();
                 SideCar.usp_UC_X_CommentPriority_GetAllDataTable objADTble = new SideCar.usp_UC_X_CommentPriority_GetAllDataTable();
                 objAdptr.Fill(objADTble, null, null, null, null, null, null, null, null, null);
 
@@ -5260,7 +5262,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.USP_UC_X_ADGroupDepartmentXref_GetTableAdapter objAdptr = new SideCarTableAdapters.USP_UC_X_ADGroupDepartmentXref_GetTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_X_ADGroupDepartmentXref_GetTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_X_ADGroupDepartmentXref_GetTableAdapter();
                 SideCar.USP_UC_X_ADGroupDepartmentXref_GetDataTable objADTble = new SideCar.USP_UC_X_ADGroupDepartmentXref_GetDataTable();
                 objAdptr.Fill(objADTble, ADGroupIds, null);
 
@@ -5302,7 +5304,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_PL_Comment_GetActiveTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_PL_Comment_GetActiveTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Comment_GetActiveTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Comment_GetActiveTableAdapter();
                 SideCar.usp_UC_PL_Comment_GetActiveDataTable objADTble = new SideCar.usp_UC_PL_Comment_GetActiveDataTable();
                 objAdptr.Fill(objADTble, PlayerId, adGroupIDs, user, "SIDECAR");
 
@@ -5357,7 +5359,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_PL_CommentEntry_GetByCommentTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_PL_CommentEntry_GetByCommentTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_CommentEntry_GetByCommentTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_CommentEntry_GetByCommentTableAdapter();
                 SideCar.usp_UC_PL_CommentEntry_GetByCommentDataTable objADTble = new SideCar.usp_UC_PL_CommentEntry_GetByCommentDataTable();
                 objAdptr.Fill(objADTble, commentID);
 
@@ -5492,7 +5494,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.QueriesTableAdapter objCommentAdptr = new SideCarTableAdapters.QueriesTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter objCommentAdptr = new HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter();
                 objCommentAdptr.usp_UC_X_CommentAuditLog_Insert(objCommentAuditLog.CommentID, objCommentAuditLog.AuditDate, objCommentAuditLog.User, objCommentAuditLog.Location, objCommentAuditLog.ViewActionID);
 
                 int? result = GetReturnValue(objCommentAdptr, "usp_UC_X_CommentAuditLog_Insert");
@@ -5628,7 +5630,7 @@ namespace HALo.SideCar.Business
             try
             {
 
-                SideCarTableAdapters.QueriesTableAdapter objCommentAdptr = new SideCarTableAdapters.QueriesTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter objCommentAdptr = new HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter();
                 objCommentAdptr.USP_UC_PL_Interest_InsAndUpdate(PlayerId, interestList, updatedBy);
                 int? result = GetReturnValue(objCommentAdptr, "USP_UC_PL_Interest_InsAndUpdate");
                 if (!result.HasValue || result.Value < 0)
@@ -5661,21 +5663,21 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.Interest&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.Interest&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.Interest> GetPlayerSelectedInterest(long playerID)
+        public static List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerSelectedInterest(long playerID)
         {
-            List<HALo.SideCar.Entity.Interest> objPlayerInterests = new List<HALo.SideCar.Entity.Interest>();
+            List<ATI.Loyalty.Lite.Entity.Interest> objPlayerInterests = new List<ATI.Loyalty.Lite.Entity.Interest>();
 
             try
             {
-                SideCarTableAdapters.usp_UC_X_Interest_GetSelectedTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_X_Interest_GetSelectedTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_Interest_GetSelectedTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_Interest_GetSelectedTableAdapter();
                 SideCar.usp_UC_X_Interest_GetSelectedDataTable objADTble = new SideCar.usp_UC_X_Interest_GetSelectedDataTable();
                 objAdptr.Fill(objADTble, playerID);
 
                 foreach (var item in objADTble)
                 {
-                    HALo.SideCar.Entity.Interest objPlayerInterest = new HALo.SideCar.Entity.Interest();
+                    ATI.Loyalty.Lite.Entity.Interest objPlayerInterest = new ATI.Loyalty.Lite.Entity.Interest();
                     objPlayerInterest.ID = item["ID"] == DBNull.Value ? 0 : item.ID;
                     objPlayerInterest.InterestCategoryID = item["InterestCategoryID"] == DBNull.Value ? 0 : item.InterestCategoryID;
                     objPlayerInterest.Name = item[NAME] == DBNull.Value ? "" : item.Name;
@@ -5704,19 +5706,19 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;Entity.Interest&gt;.
         /// </returns>
-        public static List<Entity.Interest> GetPlayerUnSelectedInterest(long playerID)
+        public static List<ATI.Loyalty.Lite.Entity.Interest> GetPlayerUnSelectedInterest(long playerID)
         {
-            List<Entity.Interest> objPlayerInterests = new List<Entity.Interest>();
+            List<ATI.Loyalty.Lite.Entity.Interest> objPlayerInterests = new List<ATI.Loyalty.Lite.Entity.Interest>();
 
             try
             {
-                SideCarTableAdapters.usp_UC_X_Interest_GetUnSelectedTableAdapter objAdptr = new SideCarTableAdapters.usp_UC_X_Interest_GetUnSelectedTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_Interest_GetUnSelectedTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_Interest_GetUnSelectedTableAdapter();
                 SideCar.usp_UC_X_Interest_GetUnSelectedDataTable objADTble = new SideCar.usp_UC_X_Interest_GetUnSelectedDataTable();
                 objAdptr.Fill(objADTble, playerID);
 
                 foreach (var item in objADTble)
                 {
-                    Entity.Interest objPlayerInterest = new Entity.Interest();
+                    ATI.Loyalty.Lite.Entity.Interest objPlayerInterest = new ATI.Loyalty.Lite.Entity.Interest();
                     objPlayerInterest.ID = item["ID"] == DBNull.Value ? 0 : item.ID;
                     objPlayerInterest.InterestCategoryID = item["InterestCategoryID"] == DBNull.Value ? 0 : item.InterestCategoryID;
                     objPlayerInterest.Name = item[NAME] == DBNull.Value ? "" : item.Name;
@@ -5751,7 +5753,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.USP_UC_PL_PlayerHost_GetByPlayerIDTableAdapter objAdptr = new SideCarTableAdapters.USP_UC_PL_PlayerHost_GetByPlayerIDTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_PlayerHost_GetByPlayerIDTableAdapter objAdptr = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_PlayerHost_GetByPlayerIDTableAdapter();
                 SideCar.USP_UC_PL_PlayerHost_GetByPlayerIDDataTable objADTble = new SideCar.USP_UC_PL_PlayerHost_GetByPlayerIDDataTable();
 
                 objAdptr.Fill(objADTble, playerId);
@@ -5847,7 +5849,7 @@ namespace HALo.SideCar.Business
         {
             PlayerHostDetail playerHostDetail = new PlayerHostDetail();
 
-            SideCarTableAdapters.usp_UC_H_Host_GetByHostIDTableAdapter adptr = new SideCarTableAdapters.usp_UC_H_Host_GetByHostIDTableAdapter();
+            HALo.SideCar.Business.SideCarTableAdapters.usp_UC_H_Host_GetByHostIDTableAdapter adptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_H_Host_GetByHostIDTableAdapter();
             SideCar.usp_UC_H_Host_GetByHostIDDataTable dt = new SideCar.usp_UC_H_Host_GetByHostIDDataTable();
 
             try
@@ -6059,7 +6061,7 @@ namespace HALo.SideCar.Business
             PlayerSurvivorInfo result = new PlayerSurvivorInfo();
             try
             {
-                var adapter = new SideCarTableAdapters.USP_UC_PL_GetMergedSurvivorTableAdapter();
+                var adapter = new HALo.SideCar.Business.SideCarTableAdapters.USP_UC_PL_GetMergedSurvivorTableAdapter();
                 var table = new SideCar.USP_UC_PL_GetMergedSurvivorDataTable();
                 adapter.Fill(table, playerId);
 
@@ -7507,7 +7509,7 @@ namespace HALo.SideCar.Business
         {
             try
             {
-                SideCarTableAdapters.QueriesTableAdapter objQueryApt = new SideCarTableAdapters.QueriesTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter objQueryApt = new HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter();
                 objQueryApt.usp_UC_PL_Offer_RemoveOfferFromPlayer(playerOfferID, loggedInUser, Source, PropertyId, UserId, AuthorizerId, TransactionDate);
                 // Insert overriding log                
                 InsertOverridingLog(string.Empty, comments, loggedInUser, loggedInUser, string.Empty, string.Empty, playerId, PropertyId, OverRideType.DeleteOffer, "Sidecar", reasonCodeId, isPasswordUsed, playerOfferID);
@@ -7544,7 +7546,7 @@ namespace HALo.SideCar.Business
         {
             try
             {
-                SideCarTableAdapters.QueriesTableAdapter objQueryApt = new SideCarTableAdapters.QueriesTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter objQueryApt = new HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter();
                 objQueryApt.usp_UC_PL_Offer_Reserve(playerOfferID, isReserve, loggedInUser, Source, PropertyId, UserId, AuthorizerId, TransactionDate);
                 InsertOverridingLog(string.Empty, strComments, loggedInUser, loggedInUser, isReserve ? "Reserved" : "Active", isReserve ? "Active" : "Reserved", playerId, propertyId, OverRideType.ReserveOffer, "Sidecar", reasonCodeId, passwordEntered, playerOfferID);
             }
@@ -7572,7 +7574,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_X_OfferReason_GetAllTableAdapter objOfferReasonCodeAdptr = new usp_UC_X_OfferReason_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_OfferReason_GetAllTableAdapter objOfferReasonCodeAdptr = new usp_UC_X_OfferReason_GetAllTableAdapter();
                 SideCar.usp_UC_X_OfferReason_GetAllDataTable offerReasonCodeDataTable = new SideCar.usp_UC_X_OfferReason_GetAllDataTable();
                 objOfferReasonCodeAdptr.Fill(offerReasonCodeDataTable, null, null, null, null, null, null, null, null);
                 foreach (var item in offerReasonCodeDataTable)
@@ -7612,7 +7614,7 @@ namespace HALo.SideCar.Business
             List<OfferRestrictions> restrictionsList = new List<OfferRestrictions>();
             try
             {
-                SideCarTableAdapters.UC_X_OfferMasterExclusion_GetByOfferIdTableAdapter objOfrExclusionsAdptr = new SideCarTableAdapters.UC_X_OfferMasterExclusion_GetByOfferIdTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.UC_X_OfferMasterExclusion_GetByOfferIdTableAdapter objOfrExclusionsAdptr = new HALo.SideCar.Business.SideCarTableAdapters.UC_X_OfferMasterExclusion_GetByOfferIdTableAdapter();
                 SideCar.UC_X_OfferMasterExclusion_GetByOfferIdDataTable objOfrExlusionDataTable = new SideCar.UC_X_OfferMasterExclusion_GetByOfferIdDataTable();
                 objOfrExclusionsAdptr.Fill(objOfrExlusionDataTable, offerId);
 
@@ -7932,7 +7934,7 @@ namespace HALo.SideCar.Business
             List<BucketAwardBlackoutDetail> bucketBlackoutList = new List<BucketAwardBlackoutDetail>();
             try
             {
-                SideCarTableAdapters.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter awardBlackoutAdapter = new UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter awardBlackoutAdapter = new UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdTableAdapter();
                 SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable awardBlackoutDataTable = new SideCar.UC_X_BucketAwardExclusion_GetByBucketAwardTypeIdDataTable();
                 awardBlackoutAdapter.Fill(awardBlackoutDataTable, BucketAwardTypeId, PlayerID);
 
@@ -8064,7 +8066,7 @@ namespace HALo.SideCar.Business
             bool active = true;
             try
             {
-                SideCarTableAdapters.usp_UC_X_PlayerLinkType_GetAllTableAdapter objLinkTypesAdptr = new usp_UC_X_PlayerLinkType_GetAllTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_PlayerLinkType_GetAllTableAdapter objLinkTypesAdptr = new usp_UC_X_PlayerLinkType_GetAllTableAdapter();
                 SideCar.usp_UC_X_PlayerLinkType_GetAllDataTable playerLinkTypesDataTable = new SideCar.usp_UC_X_PlayerLinkType_GetAllDataTable();
                 objLinkTypesAdptr.Fill(playerLinkTypesDataTable, null, null, null, active, null, null, null, null, null, null, null, null, null);
                 foreach (var item in playerLinkTypesDataTable)
@@ -8105,7 +8107,7 @@ namespace HALo.SideCar.Business
             List<string> listLinkRules = new List<string>();
             try
             {
-                SideCarTableAdapters.usp_UC_PL_PlayerLink_IsValidTableAdapter objIsValidLinkAdptr = new usp_UC_PL_PlayerLink_IsValidTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_PlayerLink_IsValidTableAdapter objIsValidLinkAdptr = new usp_UC_PL_PlayerLink_IsValidTableAdapter();
                 SideCar.usp_UC_PL_PlayerLink_IsValidDataTable isValidLinkDataTable = new SideCar.usp_UC_PL_PlayerLink_IsValidDataTable();
                 objIsValidLinkAdptr.Fill(isValidLinkDataTable, playerID, linkedplayerID, PlayerLinkType);
                 foreach (var item in isValidLinkDataTable)
@@ -8223,15 +8225,15 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public static List<Entity.TypeInfo> GetOutletType(long ID = 0)
+        public static List<ATI.Loyalty.Lite.Entity.TypeInfo> GetOutletType(long ID = 0)
         {
-            var lstOutletType = new List<Entity.TypeInfo>();
+            var lstOutletType = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 var objAdapter = new usp_UC_X_OutletType_GetAllTableAdapter();
                 var objTable = new SideCar.usp_UC_X_OutletType_GetAllDataTable();
                 objAdapter.Fill(objTable, ID, string.Empty);
-                lstOutletType.AddRange(Enumerable.Select(objTable, item => new Entity.TypeInfo
+                lstOutletType.AddRange(Enumerable.Select(objTable, item => new ATI.Loyalty.Lite.Entity.TypeInfo
                 {
                     TypeID = item.OutletTypeId,
                     TypeName = item.OutletType,
@@ -8697,9 +8699,9 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public static List<Entity.TypeInfo> GetForms(long ID = 0)
+        public static List<ATI.Loyalty.Lite.Entity.TypeInfo> GetForms(long ID = 0)
         {
-            var lstForm = new List<Entity.TypeInfo>();
+            var lstForm = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 var objAdapter = new usp_UC_X_Form_GetTableAdapter();
@@ -8708,7 +8710,7 @@ namespace HALo.SideCar.Business
                     objAdapter.Fill(objTable, null);
                 else
                     objAdapter.Fill(objTable, ID);
-                lstForm.AddRange(Enumerable.Select(objTable, item => new Entity.TypeInfo
+                lstForm.AddRange(Enumerable.Select(objTable, item => new ATI.Loyalty.Lite.Entity.TypeInfo
                 {
                     TypeID = item.FormId,
                     TypeName = item.FormName,
@@ -8847,7 +8849,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                SideCarTableAdapters.usp_UC_PL_Optin_GetCurrentTableAdapter objOptinTypeAdptr = new usp_UC_PL_Optin_GetCurrentTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.usp_UC_PL_Optin_GetCurrentTableAdapter objOptinTypeAdptr = new usp_UC_PL_Optin_GetCurrentTableAdapter();
                 SideCar.usp_UC_PL_Optin_GetCurrentDataTable optinTypeDataTable = new SideCar.usp_UC_PL_Optin_GetCurrentDataTable();
                 objOptinTypeAdptr.Fill(optinTypeDataTable, playerId);
                 foreach (var item in optinTypeDataTable)
@@ -8898,7 +8900,7 @@ namespace HALo.SideCar.Business
                 //SideCarTableAdapters.USP_UC_PL_RegistrationOptins_InsertTableAdapter objOptinInsertAdptr = new USP_UC_PL_RegistrationOptins_InsertTableAdapter();
                 //SideCar.USP_UC_PL_RegistrationOptins_InsertDataTable optinTypeInsertDataTable = new SideCar.USP_UC_PL_RegistrationOptins_InsertDataTable();
                 //objOptinInsertAdptr.Fill(optinTypeInsertDataTable, universalPlayerId, optinTypeId, flag);
-                SideCarTableAdapters.QueriesTableAdapter objQery = new SideCarTableAdapters.QueriesTableAdapter();
+                HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter objQery = new HALo.SideCar.Business.SideCarTableAdapters.QueriesTableAdapter();
                 objQery.USP_UC_PL_RegistrationOptins_Insert(universalPlayerId, optinTypeId, flag);
             }
             catch (Exception ex)
@@ -9278,7 +9280,7 @@ namespace HALo.SideCar.Business
         {
             long transactionTypeId = 0;
 
-            SideCarTableAdapters.usp_UC_X_TransactionType_GetFirstTableAdapter adptr = new SideCarTableAdapters.usp_UC_X_TransactionType_GetFirstTableAdapter();
+            HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_TransactionType_GetFirstTableAdapter adptr = new HALo.SideCar.Business.SideCarTableAdapters.usp_UC_X_TransactionType_GetFirstTableAdapter();
             SideCar.usp_UC_X_TransactionType_GetFirstDataTable dt = new SideCar.usp_UC_X_TransactionType_GetFirstDataTable();
 
             try
@@ -10643,11 +10645,11 @@ namespace HALo.SideCar.Business
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="AddressTypeID">The address type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.AddressType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.AddressType&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.AddressType> GetAddressTypeList(long? propertyId = null, long? AddressTypeID = null)
+        public static List<ATI.Loyalty.Lite.Entity.AddressType> GetAddressTypeList(long? propertyId = null, long? AddressTypeID = null)
         {
-            List<HALo.SideCar.Entity.AddressType> objList = new List<HALo.SideCar.Entity.AddressType>();
+            List<ATI.Loyalty.Lite.Entity.AddressType> objList = new List<ATI.Loyalty.Lite.Entity.AddressType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_AddressType_GetAll_ByPropertyID");
@@ -10662,7 +10664,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.AddressType data = new HALo.SideCar.Entity.AddressType();
+                        ATI.Loyalty.Lite.Entity.AddressType data = new ATI.Loyalty.Lite.Entity.AddressType();
                         data.AddressTypeID = reader.GetInt64(reader.GetOrdinal("AddressTypeID"));
                         data.PropertyID = reader.GetInt64(reader.GetOrdinal("PropertyID"));
                         data.AddressTypeName = reader.GetString(reader.GetOrdinal("AddressType"));
@@ -11111,11 +11113,11 @@ namespace HALo.SideCar.Business
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="EmailTypeID">The email type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.EmailType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.EmailType&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.EmailType> GetEmailTypeList(long? propertyId = null, long? EmailTypeID = null)
+        public static List<ATI.Loyalty.Lite.Entity.EmailType> GetEmailTypeList(long? propertyId = null, long? EmailTypeID = null)
         {
-            List<HALo.SideCar.Entity.EmailType> objList = new List<HALo.SideCar.Entity.EmailType>();
+            List<ATI.Loyalty.Lite.Entity.EmailType> objList = new List<ATI.Loyalty.Lite.Entity.EmailType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_EmailType_GetAll");
@@ -11129,7 +11131,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.EmailType data = new HALo.SideCar.Entity.EmailType();
+                        ATI.Loyalty.Lite.Entity.EmailType data = new ATI.Loyalty.Lite.Entity.EmailType();
                         data.EmailTypeID = reader.GetInt64(reader.GetOrdinal(GlobalConstants.EMAIL_TYPE_ID));
                         data.EmailTypeName = reader.GetString(reader.GetOrdinal(GlobalConstants.EMAIL_TYPE));
                         data.EmailTypeDesc = reader.GetString(reader.GetOrdinal(GlobalConstants.EMAIL_TYPE_DESC));
@@ -11166,11 +11168,11 @@ namespace HALo.SideCar.Business
         /// <param name="propertyId">The property identifier.</param>
         /// <param name="phoneTypeID">The phone type identifier.</param>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.PhoneType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.PhoneType&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.PhoneType> GetPhoneTypeList(long? propertyId = null, long? phoneTypeID = null)
+        public static List<ATI.Loyalty.Lite.Entity.PhoneType> GetPhoneTypeList(long? propertyId = null, long? phoneTypeID = null)
         {
-            List<HALo.SideCar.Entity.PhoneType> objList = new List<HALo.SideCar.Entity.PhoneType>();
+            List<ATI.Loyalty.Lite.Entity.PhoneType> objList = new List<ATI.Loyalty.Lite.Entity.PhoneType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_PhoneType_GetAll");
@@ -11184,7 +11186,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.PhoneType data = new HALo.SideCar.Entity.PhoneType();
+                        ATI.Loyalty.Lite.Entity.PhoneType data = new ATI.Loyalty.Lite.Entity.PhoneType();
                         data.PhoneTypeID = reader.GetInt64(reader.GetOrdinal(GlobalConstants.PHONE_TYPE_ID));
                         data.PhoneTypeDesc = reader.GetString(reader.GetOrdinal(GlobalConstants.PHONE_TYPE_DESC));
                         data.PhoneTypeMasterID = reader.GetInt64(reader.GetOrdinal(GlobalConstants.PHONE_TYPE_MASTER_ID));
@@ -11412,11 +11414,11 @@ namespace HALo.SideCar.Business
         /// Gets the social type list.
         /// </summary>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.SocialType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.SocialType&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.SocialType> GetSocialTypeList()
+        public static List<ATI.Loyalty.Lite.Entity.SocialType> GetSocialTypeList()
         {
-            List<HALo.SideCar.Entity.SocialType> objList = new List<HALo.SideCar.Entity.SocialType>();
+            List<ATI.Loyalty.Lite.Entity.SocialType> objList = new List<ATI.Loyalty.Lite.Entity.SocialType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_SocialType_GetAll]");
@@ -11429,7 +11431,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.SocialType data = new HALo.SideCar.Entity.SocialType();
+                        ATI.Loyalty.Lite.Entity.SocialType data = new ATI.Loyalty.Lite.Entity.SocialType();
                         data.SocialTypeID = reader.GetInt64(reader.GetOrdinal("SocialTypeID"));
                         data.SocialTypeName = reader.GetString(reader.GetOrdinal("SocialType"));
                         data.SocialTypeDesc = reader.GetString(reader.GetOrdinal("SocialTypeDesc"));
@@ -11556,11 +11558,11 @@ namespace HALo.SideCar.Business
         /// Gets the SMS type list.
         /// </summary>
         /// <returns>
-        /// List&lt;HALo.SideCar.Entity.SmsType&gt;.
+        /// List&lt;ATI.Loyalty.Lite.Entity.SmsType&gt;.
         /// </returns>
-        public static List<HALo.SideCar.Entity.SmsType> GetSMSTypeList()
+        public static List<ATI.Loyalty.Lite.Entity.SmsType> GetSMSTypeList()
         {
-            List<HALo.SideCar.Entity.SmsType> objList = new List<HALo.SideCar.Entity.SmsType>();
+            List<ATI.Loyalty.Lite.Entity.SmsType> objList = new List<ATI.Loyalty.Lite.Entity.SmsType>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("[dbo].[usp_UC_X_SmsType_GetAll]");
@@ -11572,7 +11574,7 @@ namespace HALo.SideCar.Business
 
                     while (reader.Read())
                     {
-                        HALo.SideCar.Entity.SmsType data = new HALo.SideCar.Entity.SmsType();
+                        ATI.Loyalty.Lite.Entity.SmsType data = new ATI.Loyalty.Lite.Entity.SmsType();
                         data.SmsTypeID = reader.GetInt64(reader.GetOrdinal("SmsTypeID"));
                         data.SmsTypeName = reader.GetString(reader.GetOrdinal("SmsType"));
                         data.SmsTypeDesc = reader.GetString(reader.GetOrdinal("SmsTypeDesc"));
@@ -12589,9 +12591,9 @@ namespace HALo.SideCar.Business
         /// <returns>
         /// List&lt;TypeInfo&gt;.
         /// </returns>
-        public static List<Entity.TypeInfo> GetGenderType()
+        public static List<ATI.Loyalty.Lite.Entity.TypeInfo> GetGenderType()
         {
-            List<Entity.TypeInfo> genders = new List<Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> genders = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_X_Gender_Get");
@@ -12603,7 +12605,7 @@ namespace HALo.SideCar.Business
                     {
                         while (dataReader.Read())
                         {
-                            genders.Add(new Entity.TypeInfo
+                            genders.Add(new ATI.Loyalty.Lite.Entity.TypeInfo
                             {
                                 TypeName = DataParser.GetSafeString(dataReader, "GenderName", string.Empty),
                                 TypeDesc = DataParser.GetSafeString(dataReader, "GenderCode", string.Empty)
@@ -14665,7 +14667,7 @@ namespace HALo.SideCar.Business
             bool result = false;
             try
             {
-                var objPin = new PlayerPin();
+                var objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                 objPin.connectionString = System.Configuration.ConfigurationManager.ConnectionStrings[Constants.SIDECAR_DATABASE_CONNECTION_KEY].ConnectionString;
                 objPin.PlayerID = PlayerId;
                 objPin.EncryptionKey = EncryptionKey;
@@ -17489,9 +17491,9 @@ namespace HALo.SideCar.Business
         /// <param name="playerID">The player identifier.</param>
         /// <param name="encryptionKey">The encryption key.</param>
         /// <returns></returns>
-        public static PlayerPin GetPlayerPin(long playerID, string encryptionKey)
+        public static ATI.Loyalty.PlayerPin.PlayerPin GetPlayerPin(long playerID, string encryptionKey)
         {
-            PlayerPin objPin = new PlayerPin();
+            ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             try
@@ -17684,9 +17686,9 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="str_TransactionType">Type of the string transaction.</param>
         /// <returns></returns>
-        public static List<Entity.TypeInfo> GetType(string str_TransactionType)
+        public static List<ATI.Loyalty.Lite.Entity.TypeInfo> GetType(string str_TransactionType)
         {
-            List<Entity.TypeInfo> lstTypeInfo = new List<Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_InboundTransactionType_GetAll");
@@ -17718,16 +17720,16 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="dataReader">The data reader.</param>
         /// <returns></returns>
-        private static List<Entity.TypeInfo> ReadTransactionTypeInfo(IDataReader dataReader)
+        private static List<ATI.Loyalty.Lite.Entity.TypeInfo> ReadTransactionTypeInfo(IDataReader dataReader)
         {
-            List<Entity.TypeInfo> lstTypeInfo = new List<Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 if (dataReader != null)
                 {
                     while (dataReader.Read())
                     {
-                        Entity.TypeInfo objTypeInfo = new Entity.TypeInfo();
+                        ATI.Loyalty.Lite.Entity.TypeInfo objTypeInfo = new ATI.Loyalty.Lite.Entity.TypeInfo();
                         objTypeInfo.TypeName = DataParser.GetSafeString(dataReader, "TransactionType", string.Empty);
                         objTypeInfo.Value = DataParser.GetSafeInt(dataReader, "Priority", 0);
                         lstTypeInfo.Add(objTypeInfo);
@@ -17752,9 +17754,9 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="IsUniverse">if set to <c>true</c> [is universe].</param>
         /// <returns></returns>
-        public static List<Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
+        public static List<ATI.Loyalty.Lite.Entity.TypeInfo> GetUniversePropCode(bool IsUniverse)
         {
-            List<Entity.TypeInfo> lstTypeInfo = new List<Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_Host_GetAll");
@@ -17785,16 +17787,16 @@ namespace HALo.SideCar.Business
         /// </summary>
         /// <param name="dataReader">The data reader.</param>
         /// <returns></returns>
-        private static List<Entity.TypeInfo> ReadUniversePropCode(IDataReader dataReader)
+        private static List<ATI.Loyalty.Lite.Entity.TypeInfo> ReadUniversePropCode(IDataReader dataReader)
         {
-            List<Entity.TypeInfo> lstTypeInfo = new List<Entity.TypeInfo>();
+            List<ATI.Loyalty.Lite.Entity.TypeInfo> lstTypeInfo = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
             try
             {
                 if (dataReader != null)
                 {
                     while (dataReader.Read())
                     {
-                        Entity.TypeInfo objTypeInfo = new Entity.TypeInfo();
+                        ATI.Loyalty.Lite.Entity.TypeInfo objTypeInfo = new ATI.Loyalty.Lite.Entity.TypeInfo();
                         objTypeInfo.TypeName = DataParser.GetSafeString(dataReader, "HostName", string.Empty);
                         objTypeInfo.ln_Value = DataParser.GetSafeLong(dataReader, "PropertyID", 0);
                         lstTypeInfo.Add(objTypeInfo);
@@ -18144,9 +18146,9 @@ namespace HALo.SideCar.Business
             return isPlayerPinValid;
         }
 
-        public List<Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0)
         {
-            List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = new List<ATI.Loyalty.Lite.Entity.ExclusionPlan>();
             long configurableExclusionId = exclusionId.HasValue ? exclusionId.Value : 0;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -18167,7 +18169,7 @@ namespace HALo.SideCar.Business
                     {
                         foreach (DataRow row in dsExclusionPlans.Tables[0].Rows)
                         {
-                            lstExclusionPlan.Add(new Entity.ExclusionPlan()
+                            lstExclusionPlan.Add(new ATI.Loyalty.Lite.Entity.ExclusionPlan()
                             {
                                 ExclusionPlanId = DBUtil.Parse<long>(row["StatusCodeId"], 0),
                                 Property = DBUtil.Parse<string>(row["Property"], string.Empty),
@@ -18180,7 +18182,7 @@ namespace HALo.SideCar.Business
                             });
                         }
 
-                        Entity.ExclusionPlan plan = lstExclusionPlan.FirstOrDefault(x => x.ExclusionPlanId == configurableExclusionId);
+                        ATI.Loyalty.Lite.Entity.ExclusionPlan plan = lstExclusionPlan.FirstOrDefault(x => x.ExclusionPlanId == configurableExclusionId);
 
                         if (dsExclusionPlans != null && dsExclusionPlans.Tables != null && dsExclusionPlans.Tables.Count > 1 && plan != null)
                         {
@@ -18210,7 +18212,7 @@ namespace HALo.SideCar.Business
             return lstExclusionPlan;
         }
 
-        public long AssignExclusionToPatron(Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
+        public long AssignExclusionToPatron(ATI.Loyalty.Lite.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate)
         {
             string output = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
@@ -18263,9 +18265,9 @@ namespace HALo.SideCar.Business
             return string.IsNullOrEmpty(output) ? -1 : Convert.ToInt64(output);
         }
 
-        public List<Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
+        public List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false)
         {
-            List<Entity.ExclusionPlan> lstExclusionPlan = new List<Entity.ExclusionPlan>();
+            List<ATI.Loyalty.Lite.Entity.ExclusionPlan> lstExclusionPlan = new List<ATI.Loyalty.Lite.Entity.ExclusionPlan>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Get");
@@ -18281,7 +18283,7 @@ namespace HALo.SideCar.Business
                     {
                         foreach (DataRow row in dsExclusionPlans.Tables[0].Rows)
                         {
-                            lstExclusionPlan.Add(new Entity.ExclusionPlan()
+                            lstExclusionPlan.Add(new ATI.Loyalty.Lite.Entity.ExclusionPlan()
                             {
                                 ExclusionPlanId = DBUtil.Parse<long>(row["StatusCodeId"], 0),
                                 Property = DBUtil.Parse<string>(row["PropertyName"], string.Empty),

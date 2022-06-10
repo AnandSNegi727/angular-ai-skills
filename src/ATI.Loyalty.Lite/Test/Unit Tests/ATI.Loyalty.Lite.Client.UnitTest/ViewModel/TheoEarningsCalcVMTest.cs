@@ -1,5 +1,5 @@
 using ATI.Loyalty.Lite.Client.ViewModel;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;

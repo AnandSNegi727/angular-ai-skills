@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"           
               xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"
-             xmlns:boolReadOnly="clr-namespace:HALo.SideCar.Client.Converter"
+             xmlns:boolReadOnly="clr-namespace:ATI.Loyalty.Lite.Client.Converter"
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"  
              mc:Ignorable="d" 
              Height="400" Width="600" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded">
