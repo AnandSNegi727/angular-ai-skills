@@ -84,9 +84,9 @@
             if (masterEvent == true && masterEventStatus!="2") {
                 document.getElementById("<%=btnAddOffer.ClientID %>").disabled = false;
             }
-            else {
+            else
+            {
                 document.getElementById("<%=btnAddOffer.ClientID %>").disabled = true;
-                document.getElementById("<%=txtRdMasterEvent.ClientID %>").value = "";
             }
         }
 
