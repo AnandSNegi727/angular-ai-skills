@@ -1,4 +1,4 @@
-namespace HALo.SideCar.Client.Interfaces
+namespace ATI.Loyalty.Lite.Client.Interfaces
 {
     /// <summary>
     /// IPlayerTierHistoryDetailView Interface

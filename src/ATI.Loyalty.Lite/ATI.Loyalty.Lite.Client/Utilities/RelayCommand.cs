@@ -7,7 +7,7 @@ using System.Windows.Input;
 using static System.Windows.Input.CommandManager;
 using static System.EventArgs;
 
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public class RelayCommand : ICommand
     {

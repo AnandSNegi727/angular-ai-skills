@@ -6,9 +6,10 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
+
 
 namespace ATI.Loyalty.Lite.Business.Interface
 {
@@ -214,9 +215,9 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <param name="playerPIN"></param>
         /// <returns></returns>
         bool ProcessPINRepeatValidate(long playerID, string playerPIN);
-        List<HALo.SideCar.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
-        long AssignExclusionToPatron(HALo.SideCar.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
-        List<HALo.SideCar.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
+        List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetAllConfigurableExclusion(long? exclusionId = null, bool isIncludeRestrictedList = false, bool? active = null, string adGroups = "", long patronId = 0);
+        long AssignExclusionToPatron(ATI.Loyalty.Lite.Entity.ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate);
+        List<ATI.Loyalty.Lite.Entity.ExclusionPlan> GetPatronExclusions(long patronId, DateTime currentDate, string userGroup, bool active = true, bool isIncludeRestrictedList = false);
         /// <summary>
         /// Get player's last activity.
         /// </summary>     

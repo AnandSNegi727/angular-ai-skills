@@ -1,5 +1,5 @@
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,7 +15,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System.Configuration;
 using ATI.Loyalty.Common.Shared;
 

@@ -60,7 +60,7 @@
                                                 </div>
                                             </asp:Panel>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="window.location.reload(true)"/>
                                                 <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>

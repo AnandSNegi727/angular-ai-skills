@@ -15,7 +15,7 @@ using System.Linq;
 using System.Xml.Linq;
 
 
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
     public class TemplateParser
     {

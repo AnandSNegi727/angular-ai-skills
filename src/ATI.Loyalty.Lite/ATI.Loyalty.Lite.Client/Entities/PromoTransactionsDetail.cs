@@ -1,6 +1,6 @@
 using Ati.Buckets.Models.BO;
 
-namespace HALo.SideCar.Client.Entities
+namespace ATI.Loyalty.Lite.Client.Entities
 {
     public class PromoTransactionsDetail : PlayerPromoTransactionDetail
     {

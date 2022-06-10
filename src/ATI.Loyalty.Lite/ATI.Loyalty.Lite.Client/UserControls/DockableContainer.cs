@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using System.Windows.Controls;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.ComponentModel;
-using HALo.SideCar.Client;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

@@ -1,4 +1,4 @@
-namespace HALo.SideCar.ServiceHost
+namespace ATI.Loyalty.Lite.ServiceHost
 {
     partial class Installer
     {

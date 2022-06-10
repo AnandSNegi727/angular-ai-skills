@@ -1,12 +1,11 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using Prism.Mvvm;
-
 namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class ViewExclusionPopUpVM : BindableBase

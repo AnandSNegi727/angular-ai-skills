@@ -5,7 +5,7 @@ using System.Text;
 using System.Data;
 using ATI.Loyalty.Common.Utilities;
 
-namespace HALo.SideCar.Business
+namespace ATI.Loyalty.Lite.Business
 {
     public class DBNullChecker
     {

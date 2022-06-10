@@ -5,12 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     /// <summary>
     /// EarningRetailRatingDetail
     /// </summary>
-    /// <seealso cref="HALo.SideCar.Entity.IEarningRatingDetail" />
+    /// <seealso cref="ATI.Loyalty.Lite.Entity.IEarningRatingDetail" />
     public class EarningRetailRatingDetail : IEarningRatingDetail
     {
         /// <summary>

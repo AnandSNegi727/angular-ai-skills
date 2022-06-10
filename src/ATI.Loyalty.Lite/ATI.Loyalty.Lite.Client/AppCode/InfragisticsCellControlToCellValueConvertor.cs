@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Windows.Data;
 using Infragistics.Controls.Grids;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     /// <summary>
     /// InfragisticsCellControlToCellValue Convertor

@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Controls;
 
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     /// <summary>
     /// FormValidator

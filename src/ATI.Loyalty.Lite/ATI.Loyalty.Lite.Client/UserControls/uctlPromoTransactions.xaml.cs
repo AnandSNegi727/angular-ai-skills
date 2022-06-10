@@ -4,12 +4,12 @@ using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Entities;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Entities;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -311,12 +311,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             cmbProperty.SelectedIndex = 0;
 
             ////BindIsUniversal
-            var lstSourceMasterData = new List<HALo.SideCar.Entity.TypeInfo>();
-            lstSourceMasterData.Add(new HALo.SideCar.Entity.TypeInfo { TypeName = "Awards" });
-            lstSourceMasterData.Add(new HALo.SideCar.Entity.TypeInfo { TypeName = "Offers" });
-            lstSourceMasterData.Add(new HALo.SideCar.Entity.TypeInfo { TypeName = "Bucket" });
+            var lstSourceMasterData = new List<ATI.Loyalty.Lite.Entity.TypeInfo>();
+            lstSourceMasterData.Add(new ATI.Loyalty.Lite.Entity.TypeInfo { TypeName = "Awards" });
+            lstSourceMasterData.Add(new ATI.Loyalty.Lite.Entity.TypeInfo { TypeName = "Offers" });
+            lstSourceMasterData.Add(new ATI.Loyalty.Lite.Entity.TypeInfo { TypeName = "Bucket" });
             lstSourceMasterData.OrderBy(x => x.TypeName).ToList();
-            lstSourceMasterData.Insert(0, new HALo.SideCar.Entity.TypeInfo { TypeName = "-Select Source-" });
+            lstSourceMasterData.Insert(0, new ATI.Loyalty.Lite.Entity.TypeInfo { TypeName = "-Select Source-" });
 
             cmbSource.ItemsSource = lstSourceMasterData;
             cmbSource.DisplayMemberPath = "TypeName";

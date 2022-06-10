@@ -6,7 +6,7 @@ using System.Windows.Input;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

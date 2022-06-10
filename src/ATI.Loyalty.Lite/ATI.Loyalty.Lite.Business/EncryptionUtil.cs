@@ -5,7 +5,7 @@ using System.Text;
 using System.Security.Cryptography;
 using System.IO;
 
-namespace HALo.SideCar.Business
+namespace ATI.Loyalty.Lite.Business
 {
     public class EncryptionUtil
     {

@@ -19,18 +19,19 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.PlayerPin;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Lite.Client.AppCode;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.MessageHelper;
+using ATI.Loyalty.Lite.Client.MessageHelper;
 using ATI.Loyalty.Lite.Client.Resource;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using Infragistics.Controls.Grids;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
 using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
+
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

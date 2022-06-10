@@ -1,11 +1,11 @@
-using System;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using ATI.Loyalty.Lite.Client.ViewModel;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Interfaces;
+using System;
 using System.Collections.Generic;
-using HALo.SideCar.Entity;
 
 namespace SideCar.Client.UnitTest.ViewModel
 {
@@ -233,7 +233,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void PickUpTickets_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.PickUpTickets = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.PickUpTickets = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.PickUpTickets.CanExecute(null);
@@ -249,7 +249,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void CloseWindowCommand_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.CloseWindowCommand = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.CloseWindowCommand = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.CloseWindowCommand.CanExecute(null);
@@ -265,7 +265,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void EventSelectionChanged_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.EventSelectionChanged = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.EventSelectionChanged = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.EventSelectionChanged.CanExecute(null);
@@ -281,7 +281,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void EventBlockSelectionChanged_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.EventBlockSelectionChanged = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.EventBlockSelectionChanged = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.EventBlockSelectionChanged.CanExecute(null);
@@ -297,7 +297,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void CloseSuccessWindowCommand_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.CloseSuccessWindowCommand = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.CloseSuccessWindowCommand = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.CloseSuccessWindowCommand.CanExecute(null);
@@ -313,7 +313,7 @@ namespace SideCar.Client.UnitTest.ViewModel
         public void Authorization_RelayCommand_Setter()
         {
             //Set Up
-            _ticketPickUpMv.Authorization = new HALo.SideCar.Client.Utilities.RelayCommand(_execute, _canExecute);
+            _ticketPickUpMv.Authorization = new ATI.Loyalty.Lite.Client.Utilities.RelayCommand(_execute, _canExecute);
 
             //Act
             bool canExecute = _ticketPickUpMv.Authorization.CanExecute(null);
