@@ -155,6 +155,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripDetailedView.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripDetailedView = this.Page as ManageTripDetailedView;
+                if (tripDetailedView != null && tripDetailedView.IsTripDetailedChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
             else
             {
                 DoLinkActivation(selected.ID);

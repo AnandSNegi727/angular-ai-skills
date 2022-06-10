@@ -66,7 +66,7 @@
                 includeSelectAllOption: true,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
                 nonSelectedText: '----Select Property----',
-                nSelectedText: 'Properties selected',
+                nSelectedText: 'selected',
                 allSelectedText: 'All Properties',
                 selectAllText: 'Select all'
             });
@@ -82,7 +82,7 @@
                 includeSelectAllOption: true,
                 enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
                 nonSelectedText: '----Select RatingType----',
-                nSelectedText: 'RatingTypes selected',
+                nSelectedText: 'selected',
                 allSelectedText: 'All Rating Types',
                 selectAllText: 'Select all'
             });
@@ -146,7 +146,6 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="hdnMaxValue" runat="server" />
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
@@ -189,15 +188,18 @@
                                                     </div>
                                                     <div id="dvDteRnge" runat="server" visible="false" class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRangeInpt" runat="server" Text="Date Range Input"></asp:Label>
-                                                        <asp:TextBox ID="txtDateRngInput" type="number" min="1" max='<%#hdnMaxValue.Value %>' CssClass="numeric form-control form-control-sm" runat="server"></asp:TextBox>
+                                                        <asp:TextBox ID="txtDateRngInput" MaxLength="3" CssClass="numeric form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
 
                                                 <div class="row">
                                                     <div class="col-12 col-md-12 col-sm-12">
                                                         <div class="row pt-2">
-                                                            <div class="col-12 col-md-12">
+                                                            <div class="col0 col-md0 ml-2">
                                                                 <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
+                                                            </div>
+                                                            <div class="col-10 col-md-10 text-muted text-sm">
+                                                                <span style="color: cornflowerblue;font-style: italic">(Max Allowed: 20)</span>
                                                             </div>
                                                         </div>
 
@@ -220,11 +222,11 @@
                                                             </div>
                                                             <div class="col-1 col-md-1 pt-4">
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnAddOne" runat="server" ToolTip="Maximum Number of Datapoints Allowed : 20" CssClass="btn btn-sm" OnClick="btnAddOne_Click">
+                                                                    <asp:LinkButton ID="btnAddOne" runat="server" CssClass="btn btn-sm" OnClick="btnAddOne_Click">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                                 </div>
                                                                 <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="btnAddAll" runat="server" ToolTip="Maximum Number of Datapoints Allowed : 20" CssClass="btn btn-sm" OnClick="btnAddAll_Click">
+                                                                    <asp:LinkButton ID="btnAddAll" runat="server" CssClass="btn btn-sm" OnClick="btnAddAll_Click">
                                                             <i class="fa fa-2x fa-angle-double-right text-info"></i>        
                                                                     </asp:LinkButton>
                                                                 </div>
