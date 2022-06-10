@@ -273,29 +273,29 @@
     function RenderMultiSelectDropDown() {
 
         $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm',
+            buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
+            selectAllNumber: false,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            selectAllNumber: false,
             nonSelectedText: '----Select Property----',
-            nSelectedText: 'Selected',
+            nSelectedText: 'Property Selected',
             allSelectedText: 'All Properties',
             selectAllText: 'Select All'
         });
 
         $('#<%=ddlRatingType.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm',
+            buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
+            selectAllNumber: false,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            selectAllNumber: false,
             nonSelectedText: '----Select Rating Type----',
-            nSelectedText: 'Selected',
+            nSelectedText: 'RatingType Selected',
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select All'
         });
