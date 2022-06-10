@@ -48,11 +48,6 @@ namespace ATI.Loyalty.WebApp
                 Response.Redirect("Error.aspx");
             }
         }
-
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-           
-        }
         protected void btnSave_Click(object sender, EventArgs e)
         {
             try

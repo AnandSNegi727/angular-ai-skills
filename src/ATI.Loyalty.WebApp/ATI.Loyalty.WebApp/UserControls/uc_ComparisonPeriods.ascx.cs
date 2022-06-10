@@ -19,7 +19,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
         public char TripPrdAttributeType { get; set; }
-
+        TripSummaryView alreadySavedSummaryView = null;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -57,8 +57,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
                 ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
             }
-
-            BindGetTripView();
+            alreadySavedSummaryView = GetTripView();
+            BindGetTripView(alreadySavedSummaryView);
         }
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripPeriodAttributes> tripPeriodAttributes)
@@ -373,53 +373,59 @@ namespace ATI.Loyalty.WebApp.UserControls
             return selectedRatingIds;
         }
 
-        public void BindGetTripView()
+        public void BindGetTripView(TripSummaryView tripSummaryView)
         {
-            TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
-            if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
-            {
-                List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-                List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
-                List<TripPeriodMappingAttributeValues> periodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
-                TripConfigurationSetting precission = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
-
-                foreach (var property in properties)
+            try
+            {                
+                if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
                 {
-                    foreach (ListItem propertylistItem in ddlProperty.Items)
+                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                    List<TripPeriodMappingAttributeValues> periodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
+                    TripConfigurationSetting precission = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+
+                    foreach (var property in properties)
                     {
-                        if (property.SettingValue == propertylistItem.Value)
+                        foreach (ListItem propertylistItem in ddlProperty.Items)
                         {
-                            propertylistItem.Selected = true;
-                            break;
+                            if (property.SettingValue == propertylistItem.Value)
+                            {
+                                propertylistItem.Selected = true;
+                                break;
+                            }
                         }
                     }
-                }
 
-                foreach (var rating in ratings)
-                {
-                    foreach (ListItem ratingType in ddlRatingType.Items)
+                    foreach (var rating in ratings)
                     {
-                        if (rating.SettingValue == ratingType.Value)
+                        foreach (ListItem ratingType in ddlRatingType.Items)
                         {
-                            ratingType.Selected = true;
-                            break;
+                            if (rating.SettingValue == ratingType.Value)
+                            {
+                                ratingType.Selected = true;
+                                break;
+                            }
                         }
                     }
+
+                    if (precission != null)
+                        txtPrecision.Text = precission.SettingValue;
+
+                    for (int i = 0; i < periodAttributes.Count; i++)
+                    {
+                        SelectPeriodAttributes(i, periodAttributes[i].TripPeriodAttributeID.ToString(), periodAttributes[i].Value1.ToString());
+                    }
+
                 }
-
-                if(precission != null)
-                    txtPrecision.Text = precission.SettingValue;
-
-                for(int i = 0; i<periodAttributes.Count;i++)
+                else
                 {
-                    SelectPeriodAttributes(i, periodAttributes[i].TripPeriodAttributeID.ToString(), periodAttributes[i].Value1.ToString());
+                    CheckedAllListItems(ddlProperty);
+                    CheckedAllListItems(ddlRatingType);
                 }
-
             }
-            else
+            catch (Exception ex)
             {
-                CheckedAllListItems(ddlProperty);
-                CheckedAllListItems(ddlRatingType);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -449,5 +455,36 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        private TripSummaryView GetTripView()
+        {
+            TripSummaryView tripSummaryView = null;
+            try
+            {
+                tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
+            return tripSummaryView;
+        }
+
+        private void CheckDuplicateData(TripSummaryView existingSummaryView)
+        {
+            //TODO: Working for Duplicate Check
+
+            bool isDuplicate = true;
+
+            List<TripConfigurationSetting> properties = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+            List<TripConfigurationSetting> ratings = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+            List<TripPeriodMappingAttributeValues> periodAttributes = existingSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
+            TripConfigurationSetting precission = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+
+            if(!precission.SettingValue.Equals(txtPrecision.Text))
+            {
+                isDuplicate = false;
+            }
+        }
     }
 }
