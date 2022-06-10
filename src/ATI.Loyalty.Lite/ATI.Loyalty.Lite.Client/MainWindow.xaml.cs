@@ -48,10 +48,10 @@ namespace ATI.Loyalty.Lite.Client
                 homeCtrl.ModalPopUpHolder.Visibility = Visibility.Visible;
                 this.Width = Screen.PrimaryScreen.WorkingArea.Width;
                 this.Height = Screen.PrimaryScreen.WorkingArea.Height;
-                this.Left = Screen.PrimaryScreen.WorkingArea.Right;
+                this.Left = 0;
                 this.Top = 0;
                 this.WindowState = WindowState.Normal;
-                App.ApplicationMode = AppMode.Docked;
+                this.Topmost = (App.ApplicationMode == AppMode.Docked) ? true : false;
                 this.KeyDown += MainWindow_KeyDown;
                 ClientManager.logEvent(LogLevel.INFO, "MainWindow.xaml loaded.");
             }
