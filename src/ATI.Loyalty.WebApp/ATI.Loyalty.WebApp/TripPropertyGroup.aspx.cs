@@ -159,9 +159,10 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.Items.Clear();
             lstPropertyGroupsInclude.DataSource = null;
             lstPropertyGroupsInclude.DataBind();
+            txtPropertyGroupSearch.Text = string.Empty;
             lblTripPropertyGroupErrorMessage.Text = String.Empty;
             PopulateProperty(lstPropertyGroupsExclude);
-            lblTripPropertyGroupErrorMessage.Text = string.Empty;      
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;               
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -207,13 +208,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidateForm()
         {
-            ValidationsHelper validationhelper = new ValidationsHelper();
-            if (IsPropertyGroupUnChanged())
-            {
-                lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
-                lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+            ValidationsHelper validationhelper = new ValidationsHelper();            
             if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
@@ -235,6 +230,12 @@ namespace ATI.Loyalty.WebApp
             if (lstPropertyGroupsInclude.Items.Count == 0)
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
+                lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if (IsPropertyGroupUnChanged())
+            {
+                lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                 lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
