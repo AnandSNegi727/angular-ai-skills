@@ -570,7 +570,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             return isChanged;
         }
 
-        private bool PeriodAttributesValueCheck(bool IsTripDetailedChanged,int index, TripPeriodMappingAttributeValues savedTripPeriodMappingValue)
+        private bool PeriodAttributesValueCheck(bool isChanged, int index, TripPeriodMappingAttributeValues savedTripPeriodMappingValue)
         {
             string rangeValue = "";
             int controlOrderName = index + 1;
@@ -584,12 +584,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     rangeValue = textBox.Text;
                     if (!savedTripPeriodMappingValue.Value1.Equals(rangeValue))
                     {
-                        IsTripDetailedChanged = true;
+                        isChanged = true;
                     }
                     break;
             }
 
-            return IsTripDetailedChanged;
+            return isChanged;
         }
     }
 }
