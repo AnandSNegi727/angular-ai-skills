@@ -381,6 +381,7 @@
     <Compile Include="ExclusionUserAlertsEntity.cs" />
     <Compile Include="ExclusionPlan.cs" />
     <Compile Include="ExclusionPlanDetail.cs" />
+    <Compile Include="KeyValuePair.cs" />
     <Compile Include="KioskUrl.cs" />
     <Compile Include="ExtendedBucketView.cs" />
     <Compile Include="LetterTemplateProperty.cs" />

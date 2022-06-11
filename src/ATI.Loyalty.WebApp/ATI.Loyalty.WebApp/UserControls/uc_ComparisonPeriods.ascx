@@ -277,11 +277,11 @@
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
-            selectAllNumber: false,
+            selectAllNumber: true,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
             nonSelectedText: '----Select Property----',
-            nSelectedText: 'Property Selected',
+            nSelectedText: 'Selected',
             allSelectedText: 'All Properties',
             selectAllText: 'Select All'
         });
@@ -291,11 +291,11 @@
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
-            selectAllNumber: false,
+            selectAllNumber: true,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
             nonSelectedText: '----Select Rating Type----',
-            nSelectedText: 'RatingType Selected',
+            nSelectedText: 'Selected',
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select All'
         });
