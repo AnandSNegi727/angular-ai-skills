@@ -274,6 +274,11 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
+                || x.RatingTypeName == AppConstants.ManTableRatingType
+                || x.RatingTypeName == AppConstants.CardSpendRatingType
+                || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.OtherRatingType);
 
                 ddlRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
@@ -815,7 +820,7 @@ namespace ATI.Loyalty.WebApp
                 errorMsg = Localize("DateRange_ValidationMsg");
                 return isValidated;
             }
-            if (!string.IsNullOrEmpty(dateRangeVlue) && !dateRangeVlue.Equals("0"))
+            if (!string.IsNullOrEmpty(dateRangeVlue))
             {
                 int dateRangeVal = Convert.ToInt16(dateRangeVlue);
                 //Last trips(Range 1 - 999), Last days(Range 1 - 550), Last months(Range 1 - 18)
@@ -831,6 +836,12 @@ namespace ATI.Loyalty.WebApp
                 {
                     isValidated = false;
                     errorMsg = Localize("MonthRange_IsValidMsg");
+                    return isValidated;
+                }
+                if (dateRangeVal.Equals(0))
+                {
+                    isValidated = false;
+                    errorMsg = Localize("DateRange_NotAllowZero");
                     return isValidated;
                 }
             }
