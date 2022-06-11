@@ -126,6 +126,12 @@
   <data name="TripSummaryView_DataPointsAllowed" xml:space="preserve">
     <value>Maximum {0} datapoints allowed.</value>
   </data>
+  <data name="TripSummaryView_DuplicateData" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
+  <data name="TripSummaryView_DuplicatePeriodAttributes" xml:space="preserve">
+    <value>Multiple period with same value is not allowed.</value>
+  </data>
   <data name="TripSummaryView_MaxCountAllowed" xml:space="preserve">
     <value>1 to maximum {0} trips allowed.</value>
   </data>
@@ -148,6 +154,6 @@
     <value>Trip summary view configuration saved successfully.</value>
   </data>
   <data name="TripSummaryView_UnkonwnError" xml:space="preserve">
-    <value>Unknown error occurred.</value>
+    <value>Error in saving trip summary view configuration. Please try again.</value>
   </data>
 </root>

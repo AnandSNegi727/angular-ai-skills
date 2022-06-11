@@ -22,7 +22,7 @@ namespace ATI.Loyalty.WebApp
         #region Properties
 
         private GroupPermissionInfo groupPermission = null;
-        
+
         private int SessionUserId
         {
             get
@@ -55,29 +55,37 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidTripSummaryView())
                 {
                     TripSummaryView tripSummaryView = CreateSummaryView();
-                    ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
-                    ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
+
+                    if (IsTripConfigurationChanged(tripSummaryView))
+                    {
+                        ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
+                        ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
+                    }
+                    else
+                    {
+                        ShowMessage(false, Localize("TripSummaryView_DuplicateData"));
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
-                ShowMessage(true, Localize("TripSummaryView_UnkonwnError"));
+                ShowMessage(false, Localize("TripSummaryView_UnkonwnError"));
             }
         }
 
-        private TripSummaryView CreateSummaryView()
+        public TripSummaryView CreateSummaryView()
         {
             TripSummaryView tripSummaryView = new TripSummaryView();
 
             List<TripPeriodMappingAttributeValues> lstTripPeriodMappingAttributeValues = new List<TripPeriodMappingAttributeValues>();
 
-            for(byte i = 1; i <= AppConstants.ComparisionPeriodCount; i++)
+            for (byte i = 1; i <= AppConstants.ComparisionPeriodCount; i++)
             {
-                TripPeriodMappingAttributeValues tripPeriodMappingAttributeValues = 
-                    GetTripPeriodMappingAttributes($"ddlPeriod{i}", $"txtPeriod{i}",i);
-                
-                if(tripPeriodMappingAttributeValues != null)
+                TripPeriodMappingAttributeValues tripPeriodMappingAttributeValues =
+                    GetTripPeriodMappingAttributes($"ddlPeriod{i}", $"txtPeriod{i}", i);
+
+                if (tripPeriodMappingAttributeValues != null)
                 {
                     lstTripPeriodMappingAttributeValues.Add(tripPeriodMappingAttributeValues);
                 }
@@ -88,20 +96,20 @@ namespace ATI.Loyalty.WebApp
             tripSummaryView.DataPointAttributeValues = new List<TripDataPointUserAttributeMapping>();
             tripSummaryView.DataPointAttributeValues.AddRange(GetTripDataPointAttributes("lstDisplay"));
 
-            List<PropertyIds> propertyIds  = ucComparisonPeriods.GetSelectedPropertyGroups();
+            List<PropertyIds> propertyIds = ucComparisonPeriods.GetSelectedPropertyGroups();
             List<RatingIds> ratingIds = ucComparisonPeriods.GetSelectedRatingTypes();
 
             tripSummaryView.TripConfigurationSettings = new List<Ati.Buckets.Models.BO.TripConfiguration.TripConfigurationSetting>();
 
-            foreach(var propertyId in propertyIds)
+            foreach (var propertyId in propertyIds)
             {
-                tripSummaryView.TripConfigurationSettings.Add (
+                tripSummaryView.TripConfigurationSettings.Add(
 
                     new TripConfigurationSetting
                     {
                         SettingKey = AppConstants.SummaryViewPropertySettingKey,
                         SettingValue = propertyId.PropertyId.ToString(),
-                        TripConfigurationType= AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = AppConstants.SummaryViewIdentifier
                     });
             }
             foreach (var ratingId in ratingIds)
@@ -152,7 +160,7 @@ namespace ATI.Loyalty.WebApp
             return textBox.Text;
         }
 
-        private TripPeriodMappingAttributeValues GetTripPeriodMappingAttributes(string ddlId, string textBoxId,byte sortOrder)
+        private TripPeriodMappingAttributeValues GetTripPeriodMappingAttributes(string ddlId, string textBoxId, byte sortOrder)
         {
             TripPeriodMappingAttributeValues tripPeriodMappingAttributeValues = null;
             DropDownList ddlPeriod = FindDropDownControl(ddlId);
@@ -166,23 +174,23 @@ namespace ATI.Loyalty.WebApp
                     || ddlPeriod.SelectedItem.Text.ToString() == AppConstants.LastMonthPeriodAttribute
                     || ddlPeriod.SelectedItem.Text.ToString() == AppConstants.LastTripPeriodAttribute)
                 {
-                    tripPeriodMappingAttributeValues.Value1 = FindTextBoxValue(textBoxId);                    
-                }                
+                    tripPeriodMappingAttributeValues.Value1 = FindTextBoxValue(textBoxId);
+                }
             }
             return tripPeriodMappingAttributeValues;
         }
         private List<TripDataPointUserAttributeMapping> GetTripDataPointAttributes(string lstDisplay)
         {
-            List<TripDataPointUserAttributeMapping> lstTripDataPoints  = new List<TripDataPointUserAttributeMapping>();
-            ListBox lstBoxDataPoint = FindListBoxItems(ucTripDataPoints,lstDisplay);
+            List<TripDataPointUserAttributeMapping> lstTripDataPoints = new List<TripDataPointUserAttributeMapping>();
+            ListBox lstBoxDataPoint = FindListBoxItems(ucTripDataPoints, lstDisplay);
             if (lstBoxDataPoint != null && lstBoxDataPoint.Items.Count > 0)
             {
-                for(byte i = 0; i< lstBoxDataPoint.Items.Count;i++)
+                for (byte i = 0; i < lstBoxDataPoint.Items.Count; i++)
                 {
                     lstTripDataPoints.Add(new TripDataPointUserAttributeMapping
                     {
                         IsVisibleOnUI = true,
-                        SortOrder = (byte)(i+1),
+                        SortOrder = (byte)(i + 1),
                         TripDataPointID = Convert.ToByte(lstBoxDataPoint.Items[i].Value),
                         TripDataPointType = AppConstants.SummaryViewIdentifier.ToString()
                     });
@@ -229,18 +237,24 @@ namespace ATI.Loyalty.WebApp
 
             List<string> selectedPeriods = new List<string>();
             string rangeValue = "";
+
+            List<KeyValuePair> selectedPeriodList = new List<KeyValuePair>();
+
             for (int i = 1; i <= AppConstants.ComparisionPeriodCount; i++)
             {
                 var ddlPeriod = FindDropDownControl($"ddlPeriod{i}");
                 if (ddlPeriod.SelectedIndex > 0)
                 {
+                    rangeValue = FindTextBoxValue($"txtPeriod{i}");
+
                     selectedPeriods.Add(ddlPeriod.SelectedValue);
+
+                    selectedPeriodList.Add(new KeyValuePair { Key = ddlPeriod.SelectedItem.Text, Value = rangeValue });
 
                     switch (ddlPeriod.SelectedItem.Text)
                     {
                         case AppConstants.LastDaysPeriodAttribute:
-                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if(string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
+                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) < 1 || Convert.ToInt32(rangeValue) > AppConstants.MaxDaysAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxDaysAllowed"), AppConstants.MaxDaysAllowed));
                                 return false;
@@ -248,16 +262,14 @@ namespace ATI.Loyalty.WebApp
                             break;
 
                         case AppConstants.LastMonthPeriodAttribute:
-                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
+                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) < 1 || Convert.ToInt32(rangeValue) > AppConstants.MaxMonthAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxMonthsAllowed"), AppConstants.MaxMonthAllowed));
                                 return false;
                             }
                             break;
                         case AppConstants.LastTripPeriodAttribute:
-                            rangeValue = FindTextBoxValue($"txtPeriod{i}");
-                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
+                            if (string.IsNullOrEmpty(rangeValue) || Convert.ToInt32(rangeValue) < 1 || Convert.ToInt32(rangeValue) > AppConstants.MaxTripCountAllowed)
                             {
                                 ShowMessage(false, string.Format(Localize("TripSummaryView_MaxCountAllowed"), AppConstants.MaxTripCountAllowed));
                                 return false;
@@ -273,13 +285,30 @@ namespace ATI.Loyalty.WebApp
                 return false;
             }
 
+            if (selectedPeriodList != null && selectedPeriodList.Count > 0)
+            {
+                var groupedPeriodList = selectedPeriodList
+                    .GroupBy(u => new { u.Key, u.Value })
+                    .Select(grp => grp.ToList())
+                    .ToList();
+
+                foreach (var item in groupedPeriodList)
+                {
+                    if (item.Count > 1)
+                    {
+                        ShowMessage(false, string.Format(Localize("TripSummaryView_DuplicatePeriodAttributes"), item[0].Key));
+                        return false;
+                    }
+                }
+            }
+
             var dataPoints = GetTripDataPointAttributes("lstDisplay");
             if (dataPoints == null || dataPoints.Count == 0)
             {
                 ShowMessage(false, Localize("TripSummaryView_DataPoints"));
                 return false;
             }
-            else if(dataPoints.Count > AppConstants.MaxDataPointsCount)
+            else if (dataPoints.Count > AppConstants.MaxDataPointsCount)
             {
                 ShowMessage(false, string.Format(Localize("TripSummaryView_DataPointsAllowed"), AppConstants.MaxDataPointsCount));
                 return false;
@@ -302,6 +331,13 @@ namespace ATI.Loyalty.WebApp
             {
                 lblMessage.AddCssClass("error");
             }
+        }
+
+        public bool IsTripConfigurationChanged(TripSummaryView tripSummaryView)
+        {
+            bool IsTripDetailChanged = ucComparisonPeriods.IsTripConfigurationChanged(tripSummaryView);
+
+            return IsTripDetailChanged;
         }
     }
 }
