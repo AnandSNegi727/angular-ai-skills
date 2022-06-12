@@ -123,17 +123,20 @@
   <data name="DataPoint_ValidationMsg" xml:space="preserve">
     <value>Maximum Number of Datapoints Allowed : 20</value>
   </data>
+  <data name="DateRange_NotAllowZero" xml:space="preserve">
+    <value>Date Range Input does not allowed : 0.</value>
+  </data>
   <data name="DateRange_ValidationMsg" xml:space="preserve">
-    <value>Please enter date range input value.</value>
+    <value>Please enter Date Range Input value.</value>
   </data>
   <data name="DayRange_IsValidMsg" xml:space="preserve">
-    <value>Date Range Input allowed : 550.</value>
+    <value>Date Range Input allowed : 1-550.</value>
   </data>
   <data name="Error_InSaving" xml:space="preserve">
     <value>Some error occured.Please check log for more details.</value>
   </data>
   <data name="MonthRange_IsValidMsg" xml:space="preserve">
-    <value>Date Range Input allowed : 18.</value>
+    <value>Date Range Input allowed : 1-18.</value>
   </data>
   <data name="Property_ValidationMsg" xml:space="preserve">
     <value>Please select at least one property.</value>
@@ -142,6 +145,6 @@
     <value>Please select at least one rating type.</value>
   </data>
   <data name="TripSaved" xml:space="preserve">
-    <value>Trip detailed view saved successfully.</value>
+    <value>Trip Detailed View saved successfully.</value>
   </data>
 </root>
