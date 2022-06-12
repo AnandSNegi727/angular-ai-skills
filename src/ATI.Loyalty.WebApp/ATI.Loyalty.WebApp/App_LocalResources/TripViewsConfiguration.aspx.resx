@@ -151,9 +151,9 @@
     <value>Please select Rating Type.</value>
   </data>
   <data name="TripSummaryView_SuccessMessage" xml:space="preserve">
-    <value>Trip summary view configuration saved successfully.</value>
+    <value>Trip Summary View configuration saved successfully.</value>
   </data>
   <data name="TripSummaryView_UnkonwnError" xml:space="preserve">
-    <value>Error in saving trip summary view configuration. Please try again.</value>
+    <value>Error in saving Trip Summary View configuration. Please try again.</value>
   </data>
 </root>
