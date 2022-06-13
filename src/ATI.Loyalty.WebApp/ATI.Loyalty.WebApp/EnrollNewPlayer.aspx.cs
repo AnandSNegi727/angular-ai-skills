@@ -1414,7 +1414,11 @@ namespace ATI.Loyalty.WebApp
         private void BindEnrollmentProperty(long? selectedPropertyId)
         {
             bool isEditPatron = Request.QueryString.AllKeys.Contains(MODE) && Request.QueryString[MODE] == EDIT;
-            EnrollmentPropertyPanel.Visible = EnrollmentTypeFields.EnrollmentTypeFieldList.Any(x => x.FieldName.Equals(EnrollmentPropertyName)) && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == EnrollmentPropertyName).IsNotVisible;
+            
+            EnrollmentPropertyPanel.Visible = (EnrollmentTypeFields.EnrollmentTypeFieldList != null)
+                ? EnrollmentTypeFields.EnrollmentTypeFieldList.Any(x => x.FieldName.Equals(EnrollmentPropertyName)) && !EnrollmentTypeFields.EnrollmentTypeFieldList.FirstOrDefault(x => x.FieldName == EnrollmentPropertyName).IsNotVisible
+                : false;
+            
             if (EnrollmentPropertyPanel.Visible)
             {
                 PropertyNetworkRangeManager networkRangeManager = new PropertyNetworkRangeManager();
@@ -2175,7 +2179,7 @@ namespace ATI.Loyalty.WebApp
             byte[] objArray = null;
             objArray = ImageUploadDAL.getImagefromDatabase(PlayerId, "I");
 
-            string base64String = hdnImagease64.Value = Convert.ToBase64String(objArray, 0, objArray.Length);
+            hdnImagease64.Value = objArray != null ? Convert.ToBase64String(objArray, 0, objArray.Length) : string.Empty;
 
             if (!string.IsNullOrWhiteSpace(hdnImagease64.Value))
             {
