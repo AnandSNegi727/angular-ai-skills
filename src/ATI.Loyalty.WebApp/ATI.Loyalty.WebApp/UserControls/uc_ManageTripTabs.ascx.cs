@@ -200,12 +200,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 case BtnTrip:
                     btnTrip.AddCssClass("active");
-                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1", false);
                     break;
 
                 case BtnTripType:
                     btnTripType.AddCssClass("active");
-                    Response.Redirect($"ManageTripType.aspx?tab=2");
+                    Response.Redirect($"ManageTripType.aspx?tab=2", false);
                     break;
 
                 case BtnTripCriteria:
@@ -215,7 +215,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         selectedTripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
                     }                    
-                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}");
+                    Response.Redirect($"ManageTripCriteriaSetup.aspx?tab=3&trpId={selectedTripId}", false);
                     break;
 
                 case BtnTripStart:
@@ -225,7 +225,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         tripId = (this.Parent.FindControl("hdnSelectedTripId") as HiddenField).Value;
                     }
-                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4&trpId={tripId}");
+                    Response.Redirect($"ManageTripStartSetup.aspx?tab=4&trpId={tripId}", false);
                     break;
 
                 case BtnTripPropertyGroup:
@@ -235,16 +235,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 case BtnTripViews:
                     btnTripViews.AddCssClass("active");
-                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6");
+                    Response.Redirect($"TripViewsConfiguration.aspx?tab=6", false);
                     break;
 
                 case BtnTripsDetailView:
-                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7");
+                    Response.Redirect($"ManageTripDetailedView.aspx?tab=7", false);
                     btnTripsDetailView.AddCssClass("active");
                     break;
 
                 default:
-                    Response.Redirect($"ManageTripDefinition.aspx?tab=1");
+                    Response.Redirect($"ManageTripDefinition.aspx?tab=1", false);
                     btnTrip.AddCssClass("active");
                     break;
             }
