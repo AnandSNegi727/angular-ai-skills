@@ -551,7 +551,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 if(!isChanged)
                 {
-                    for(int i = 0; i< tripSummaryView.DataPointAttributeValues.Count;i++)
+                    for (int i = 0; i< tripSummaryView.DataPointAttributeValues.Count;i++)
                     {
                         if(!tripSummaryView.DataPointAttributeValues[i].TripDataPointID.Equals(createSummaryView.DataPointAttributeValues[i].TripDataPointID)
                         ||!tripSummaryView.DataPointAttributeValues[i].SortOrder.Equals(createSummaryView.DataPointAttributeValues[i].SortOrder))
