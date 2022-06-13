@@ -73,7 +73,7 @@ namespace ATI.Loyalty.WebApp
                     List<RatingIds> lstOfRatng = new List<RatingIds>();
                     (lstOfProperty, lstOfRatng) = GetPropertyAndRatingList(tripDetailedView.TripConfigurationSettings);
 
-                    if (IsDataPointChanged(tripDetailedView.DataPointAttributeValues)
+                    if (IsDataPointChanged(tripDetailedView.DataPointAttributeValues.OrderBy(x=>x.SortOrder).ToList())
                         || ComparePropertyList(GetSelectedPropertyGroups(), lstOfProperty)
                         || CompareRatingList(GetSelectedRatingTypes(), lstOfRatng)
                         || !tripDetailedView.PeriodAttributeValues.Any(x => x.TripPeriodAttributeID.ToString().Equals(ddlDateRange.SelectedValue))
@@ -144,6 +144,16 @@ namespace ATI.Loyalty.WebApp
                     {
                         isDtaPntsChanged = true;
                         break;
+                    }
+                }
+
+                for (int i = 0; i < tripDataPoints.Count; i++)
+                {
+                    if (!tripDataPoints[i].TripDataPointID.Equals(Convert.ToByte(lstDtPntIncluded.Items[i].Value)))
+                    {
+                        isDtaPntsChanged = true;
+                        break;
+
                     }
                 }
             }
@@ -787,6 +797,12 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
+                    if (!IsTripDetailedChanged())
+                    {
+                        lblErrorMsg.Text = Localize("NoChangeTo_Save");
+                        lblErrorMsg.ForeColor = System.Drawing.Color.Red;
+                        return;
+                    }
                     InsertUpdateTripDetailData(CreateTripDetailData());
                 }
             }

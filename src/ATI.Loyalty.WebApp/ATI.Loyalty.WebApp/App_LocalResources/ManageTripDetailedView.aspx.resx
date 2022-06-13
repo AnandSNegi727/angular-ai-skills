@@ -138,6 +138,9 @@
   <data name="MonthRange_IsValidMsg" xml:space="preserve">
     <value>Date Range Input allowed : 1-18.</value>
   </data>
+  <data name="NoChangeTo_Save" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
   <data name="Property_ValidationMsg" xml:space="preserve">
     <value>Please select at least one property.</value>
   </data>
