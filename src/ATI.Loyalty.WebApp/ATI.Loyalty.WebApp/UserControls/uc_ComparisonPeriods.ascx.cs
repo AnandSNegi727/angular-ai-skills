@@ -282,6 +282,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
                 }
+
+                foreach (ListItem item in ddlProperty.Items)
+                {
+                    if (item.Value != "-1")
+                    {
+                        List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+
+                        if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                        {
+                            var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                            item.Attributes.Add("title", str);
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
