@@ -551,6 +551,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 if(!isChanged)
                 {
+                    tripSummaryView.DataPointAttributeValues = tripSummaryView.DataPointAttributeValues.OrderBy(x => x.SortOrder).ToList();
+                    createSummaryView.DataPointAttributeValues = createSummaryView.DataPointAttributeValues.OrderBy(x => x.SortOrder).ToList();
                     for (int i = 0; i< tripSummaryView.DataPointAttributeValues.Count;i++)
                     {
                         if(!tripSummaryView.DataPointAttributeValues[i].TripDataPointID.Equals(createSummaryView.DataPointAttributeValues[i].TripDataPointID)
