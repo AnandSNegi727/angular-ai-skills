@@ -262,7 +262,6 @@ namespace ATI.Loyalty.WebApp
                             property.Selected = true;
                         }
                     }
-                    //To-do
 
                     foreach (ListItem item in ddlPropertyGroup.Items)
                     {
