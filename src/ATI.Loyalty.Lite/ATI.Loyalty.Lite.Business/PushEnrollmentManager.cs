@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
+using HALo.SideCar.Business;
 
-namespace HALo.SideCar.Business
+
+namespace ATI.Loyalty.Lite.Business
 {
     public class PushEnrollmentManager
     {

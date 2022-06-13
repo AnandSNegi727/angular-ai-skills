@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System;
 
 namespace ATI.Loyalty.Lite.Client.ViewModel

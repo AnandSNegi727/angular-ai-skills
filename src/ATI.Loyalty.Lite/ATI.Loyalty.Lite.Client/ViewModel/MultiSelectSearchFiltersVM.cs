@@ -6,8 +6,8 @@ using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.WPFCommonSupport.ViewModels;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 

@@ -16,7 +16,7 @@ using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

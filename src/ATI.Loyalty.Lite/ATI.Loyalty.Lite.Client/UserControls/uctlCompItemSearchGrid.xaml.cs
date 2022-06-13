@@ -1,6 +1,6 @@
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

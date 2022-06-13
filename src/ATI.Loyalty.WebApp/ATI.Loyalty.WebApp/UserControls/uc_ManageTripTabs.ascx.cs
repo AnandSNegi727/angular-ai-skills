@@ -155,6 +155,32 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DoLinkActivation(selected.ID);
                 }
             }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/ManageTripDetailedView.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripDetailedView = this.Page as ManageTripDetailedView;
+                if (tripDetailedView != null && tripDetailedView.IsTripDetailedChanged())
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
+            else if (this.Page.AppRelativeVirtualPath.Equals("~/TripViewsConfiguration.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                var tripViewsConfiguration = this.Page as TripViewsConfiguration;
+                if (tripViewsConfiguration != null && tripViewsConfiguration.IsTripConfigurationChanged(tripViewsConfiguration.CreateSummaryView()))
+                {
+                    Trip_Action = selected.ID;
+                    ShowWarningModal();
+                }
+                else
+                {
+                    DoLinkActivation(selected.ID);
+                }
+            }
             else
             {
                 DoLinkActivation(selected.ID);
@@ -271,11 +297,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
             }
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
-        }
-
-        protected void btnDialogCancel_Click(object sender, EventArgs e)
-        {
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "ExclusionPopup", "HideWarningModal();", true);
         }
 

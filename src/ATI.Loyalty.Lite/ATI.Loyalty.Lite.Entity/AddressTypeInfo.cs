@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     [DataContract]
     public class AddressTypeInfo

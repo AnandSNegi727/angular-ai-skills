@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     public class NegativeToColourConverter : IValueConverter
     {

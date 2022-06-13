@@ -99,7 +99,7 @@ namespace ATI.Loyalty.WebApp
         {
             btnSave.Visible = true;
             btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+            btnCancel.Enabled = true;          
 
             SetControl(true);
         }
@@ -110,6 +110,7 @@ namespace ATI.Loyalty.WebApp
             txtTripCriteriaTripName.Text = string.Empty;
             txtTripCriteriaTripDescription.Text = string.Empty;
             lblTripCriteriaErrorMessage.Text = string.Empty;
+            txtFilter.Text = string.Empty;
 
             ddlcountry.Enabled = Enabled;
             ddlcountry.SelectedIndex = -1;
@@ -255,6 +256,7 @@ namespace ATI.Loyalty.WebApp
                 ResetControls();
                 SetDefaultCountry();
                 SetControlCityPanel(false);
+                UIUtility.AddTooltipOnListboxItems(lstTrips);
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -346,7 +348,7 @@ namespace ATI.Loyalty.WebApp
         private void FillCityNotIncluded(List<long> SelectedStateCodeIds)
         {
             try
-            {
+            {               
                 if(SelectedStateCodeIds.Count > 0)
                 {                    
                     string jsonSelectedStateCodeIds = JsonConvert.SerializeObject(SelectedStateCodeIds);
@@ -479,6 +481,14 @@ namespace ATI.Loyalty.WebApp
                     if (lstBox != null && lstBox.Any())
                     {
                         DoListboxItemsMoveOperation(lstBox[0], lstBox[1], listBoxOperationType);
+                        UIUtility.AddTooltipOnListboxItems(lstCityIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstCityNotIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstStateIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstStateNotIncluded);
+                        lstCityIncluded.SortListboxAlphabetically();
+                        lstCityNotIncluded.SortListboxAlphabetically();
+                        lstStateIncluded.SortListboxAlphabetically();
+                        lstStateNotIncluded.SortListboxAlphabetically();
                         if (parameter == STATE)
                         {
                             ClearSearchTextState();
@@ -670,6 +680,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {            
+            lstTrips.SelectedIndex = -1;
             lstTrips_SelectedIndexChanged(null, null);
         }
 

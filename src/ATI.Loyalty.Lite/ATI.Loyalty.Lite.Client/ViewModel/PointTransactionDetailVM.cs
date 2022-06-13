@@ -2,7 +2,7 @@ using System;
 using System.Windows.Input;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
 using Prism.Commands;
 using Prism.Mvvm;

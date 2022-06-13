@@ -10,7 +10,7 @@
              
  */
 
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
     public class PrintData
     {

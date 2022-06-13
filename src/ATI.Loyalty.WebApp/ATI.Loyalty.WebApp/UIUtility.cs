@@ -9,7 +9,7 @@ using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp
 {
-    public class UIUtility
+    public static class UIUtility
     {
         public static string generate_selectionchanged_script(TextBox txt, WebMonthCalendar monthcal)
         {
@@ -168,6 +168,34 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
+
+        /// <summary>
+        /// Extension method to sort the listbox alphabetically.
+        /// </summary>
+        /// <param name="lbox"></param>
+        public static void SortListboxAlphabetically(this ListBox lbox)
+        {
+            try
+            {
+                if(lbox != null && lbox.Items.Count > 0)
+                {
+                    List<ListItem> list = new List<ListItem>();
+
+                    foreach (ListItem li in lbox.Items)
+                        list.Add(li);
+
+                    List<ListItem> sorted = list.OrderBy(x => x.Text).ToList();
+                    lbox.Items.Clear();
+
+                    foreach (ListItem li in sorted)
+                        lbox.Items.Add(li);
+                }                
+            }
+            catch(Exception ex)
             {
                 LoggingManager.WriteError(ex);
             }

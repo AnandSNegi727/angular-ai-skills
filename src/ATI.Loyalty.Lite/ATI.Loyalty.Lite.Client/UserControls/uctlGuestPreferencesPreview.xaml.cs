@@ -24,21 +24,21 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             InitializeComponent();
         }
-        public List<HALo.SideCar.Entity.CurrentPreferenceDetails> CurrentPreferenceDetails
+        public List<ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails> CurrentPreferenceDetails
         {
-            get { return (List<HALo.SideCar.Entity.CurrentPreferenceDetails>)GetValue(PreferencesEntryProperty); }
+            get { return (List<ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails>)GetValue(PreferencesEntryProperty); }
             set { SetValue(PreferencesEntryProperty, value); }
         }
 
         public static readonly DependencyProperty PreferencesEntryProperty =
-            DependencyProperty.Register("CurrentPreferenceDetails", typeof(List<HALo.SideCar.Entity.CurrentPreferenceDetails>), typeof(uctlGuestPreferencesPreview), new FrameworkPropertyMetadata(OnPreferenceChanged));
+            DependencyProperty.Register("CurrentPreferenceDetails", typeof(List<ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails>), typeof(uctlGuestPreferencesPreview), new FrameworkPropertyMetadata(OnPreferenceChanged));
 
         private static void OnPreferenceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            ((uctlGuestPreferencesPreview)d).LoadItem((List<HALo.SideCar.Entity.CurrentPreferenceDetails>)e.NewValue);
+            ((uctlGuestPreferencesPreview)d).LoadItem((List<ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails>)e.NewValue);
         }
 
-        private void LoadItem(List<HALo.SideCar.Entity.CurrentPreferenceDetails> entries)
+        private void LoadItem(List<ATI.Loyalty.Lite.Entity.CurrentPreferenceDetails> entries)
         {
             try
             {

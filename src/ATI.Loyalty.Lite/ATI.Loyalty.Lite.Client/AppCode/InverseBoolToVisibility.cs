@@ -2,7 +2,7 @@ using System;
 using System.Windows.Data;
 using System.Windows;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     public class InverseBoolToVisibility : IValueConverter
     {

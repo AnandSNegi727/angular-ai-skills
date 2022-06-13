@@ -175,13 +175,13 @@
     <value>Trip Type </value>
   </data>
   <data name="TRIP_TYPE_DESCRIPTION_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
-    <value>Trip type Description cannot be left blank.</value>
+    <value>Trip type description cannot be left blank.</value>
   </data>
   <data name="TRIP_TYPE_DUPLICATE" xml:space="preserve">
     <value>Trip type with same name already exists.</value>
   </data>
   <data name="TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK" xml:space="preserve">
-    <value>Trip type Name cannot be left blank.</value>
+    <value>Trip type name cannot be left blank.</value>
   </data>
   <data name="TRIP_TYPE_SAVED_SUCCESSFULLY" xml:space="preserve">
     <value>Trip Type saved successfully.</value>

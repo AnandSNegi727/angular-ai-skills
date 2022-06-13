@@ -1,12 +1,12 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using Infragistics.Controls.Grids;
-using HALo.SideCar.Entity;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

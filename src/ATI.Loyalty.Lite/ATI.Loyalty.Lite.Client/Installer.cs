@@ -7,7 +7,7 @@ using System.IO;
 using System.Windows;
 using WindowsInstaller;
 
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     [RunInstaller(true)]
     public partial class Installer : System.Configuration.Install.Installer

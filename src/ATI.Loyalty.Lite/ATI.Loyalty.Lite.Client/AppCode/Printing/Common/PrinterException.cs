@@ -12,7 +12,7 @@
 
 using System;
 
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
     /// <summary>
     /// Exception class for Printer exceptions.
