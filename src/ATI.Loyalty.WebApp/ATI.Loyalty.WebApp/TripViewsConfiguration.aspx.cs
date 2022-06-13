@@ -196,6 +196,11 @@ namespace ATI.Loyalty.WebApp
                     });
                 }
             }
+
+            if(lstTripDataPoints.Count > 0)
+            {
+                lstTripDataPoints = lstTripDataPoints.OrderBy(x => x.SortOrder).ToList();
+            }
             return lstTripDataPoints;
         }
 
