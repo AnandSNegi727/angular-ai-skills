@@ -558,6 +558,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (pnlTrip.Visible)
             {
+                txtFilter.Text = string.Empty;
                 txtTripName.Text = String.Empty;
                 txtTripName.Enabled = true;
                 txtTripDescription.Text = String.Empty;

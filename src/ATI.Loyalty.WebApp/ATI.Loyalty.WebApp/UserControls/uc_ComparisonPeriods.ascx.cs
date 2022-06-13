@@ -19,7 +19,6 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
         public char TripPrdAttributeType { get; set; }
-        TripSummaryView alreadySavedSummaryView = null;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -57,8 +56,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ddlPeriod5.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 5)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
                 ddlPeriod6.SelectedValue = (tripViewAttributes.PeriodAttributeValues.Where(x => x.SortOrder == 6)).FirstOrDefault()?.TripPeriodAttributeID.ToString();
             }
-            alreadySavedSummaryView = GetTripView();
-            BindGetTripView(alreadySavedSummaryView);
+            BindGetTripView();
         }
 
         private void PopulateDropDownsForPeriodAttributes(DropDownList dropDown, List<TripPeriodAttributes> tripPeriodAttributes)
@@ -373,10 +371,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             return selectedRatingIds;
         }
 
-        public void BindGetTripView(TripSummaryView tripSummaryView)
+        public void BindGetTripView()
         {
             try
-            {                
+            {
+                TripSummaryView tripSummaryView = GetTripView();
+
                 if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
                 {
                     List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
@@ -470,21 +470,126 @@ namespace ATI.Loyalty.WebApp.UserControls
             return tripSummaryView;
         }
 
-        private void CheckDuplicateData(TripSummaryView existingSummaryView)
+        public bool IsTripConfigurationChanged(TripSummaryView createSummaryView)
         {
-            //TODO: Working for Duplicate Check
+            bool isChanged = false;
 
-            bool isDuplicate = true;
+            List<TripConfigurationSetting> properties = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+            List<TripConfigurationSetting> ratings = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+            List<TripPeriodMappingAttributeValues> periodAttributes = createSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
 
-            List<TripConfigurationSetting> properties = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-            List<TripConfigurationSetting> ratings = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
-            List<TripPeriodMappingAttributeValues> periodAttributes = existingSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
-            TripConfigurationSetting precission = (existingSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
-
-            if(!precission.SettingValue.Equals(txtPrecision.Text))
+            TripSummaryView tripSummaryView = GetTripView();
+            if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
             {
-                isDuplicate = false;
+                List<TripConfigurationSetting> existingProperties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+                List<TripConfigurationSetting> existingRatings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                List<TripPeriodMappingAttributeValues> existingPeriodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
+                TripConfigurationSetting existingPrecission  = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+
+                if (!existingPrecission.SettingValue.Equals(txtPrecision.Text))
+                {
+                    isChanged = true;
+                }
+                else if (!properties.Count.Equals(existingProperties.Count))
+                {
+                    isChanged = true;
+                }
+                else if (!ratings.Count.Equals(existingRatings.Count))
+                {
+                    isChanged = true;
+                }
+                else if (!periodAttributes.Count.Equals(existingPeriodAttributes.Count))
+                {
+                    isChanged = true;
+                }
+                else if(!tripSummaryView.DataPointAttributeValues.Count.Equals(createSummaryView.DataPointAttributeValues.Count))
+                {
+                    isChanged = true;
+                }
+                else if (!isChanged)
+                {
+                    for (int i = 0; i < properties.Count; i++)
+                    {
+                        if (!properties[i].SettingValue.Equals(existingProperties[i].SettingValue))
+                        {
+                            isChanged = true;
+                            break;
+                        }
+                    }
+                }
+                if (!isChanged)
+                {
+                    for (int i = 0; i < ratings.Count; i++)
+                    {
+                        if (!ratings[i].SettingValue.Equals(existingRatings[i].SettingValue))
+                        {
+                            isChanged = true;
+                            break;
+                        }
+                    }
+                }
+                if (!isChanged)
+                {
+                    for (int i = 0; i < existingPeriodAttributes.Count; i++)
+                    {
+                        if (!periodAttributes[i].TripPeriodAttributeID.Equals(existingPeriodAttributes[i].TripPeriodAttributeID)
+                            || !periodAttributes[i].SortOrder.Equals(existingPeriodAttributes[i].SortOrder))
+                        {
+                            isChanged = true;
+                            break;
+                        }
+                        else if (!isChanged)
+                        {
+                            isChanged = PeriodAttributesValueCheck(isChanged, i, existingPeriodAttributes[i]);
+                            
+                            if(isChanged)
+                            {
+                                break;
+                            }
+                        }
+                    }
+                }
+                if(!isChanged)
+                {
+                    for(int i = 0; i< tripSummaryView.DataPointAttributeValues.Count;i++)
+                    {
+                        if(!tripSummaryView.DataPointAttributeValues[i].TripDataPointID.Equals(createSummaryView.DataPointAttributeValues[i].TripDataPointID)
+                        ||!tripSummaryView.DataPointAttributeValues[i].SortOrder.Equals(createSummaryView.DataPointAttributeValues[i].SortOrder))
+                        {
+                            isChanged = true;
+                            break;
+
+                        }
+                    }
+                }
             }
+            else
+            {
+                isChanged = true;
+            }
+            return isChanged;
+        }
+
+        private bool PeriodAttributesValueCheck(bool isChanged, int index, TripPeriodMappingAttributeValues savedTripPeriodMappingValue)
+        {
+            string rangeValue = "";
+            int controlOrderName = index + 1;
+            DropDownList ddl = this.FindControl($"ddlPeriod{controlOrderName}") as DropDownList;
+            switch (ddl.SelectedItem.Text)
+            {
+                case AppConstants.LastDaysPeriodAttribute:
+                case AppConstants.LastMonthPeriodAttribute:
+                case AppConstants.LastTripPeriodAttribute:
+                    TextBox textBox = this.FindControl($"txtPeriod{controlOrderName}") as TextBox;
+                    rangeValue = textBox.Text;
+                    if (!savedTripPeriodMappingValue.Value1.Equals(rangeValue))
+                    {
+                        isChanged = true;
+                    }
+                    break;
+            }
+
+            return isChanged;
         }
     }
 }
