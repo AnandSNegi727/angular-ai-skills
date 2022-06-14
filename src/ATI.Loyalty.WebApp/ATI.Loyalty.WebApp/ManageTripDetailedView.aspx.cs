@@ -688,10 +688,11 @@ namespace ATI.Loyalty.WebApp
             List<TripPeriodMappingAttributeValues> lstTripDataPoints = new List<TripPeriodMappingAttributeValues>();
             if (ddlDateRange.Items.Count > 0)
             {
+                string value1 = GetDateRangeInputValue(ddlDateRange.SelectedItem.Text);
                 lstTripDataPoints.Add(new TripPeriodMappingAttributeValues
                 {
                     TripPeriodAttributeID = Convert.ToByte(ddlDateRange.SelectedValue),
-                    Value1 = GetDateRangeInputValue(ddlDateRange.SelectedItem.Text),
+                    Value1 = value1.Equals("0") ? String.Empty : value1,
                     Value2 = string.Empty,
                     SortOrder = 0,
                     SettingJSON = String.Empty
