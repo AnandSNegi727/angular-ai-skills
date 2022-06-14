@@ -40,7 +40,7 @@
                     <asp:Label ID="lblPeriod1" runat="server" Text="Period 1"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod1" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod1" runat="server">
                     <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3" runat="server"></asp:TextBox>
@@ -75,7 +75,7 @@
                     <asp:Label ID="lblPeriod2" runat="server" Text="Period 2"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod2" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod2" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod2" runat="server">
                     <asp:TextBox ID="txtPeriod2" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3"
@@ -107,7 +107,7 @@
                     <asp:Label ID="lblPeriod3" runat="server" Text="Period 3"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod3" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod3" runat="server">
                     <asp:TextBox ID="txtPeriod3" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3"
@@ -139,7 +139,7 @@
                     <asp:Label ID="lblPeriod4" runat="server" Text="Period 4"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod4" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod4" runat="server">
                     <asp:TextBox ID="txtPeriod4" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3"
@@ -171,7 +171,7 @@
                     <asp:Label ID="lblPeriod5" runat="server" Text="Period 5"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod5" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod5" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod5" runat="server">
                     <asp:TextBox ID="txtPeriod5" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3"
@@ -203,7 +203,7 @@
                     <asp:Label ID="lblPeriod6" runat="server" Text="Period 6"></asp:Label>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-center" runat="server"></asp:DropDownList>
+                    <asp:DropDownList ID="ddlPeriod6" OnSelectedIndexChanged="ddlPeriod_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm text-left" runat="server"></asp:DropDownList>
                 </div>
                 <div class="col-3 col-md-3" id="divPeriod6" runat="server">
                     <asp:TextBox ID="txtPeriod6" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3"
