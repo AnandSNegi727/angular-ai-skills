@@ -34,7 +34,7 @@
                                     <div class="col-12 col-md-12">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
+                                                <div class="row">
                                                     <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                 </div>
                                             </div>
@@ -60,7 +60,7 @@
                                                 </div>
                                             </asp:Panel>
                                             <div class="card-footer text-right">
-                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnCancel_Click" />
+                                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="window.location.reload(true)"/>
                                                 <asp:Button ID="btnSave" runat="server" Text="Save" ValidationGroup="Save" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                             </div>
                                         </div>

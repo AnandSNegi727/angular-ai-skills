@@ -1,7 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ManageTripTabs.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_ManageTripTabs" %>
 
-<div class="col-12 col-md-12">
-    <ul class="nav nav-pills p-2">
+<div class="col col-md">
+    <ul class="nav nav-pills">
         <li class="nav-item">
             <asp:LinkButton ID="btnTrip" runat="server" CssClass="nav-link" Text="<%$Resources:TRIP %>" ToolTip="<%$Resources:TRIP %>" OnClick="btnTrip_Click" />
         </li>
@@ -49,7 +49,7 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClick="btnDialogCancel_Click" />
+                                    <asp:Button ID="btnDialogCancel" runat="server" Text="<%$Resources:CANCEL %>" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideWarningModal();" />
                                     <asp:Button ID="btnDialogOK" runat="server" Text="<%$Resources:OK %>" CssClass="btn btn-sm btn-info" OnClick="btnDialogOK_Click" />
                                 </div>
                             </div>

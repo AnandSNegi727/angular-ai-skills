@@ -126,14 +126,20 @@
   <data name="TripSummaryView_DataPointsAllowed" xml:space="preserve">
     <value>Maximum {0} datapoints allowed.</value>
   </data>
+  <data name="TripSummaryView_DuplicateData" xml:space="preserve">
+    <value>There are no changes to save.</value>
+  </data>
+  <data name="TripSummaryView_DuplicatePeriodAttributes" xml:space="preserve">
+    <value>Multiple period with same value is not allowed.</value>
+  </data>
   <data name="TripSummaryView_MaxCountAllowed" xml:space="preserve">
-    <value>Maximum {0} trips allowed.</value>
+    <value>Max trips allowed : 1- {0}.</value>
   </data>
   <data name="TripSummaryView_MaxDaysAllowed" xml:space="preserve">
-    <value>Maximum {0} days allowed.</value>
+    <value>Max days allowed : 1- {0}.</value>
   </data>
   <data name="TripSummaryView_MaxMonthsAllowed" xml:space="preserve">
-    <value>Maximum {0} months allowed.</value>
+    <value>Max months allowed : 1- {0}.</value>
   </data>
   <data name="TripSummaryView_PrecissionEmpty" xml:space="preserve">
     <value>Precission should be in range 1-4.</value>
@@ -145,9 +151,9 @@
     <value>Please select Rating Type.</value>
   </data>
   <data name="TripSummaryView_SuccessMessage" xml:space="preserve">
-    <value>Trip summary view configuration saved successfully.</value>
+    <value>Trip Summary View configuration saved successfully.</value>
   </data>
   <data name="TripSummaryView_UnkonwnError" xml:space="preserve">
-    <value>Unknown error occurred.</value>
+    <value>Error in saving Trip Summary View configuration. Please try again.</value>
   </data>
 </root>

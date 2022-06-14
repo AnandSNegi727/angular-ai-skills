@@ -1,5 +1,5 @@
 using System.Windows.Controls;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {

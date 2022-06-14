@@ -576,7 +576,7 @@ namespace ATI.Loyalty.WebApp
                             DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock");
 
                             if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult);
+                                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
 
                         }
                     }

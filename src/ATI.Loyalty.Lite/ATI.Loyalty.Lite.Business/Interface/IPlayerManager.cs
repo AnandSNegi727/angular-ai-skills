@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Business.Interface
+namespace ATI.Loyalty.Lite.Business.Interface
 {
     public interface IPlayerManager
     {

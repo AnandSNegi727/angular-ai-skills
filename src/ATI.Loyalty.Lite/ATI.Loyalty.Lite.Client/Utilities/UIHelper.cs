@@ -1,7 +1,7 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 using ATI.Loyalty.Lite.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using System;
@@ -10,7 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using ATI.Loyalty.Lite.Client;
 
-namespace HALo.SideCar.Client.Utilities
+namespace ATI.Loyalty.Lite.Client.Utilities
 {
     public static class UIHelper
     {

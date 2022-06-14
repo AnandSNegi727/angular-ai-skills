@@ -99,7 +99,7 @@ namespace ATI.Loyalty.WebApp
         {
             btnSave.Visible = true;
             btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+            btnCancel.Enabled = true;          
 
             SetControl(true);
         }
@@ -110,6 +110,7 @@ namespace ATI.Loyalty.WebApp
             txtTripCriteriaTripName.Text = string.Empty;
             txtTripCriteriaTripDescription.Text = string.Empty;
             lblTripCriteriaErrorMessage.Text = string.Empty;
+            txtFilter.Text = string.Empty;
 
             ddlcountry.Enabled = Enabled;
             ddlcountry.SelectedIndex = -1;
@@ -255,6 +256,7 @@ namespace ATI.Loyalty.WebApp
                 ResetControls();
                 SetDefaultCountry();
                 SetControlCityPanel(false);
+                UIUtility.AddTooltipOnListboxItems(lstTrips);
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -346,7 +348,7 @@ namespace ATI.Loyalty.WebApp
         private void FillCityNotIncluded(List<long> SelectedStateCodeIds)
         {
             try
-            {
+            {               
                 if(SelectedStateCodeIds.Count > 0)
                 {                    
                     string jsonSelectedStateCodeIds = JsonConvert.SerializeObject(SelectedStateCodeIds);
@@ -408,7 +410,7 @@ namespace ATI.Loyalty.WebApp
                             Second.ClearSelection();
                             first.Items.Remove(first.Items[i]);
                         }
-                    }
+                    }                    
                     break;
 
                     case ListBoxOperationType.AddAll:
@@ -450,24 +452,24 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddOne_Click(object sender, EventArgs e)
         {
-            MoveItems(sender);
+            MoveItems(sender, ListBoxOperationType.AddOne);
         }       
         protected void btnAddAll_Click(object sender, EventArgs e)
         {
-            MoveItems(sender);
+            MoveItems(sender, ListBoxOperationType.AddAll);
         }
 
         protected void btnRemoveAll_Click(object sender, EventArgs e)
         {
-            MoveItems(sender);
+            MoveItems(sender, ListBoxOperationType.RemoveAll);
         }
 
         protected void btnRemoveOne_Click(object sender, EventArgs e)
         {
-            MoveItems(sender);
+            MoveItems(sender, ListBoxOperationType.RemoveOne);
         }
 
-        private void MoveItems(object sender)
+        private void MoveItems(object sender, ListBoxOperationType listBoxOperationType)
         {
             try
             {
@@ -475,16 +477,28 @@ namespace ATI.Loyalty.WebApp
                 if (lBtn != null)
                 {
                     string parameter = lBtn.CommandArgument;
-                    List<ListBox> lstBox = GetListBox(parameter);
+                    List<ListBox> lstBox = GetListBox(parameter);                    
                     if (lstBox != null && lstBox.Any())
-                        if (lstBox != null && lstBox.Any())
+                    {
+                        DoListboxItemsMoveOperation(lstBox[0], lstBox[1], listBoxOperationType);
+                        UIUtility.AddTooltipOnListboxItems(lstCityIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstCityNotIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstStateIncluded);
+                        UIUtility.AddTooltipOnListboxItems(lstStateNotIncluded);
+                        lstCityIncluded.SortListboxAlphabetically();
+                        lstCityNotIncluded.SortListboxAlphabetically();
+                        lstStateIncluded.SortListboxAlphabetically();
+                        lstStateNotIncluded.SortListboxAlphabetically();
+                        if (parameter == STATE)
                         {
-                            DoListboxItemsMoveOperation(lstBox[0], lstBox[1], ListBoxOperationType.AddOne);
-                            if (parameter == STATE)
-                            {
-                                FillCityNotIncludedBasedOnStateIncluded();
-                            }
+                            ClearSearchTextState();
+                            FillCityNotIncludedBasedOnStateIncluded();
                         }
+                        else
+                        {
+                            ClearSearchTextCity();
+                        }
+                    }
                 }
             }
             catch(Exception ex)
@@ -542,6 +556,18 @@ namespace ATI.Loyalty.WebApp
             {
                 LoggingManager.WriteError(ex);
             }
+        }
+
+        private void ClearSearchTextState()
+        {
+            txtStateIncluded.Text = string.Empty;
+            txtStateNotIncluded.Text = string.Empty;
+        }
+
+        private void ClearSearchTextCity()
+        {
+            txtCityIncluded.Text = string.Empty;
+            txtCityNotIncluded.Text= string.Empty;
         }
 
         #endregion
@@ -654,6 +680,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {            
+            lstTrips.SelectedIndex = -1;
             lstTrips_SelectedIndexChanged(null, null);
         }
 

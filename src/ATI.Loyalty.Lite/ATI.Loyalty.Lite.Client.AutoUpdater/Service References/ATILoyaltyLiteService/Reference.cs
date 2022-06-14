@@ -13827,7 +13827,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroup", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroup", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ADGroup : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14144,7 +14144,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OutletInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OutletInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OutletInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14285,7 +14285,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCurrentVersionResponse", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCurrentVersionResponse", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class GetCurrentVersionResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14362,7 +14362,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetClientVersionRequest", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetClientVersionRequest", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class SetClientVersionRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14439,7 +14439,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetClientVersionResponse", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetClientVersionResponse", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class SetClientVersionResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14500,7 +14500,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventBlocks", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventBlocks", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EventBlocks : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14673,7 +14673,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventSchedule", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventSchedule", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EventSchedule : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -14846,7 +14846,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventSheduleBlock", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventSheduleBlock", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EventSheduleBlock : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -15211,7 +15211,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BlockAllocationStatus", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BlockAllocationStatus", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BlockAllocationStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -15272,7 +15272,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GuestList", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GuestList", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class GuestList : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -15333,7 +15333,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventBlockCount", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventBlockCount", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EventBlockCount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -15394,7 +15394,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Tour", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Tour", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class Tour : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -16047,7 +16047,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyDAPPlayerPlans", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyDAPPlayerPlans", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PropertyDAPPlayerPlans : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -16172,7 +16172,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerTransactionLogs", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerTransactionLogs", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerTransactionLogs : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -16681,7 +16681,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerTransactionLogDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerTransactionLogDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerTransactionLogDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -16902,7 +16902,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ConfigDetailValues", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ConfigDetailValues", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ConfigDetailValues : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17043,7 +17043,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BucketDisplayName", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BucketDisplayName", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BucketDisplayName : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17200,7 +17200,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ExpirationRule", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ExpirationRule", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ExpirationRule : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17261,7 +17261,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LoyaltyConfiguration", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LoyaltyConfiguration", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class LoyaltyConfiguration : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17466,7 +17466,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningHotelRating", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningHotelRating", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningHotelRating : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17735,7 +17735,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningParimutuelRating", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningParimutuelRating", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningParimutuelRating : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -17908,7 +17908,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingOtherDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingOtherDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningRatingOtherDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -18017,7 +18017,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="TypeInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TypeInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class TypeInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -18158,7 +18158,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="KioskUrl", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="KioskUrl", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class KioskUrl : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -18219,7 +18219,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ExclusionPlan", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ExclusionPlan", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ExclusionPlan1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -18863,7 +18863,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Restriction", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Restriction", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class Restriction : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -18956,7 +18956,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PropertyDetails1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -19060,7 +19060,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerUnArchive", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerUnArchive", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerUnArchive : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -19233,7 +19233,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerAddress", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerAddress", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerAddress : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -19838,7 +19838,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerEmail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerEmail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerEmail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -20235,7 +20235,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerPhone", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerPhone", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerPhone : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -20680,7 +20680,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ContactSocial", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ContactSocial", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ContactSocial : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -20965,7 +20965,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ContactSMS", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ContactSMS", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ContactSMS : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -21250,7 +21250,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AddressType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddressType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class AddressType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -21439,7 +21439,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CountryCode", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CountryCode", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CountryCode : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -21644,7 +21644,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EmailType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EmailType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EmailType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -21833,7 +21833,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PhoneType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PhoneType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PhoneType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22006,7 +22006,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SocialType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SocialType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class SocialType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22179,7 +22179,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SmsType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SmsType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class SmsType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22352,7 +22352,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="FlagType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="FlagType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class FlagType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22509,7 +22509,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerStatusFlags", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerStatusFlags", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerStatusFlags : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22698,7 +22698,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceProperty", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceProperty", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PreferenceProperty : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22775,7 +22775,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceCategory", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceCategory", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PreferenceCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -22836,7 +22836,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CurrentPreferenceDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CurrentPreferenceDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CurrentPreferenceDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -23089,7 +23089,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceEntity", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PreferenceEntity", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PreferenceEntity : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -23294,7 +23294,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerEnrollmentInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerEnrollmentInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerEnrollmentInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -24859,7 +24859,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerIdentification", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerIdentification", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerIdentification : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -25304,7 +25304,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerOptin", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerOptin", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerOptin : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -25413,7 +25413,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollPlayerPin", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollPlayerPin", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollPlayerPin : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -25682,7 +25682,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentSpyder", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentSpyder", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollmentSpyder : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -25807,7 +25807,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentTypeCriteria", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentTypeCriteria", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollmentTypeCriteria : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -25884,7 +25884,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollmentType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -26105,7 +26105,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentTypeField", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentTypeField", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollmentTypeField : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -26278,7 +26278,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OtherCriteria", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OtherCriteria", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OtherCriteria : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -26562,7 +26562,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentException", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EnrollmentException", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EnrollmentException : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -26651,7 +26651,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="IdentificationTypeField", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IdentificationTypeField", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class IdentificationTypeField : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -26740,7 +26740,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEvent", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEvent", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PromotionEvent : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -27057,7 +27057,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Offer", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Offer", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class Offer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -27886,7 +27886,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OfferRedeemDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OfferRedeemDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OfferRedeemDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28027,7 +28027,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ReasonCodeInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReasonCodeInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ReasonCodeInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28104,7 +28104,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OfferRestrictions", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OfferRestrictions", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OfferRestrictions : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28165,7 +28165,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAward", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAward", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BucketAward : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28498,7 +28498,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardTransactions", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardTransactions", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BucketAwardTransactions : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28527,7 +28527,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BucketAwardDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28780,7 +28780,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardBlackoutDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BucketAwardBlackoutDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class BucketAwardBlackoutDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28905,7 +28905,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LinkTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LinkTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class LinkTypeInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -28982,7 +28982,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CashBackEarning", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CashBackEarning", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CashBackEarning : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -29091,7 +29091,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CashBackEarningTransactions", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CashBackEarningTransactions", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CashBackEarningTransactions : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -29248,7 +29248,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CompItemInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CompItemInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CompItemInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -29405,7 +29405,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingTableDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingTableDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningRatingTableDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -29866,7 +29866,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingSlotDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRatingSlotDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningRatingSlotDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -30375,7 +30375,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRetailRatingDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EarningRetailRatingDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EarningRetailRatingDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -30644,7 +30644,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AssignedOffer", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AssignedOffer", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class AssignedOffer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -30849,7 +30849,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OfferReasonCode", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OfferReasonCode", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OfferReasonCode : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -30910,7 +30910,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="StatusPointInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StatusPointInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class StatusPointInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -31451,7 +31451,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CashbackPointInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CashbackPointInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CashbackPointInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -31768,7 +31768,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ContactInformatio", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ContactInformatio", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ContactInformatio : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -31893,7 +31893,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerContactFlagInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerContactFlagInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerContactFlagInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32002,7 +32002,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="IncompleteProfileFlags", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IncompleteProfileFlags", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class IncompleteProfileFlags : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32111,7 +32111,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OveflowEarningsDet", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OveflowEarningsDet", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OveflowEarningsDet : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32284,7 +32284,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32697,7 +32697,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="DomainInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="DomainInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class DomainInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32758,7 +32758,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="propertyIdDet", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="propertyIdDet", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class propertyIdDet : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32851,7 +32851,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroupFunctions", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroupFunctions", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ADGroupFunctions : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -32928,7 +32928,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerSearch", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerSearch", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerSearch : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -33261,7 +33261,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInf", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInf", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerInf : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -33434,7 +33434,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PropertyInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PropertyInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -33703,7 +33703,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OverrideTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OverrideTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class OverrideTypeInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -33940,7 +33940,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="TierInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TierInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class TierInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -34177,7 +34177,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ExecHostInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ExecHostInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ExecHostInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -34206,7 +34206,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AccountDetailsInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AccountDetailsInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class AccountDetailsInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -34891,7 +34891,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LinkPlayerinfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LinkPlayerinfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class LinkPlayerinfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -34968,7 +34968,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="StatusInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StatusInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class StatusInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -35429,7 +35429,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="DuplicateEnrollmentCriteria", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="DuplicateEnrollmentCriteria", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class DuplicateEnrollmentCriteria : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -35602,7 +35602,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LockTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LockTypeInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class LockTypeInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -35663,7 +35663,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ATIScreenDef", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ATIScreenDef", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ATIScreenDef : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -35788,7 +35788,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LinkInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LinkInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class LinkInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36025,7 +36025,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="StatusPoint", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StatusPoint", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class StatusPoint : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36134,7 +36134,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventLogInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventLogInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class EventLogInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36195,7 +36195,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ErrorLogInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ErrorLogInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ErrorLogInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36304,7 +36304,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="TierImageInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TierImageInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class TierImageInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36445,7 +36445,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="StateDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StateDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class StateDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36522,7 +36522,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="StatusHistoryInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StatusHistoryInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class StatusHistoryInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36743,7 +36743,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AppMessages", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AppMessages", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class AppMessages : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -36804,7 +36804,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PageInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PageInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PageInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37025,7 +37025,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RetrieveReservationDetails", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RetrieveReservationDetails", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class RetrieveReservationDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37166,7 +37166,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RedeemRoomRates", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RedeemRoomRates", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class RedeemRoomRates : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37339,7 +37339,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInfoSyncData", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerInfoSyncData", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerInfoSyncData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37384,7 +37384,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PushEnrollmentData", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PushEnrollmentData", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PushEnrollmentData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37429,7 +37429,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CommentPriority", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CommentPriority", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CommentPriority : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37602,7 +37602,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CommentType", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CommentType", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CommentType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37791,7 +37791,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroupDepartmentXref", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ADGroupDepartmentXref", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class ADGroupDepartmentXref : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -37852,7 +37852,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Comment", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Comment", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class Comment : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -38201,7 +38201,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CommentEntry", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CommentEntry", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CommentEntry : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -38470,7 +38470,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CommentAuditLog", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CommentAuditLog", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class CommentAuditLog : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -38579,7 +38579,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Interest", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Interest", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class Interest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -38672,7 +38672,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerHost", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerHost", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerHost : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -38845,7 +38845,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerHostDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerHostDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerHostDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39034,7 +39034,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="HotelStay", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="HotelStay", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class HotelStay : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39175,7 +39175,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerSurvivorInfo", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerSurvivorInfo", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerSurvivorInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39236,7 +39236,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerPromotion", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerPromotion", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PlayerPromotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39537,7 +39537,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventPrize", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventPrize", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PromotionEventPrize : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39646,7 +39646,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventPrizeCriteria", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventPrizeCriteria", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PromotionEventPrizeCriteria : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -39787,7 +39787,7 @@ namespace ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventEntriesDetail", Namespace="http://schemas.datacontract.org/2004/07/HALo.SideCar.Entity")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEventEntriesDetail", Namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Lite.Entity")]
     [System.SerializableAttribute()]
     public partial class PromotionEventEntriesDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         

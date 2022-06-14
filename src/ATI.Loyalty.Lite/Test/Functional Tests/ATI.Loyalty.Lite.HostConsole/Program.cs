@@ -1,10 +1,8 @@
+using ATI.Loyalty.Lite.Business;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Common.Authentication;
+
 
 namespace SideCarHostConsole
 {

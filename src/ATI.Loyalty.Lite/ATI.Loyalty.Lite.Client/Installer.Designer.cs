@@ -1,4 +1,4 @@
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     partial class Installer
     {

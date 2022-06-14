@@ -159,9 +159,10 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.Items.Clear();
             lstPropertyGroupsInclude.DataSource = null;
             lstPropertyGroupsInclude.DataBind();
+            txtPropertyGroupSearch.Text = string.Empty;
             lblTripPropertyGroupErrorMessage.Text = String.Empty;
             PopulateProperty(lstPropertyGroupsExclude);
-            lblTripPropertyGroupErrorMessage.Text = string.Empty;      
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;               
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -171,7 +172,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {            
+        {
+            lstPropertyGroupSearch.SelectedIndex = -1;
+            ResetControls();
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
         }
@@ -205,13 +208,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidateForm()
         {
-            ValidationsHelper validationhelper = new ValidationsHelper();
-            if (IsPropertyGroupUnChanged())
-            {
-                lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
-                lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
-                return false;
-            }
+            ValidationsHelper validationhelper = new ValidationsHelper();            
             if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
@@ -233,6 +230,12 @@ namespace ATI.Loyalty.WebApp
             if (lstPropertyGroupsInclude.Items.Count == 0)
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP");
+                lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if (IsPropertyGroupUnChanged())
+            {
+                lblTripPropertyGroupErrorMessage.Text = Localize("NO_CHANGES_TO_SAVE");
                 lblTripPropertyGroupErrorMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
@@ -325,7 +328,6 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.DataBind();
         }
 
-
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
         {
             try
@@ -411,7 +413,6 @@ namespace ATI.Loyalty.WebApp
             }            
         }
 
-
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
         {
             bool ParseSucess = false;
@@ -451,6 +452,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsExclude.Items.Remove(lstPropertyGroupsExclude.Items[i]);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgAddAll_Command(object sender, CommandEventArgs e)
@@ -463,6 +465,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsExclude.Items.Remove(lstPropertyGroupsExclude.Items[i]);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgRemoveOne_Command(object sender, CommandEventArgs e)
@@ -478,6 +481,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsInclude.Items.Remove(item);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgRemoveAll_Command(object sender, CommandEventArgs e)
@@ -490,6 +494,14 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsInclude.Items.Remove(lstPropertyGroupsInclude.Items[i]);
                 }
             }
+            ClearSearchText();
+        }
+
+        private void ClearSearchText()
+        {
+            txtPropertyGroupsExclude.Text = string.Empty;
+            txtPropertyGroupsInclude.Text = string.Empty;
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;
         }
     }
 }

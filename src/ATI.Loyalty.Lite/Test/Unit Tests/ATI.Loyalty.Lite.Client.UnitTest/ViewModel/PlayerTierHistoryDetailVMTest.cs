@@ -1,6 +1,6 @@
 using System;
 using System.Windows.Input;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

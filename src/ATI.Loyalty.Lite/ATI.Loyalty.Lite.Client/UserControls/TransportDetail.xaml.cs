@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
 
 namespace ATI.Loyalty.Lite.Client.UserControls

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
 using ATI.Loyalty.Lite.Client.Manager;
 using System.Windows;

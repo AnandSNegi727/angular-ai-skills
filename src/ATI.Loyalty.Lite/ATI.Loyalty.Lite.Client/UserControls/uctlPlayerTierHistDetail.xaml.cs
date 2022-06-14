@@ -1,4 +1,4 @@
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using System.Windows.Controls;
 
 namespace ATI.Loyalty.Lite.Client.UserControls

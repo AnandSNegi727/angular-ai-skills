@@ -35,7 +35,7 @@
                                     <div class="col-9 col-md-9">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
+                                                <div class="row">
                                                     <uc1:uc_managetriptabs runat="server" id="uc_ManageTripTabs" />
                                                 </div>
                                             </div>
@@ -109,7 +109,7 @@
 
                                                         <div class="col-2 col-md-2 pt-4">
                                                             <div class="form-group text-center">
-                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandName="City" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
+                                                                <asp:LinkButton ID="btnAddOneCity" runat="server" CommandArgument="City" OnClick="btnAddOne_Click" ToolTip="<%$Resources:INCLUDE%>" CssClass="btn btn-sm">
                                                             <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
                                                             </div>
                                                             <div class="form-group text-center">

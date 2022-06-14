@@ -1,7 +1,7 @@
 using System;
 using ATI.Loyalty.Common.Shared.BusinessObjects.Univ;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     /// <summary>
     /// EarningHotelRating

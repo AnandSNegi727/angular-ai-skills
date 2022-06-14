@@ -1,6 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using ATI.Loyalty.Lite.Client.Manager;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
