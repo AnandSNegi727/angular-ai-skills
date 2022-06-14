@@ -328,7 +328,6 @@ namespace ATI.Loyalty.WebApp
             lstPropertyGroupsInclude.DataBind();
         }
 
-
         private void InsertUpdatePropertyGroup(TripsModelsRef.PropertyGroups propertyGroups, string createdBy)
         {
             try
@@ -414,7 +413,6 @@ namespace ATI.Loyalty.WebApp
             }            
         }
 
-
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)
         {
             bool ParseSucess = false;
@@ -454,6 +452,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsExclude.Items.Remove(lstPropertyGroupsExclude.Items[i]);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgAddAll_Command(object sender, CommandEventArgs e)
@@ -466,6 +465,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsExclude.Items.Remove(lstPropertyGroupsExclude.Items[i]);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgRemoveOne_Command(object sender, CommandEventArgs e)
@@ -481,6 +481,7 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsInclude.Items.Remove(item);
                 }
             }
+            ClearSearchText();
         }
 
         protected void imgRemoveAll_Command(object sender, CommandEventArgs e)
@@ -493,6 +494,14 @@ namespace ATI.Loyalty.WebApp
                     lstPropertyGroupsInclude.Items.Remove(lstPropertyGroupsInclude.Items[i]);
                 }
             }
+            ClearSearchText();
+        }
+
+        private void ClearSearchText()
+        {
+            txtPropertyGroupsExclude.Text = string.Empty;
+            txtPropertyGroupsInclude.Text = string.Empty;
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;
         }
     }
 }
