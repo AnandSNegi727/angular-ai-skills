@@ -1,7 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="uc_ManageTripTabs.ascx.cs" Inherits="ATI.Loyalty.WebApp.UserControls.uc_ManageTripTabs" %>
 
-<div class="col-12 col-md-12">
-    <ul class="nav nav-pills p-2">
+<div class="col col-md">
+    <ul class="nav nav-pills">
         <li class="nav-item">
             <asp:LinkButton ID="btnTrip" runat="server" CssClass="nav-link" Text="<%$Resources:TRIP %>" ToolTip="<%$Resources:TRIP %>" OnClick="btnTrip_Click" />
         </li>

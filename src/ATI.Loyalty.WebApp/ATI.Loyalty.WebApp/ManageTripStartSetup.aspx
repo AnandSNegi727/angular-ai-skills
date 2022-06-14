@@ -106,7 +106,7 @@
                                     <div class="col-9 col-md-9">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
+                                                <div class="row">
                                                     <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                 </div>
                                             </div>
