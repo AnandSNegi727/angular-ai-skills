@@ -42,15 +42,6 @@ namespace ATI.Loyalty.WebApp
         protected global::ATI.Loyalty.WebApp.UserControls.uc_ManageTripTabs uc_ManageTripTabs;
 
         /// <summary>
-        /// pnlTripStart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTripStart;
-
-        /// <summary>
         /// lblProperty control.
         /// </summary>
         /// <remarks>
@@ -105,13 +96,58 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddlDateRange;
 
         /// <summary>
-        /// pnlTrpDtaPnt control.
+        /// dvDteRnge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTrpDtaPnt;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvDteRnge;
+
+        /// <summary>
+        /// lblDateRangeInpt control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDateRangeInpt;
+
+        /// <summary>
+        /// txtDateRngInput control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtDateRngInput;
+
+        /// <summary>
+        /// lblTripData control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTripData;
+
+        /// <summary>
+        /// lblDoNotDisplay control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDoNotDisplay;
+
+        /// <summary>
+        /// lblDisplay control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDisplay;
 
         /// <summary>
         /// txtDtaPntNotIncluded control.
@@ -186,22 +222,22 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstDtPntIncluded;
 
         /// <summary>
-        /// btnExtUp control.
+        /// btnUp control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnExtUp;
+        protected global::System.Web.UI.WebControls.LinkButton btnUp;
 
         /// <summary>
-        /// btnExtDown control.
+        /// btnDown control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnExtDown;
+        protected global::System.Web.UI.WebControls.LinkButton btnDown;
 
         /// <summary>
         /// lblErrorMsg control.

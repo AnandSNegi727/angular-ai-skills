@@ -1,7 +1,7 @@
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class CheckedListVM : ViewModelBase
     {

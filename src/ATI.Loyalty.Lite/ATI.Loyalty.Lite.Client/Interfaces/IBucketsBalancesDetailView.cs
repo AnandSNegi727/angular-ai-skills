@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.Interfaces
+namespace ATI.Loyalty.Lite.Client.Interfaces
 {
     public interface IBucketsBalancesDetailView
     {

@@ -333,7 +333,8 @@ namespace ATI.Loyalty.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId,dtPropertiesGamingDates);
                             if (result)
                             {
                                 FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerArchive, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
@@ -439,7 +440,8 @@ namespace ATI.Loyalty.WebApp
                                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "DisplayStatus", "DisplayStatus('" + errorMessage + "');", true);
                                 return;
                             }
-                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId);
+                            DataTable dtPropertiesGamingDates = TimeZoneHelper.Instance.GetAllNonUniversePropertiesGamingDate();
+                            result = playerArchival.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, userID, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universePropertyId, dtPropertiesGamingDates);
                             if (result)
                             {
                                 FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, objSessionInfo.LoginName, objSessionInfo.LoginName, string.Empty, string.Empty, Convert.ToInt64(Session[PLAYER_ID]), propertyId, OverRideType.ManualPlayerRecovery, objSessionInfo.LoginName, transactionid, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));

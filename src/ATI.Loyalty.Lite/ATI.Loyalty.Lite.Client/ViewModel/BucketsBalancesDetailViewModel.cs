@@ -3,11 +3,11 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Interfaces;
 using Prism.Commands;
 using Prism.Mvvm;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public class BucketsBalancesDetailViewModel : BindableBase
     {

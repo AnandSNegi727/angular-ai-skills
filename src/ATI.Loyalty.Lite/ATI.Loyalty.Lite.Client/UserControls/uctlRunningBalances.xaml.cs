@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
 using Infragistics.Controls.Grids;
 using System.Linq;
 using System.Globalization;
@@ -14,12 +14,12 @@ using Infragistics.Windows.DataPresenter;
 using Ati.Buckets.Models.BO.Earnings;
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.Enums;
-using HALo.SideCar.Entity.Enums;
+using ATI.Loyalty.Lite.Entity.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Collections.Concurrent;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlChoiceCompTransactions.xaml

@@ -1,3 +1,9 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -6,14 +12,8 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
-using HALo.SideCar.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for PlayerArchivalStatus_Popup.xaml

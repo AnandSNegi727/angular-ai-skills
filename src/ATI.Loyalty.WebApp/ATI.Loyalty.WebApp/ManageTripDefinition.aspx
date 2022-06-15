@@ -118,8 +118,8 @@
                                 <div class="row form-group">
                                     <div class="col-3" id="divTripsSearch" runat="server">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged" AutoPostBack="true">
-                                            <asp:ListItem Text="All" Value="All" Selected="true"></asp:ListItem>
-                                            <asp:ListItem Text="Active" Value="Active" ></asp:ListItem>
+                                            <asp:ListItem Text="All" Value="All" ></asp:ListItem>
+                                            <asp:ListItem Text="Active" Value="Active" Selected="true"></asp:ListItem>
                                             <asp:ListItem Text="Inactive" Value="Inactive"></asp:ListItem>
                                         </asp:DropDownList>
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripDefinition')" onsearch="SearchMechanism('TripDefinition')" runat="server" placeholder="Search"
@@ -137,11 +137,11 @@
                                     <div class="col-9 col-md-9">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
-                                                    <div class="col-10 col-md-10">
+                                                <div class="row">
+                                                    <div class="col-11 col-md-11">
                                                         <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                     </div>
-                                                    <div class="col-2 col-md-2" style="margin-top: 10PX; position: relative; text-align: right;">
+                                                    <div class="col-1 col-md-1" style="margin-top: 10PX; position: relative; text-align: right;">
                                                         <asp:LinkButton ID="btnAddTrip" runat="server" CssClass="btn btn-tool bg-info" ToolTip="<%$Resources:ADD_TRIP_DEFINITION %>" OnClick="BtnAddTripDefinition_Click">
                                                       <i class="fa fa-plus"></i>     
                                                         </asp:LinkButton>

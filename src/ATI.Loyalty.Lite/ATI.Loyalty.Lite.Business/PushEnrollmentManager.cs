@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
+using HALo.SideCar.Business;
 
-namespace HALo.SideCar.Business
+
+namespace ATI.Loyalty.Lite.Business
 {
     public class PushEnrollmentManager
     {
@@ -17,7 +19,7 @@ namespace HALo.SideCar.Business
 
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "getting property list for push enrollment data " + universalPlayerID,  MethodName = "GetPushEnrollmentData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "getting property list for push enrollment data " + universalPlayerID,  MethodName = "GetPushEnrollmentData" });
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -37,7 +39,7 @@ namespace HALo.SideCar.Business
                     }
                     reader.Close();
                 }
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} enrollment list; count {1}", universalPlayerID, data.Properties.Count), MethodName = "GetPushEnrollmentData" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} enrollment list; count {1}", universalPlayerID, data.Properties.Count), MethodName = "GetPushEnrollmentData" });
             }
             catch (Exception ex)
             {
@@ -48,7 +50,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PushEnrollmentManager.GetPushEnrollmentData";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return data;
         }
@@ -57,7 +59,7 @@ namespace HALo.SideCar.Business
         {
             try
             {
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = "Force enrolling player " + universalPlayerId + " to property " + property.PropertyName,  MethodName = "PushEnrollment" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = "Force enrolling player " + universalPlayerId + " to property " + property.PropertyName,  MethodName = "PushEnrollment" });
 
                 DatabaseProviderFactory factory = new DatabaseProviderFactory();
                 Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -67,7 +69,7 @@ namespace HALo.SideCar.Business
 
                 db.ExecuteScalar(dbCommand);
 
-                HALoSideCarDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} enrollment sent to property {1}", universalPlayerId, property.PropertyName), MethodName = "PushEnrollment" });
+                ATILoyaltyLiteDataAccess.logEvent(new EventLogInfo { Message = String.Format( "player {0} enrollment sent to property {1}", universalPlayerId, property.PropertyName), MethodName = "PushEnrollment" });
             }
             catch (Exception ex)
             {
@@ -78,7 +80,7 @@ namespace HALo.SideCar.Business
                 objErr.LogType = "PushEnrollmentManager.PushEnrollment";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return true;
         }

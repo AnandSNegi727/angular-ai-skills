@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Entity
+namespace ATI.Loyalty.Lite.Entity
 {
     public class Restriction
     {

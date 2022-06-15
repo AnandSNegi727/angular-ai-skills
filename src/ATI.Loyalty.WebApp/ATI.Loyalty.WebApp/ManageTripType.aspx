@@ -41,7 +41,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Trip Definition</h3>
+                    <h3 class="card-title"><%=Localize("MANAGE_TRIP_DEFINITIONS")%></h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize" onclick="ToggleCard('false');" id="toggleButton">
                             <i class="fas fa-expand"></i>
@@ -64,7 +64,7 @@
                                     <div class="col-9 col-md-9">
                                         <div class="card">
                                             <div class="card-header" style="margin-top: 0">
-                                                <div class="row form-group">
+                                                <div class="row">
                                                     <div class="col-10 col-md-10">
                                                          <uc1:uc_ManageTripTabs runat="server" ID="uc_ManageTripTabs" />
                                                     </div>

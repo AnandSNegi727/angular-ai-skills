@@ -14,6 +14,7 @@ using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using OutletStatusEnum = ATI.Loyalty.Common.Shared.BucketApiEnums.OutletStatus;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -118,7 +119,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<CompItem> list = BucketApiHandler.ApiAccess.GetCompItems();
+                List<CompItem> list = ApiHelper.RestApiAccess.GetCompItems();
                 if (txtFilter.Text != "") list = list.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), hidActiveFilter.Value))
                 {
@@ -188,7 +189,7 @@ namespace ATI.Loyalty.WebApp
             ResetUC_X_CompItem();
             btnCopy.Visible = true;
             btnCopy.Enabled = true;
-            CompItem comp = BucketApiHandler.ApiAccess.GetCompItemByID(compId);
+            CompItem comp = ApiHelper.RestApiAccess.GetCompItemByID(compId);
             hidID.Value = compId.ToString();
             SetCompItemView(comp);
             if(comp != null)
@@ -327,12 +328,12 @@ namespace ATI.Loyalty.WebApp
                         if (newCompId <= 0)
                         {
                             errorTitle = "Create_CompItem";
-                            newCompId = BucketApiHandler.ApiAccess.CreateCompItem(compItem);
+                            newCompId = ApiHelper.RestApiAccess.CreateCompItem(compItem);
                         }
                         else
                         {
                             errorTitle = "Update_CompItem";
-                            BucketApiHandler.ApiAccess.UpdateCompItem(compItem);
+                            ApiHelper.RestApiAccess.UpdateCompItem(compItem);
                             newCompId = compItem.ID;
                         }
                         ResetUC_X_CompItem();
@@ -625,7 +626,7 @@ namespace ATI.Loyalty.WebApp
             if (lstMain.SelectedIndex >= 0)
             {
                 //Display_CompItem(Convert.ToInt64(lstMain.SelectedValue));
-                CompItem comp = BucketApiHandler.ApiAccess.GetCompItemByID(Convert.ToInt64(lstMain.SelectedValue));
+                CompItem comp = ApiHelper.RestApiAccess.GetCompItemByID(Convert.ToInt64(lstMain.SelectedValue));
                 //Outlet outlet = BucketApiHandler.ApiAccess.GetOutletByID(comp.OutletID);
 
                 isChanged = txtCompItem.Text == comp.Name &&

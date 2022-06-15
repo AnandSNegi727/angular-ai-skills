@@ -1,10 +1,10 @@
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public partial class UctlPlayerHosts : UserControl
     {

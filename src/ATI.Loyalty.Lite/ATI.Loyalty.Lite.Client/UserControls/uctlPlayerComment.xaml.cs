@@ -1,14 +1,14 @@
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using System.ComponentModel;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerComment.xaml
@@ -291,7 +291,7 @@ namespace HALo.SideCar.Client.UserControls
             if (e.AddedItems != null && e.AddedItems.Count > 0)
             {
                 ChangeMode(Mode.View);
-                Entity.Comment comment = (Entity.Comment)e.AddedItems[0];
+                ATI.Loyalty.Lite.Entity.Comment comment = (ATI.Loyalty.Lite.Entity.Comment)e.AddedItems[0];
                 lstComments.ItemsSource = comment.CommentEntry;
                 comboPriority.SelectedValue = comment.PriorityID;
                 ExpirationDateEditor.Text = comment.ExpireDate.ToShortDateString();

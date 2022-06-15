@@ -4,14 +4,14 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
-using HALo.SideCar.Printing;
+using ATI.Loyalty.Lite.Printing;
 using System.Data;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlRedeemCompTrans.xaml

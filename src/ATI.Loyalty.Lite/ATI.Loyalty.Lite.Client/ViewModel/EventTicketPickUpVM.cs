@@ -1,11 +1,11 @@
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.BusinessLogics;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,12 +15,12 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     /// <summary>
     /// View Model, bind with the Player Card Swipe to Pick Up Tickets.
     /// </summary>
-    /// <seealso cref="HALo.SideCar.Client.Utilities.ViewModelBase" />
+    /// <seealso cref="ATI.Loyalty.Lite.Client.Utilities.ViewModelBase" />
     public class EventTicketPickUpVM : ViewModelBase
     {
         #region Private Variables

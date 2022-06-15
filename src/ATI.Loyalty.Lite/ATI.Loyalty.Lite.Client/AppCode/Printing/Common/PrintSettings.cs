@@ -8,7 +8,7 @@
  * Copyright                          : Copyright © House Advantage 2012
              
  */
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
 
     /// <summary>

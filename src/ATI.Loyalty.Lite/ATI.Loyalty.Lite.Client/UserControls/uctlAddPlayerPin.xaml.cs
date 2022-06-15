@@ -1,23 +1,20 @@
-using ATI.Loyalty.PlayerPin;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using ATI.Loyalty.PlayerPin;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ATI.Loyalty.Common.Bus;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
-using ATI.Loyalty.Common.Utility.Utilities;
-using System.Linq;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlAddPlayerPin.xaml
@@ -65,7 +62,7 @@ namespace HALo.SideCar.Client.UserControls
 
             if (!string.IsNullOrEmpty(NewPinTextBox.Password) && !string.IsNullOrEmpty(VerifyPinTextBox.Password))
             {
-                PlayerPin objPin = new PlayerPin();
+                ATI.Loyalty.PlayerPin.PlayerPin objPin = new ATI.Loyalty.PlayerPin.PlayerPin();
                 ClientManager clientManager = new ClientManager();
                 objPin = clientManager.GetPlayerPin(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId), ClientManager.EncryptionKey);
                 if(!string.IsNullOrEmpty(objPin.Pin) && OldPinTextBox.Visibility == Visibility.Visible)
@@ -173,7 +170,7 @@ namespace HALo.SideCar.Client.UserControls
             }
         }
 
-        private bool PinCreateUpdate(PlayerPin objPin)
+        private bool PinCreateUpdate(ATI.Loyalty.PlayerPin.PlayerPin objPin)
         {
             bool result = true;
             DataSet dsTransaction = null;      

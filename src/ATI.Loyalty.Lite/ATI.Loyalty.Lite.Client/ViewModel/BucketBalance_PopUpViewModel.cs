@@ -13,14 +13,14 @@ using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.BusinessObjects;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.UserControls;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.UserControls;
+using ATI.Loyalty.Lite.Client.Utilities;
 using Infragistics.Controls.Grids;
 using Prism.Commands;
 using Prism.Mvvm;
-namespace HALo.SideCar.Client.ViewModel
+namespace ATI.Loyalty.Lite.Client.ViewModel
 {
     public enum BalanceViewType : short
     {

@@ -4,18 +4,18 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System.ComponentModel;
-using HALo.SideCar.Printing;
+using ATI.Loyalty.Lite.Printing;
 using System.Data;
-using HALo.SideCar.Client.BusinessLogics;
+using ATI.Loyalty.Lite.Client.BusinessLogics;
 using Ati.Buckets.Models.BO;
-using HALo.SideCar.Entity.Enums;
+using ATI.Loyalty.Lite.Entity.Enums;
 using System.Linq;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     public partial class uctlCompViewDetail : UserControl
     {

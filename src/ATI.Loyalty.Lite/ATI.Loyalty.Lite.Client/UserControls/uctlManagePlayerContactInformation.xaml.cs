@@ -1,26 +1,21 @@
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using Infragistics.Controls.Grids;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
+using Infragistics.Controls.Grids;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Data;
-using ATI.Loyalty.Common.Bus;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Shared.BusinessObjects.Transaction;
-using ATI.Loyalty.Common.Utility.Utilities;
-using ATI.Loyalty.Lite.Client.Resources;
-
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlManagePlayerContactInformation.xaml
@@ -223,7 +218,7 @@ namespace HALo.SideCar.Client.UserControls
             if (((objAccountDetailsInfo != null && (objAccountDetailsInfo.EnrollmentTypeMasterID == 1 || objAccountDetailsInfo.EnrollmentTypeMasterID == 4)) 
                 || CreditOrLimited_Block) && SC_EDITCREDITACCOUNT == null)
             {
-                lblMessageCredit.Content = Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
+                lblMessageCredit.Content = ATI.Loyalty.Lite.Client.Resources.Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
                 stkPanelRowControlBtns.IsEnabled = false;
                 lblMessageCredit.Visibility = Visibility.Visible;
                 lblMessageCredit.HorizontalAlignment = HorizontalAlignment.Center;

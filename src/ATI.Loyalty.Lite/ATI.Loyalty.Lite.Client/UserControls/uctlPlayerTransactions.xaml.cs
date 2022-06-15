@@ -15,14 +15,14 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BucketApiEnums;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Interfaces;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Client.ViewModel;
+using ATI.Loyalty.Lite.Client.Interfaces;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
 using ATI.Loyalty.Common.Shared.Enum;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
-using TransactionType = HALo.SideCar.Entity.Enums.TransactionType;
-namespace HALo.SideCar.Client.UserControls
+using TransactionType = ATI.Loyalty.Lite.Entity.Enums.TransactionType;
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlPlayerTransactions.xaml
@@ -381,7 +381,7 @@ namespace HALo.SideCar.Client.UserControls
                 if (_selectedRow != null)
                 {
                     PlayerCompTransactionDetail transactionDetail = _clientManager.GetPlayerCompTransactionsDetail(_selectedRow.TransactionID);
-                    Entity.CompDetail tranDetail = new Entity.CompDetail
+                    ATI.Loyalty.Lite.Entity.CompDetail tranDetail = new ATI.Loyalty.Lite.Entity.CompDetail
                     {
                         Comments = transactionDetail.Comment,
                         CompItem = string.IsNullOrEmpty(transactionDetail.CompItem) ? _selectedRow.TransactionInitiator : transactionDetail.CompItem,

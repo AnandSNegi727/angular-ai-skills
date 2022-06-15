@@ -98,6 +98,7 @@ namespace ATI.Loyalty.WebApp
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             BindTripData();
+            ClearTripsTextboxes();
             ResetAndBindControls();
         }
 
@@ -187,15 +188,19 @@ namespace ATI.Loyalty.WebApp
             var isEventsChanged = false;
             if (lstEventsIncluded.Items.Count != tripEvents.Count) { isEventsChanged = true; return isEventsChanged; }
 
-            foreach (ListItem item in lstEventsIncluded.Items)
+            var tripEventsIds = tripEvents.Select(p => Convert.ToInt64(p.TripEventID));
+            if (tripEventsIds != null)
             {
-                long.TryParse(item.Value, out long id);
-                if (tripEvents.Any(p => p.TripEventID != id))
+                foreach (ListItem item in lstEventsIncluded.Items)
                 {
-                    isEventsChanged = true;
-                    break;
-                }
-            }
+                    long.TryParse(item.Value, out long id);
+                    if (!tripEventsIds.Contains(id))
+                    {
+                        isEventsChanged = true;
+                        break;
+                    }
+                }                
+            }            
             return isEventsChanged;
 
         }
@@ -205,15 +210,19 @@ namespace ATI.Loyalty.WebApp
             var isBucketChanged = false;
             if (lstBucketsIncluded.Items.Count != bucketEvents.Count) { isBucketChanged = true; return isBucketChanged; }
 
-            foreach (ListItem item in lstBucketsIncluded.Items)
+            var bucketEventsIds = bucketEvents.Select(p => Convert.ToInt64(p.BucketViewID));
+            if (bucketEventsIds != null)
             {
-                long.TryParse(item.Value, out long id);
-                if (!bucketEvents.Any(p => p.BucketViewID != id))
+                foreach (ListItem item in lstBucketsIncluded.Items)
                 {
-                    isBucketChanged = true;
-                    break;
-                }
-            }
+                    long.TryParse(item.Value, out long id);
+                    if (!bucketEventsIds.Contains(id))
+                    {
+                        isBucketChanged = true;
+                        break;
+                    }
+                }               
+            }            
             return isBucketChanged;
 
         }
@@ -241,7 +250,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     foreach (var trip in trips)
                     {
-                        trip.Name = $"{trip.Name} ({trip.SortOrder})";
+                        trip.Name = trip.Active ? $"{trip.Name} ({trip.SortOrder})" : trip.Name;
                         tripDefinitions.Add(trip);
                     }
                 }
@@ -338,8 +347,15 @@ namespace ATI.Loyalty.WebApp
             btnSave.Enabled = false;
         }
 
-        private void ClearSearchText()
+        private void ClearTripsTextboxes()
         {
+            txtTripStartTripName.Text = string.Empty;
+            txtTripStartTripDescription.Text = string.Empty;
+            txtTripStartTripType.Text = string.Empty;
+        }
+
+        private void ClearSearchText()
+        {            
             txtFilter.Text = String.Empty;
             txtEventNotIncluded.Text = string.Empty;
             txtEventIncluded.Text = string.Empty;
@@ -885,6 +901,9 @@ namespace ATI.Loyalty.WebApp
             if (isCreateOnly)
             {
                 result = ApiHelper.RestApiAccess.CreateTripStart(tripStart);
+                hdnSelectedTripId.Value = selectedTripID.ToString();
+                uc_ManageTripTabs.DoLinkActivation("btnTripCriteria");
+
             }
             else if (!isCreateOnly)
             {

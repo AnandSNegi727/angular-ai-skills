@@ -1,15 +1,16 @@
 using System;
 using System.Windows;
-using HALo.SideCar.Client.Manager;
+using ATI.Loyalty.Lite.Client.Manager;
 using System.Diagnostics;
 using System.Timers;
-using HALo.ScreenScraper;
-using HALo.SideCar.Client.AppCode;
+using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Lite.Client.AppCode;
 using System.Windows.Forms;
 using System.Windows.Input;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client;
 
-namespace HALo.SideCar.Client
+namespace ATI.Loyalty.Lite.Client
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -44,7 +45,7 @@ namespace HALo.SideCar.Client
         {
             try
             {
-                homeCtrl.ModalPopUpHolder.Visibility = Visibility.Visible;   
+                homeCtrl.ModalPopUpHolder.Visibility = Visibility.Visible;
                 this.Width = Screen.PrimaryScreen.WorkingArea.Width;
                 this.Height = Screen.PrimaryScreen.WorkingArea.Height;
                 this.Left = 0;

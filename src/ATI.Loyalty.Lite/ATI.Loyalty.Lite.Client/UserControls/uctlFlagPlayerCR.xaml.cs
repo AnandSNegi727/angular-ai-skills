@@ -3,8 +3,8 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Client.Resources;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +19,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlFlagPlayerCR.xaml
@@ -74,7 +74,7 @@ namespace HALo.SideCar.Client.UserControls
                 {
                     Editbutton.IsEnabled = false;
                     string message = GetRestrictionMessage();
-                    lblMessage.Content = isDap ? message : Resource.FUNCTION_NOT_ALLOWED;
+                    lblMessage.Content = isDap ? message :ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     lblMessage.Visibility = Visibility.Visible;
                     lblMessage.Foreground = new SolidColorBrush(Colors.Red);
                 }

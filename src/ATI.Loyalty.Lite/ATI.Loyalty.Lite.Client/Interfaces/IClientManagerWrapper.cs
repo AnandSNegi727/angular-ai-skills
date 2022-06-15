@@ -1,10 +1,8 @@
-using ATI.Loyalty.Common.Shared.Entity;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
-
-namespace HALo.SideCar.Client.Interfaces
+namespace ATI.Loyalty.Lite.Client.Interfaces
 {
     public interface IClientManagerWrapper
     {

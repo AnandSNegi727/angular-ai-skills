@@ -39,13 +39,13 @@ namespace ATI.Loyalty.WebApp
             {
                 if (!IsPostBack)
                 {
-                    SearchTripType();                                        
+                    SearchTripType();
                 }
             }
             else
             {
                 Response.Redirect("Error.aspx");
-            }            
+            }
         }
 
         protected void lstTripTypeSearch_SelectedIndexChanged(object sender, EventArgs e)
@@ -78,9 +78,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
-        {            
-            btnSave.Enabled = true;
-            btnCancel.Enabled = true;
+        {
+            ResetControls();
+            lstTripTypeSearch.SelectedIndex = -1;
         }
 
         #endregion
@@ -107,11 +107,11 @@ namespace ATI.Loyalty.WebApp
             catch (Exception ex)
             {
                 CommonSharedRef.LoggingManager.WriteError(ex.Message);
-            }                      
-        }       
+            }
+        }
 
         private bool ValidateTriptTypeSetup()
-        {            
+        {
             if (string.IsNullOrWhiteSpace(txtTripTypeMain.Text))
             {
                 lblTripTypeErrorMessage.Text = Localize("TRIP_TYPE_NAME_CANNOT_BE_LEFT_BLANK");
@@ -183,16 +183,16 @@ namespace ATI.Loyalty.WebApp
 
 
         private void ResetControls()
-        {                                
+        {
             txtTripTypeMain.Text = string.Empty;
             txtTripTypeDescriptionMain.Text = string.Empty;
             txtTripTypeMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.ToolTip = string.Empty;
             txtTripTypeDescriptionMain.Enabled = true;
-            txtTripTypeMain.Enabled = true;           
+            txtTripTypeMain.Enabled = true;
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
-            lblTripTypeErrorMessage.Text = string.Empty;            
+            lblTripTypeErrorMessage.Text = string.Empty;
         }
 
         private void DisableControls()
@@ -203,9 +203,9 @@ namespace ATI.Loyalty.WebApp
             txtTripTypeDescriptionMain.Text = string.Empty;
             txtTripTypeDescriptionMain.Enabled = false;
             lblTripTypeErrorMessage.Text = string.Empty;
-        }              
+        }
 
-        #endregion      
+        #endregion
 
         #region " CRUD Operation Events "
 
@@ -219,7 +219,7 @@ namespace ATI.Loyalty.WebApp
                 tripTypeEntity.Description = txtTripTypeDescriptionMain.Text.Trim();
                 InsertUpdateTripType(tripTypeEntity);
             }
-        }        
+        }
 
         private void InsertUpdateTripType(TripsModelsRef.TripType tripTypeEntity, bool isUpdateOnly = false)
         {
@@ -295,18 +295,20 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             catch (Exception ex)
-            { }
+            {
+                CommonSharedRef.LoggingManager.WriteError(ex);
+            }
             return ParseSucess;
         }
 
         #endregion
-        
+
         protected void btnAddTripType_Click(object sender, EventArgs e)
         {
             lstTripTypeSearch.SelectedIndex = -1;
             txtTripTypeMain.Enabled = true;
             txtTripTypeDescriptionMain.Enabled = true;
-            ResetControls();           
-        }        
+            ResetControls();
+        }
     }
 }

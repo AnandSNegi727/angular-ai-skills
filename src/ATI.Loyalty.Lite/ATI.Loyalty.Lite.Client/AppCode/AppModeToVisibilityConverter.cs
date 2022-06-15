@@ -1,8 +1,9 @@
 using System;
 using System.Windows.Data;
 using System.Windows;
+using ATI.Loyalty.Lite.Client;
 
-namespace HALo.SideCar.Client.Converter
+namespace ATI.Loyalty.Lite.Client.Converter
 {
     public class AppModeToVisibilityConverter : IValueConverter
     {

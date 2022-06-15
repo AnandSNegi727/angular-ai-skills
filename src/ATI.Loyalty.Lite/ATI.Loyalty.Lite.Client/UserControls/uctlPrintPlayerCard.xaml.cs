@@ -1,7 +1,7 @@
 using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -13,8 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for PrintPlayerCard.xaml
@@ -158,9 +157,9 @@ namespace HALo.SideCar.Client.UserControls
             proc.StartInfo.CreateNoWindow = true;
             proc.StartInfo.UseShellExecute = false;
             if (ReIssue == string.Empty)
-                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "]";
             else
-                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetHALoConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.PropertyID.ToString() + "]";
+                proc.StartInfo.Arguments = LoyaltyAssist + _clientManager.GetLoyaltyConnectionString() + "] [" + ClientManager.AccountDetails.UniversalId.Trim() + "] [" + ReIssue + "] [" + count + "] [" + ClientManager.PropertyID.ToString() + "]";
             proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
             if (!File.Exists(proc.StartInfo.FileName))
             {

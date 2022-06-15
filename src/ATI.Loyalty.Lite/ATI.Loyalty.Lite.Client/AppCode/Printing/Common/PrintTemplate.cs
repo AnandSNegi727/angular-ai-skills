@@ -12,7 +12,7 @@
 using System.Collections.Generic;
 
 
-namespace HALo.SideCar.Printing
+namespace ATI.Loyalty.Lite.Printing
 {
     /// <summary>
     /// Print Template

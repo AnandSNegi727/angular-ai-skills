@@ -1,13 +1,13 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HALo.SideCar.Client.BusinessLogics
+namespace ATI.Loyalty.Lite.Client.BusinessLogics
 {
     public class CommonBusiness
     {

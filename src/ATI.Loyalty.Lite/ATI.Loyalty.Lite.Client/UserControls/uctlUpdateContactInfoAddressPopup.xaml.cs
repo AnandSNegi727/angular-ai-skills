@@ -1,16 +1,16 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
-using ATI.Loyalty.Common.Shared;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlUpdateContactInfoAddressPopup.xaml
@@ -383,7 +383,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             if (AddressTypeComboBox.SelectedValue != null && AddressTypeComboBox.SelectedIndex != -1)
             {
-                List<Entity.AddressType> address = clientManager.GetAddressTypeList(ClientManager.PropertyID, null);
+                List<ATI.Loyalty.Lite.Entity.AddressType> address = clientManager.GetAddressTypeList(ClientManager.PropertyID, null);
                 string AddressType = string.Empty;
                 var AddressMasterTypeId = address.FirstOrDefault(item => item.AddressTypeID == Convert.ToInt64(AddressTypeComboBox.SelectedValue));
                 if (AddressMasterTypeId != null)

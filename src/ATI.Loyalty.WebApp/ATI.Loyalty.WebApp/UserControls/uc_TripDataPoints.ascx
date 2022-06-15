@@ -17,9 +17,9 @@
         if (sender == 'TripViewsIncluded') {
             selectionEl = document.getElementById('<%= lstDisplay.ClientID %>');
             tb = document.getElementById('<%= txtDisplay.ClientID %>');
-            }
-            else if (sender == 'TripViewsNotIncluded') {
-                selectionEl = document.getElementById('<%= lstDoNotDisplay.ClientID %>');
+        }
+        else if (sender == 'TripViewsNotIncluded') {
+            selectionEl = document.getElementById('<%= lstDoNotDisplay.ClientID %>');
             tb = document.getElementById('<%= txtDoNotDisplay.ClientID %>');
         }
         var str = tb.value;
@@ -42,8 +42,11 @@
     <div class="col-12 col-md-12 col-sm-12">
         <div>
             <div class="row pt-2">
-                <div class="col-12 col-md-12">
+                <div class="col0 col-md0 ml-2">
                     <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
+                </div>
+                <div class="col-10 col-md-10 text-muted text-sm">
+                    <span style="color: cornflowerblue; font-style:italic">(Max Allowed: 12)</span>
                 </div>
             </div>
             <div class="row">
@@ -90,7 +93,7 @@
                 </div>
                 <div class="col-2 col-md-2">
                     <div class="row text-center">
-                        <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click" >
+                        <asp:LinkButton runat="server" ID="lnkMoveTripsSummaryUp" CssClass="btn btn-sm" OnClick="btnExtUp_Click">
                                                         <i class="fa fa-2x fa-chevron-circle-up text-info"></i>
                         </asp:LinkButton>
                     </div>
@@ -105,8 +108,8 @@
                         <asp:Label ID="lblTripViewsError" ForeColor="Red" runat="server"></asp:Label>
                     </div>
                 </div>
-            </div>                                      
-        </div>  
+            </div>
+        </div>
     </div>
 </div>
 

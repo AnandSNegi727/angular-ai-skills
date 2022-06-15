@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using System.Windows.Controls;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     [TemplatePart(Name = "LeftPanel", Type = typeof(Grid))]
     [TemplatePart(Name = "RightPanel", Type = typeof(Grid))]
@@ -136,7 +136,7 @@ namespace HALo.SideCar.Client.UserControls
         {
             if (ApplicationMode == AppMode.Docked && !IsAppLocked)
             {
-                var settings = new Properties.Settings();
+                var settings = new HALo.SideCar.Client.Properties.Settings();
 
                 _timer.Start(settings.ServiceWindowCloseDelay, this, new DelayTimer.timerDelegate(RetractWindow));
                 //SetPanelWidth(0, false);

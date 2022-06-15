@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using ATI.Loyalty.Common.Business.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlOfferDetails.xaml
@@ -69,8 +69,8 @@ namespace HALo.SideCar.Client.UserControls
             txtExpiration.Text = objOfferDetails.ExpirationDateTimeOffSet.HasValue ? Convert.ToDateTime(Convert.ToString(objOfferDetails.ExpirationDateTimeOffSet).Replace(" +00:00", "")).ToString() : string.Empty;
             txtStatus.Text = string.IsNullOrEmpty(objOfferDetails.Status) ? string.Empty : objOfferDetails.Status;
             txtUserID.Text = string.IsNullOrEmpty(objOfferDetails.UserID) ? string.Empty : objOfferDetails.UserID;
-            txtRedeemedDate.Text = BusinessLogics.CommonBusiness.ConvertToLocalDateTime(objOfferDetails.RedeemedDate);
-            txtVoidedDate.Text = BusinessLogics.CommonBusiness.ConvertToLocalDateTime(objOfferDetails.VoidedDate);
+            txtRedeemedDate.Text = ATI.Loyalty.Lite.Client.BusinessLogics.CommonBusiness.ConvertToLocalDateTime(objOfferDetails.RedeemedDate);
+            txtVoidedDate.Text = ATI.Loyalty.Lite.Client.BusinessLogics.CommonBusiness.ConvertToLocalDateTime(objOfferDetails.VoidedDate);
             txtMemo.Text = string.IsNullOrEmpty(objOfferDetails.Memo) ? string.Empty : objOfferDetails.Memo;
             txtAvailableAmount.Text = objOfferDetails.AvailableAmount.HasValue ? objOfferDetails.AvailableAmountPresentation : string.Empty;
             txtCampaignName.Text = string.IsNullOrEmpty(objOfferDetails.CampaignName) ? string.Empty : objOfferDetails.CampaignName;

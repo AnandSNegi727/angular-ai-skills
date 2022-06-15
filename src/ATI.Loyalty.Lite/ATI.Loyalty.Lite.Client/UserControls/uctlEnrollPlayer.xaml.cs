@@ -1,7 +1,16 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Client.Utilities;
+using ATI.Loyalty.Lite.Client.ViewModel;
+using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Data.SqlTypes;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -10,21 +19,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.SideCar.Client.Manager;
-using HALo.SideCar.Client.Utilities;
-using HALo.SideCar.Entity;
-using System.Data.SqlTypes;
-using ATI.Loyalty.Common.Shared.Enum;
-using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
-using ATI.Loyalty.Common.Shared.EnrollmentDefaultEnums;
-using HALo.SideCar.Client.ViewModel;
 using System.Windows.Media.Imaging;
-using ATI.Loyalty.Lite.Client.Resources;
+using System.Windows.Threading;
+using extensionInvoke = ATI.Loyalty.Common.Shared.Utilities.ExtensionInvoke;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlEnrollPlayer.xaml
@@ -206,7 +205,7 @@ namespace HALo.SideCar.Client.UserControls
                 }
                 if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
                 {
-                    lblHeaderMessage.Content = Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
+                    lblHeaderMessage.Content = Client.Resources.Resource.CR_LT_PERMISSION_DENIED_ERR_MSG;
                     lblHeaderMessage.Visibility = Visibility.Visible;
                     SetControlsEnable(false);
                     SetRequiredMessageVisibility(Visibility.Collapsed);
@@ -2507,7 +2506,7 @@ namespace HALo.SideCar.Client.UserControls
                 proc.EnableRaisingEvents = false;
                 proc.StartInfo.CreateNoWindow = true;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetHALoConnectionString() + "] [" + ScandataKey + "] [S]";
+                proc.StartInfo.Arguments = "ATI.Loyalty.Assist:PRN[" + clientManager.GetLoyaltyConnectionString() + "] [" + ScandataKey + "] [S]";
                 proc.StartInfo.FileName = ConfigurationManager.AppSettings[GlobalConstants.OasisLoyaltyAssistExecutablePath32BitKey] ?? string.Empty;
                 if (!File.Exists(proc.StartInfo.FileName))
                 {
@@ -2566,7 +2565,7 @@ namespace HALo.SideCar.Client.UserControls
                     //identification.ComboState.SelectedValue
                     //address.ComboState.SelectedValue
                     SuffixComboBox.SelectedIndex = 0;
-                    PrefixTypeComboBox.SelectedValue = "0";                    
+                    PrefixTypeComboBox.SelectedValue = "0";
                     txtSocialSecurity.Text = string.Empty;
                     //txtBirthDateEditor.Text = string.Empty;
                     identification.txtDOBDate.Text = string.Empty;
@@ -2723,7 +2722,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  CaptureIDImageScanProcess OkButton_Click -->" + ex.Message);
             }
-            
+
 
         }
 
@@ -2754,7 +2753,7 @@ namespace HALo.SideCar.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  SetIdImageScan OkButton_Click -->" + ex.Message);
             }
-           
+
         }
 
         #endregion

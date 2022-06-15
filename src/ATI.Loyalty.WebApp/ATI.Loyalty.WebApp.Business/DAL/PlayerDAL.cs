@@ -15,14 +15,15 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Transactions;
 using System.Web;
 using System.Xml.Serialization;
 using Ati.Buckets.Models.BO;
-using ATI.Loyalty.WebApp.Business.Enums;
+using ATI.Loyalty.Common.Data.DAL;
+using ATI.Loyalty.Common.Shared.Enum;
+using System.Linq;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -454,22 +455,17 @@ namespace ATI.Loyalty.WebApp.Business
 
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
-                    DataSet ds = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
-                    if (ds != null && ds.Tables[0].Rows.Count > 0)
-                    {
-                        foreach (DataRow row in ds.Tables[0].Rows)
-                        {
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.Credit.GetDescription())
-                                objPlayerInfo.IsCredit = true;
-                            if (row["FlagTypeName"].ToString() == PlayerFlagType.CreditLimited.GetDescription())
-                                objPlayerInfo.IsLimited = true;
-                        }
-                    }
+                    var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+
+                    objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("getPlayerInfo", "PlayerDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "PlayerDAL", ex.Message);
             }
 
             return lstObjPlayerInfo;
@@ -482,22 +478,19 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
         /// <returns></returns>
-        public static DataSet GetPlayerFlagTypes(long playerId)
+        public static List<string> GetPlayerFlagTypes(long playerId)
         {
-            var ds = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.PennDB);
+            var playerFlags = new List<string>();
             try
             {
-                DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_UCPLPlayerFlag_sel ");
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
-                ds = db.ExecuteDataSet(dbCommand);
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlags = _playerFlagDAL.GetPlayerFlagTypes(playerId);
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("GetPlayerFlagTypes", "EnrollmentDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
-            return ds;
+            return playerFlags;
         }
 
         /// <summary>
@@ -1218,6 +1211,32 @@ namespace ATI.Loyalty.WebApp.Business
             return lstPhoneTypeInfo;
         }
 
+        private  List<Ati.Buckets.Models.BO.TripConfiguration.Property> ReadPropertyData(IDataReader dataReader)
+        {
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> lstPropertyData = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
+            try
+            {
+                if (dataReader != null)
+                {
+                    while (dataReader.Read())
+                    {
+                        var objPropertyData = new Ati.Buckets.Models.BO.TripConfiguration.Property
+                        {
+                            PropertyName = DataParser.GetSafeString(dataReader, "PropertyName", string.Empty),
+                            PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0)
+                        };
+
+                        lstPropertyData.Add(objPropertyData);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ReadPropertyData", "PlayerDAL", ex.Message);
+            }
+            return lstPropertyData;
+        }
+
         /// <summary>
         /// Reads the player email information.
         /// </summary>
@@ -1576,23 +1595,26 @@ namespace ATI.Loyalty.WebApp.Business
             return dsSysnc;
         }
 
-        public DataSet GetAvailablePropertiesForPropertyGroups(short interfaceId)
+        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetAvailablePropertiesForPropertyGroups(short interfaceId)
         {
-            DataSet ds = new DataSet();
+            List<Ati.Buckets.Models.BO.TripConfiguration.Property> propertyList = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);            
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PropertyGroupsNonOverlappingProperties_sel");
             db.AddInParameter(dbCommand, "InterfaceID", DbType.Int16, interfaceId);
             try
             {
-                ds = db.ExecuteDataSet(dbCommand);
+                using (IDataReader dataReader = db.ExecuteReader(dbCommand))
+                {
+                    propertyList = ReadPropertyData(dataReader);
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("GetAvailablePropertiesForPropertyGroups", "PlayerDAL", ex.Message);
             }
 
-            return ds;
+            return propertyList;
         }
 
         public List<LoyaltyInterface> GetLoyaltyInterfaces()
@@ -1908,26 +1930,21 @@ namespace ATI.Loyalty.WebApp.Business
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
         /// <returns></returns>
-        public static bool GetPlayer_WalletAccountInfo(long playerID)
+        public static bool IsPlayerAccountWallet(long playerID)
         {
             bool result = false;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand(PLAYER_WALLET_ACCOUNT_PROCEDURE);
             try
             {
                 if (playerID != 0)
                 {
-                    db.AddInParameter(dbCommand, PARAM_PLAYER_ID, DbType.Int64, playerID);
-                    db.AddOutParameter(dbCommand, $"@{PARAM_PLAYER_WALLET}", DbType.Boolean, 1);
-                    db.ExecuteNonQuery(dbCommand);
-                    var output = db.GetParameterValue(dbCommand, PARAM_PLAYER_WALLET);
-                    result = Convert.ToBoolean(output);
+                    var playerFlags = GetPlayerFlagTypes(playerID);
+                    result = !playerFlags.IsNullOrEmpty() 
+                        && playerFlags.Any(x=> x.Equals(PlayerFlagType.Wallet.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(PLAYER_WALLET_ACCOUNT_PROCEDURE, CLASS_NAME, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
             }
 
             return result;

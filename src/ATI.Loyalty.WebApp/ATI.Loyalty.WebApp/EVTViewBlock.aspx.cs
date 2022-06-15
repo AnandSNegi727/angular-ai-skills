@@ -5,7 +5,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Ati.Buckets.Models.BO.BucketStore;
@@ -13,7 +12,6 @@ using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.Comp;
 using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
-using Ati.Buckets.Models.Messages.Request.Transactions;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using BUSINESS;
@@ -33,11 +31,11 @@ using ATI.Loyalty.WebApp.Utitlity;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
-using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
 using ATI.Loyalty.Common.Business.Utilities;
-using static ATI.Loyalty.WebApp.Business.Enums.OfferStatus;
+using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -875,8 +873,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     List<EventScheduleWaitList> objeventSchedule = (List<EventScheduleWaitList>)Session["EventScheduleWaitList"];
                     PatronOffer patronOffer = CreatePatronOfferObj();
-
+                    OfferInsertPlayer offerInsertPlayers = null;
+                    List<OfferInsertPlayer> lstPlayeridsToAssignOffer = new List<OfferInsertPlayer>();
+                    List<OfferInsertPlayer> lstPlayeridsToRemoveOffer = new List<OfferInsertPlayer>();
                     List<PlayerOffer> lstPlayerOffers = new List<PlayerOffer>();
+
                     string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
                     foreach (string playerId in lstPlayers)
                     {
@@ -887,35 +888,34 @@ namespace ATI.Loyalty.WebApp
                         {
                             if (patronOffer != null)
                             {
-                                patronOffer.PlayerId = Convert.ToInt64(playerId);
-                                long rst = _objOffer.AssignOfferToPlayer(patronOffer);
+                                offerInsertPlayers = new OfferInsertPlayer { PlayerId = Convert.ToInt64(playerId) };
+                                lstPlayeridsToAssignOffer.Add(offerInsertPlayers);
                             }
                         }
                         else if (eventScheduleWaitList != null && statusWithOffer.Contains(eventScheduleWaitList.AllocationStatus)
                             && (drpStatusList.SelectedValue.Equals("3") || drpStatusList.SelectedValue.Equals("4") || drpStatusList.SelectedValue.Equals("8")))
                         {
-                            //void the assigned offer
-                            DataSet dsOffer = _objOffer.GetOffer(SafeDataUtil.SafeLong(playerId), "1,2,3,4,5,6", PropertyId.ToString(), PropertyId, 0, 1000, "", null, null);
-                            if (dsOffer != null && dsOffer.Tables.Count > 0 && dsOffer.Tables[0] != null)
-                            {
-                                lstPlayerOffers = GetMapPlayerOffer(dsOffer.Tables[0]);
-
-                                var offer = lstPlayerOffers.OrderByDescending(o=>o.PlayerOfferId).FirstOrDefault(o => o.OfferMasterId == OfferSearchId);
-
-                                if (offer != null)
-                                {
-                                    if (offer.OfferStatus.Equals(enmPlayerOfferStatus.Active.ToString(), StringComparison.InvariantCultureIgnoreCase))
-                                    {
-                                        _objOffer.USP_UC_PL_Offer_Update(OfferSearchId, offer.PlayerOfferId, Convert.ToInt64(playerId), objSessionInfo.LoginName,(int) enmPlayerOfferStatus.Void, DateTime.Now);
-                                    }
-                                    else
-                                    {
-                                        LoggingManager.WriteInfo( string.Format( "For playerid:{0} Offer '{1}' can not be voided as the offer is already {2};",playerId,offer.OfferName,offer.OfferStatus));
-
-                                  }
-                                }
-                            }
+                            offerInsertPlayers = new OfferInsertPlayer { PlayerId = Convert.ToInt64(playerId) };
+                            lstPlayeridsToRemoveOffer.Add(offerInsertPlayers);
                         }
+                    }
+
+                    if (lstPlayeridsToAssignOffer.Any())
+                    {
+                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToAssignOffer);
+                        DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
+
+                        if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                            ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+
+                    }
+                    if (lstPlayeridsToRemoveOffer.Any())
+                    {
+                        DataTable dtPlayerIds = ConversionHelper.ToDataTable(lstPlayeridsToRemoveOffer);
+                        DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(OfferSearchId, dtPlayerIds, objSessionInfo.LoginName, PropertyId, objSessionInfo.LoginName, "EventBlock");
+
+                        if (dsResult != null && dsResult.Tables != null&& dsResult.Tables[0].Rows.Count > 0)
+                            ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult,txtOffer.Text);
                     }
 
                     if (result > 0)
@@ -1038,6 +1038,7 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.AuthorizerId = objSessionInfo.LoginName;
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
                 patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+                patronOffer.AssignmentSource = "EventBlock";
             }
             return patronOffer;
         }

@@ -9,9 +9,9 @@ using HALo.PersonalCommunications;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System.Data.Common;
 using System.Data;
-using HALo.SideCar.Entity;
+using ATI.Loyalty.Lite.Entity;
 
-namespace HALo.ScreenScraper
+namespace ATI.Loyalty.Lite.ScreenScraper
 {
     public class ScreenScraperBL
     {

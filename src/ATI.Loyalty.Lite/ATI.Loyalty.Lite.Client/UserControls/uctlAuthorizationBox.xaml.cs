@@ -1,16 +1,16 @@
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Manager;
+using ATI.Loyalty.Lite.Entity;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using HALo.SideCar.Client.Manager;
-using System.ComponentModel;
-using HALo.SideCar.Entity;
-using System.Collections.Generic;
 using static ATI.Loyalty.Lite.Client.Resources.Resource;
-using ATI.Loyalty.Common.Shared.Utilities;
 
-namespace HALo.SideCar.Client.UserControls
+namespace ATI.Loyalty.Lite.Client.UserControls
 {
     /// <summary>
     /// Interaction logic for uctlAuthorizationBox.xaml

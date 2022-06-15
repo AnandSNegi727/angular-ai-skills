@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:HALo.SideCar.Client.UserControls" x:Class="HALo.SideCar.Client.UserControls.uctlFlafIncompleteProfilePopUp" 
+             xmlns:local="clr-namespace:ATI.Loyalty.Lite.Client.UserControls" x:Class="ATI.Loyalty.Lite.Client.UserControls.uctlFlafIncompleteProfilePopUp" 
              mc:Ignorable="d" 
              d:DesignHeight="500" d:DesignWidth="610" Loaded="UserControl_Loaded">
     <Grid>

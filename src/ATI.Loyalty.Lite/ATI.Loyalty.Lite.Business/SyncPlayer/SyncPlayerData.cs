@@ -9,6 +9,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration.Gateway;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.S2S;
@@ -17,9 +18,10 @@ using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Constants.Patron.Logix;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Utility.Utilities;
+using ATI.Loyalty.Lite.Business;
 using HALo.SideCar.Business;
-using HALo.SideCar.Entity;
-using static HALo.SideCar.Entity.Constants;
+using ATI.Loyalty.Lite.Entity;
+using static ATI.Loyalty.Lite.Entity.Constants;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 
 namespace BUSINESS.SyncPlayer
@@ -171,7 +173,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
                 foreach (UC_X_Property property in otherBallyPropertyList)
@@ -192,7 +194,7 @@ namespace BUSINESS.SyncPlayer
                         objErr.LogType = "SyncPlayerData.SyncPlayer";
                         objErr.SourceType = "HALo.SideCar";
 
-                        HALoSideCarDataAccess.LogError(objErr);
+                        ATILoyaltyLiteDataAccess.LogError(objErr);
                     }
                 }
             }
@@ -205,7 +207,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.SyncPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
 
@@ -320,7 +322,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.EnrollForeignPlayer";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
         }
         /// <summary>
@@ -1648,7 +1650,7 @@ namespace BUSINESS.SyncPlayer
             try
             {
                 PlayerBLL playerBLL = new PlayerBLL();
-                var addresses = HALoSideCarDataAccess.getPlayerAddress(UniversalPlayerId);
+                var addresses = ATILoyaltyLiteDataAccess.getPlayerAddress(UniversalPlayerId);
 
                 addresses = addresses.Where(X => !X.IsTempAddress || (X.IsTempAddress && X.TempAddressStartDateTime <= DateTime.Now && X.TempAddressEndDateTime >= DateTime.Now)).ToList();
 
@@ -1685,7 +1687,7 @@ namespace BUSINESS.SyncPlayer
                 objErr.LogType = "SyncPlayerData.GetConvertedAddress";
                 objErr.SourceType = "HALo.SideCar";
 
-                HALoSideCarDataAccess.LogError(objErr);
+                ATILoyaltyLiteDataAccess.LogError(objErr);
             }
             return plAddresses;
         }
@@ -1851,7 +1853,7 @@ namespace BUSINESS.SyncPlayer
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey = routingKey  +".property" + transactionObject.PropertyID.ToString();
-                AtiBucketApiHandler.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
+                AtiBackendApiHelper.AccessApi(sessionUserId).PostPublisherMessage(transactionObject, routingKey, ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
             }
            
         }

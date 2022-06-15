@@ -1,6 +1,6 @@
 using System;
 
-namespace HALo.SideCar.Client.MessageHelper
+namespace ATI.Loyalty.Lite.Client.MessageHelper
 {
     /// <summary>
     /// Helper class to send message between different forms. 

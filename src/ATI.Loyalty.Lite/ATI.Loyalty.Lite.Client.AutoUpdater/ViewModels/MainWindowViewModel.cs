@@ -1,8 +1,8 @@
-using HALo.SideCar.Client.AutoUpdater.BaseClasses;
-using HALo.SideCar.Client.AutoUpdater.Properties;
-using HALo.SideCar.Client.AutoUpdater.Services;
-using HALo.SideCar.Client.AutoUpdater.SideCarService;
-using HALo.SideCar.Client.AutoUpdater.ZipHelper;
+using ATI.Loyalty.Lite.Client.AutoUpdater.BaseClasses;
+using ATI.Loyalty.Lite.Client.AutoUpdater.Properties;
+using ATI.Loyalty.Lite.Client.AutoUpdater.Services;
+using ATI.Loyalty.Lite.Client.AutoUpdater.ATILoyaltyLiteService;
+using ATI.Loyalty.Lite.Client.AutoUpdater.ZipHelper;
 using System;
 using System.Configuration;
 using System.Diagnostics;
@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace HALo.SideCar.Client.AutoUpdater.ViewModels
+namespace ATI.Loyalty.Lite.Client.AutoUpdater.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
     {
@@ -30,7 +30,7 @@ namespace HALo.SideCar.Client.AutoUpdater.ViewModels
         private long _currentProgress = 0;
         private bool _isProgressBarIndeterminate = true;
         private GetCurrentVersionResponse _remoteVersionDetails = null;
-        private HALoSideCarServiceClient _client = null;
+        private ATILoyaltyLiteServiceClient _client = null;
         private string _parentFolderPath = null;
         private string _backupFilePath = null;
         private string _downloadFilePath = null;
@@ -51,7 +51,7 @@ namespace HALo.SideCar.Client.AutoUpdater.ViewModels
         /// </summary>
         public MainWindowViewModel()
         {
-            _client = new HALoSideCarServiceClient();
+            _client = new ATILoyaltyLiteServiceClient();
 
             CancelCommand.IsEnabled = true;
             _tokenSource = new CancellationTokenSource();
@@ -408,7 +408,7 @@ namespace HALo.SideCar.Client.AutoUpdater.ViewModels
             if (_token.IsCancellationRequested) return;
 
             bool processKilled = false;
-            var processes = Process.GetProcessesByName("HALo.SideCar.Client");
+            var processes = Process.GetProcessesByName("ATI.Loyalty.Lite.Client");
 
             foreach (var process in processes)
             {

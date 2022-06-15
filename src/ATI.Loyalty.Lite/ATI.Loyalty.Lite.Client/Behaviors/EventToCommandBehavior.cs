@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interactivity;
 
-namespace HALo.SideCar.Client.Behaviors
+namespace ATI.Loyalty.Lite.Client.Behaviors
 {
     /// <summary>
     ///  Behavior to pass EventArgs as parameter to command method.
