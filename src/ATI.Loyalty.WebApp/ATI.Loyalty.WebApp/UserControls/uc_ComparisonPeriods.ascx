@@ -12,30 +12,32 @@
 
 <div class="row">
     <div class="col-12 col-md-12 col-sm-12">
-        <div>            
-                <div class="row form-group">
-        <div class="col-4 col-md-4">
-             <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
-            <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm" />
-        </div>
-        <div class="col-4 col-md-4">
-            <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
-           <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm" />    
-        </div>
-        <div class="col-4 col-md-4">
-           <asp:Label ID="lblPrecision" runat="server" Text="Precision"></asp:Label>
-            <asp:TextBox ID="txtPrecision" CssClass="form-control form-control-sm" 
+        <div>
+            <asp:Panel ID="pnlComparisonPreiodsHeaders" Visible="true" runat="server">
+            <div class="row form-group" >
+                <div class="col-4 col-md-4">
+                    <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                    <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm" />
+                </div>
+                <div class="col-4 col-md-4">
+                    <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                    <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm" />
+                </div>
+                <div class="col-4 col-md-4">
+                    <asp:Label ID="lblPrecision" runat="server" Text="Precision"></asp:Label>
+                    <asp:TextBox ID="txtPrecision" CssClass="form-control form-control-sm"
                         onkeypress="return isNumberKey(event)"
-                        runat="server" ValidationGroup="Save" TextMode="Number" onkeyup="this.value = minmax(this.value, 1, 4)" min="1" max ="4" 
+                        runat="server" ValidationGroup="Save" TextMode="Number" onkeyup="this.value = minmax(this.value, 1, 4)" min="1" max="4"
                         ToolTip="Used for displaying data in summary and detailed view"></asp:TextBox>
-        </div>        
-    </div>
-                <div class="row">
+                </div>
+            </div>
+            </asp:Panel>
+            <div class="row">
                 <div class="col-12 col-md-12">
                     <asp:Label ID="lblComparisionPeriods" Font-Bold="true" runat="server" Text="Comparison Periods"></asp:Label>
                 </div>
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod1" runat="server" Text="Period 1"></asp:Label>
                 </div>
@@ -46,7 +48,7 @@
                     <asp:TextBox ID="txtPeriod1" CssClass="form-control form-control-sm" onkeypress="return isNumberKey(event)" MaxLength="3" runat="server"></asp:TextBox>
                 </div>
                 <div class="col-3 col-md-3">
-                    <asp:Label runat="server" ID="lblErrorPeriod1" Text="Invalid Range" CssClass="error" Visible ="false"></asp:Label>
+                    <asp:Label runat="server" ID="lblErrorPeriod1" Text="Invalid Range" CssClass="error" Visible="false"></asp:Label>
                 </div>
                 <div class="col-2 col-md-2" id="divPeriod11" runat="server">
                     <div class="form-group">
@@ -70,7 +72,7 @@
                 </div>
 
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod2" runat="server" Text="Period 2"></asp:Label>
                 </div>
@@ -102,7 +104,7 @@
                     </div>
                 </div>
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod3" runat="server" Text="Period 3"></asp:Label>
                 </div>
@@ -134,7 +136,7 @@
                     </div>
                 </div>
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod4" runat="server" Text="Period 4"></asp:Label>
                 </div>
@@ -166,7 +168,7 @@
                     </div>
                 </div>
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod5" runat="server" Text="Period 5"></asp:Label>
                 </div>
@@ -198,7 +200,7 @@
                     </div>
                 </div>
             </div>
-                <div class="row pt-2">
+            <div class="row pt-2">
                 <div class="col-2 col-md-2">
                     <asp:Label ID="lblPeriod6" runat="server" Text="Period 6"></asp:Label>
                 </div>
@@ -229,33 +231,32 @@
                         </div>
                     </div>
                 </div>
-            </div>           
-        </div>        
+            </div>
+        </div>
     </div>
 </div>
 
 <style type="text/css">
-        .multiselect-container {
-            width: 404px !important;
+    .multiselect-container {
+        width: 404px !important;
+    }
+
+    .pnlExtSelectBuckt {
+        border-color: #e6e6e6;
+        border-width: 1px;
+        border-style: Solid;
+        border-radius: 5px;
+        padding: 15px 5px 5px 5px;
+        position: relative;
+    }
+
+        .pnlExtSelectBuckt span {
+            position: absolute;
+            top: -14px;
+            left: 7px;
+            background: #ffff;
         }
-
-        .pnlExtSelectBuckt {
-            border-color: #e6e6e6;
-            border-width: 1px;
-            border-style: Solid;
-            border-radius: 5px;
-            padding: 15px 5px 5px 5px;
-            position: relative;
-        }
-
-            .pnlExtSelectBuckt span {
-                position: absolute;
-                top: -14px;
-                left: 7px;
-                background: #ffff;
-            }
-
-    </style>
+</style>
 
 <script type="text/javascript">
     $(document).ready(function () {

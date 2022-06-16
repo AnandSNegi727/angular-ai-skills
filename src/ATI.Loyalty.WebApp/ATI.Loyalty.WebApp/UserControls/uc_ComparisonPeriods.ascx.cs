@@ -30,8 +30,11 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
         private void GetTripViewForEnterpriseLevel()
         {
-            BindPropertyGroup();            
-            BindRatingTypes();
+            if(pnlComparisonPreiodsHeaders.Visible)
+            {
+                BindPropertyGroup();
+                BindRatingTypes();
+            }            
             //Get the period Attributes
             List<TripPeriodAttributes> tripPeriodAttributes = GetTripPeriodAttributes();
 

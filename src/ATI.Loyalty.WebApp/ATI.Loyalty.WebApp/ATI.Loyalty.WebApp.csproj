@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -937,6 +937,9 @@
     <Content Include="Scripts\webapp.issue-comp.js" />
     <Content Include="SearchMasterEvent.aspx" />
     <Content Include="SecondaryInformationPopup.aspx" />
+    <Content Include="UserControls\App_LocalResources\uc_TripSummaryView.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\DebugLocalDevMachine.pubxml" />
     <Content Include="SampleDownloads\Host\BulkPrimaryHost.xlsx" />
@@ -3209,6 +3212,7 @@
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_TripSummaryView.ascx" />
     <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardTopMenu.ascx" />
@@ -5769,6 +5773,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_TripSummaryView.ascx.cs">
+      <DependentUpon>uc_TripSummaryView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_TripSummaryView.ascx.designer.cs">
+      <DependentUpon>uc_TripSummaryView.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_ManageTripTabs.ascx.cs">
       <DependentUpon>uc_ManageTripTabs.ascx</DependentUpon>
