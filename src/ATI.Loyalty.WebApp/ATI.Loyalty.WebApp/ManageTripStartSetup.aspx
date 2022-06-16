@@ -19,14 +19,6 @@
                selectionEl = document.getElementById('<%= lstEventsIncluded.ClientID %>');
                tb = document.getElementById('<%= txtEventIncluded.ClientID %>');
             }
-           else if (sender == 'NotIncludedBuckets') {
-                selectionEl = document.getElementById('<%= lstBucketsNotIncluded.ClientID %>');
-                tb = document.getElementById('<%= txtNotIncludedBuckets.ClientID %>');
-            }
-            else if (sender == 'IncludedBuckets') {
-                selectionEl = document.getElementById('<%= lstBucketsIncluded.ClientID %>');
-                tb = document.getElementById('<%= txtIncludedBuckets.ClientID %>');
-            }
             else if (sender == 'TripStart') {
                 selectionEl = document.getElementById('<%= lstTrips.ClientID %>');
                 tb = document.getElementById('<%= txtFilter.ClientID %>');
@@ -71,7 +63,6 @@
                 }
             }
         }
-
     </script>
 </asp:Content>
 
@@ -175,53 +166,6 @@
                                                                 runat="server" placeholder="Search"></asp:TextBox>
                                                             <asp:ListBox ID="lstEventsIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
                                                         </div>
-                                                    </asp:Panel>
-                                                    <div class="row">
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label1" runat="server" Text='<%$Resources:BUCKET_NOTINCLUDED_TEXT %>'></asp:Label>
-                                                        </div>
-                                                        <div class="col-2 col-md-2">
-                                                        </div>
-                                                        <div class="col-5 col-md-5">
-                                                            <asp:Label ID="Label4" runat="server" Text='<%$Resources:BUCKET_INCLUDED_TEXT %>'></asp:Label>
-                                                        </div>
-                                                    </div>
-                                                    <asp:Panel runat="server" ID="pnlBuckets">
-                                                        <asp:Panel ID="pnlFltrBuckts" runat="server" CssClass="row">
-                                                            <div class="col-5 col-md-5">
-                                                                <asp:TextBox ID="txtNotIncludedBuckets" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('NotIncludedBuckets')" onsearch="SearchMechanism('NotIncludedBuckets')"
-                                                                    MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
-                                                                <asp:ListBox ID="lstBucketsNotIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
-                                                            </div>
-
-                                                             <div class="col-2 col-md-2 pt-4">
-                                                                <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="imgAddOne" runat="server" CssClass="btn btn-sm" OnClick="imgAddOne_Click">
-                                                            <i class="fa fa-2x fa-angle-right text-info"></i> </asp:LinkButton>
-                                                                </div>
-                                                                <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="imgAddAll" runat="server" CssClass="btn btn-sm" OnClick="imgAddAll_Click">
-                                                            <i class="fa fa-2x fa-angle-double-right text-info"></i>        
-                                                                    </asp:LinkButton>
-                                                                </div>
-                                                                <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="imgRemoveAll" runat="server" CssClass="btn btn-sm" OnClick="imgRemoveAll_Click">
-                                                            <i class="fa fa-2x fa-angle-double-left text-info"></i>
-                                                                    </asp:LinkButton>
-                                                                </div>
-                                                                <div class="form-group text-center">
-                                                                    <asp:LinkButton ID="imgRemoveOne" runat="server" CssClass="btn btn-sm" OnClick="imgRemoveOne_Click">
-                                                             <i class="fa fa-2x fa-angle-left text-info"></i>
-                                                                    </asp:LinkButton>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-5 col-md-5">
-                                                                <asp:TextBox ID="txtIncludedBuckets" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SearchMechanism('IncludedBuckets')" onsearch="SearchMechanism('IncludedBuckets')" MaxLength="80"
-                                                                    runat="server" placeholder="Search"></asp:TextBox>
-                                                                <asp:ListBox ID="lstBucketsIncluded" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
-                                                            </div>
-                                                        </asp:Panel>
                                                     </asp:Panel>
                                                 </asp:Panel>
                                                 <div class="row form-group">

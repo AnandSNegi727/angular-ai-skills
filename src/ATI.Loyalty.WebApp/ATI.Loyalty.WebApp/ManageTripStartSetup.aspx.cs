@@ -1,25 +1,15 @@
-﻿using Ati.Buckets.Models.BO.BucketView;
-using BUSINESS.Manager;
-using ATI.Loyalty.WebApp.Business;
+﻿using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
-using EBBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
-using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Utils;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Common;
-using TripsModelsRef = Ati.Buckets.Models.BO.TripConfiguration;
-using BUSINESS.Utility;
-using BUSINESS.Enums;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.Common.Authentication;
+using Ati.Buckets.Models.BO.TripConfiguration;
 using System.Data;
-using System.Text;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -27,53 +17,22 @@ namespace ATI.Loyalty.WebApp
     {
         #region " Variable, Properties and View State "
 
-        string balance_AdjustmentValue = "7";
         string checkIn_Value = "5";
-        const string BUCKET_VIEWS = "BucketsViews";
-        const string BUCKET_INFO_KEY = "BucketInfo";
         const string USER_SESSION_DATA = "UserSessionData";
 
         const string TRIP_SESSION_EVENTS = "includedEvents";
-        const string TRIP_SESSION_BUCKETS = "includedBuckets";
-        const string BALANCE_ADJUSTMENT_KEY = "Balance Adjustment";
         const string CHECK_IN_KEY = "Check In";
         public static bool IsTripStartCreate { get; set; }
 
         enum ActiveFilter { Active, Inactive, All }
-        private List<TripsModelsRef.TripEvents> includedEvents
+        private List<TripEvents> includedEvents
         {
-            get { return (List<TripsModelsRef.TripEvents>)Session[TRIP_SESSION_EVENTS]; }
+            get { return (List<TripEvents>)Session[TRIP_SESSION_EVENTS]; }
             set { Session[TRIP_SESSION_EVENTS] = value; }
-        }
-
-        private List<TripsModelsRef.BucketEvents> includedBucketViews
-        {
-            get { return (List<TripsModelsRef.BucketEvents>)Session[TRIP_SESSION_BUCKETS]; }
-            set { Session[TRIP_SESSION_BUCKETS] = value; }
-        }
-
-        private List<EBBucketInfo> _bucketInfoCollection
-        {
-            get
-            {
-                List<EBBucketInfo> bucketInfos = ViewState[BUCKET_INFO_KEY] as List<EBBucketInfo>;
-                if (bucketInfos.IsNullOrEmpty())
-                {
-                    bucketInfos = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-                    ViewState[BUCKET_INFO_KEY] = bucketInfos;
-                }
-
-                return bucketInfos;
-            }
-            set
-            {
-                ViewState[BUCKET_INFO_KEY] = value;
-            }
         }
 
         public long SelectedTripId { get; set; }
 
-        TripConfigManager objTripConfigMgr = new TripConfigManager();
         #endregion
 
         #region " Page Events "
@@ -115,7 +74,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
                 }
-                TripsModelsRef.TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
+                TripStart tripDetails = GetTripStartDetailsFromAPIById(selectedTripID);
                 if (tripDetails != null && !string.IsNullOrEmpty(tripDetails.Name))
                 {
                     txtTripStartTripName.Text = txtTripStartTripName.ToolTip = tripDetails.Name;
@@ -131,19 +90,13 @@ namespace ATI.Loyalty.WebApp
                         ApplyEventFilter(tripDetails);
                     }
 
-                    //Bind Bucketfilter
-                    if (tripDetails.BucketEvents.Count > 0)
-                    {
-                        ApplyBucketEventFilter(tripDetails);
-                        EnableDisableBuckets(true);
-                    }
                     btnSave.Enabled = true;
                 }
 
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -163,12 +116,11 @@ namespace ATI.Loyalty.WebApp
             {
                 if (lstTrips.SelectedIndex >= 0)
                 {
-                    TripsModelsRef.TripStart tripStart = ApiHelper.RestApiAccess.GetTripStartById(Convert.ToInt64(lstTrips.SelectedValue));
+                    TripStart tripStart = ApiHelper.RestApiAccess.GetTripStartById(Convert.ToInt64(lstTrips.SelectedValue));
                     if (tripStart != null)
                     {
                         if (!tripStart.CloseAtCheckout.Equals(chkCloseTrip.Checked)
-                            || IsEventChanged(tripStart.TripsEvents)
-                            || IsBucketChanged(tripStart.BucketEvents))
+                            || IsEventChanged(tripStart.TripsEvents))
                         {
                             isChanged = true;
                         }
@@ -177,13 +129,13 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
 
             }
             return isChanged;
         }
 
-        private bool IsEventChanged(List<TripsModelsRef.TripEvents> tripEvents)
+        private bool IsEventChanged(List<TripEvents> tripEvents)
         {
             var isEventsChanged = false;
             if (lstEventsIncluded.Items.Count != tripEvents.Count) { isEventsChanged = true; return isEventsChanged; }
@@ -199,39 +151,18 @@ namespace ATI.Loyalty.WebApp
                         isEventsChanged = true;
                         break;
                     }
-                }                
-            }            
+                }
+            }
             return isEventsChanged;
 
         }
 
-        private bool IsBucketChanged(List<TripsModelsRef.BucketEvents> bucketEvents)
-        {
-            var isBucketChanged = false;
-            if (lstBucketsIncluded.Items.Count != bucketEvents.Count) { isBucketChanged = true; return isBucketChanged; }
-
-            var bucketEventsIds = bucketEvents.Select(p => Convert.ToInt64(p.BucketViewID));
-            if (bucketEventsIds != null)
-            {
-                foreach (ListItem item in lstBucketsIncluded.Items)
-                {
-                    long.TryParse(item.Value, out long id);
-                    if (!bucketEventsIds.Contains(id))
-                    {
-                        isBucketChanged = true;
-                        break;
-                    }
-                }               
-            }            
-            return isBucketChanged;
-
-        }
         private void BindTripData()
         {
             try
             {
                 var trips = ApiHelper.RestApiAccess.GetAllTrips();
-                List<TripsModelsRef.TripDefinition> tripDefinitions = new List<TripsModelsRef.TripDefinition>();
+                List<TripDefinition> tripDefinitions = new List<TripDefinition>();
 
                 if (!string.IsNullOrEmpty(txtFilter.Text)) trips = trips.FindAll(x => x.Name.ToLower().Contains(txtFilter.Text.ToLower()));
                 switch ((ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlStatus.SelectedItem.Text.ToString()))
@@ -262,7 +193,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -282,16 +213,8 @@ namespace ATI.Loyalty.WebApp
                 isValidated = false;
                 errorMsg = Localize("Event_Select_Validation");
             }
-            else if (lstEventsIncluded.Items.Count > 0)
+            if (!IsTripStartChanged())
             {
-                if (lstEventsIncluded.Items.Cast<ListItem>().Any(x => x.Value.Equals(balance_AdjustmentValue, StringComparison.InvariantCultureIgnoreCase)) && lstBucketsIncluded.Items.Count == 0)
-                {
-                    isValidated = false;
-                    errorMsg = Localize("Bucket_Select_Validation");
-                }
-            }
-            if(!IsTripStartChanged())
-            {                             
                 isValidated = false;
                 errorMsg = Localize("NO_CHANGES_TO_SAVE");
             }
@@ -300,8 +223,7 @@ namespace ATI.Loyalty.WebApp
 
         private void ResetAndBindControls()
         {
-            includedEvents = new List<TripsModelsRef.TripEvents>();
-            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
+            includedEvents = new List<TripEvents>();
             ClearSearchText();
 
             var tripEvents = ApiHelper.RestApiAccess.GetAllEventsType();
@@ -324,7 +246,6 @@ namespace ATI.Loyalty.WebApp
                 lstEventsNotIncluded.DataTextField = "Name";
                 lstEventsNotIncluded.DataValueField = "ID";
                 lstEventsNotIncluded.DataBind();
-                balance_AdjustmentValue = lookupInfos.FirstOrDefault(x => x.Name.Equals(BALANCE_ADJUSTMENT_KEY))?.ID.ToString();
                 checkIn_Value = lookupInfos.FirstOrDefault(x => x.Name.Equals(CHECK_IN_KEY))?.ID.ToString();
             }
 
@@ -332,15 +253,6 @@ namespace ATI.Loyalty.WebApp
             lstEventsIncluded.Items.Clear();
             chkCloseTrip.Checked = false;
             chkCloseTrip.Visible = false;
-
-            //Remove the Selected Buckets
-            lstBucketsIncluded.Items.Clear();
-            EnableDisableBuckets(false);
-
-            lstBucketsNotIncluded.DataSource = GetAllBucketViews().OrderBy(x => x.DisplayName).ToList() ?? new List<EBBucketViewInfo>();
-            lstBucketsNotIncluded.DataTextField = "DisplayName";
-            lstBucketsNotIncluded.DataValueField = "Id";
-            lstBucketsNotIncluded.DataBind();
 
             hdnSelectedTripId.Value = "0";
 
@@ -355,23 +267,16 @@ namespace ATI.Loyalty.WebApp
         }
 
         private void ClearSearchText()
-        {            
+        {
             txtFilter.Text = String.Empty;
             txtEventNotIncluded.Text = string.Empty;
             txtEventIncluded.Text = string.Empty;
-            txtNotIncludedBuckets.Text = string.Empty;
-            txtIncludedBuckets.Text = string.Empty;
             lblErrorMsg.Text = String.Empty;
         }
 
-        private void EnableDisableBuckets(bool enable)
+        private void ApplyEventFilter(TripStart tripDetails)
         {
-            pnlFltrBuckts.Enabled = enable;
-        }
-
-        private void ApplyEventFilter(TripsModelsRef.TripStart tripDetails)
-        {
-            List<TripsModelsRef.TripEvents> configuredTripEvents = new List<TripsModelsRef.TripEvents>();
+            List<TripEvents> configuredTripEvents = new List<TripEvents>();
 
             //Get all the Trip Events from Master Table.
             var tripEvents = ApiHelper.RestApiAccess.GetAllEventsType();
@@ -390,7 +295,7 @@ namespace ATI.Loyalty.WebApp
             var lstEventsNotLinked = tripEvents.FindAll(x => x.DisplayName.ToLower().Contains(txtEventNotIncluded.Text.ToLower()));
 
             //Filtering the Linked Events
-            List<TripsModelsRef.TripEvents> lstEventsLinked = configuredTripEvents.FindAll(x => x.TripEventName.ToLower().Contains(txtEventIncluded.Text.ToLower()));
+            List<TripEvents> lstEventsLinked = configuredTripEvents.FindAll(x => x.TripEventName.ToLower().Contains(txtEventIncluded.Text.ToLower()));
 
             //Hide and Visible Closetripchecout
             string checkInValue = lstEventsLinked.FirstOrDefault(x => x.DisplayName.Equals(CHECK_IN_KEY))?.TripEventID.ToString();
@@ -416,394 +321,141 @@ namespace ATI.Loyalty.WebApp
             lstEventsNotIncluded.DataBind();
         }
 
-        private void ApplyBucketEventFilter(TripsModelsRef.TripStart tripDetails)
-        {
-            List<TripsModelsRef.BucketEvents> mappedBuckets = new List<TripsModelsRef.BucketEvents>();
-
-            //Get all the Trip Events from Master Table.
-            List<EBBucketViewInfo> bucketViews = new List<EBBucketViewInfo>();
-            bucketViews = GetAllBucketViews();
-            if (tripDetails.BucketEvents != null)
-            {
-                mappedBuckets = tripDetails.BucketEvents;
-            }
-            else
-            {
-                mappedBuckets = includedBucketViews;
-            }
-            //Filtering the Non Linked Events.
-            bucketViews.RemoveAll(x => mappedBuckets.Any(y => y.BucketViewID == x.Id));
-            List<BucketViewInfo> bucketNotIncluded = bucketViews.FindAll(x => x.Name.ToLower().Contains(txtNotIncludedBuckets.Text.ToLower()));
-
-            //Filtering the Linked Events
-            List<TripsModelsRef.BucketEvents> mappedLstBucketsIncluded = mappedBuckets.FindAll(x => x.TripBucketViewName.ToLower().Contains(txtIncludedBuckets.Text.ToLower()));
-
-            //Binding the Linked Events
-            lstBucketsIncluded.DataSource = mappedLstBucketsIncluded.OrderBy(x => x.TripBucketViewName).ToList();
-            lstBucketsIncluded.DataTextField = "TripBucketViewName";
-            lstBucketsIncluded.DataValueField = "BucketViewID";
-            lstBucketsIncluded.DataBind();
-
-            //Binding the Non Linked Events
-            lstBucketsNotIncluded.DataSource = bucketNotIncluded.OrderBy(x => x.DisplayName).ToList();
-            lstBucketsNotIncluded.DataTextField = "DisplayName";
-            lstBucketsNotIncluded.DataValueField = "Id";
-            lstBucketsNotIncluded.DataBind();
-        }
-
-        private List<EBBucketViewInfo> GetAllBucketViews()
-        {
-            List<EBBucketViewInfo> bucketViewInfos = new List<EBBucketViewInfo>();
-            if (_bucketInfoCollection == null)
-            {
-                _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-            }
-
-            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews();
-            if (extendedBucketViewList != null)
-            {
-                extendedBucketViewList = extendedBucketViewList.Where(x =>
-                    x.IsActive && (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)).ToList();
-                List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> lstValidBucketViews = ValidateBucketViews(extendedBucketViewList);
-                bucketViewInfos = lstValidBucketViews;
-            }
-            return bucketViewInfos;
-        }
-
-        private List<long> GetAdGroupList()
-        {
-            List<long> groupList = new List<long>();
-            SessionInfo objSessionInfo = new SessionInfo();
-            List<ActiveDirectoryGroupInfo> adGroupList = new List<ActiveDirectoryGroupInfo>();
-            objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            if (objSessionInfo != null)
-            {
-                AccessControlManager objaccesscontrolmanager = new AccessControlManager();
-                DataSet dsADUserGroups = null;
-                if (objSessionInfo.GlobalPrivilege == false)
-                {
-                    StringBuilder sb = (StringBuilder)Session["LoginProperties"];
-                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroupsByPropIdList(sb.ToString());
-                    if (objSessionInfo.lstActiveDirGrpInfo != null)
-                    {
-                        adGroupList = objSessionInfo.lstActiveDirGrpInfo;
-                    }
-                }
-                else
-                {
-                    dsADUserGroups = objaccesscontrolmanager.getActiveDirectoryGroups();
-                    if (dsADUserGroups != null && dsADUserGroups.Tables.Count > 0)
-                    {
-                        foreach (DataRow row in dsADUserGroups.Tables[0].Rows)
-                        {
-                            ActiveDirectoryGroupInfo groupInfo = new ActiveDirectoryGroupInfo();
-                            groupInfo.GroupId = Convert.ToInt64(row.ItemArray.GetValue(0).ToString());
-                            groupInfo.GroupName = row.ItemArray.GetValue(1).ToString();
-                            adGroupList.Add(groupInfo);
-                        }
-                    }
-                }
-            }
-
-            if (adGroupList != null && adGroupList.Any())
-            {
-                List<string> lstADGroups = objSessionInfo.ADGroups.ToString().Split(',').ToList();
-                if (lstADGroups != null && lstADGroups.Any())
-                {
-                    foreach (var groupName in lstADGroups)
-                    {
-                        var adGroup = adGroupList.Where(x => x.GroupName == groupName).FirstOrDefault();
-                        if (adGroup != null)
-                        {
-                            groupList.Add(adGroup.GroupId);
-                        }
-                    }
-                }
-            }
-            return groupList;
-        }
-        private List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> ValidateBucketViews(List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> bucketViewsList)
-        {
-            // Get all active consolidatedbucketviews whoses ny one of the bucket is active/notstarted
-            // Get active Defaultbucketviews who not part of consolidated bucket view and their bucket is on active/notstarted state
-
-            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = bucketViewsList;
-
-            Dictionary<int, List<int>> dictBucketViewBucketMapping = new Dictionary<int, List<int>>(); // bucketid, list<bucketViewid>
-            Dictionary<int, bool> dictBucketStatus = new Dictionary<int, bool>(); // bucket and bucektstatus
-            Dictionary<long, bool> dictFreePlay = new Dictionary<long, bool>();
-            Dictionary<long, bool> dictAuthorisation = new Dictionary<long, bool>();
-            var currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]));
-            _bucketInfoCollection.ForEach(bkt =>
-            {
-                if (!dictBucketStatus.ContainsKey(bkt.ID))
-                {
-                    dictBucketStatus.Add(bkt.ID, IsBucketValid(bkt, currentPropertyDateTime));
-                }
-            });
-            var bucketViewsWithActiveBuckets = extendedBucketViewList.Where(x => x.BucketInfo.Any(bkt => dictBucketStatus[bkt.Id])).ToList();
-            var consolidatedBucketViews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsConsolidatedBucketView).ToList();
-
-            consolidatedBucketViews.ForEach(x =>
-            {
-                var validBucketInfo = new List<BucketViewBucketInfo>();
-                x.BucketInfo.ToList().ForEach(y =>
-                {
-                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
-                    {
-                        var lst = new List<int>() { x.Id };
-                        dictBucketViewBucketMapping.Add(y.Id, lst);
-                    }
-                    else
-                    {
-                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
-                    }
-
-                    if (dictBucketStatus[y.Id])
-                    {
-                        validBucketInfo.Add(y);
-                    }
-                });
-                if (validBucketInfo.Any())
-                {
-                    x.BucketInfo = validBucketInfo;
-                }
-            });
-
-            var defaultbucketviews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsDefaultBucketView).ToList();
-
-            defaultbucketviews = defaultbucketviews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
-
-            defaultbucketviews.AddRange(consolidatedBucketViews);
-
-            List<long> adGroupList = GetAdGroupList();
-
-            defaultbucketviews = bucketViewsList.CheckBucketViewPermission(defaultbucketviews, adGroupList);
-
-            defaultbucketviews.ForEach(x =>
-            {
-                int id = x.BucketInfo.FirstOrDefault().Id;
-                var info = _bucketInfoCollection?.FirstOrDefault(y => y.ID == id);
-                if (!dictFreePlay.ContainsKey(x.Id))
-                {
-                    bool isFreeplay = info != null && info.IsFreeplay;
-                    dictFreePlay.Add(x.Id, isFreeplay);
-                }
-                if (!dictAuthorisation.ContainsKey(x.Id))
-                {
-                    bool isFunctionAuth = info != null && info.IsFunctionalAuthorization;
-                    dictAuthorisation.Add(x.Id, isFunctionAuth);
-                }
-            });
-
-            defaultbucketviews = defaultbucketviews != null ? BucketViewHelper.FilterOutPointInTimeBucketViews(defaultbucketviews) : defaultbucketviews;
-            Session["FreePlayDict"] = dictFreePlay;
-            Session["AuthorisationDict"] = dictAuthorisation;
-            return defaultbucketviews.OrderBy(x => x.DisplayName).ToList();
-        }
-
-        private bool IsBucketValid(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, DateTime currentPropertyDateTime, bool IsStarted = false)
-        {
-            var bucketStatuses = !IsStarted ? new[] { BucketStatus.Active } : new[] { BucketStatus.Started };
-            (bool status, _) = BucketInfoHelper.GetMatchedBucketStatus(bucketInfo, bucketStatuses, currentPropertyDateTime);
-            return status;
-        }
-
-
         #endregion
 
-        #region " List Box Events "
+        #region " Event List Box "
 
-        #region Event List Box
-        /// <summary>
-        /// Handles the Click event of the btnRemoveAll control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        protected void btnRemoveAll_Click(object sender, EventArgs e)
-        {
-            while (lstEventsIncluded.Items.Count != 0)
-            {
-                for (int i = 0; i < lstEventsIncluded.Items.Count; i++)
-                {
-                    lstEventsNotIncluded.Items.Add(lstEventsIncluded.Items[i]);
-                    lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
-                    includedEvents = new List<TripsModelsRef.TripEvents>();
-                }
-            }
-            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-            chkCloseTrip.Checked = false;
-            chkCloseTrip.Visible = false;
-            EnableDisableBuckets(false);
-            ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-            ClearSearchText();
-        }
-
-        /// <summary>
-        /// Handles the Click event of the btnRemoveOne control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
-        protected void btnRemoveOne_Click(object sender, EventArgs e)
-        {
-            for (int i = lstEventsIncluded.Items.Count - 1; i >= 0; i--)
-            {
-                if (lstEventsIncluded.Items[i].Selected)
-                {
-                    if (lstEventsIncluded.Items[i].Value == balance_AdjustmentValue)
-                    {
-                        includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-                        EnableDisableBuckets(false);
-                        lstBucketsIncluded.Items.Clear();
-                        lstBucketsNotIncluded.DataSource = GetAllBucketViews().OrderBy(x => x.DisplayName).ToList() ?? new List<EBBucketViewInfo>();
-                        lstBucketsNotIncluded.DataTextField = "DisplayName";
-                        lstBucketsNotIncluded.DataValueField = "Id";
-                        lstBucketsNotIncluded.DataBind();
-                    }
-                    if (lstEventsIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        chkCloseTrip.Checked = false;
-                        chkCloseTrip.Visible = false;
-                    }
-                    ListItem item = lstEventsIncluded.Items[i];
-                    lstEventsNotIncluded.Items.Add(item);
-                    lstEventsNotIncluded.ClearSelection();
-                    lstEventsIncluded.Items.Remove(item);
-                    includedEvents.Remove(includedEvents.Where(a => a.TripEventID == Convert.ToInt64(item.Value)).FirstOrDefault());
-                }
-            }
-            ClearSearchText();
-        }
-
-        /// <summary>
-        /// Handles the Click event of the btnAddOne control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
         protected void btnAddOne_Click(object sender, EventArgs e)
         {
-            for (int i = lstEventsNotIncluded.Items.Count - 1; i >= 0; i--)
-            {
-                if (lstEventsNotIncluded.Items[i].Selected)
-                {
-                    lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
-                    if (lstEventsNotIncluded.Items[i].Value.Equals(balance_AdjustmentValue))
-                    {
-                        includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-                        List<BucketViewInfo> buckketViewInfo = new List<EBBucketViewInfo>();
-                        buckketViewInfo = GetAllBucketViews();
-                        foreach (var bucketView in buckketViewInfo)
-                        {
-                            includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
-                        }
-                        EnableDisableBuckets(true);
-                        ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-                    }
-                    if (lstEventsNotIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        chkCloseTrip.Checked = true;
-                        chkCloseTrip.Visible = true;
-                    }
-                    includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
-                    lstEventsIncluded.ClearSelection();
-                    lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-                }
-            }
-            ClearSearchText();
+            MoveTripStartEventItems(true, GetLstEventsNotIncluded());
         }
 
-        /// <summary>
-        /// Handles the Click event of the btnAddAll control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
         protected void btnAddAll_Click(object sender, EventArgs e)
         {
-            while (lstEventsNotIncluded.Items.Count != 0)
-            {
-                for (int i = 0; i < lstEventsNotIncluded.Items.Count; i++)
-                {
-                    lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
-                    includedEvents.Add(new TripsModelsRef.TripEvents() { TripEventName = lstEventsNotIncluded.Items[i].Text, TripEventID = Convert.ToInt64(lstEventsNotIncluded.Items[i].Value) });
-                    lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
-                }
-            }
-            includedBucketViews = new List<TripsModelsRef.BucketEvents>();
-            List<BucketViewInfo> buckketViewInfo = GetAllBucketViews();
-            foreach (var bucketView in buckketViewInfo)
-            {
-                includedBucketViews.Add(new TripsModelsRef.BucketEvents { BucketViewID = bucketView.Id, TripBucketViewName = bucketView.DisplayName });
-            }
-            chkCloseTrip.Checked = true;
-            chkCloseTrip.Visible = true;
-            EnableDisableBuckets(true);
-            ApplyBucketEventFilter(new TripsModelsRef.TripStart());
-            ClearSearchText();
+            MoveAllEventItems(true);
         }
-        #endregion
 
-        #region Bucket List Box 
-        protected void imgAddOne_Click(object sender, EventArgs e)
+        protected void btnRemoveOne_Click(object sender, EventArgs e)
         {
-            for (int i = lstBucketsNotIncluded.Items.Count - 1; i >= 0; i--)
-            {
-                if (lstBucketsNotIncluded.Items[i].Selected)
-                {
-                    lstBucketsIncluded.Items.Add(lstBucketsNotIncluded.Items[i]);
-                    includedBucketViews.Add(new TripsModelsRef.BucketEvents() { TripBucketViewName = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt32(lstBucketsNotIncluded.Items[i].Value) });
-                    lstBucketsIncluded.ClearSelection();
-                    lstBucketsNotIncluded.Items.Remove(lstBucketsNotIncluded.Items[i]);
-                }
-            }
-            ClearSearchText();
+            MoveTripStartEventItems(false, GetLstEventsNotIncluded());
         }
 
-        protected void imgAddAll_Click(object sender, EventArgs e)
+        protected void btnRemoveAll_Click(object sender, EventArgs e)
         {
-            while (lstBucketsNotIncluded.Items.Count != 0)
-            {
-                for (int i = 0; i < lstBucketsNotIncluded.Items.Count; i++)
-                {
-                    lstBucketsIncluded.Items.Add(lstBucketsNotIncluded.Items[i]);
-                    includedBucketViews.Add(new TripsModelsRef.BucketEvents() { TripBucketViewName = lstBucketsNotIncluded.Items[i].Text, BucketViewID = Convert.ToInt32(lstBucketsNotIncluded.Items[i].Value) });
-                    lstBucketsNotIncluded.Items.Remove(lstBucketsNotIncluded.Items[i]);
-                }
-            }
-
-            EnableDisableBuckets(true);
-            ClearSearchText();
+            MoveAllEventItems(false);
         }
 
-        protected void imgRemoveOne_Click(object sender, EventArgs e)
+        private ListBox GetLstEventsNotIncluded()
         {
-            for (int i = lstBucketsIncluded.Items.Count - 1; i >= 0; i--)
-            {
-                if (lstBucketsIncluded.Items[i].Selected)
-                {
-                    ListItem item = lstBucketsIncluded.Items[i];
-                    lstBucketsNotIncluded.Items.Add(item);
-                    lstBucketsNotIncluded.ClearSelection();
-                    lstBucketsIncluded.Items.Remove(item);
-                    includedBucketViews.Remove(includedBucketViews.Where(a => a.BucketViewID == Convert.ToInt64(item.Value)).FirstOrDefault());
-                }
-            }
-            ClearSearchText();
+            return lstEventsNotIncluded;
         }
 
-        protected void imgRemoveAll_Click(object sender, EventArgs e)
+        private ListBox GetlstEventsIncluded()
         {
-            while (lstBucketsIncluded.Items.Count != 0)
+            return lstEventsIncluded;
+        }
+
+        private void MoveTripStartEventItems(bool isAdd, ListBox lstEventsNotIncluded)
+        {
+            try
             {
-                for (int i = 0; i < lstBucketsIncluded.Items.Count; i++)
+                ClearSearchText();
+                if (isAdd)// means if you add items to the right box
                 {
-                    lstBucketsNotIncluded.Items.Add(lstBucketsIncluded.Items[i]);
-                    lstBucketsIncluded.Items.Remove(lstBucketsIncluded.Items[i]);
-                    includedBucketViews = new List<TripsModelsRef.BucketEvents>();
+                    for (int i = lstEventsNotIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (lstEventsNotIncluded.Items[i].Selected)
+                        {
+                            if (lstEventsNotIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                chkCloseTrip.Checked = true;
+                                chkCloseTrip.Visible = true;
+                            }
+                            lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
+                            lstEventsIncluded.ClearSelection();
+                            lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
+                        }
+                    }
+                    SortListItems(GetlstEventsIncluded());
+                }
+                else // means if you remove items from the right box and add it back to the left box
+                {
+                    for (int i = lstEventsIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (lstEventsIncluded.Items[i].Selected)
+                        {
+                            if (lstEventsIncluded.Items[i].Value.Equals(checkIn_Value, StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                chkCloseTrip.Checked = false;
+                                chkCloseTrip.Visible = false;
+                            }
+                            lstEventsNotIncluded.Items.Add(lstEventsIncluded.Items[i]);
+                            lstEventsNotIncluded.ClearSelection();
+                            lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
+                        }
+                    }
+                    SortListItems(GetLstEventsNotIncluded());
                 }
             }
-            ClearSearchText();
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
-        #endregion
+
+        private void MoveAllEventItems(bool isAddAll)
+        {
+            try
+            {
+                ClearSearchText();
+                if (isAddAll)// means if you add ALL items to the right box
+                {
+                    for (int i = lstEventsNotIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        lstEventsIncluded.Items.Add(lstEventsNotIncluded.Items[i]);
+                        lstEventsIncluded.ClearSelection();
+                        lstEventsNotIncluded.Items.Remove(lstEventsNotIncluded.Items[i]);
+                    }
+                    chkCloseTrip.Checked = true;
+                    chkCloseTrip.Visible = true;
+                    SortListItems(GetlstEventsIncluded());
+                }
+                else // means if you remove ALL items from the right box and add it back to the left box
+                {
+                    for (int i = lstEventsIncluded.Items.Count - 1; i >= 0; i--)
+                    {
+                        lstEventsNotIncluded.Items.Add(lstEventsIncluded.Items[i]);
+                        lstEventsNotIncluded.ClearSelection();
+                        lstEventsIncluded.Items.Remove(lstEventsIncluded.Items[i]);
+                    }
+                    chkCloseTrip.Checked = false;
+                    chkCloseTrip.Visible = false;
+                    SortListItems(GetLstEventsNotIncluded());
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void SortListItems(ListBox listBoxId)
+        {
+            List<ListItem> list = new List<ListItem>();
+
+            foreach (ListItem li in listBoxId.Items)
+            {
+                list.Add(li);
+            }
+
+            List<ListItem> sorted = list.OrderBy(x => x.Text).ToList();
+
+            listBoxId.Items.Clear();
+            foreach (ListItem li in sorted)
+            {
+                listBoxId.Items.Add(li);
+            }
+        }
 
         #endregion
 
@@ -828,31 +480,31 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
         }
 
-        private TripsModelsRef.TripStart GetTripStartModelData()
+        private TripStart GetTripStartModelData()
         {
-            ATI.Loyalty.WebApp.Entity.SessionInfo sessionInfo = null;
+            Entity.SessionInfo sessionInfo;
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                _ = (Entity.SessionInfo)Session[USER_SESSION_DATA];
             }
 
-            TripsModelsRef.TripStart tripStart = new TripsModelsRef.TripStart();
+            TripStart tripStart = new TripStart();
 
 
             if (Session[USER_SESSION_DATA] != null)
             {
-                sessionInfo = (ATI.Loyalty.WebApp.Entity.SessionInfo)Session[USER_SESSION_DATA];
+                sessionInfo = (Entity.SessionInfo)Session[USER_SESSION_DATA];
                 tripStart.CreatedBy = sessionInfo.LoginName;
                 tripStart.CreatedDate = DateTime.Now.ToString();
             }
 
             //Get selected event list
-            var tripEventsList = new List<TripsModelsRef.TripEvents>();
+            var tripEventsList = new List<TripEvents>();
             foreach (ListItem item in lstEventsIncluded.Items)
             {
                 if (long.TryParse(item.Value, out long tripEventId))
@@ -861,32 +513,23 @@ namespace ATI.Loyalty.WebApp
                     {
                         tripStart.CloseAtCheckout = chkCloseTrip.Checked;
                     }
-                    tripEventsList.Add(new TripsModelsRef.TripEvents() { TripEventID = tripEventId });
-                }
-            }
-
-            //Get selected bucket list
-            var tripBucketList = new List<TripsModelsRef.BucketEvents>();
-            foreach (ListItem item in lstBucketsIncluded.Items)
-            {
-                if (int.TryParse(item.Value, out int tripBucketId))
-                {
-                    tripBucketList.Add(new TripsModelsRef.BucketEvents() { BucketViewID = tripBucketId });
+                    tripEventsList.Add(new TripEvents() { TripEventID = tripEventId });
                 }
             }
 
             tripStart.TripsEvents = tripEventsList;
-            tripStart.BucketEvents = tripBucketList;
+            tripStart.BucketEvents = new List<BucketEvents>();
 
             return tripStart;
         }
+
         #endregion
 
         #region " API Functions "
 
-        private TripsModelsRef.TripStart GetTripStartDetailsFromAPIById(long selectedTripID)
+        private TripStart GetTripStartDetailsFromAPIById(long selectedTripID)
         {
-            TripsModelsRef.TripStart tripStart = new TripsModelsRef.TripStart();
+            TripStart tripStart = new TripStart();
             if (selectedTripID > 0)
             {
                 tripStart = ApiHelper.RestApiAccess.GetTripStartById(selectedTripID);
@@ -894,16 +537,15 @@ namespace ATI.Loyalty.WebApp
             return tripStart;
         }
 
-        private long InsertUpdateTripStartData(TripsModelsRef.TripStart tripStart, long selectedTripID, bool isCreateOnly)
+        private void InsertUpdateTripStartData(TripStart tripStart, long selectedTripID, bool isCreateOnly)
         {
-            long result = -1;
+            long result = 0;
             tripStart.TripId = selectedTripID;
             if (isCreateOnly)
             {
                 result = ApiHelper.RestApiAccess.CreateTripStart(tripStart);
                 hdnSelectedTripId.Value = selectedTripID.ToString();
                 uc_ManageTripTabs.DoLinkActivation("btnTripCriteria");
-
             }
             else if (!isCreateOnly)
             {
@@ -922,8 +564,8 @@ namespace ATI.Loyalty.WebApp
                 lstTrips_SelectedIndexChanged(null, null);
                 lblErrorMsg.Text = Localize("TripStart_Save_Msg");
                 lblErrorMsg.ForeColor = System.Drawing.Color.Green;
+
             }
-            return result;
         }
 
         #endregion
