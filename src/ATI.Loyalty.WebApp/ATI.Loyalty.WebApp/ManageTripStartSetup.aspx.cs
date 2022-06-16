@@ -487,22 +487,8 @@ namespace ATI.Loyalty.WebApp
 
         private TripStart GetTripStartModelData()
         {
-            Entity.SessionInfo sessionInfo;
-            if (Session[USER_SESSION_DATA] != null)
-            {
-                _ = (Entity.SessionInfo)Session[USER_SESSION_DATA];
-            }
-
             TripStart tripStart = new TripStart();
-
-
-            if (Session[USER_SESSION_DATA] != null)
-            {
-                sessionInfo = (Entity.SessionInfo)Session[USER_SESSION_DATA];
-                tripStart.CreatedBy = sessionInfo.LoginName;
-                tripStart.CreatedDate = DateTime.Now.ToString();
-            }
-
+           
             //Get selected event list
             var tripEventsList = new List<TripEvents>();
             foreach (ListItem item in lstEventsIncluded.Items)
@@ -518,7 +504,6 @@ namespace ATI.Loyalty.WebApp
             }
 
             tripStart.TripsEvents = tripEventsList;
-            tripStart.BucketEvents = new List<BucketEvents>();
 
             return tripStart;
         }
