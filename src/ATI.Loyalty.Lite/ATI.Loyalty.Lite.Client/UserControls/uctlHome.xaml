@@ -309,13 +309,13 @@
                                                     <Border Height="25" Width="25" Background="#ABEBC6" Margin="5" Name="brdCommentCount" Visibility="Collapsed" MouseLeftButtonUp="brdCommentCount_MouseLeftButtonUp">
                                                         <TextBlock Name="CommentCount"  HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold"></TextBlock>
                                                     </Border>
-                                                    <Border Height="25" Width="25" Background="#D7BDE2" Margin="5" Name="brdCr" Visibility="Collapsed">
+                                                    <Border Height="25" Width="25" Background="#7B1FA2" Margin="5" Name="brdCr" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Cr"  FontWeight="Bold" MouseLeftButtonUp="CR_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#7DCEA0" Margin="5" Name="brdTr" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Tr"  FontWeight="Bold" MouseLeftButtonUp="TR_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
-                                                    <Border Height="25" Width="25" Background="#7B1FA2" Margin="5" Name="brdLt" Visibility="Collapsed">
+                                                    <Border Height="25" Width="25" Background="#D7BDE2" Margin="5" Name="brdLt" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="LT"  FontWeight="Bold" MouseLeftButtonUp="LT_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#FFCC80" Margin="5" Name="inComProfile" Visibility="Collapsed">

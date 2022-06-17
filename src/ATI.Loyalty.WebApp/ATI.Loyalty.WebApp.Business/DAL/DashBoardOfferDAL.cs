@@ -13,6 +13,7 @@ using Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Business.Utilities;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using System.Transactions;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -653,27 +654,30 @@ namespace ATI.Loyalty.WebApp.Business
 
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
-            dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulkUpload_Ins);
             try
             {
-                db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, patronOffer.OfferMasterId);
-                db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, patronOffer.PlayerIds);
-                db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, patronOffer.PlayerMode);
-                db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, patronOffer.OutletId);
-                db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, patronOffer.GamingDate);
-                db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, patronOffer.TransactionDate);
-                db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, patronOffer.Quantity);
-                db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, patronOffer.Amount);
-                db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, patronOffer.Memo);
-                db.AddInParameter(dbCommand, "@Status", DbType.Int64, patronOffer.Status);
-                db.AddInParameter(dbCommand, "@UserID", DbType.AnsiString, patronOffer.UserId);
-                db.AddInParameter(dbCommand, "@Source", DbType.String, Entity.StaticGlobalValues._source);
-                db.AddInParameter(dbCommand, "@AssignmentSource", DbType.String,patronOffer.AssignmentSource);
-                db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, patronOffer.SourcePropertyId);
-                db.AddInParameter(dbCommand, "@AuthorizerID", DbType.String, patronOffer.AuthorizerId);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulkUpload_Ins);
+                    db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, patronOffer.OfferMasterId);
+                    db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, patronOffer.PlayerIds);
+                    db.AddInParameter(dbCommand, "@PlayerMod", DbType.Int32, patronOffer.PlayerMode);
+                    db.AddInParameter(dbCommand, "@OutletID", DbType.Int64, patronOffer.OutletId);
+                    db.AddInParameter(dbCommand, "@GamingDate", DbType.AnsiString, patronOffer.GamingDate);
+                    db.AddInParameter(dbCommand, "@TransactionDate", DbType.DateTime, patronOffer.TransactionDate);
+                    db.AddInParameter(dbCommand, "@Quantity", DbType.Int64, patronOffer.Quantity);
+                    db.AddInParameter(dbCommand, "@GrossAmount", DbType.Decimal, patronOffer.Amount);
+                    db.AddInParameter(dbCommand, "@Memo", DbType.AnsiString, patronOffer.Memo);
+                    db.AddInParameter(dbCommand, "@Status", DbType.Int64, patronOffer.Status);
+                    db.AddInParameter(dbCommand, "@UserID", DbType.AnsiString, patronOffer.UserId);
+                    db.AddInParameter(dbCommand, "@Source", DbType.String, Entity.StaticGlobalValues._source);
+                    db.AddInParameter(dbCommand, "@AssignmentSource", DbType.String, patronOffer.AssignmentSource);
+                    db.AddInParameter(dbCommand, "@sourcePropertyID", DbType.Int64, patronOffer.SourcePropertyId);
+                    db.AddInParameter(dbCommand, "@AuthorizerID", DbType.String, patronOffer.AuthorizerId);
 
-                ds = db.ExecuteDataSet(dbCommand);
-
+                    ds = db.ExecuteDataSet(dbCommand);
+                    scope.Complete();
+                }
             }
             catch (Exception ex)
             {
@@ -699,20 +703,24 @@ namespace ATI.Loyalty.WebApp.Business
 
             DbCommand dbCommand = null;
             DataSet ds = new DataSet();
-            dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulk_upd);
             try
             {
-                db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
-                db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
-                db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
-                db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
-                db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
-                db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
-                db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    dbCommand = db.GetStoredProcCommand(OFR_USP_PlayerOfferBulk_upd);
 
-                ds = db.ExecuteDataSet(dbCommand);
+                    db.AddInParameter(dbCommand, "@PlayerIDs", SqlDbType.Structured, playerIds);
+                    db.AddInParameter(dbCommand, "@OfferMasterID", DbType.Int64, offerMasterId);
+                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, updatedBy);
+                    db.AddInParameter(dbCommand, "@source", DbType.String, StaticGlobalValues._source);
+                    db.AddInParameter(dbCommand, "@sourcePropertyId", DbType.Int64, sourcePropertyID);
+                    db.AddInParameter(dbCommand, "@userID", DbType.String, updatedBy);
+                    db.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerID);
+                    db.AddInParameter(dbCommand, "@assignmentSource", DbType.String, assignmentSource);
 
+                    ds = db.ExecuteDataSet(dbCommand);
+                    scope.Complete();
+                }
             }
             catch (Exception ex)
             {
