@@ -408,36 +408,23 @@ namespace QuickMerge.UnitTest.Business
         public void Test_IsPlayerCreditOrLimited_WhenVictimPlayerIsCreditAndLimited()
         {
             // Arrange
-            DataSet result = GetCreditLimitedDataSet();
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Returns(result);
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string> { "Credit", "Credit Limited" });
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string> ());
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
 
             // Act and Assert
             Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
-            Assert.AreEqual(error, "Merge cannot be performed for Credit/Limited Player");
+            Assert.AreEqual(error, "Merge cannot be performed for Credit/Credit Limited Player");
         }
 
         [TestMethod]
-        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited()
+        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited_WithMergePermission()
         {
             // Arrange
-            DataSet result = GetCreditLimitedDataSet();
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(12, It.IsAny<string>())).Returns(result);
-            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
-            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
-
-            // Act and Assert
-            Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
-            Assert.AreEqual(error, "Merge cannot be performed for Credit/Limited Player");
-        }
-
-        [TestMethod]
-        public void Test_IsPlayerCreditOrLimited_WhenBothPlayersAreNotCreditAndLimited()
-        {
-            // Arrange
-            DataSet result = GetCreditLimitedDataSet("A", "B");
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(12, It.IsAny<string>())).Returns(result);
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>{ "Credit", "Credit Limited" });
+            App.CanMergeCreditLimitedPlayer = true;
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
 
@@ -446,20 +433,33 @@ namespace QuickMerge.UnitTest.Business
             Assert.IsNull(error);
         }
 
-        private DataSet GetCreditLimitedDataSet(string cRowData = "C", string lRowData = "L")
+        [TestMethod]
+        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited_NoMergePermission()
         {
-            DataSet dataSet = new DataSet();
-            DataTable dataTable = new DataTable();
-            DataColumn column = new DataColumn("ExternalFlagValue", typeof(string));
-            dataTable.Columns.Add(column);
-            var cRow = dataTable.NewRow();
-            cRow[column] = cRowData;
-            var lRow = dataTable.NewRow();
-            lRow[column] = lRowData;
-            dataTable.Rows.Add(cRow);
-            dataTable.Rows.Add(lRow);
-            dataSet.Tables.Add(dataTable);
-            return dataSet;
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>{ "Credit", "Credit Limited" });
+            App.CanMergeCreditLimitedPlayer = false;
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+
+            // Act and Assert
+            Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
+            Assert.AreEqual(error, "User does not have permission to Merge Credit/Credit Limited Player");
+        }
+
+        [TestMethod]
+        public void Test_IsPlayerCreditOrLimited_WhenBothPlayersAreNotCreditAndLimited()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>());
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+
+            // Act and Assert
+            Assert.IsFalse(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
+            Assert.IsNull(error);
         }
 
         /// <summary>
