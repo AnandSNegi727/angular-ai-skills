@@ -176,6 +176,11 @@ namespace ATI.Loyalty.WebApp
                 {
                     tripPeriodMappingAttributeValues.Value1 = FindTextBoxValue(textBoxId);
                 }
+                else
+                {
+                    TextBox textBox = ucComparisonPeriods.FindControl(textBoxId) as TextBox;
+                    textBox.Text = string.Empty;
+                }
             }
             return tripPeriodMappingAttributeValues;
         }
