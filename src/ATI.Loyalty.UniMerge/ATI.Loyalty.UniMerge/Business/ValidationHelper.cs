@@ -197,10 +197,10 @@ namespace QuickMerge.Business
             var survivorPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(survivorPlayerInfo.PlayerId);
 
             victimPlayerInfo.IsCredit = victimPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
-            victimPlayerInfo.IsLimited = victimPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            victimPlayerInfo.IsLimited = victimPlayerFlagTypes.Contains(PlayerFlagType.CreditLimited.GetDescription());
             
             survivorPlayerInfo.IsCredit = survivorPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
-            survivorPlayerInfo.IsLimited = survivorPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            survivorPlayerInfo.IsLimited = survivorPlayerFlagTypes.Contains(PlayerFlagType.CreditLimited.GetDescription());
             
             errorMessage = null;
             if (victimPlayerInfo.IsCredit || victimPlayerInfo.IsLimited)
