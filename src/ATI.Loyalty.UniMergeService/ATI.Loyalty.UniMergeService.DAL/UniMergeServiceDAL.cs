@@ -20,6 +20,7 @@ using ATI.Loyalty.UniMergeService.Shared;
 using ATI.Loyalty.Utility;
 using ATI.Loyalty.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using ATI.Loyalty.Common.Data.DAL;
 
 namespace OasisLoyalty.UniMergeService.DAL
 {
@@ -339,8 +340,10 @@ namespace OasisLoyalty.UniMergeService.DAL
         private const string ISSUCCESS = "@IsSuccess";
         private const string USER = "@User";
         private const string USP_PLAYERWALLETFLAGVALIDATE_SEL = "dbo.usp_PlayerWalletFlagValidate_sel";
+        private const string USP_UC_PLAYERLINK_GET = "dbo.usp_uc_Playerlink_get";
         private const string WALLETFLAGVALUE = "@WalletFlagValue";
         private const string PLAYERWALLETACCOUNTEXISTS = "PlayerWalletAccountExists";
+        private const string GETLINKEDPLAYERACCOUNTS = "GetLinkedPlayerAccounts";
         #endregion
         public int CommandTimeout { get { return Properties.Settings.Default.USP_UC_PL_PLAYERMERGE_PLAY; } }
         #region IUniMergeServiceDAL Methods     
@@ -3843,6 +3846,53 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
             return returnvalue;
         }
+
+        /// <summary>
+        /// Retrieves the list of player id's which are linked to the passed in player id
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive the linked players</param>
+        /// <returns>list of player ids which are linked to the passed in player</returns>
+        public List<long> GetLinkedPlayerAccounts(long playerId)
+        {
+            var linkedPlayerIDs = new List<long>();
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(LOYALTY_DB);
+            DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PLAYERLINK_GET);
+
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            try
+            {
+                var ds = db.ExecuteDataSet(dbCommand);
+                linkedPlayerIDs = ds?.Tables[0]?.AsEnumerable().Select(x => x.Field<long>("PlayerId")).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(GETLINKEDPLAYERACCOUNTS, UNIMERGE_MERGE_DAL, ex.ToString());
+            }
+            return linkedPlayerIDs;
+        }
+
+        /// <summary>
+        /// Retrieves the list of player flag types corresponding to the passed in player id
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive the linked players</param>
+        /// <returns>list of player ids which are linked to the passed in player</returns>
+        public List<string> GetPlayerFlagTypes(long playerId)
+        {
+            var playerFlags = new List<string>();
+            try
+            {
+                var _playerFlagDAL = new PlayerFlagDAL();
+                playerFlags = _playerFlagDAL.GetPlayerFlagTypes(playerId);
+            }
+            catch (Exception ex)
+            {
+                ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, UNIMERGE_MERGE_DAL, ex.Message);
+            }
+            return playerFlags;
+        }
+
         #endregion
     }
 }

@@ -19,7 +19,7 @@ namespace ATI.Loyalty.UniMerge.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -70,7 +70,7 @@ namespace ATI.Loyalty.UniMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Merge cannot be performed for Credit/Limited Player.
+        ///   Looks up a localized string similar to Merge cannot be performed for Credit/Credit Limited Player.
         /// </summary>
         internal static string CreditAndLimitedErrorMessage {
             get {
@@ -79,11 +79,20 @@ namespace ATI.Loyalty.UniMerge.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unmerge cannot be performed for Credit/Limited Player.
+        ///   Looks up a localized string similar to Unmerge cannot be performed for Credit/Credit Limited Player.
         /// </summary>
         internal static string CreditAndLimitedErrorMessage_Unmerge {
             get {
                 return ResourceManager.GetString("CreditAndLimitedErrorMessage_Unmerge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User does not have permission to Merge Credit/Credit Limited Player.
+        /// </summary>
+        internal static string CreditAndLimitedNoPermissionErrorMessage {
+            get {
+                return ResourceManager.GetString("CreditAndLimitedNoPermissionErrorMessage", resourceCulture);
             }
         }
         
@@ -147,6 +156,15 @@ namespace ATI.Loyalty.UniMerge.Properties {
         internal static string PromoAccountFrozenMessage {
             get {
                 return ResourceManager.GetString("PromoAccountFrozenMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Players linked to each other cannot be merged.
+        /// </summary>
+        internal static string VictimSurvivorLinkedErrorMessage {
+            get {
+                return ResourceManager.GetString("VictimSurvivorLinkedErrorMessage", resourceCulture);
             }
         }
         

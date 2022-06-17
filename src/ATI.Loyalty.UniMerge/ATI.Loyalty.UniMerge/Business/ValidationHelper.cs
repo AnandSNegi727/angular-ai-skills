@@ -2,6 +2,7 @@
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Common;
@@ -192,65 +193,42 @@ namespace QuickMerge.Business
         /// </returns>
         public bool IsPlayerCreditOrLimited(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
         {
-            var dsEnrollmentType = _serviceClient.GetPlayerExternalFlags(victimPlayerInfo.PlayerId, ACCOUNT_TYPE);
-            if (dsEnrollmentType != null && dsEnrollmentType.Tables[0].Rows.Count > 0)
-            {
-                foreach (DataRow row in dsEnrollmentType.Tables[0].Rows)
-                {
-                    if (Convert.ToString(row[EXTERNAL_FLAG_VALUE]).Equals(CREDIT, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        victimPlayerInfo.IsCredit = true;
-                    }
-                    if (Convert.ToString(row[EXTERNAL_FLAG_VALUE]).Equals(LIMITED, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        victimPlayerInfo.IsLimited = true;
-                    }
-                }
-            }
+            var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
+            var survivorPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(survivorPlayerInfo.PlayerId);
 
+            victimPlayerInfo.IsCredit = victimPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            victimPlayerInfo.IsLimited = victimPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            
+            survivorPlayerInfo.IsCredit = survivorPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            survivorPlayerInfo.IsLimited = survivorPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
+            
             errorMessage = null;
             if (victimPlayerInfo.IsCredit || victimPlayerInfo.IsLimited)
             {
-                if (!App.CanMergeCreditLimitedPlayer)
-                {
-                    _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
-                                                                survivorPlayerInfo.PlayerId,
-                                                                App.CurrentUserId,
-                                                                App.UserDefaultPropId,
-                                                                String.Format(ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
+                                                            survivorPlayerInfo.PlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            string.Format(errorMessage, victimPlayerInfo.UniversalPlayerId),
+                                                            -1,
+                                                            (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                return true;
 
-                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
-                    return true;
-                }
-            }
-
-            dsEnrollmentType = _serviceClient.GetPlayerExternalFlags(survivorPlayerInfo.PlayerId, ACCOUNT_TYPE);
-            if (dsEnrollmentType != null && dsEnrollmentType.Tables[0].Rows.Count > 0)
-            {
-                foreach (DataRow row in dsEnrollmentType.Tables[0].Rows)
-                {
-                    if (Convert.ToString(row[EXTERNAL_FLAG_VALUE]).Equals(CREDIT, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        survivorPlayerInfo.IsCredit = true;
-                    }
-                    if (Convert.ToString(row[EXTERNAL_FLAG_VALUE]).Equals(LIMITED, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        survivorPlayerInfo.IsLimited = true;
-                    }
-                }
             }
 
             if (survivorPlayerInfo.IsCredit || survivorPlayerInfo.IsLimited)
             {
                 if (!App.CanMergeCreditLimitedPlayer)
                 {
+                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedNoPermissionErrorMessage;
                     _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
                                                                 survivorPlayerInfo.PlayerId,
                                                                 App.CurrentUserId,
                                                                 App.UserDefaultPropId,
-                                                                String.Format(ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage, victimPlayerInfo.UniversalPlayerId),-1, (Int16)CoreCommonEnums.ApplicationType.UniMerge);
-
-                    errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
+                                                                string.Format(errorMessage, victimPlayerInfo.UniversalPlayerId),
+                                                                -1,
+                                                                (Int16)CoreCommonEnums.ApplicationType.UniMerge);
                     return true;
                 }
             }
@@ -509,6 +487,26 @@ namespace QuickMerge.Business
             }
             return playerWalletAccountExists;
         }
+
+        public bool IsVictimPlayerLinkedToSurvivor(long victimPlayerId, long survivorPlayerId, out string errorMessage, string mergeAction = "", long? mergeSessionId = null)
+        {
+            bool isVictimPlayerLinkedToSurvivor = false;
+            errorMessage = string.Empty;
+
+            var linkedPlayers = _serviceClient.GetLinkedPlayerAccounts(victimPlayerId);
+            isVictimPlayerLinkedToSurvivor = linkedPlayers.Contains(survivorPlayerId);
+            if (isVictimPlayerLinkedToSurvivor)
+            {
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.VictimSurvivorLinkedErrorMessage;
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
+                                                            survivorPlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
+            }
+            return isVictimPlayerLinkedToSurvivor;
+        }
+
         #endregion
     }
 }
