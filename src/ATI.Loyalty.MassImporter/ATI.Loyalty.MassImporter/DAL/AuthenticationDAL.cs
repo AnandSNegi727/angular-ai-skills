@@ -111,6 +111,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         App.IsDAPOVERRIDEGranted = permissions.Contains(GlobalConstants.DAP_OVERRIDE);
                         App.IsPrivateAwardUpload = permissions.Contains(GlobalConstants.PRIVATEAWARDUPLOAD);
                         App.IsPrivateAwardAssignGranted = permissions.Contains(GlobalConstants.ASSIGNBULKPRIVATEAWARD);
+                        App.IsEditCreditAccount = permissions.Contains(GlobalConstants.EDITCREDITACCOUNT);
                     }
                 }
             }
