@@ -835,6 +835,13 @@ namespace QuickMerge.ViewModel
                                 result = false;
                             }
                             #endregion
+
+                            #region Victim and Survivor Players Are Linked Together
+                            if (helper.IsVictimPlayerLinkedToSurvivor(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
                         }
                         else
                         {
