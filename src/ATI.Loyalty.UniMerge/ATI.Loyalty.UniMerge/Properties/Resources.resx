@@ -121,10 +121,13 @@
     <value>{0}  is having Frozen Bucket(s).</value>
   </data>
   <data name="CreditAndLimitedErrorMessage" xml:space="preserve">
-    <value>Merge cannot be performed for Credit/Limited Player</value>
+    <value>Merge cannot be performed for Credit/Credit Limited Player</value>
   </data>
   <data name="CreditAndLimitedErrorMessage_Unmerge" xml:space="preserve">
-    <value>Unmerge cannot be performed for Credit/Limited Player</value>
+    <value>Unmerge cannot be performed for Credit/Credit Limited Player</value>
+  </data>
+  <data name="CreditAndLimitedNoPermissionErrorMessage" xml:space="preserve">
+    <value>User does not have permission to Merge Credit/Credit Limited Player</value>
   </data>
   <data name="ExpiredTierMessage" xml:space="preserve">
     <value>Survivor or Victim account has an expired Tier.</value>
@@ -146,6 +149,9 @@
   </data>
   <data name="PromoAccountFrozenMessage" xml:space="preserve">
     <value>{0} is in Frozen Promo Account status.</value>
+  </data>
+  <data name="VictimSurvivorLinkedErrorMessage" xml:space="preserve">
+    <value>Players linked to each other cannot be merged</value>
   </data>
   <data name="WalletErrorMessage" xml:space="preserve">
     <value>Action not allowed due to Account Status - Wallet</value>
