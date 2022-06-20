@@ -39,7 +39,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlRatingType;
+        protected global::System.Web.UI.WebControls.ListBox ddlRatingType;
 
         /// <summary>
         /// lblProperty control.
@@ -57,7 +57,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlPropertyTrip;
+        protected global::System.Web.UI.WebControls.ListBox ddlPropertyTrip;
 
         /// <summary>
         /// btnTripData control.
@@ -121,5 +121,14 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkExportData;
+
+        /// <summary>
+        /// hdnTripPrdAttributeType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnTripPrdAttributeType;
     }
 }

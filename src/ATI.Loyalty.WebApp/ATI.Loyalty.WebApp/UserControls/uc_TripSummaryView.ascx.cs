@@ -19,13 +19,32 @@ using System.Linq;
 namespace ATI.Loyalty.WebApp.UserControls
 {
     public partial class uc_TripSummaryView : BaseUserControl
-    {       
+    {
+        #region Variables, Constants and ViewState
+        private long PlayerId = 0;
+        private int SessionUserId
+        {
+            get
+            {
+                return Convert.ToInt32(Session["LoginUserId"]);
+            }
+        }
 
+        #endregion
         protected void Page_Load(object sender, EventArgs e)
         {
-            BindRatingTypes();
-            BindPropertyGroup();
-            GenerateTripNewGrid();
+            if(!IsPostBack)
+            {
+                string PlayerId = "0";
+                if ((this.Parent.FindControl("hdnPlayerID") as HiddenField) != null)
+                {
+                    PlayerId = (this.Parent.FindControl("hdnPlayerID") as HiddenField).Value;
+                }
+                this.PlayerId = Convert.ToInt64(PlayerId);                
+                BindRatingTypes();
+                BindPropertyGroup();
+                GenerateTripNewGrid();
+            }           
         }
 
         private void BindPropertyGroup()
@@ -97,6 +116,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "TripData";
             string popupHeight = "400px";
 
+            Session["TripDataPointType"] = "S";
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
 
@@ -110,6 +130,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "ComparisionPeriods";
             string popupHeight = "400px";
 
+            Session["TripPrdAttributeType"] = "S";
+            Session["ShowPopertyRatingPanel"] = false;
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
 

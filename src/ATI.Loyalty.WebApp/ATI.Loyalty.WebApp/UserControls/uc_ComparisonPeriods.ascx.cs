@@ -19,6 +19,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
         public char TripPrdAttributeType { get; set; }
+        public bool ShowPropertyRatingPanel { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -26,11 +27,15 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ResetControls();
                 GetTripViewForEnterpriseLevel();
+                if(!ShowPropertyRatingPanel)
+                {
+                    pnlRatingProperty.Visible = false;
+                }
             }
         }
         private void GetTripViewForEnterpriseLevel()
         {
-            if(pnlComparisonPreiodsHeaders.Visible)
+            if(pnlRatingProperty.Visible)
             {
                 BindPropertyGroup();
                 BindRatingTypes();

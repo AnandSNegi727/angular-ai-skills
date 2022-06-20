@@ -13,7 +13,7 @@
 <div class="row">
     <div class="col-12 col-md-12 col-sm-12">
         <div>
-            <asp:Panel ID="pnlComparisonPreiodsHeaders" Visible="true" runat="server">
+            <asp:Panel ID="pnlRatingProperty" Visible="true" runat="server">
             <div class="row form-group" >
                 <div class="col-4 col-md-4">
                     <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>

@@ -70,11 +70,11 @@
                     <div class="row form-group ml-2" style="font-size: small">
                         <div class="col-2 col-md-2">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
-                            <asp:DropDownList ID="ddlRatingType" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
+                            <asp:ListBox ID="ddlRatingType" SelectionMode="Multiple" CssClass="form-control form-control-sm" runat="server"></asp:ListBox>
                         </div>
                         <div class="col-2 col-md-2">
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
-                            <asp:DropDownList ID="ddlPropertyTrip" runat="server" CssClass="form-control form-control-sm"></asp:DropDownList>
+                            <asp:ListBox ID="ddlPropertyTrip" SelectionMode="Multiple" runat="server" CssClass="form-control form-control-sm"></asp:ListBox>
                         </div>
                         <div class="col-2 col-md-2 p-3">
                             <div class="btn-group btn-group-sm ml-5">
@@ -131,7 +131,56 @@
     </div>
 </div>
 
-
+<asp:HiddenField ID="hdnTripPrdAttributeType" runat="server" />
 <script type="text/javascript">
+$(document).ready(function () {
+        RenderMultiSelectDropDown();
+        $("#<%=ddlPropertyTrip.ClientID%>").multiselect('updateButtonText');
+        $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
+    });
 
+    // Getting called after page postback
+    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+    function EndRequestHandler(sender, args) {
+        RenderMultiSelectDropDown();
+    }
+
+    function RenderMultiSelectDropDown() {
+
+        $('#<%=ddlPropertyTrip.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            selectAllNumber: true,
+            includeSelectAllOption: true,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Properties',
+            selectAllText: 'Select All'
+        });
+
+        $('#<%=ddlRatingType.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            selectAllNumber: true,
+            includeSelectAllOption: true,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select Rating Type----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Rating Types',
+            selectAllText: 'Select All'
+        });
+    }
+
+    function minmax(value, min, max) {
+        if (parseInt(value) < min || isNaN(parseInt(value)))
+            return "";
+        else if (parseInt(value) > max)
+            return max;
+        else return value;
+    }
 </script>
