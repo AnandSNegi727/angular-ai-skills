@@ -8537,6 +8537,34 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
+        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        [OperationBehavior]
+        public bool GetPlayer_PBTCashAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = _dataAccessLayer.GetPlayer_PBTCashAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Gets all properties.
         /// </summary>
         /// <param name="PropertyID">The property identifier.</param>
