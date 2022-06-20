@@ -21,6 +21,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
+using System.Linq;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -2159,6 +2160,52 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             _logger.Info("UniMergeWebService - PlayerWalletAccountExists - End");
             return playerWalletAccountExists;
         }
+
+        /// <summary>
+        /// Retrieves the list of player id's which are linked to the passed in player id
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive the linked players</param>
+        /// <returns>list of player ids which are linked to the passed in player</returns>
+        public List<long> GetLinkedPlayerAccounts(long playerId)
+        {
+            var linkedPlayerIDs = new List<long>();
+
+            try
+            {
+                linkedPlayerIDs = _uniMergeServiceDAL.GetLinkedPlayerAccounts(playerId);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+            _logger.Info("UniMergeWebService - GetLinkedPlayerAccounts - End");
+            return linkedPlayerIDs;
+        }
+
+        /// <summary>
+        /// Retrieves the list of player flag types corresponding to the passed in player id
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive the linked players</param>
+        /// <returns>list of player ids which are linked to the passed in player</returns>
+        public List<string> GetPlayerFlagTypes(long playerId)
+        {
+            _logger.Info("UniMergeWebService - GetPlayerFlagTypes - Start");
+            _logger.Log(string.Format("GetPlayerFlagTypes Request PlayerID= {0}", playerId));
+            var playerFlags = new List<string>();
+            try
+            {
+                playerFlags = _uniMergeServiceDAL.GetPlayerFlagTypes(playerId);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex.ToString());
+            }
+
+            _logger.Log(string.Format("GetPlayerFlagTypes Response {0}", ListToString(playerFlags)));
+            _logger.Info("UniMergeWebService - GetPlayerFlagTypes - End");
+            return playerFlags;
+        }
+
         #endregion
 
         #region Private Methods
@@ -2172,6 +2219,22 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
             string _data = string.Empty;
             if (ds != null && ds.Tables.Count > 0)
                 _data = JsonConvert.SerializeObject(ds.Tables[0]);
+            return _data;
+        }
+
+
+        /// <summary>
+        /// Serializes a list to a string form
+        /// </summary>
+        /// <typeparam name="T">can be any primitive</typeparam>
+        /// <param name="list">list to be serialized</param>
+        /// <returns>a serialized string</returns>
+        private string ListToString<T>(IList<T> list) 
+            where T : class
+        {
+            string _data = string.Empty;
+            if (list != null && list.Any())
+                _data = JsonConvert.SerializeObject(list);
             return _data;
         }
 
