@@ -1951,6 +1951,30 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
+        /// Gets the player PBTCash flag.
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns></returns>
+        public static bool IsPlayerHavingPBTCash(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                if (playerID != 0)
+                {
+                    var playerFlags = GetPlayerFlagTypes(playerID);
+                    result = !playerFlags.IsNullOrEmpty()
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(System.Reflection.MethodBase.GetCurrentMethod().Name, "EnrollmentDAL", ex.Message);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Gets the player hotel is logged in.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
