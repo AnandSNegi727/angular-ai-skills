@@ -14,6 +14,8 @@ using System.Reflection;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CommonShared = ATI.Loyalty.Common.Shared;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -109,7 +111,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         SettingKey = AppConstants.SummaryViewPropertySettingKey,
                         SettingValue = propertyId.PropertyId.ToString(),
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
             }
             foreach (var ratingId in ratingIds)
@@ -120,7 +122,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         SettingKey = AppConstants.SummaryViewRatingSettingKey,
                         SettingValue = ratingId.RatingId.ToString(),
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
             }
 
@@ -131,7 +133,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         SettingKey = AppConstants.SummaryViewPrecisionSettingKey,
                         SettingValue = precission,
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
 
             tripSummaryView.CreatedBy = SessionUserId;
@@ -197,7 +199,7 @@ namespace ATI.Loyalty.WebApp
                         IsVisibleOnUI = true,
                         SortOrder = (byte)(i + 1),
                         TripDataPointID = Convert.ToByte(lstBoxDataPoint.Items[i].Value),
-                        TripDataPointType = AppConstants.SummaryViewIdentifier.ToString()
+                        TripDataPointType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER.ToString()
                     });
                 }
             }

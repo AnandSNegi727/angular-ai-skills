@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string DashBoard_Offer = "DashBoardOffer.aspx.cs";
         internal const string Warning = "WARNING!";
         internal const string Void = "Void";
-        internal const string User_SessionData = "UserSessionData";        
+        internal const string User_SessionData = "UserSessionData";
         internal const string Description = "description";
         internal const string Assigned = "Assigned";
         internal const string Active_Upr = "ACTIVE";
@@ -163,7 +163,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string SummaryViewPropertySettingKey = "Property";
         public const string SummaryViewRatingSettingKey = "RatingType";
         public const string SummaryViewPrecisionSettingKey = "Precision";
-        public const char SummaryViewIdentifier = 'S';
+
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
         public const int MaxMonthAllowed = 18;
@@ -173,12 +173,28 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
 
-        public const char DetailViewIdentifier = 'D';
         public const int DetailViewMaxDataPointAllowed = 20;
         public const int DetailViewMaxLastTripAllowed = 999;
         public const int DetailViewMaxLastDaysAllowed = 550;
         public const int DetailViewMaxLastMonthAllowed = 18;
 
+
+        #endregion
+
+
+        #region "Trip Detailed grid view "
+
+        public const string ActualWinLoss = "Actual Win/Loss";
+        public const string Spend = "Spend";
+        public const string ADS = "ADS";
+        public const string Theo = "Theo";
+        public const string AvgDailyTheo = "Avg Daily Theo";
+        public const string AvgDailyWin = "Avg Daily Win";
+        public const string TimePlayed = "Time Played";
+        public const string CoinIn = "Coin In";
+        public const string BuyIn = "Buy In";
+        public const string AverageBet = "Average Bet";
+        public const string Jackpot = "Jackpot";
 
         #endregion
     }

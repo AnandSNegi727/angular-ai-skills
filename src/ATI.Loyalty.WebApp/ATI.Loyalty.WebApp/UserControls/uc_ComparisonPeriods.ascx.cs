@@ -13,6 +13,7 @@ using ATI.Loyalty.WebApp.App_Constants;
 using BUSINESS.ExtendedBucketModels;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using System.Web.UI;
+using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -478,7 +479,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             TripSummaryView tripSummaryView = null;
             try
             {
-                tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
             }
             catch (Exception ex)
             {

@@ -15,6 +15,8 @@ using System.Reflection;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.WebApp.App_Constants;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using CommonShared = ATI.Loyalty.Common.Shared;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -66,7 +68,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 _ = new TripDetailedView();
-                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(AppConstants.DetailViewIdentifier, true, true, true);
+                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
                 if (tripDetailedView != null)
                 {
                     List<PropertyIds> lstOfProperty = new List<PropertyIds>();
@@ -331,7 +333,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
+                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
 
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
@@ -370,7 +372,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPntType);
+                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
 
                 lstDtaPntNotIncluded.Items.Clear();
                 if (tripDataPoints != null && tripDataPoints.Count != 0)
@@ -676,7 +678,7 @@ namespace ATI.Loyalty.WebApp
                         IsVisibleOnUI = true,
                         SortOrder = (byte)(i + 1),
                         TripDataPointID = Convert.ToByte(lstDtPntIncluded.Items[i].Value),
-                        TripDataPointType = AppConstants.DetailViewIdentifier.ToString()
+                        TripDataPointType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER.ToString()
                     });
                 }
             }
@@ -768,7 +770,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             SettingKey = AppConstants.SummaryViewPropertySettingKey,
                             SettingValue = propertyId.PropertyId.ToString(),
-                            TripConfigurationType = AppConstants.DetailViewIdentifier
+                            TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });
                 }
             }
@@ -783,7 +785,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             SettingKey = AppConstants.SummaryViewRatingSettingKey,
                             SettingValue = ratingId.RatingId.ToString(),
-                            TripConfigurationType = AppConstants.DetailViewIdentifier
+                            TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });
                 }
             }
@@ -906,8 +908,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                _ = new TripDetailedView();
-                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(AppConstants.DetailViewIdentifier, true, true, true);
+                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
                 BindAndResetPageControls(tripDetailedView);
             }
             catch (Exception ex)
