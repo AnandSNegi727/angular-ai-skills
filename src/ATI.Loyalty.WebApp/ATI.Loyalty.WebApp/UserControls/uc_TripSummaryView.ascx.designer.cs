@@ -33,13 +33,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblRatingType;
 
         /// <summary>
-        /// ddlRatingType control.
+        /// lstRatingType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox ddlRatingType;
+        protected global::System.Web.UI.WebControls.ListBox lstRatingType;
 
         /// <summary>
         /// lblProperty control.
@@ -51,13 +51,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblProperty;
 
         /// <summary>
-        /// ddlPropertyTrip control.
+        /// lstPropertyTrip control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox ddlPropertyTrip;
+        protected global::System.Web.UI.WebControls.ListBox lstPropertyTrip;
 
         /// <summary>
         /// btnTripData control.

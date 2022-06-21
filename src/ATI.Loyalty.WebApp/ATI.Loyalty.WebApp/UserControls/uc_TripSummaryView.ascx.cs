@@ -15,6 +15,8 @@ using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.BO;
 using ATI.Loyalty.WebApp.App_Constants;
 using System.Linq;
+using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
+using Ati.Buckets.Models.BO.TripConfiguration;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -43,6 +45,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 this.PlayerId = Convert.ToInt64(PlayerId);                
                 BindRatingTypes();
                 BindPropertyGroup();
+                SetSelectedPropertyAndRatingType();
                 GenerateTripNewGrid();
             }           
         }
@@ -55,16 +58,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                 List<PopertyGroup.PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
                 properties.AddRange(propertyGroups);
 
-                ddlPropertyTrip.Items.Clear();
+                lstPropertyTrip.Items.Clear();
                 if (properties != null && properties.Count != 0)
                 {
-                    ddlPropertyTrip.DataSource = properties.OrderBy(p => p.Name);
-                    ddlPropertyTrip.DataTextField = "Name";
-                    ddlPropertyTrip.DataValueField = "ID";
-                    ddlPropertyTrip.DataBind();
+                    lstPropertyTrip.DataSource = properties.OrderBy(p => p.Name);
+                    lstPropertyTrip.DataTextField = "Name";
+                    lstPropertyTrip.DataValueField = "ID";
+                    lstPropertyTrip.DataBind();
                 }
 
-                foreach (ListItem item in ddlPropertyTrip.Items)
+                foreach (ListItem item in lstPropertyTrip.Items)
                 {
                     if (item.Value != "-1")
                     {
@@ -95,13 +98,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || x.RatingTypeName == AppConstants.VoidTableRatingType
                 || x.RatingTypeName == AppConstants.OtherRatingType);
 
-                ddlRatingType.Items.Clear();
+                lstRatingType.Items.Clear();
                 if (ratingTypes != null && ratingTypes.Count != 0)
                 {
-                    ddlRatingType.DataSource = ratingTypes;
-                    ddlRatingType.DataTextField = "RatingTypeName";
-                    ddlRatingType.DataValueField = "RatingTypeID";
-                    ddlRatingType.DataBind();
+                    lstRatingType.DataSource = ratingTypes;
+                    lstRatingType.DataTextField = "RatingTypeName";
+                    lstRatingType.DataValueField = "RatingTypeID";
+                    lstRatingType.DataBind();
                 }
             }
             catch (Exception ex)
@@ -195,6 +198,86 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        private void ResetGridView()
+        {
+            gvTripList.Columns.Clear();
+            gvTripList.DataSource = null;
+            gvTripList.DataBind();
+            gvTripList.Visible = true;
+        }
+
+        private void SetSelectedPropertyAndRatingType()
+        {
+            try
+            {
+                TripSummaryView tripSummaryView = null;
+                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
+                {
+                    var CacheTripSumaryView = (CacheTripSummaryView)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                    if (CacheTripSumaryView != null)
+                    {
+                        tripSummaryView = CacheTripSumaryView.TripSummaryView;                        
+                    }
+                    else
+                    {
+                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                        Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
+                    }
+                }
+                else
+                {                    
+                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
+                }
+
+                if(tripSummaryView != null)
+                {
+                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
+                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+
+                    foreach (var property in properties)
+                    {
+                        foreach (ListItem propertylistItem in lstPropertyTrip.Items)
+                        {
+                            if (property.SettingValue == propertylistItem.Value)
+                            {
+                                propertylistItem.Selected = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    foreach (var rating in ratings)
+                    {
+                        foreach (ListItem ratingType in lstRatingType.Items)
+                        {
+                            if (rating.SettingValue == ratingType.Value)
+                            {
+                                ratingType.Selected = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        private void BuildTripSummaryViewGrid()
+        {
+            try
+            {
+                ResetGridView();
+            }
+            catch(Exception ex)
+            {
+                LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
         private void GenerateTripNewGrid()
         {
             gvTripList.Columns.Clear();
@@ -240,4 +323,19 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
     }
+
+    public class CacheTripSummaryView
+    {
+        public DateTime CachedTime { get; set; }
+        public TripSummaryView TripSummaryView { get; set; }
+    }
+
+    public class CachePlayerTripSummary
+    {
+        public DateTime DateTime { get; set; }
+        
+        //TODO : Fetched Raw data from backend API for player specific trip summary view
+        //public TripSummaryViewInfo TripSummaryViewInfo { get; set; }
+    }
+
 }

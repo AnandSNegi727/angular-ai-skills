@@ -464,7 +464,7 @@
                             </div>
                         </div>     
                         
-                        <div id="dvTripSummaryView" runat="server">
+                        <div ID="dvTripSummaryView" runat="server">
                             <uc1:ucTripSummaryView ID="UcTripSummaryView" runat="server" />
                         </div>
 
@@ -2162,22 +2162,7 @@
             $('#' + btn.childNodes[1].childNodes[1].id).addClass('fa fa-chevron-circle-right text-info')
         }
         return false;
-    }
-
-    function ToggleGridView(sender) {
-        if ($('#' + sender.id).hasClass("fa-caret-down")) {
-            $($('#' + sender.id).closest('tr').next()).hide();
-            $($('#' + sender.id).closest('tr').next().next()).hide();
-            $($('#' + sender.id).closest('tr').next().next().next()).hide();
-            $('#' + sender.id).attr("class", "fa fa-caret-right");
-        }
-        else {
-            $($('#' + sender.id).closest('tr').next()).show();
-            $($('#' + sender.id).closest('tr').next().next()).show();
-            $($('#' + sender.id).closest('tr').next().next().next()).show();
-            $('#' + sender.id).attr("class", "fa fa-caret-down");
-        }
-    }
+    }    
 
     function pinBucket(bucketId) {
         setBucketToCookie(bucketId, false, '');

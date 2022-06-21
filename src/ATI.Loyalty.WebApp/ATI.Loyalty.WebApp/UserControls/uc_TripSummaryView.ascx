@@ -17,8 +17,79 @@
 <%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2" Namespace="Infragistics.UltraChart.Data"
     TagPrefix="igchartdata" %>
 
-<link href="CSS/webapp-playerDashboardDetails.css" rel="stylesheet" />
-<style type="text/css">
+<script src="JS/Bootstrap/bootstrap-multiselect.js" type="text/javascript"></script>
+<script type="text/javascript">
+    function RenderMultiSelectDropDownOnUserControl() {
+
+        $('#<%=lstPropertyTrip.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Properties',
+            selectAllText: 'Select All'
+        });
+
+        $('#<%=lstRatingType.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            selectAllNumber: false,
+            nonSelectedText: '----Select Rating----',
+            nSelectedText: 'Selected',
+            allSelectedText: 'All Rating',
+            selectAllText: 'Select All'
+        });
+
+    }
+
+    function SetMultiselectDropdownOnUserControl() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }    
+
+    $(document).ready(function () {
+        RenderMultiSelectDropDownOnUserControl();
+        SetMultiselectDropdownOnUserControl();
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDownOnUserControl();
+            SetMultiselectDropdownOnUserControl();
+        })
+    });
+
+    function minmax(value, min, max) {
+        if (parseInt(value) < min || isNaN(parseInt(value)))
+            return "";
+        else if (parseInt(value) > max)
+            return max;
+        else return value;
+    }
+
+    function ToggleGridView(sender) {
+        if ($('#' + sender.id).hasClass("fa-caret-down")) {
+            $($('#' + sender.id).closest('tr').next()).hide();
+            $($('#' + sender.id).closest('tr').next().next()).hide();
+            $($('#' + sender.id).closest('tr').next().next().next()).hide();
+            $('#' + sender.id).attr("class", "fa fa-caret-right");
+        }
+        else {
+            $($('#' + sender.id).closest('tr').next()).show();
+            $($('#' + sender.id).closest('tr').next().next()).show();
+            $($('#' + sender.id).closest('tr').next().next().next()).show();
+            $('#' + sender.id).attr("class", "fa fa-caret-down");
+        }
+    }
+
+</script>
+
+<%--<style type="text/css">
         .nv-link {
             color: black;
             font-weight: 600;
@@ -52,7 +123,7 @@
         .multiselect-container {
             width: 404px !important;
         }
-    </style>
+    </style>--%>
 
 <div class="row">
     <div class="col-12 col-md-12">
@@ -70,11 +141,11 @@
                     <div class="row form-group ml-2" style="font-size: small">
                         <div class="col-2 col-md-2">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
-                            <asp:ListBox ID="ddlRatingType" SelectionMode="Multiple" CssClass="form-control form-control-sm" runat="server"></asp:ListBox>
+                            <asp:ListBox ID="lstRatingType" SelectionMode="Multiple" CssClass="form-control form-control-sm" runat="server"></asp:ListBox>
                         </div>
                         <div class="col-2 col-md-2">
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
-                            <asp:ListBox ID="ddlPropertyTrip" SelectionMode="Multiple" runat="server" CssClass="form-control form-control-sm"></asp:ListBox>
+                            <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="form-control form-control-sm"></asp:ListBox>
                         </div>
                         <div class="col-2 col-md-2 p-3">
                             <div class="btn-group btn-group-sm ml-5">
@@ -132,55 +203,3 @@
 </div>
 
 <asp:HiddenField ID="hdnTripPrdAttributeType" runat="server" />
-<script type="text/javascript">
-$(document).ready(function () {
-        RenderMultiSelectDropDown();
-        $("#<%=ddlPropertyTrip.ClientID%>").multiselect('updateButtonText');
-        $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
-    });
-
-    // Getting called after page postback
-    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
-    function EndRequestHandler(sender, args) {
-        RenderMultiSelectDropDown();
-    }
-
-    function RenderMultiSelectDropDown() {
-
-        $('#<%=ddlPropertyTrip.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            selectAllNumber: true,
-            includeSelectAllOption: true,
-            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select Property----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Properties',
-            selectAllText: 'Select All'
-        });
-
-        $('#<%=ddlRatingType.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            selectAllNumber: true,
-            includeSelectAllOption: true,
-            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select Rating Type----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Rating Types',
-            selectAllText: 'Select All'
-        });
-    }
-
-    function minmax(value, min, max) {
-        if (parseInt(value) < min || isNaN(parseInt(value)))
-            return "";
-        else if (parseInt(value) > max)
-            return max;
-        else return value;
-    }
-</script>
