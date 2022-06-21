@@ -4,6 +4,11 @@
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
+<style type="text/css">
+    .multiselect-container {
+        width: 404px !important;
+    }
+</style>
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
@@ -15,9 +20,9 @@
                                 <span style="color: black;">Loading Grid, Please Wait...</span>
                             </div>
                         </div>
-                        
+
                         <%-- TODO : need to revisit --%>
-                        <div id="dbTripTabs" class="row form-group displayNone" >
+                        <div id="dbTripTabs" class="row form-group displayNone">
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
                                     CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
@@ -25,7 +30,7 @@
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="Save Search Settings" Visible="false" />
                             </div>
-                             <div class="col-4 col-md-4">
+                            <div class="col-4 col-md-4">
                                 <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="Export" />
                             </div>
                         </div>
@@ -76,56 +81,56 @@
                                     </asp:DropDownList>
                             </div>
                             <div class="col-3 col-md-3">
-                                Property  <br />                                      
-                               <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
+                                <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                                <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
-                            <%-- TODO need to re-visit for below code --%>
-                            <div class="col-3 col-md-3 displayNone">
-                                <div class="form-group">
-                                    Bucket                                        
+                        <%-- TODO need to re-visit for below code --%>
+                        <div class="col-3 col-md-3 displayNone">
+                            <div class="form-group">
+                                Bucket                                        
                                     <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-                                </div>
-                            </div>
-                            <div class="col-2 col-md-2 p-3">
-                                <div class="btn-group btn-group-sm p-1">
-                                    <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
-                                    <button type="button" class="btn btn-secondary">
-                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                    </button>
-                                </div>
                             </div>
                         </div>
-                        <div id="divdbTripGraph">
-                            <div style="overflow: hidden;" id="DivHeaderRow">
+                        <div class="col-2 col-md-2 p-3">
+                            <div class="btn-group btn-group-sm p-1">
+                                <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                <button type="button" class="btn btn-secondary">
+                                    <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                </button>
                             </div>
-                            <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
-                                    <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
-                                    <Columns>
-                                         <asp:TemplateField>
-                                                <HeaderTemplate>
-                                                      <div class="text-center">Trip Number </div>
-                                                </HeaderTemplate>
-                                                <ItemTemplate>
-                                                    <asp:LinkButton ID="lnkTripNumber"  runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
-                                                </ItemTemplate>
-                                          </asp:TemplateField>
-                                    </Columns>
-                                    <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                    <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
-                                    <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
-                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
-                                        NextPageText="Next" LastPageText="Last" />
-                                    <EmptyDataTemplate>
-                                        No Criteria Exist.
-                                    </EmptyDataTemplate>
-                                </asp:GridView>
-                            </div>
+                        </div>
+                    </div>
+                    <div id="divdbTripGraph">
+                        <div style="overflow: hidden;" id="DivHeaderRow">
+                        </div>
+                        <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
+                            <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
+                                <Columns>
+                                    <asp:TemplateField>
+                                        <HeaderTemplate>
+                                            <div class="text-center">Trip Number </div>
+                                        </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                </Columns>
+                                <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
+                                <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
+                                <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
+                                    NextPageText="Next" LastPageText="Last" />
+                                <EmptyDataTemplate>
+                                    No Criteria Exist.
+                                </EmptyDataTemplate>
+                            </asp:GridView>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </ContentTemplate>
 </asp:UpdatePanel>
@@ -177,17 +182,16 @@
         }
 
         RenderMultiSelectDropDown();
-        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
         $("#<%=ddlBucket.ClientID%>").multiselect('updateButtonText');
     });
     function expandChart(showChart) {
         if (showChart) {
-           /* $('#divdbTripDropDown').slideUp();*/
+            /* $('#divdbTripDropDown').slideUp();*/
             $('#divdbTripGraph').slideDown();
             $('#dbTripSetGraph').text('Expand Graph Setting');
         }
         else {
-           /* $('#divdbTripDropDown').slideDown();*/
+            /* $('#divdbTripDropDown').slideDown();*/
             $('#divdbTripGraph').slideUp();
             $('#dbTripSetGraph').text('Hide Graph Setting');
 
@@ -223,21 +227,33 @@
             allSelectedText: 'All Buckets',
             selectAllText: 'Select All'
         });
+    }
 
+    function RenderMultiSelectDropDownProperty() {
 
         $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left property-class',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            includeSelectAllOption: true,
-            selectAllNumber: false,
-            nonSelectedText: '----Select Property----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Properties',
-            selectAllText: 'Select All'
-        });
+             buttonClass: 'form-control form-control-sm text-left',
+             buttonWidth: '100%',
+             maxHeight: 300,
+             numberDisplayed: 1,
+             includeSelectAllOption: true,
+             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+             nonSelectedText: '----Select Property----',
+             nSelectedText: 'selected',
+             allSelectedText: 'All Properties',
+             selectAllText: 'Select all'
+         });
     }
+
+    $(document).ready(function () {
+        RenderMultiSelectDropDownProperty();
+        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
+
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(function () {
+                RenderMultiSelectDropDownProperty();
+            });
+    });
 
     <%--function SearchBucket() {
         var selection = document.getElementById('<%= cblBucket.ClientID %>');
