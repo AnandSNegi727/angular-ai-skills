@@ -1138,6 +1138,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         db.AddInParameter(dbCommand, "@adGroups", DbType.String, adGroups);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                        db.AddInParameter(dbCommand, "@IsEditCreditAccount", DbType.Boolean, App.IsEditCreditAccountGranted);
                         SafeData safeData = new SafeData();
                         result = db.ExecuteDataSet(dbCommand);
                     }
