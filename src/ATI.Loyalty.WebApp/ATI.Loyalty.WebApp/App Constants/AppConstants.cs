@@ -172,6 +172,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string VoidTableRatingType = "Void Table";
         public const string OtherRatingType = "Other";
         public const string CardSpendRatingType = "CardSpend";
+        public const string Parimutuel = "Parimutuel";
 
         public const int DetailViewMaxDataPointAllowed = 20;
         public const int DetailViewMaxLastTripAllowed = 999;

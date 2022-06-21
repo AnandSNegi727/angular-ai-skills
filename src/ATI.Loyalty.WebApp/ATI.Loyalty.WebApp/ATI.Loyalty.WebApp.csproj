@@ -3910,6 +3910,7 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Enums\BucketTypes.cs" />
+    <Compile Include="Enums\DateFilter.cs" />
     <Compile Include="Enums\ModalType.cs" />
     <Compile Include="Enums\PlayerArchiveScheduleType.cs" />
     <Compile Include="Event Management\ucOfferSearch.ascx.cs">

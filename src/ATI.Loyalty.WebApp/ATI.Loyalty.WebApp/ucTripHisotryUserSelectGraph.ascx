@@ -9,6 +9,33 @@
         width: 404px !important;
     }
 </style>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        RenderMultiSelectDropDownRating();
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDownRating();
+        });
+    });
+
+    function RenderMultiSelectDropDownRating() {
+        $('#<%=ddlTripRatingType.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select RatingType----',
+            nSelectedText: 'selected',
+            allSelectedText: 'All Rating Types',
+            selectAllText: 'Select all'
+        });
+    }
+
+</script>
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
@@ -70,67 +97,55 @@
                                 </div>
                             </div>
 
-                            <div class="col-2 col-md-2">
-                                Rating Type
-                                    <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
-                                        <asp:ListItem Value="dbTripSlot" Text="Slot"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripTable" Text="Table"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripNonG" Text="Non Gaming"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripOther" Text="Other"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripAll" Text="All" Selected="True"></asp:ListItem>
-                                    </asp:DropDownList>
+                            <div class="col-3 col-md-3">
+                                <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                                <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
+
                             <div class="col-3 col-md-3">
                                 <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
-                        <%-- TODO need to re-visit for below code --%>
-                        <div class="col-3 col-md-3 displayNone">
-                            <div class="form-group">
-                                Bucket                                        
-                                    <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
+                            <div class="col-2 col-md-2 p-3">
+                                <div class="btn-group btn-group-sm p-1">
+                                    <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                    <button type="button" class="btn btn-secondary">
+                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-2 col-md-2 p-3">
-                            <div class="btn-group btn-group-sm p-1">
-                                <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
-                                <button type="button" class="btn btn-secondary">
-                                    <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                </button>
+                        <div id="divdbTripGraph">
+                            <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
-                        </div>
-                    </div>
-                    <div id="divdbTripGraph">
-                        <div style="overflow: hidden;" id="DivHeaderRow">
-                        </div>
-                        <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
-                            <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
-                                <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
-                                <Columns>
-                                    <asp:TemplateField>
-                                        <HeaderTemplate>
-                                            <div class="text-center">Trip Number </div>
-                                        </HeaderTemplate>
-                                        <ItemTemplate>
-                                            <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
-                                <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
-                                <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
-                                    NextPageText="Next" LastPageText="Last" />
-                                <EmptyDataTemplate>
-                                    No Criteria Exist.
-                                </EmptyDataTemplate>
-                            </asp:GridView>
+                            <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
+                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                    <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
+                                    <Columns>
+                                        <asp:TemplateField>
+                                            <HeaderTemplate>
+                                                <div class="text-center">Trip Number </div>
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                    <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
+                                    <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
+                                    <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
+                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
+                                        NextPageText="Next" LastPageText="Last" />
+                                    <EmptyDataTemplate>
+                                        No Criteria Exist.
+                                    </EmptyDataTemplate>
+                                </asp:GridView>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </ContentTemplate>
 </asp:UpdatePanel>
@@ -155,18 +170,7 @@
             }
         });
 
-        $('#tdTripDdlRatingType').change(function () {
-            var toShow = $(this).val();
-            $('.dbTripAll > input').each(function () {
-                $(this).attr("checked", false);
-            });
-            $('.dbTripAll').hide();
-            $('.' + toShow).show();
-        });
 
-        var toShow = $('#tdTripDdlRatingType').val();
-        $('.dbTripAll').hide();
-        $('.' + toShow).show();
 
         if ($('#<%=gvTripList.ClientID %>').is(':visible')) {
             expandChart(true);
@@ -181,8 +185,6 @@
             $('#divdbTripsCustomDate').hide();
         }
 
-        RenderMultiSelectDropDown();
-        $("#<%=ddlBucket.ClientID%>").multiselect('updateButtonText');
     });
     function expandChart(showChart) {
         if (showChart) {
@@ -214,35 +216,20 @@
         $('.calendar').hide();
     }
 
-    function RenderMultiSelectDropDown() {
-        $('#<%=ddlBucket.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left property-class',
+    function RenderMultiSelectDropDownProperty() {
+
+        $('#<%=ddlProperty.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
             includeSelectAllOption: true,
-            selectAllNumber: false,
-            nonSelectedText: '----Select Bucket----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Buckets',
-            selectAllText: 'Select All'
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'selected',
+            allSelectedText: 'All Properties',
+            selectAllText: 'Select all'
         });
-    }
-
-    function RenderMultiSelectDropDownProperty() {
-
-        $('#<%=ddlProperty.ClientID%>').multiselect({
-             buttonClass: 'form-control form-control-sm text-left',
-             buttonWidth: '100%',
-             maxHeight: 300,
-             numberDisplayed: 1,
-             includeSelectAllOption: true,
-             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-             nonSelectedText: '----Select Property----',
-             nSelectedText: 'selected',
-             allSelectedText: 'All Properties',
-             selectAllText: 'Select all'
-         });
     }
 
     $(document).ready(function () {
@@ -255,24 +242,7 @@
             });
     });
 
-    <%--function SearchBucket() {
-        var selection = document.getElementById('<%= cblBucket.ClientID %>');
-        var tb = document.getElementById('<%= txtSearchBucket.ClientID %>');
-        var str = tb.value;
-        str = str.toLowerCase();
-        // cache the jQuery object of the <select> element
-        var $el = $(selection);
-        if (!$el.data("tr")) {
-            // cache all the options inside the <select> element for easy recover
-            $el.data("tr", $el.find("tr").clone());
-        }
-        var newOptions = $el.data("tr").filter(function () {
-            var text = $(this).text();
-            text = text.toLowerCase();
-            return text.match(str);
-        });
-        $el.empty().append(newOptions);
-    }--%>
+
 
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
@@ -366,25 +336,7 @@
             }
         });
 
-        $('#tdTripDdlRatingType').change(function () {
-            var toShow = $(this).val();
-            $('.dbTripAll > input').each(function () {
-                $(this).attr("checked", false);
-            });
-            $('.dbTripAll').hide();
-            $('.' + toShow).show();
-        });
-
-        var toShow = $('#tdTripDdlRatingType').val();
-        $('.dbTripAll').hide();
-        $('.' + toShow).show();
-
-        <%--if ($('#<%=gvTripList.ClientID %>').is(':visible')) {
-            expandChart(true);
-        }
-        else {
-            expandChart(false);
-        }--%>
+     
 
         if ($('#ddldbTripsDateRange').val() == 'custom') {
             $('#divdbTripsCustomDate').show();
@@ -393,6 +345,5 @@
             $('#divdbTripsCustomDate').hide();
         }
 
-        RenderMultiSelectDropDown();
     }
 </script>

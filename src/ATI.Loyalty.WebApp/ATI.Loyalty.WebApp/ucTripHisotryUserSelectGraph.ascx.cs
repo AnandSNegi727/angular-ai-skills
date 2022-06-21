@@ -27,6 +27,9 @@ using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using CommonShared = ATI.Loyalty.Common.Shared;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using ATI.Loyalty.WebApp.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -34,50 +37,7 @@ namespace ATI.Loyalty.WebApp
     {
 
         #region Variable 
-        private enum DateFilter
-        {
-            /// <summary>
-            /// Month to date
-            /// </summary>
-            MTD = 1,
-            /// <summary>
-            /// The past month
-            /// </summary>
-            PastMonth = 2,
-            /// <summary>
-            /// The past two months
-            /// </summary>
-            PastTwoMonths = 3,
-
-            /// <summary>
-            /// The past Three months
-            /// </summary>
-            PastThreeMonths = 4,
-            /// <summary>
-            /// The past six months
-            /// </summary>
-            PastSixMonths = 5,
-            /// <summary>
-            /// The Year To Date
-            /// </summary>
-            YTD = 6,
-            /// <summary>
-            /// The past year
-            /// </summary>
-            PastYear = 7,
-            /// <summary>
-            /// The past Two year
-            /// </summary>
-            PastTwoYear = 8,
-            /// <summary>
-            /// Life to date
-            /// </summary>
-            LTD = 9,
-            /// <summary>
-            /// The custom
-            /// </summary>
-            Custom = 10
-        }
+        
         private static bool IsTierPointEarn = false;
         private const string DATE_FORMAT = "MM/dd/yyyy";
         private const string TOTAL = "Total";
@@ -113,13 +73,12 @@ namespace ATI.Loyalty.WebApp
 
             if (!IsPostBack)
             {
-                if (ViewGraph2() > 0)
-                {
-                    InitialGraph2Setup();
-                    divGraph2x.Visible = true;
-                    BindDateRange();
-                }
-                SortDDL(ref this.tdTripDdlRatingType);
+                BindDateRange();
+                BindRatingTypes();
+                BindPropertyGroup();
+
+                SetUserSettings();
+
                 if (Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]))
                 {
                     ClearGeneratedColumns();
@@ -129,10 +88,6 @@ namespace ATI.Loyalty.WebApp
                     ddldbTripsDateRange.SelectedIndex = 0;
                     GenerateDataSetForTripHistory();
                 }
-            }
-            else
-            {
-                //gvTripList.Visible = false;
             }
 
         }
@@ -147,6 +102,7 @@ namespace ATI.Loyalty.WebApp
                 --count;
             }
         }
+
         private void GenerateDataSetForTripHistory()
         {
             gvTripList.Visible = true;
@@ -261,33 +217,67 @@ namespace ATI.Loyalty.WebApp
             //ddldbTripsDateRange.SelectedValue = Convert.ToString((int)DateFilter.LTD);
         }
 
-        private void SortDDL(ref DropDownList objDDL)
+        private void BindRatingTypes()
         {
-            ArrayList textList = new ArrayList();
-            ArrayList valueList = new ArrayList();
-
-
-            foreach (ListItem li in objDDL.Items)
+            try
             {
-                textList.Add(li.Text);
+                List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
+                || x.RatingTypeName == AppConstants.ManTableRatingType
+                || x.RatingTypeName == AppConstants.CardSpendRatingType
+                || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.OtherRatingType
+                || x.RatingTypeName == AppConstants.Parimutuel);
+
+                ddlTripRatingType.Items.Clear();
+                if (ratingTypes != null && ratingTypes.Count != 0)
+                {
+                    ddlTripRatingType.DataSource = ratingTypes.OrderBy(p => p.RatingTypeName);
+                    ddlTripRatingType.DataTextField = "RatingTypeName";
+                    ddlTripRatingType.DataValueField = "RatingTypeID";
+                    ddlTripRatingType.DataBind();
+                }
             }
-
-            textList.Sort();
-
-
-            foreach (object item in textList)
+            catch (Exception ex)
             {
-                string value = objDDL.Items.FindByText(item.ToString()).Value;
-                valueList.Add(value);
-            }
-            objDDL.Items.Clear();
-
-            for (int i = 0; i < textList.Count; i++)
-            {
-                ListItem objItem = new ListItem(textList[i].ToString(), valueList[i].ToString());
-                objDDL.Items.Add(objItem);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+
+        private void BindPropertyGroup()
+        {
+            try
+            {
+                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+                ddlProperty.Items.Clear();
+                if (propertyGroups != null && propertyGroups.Count != 0)
+                {
+                    ddlProperty.DataSource = propertyGroups.OrderBy(p => p.Name);
+                    ddlProperty.DataTextField = "Name";
+                    ddlProperty.DataValueField = "ID";
+                    ddlProperty.DataBind();
+                   
+                    foreach (ListItem item in ddlProperty.Items)
+                    {
+                        if (item.Value != "-1")
+                        {
+                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+
+                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                            {
+                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                                item.Attributes.Add("title", str);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
         private int ViewGraph2()
         {
             GroupPermissionInfo objGroupPermission;
@@ -306,22 +296,6 @@ namespace ATI.Loyalty.WebApp
             { };
 
             return levelView;
-        }
-
-        private void InitialGraph2Setup()
-        {
-            GetPropertyList();
-            GetBucketList();
-
-            // TODO :: cleanup 
-            // HideGraphTypes();
-            CheckCurrentTrip();
-            if (ViewGraph2() > 1)
-            {
-                SetUserSettings();
-                btnTripSave.Visible = true;
-            }
-
         }
 
         private void CheckCurrentTrip()
@@ -354,16 +328,13 @@ namespace ATI.Loyalty.WebApp
 
         private void SetUserSettings()
         {
-
             TripManager objTripManager = new TripManager();
-
             SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
             string loginName = objSessionInfo.LoginName;
             DataSet ds;
             ListItem li;
 
             ds = objTripManager.USP_UC_PL_TripHistory_GetUserSetting(loginName);
-
 
             if (ds != null)
             {
@@ -397,19 +368,10 @@ namespace ATI.Loyalty.WebApp
                                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Javascipt", "selectAllProp();selectAllBucket();", true);
                                     break;
 
-                                case "bucket":
-                                    li = ddlBucket.Items.FindByValue(dr["setting"].ToString());
-                                    if (li != null)
-                                    {
-                                        li.Selected = true;
-                                    }
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Javascipt", "selectAllBucket();selectAllProp();", true);
-                                    break;
-
-                                case "ratingType":
-                                    if (tdTripDdlRatingType.Items.FindByValue(dr["setting"].ToString()) != null)
-                                        tdTripDdlRatingType.SelectedValue = dr["setting"].ToString();
-                                    break;
+                                //case "ratingType":
+                                //    if (ddlRatingType.Items.FindByValue(dr["setting"].ToString()) != null)
+                                //        ddlRatingType.SelectedValue = dr["setting"].ToString();
+                                //    break;
 
                                 default:
                                     break;
@@ -420,27 +382,6 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
-
-        }
-
-        private void GetPropertyList()
-        {
-            PropertyManager objPropertyManager = new PropertyManager();
-            DataSet dsProperty = new DataSet();
-
-            DataView dtPropertySort;
-            //string defaultPropID;
-            //defaultPropID = getDefaultProp();
-
-            dsProperty = objPropertyManager.GetAllProperty(0);
-
-            dtPropertySort = dsProperty.Tables[0].DefaultView;
-            dtPropertySort.Sort = "PropertyName asc";
-
-            ddlProperty.DataSource = dtPropertySort;
-            ddlProperty.DataValueField = "PropertyID";
-            ddlProperty.DataTextField = "PropertyName";
-            ddlProperty.DataBind();
         }
 
         private List<long> GetAdGroupList()
@@ -507,86 +448,6 @@ namespace ATI.Loyalty.WebApp
             return status;
         }
 
-        private List<BucketViewInfo> ValidateBucketViews(List<BucketViewInfo> bucketViewsList)
-        {
-            // Get all active consolidatedbucketviews whoses ny one of the bucket is active/notstarted
-            // Get active Defaultbucketviews who not part of consolidated bucket view and their bucket is on active/notstarted state
-
-            List<BucketViewInfo> extendedBucketViewList = bucketViewsList;
-            List<Ati.Buckets.Models.BO.BucketStore.BucketInfo> bucketInfos = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-            Dictionary<int, List<int>> dictBucketViewBucketMapping = new Dictionary<int, List<int>>(); // bucketid, list<bucketViewid>
-            Dictionary<int, bool> dictBucketStatus = new Dictionary<int, bool>(); // bucket and bucektstatus
-            var currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]));
-
-            bucketInfos.ForEach(bkt =>
-            {
-                if (!dictBucketStatus.ContainsKey(bkt.ID))
-                {
-                    dictBucketStatus.Add(bkt.ID, IsBucketValid(bkt, currentPropertyDateTime));
-                }
-            });
-
-            var bucketViewsWithValidBuckets = extendedBucketViewList.Where(x => x.BucketInfo.Any(bkt => dictBucketStatus[bkt.Id])).ToList();
-            var consolidatedBucketViews = bucketViewsWithValidBuckets.Where(x => x.IsConsolidatedBucketView).ToList();
-
-            consolidatedBucketViews.ForEach(x =>
-            {
-                x.BucketInfo.ToList().ForEach(y =>
-                {
-                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
-                    {
-                        var lst = new List<int>() { x.Id };
-                        dictBucketViewBucketMapping.Add(y.Id, lst);
-                    }
-                    else
-                    {
-                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
-                    }
-                });
-            });
-
-            var defaultbucketviews = bucketViewsWithValidBuckets.Where(x => x.IsDefaultBucketView).ToList();
-            defaultbucketviews = defaultbucketviews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
-
-            //exclude Freeplay and tier bucket
-            List<int> FreePlaybucketViewList = new List<int>();
-            List<int> TierbucketViewList = new List<int>();
-            defaultbucketviews.ForEach(x =>
-            {
-                if (x.BucketInfo != null)
-                {
-                    int id = x.BucketInfo.ToList().FirstOrDefault().Id;
-                    var info = bucketInfos?.FirstOrDefault(y => y.ID == id);
-                    if (info != null && info.IsFreeplay)
-                    {
-                        FreePlaybucketViewList.Add(x.Id);
-                    }
-                    if (info != null && info.IsTierPoints)
-                    {
-                        TierbucketViewList.Add(x.Id);
-                    }
-                }
-            });
-            // TODO : need to revisit
-            foreach (int ID in FreePlaybucketViewList)
-            {
-                defaultbucketviews = defaultbucketviews.Where(x => x.Id != ID).ToList();
-            }
-
-            foreach (int tierID in TierbucketViewList)
-            {
-                //ckDataTierPoints.Text = defaultbucketviews?.Where(x => x.Id == tierID)?.ToList()[0]?.DisplayName ?? "Tier Points";
-                defaultbucketviews = defaultbucketviews.Where(x => x.Id != tierID).ToList();
-            }
-            defaultbucketviews.AddRange(consolidatedBucketViews);
-
-            List<long> adGroupList = GetAdGroupList();
-
-            defaultbucketviews = bucketViewsList.CheckBucketViewPermission(defaultbucketviews, adGroupList);
-
-            return defaultbucketviews.OrderBy(x => x.DisplayName).ToList();
-        }
-
         private bool IsDCompBucketView(int bucketViewId)
         {
             bool isDcompBucketView = false;
@@ -635,34 +496,6 @@ namespace ATI.Loyalty.WebApp
             return defaultbucketviews.OrderBy(x => x.DisplayName).ToList();
         }
 
-        private void GetBucketList()
-        {
-            try
-            {
-                List<BucketViewInfo> extendedBucketViewList = IsTierPointEarn
-                       ? BucketApiHandler.ApiAccess.GetAllBucketViews().Where(x => x.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture)).ToList()
-                       : BucketApiHandler.ApiAccess.GetAllBucketViews()
-                                       ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0))?.ToList();
-
-                if (extendedBucketViewList != null && extendedBucketViewList.Any())
-                {
-                    if (!IsTierPointEarn)
-                    {
-                        extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
-                    }
-
-                    ddlBucket.DataSource = extendedBucketViewList?.OrderBy(l => l.DisplayName);
-                    ddlBucket.DataTextField = "DisplayName";
-                    ddlBucket.DataValueField = "Id";
-                    ddlBucket.DataBind();
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-        }
-
         private string getDefaultProp()
         {
             string propertyID = "";
@@ -690,7 +523,6 @@ namespace ATI.Loyalty.WebApp
             string errorString;
             long playerID = Convert.ToInt64(Session["PlayerId"]);
             List<long> propertyList = GetPropertySelection();
-            List<int> bucketList = GetBucketSelection();
             DataSet ds;
 
             if (ViewGraph2() > 0)
@@ -701,16 +533,13 @@ namespace ATI.Loyalty.WebApp
                     {
                         List<PropertyIds> propertyIds = new List<PropertyIds>();
                         propertyList.ForEach(id => propertyIds.Add(new PropertyIds { PropertyId = id }));
-                        List<BucketIds> bucketIds = new List<BucketIds>();
-                        bucketList.ForEach(id => bucketIds.Add(new BucketIds { BucketId = id }));
-
+                     
                         TripHistoryGetRequest tripHistoryGetRequest = new TripHistoryGetRequest
                         {
                             PlayerID = playerID,
                             FromDate = startDate,
                             ToDate = endDate,
                             PropertyIds = propertyIds,
-                            BucketIds = bucketIds
                         };
                         ds = objTripManager.GetTripUserDataDisplay(tripHistoryGetRequest);
 
@@ -786,118 +615,13 @@ namespace ATI.Loyalty.WebApp
             gvTripList.Columns.Add(new BoundField() { HeaderText = "Offer Redeemed", DataField = "offerRedeemed" });
             gvTripList.Columns.Add(new BoundField() { HeaderText = "Non-Gaming Spend", DataField = "NonGamingSpend" });
 
-            List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
-                .Where(li => li.Selected).ToList();
-
-            foreach (ListItem bucket in buckets)
-            {
-
-                if (!IsDCompBucketView(Convert.ToInt32(bucket.Value)))
-                {
-                    //Slot
-                    BoundField c1 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Slot Earned",
-                        DataField = $"{bucket.Value}SlotEarned"
-                    };
-                    gvTripList.Columns.Add(c1);
-
-                    BoundField c2 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Slot Redeemed",
-                        DataField = $"{bucket.Value}SlotRedeemed"
-                    };
-                    gvTripList.Columns.Add(c2);
-
-                    //Table
-                    BoundField c3 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Table Earned",
-                        DataField = $"{bucket.Value}TableEarned"
-                    };
-                    gvTripList.Columns.Add(c3);
-
-                    //Non Gaming
-                    BoundField c4 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Non Gaming Earned",
-                        DataField = $"{bucket.Value}NonGamingEarned"
-                    };
-                    gvTripList.Columns.Add(c4);
-
-                    BoundField c5 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Non Gaming Redeemed",
-                        DataField = $"{bucket.Value}NonGamingRedeemed"
-                    };
-                    gvTripList.Columns.Add(c5);
-
-                    //Other
-                    BoundField c6 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Other Earned",
-                        DataField = $"{bucket.Value}OtherEarned"
-                    };
-                    gvTripList.Columns.Add(c6);
-
-                    BoundField c7 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Other Redeemed",
-                        DataField = $"{bucket.Value}OtherRedeemed"
-                    };
-                    gvTripList.Columns.Add(c7);
-
-                    //Adjusted
-                    BoundField c8 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Adjusted",
-                        DataField = $"{bucket.Value}Adjusted"
-                    };
-                    gvTripList.Columns.Add(c8);
-
-                    //Issued
-                    BoundField c9 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Issued",
-                        DataField = $"{bucket.Value}Issued"
-                    };
-                    gvTripList.Columns.Add(c9);
-
-                    //Bucket Awards
-                    BoundField c11 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Award Redeemed",
-                        DataField = $"{bucket.Value}AwardRedeemed"
-                    };
-                    gvTripList.Columns.Add(c11);
-
-                    //Prize Redeemed
-                    BoundField c12 = new BoundField()
-                    {
-                        HeaderText = $"{bucket.Text} Prize Redeemed",
-                        DataField = $"{bucket.Value}PrizeRedeemed"
-                    };
-
-                    gvTripList.Columns.Add(c12);
-                }
-                //Comps Redeemed
-                BoundField c10 = new BoundField()
-                {
-                    HeaderText = $"{bucket.Text} POS Redeemed",
-                    DataField = $"{bucket.Value}POSRedeemed"
-                };
-
-                gvTripList.Columns.Add(c10);
-            }
+           
         }
 
         private DataSet GenerateNewDataset(DataSet ds)
         {
             DataSet newData = new DataSet();
             newData.Tables.Add(new DataTable());
-
-            List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
-              .Where(li => li.Selected).ToList();
 
             DataColumn column = new DataColumn() { ColumnName = "TripNumber", DataType = typeof(Int64) };
             newData.Tables[0].Columns.Add(column);
@@ -928,26 +652,6 @@ namespace ATI.Loyalty.WebApp
             newData.Tables[0].Columns.Add("NonGamingSpend", typeof(decimal));
             newData.Tables[0].Columns.Add("UniversalPromoAdjusted", typeof(decimal));
             newData.Tables[0].Columns.Add("UniversalPromoRedeemed", typeof(decimal));
-
-            foreach (ListItem bucket in buckets)
-            {
-                if (!IsDCompBucketView(Convert.ToInt32(bucket.Value)))
-                {
-                    newData.Tables[0].Columns.Add($"{bucket.Value}SlotEarned", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}SlotRedeemed", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}TableEarned", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}NonGamingEarned", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}NonGamingRedeemed", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}OtherEarned", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}OtherRedeemed", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}Adjusted", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}Issued", typeof(decimal));
-
-                    newData.Tables[0].Columns.Add($"{bucket.Value}AwardRedeemed", typeof(decimal));
-                    newData.Tables[0].Columns.Add($"{bucket.Value}PrizeRedeemed", typeof(decimal));
-                }
-                newData.Tables[0].Columns.Add($"{bucket.Value}POSRedeemed", typeof(decimal));
-            }
 
             foreach (DataRow row in ds.Tables[0].Rows)
             {
@@ -1123,8 +827,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 gvTripList.DataBind();
 
-                List<ListItem> buckets = ddlBucket.Items.Cast<ListItem>()
-                  .Where(li => li.Selected).ToList();
+              
 
                 #endregion
 
@@ -1154,62 +857,6 @@ namespace ATI.Loyalty.WebApp
             return hasData;
         }
 
-        private void hideColumn(string colText, List<ListItem> selectedBuckets = null)
-        {
-            if (selectedBuckets == null)
-            {
-                foreach (DataControlField col in gvTripList.Columns)
-                {
-                    if (col.ToString().ToUpper().Equals(colText, StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        col.Visible = false;
-                    }
-                }
-            }
-            else
-            {
-                foreach (ListItem bucket in selectedBuckets)
-                {
-                    string matcBucketName = string.Empty;
-                    matcBucketName = (bucket.Text + " " + colText).ToUpper();
-
-                    foreach (DataControlField col in gvTripList.Columns)
-                    {
-                        if (col.ToString().ToUpper().Equals(matcBucketName, StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            col.Visible = false;
-                        }
-                    }
-                }
-            }
-        }
-
-        private NumericSeries buildPointSeries(string label, string column, DataSet ds)
-        {
-            Infragistics.UltraChart.Resources.Appearance.NumericSeries gwElevSeries = new Infragistics.UltraChart.Resources.Appearance.NumericSeries();
-            gwElevSeries.Key = label;
-            gwElevSeries.Label = label;
-            foreach (DataRow dr in ds.Tables[0].Rows)
-            {
-                float v;
-                float.TryParse(dr[column].ToString(), out v);
-                gwElevSeries.Points.Add(new NumericDataPoint(v, dr["xAxisLabel"].ToString(), false));
-            }
-            return gwElevSeries;
-        }
-
-        private NumericSeries buildCumulitiveSeries(string label, string column)
-        {
-            Infragistics.UltraChart.Resources.Appearance.NumericSeries gwElevSeries = new Infragistics.UltraChart.Resources.Appearance.NumericSeries(); //currently place holders, need the data
-            return gwElevSeries;
-
-        }
-        private NumericSeries buildAvgSeries(string label, string column)
-        {
-            Infragistics.UltraChart.Resources.Appearance.NumericSeries gwElevSeries = new Infragistics.UltraChart.Resources.Appearance.NumericSeries();//currently place holders, need the data
-            return gwElevSeries;
-        }
-
         private List<long> GetPropertySelection()
         {
             List<long> propertyList = new List<long>();
@@ -1223,22 +870,6 @@ namespace ATI.Loyalty.WebApp
                     propertyList.Add(propID);
             }
             return propertyList;
-        }
-
-        private List<int> GetBucketSelection()
-        {
-            List<int> bucketList = new List<int>();
-            int bucketId;
-
-            List<ListItem> selected = ddlBucket.Items.Cast<ListItem>()
-                .Where(li => li.Selected).ToList();
-
-            foreach (ListItem li in selected)
-            {
-                if (Int32.TryParse(li.Value, out bucketId))
-                    bucketList.Add(bucketId);
-            }
-            return bucketList;
         }
 
         private bool getGraphDates(out DateTime startDate, out DateTime endDate, out string errorString)
@@ -1336,18 +967,8 @@ namespace ATI.Loyalty.WebApp
                 settingType.Add("property");
             }
 
-            List<ListItem> selectedBuckets = ddlBucket.Items.Cast<ListItem>()
-                .Where(x => x.Selected)
-                .ToList();
-
-            foreach (ListItem item in selectedBuckets)
-            {
-                setting.Add(item.Value);
-                settingType.Add("bucket");
-            }
-
-            setting.Add(tdTripDdlRatingType.SelectedValue);
-            settingType.Add("ratingType");
+            //setting.Add(ddlRatingType.SelectedValue);
+            //settingType.Add("ratingType");
 
             ds = objTripManager.USP_UC_PL_TripHistory_InsertUserSetting(userName, settingType, setting);
 

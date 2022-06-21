@@ -509,17 +509,17 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-12 col-md-12">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
-                                   <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                   <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
-                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
-                                        NextPageText="Next" LastPageText="Last" />
-                                    <EmptyDataTemplate>
-                                        No Criteria Exist.
-                                    </EmptyDataTemplate>
-                                </asp:GridView>
+                                                    <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound" AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+                                                        <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
+                                                        <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
+                                                        <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
+                                                            NextPageText="Next" LastPageText="Last" />
+                                                        <EmptyDataTemplate>
+                                                            No Criteria Exist.
+                                                        </EmptyDataTemplate>
+                                                    </asp:GridView>
+                                                </div>
                                             </div>
-                                                                                             </div>
                                             <div class="row form-group">
                                                 <div class="col-9 col-md-9">
 
