@@ -13686,7 +13686,8 @@ namespace ATI.Loyalty.Lite.Business
                             Bad = DataParser.GetSafeBool(dataReader, "Bad", false),
                             Gender = DataParser.GetSafeString(dataReader, "Gender", ""),
                             PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0),
-                            NonUSCitizen = DataParser.GetSafeBool(dataReader, "IsNonUSCitizen", false)
+                            NonUSCitizen = DataParser.GetSafeBool(dataReader, "IsNonUSCitizen", false),
+                            IsSSN = DataParser.GetSafeBool(dataReader, "IsSSN", false)
                         };
 
                         lstPlayerInfo.Add(objPlayerInfo);
