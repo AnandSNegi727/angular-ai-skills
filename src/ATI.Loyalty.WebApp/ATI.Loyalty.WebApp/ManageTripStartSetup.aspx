@@ -83,7 +83,7 @@
                         <asp:Panel ID="pnlManageTrip" runat="server">
                             <div class="card-body" id="expandCard">
                                 <div class="row form-group">
-                                    <div class="col-3" id="divTripsSearch" runat="server">
+                                    <div class="col-3 col-md-3">
                                         <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
                                             <asp:ListItem Text="All" Value="All"></asp:ListItem>
                                             <asp:ListItem Text="Active" Value="Active" Selected="true" ></asp:ListItem>
@@ -92,7 +92,7 @@
                                         <asp:TextBox ID="txtFilter" TextMode="Search" onkeyup="SearchMechanism('TripStart')" onsearch="SearchMechanism('TripStart')" runat="server" placeholder="Search"
                                             CssClass="form-control form-control-sm mt-1"></asp:TextBox>
                                         <asp:ListBox ID="lstTrips" runat="server" CssClass="form-control form-control-sm" AutoPostBack="True" OnSelectedIndexChanged="lstTrips_SelectedIndexChanged"
-                                            Style="height: 92%; border-top: none;"></asp:ListBox>
+                                            Style="height: 84%; border-top: none;"></asp:ListBox>
                                     </div>
                                     <div class="col-9 col-md-9">
                                         <div class="card">
