@@ -109,7 +109,7 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewPropertySettingKey,
+                        SettingKey = AppConstants.PropertySettingKey,
                         SettingValue = propertyId.PropertyId.ToString(),
                         TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
@@ -120,7 +120,7 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewRatingSettingKey,
+                        SettingKey = AppConstants.RatingSettingKey,
                         SettingValue = ratingId.RatingId.ToString(),
                         TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
@@ -131,7 +131,7 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewPrecisionSettingKey,
+                        SettingKey = AppConstants.PrecisionSettingKey,
                         SettingValue = precission,
                         TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });

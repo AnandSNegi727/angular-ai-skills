@@ -169,14 +169,14 @@ namespace ATI.Loyalty.WebApp
 
             if (tripConfigurations != null && tripConfigurations.Count > 0)
             {
-                List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey)).ToList();
+                List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)).ToList();
                 foreach (TripConfigurationSetting property in configurationSettings)
                 {
                     PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(property.SettingValue) };
                     lstOfProperty.Add(propertyIds);
                 }
 
-                List<TripConfigurationSetting> ratingConfig = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey)).ToList();
+                List<TripConfigurationSetting> ratingConfig = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.RatingSettingKey)).ToList();
                 foreach (TripConfigurationSetting rating in ratingConfig)
                 {
                     RatingIds ratingIds = new RatingIds { RatingId = Convert.ToInt32(rating.SettingValue) };
@@ -248,12 +248,12 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
 
-                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey)))
+                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)))
                     {
                         foreach (ListItem property in ddlPropertyGroup.Items)
                         {
                             bool IsPropertySelected = false;
-                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey) && x.SettingValue.Equals(property.Value));
+                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey) && x.SettingValue.Equals(property.Value));
                             property.Selected = IsPropertySelected;
                         }
                     }
@@ -306,12 +306,12 @@ namespace ATI.Loyalty.WebApp
                     ddlRatingType.DataValueField = "RatingTypeID";
                     ddlRatingType.DataBind();
 
-                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey)))
+                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey)))
                     {
                         foreach (ListItem rating in ddlRatingType.Items)
                         {
                             bool IsPropertySelected = false;
-                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey) && x.SettingValue.Equals(rating.Value));
+                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey) && x.SettingValue.Equals(rating.Value));
                             rating.Selected = IsPropertySelected;
                         }
                     }
@@ -769,7 +769,7 @@ namespace ATI.Loyalty.WebApp
 
                         new TripConfigurationSetting
                         {
-                            SettingKey = AppConstants.SummaryViewPropertySettingKey,
+                            SettingKey = AppConstants.PropertySettingKey,
                             SettingValue = propertyId.PropertyId.ToString(),
                             TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });
@@ -784,7 +784,7 @@ namespace ATI.Loyalty.WebApp
 
                         new TripConfigurationSetting
                         {
-                            SettingKey = AppConstants.SummaryViewRatingSettingKey,
+                            SettingKey = AppConstants.RatingSettingKey,
                             SettingValue = ratingId.RatingId.ToString(),
                             TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });

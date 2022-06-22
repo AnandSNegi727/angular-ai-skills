@@ -398,10 +398,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
                 {
-                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
+                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.RatingSettingKey)).ToList();
                     List<TripPeriodMappingAttributeValues> periodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
-                    TripConfigurationSetting precission = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+                    TripConfigurationSetting precission = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PrecisionSettingKey)).FirstOrDefault();
 
                     foreach (var property in properties)
                     {
@@ -493,17 +493,17 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             bool isChanged = false;
 
-            List<TripConfigurationSetting> properties = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-            List<TripConfigurationSetting> ratings = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+            List<TripConfigurationSetting> properties = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
+            List<TripConfigurationSetting> ratings = (createSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.RatingSettingKey)).ToList();
             List<TripPeriodMappingAttributeValues> periodAttributes = createSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
 
             TripSummaryView tripSummaryView = GetTripView();
             if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
             {
-                List<TripConfigurationSetting> existingProperties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-                List<TripConfigurationSetting> existingRatings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                List<TripConfigurationSetting> existingProperties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
+                List<TripConfigurationSetting> existingRatings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.RatingSettingKey)).ToList();
                 List<TripPeriodMappingAttributeValues> existingPeriodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
-                TripConfigurationSetting existingPrecission  = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPrecisionSettingKey)).FirstOrDefault();
+                TripConfigurationSetting existingPrecission  = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PrecisionSettingKey)).FirstOrDefault();
 
                 if (!existingPrecission.SettingValue.Equals(txtPrecision.Text))
                 {

@@ -33,15 +33,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divGraph2x;
 
         /// <summary>
-        /// btntdTripBuildGraph control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btntdTripBuildGraph;
-
-        /// <summary>
         /// btnTripSave control.
         /// </summary>
         /// <remarks>

@@ -1,19 +1,22 @@
+using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Enums;
 using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.Enums;
-using BUSINESS.ExtendedBucketModels;
-using BUSINESS.Manager;
 using BUSINESS.Utility;
-using Infragistics.UltraChart.Resources.Appearance;
+using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -22,14 +25,9 @@ using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CommonShared = ATI.Loyalty.Common.Shared;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-using CommonShared = ATI.Loyalty.Common.Shared;
-using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
-using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
-using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.TripConfiguration;
-using ATI.Loyalty.WebApp.Enums;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -37,21 +35,18 @@ namespace ATI.Loyalty.WebApp
     {
 
         #region Variable 
-        
-        private static bool IsTierPointEarn = false;
+
         private const string DATE_FORMAT = "MM/dd/yyyy";
         private const string TOTAL = "Total";
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
-        public TripDetailedView TripDetailedView { get; set; }
-
-        private TripDetailedView _tripDetailedView
+        private TripDetailedView _tripDetailedViewConfiguration
         {
             get => (ViewState["TripDetailedView"] != null) ? (TripDetailedView)ViewState["TripDetailedView"] : null;
             set => ViewState["TripDetailedView"] = value;
         }
 
-        private List<TripDataPoints> _tripDataPoints
+        private List<TripDataPoints> _allDataPoints
         {
             get => (ViewState["TripDataPoints"] != null) ? (List<TripDataPoints>)ViewState["TripDataPoints"] : null;
             set => ViewState["TripDataPoints"] = value;
@@ -61,14 +56,14 @@ namespace ATI.Loyalty.WebApp
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (_tripDetailedView == null)
+            if (_tripDetailedViewConfiguration == null)
             {
-                _tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
+                _tripDetailedViewConfiguration = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
             }
 
-            if (_tripDataPoints == null || _tripDataPoints.Count == 0)
+            if (_allDataPoints == null || _allDataPoints.Count == 0)
             {
-                _tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
+                _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
             }
 
             if (!IsPostBack)
@@ -76,8 +71,7 @@ namespace ATI.Loyalty.WebApp
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
-
-                SetUserSettings();
+                BindTripDetailSettings();
 
                 if (Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]))
                 {
@@ -88,8 +82,9 @@ namespace ATI.Loyalty.WebApp
                     ddldbTripsDateRange.SelectedIndex = 0;
                     GenerateDataSetForTripHistory();
                 }
-            }
 
+                BuildGrid();
+            }
         }
 
         private void ClearGeneratedColumns()
@@ -107,19 +102,19 @@ namespace ATI.Loyalty.WebApp
         {
             gvTripList.Visible = true;
             var resultSet = new DataTable();
-            var dataPoints = _tripDetailedView != null && _tripDetailedView.DataPointAttributeValues.Count > 0
-               ? _tripDetailedView.DataPointAttributeValues
+            var dataPoints = _tripDetailedViewConfiguration != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0
+               ? _tripDetailedViewConfiguration.DataPointAttributeValues
                : null;
 
             List<TripDataPoints> configuredDataPoints = new List<TripDataPoints>();
-            if (_tripDataPoints != null && dataPoints != null)
+            if (_allDataPoints != null && dataPoints != null)
             {
                 dataPoints = dataPoints.OrderBy(dp => dp.SortOrder).ToList();
                 foreach (var datapoint in dataPoints)
                 {
-                    if (_tripDataPoints.Any(t => t.TripDataPointID.Equals(datapoint.TripDataPointID)))
+                    if (_allDataPoints.Any(t => t.TripDataPointID.Equals(datapoint.TripDataPointID)))
                     {
-                        var dpoint = _tripDataPoints.Where(d => d.TripDataPointID.Equals(datapoint.TripDataPointID))?.FirstOrDefault();
+                        var dpoint = _allDataPoints.Where(d => d.TripDataPointID.Equals(datapoint.TripDataPointID))?.FirstOrDefault();
                         if (dpoint != null && dpoint.TripDataPointID != 0)
                         {
                             var columnName = GetHeaderColumnText(dpoint);
@@ -128,7 +123,6 @@ namespace ATI.Loyalty.WebApp
                     }
                 }
             }
-
 
             // gvTripList.Columns.Add(new BoundField() { HeaderText = columnName });
             //gvTripList.Columns.Add(new BoundField() { HeaderText = "From", DataField = "From" });
@@ -212,9 +206,6 @@ namespace ATI.Loyalty.WebApp
             }
             var li = new ListItem { Text = "Select", Value = "-1" };
             ddldbTripsDateRange.Items.Insert(0, li);
-
-            // TODO : have to revisit once trip summary view screen is done
-            //ddldbTripsDateRange.SelectedValue = Convert.ToString((int)DateFilter.LTD);
         }
 
         private void BindRatingTypes()
@@ -256,16 +247,15 @@ namespace ATI.Loyalty.WebApp
                     ddlProperty.DataTextField = "Name";
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
-                   
+
                     foreach (ListItem item in ddlProperty.Items)
                     {
                         if (item.Value != "-1")
                         {
                             List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
-
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {
-                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                                var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
                                 item.Attributes.Add("title", str);
                             }
                         }
@@ -326,62 +316,93 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private void SetUserSettings()
+        private void BindTripDetailSettings()
         {
-            TripManager objTripManager = new TripManager();
-            SessionInfo objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            string loginName = objSessionInfo.LoginName;
-            DataSet ds;
-            ListItem li;
-
-            ds = objTripManager.USP_UC_PL_TripHistory_GetUserSetting(loginName);
-
-            if (ds != null)
+            if (_tripDetailedViewConfiguration != null)
             {
-                if (ds.Tables.Count > 0)
+                // Set date range as per trip detail view configuration 
+                if (_tripDetailedViewConfiguration.PeriodAttributeValues != null)
                 {
-                    if (ds.Tables[0].Rows.Count > 0)
+                    var tripPeriodAttributeID = _tripDetailedViewConfiguration.PeriodAttributeValues.FirstOrDefault().TripPeriodAttributeID;
+                    if (ddldbTripsDateRange.Items.FindByValue(tripPeriodAttributeID.ToString()) != null)
                     {
-                        foreach (DataRow dr in ds.Tables[0].Rows)
+                        ddldbTripsDateRange.SelectedValue = tripPeriodAttributeID.ToString();
+                    }
+                }
+
+                // set property as per trip detail view configuration
+                var tripConfigurations = _tripDetailedViewConfiguration.TripConfigurationSettings;
+                if (tripConfigurations != null && tripConfigurations.Count > 0
+                    && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)))
+                {
+                    foreach (ListItem property in ddlProperty.Items)
+                    {
+                        bool IsPropertySelected = false;
+                        IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey) && x.SettingValue.Equals(property.Value));
+                        property.Selected = IsPropertySelected;
+                    }
+                }
+
+                // set rating type as per trip detail view configuration
+                if (tripConfigurations != null && tripConfigurations.Count > 0
+                    && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey)))
+                {
+                    foreach (ListItem rating in ddlTripRatingType.Items)
+                    {
+                        bool IsPropertySelected = false;
+                        IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey) && x.SettingValue.Equals(rating.Value));
+                        rating.Selected = IsPropertySelected;
+                    }
+                }
+            }
+        }
+
+        private TripDataSearchOption GetTripSearchOption(long propertyId = 0)
+        {
+            return new TripDataSearchOption()
+            {
+                PlayerID = 109133,
+                PromoBucketViewID = 102,
+                FromDate = Convert.ToDateTime("2022-04-10"),
+                ToDate = Convert.ToDateTime("2022-06-30"),
+                PropertyID = propertyId,
+                UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
+                Properties = GetPropertySelection(),
+                TripDataPoints = GetTripDetailDataPoints(),
+                RatingTypes = GetTripDetailRatingTypes()
+            };
+        }
+
+        private List<RatingType> GetTripDetailRatingTypes()
+        {
+            List<RatingType> ratingTypes = new List<RatingType>();
+            if (_tripDetailedViewConfiguration != null
+                && _tripDetailedViewConfiguration.TripConfigurationSettings != null && _tripDetailedViewConfiguration.TripConfigurationSettings.Count > 0)
+            {
+                var ratingTypesConfig = _tripDetailedViewConfiguration.TripConfigurationSettings.Where(t => t.SettingKey.Equals(AppConstants.RatingSettingKey));
+                if (ratingTypesConfig != null && ratingTypesConfig.Count() > 0)
+                {
+                    foreach (var ratingType in ratingTypesConfig)
+                    {
+                        if (long.TryParse(ratingType.SettingValue, out long ratingTypeId))
                         {
-                            switch (dr["settingType"].ToString())
-                            {
-                                case "dateRange":
-                                    if (ddldbTripsDateRange.Items.FindByValue(dr["setting"].ToString()) != null)
-                                        ddldbTripsDateRange.SelectedValue = dr["setting"].ToString();
-                                    break;
-
-                                case "fromDate":
-                                    txtdbTripsCustomFrom.Text = dr["setting"].ToString();
-                                    break;
-
-                                case "toDate":
-                                    txtdbTripsCustomTo.Text = dr["setting"].ToString();
-                                    break;
-
-                                case "property":
-                                    li = ddlProperty.Items.FindByValue(dr["setting"].ToString());
-                                    if (li != null)
-                                    {
-                                        li.Selected = true;
-                                    }
-                                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Javascipt", "selectAllProp();selectAllBucket();", true);
-                                    break;
-
-                                //case "ratingType":
-                                //    if (ddlRatingType.Items.FindByValue(dr["setting"].ToString()) != null)
-                                //        ddlRatingType.SelectedValue = dr["setting"].ToString();
-                                //    break;
-
-                                default:
-                                    break;
-
-                            }
+                            ratingTypes.Add(new RatingType() { RatingTypeID = ratingTypeId });
                         }
                     }
                 }
             }
+            return ratingTypes;
+        }
 
+        private List<TripDataPointUserAttributeMapping> GetTripDetailDataPoints()
+        {
+            var dataPoints = new List<TripDataPointUserAttributeMapping>();
+            if (_tripDetailedViewConfiguration != null
+               && _tripDetailedViewConfiguration.DataPointAttributeValues != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0)
+            {
+                dataPoints = _tripDetailedViewConfiguration.DataPointAttributeValues;
+            }
+            return dataPoints;
         }
 
         private List<long> GetAdGroupList()
@@ -437,7 +458,7 @@ namespace ATI.Loyalty.WebApp
             return groupList;
         }
 
-        private bool IsBucketValid(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, DateTime currentPropertyDateTime)
+        private bool IsBucketValid(EbBucketInfo bucketInfo, DateTime currentPropertyDateTime)
         {
             if (bucketInfo == null)
             {
@@ -465,7 +486,7 @@ namespace ATI.Loyalty.WebApp
             return isDcompBucketView;
         }
 
-        private List<EbBucketViewInfo> ValidateDCompBucketViews(List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> bucketViewsList)
+        private List<EbBucketViewInfo> ValidateDCompBucketViews(List<EbBucketViewInfo> bucketViewsList)
         {
             // Get all active consolidatedbucketviews whoses ny one of the bucket is active/notstarted
             // Get active Defaultbucketviews who not part of consolidated bucket view and their bucket is on active/notstarted state
@@ -515,66 +536,6 @@ namespace ATI.Loyalty.WebApp
             return propertyID;
         }
 
-        protected void btntdTripBuildGraph_click(object sender, EventArgs e)
-        {
-            this.HideTripDetail();
-            TripManager objTripManager = new TripManager();
-            DateTime startDate, endDate;
-            string errorString;
-            long playerID = Convert.ToInt64(Session["PlayerId"]);
-            List<long> propertyList = GetPropertySelection();
-            DataSet ds;
-
-            if (ViewGraph2() > 0)
-            {
-                if (getGraphDates(out startDate, out endDate, out errorString))
-                {
-                    if (propertyList.Count > 0)
-                    {
-                        List<PropertyIds> propertyIds = new List<PropertyIds>();
-                        propertyList.ForEach(id => propertyIds.Add(new PropertyIds { PropertyId = id }));
-                     
-                        TripHistoryGetRequest tripHistoryGetRequest = new TripHistoryGetRequest
-                        {
-                            PlayerID = playerID,
-                            FromDate = startDate,
-                            ToDate = endDate,
-                            PropertyIds = propertyIds,
-                        };
-                        ds = objTripManager.GetTripUserDataDisplay(tripHistoryGetRequest);
-
-                        if (ds != null)
-                        {
-                            if (ds.Tables.Count > 0)
-                            {
-                                if (ds.Tables[0].Rows.Count > 0)
-                                {
-                                    if (!buildGraph(ds))
-                                        errorString += " Please select a Rating Type. ";
-                                    else
-                                        gvTripList.Visible = true;
-                                }
-                                else
-                                    errorString = "No Play for this Player. ";
-                            }
-                            else
-                                errorString = "No Play for this Player.";
-                        }
-                        else
-                            errorString = "No Play for this Player. ";
-
-                    }
-                    else
-                        errorString = " Please select a property from the list.";
-                }
-            }
-            else
-                errorString = "Insufficient Privileges to view Graph.";
-
-            if (errorString.Length > 0)
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), "DashBoard Trip Error", "ShowAlertModalPopup('','Player Trip', '" + errorString + "');", true);
-        }
-
         /// <summary>
         /// Hides the trip detail.
         /// </summary>
@@ -615,7 +576,7 @@ namespace ATI.Loyalty.WebApp
             gvTripList.Columns.Add(new BoundField() { HeaderText = "Offer Redeemed", DataField = "offerRedeemed" });
             gvTripList.Columns.Add(new BoundField() { HeaderText = "Non-Gaming Spend", DataField = "NonGamingSpend" });
 
-           
+
         }
 
         private DataSet GenerateNewDataset(DataSet ds)
@@ -827,7 +788,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 gvTripList.DataBind();
 
-              
+
 
                 #endregion
 
@@ -857,18 +818,13 @@ namespace ATI.Loyalty.WebApp
             return hasData;
         }
 
-        private List<long> GetPropertySelection()
+        private List<Property> GetPropertySelection()
         {
-            List<long> propertyList = new List<long>();
-            long propID;
-            List<ListItem> selected = ddlProperty.Items.Cast<ListItem>()
-                .Where(li => li.Selected).ToList();
+            List<Property> propertyList = new List<Property>();
 
-            foreach (ListItem li in selected)
-            {
-                if (long.TryParse(li.Value, out propID))
-                    propertyList.Add(propID);
-            }
+            // TODO :need to select from dropdown list
+            propertyList.Add(new Property() { PropertyGroupId = 2, PropertyId = 1 });
+
             return propertyList;
         }
 
@@ -1016,6 +972,22 @@ namespace ATI.Loyalty.WebApp
         protected void btnExport_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void BuildGrid()
+        {
+            try
+            {
+                // TODO work in progress 
+                var searchOptions = GetTripSearchOption();
+                var x = JsonConvert.SerializeObject(searchOptions);
+                //var result = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions.PlayerID, searchOptions);
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
     }
 }

@@ -28,7 +28,7 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select RatingType----',
+            nonSelectedText: '----Select Rating Type----',
             nSelectedText: 'selected',
             allSelectedText: 'All Rating Types',
             selectAllText: 'Select all'
@@ -48,12 +48,7 @@
                             </div>
                         </div>
 
-                        <%-- TODO : need to revisit --%>
                         <div id="dbTripTabs" class="row form-group displayNone">
-                            <div class="col-4 col-md-4">
-                                <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
-                                    CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
-                            </div>
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="Save Search Settings" Visible="false" />
                             </div>
