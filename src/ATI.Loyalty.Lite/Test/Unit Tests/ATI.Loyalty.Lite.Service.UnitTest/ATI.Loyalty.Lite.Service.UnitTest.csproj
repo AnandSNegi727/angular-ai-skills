@@ -333,6 +333,10 @@
       <Project>{24594be5-453b-4a59-974a-694022ae7a24}</Project>
       <Name>ATI.Loyalty.Lite.Entity</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Service\ATI.Loyalty.Lite.Service.csproj">
+      <Project>{53c26c9e-2c01-4feb-b0c0-d4e870ac49e0}</Project>
+      <Name>ATI.Loyalty.Lite.Service</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\ATI.Loyalty.Lite.Client\ATI.Loyalty.Lite.Client.csproj">
       <Project>{9900C52B-C08D-49D2-AEDD-A4FE90040712}</Project>
       <Name>ATI.Loyalty.Lite.Client</Name>
