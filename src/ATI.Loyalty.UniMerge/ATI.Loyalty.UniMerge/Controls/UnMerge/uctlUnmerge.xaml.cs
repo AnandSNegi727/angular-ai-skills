@@ -1,6 +1,7 @@
 ﻿using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.DataStore;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.UniMergeService.Shared.Entities;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using QuickMerge.Business;
@@ -209,21 +210,8 @@ namespace QuickMerge.Controls.UnMerge
                 #endregion               
 
                 #region Credit or Limited Type
-                var dsEnrollmentType = _serviceClient.GetPlayerExternalFlags(mergeDetail.SurvivorPlayer.PlayerId, "ACCOUNTTYPE");
-                if (dsEnrollmentType != null && dsEnrollmentType.Tables[0].Rows.Count > 0)
-                {
-                    foreach (DataRow row in dsEnrollmentType.Tables[0].Rows)
-                    {
-                        if (Convert.ToString(row["ExternalFlagValue"]).Equals("C", StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            mergeDetail.SurvivorPlayer.IsCredit = true;
-                        }
-                        if (Convert.ToString(row["ExternalFlagValue"]).Equals("L", StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            mergeDetail.SurvivorPlayer.IsLimited = true;
-                        }
-                    }
-                }
+                mergeDetail.SurvivorPlayer.IsCredit = _serviceClient.GetPlayerFlagTypes(mergeDetail.SurvivorPlayer.PlayerId).Contains(PlayerFlagType.Credit.GetDescription());
+                mergeDetail.SurvivorPlayer.IsLimited = _serviceClient.GetPlayerFlagTypes(mergeDetail.SurvivorPlayer.PlayerId).Contains(PlayerFlagType.CreditLimited.GetDescription());
 
                 if (mergeDetail.SurvivorPlayer.IsCredit || mergeDetail.SurvivorPlayer.IsLimited)
                 {

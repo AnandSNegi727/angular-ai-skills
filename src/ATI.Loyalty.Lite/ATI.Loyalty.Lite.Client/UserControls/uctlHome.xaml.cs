@@ -2871,6 +2871,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
 
                         bdrWallet.Visibility = ClientManager.GetPlayer_WalletAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
+                        bdrPbtCash.Visibility = ClientManager.GetPlayer_PBTCashAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())

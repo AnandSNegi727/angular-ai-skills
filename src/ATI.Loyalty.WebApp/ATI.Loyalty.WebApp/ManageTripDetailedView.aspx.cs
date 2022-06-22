@@ -73,7 +73,7 @@ namespace ATI.Loyalty.WebApp
                     List<RatingIds> lstOfRatng = new List<RatingIds>();
                     (lstOfProperty, lstOfRatng) = GetPropertyAndRatingList(tripDetailedView.TripConfigurationSettings);
 
-                    if (IsDataPointChanged(tripDetailedView.DataPointAttributeValues.OrderBy(x=>x.SortOrder).ToList())
+                    if (IsDataPointChanged(tripDetailedView.DataPointAttributeValues.OrderBy(x => x.SortOrder).ToList())
                         || ComparePropertyList(GetSelectedPropertyGroups(), lstOfProperty)
                         || CompareRatingList(GetSelectedRatingTypes(), lstOfRatng)
                         || !tripDetailedView.PeriodAttributeValues.Any(x => x.TripPeriodAttributeID.ToString().Equals(ddlDateRange.SelectedValue))
@@ -262,15 +262,20 @@ namespace ATI.Loyalty.WebApp
                             property.Selected = true;
                         }
                     }
-                    //To-do
 
-                    //foreach (ListItem item in ddlPropertyGroup.Items)
-                    //{
-                    //    if (item.Value != "-1")
-                    //    {
-                    //        item.Attributes.Add("title", item.Text);
-                    //    }
-                    //}
+                    foreach (ListItem item in ddlPropertyGroup.Items)
+                    {
+                        if (item.Value != "-1")
+                        {
+                            List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+
+                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                            {
+                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                                item.Attributes.Add("title", str);
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -683,10 +688,11 @@ namespace ATI.Loyalty.WebApp
             List<TripPeriodMappingAttributeValues> lstTripDataPoints = new List<TripPeriodMappingAttributeValues>();
             if (ddlDateRange.Items.Count > 0)
             {
+                string value1 = GetDateRangeInputValue(ddlDateRange.SelectedItem.Text);
                 lstTripDataPoints.Add(new TripPeriodMappingAttributeValues
                 {
                     TripPeriodAttributeID = Convert.ToByte(ddlDateRange.SelectedValue),
-                    Value1 = GetDateRangeInputValue(ddlDateRange.SelectedItem.Text),
+                    Value1 = value1.Equals("0") ? String.Empty : value1,
                     Value2 = string.Empty,
                     SortOrder = 0,
                     SettingJSON = String.Empty
@@ -854,7 +860,11 @@ namespace ATI.Loyalty.WebApp
                     errorMsg = Localize("MonthRange_IsValidMsg");
                     return isValidated;
                 }
-                if (dateRangeVal.Equals(0))
+                if (dateRangeVal.Equals(0) &&
+                    (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastMonthPeriodAttribute) ||
+                    ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute) ||
+                    ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute)
+                    ))
                 {
                     isValidated = false;
                     errorMsg = Localize("DateRange_NotAllowZero");

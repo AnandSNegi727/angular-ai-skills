@@ -124,7 +124,7 @@
     <value>Maximum Number of Datapoints Allowed : 20</value>
   </data>
   <data name="DateRange_NotAllowZero" xml:space="preserve">
-    <value>Date Range Input does not allowed : 0.</value>
+    <value>Date Range Input should be greater than 0</value>
   </data>
   <data name="DateRange_ValidationMsg" xml:space="preserve">
     <value>Please enter Date Range Input value.</value>

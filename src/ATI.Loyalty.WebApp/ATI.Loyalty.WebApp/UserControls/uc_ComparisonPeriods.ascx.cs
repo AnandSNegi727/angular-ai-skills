@@ -106,7 +106,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod1, selectedControl.SelectedItem.Text);
                         }
                     }
-
+                    txtPeriod1.Text = string.Empty;
                     break;
                 case "ddlPeriod2":
                     if (isReset)
@@ -126,6 +126,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod2, selectedControl.SelectedItem.Text);
                         }
                     }
+                    txtPeriod2.Text = string.Empty;
                     break;
                 case "ddlPeriod3":
                     if (isReset)
@@ -145,6 +146,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod3, selectedControl.SelectedItem.Text);
                         }
                     }
+                    txtPeriod3.Text = string.Empty;
                     break;
                 case "ddlPeriod4":
                     if (isReset)
@@ -164,6 +166,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod4, selectedControl.SelectedItem.Text);
                         }
                     }
+                    txtPeriod4.Text = string.Empty;
                     break;
                 case "ddlPeriod5":
                     if (isReset)
@@ -183,6 +186,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod5, selectedControl.SelectedItem.Text);
                         }
                     }
+                    txtPeriod5.Text = string.Empty;
                     break;
                 case "ddlPeriod6":
                     if (isReset)
@@ -201,7 +205,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             SetPlaceHolderString(txtPeriod6, selectedControl.SelectedItem.Text);
                         }
                     }
-
+                    txtPeriod6.Text = string.Empty;
                     break;
                 default:
 
@@ -281,6 +285,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlProperty.DataTextField = "Name";
                     ddlProperty.DataValueField = "ID";
                     ddlProperty.DataBind();
+                }
+
+                foreach (ListItem item in ddlProperty.Items)
+                {
+                    if (item.Value != "-1")
+                    {
+                        List<Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+
+                        if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                        {
+                            var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                            item.Attributes.Add("title", str);
+                        }
+                    }
                 }
             }
             catch (Exception ex)

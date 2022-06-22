@@ -38,24 +38,14 @@ namespace ATI.Loyalty.WebApp.Common
         /// function to log the erros occoured while removing the offers.
         /// </summary>
         /// <param name="dsResult"></param>
-        public static void LogPlayerOfferRemovalErrors(DataSet dsResult)
+        public static void LogPlayerOfferRemovalErrors(DataSet dsResult,string offer)
         {
             long playerId = 0;
-            string offerName = string.Empty;
-            string status = string.Empty;
-            bool isSameOfferSource = false;
 
             foreach (DataRow row in dsResult.Tables[0].Rows)
             {
                 playerId = (long)row["PlayerID"];
-                status = (string)row["status"];
-                offerName = (string)row["OfferName"];
-                isSameOfferSource = (int) row["OfferSource"] != 0;
-
-                if (isSameOfferSource)
-                    LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be removed as the offer is already {2};", playerId, offerName, status));
-                else
-                    LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be removed as the offer as it is not assigned from same source;", playerId, offerName, status));
+                LoggingManager.WriteInfo(string.Format("For playerid:{0} Offer '{1}' can not be removed as the offer is either not active or offer is not assigned form the same source;", playerId, offer));
 
             }
         }

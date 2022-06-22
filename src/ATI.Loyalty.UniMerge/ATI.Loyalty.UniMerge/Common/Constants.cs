@@ -63,6 +63,8 @@
         public const string MergeInquirySuccessText = "Merge Inquiry: Success";
         public const string MergeSuccessText = "Success";
         public const string MergeErrorText = "Failed";
+        public const string DownloadBulkMergeSampleFile = "Unimerge";
+        public const string SampleFileName = "SampleFiles";
         #endregion
     }
 }

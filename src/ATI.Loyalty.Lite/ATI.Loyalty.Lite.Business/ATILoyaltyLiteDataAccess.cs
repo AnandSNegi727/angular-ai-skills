@@ -17213,6 +17213,38 @@ namespace ATI.Loyalty.Lite.Business
         }
 
         /// <summary>
+        /// Validates whether the player account is of PBTCash type or not
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns><c>true</c> if player account is of PBTCash type; otherwise <c>false</c></returns>
+        public bool GetPlayer_PBTCashAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                if (playerID != 0)
+                {
+                    var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
+                    result = !playerFlags.IsNullOrEmpty()
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                }
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Gets the event block details.
         /// </summary>
         /// <param name="playerId">The player identifier.</param>
