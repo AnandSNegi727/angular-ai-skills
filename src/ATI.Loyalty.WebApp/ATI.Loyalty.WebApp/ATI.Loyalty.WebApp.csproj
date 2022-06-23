@@ -3531,6 +3531,7 @@
     <Compile Include="Alerts.aspx.designer.cs">
       <DependentUpon>Alerts.aspx</DependentUpon>
     </Compile>
+    <Compile Include="App Constants\TripDataPointsConstants.cs" />
     <Compile Include="App Constants\AppConstants.cs" />
     <Compile Include="App_GlobalResources\Global.designer.cs">
       <AutoGen>True</AutoGen>
