@@ -1025,6 +1025,77 @@ namespace QuickMerge.UnitTest.Business
             Assert.IsNull(error);
         }
 
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_PermissionAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(true);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(false);
+            App.IsWalletMergeAllowed = true;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_NoWalletAccount_PermissionNotAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(false);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(true);
+            App.IsWalletMergeAllowed = false;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_NoWalletAccount_PermissionAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(false);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(false);
+            App.IsWalletMergeAllowed = true;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsFalse(result);
+            Assert.AreEqual(error, string.Empty);
+        }
+
+        [TestMethod]
+        public void Test_IsVictimPlayerLinkedToSurvivor()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetLinkedPlayerAccounts(12)).Returns(new List<long>() { 13});
+
+            // Act
+            var result = _validationHelper.IsVictimPlayerLinkedToSurvivor(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_IsVictimPlayerLinkedToSurvivor_NotLinked()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetLinkedPlayerAccounts(12)).Returns(new List<long>());
+
+            // Act
+            var result = _validationHelper.IsVictimPlayerLinkedToSurvivor(12, 13, out string error);
+            // Assert
+            Assert.IsFalse(result);
+            Assert.AreEqual(error, string.Empty);
+        }
+
         #endregion
     }
 }

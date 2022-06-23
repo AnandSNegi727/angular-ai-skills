@@ -670,7 +670,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         var IdentificationTypeId = identificationType.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN) == true).IdentificationTypeID;
                         string encryptionKey = ClientManager.EncryptionKey;
-                        string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text.Trim());
+                        string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text);
                         string hexvalue = EncryptionUtil.Encrypt(actualSSN, encryptionKey);
                         PlayerIdentification playerIdentification = new PlayerIdentification();
                         playerIdentification.PlayerId = PlayerId;
@@ -1026,7 +1026,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             var IdentificationTypeId = identificationType.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN) == true).IdentificationTypeID;
                             string encryptionKey = ClientManager.EncryptionKey;
-                            string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text.Trim());
+                            string actualSSN = this.FormatSSNToNumber(txtSocialSecurity.Text);
                             string hexvalue = EncryptionUtil.Encrypt(actualSSN, encryptionKey);
                             PlayerIdentification playerIdentification = new PlayerIdentification();
                             playerIdentification.PlayerId = PlayerId;
@@ -1911,11 +1911,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             ClientManager.DelSmsCount = messages.Count;
             GetEnrollmentRequiredField(Convert.ToInt64(EnrollmentTypeComboBox.SelectedValue));
             RequiredLabelAndIsOptInPerferredVisiblity(Convert.ToInt64(EnrollmentTypeComboBox.SelectedValue));
-            var ds = clientManager.GetIdentificationTypeList(Convert.ToInt64(ClientManager.PropertyID));
-            long ssnTypeId = 0;
-
-            if (ds != null && ds.Count > 0 && ds.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN)) != null)
-                ssnTypeId = ds.AsEnumerable().FirstOrDefault(x => Convert.ToBoolean(x.IsSSN) == true).IdentificationTypeID;
 
             int lastKey = 1;
             int index = 1;
@@ -1930,7 +1925,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 foreach (var identi in identifications)
                 {
-                    if (identi.IdentificationTypeId == ssnTypeId)
+                    if (identi.IsSSN)
                     {
                         chkNonUsCitizen.IsChecked = identi.NonUSCitizen;
                         string decryptionKey = ClientManager.EncryptionKey;
@@ -2811,7 +2806,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
         private string FormatSSNToNumber(string ssnActual)
         {
-            return ssnMaskedValue.Equals(ssnActual) ? string.Empty : ssnActual.Replace("-", string.Empty);
+            return ssnMaskedValue.Equals(ssnActual) ? string.Empty : ssnActual.Trim();
         }
 
 

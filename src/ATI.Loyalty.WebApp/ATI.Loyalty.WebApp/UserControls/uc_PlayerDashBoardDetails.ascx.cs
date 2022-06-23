@@ -1189,7 +1189,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     getGraph();
                 }
-            }            
+            }
+
+            #region PlayePBTCash_Flag
+            if (playerID > 0)
+            {
+                btnPC.Visible = objPlayerManager.GetPlayer_PBTCashAccountInfo(playerID);
+            }
+            #endregion                     
         }
 
 
