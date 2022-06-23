@@ -269,6 +269,11 @@ input.playerFlag
     color: #000000 !important;
 }
 
+/* Player PBT cash flag */
+.playerFlagPC {
+    background-color: #154360;
+}
+
 .playerFlagCmt {
     background-color: #ABEBC6;
     color: #000000 !important;

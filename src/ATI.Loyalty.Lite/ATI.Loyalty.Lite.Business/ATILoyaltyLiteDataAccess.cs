@@ -13686,7 +13686,8 @@ namespace ATI.Loyalty.Lite.Business
                             Bad = DataParser.GetSafeBool(dataReader, "Bad", false),
                             Gender = DataParser.GetSafeString(dataReader, "Gender", ""),
                             PropertyId = DataParser.GetSafeLong(dataReader, "PropertyID", 0),
-                            NonUSCitizen = DataParser.GetSafeBool(dataReader, "IsNonUSCitizen", false)
+                            NonUSCitizen = DataParser.GetSafeBool(dataReader, "IsNonUSCitizen", false),
+                            IsSSN = DataParser.GetSafeBool(dataReader, "IsSSN", false)
                         };
 
                         lstPlayerInfo.Add(objPlayerInfo);
@@ -17194,6 +17195,38 @@ namespace ATI.Loyalty.Lite.Business
                     var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
                     result = !playerFlags.IsNullOrEmpty()
                         && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                }
+            }
+            catch (Exception ex)
+            {
+                var objErr = new ErrorLogInfo
+                {
+                    Active = true,
+                    LogDate = DateTime.Now,
+                    LogMessage = ex.ToString(),
+                    LogType = MethodBase.GetCurrentMethod().Name,
+                    SourceType = LOYALTY_LITE
+                };
+                LogError(objErr);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Validates whether the player account is of PBTCash type or not
+        /// </summary>
+        /// <param name="playerID">The player identifier.</param>
+        /// <returns><c>true</c> if player account is of PBTCash type; otherwise <c>false</c></returns>
+        public bool GetPlayer_PBTCashAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                if (playerID != 0)
+                {
+                    var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
+                    result = !playerFlags.IsNullOrEmpty()
+                        && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)

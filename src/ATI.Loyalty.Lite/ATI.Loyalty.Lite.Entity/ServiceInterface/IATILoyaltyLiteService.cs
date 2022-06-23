@@ -2659,6 +2659,8 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         bool GetPlayer_WalletAccountInfo(long playerID);
 
+        [OperationContract]
+        bool GetPlayer_PBTCashAccountInfo(long playerID);
 
         /// <summary>
         /// Gets all properties.

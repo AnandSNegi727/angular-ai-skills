@@ -2982,7 +2982,7 @@ namespace ATI.Loyalty.WebApp
                                 string hexvalue = string.Empty;
                                 if (!string.IsNullOrEmpty(txtSSN.Text) && txtSSN.Text != ssnMaskedValue)
                                 {
-                                    string ssn = txtSSN.Text.Replace("-", string.Empty);
+                                    string ssn = txtSSN.Text.Trim();
                                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
