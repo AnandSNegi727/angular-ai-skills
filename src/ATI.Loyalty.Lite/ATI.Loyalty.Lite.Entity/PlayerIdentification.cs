@@ -111,5 +111,12 @@ namespace ATI.Loyalty.Lite.Entity
         /// NonUSCitizen
         /// </summary>
         public bool NonUSCitizen { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether this instance is SSN.
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if this instance is SSN; otherwise, <c>false</c>.
+        /// </value>
+        public bool IsSSN { get; set; }
     }
 }
