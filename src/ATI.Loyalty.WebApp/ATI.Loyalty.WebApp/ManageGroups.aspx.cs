@@ -18,6 +18,7 @@ using System.Text;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -32,6 +33,8 @@ namespace ATI.Loyalty.WebApp
         private readonly PropertyManager _objPropertyManager = new PropertyManager();
         private readonly PlayerManager _objPlayerManager = new PlayerManager();
         private readonly MergeAccountInquiryManager _objMergeAccountInquiryManager = new MergeAccountInquiryManager();
+        private const string PlayerGroups = "-PlayerGroups";
+        private const string PlayerInfo = "PlayerInfo";
 
         private enum ActiveFilter
         {
@@ -326,6 +329,9 @@ namespace ATI.Loyalty.WebApp
                             _objManager.InsertGroupPlayer(InvitedPlayers, _objSessionInfo.LoginName);
                         }
                         string message = string.Format("Record {0} successfully", (hidID.Value == "0" ? "inserted" : "updated"));
+                        #region Invalidate Cache fpr Player Groups
+                        InvalidateCache(InvitedPlayers);
+                        #endregion
                         ClearControls();
                         EnableDisableControls(false);
                         ApplyListBoxFilter();
@@ -638,6 +644,9 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
+                            #region Ivalidate Cache
+                            InvalidateCache(objDictionary);
+                            #endregion
                             if (Convert.ToString(Session["UploadFailedUniversalIds"]) != "" || Convert.ToString(Session["PlayerExistsUniversalIds"]) != "")
                             {
                                 string UploadFailedUniversalIds = string.Empty;
@@ -686,6 +695,17 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, "Something went wrong. Please try again later");                
                 ErrorLoggerDAL.ErrorLog("imgBtnAccessListSave_OnClick", "ManageGroups", ex.Message);
             }
+        }
+
+        private void InvalidateCache(Dictionary<string, PlayerGroupUpload> objDictionary)
+        {
+            List<string> cacheKeys = new List<string>();
+            foreach(var key in objDictionary.Keys)
+            {
+                cacheKeys.Add(key + PlayerGroups);
+            }
+           
+            ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
         }
 
         /// <summary>
