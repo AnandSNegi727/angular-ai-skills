@@ -830,7 +830,14 @@ namespace QuickMerge.ViewModel
                             #endregion
 
                             #region Player Has Wallet Account
-                            if (helper.PlayerWalletAccountExists(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                            else if (helper.PlayerWalletAccountExists(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
+
+                            #region Victim and Survivor Players Are Linked Together
+                            else if (helper.IsVictimPlayerLinkedToSurvivor(mergeDetail.VictimPlayer.PlayerId, mergeDetail.SurvivorPlayer.PlayerId, out errorMessage))
                             {
                                 result = false;
                             }

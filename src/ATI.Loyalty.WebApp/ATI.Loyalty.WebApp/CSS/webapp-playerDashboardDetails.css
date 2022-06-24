@@ -203,8 +203,8 @@ input.playerFlag
 
 /* Player Flag Has Credit */
 .playerFlagCr {
-    background-color: #D7BDE2;
-    color: #000000 !important;
+    background-color: #7B1FA2;
+    color: #fff !important;
 }
 
 /* Player Flag Balance Expiration Exception */
@@ -221,7 +221,8 @@ input.playerFlag
 
 /* Player Flag Credit Limited  */
 .playerFlagLT {
-    background-color: #7B1FA2;
+    background-color: #D7BDE2;
+    color: #000000 !important;
 }
 
 /* Player Flag In House */
@@ -267,6 +268,11 @@ input.playerFlag
 .playerFlagWT {
     background-color: #42A5F5 !important;
     color: #000000 !important;
+}
+
+/* Player PBT cash flag */
+.playerFlagPC {
+    background-color: #154360;
 }
 
 .playerFlagCmt {

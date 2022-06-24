@@ -204,6 +204,14 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// </returns>
         bool GetPlayer_WalletAccountInfo(long PlayerID);
 
+        /// <summary>
+        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        bool GetPlayer_PBTCashAccountInfo(long PlayerId);
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);

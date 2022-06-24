@@ -1334,7 +1334,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph end");
                 }
             }
-            btnNewTripSummary_Click(null, null);
+
+            #region PlayePBTCash_Flag
+            if (playerID > 0)
+            {
+                btnPC.Visible = objPlayerManager.GetPlayer_PBTCashAccountInfo(playerID);
+            }
+            #endregion
+
+            btnNewTripSummary_Click(null, null);                       
             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control end");
         }
 

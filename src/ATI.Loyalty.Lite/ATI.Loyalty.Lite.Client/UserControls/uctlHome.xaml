@@ -303,20 +303,23 @@
                                                     <Border Height="25" Width="25" Background="#FFF59D" Margin="5" Name="bdrInHouse" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Ih</TextBlock>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#154360" Margin="5" Name="bdrPbtCash" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" ToolTip="PBT Cash Account">PC</TextBlock>
+                                                    </Border>
                                                     <Border Height="25" Width="25" Background="#42A5F5" Margin="5" Name="bdrWallet" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" ToolTip="Wallet">WT</TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#ABEBC6" Margin="5" Name="brdCommentCount" Visibility="Collapsed" MouseLeftButtonUp="brdCommentCount_MouseLeftButtonUp">
                                                         <TextBlock Name="CommentCount"  HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold"></TextBlock>
                                                     </Border>
-                                                    <Border Height="25" Width="25" Background="#D7BDE2" Margin="5" Name="brdCr" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Cr"  FontWeight="Bold" MouseLeftButtonUp="CR_MouseLeftButtonUp"></TextBlock>
+                                                    <Border Height="25" Width="25" Background="#7B1FA2" Margin="5" Name="brdCr" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="Cr"  FontWeight="Bold" MouseLeftButtonUp="CR_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#7DCEA0" Margin="5" Name="brdTr" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Tr"  FontWeight="Bold" MouseLeftButtonUp="TR_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
-                                                    <Border Height="25" Width="25" Background="#7B1FA2" Margin="5" Name="brdLt" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Text="LT"  FontWeight="Bold" MouseLeftButtonUp="LT_MouseLeftButtonUp"></TextBlock>
+                                                    <Border Height="25" Width="25" Background="#D7BDE2" Margin="5" Name="brdLt" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="LT"  FontWeight="Bold" MouseLeftButtonUp="LT_MouseLeftButtonUp"></TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#FFCC80" Margin="5" Name="inComProfile" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" Text="Bd"  FontWeight="Bold" MouseLeftButtonUp="IN_MouseLeftButtonUp"></TextBlock>

@@ -95,5 +95,7 @@ namespace HALo.BulkUpdateUtility
         public static UC_X_Property UniverseProperty { get; set; }
         public static bool IsPrivateAwardUpload { get; set; }
         public static bool IsPrivateAwardAssignGranted { get; set; }
+        public static bool IsEditCreditAccountGranted { get; set; }
+             
     }
 }

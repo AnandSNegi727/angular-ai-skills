@@ -9233,6 +9233,27 @@ namespace ATI.Loyalty.Lite.Client.Manager
         }
 
         /// <summary>
+        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// </summary>
+        /// <param name="PlayerID">The player identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_PBTCashAccountInfo(long playerID)
+        {
+            bool result = false;
+            try
+            {
+                result = ATILoyaltyLiteService.GetPlayer_PBTCashAccountInfo(playerID);
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_PBTCashAccountInfo :: " + ex.ToString());
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Logs the information.
         /// </summary>
         /// <param name="logLevel">The log level.</param>

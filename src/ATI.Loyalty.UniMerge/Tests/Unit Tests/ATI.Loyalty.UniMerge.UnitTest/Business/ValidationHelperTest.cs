@@ -408,36 +408,23 @@ namespace QuickMerge.UnitTest.Business
         public void Test_IsPlayerCreditOrLimited_WhenVictimPlayerIsCreditAndLimited()
         {
             // Arrange
-            DataSet result = GetCreditLimitedDataSet();
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(It.IsAny<long>(), It.IsAny<string>())).Returns(result);
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string> { "Credit", "Credit Limited" });
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string> ());
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
 
             // Act and Assert
             Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
-            Assert.AreEqual(error, "Merge cannot be performed for Credit/Limited Player");
+            Assert.AreEqual(error, "Merge cannot be performed for Credit/Credit Limited Player");
         }
 
         [TestMethod]
-        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited()
+        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited_WithMergePermission()
         {
             // Arrange
-            DataSet result = GetCreditLimitedDataSet();
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(12, It.IsAny<string>())).Returns(result);
-            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
-            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
-
-            // Act and Assert
-            Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
-            Assert.AreEqual(error, "Merge cannot be performed for Credit/Limited Player");
-        }
-
-        [TestMethod]
-        public void Test_IsPlayerCreditOrLimited_WhenBothPlayersAreNotCreditAndLimited()
-        {
-            // Arrange
-            DataSet result = GetCreditLimitedDataSet("A", "B");
-            _uniMergeWebService.Setup(x => x.GetPlayerExternalFlags(12, It.IsAny<string>())).Returns(result);
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>{ "Credit", "Credit Limited" });
+            App.CanMergeCreditLimitedPlayer = true;
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
 
@@ -446,20 +433,33 @@ namespace QuickMerge.UnitTest.Business
             Assert.IsNull(error);
         }
 
-        private DataSet GetCreditLimitedDataSet(string cRowData = "C", string lRowData = "L")
+        [TestMethod]
+        public void Test_IsPlayerCreditOrLimited_WhenSurvivorPlayerIsCreditAndLimited_NoMergePermission()
         {
-            DataSet dataSet = new DataSet();
-            DataTable dataTable = new DataTable();
-            DataColumn column = new DataColumn("ExternalFlagValue", typeof(string));
-            dataTable.Columns.Add(column);
-            var cRow = dataTable.NewRow();
-            cRow[column] = cRowData;
-            var lRow = dataTable.NewRow();
-            lRow[column] = lRowData;
-            dataTable.Rows.Add(cRow);
-            dataTable.Rows.Add(lRow);
-            dataSet.Tables.Add(dataTable);
-            return dataSet;
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>{ "Credit", "Credit Limited" });
+            App.CanMergeCreditLimitedPlayer = false;
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+
+            // Act and Assert
+            Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
+            Assert.AreEqual(error, "User does not have permission to Merge Credit/Credit Limited Player");
+        }
+
+        [TestMethod]
+        public void Test_IsPlayerCreditOrLimited_WhenBothPlayersAreNotCreditAndLimited()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>());
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+
+            // Act and Assert
+            Assert.IsFalse(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
+            Assert.IsNull(error);
         }
 
         /// <summary>
@@ -1023,6 +1023,77 @@ namespace QuickMerge.UnitTest.Business
 
             Assert.IsTrue(_validationHelper.IsPlayerValid(12, "CA000000001", out string error, 12, 13));
             Assert.IsNull(error);
+        }
+
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_PermissionAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(true);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(false);
+            App.IsWalletMergeAllowed = true;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_NoWalletAccount_PermissionNotAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(false);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(true);
+            App.IsWalletMergeAllowed = false;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_PlayerWalletAccountExists_NoWalletAccount_PermissionAvailable()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(12)).Returns(false);
+            _uniMergeWebService.Setup(x => x.PlayerWalletAccountExists(13)).Returns(false);
+            App.IsWalletMergeAllowed = true;
+
+            // Act
+            var result = _validationHelper.PlayerWalletAccountExists(12, 13, out string error);
+            // Assert
+            Assert.IsFalse(result);
+            Assert.AreEqual(error, string.Empty);
+        }
+
+        [TestMethod]
+        public void Test_IsVictimPlayerLinkedToSurvivor()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetLinkedPlayerAccounts(12)).Returns(new List<long>() { 13});
+
+            // Act
+            var result = _validationHelper.IsVictimPlayerLinkedToSurvivor(12, 13, out string error);
+            // Assert
+            Assert.IsTrue(result);
+            Assert.IsNotNull(error);
+        }
+
+        [TestMethod]
+        public void Test_IsVictimPlayerLinkedToSurvivor_NotLinked()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetLinkedPlayerAccounts(12)).Returns(new List<long>());
+
+            // Act
+            var result = _validationHelper.IsVictimPlayerLinkedToSurvivor(12, 13, out string error);
+            // Assert
+            Assert.IsFalse(result);
+            Assert.AreEqual(error, string.Empty);
         }
 
         #endregion
