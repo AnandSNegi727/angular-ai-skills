@@ -2359,7 +2359,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (failedPlayers.ContainsKey(GlobalConstants.ARCHIVED_PLAYER) && failedPlayers[GlobalConstants.ARCHIVED_PLAYER].Count > 0)
                 {
-                    header = Localize("WdConflictingPlayersCaption");
+                    header = Localize("WdwArchivedPlayerCaption");
                     playerIds = String.Join(",", failedPlayers[GlobalConstants.ARCHIVED_PLAYER].ToArray());
                     message = Localize("Panel13ErrMsg");
                     ShowErrorPopup(header, playerIds, message);
