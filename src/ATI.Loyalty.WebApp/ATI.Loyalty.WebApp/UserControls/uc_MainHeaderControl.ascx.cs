@@ -13,6 +13,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("MainHeaderControl load start");
             SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
             PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
@@ -26,6 +27,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ImgBadge.ImageUrl = "~/Images/greenbadge.png";
 
             loggedInUserName.InnerHtml = objSessionInfo?.LoginName;
+            LoggingManager.WriteInfo("MainHeaderControl load end");
         }
     }
 }
