@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string OFFER_REDEEMED = "Offer Redeemed";
         public const string BUCKET_AWARD_REDEEMED = "Bucket Award Redeemed";
         public const string PRIZE_REDEEMED = "Prize Redeemed";
-        public const string POINTS_TO_POINTS = "Points to Promo";
+        public const string POINTS_TO_PROMO = "Points to Promo";
         public const string SLOT_ATT_PD_PAYOUT = "Slot Att Pd Payout";
         public const string JACKPOT = "Jackpot";        
 

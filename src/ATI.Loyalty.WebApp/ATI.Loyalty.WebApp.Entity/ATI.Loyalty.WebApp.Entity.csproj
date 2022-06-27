@@ -429,6 +429,7 @@
     <Compile Include="PlayerSearchDetails.cs" />
     <Compile Include="PlayerStatusFlags.cs" />
     <Compile Include="PlayerTransactionLog.cs" />
+    <Compile Include="PlayerTripHistoryDetail.cs" />
     <Compile Include="PointDetailsInfo.cs" />
     <Compile Include="PointMultiplier.cs" />
     <Compile Include="PointMultiplierScheduleDetail.cs" />

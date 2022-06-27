@@ -53,6 +53,16 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["TripDataPoints"] = value;
         }
 
+        public string DateFormat
+        {
+            get
+            {
+                HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
+                if (hdnDateFormat == null) return string.Empty;
+                return hdnDateFormat.Value;
+            }
+        }
+
         #endregion
 
         protected void Page_Load(object sender, EventArgs e)
@@ -80,7 +90,7 @@ namespace ATI.Loyalty.WebApp
                     gvTripList.DataSource = null;
                     gvTripList.DataBind();
                     //ddldbTripsDateRange.Items.Insert(0, "Last 1 Month");
-                    ddldbTripsDateRange.SelectedIndex = 0;
+                    //ddldbTripsDateRange.SelectedIndex = 0;
                     GenerateDataSetForTripHistory();
                 }
 
@@ -314,7 +324,7 @@ namespace ATI.Loyalty.WebApp
         {
             return new TripDataSearchOption()
             {
-                PlayerID = 109133,
+                PlayerID = 109172,
                 PromoBucketViewID = 102,
                 FromDate = Convert.ToDateTime("2022-04-10"),
                 ToDate = Convert.ToDateTime("2022-06-30"),
@@ -933,41 +943,54 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 gvTripList.Visible = true;
-                var searchOptions = GetTripSearchOption();
-                //var x = JsonConvert.SerializeObject(searchOptions);
-                var playerTrips = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
+                var playerTrips = GetPlayerTrips();
+                var dataPointIds = new List<byte>();
 
-                #region "TEMP CODE NEED TO BE REMOVE"
-
-                if (playerTrips == null || playerTrips.Count() == 0)
-                {
-                    playerTrips = GetPlayerTrips();
-                }
-                #endregion
-
-                var resultSet = new DataTable();
                 var dataPoints = _tripDetailedViewConfiguration != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0
                    ? _tripDetailedViewConfiguration.DataPointAttributeValues
                    : null;
 
-                List<TripDataPoints> configuredDataPoints = new List<TripDataPoints>();
                 if (_allDataPoints != null && dataPoints != null)
                 {
+                    gvTripList.Columns.Add(new BoundField() { HeaderText = "From", DataField = "TripStartDTO" });
+                    gvTripList.Columns.Add(new BoundField() { HeaderText = "To", DataField = "TripEndDTO" });
+
+                    var numberOfDaysDataPoint = _allDataPoints.FirstOrDefault(d => d.TripDataPointDisplayName.Equals(TripDataPointsConstants.NUMBER_OF_RATED_DAYS));
+                    var timePlayedDataPoint = _allDataPoints.FirstOrDefault(d => d.TripDataPointDisplayName.Equals(TripDataPointsConstants.TIME_PLAYED));
+                    if (numberOfDaysDataPoint != null
+                        && dataPoints.Any(d => d.TripDataPointID.Equals(numberOfDaysDataPoint.TripDataPointID)))
+                    {
+                        dataPointIds.Add(numberOfDaysDataPoint.TripDataPointID);
+                        var dpoint = _allDataPoints.Where(d => d.TripDataPointID.Equals(numberOfDaysDataPoint.TripDataPointID))?.FirstOrDefault();
+                        gvTripList.Columns.Add(new BoundField() { HeaderText = dpoint.TripDataPointDisplayName, DataField = "NumberOfDays" });
+                    }
+
+                    if (timePlayedDataPoint != null
+                     && dataPoints.Any(d => d.TripDataPointID.Equals(timePlayedDataPoint.TripDataPointID)))
+                    {
+                        dataPointIds.Add(timePlayedDataPoint.TripDataPointID);
+                        var dpoint = _allDataPoints.Where(d => d.TripDataPointID.Equals(timePlayedDataPoint.TripDataPointID))?.FirstOrDefault();
+                        gvTripList.Columns.Add(new BoundField() { HeaderText = $"Total {dpoint.TripDataPointDisplayName}", DataField = "TimePlayed" });
+                    }
+                    gvTripList.Columns.Add(new BoundField() { HeaderText = "Property", DataField = "Property" });
+
                     dataPoints = dataPoints.OrderBy(dp => dp.SortOrder).ToList();
                     foreach (var datapoint in dataPoints)
                     {
                         if (_allDataPoints.Any(t => t.TripDataPointID.Equals(datapoint.TripDataPointID)))
                         {
                             var dpoint = _allDataPoints.Where(d => d.TripDataPointID.Equals(datapoint.TripDataPointID))?.FirstOrDefault();
-                            if (dpoint != null && dpoint.TripDataPointID != 0)
+                            if (dpoint != null
+                                && dpoint.TripDataPointID != 0
+                                && !dataPointIds.Contains(dpoint.TripDataPointID))
                             {
-                                var columnName = GetHeaderColumnText(dpoint);
-                                GenerateGridColumn(gvTripList, dpoint, columnName);
+                                var columnDisplayName = GetHeaderColumnText(dpoint);
+                                GenerateGridColumn(gvTripList, dpoint, columnDisplayName);
                             }
                         }
                     }
                 }
-                //PlayerTripDetail x = new PlayerTripDetail() { PointsToPromo=0 };
+
                 gvTripList.DataSource = playerTrips;
                 gvTripList.DataBind();
 
@@ -982,96 +1005,97 @@ namespace ATI.Loyalty.WebApp
         {
             switch (dpoint.TripDataPointDisplayName)
             {
-                case AppConstants.ActualWinLoss:
+                case TripDataPointsConstants.ACTUAL_WIN_LOSS:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "ActualWinORLoss" });
                     break;
 
-                case AppConstants.Spend:
+                case TripDataPointsConstants.SPEND:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "Spend" });
                     break;
 
-                case AppConstants.ADS:
+                case TripDataPointsConstants.ADS:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "AvgDailySpend" });
                     break;
 
-                case AppConstants.Theo:
+                case TripDataPointsConstants.THEO:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "Theo" });
                     break;
 
-                case AppConstants.AvgDailyTheo:
+                case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "AvgDailyTheo" });
                     break;
 
-                case AppConstants.AvgDailyWin:
+                case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "AvgDailyWin" });
                     break;
 
-                case AppConstants.TimePlayed:
+                case TripDataPointsConstants.TIME_PLAYED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "TimePlayed" });
                     break;
 
-                case AppConstants.CoinIn:
+                case TripDataPointsConstants.COIN_IN:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "CoinIn" });
                     break;
 
-                case AppConstants.BuyIn:
+                case TripDataPointsConstants.BUY_IN:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "BuyIn" });
                     break;
 
-                case AppConstants.AverageBet:
+                case TripDataPointsConstants.AVERAGE_BET:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "AverageBet" });
                     break;
 
-                //case AppConstants.SlotAttPdPayout:
+                // TODO : need clarification in db side 
+                //case TripDataPointsConstants.SlotAttPdPayout:
                 //    gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "" });
                 //    break;
 
-                case AppConstants.Jackpot:
+                case TripDataPointsConstants.JACKPOT:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "Jackpot" });
                     break;
 
-                case AppConstants.NumberOfRatedDays:
+                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "NumberOfDays" });
                     break;
 
-                case AppConstants.UniversalPromoAdjusted:
+                case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "UniversalPromoAdjusted" });
                     break;
 
 
-                case AppConstants.TierPointsAdjustment:
+                case TripDataPointsConstants.TIER_POINTS_ADJUSTMENT:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "TierPointsAdjustment" });
                     break;
 
-                case AppConstants.CompDollarsUsed:
-                    gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "PointsToPromo" });
+                case TripDataPointsConstants.COMP_DOLLERS_USED:
+                    gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "CompDollarsUsed" });
                     break;
 
-                case AppConstants.DiscretionaryComps:
+                case TripDataPointsConstants.DISCRETIONARY_COMPS:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "DiscretionaryComps" });
                     break;
 
-                case AppConstants.PointsRedeemed:
+                case TripDataPointsConstants.POINTS_REDEEMED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "PointsRedeemed" });
                     break;
 
-                case AppConstants.UniversalPromoRedeemed:
+                case TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "UniversalPromoRedeemed" });
                     break;
 
-                case AppConstants.OfferRedeemed:
+                case TripDataPointsConstants.OFFER_REDEEMED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "OfferRedeemed" });
                     break;
 
-                case AppConstants.BucketAwardRedeemed:
+                case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "BucketAwardRedeemed" });
                     break;
 
-                case AppConstants.PrizeRedeemed:
+                case TripDataPointsConstants.PRIZE_REDEEMED:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "PrizeRedeemed" });
                     break;
 
-                case AppConstants.PointsToPromo:
+                case TripDataPointsConstants.POINTS_TO_PROMO:
                     gvTripGrid.Columns.Add(new BoundField() { HeaderText = columnDisplayName, DataField = "PointsToPromo" });
                     break;
 
@@ -1106,70 +1130,101 @@ namespace ATI.Loyalty.WebApp
             return columnName;
         }
 
-        #region "TEMP CODE NEED TO BE REMOVE"
-
-        private IEnumerable<PlayerTripDetail> GetPlayerTrips()
+        private IEnumerable<PlayerTripHistoryDetail> GetPlayerTrips()
         {
-            return new List<PlayerTripDetail>() {
-                new PlayerTripDetail(){
-                    ActualWinORLoss = 0,
-                    AverageBet=0,
-                    AvgDailySpend=0,
-                    AvgDailyTheo  =0,
-                    AvgDailyWin =0,
-                    BucketAwardRedeemed=0,
-                    BuyIn=0,
-                    CoinIn=0,
-                    CompDollarsUsed=0,
-                    DiscretionaryComps=0,
-                    Jackpot=0,
-                    NumberOfDays=0,
-                    OfferRedeemed=0,
-                    PointsRedeemed=0,
-                    PointsToPromo=0,
-                    PrizeRedeemed=0,
-                    RatingTypeName = String.Empty,
-                    Spend   =0,
-                    Theo=0,
-                    TierPointsAdjustment=0,
-                    TimePlayed=0,
-                    TripEndDTO = DateTime.Now,
-                    TripNumber=10,
-                    TripStartDTO=DateTime.Now.AddDays(-2),
-                    UniversalPromoAdjusted=0,
-                    UniversalPromoRedeemed=0
-                },
-                new PlayerTripDetail(){
-                    ActualWinORLoss = 0,
-                    AverageBet=0,
-                    AvgDailySpend=0,
-                    AvgDailyTheo  =0,
-                    AvgDailyWin =0,
-                    BucketAwardRedeemed=0,
-                    BuyIn=0,
-                    CoinIn=0,
-                    CompDollarsUsed=0,
-                    DiscretionaryComps=0,
-                    Jackpot=0,
-                    NumberOfDays=0,
-                    OfferRedeemed=0,
-                    PointsRedeemed=0,
-                    PointsToPromo=0,
-                    PrizeRedeemed=0,
-                    RatingTypeName = String.Empty,
-                    Spend   =0,
-                    Theo=0,
-                    TierPointsAdjustment=0,
-                    TimePlayed=0,
-                    TripEndDTO = DateTime.Now,
-                    TripNumber=11,
-                    TripStartDTO=DateTime.Now.AddDays(-2),
-                    UniversalPromoAdjusted=0,
-                    UniversalPromoRedeemed=0
-                },
-            };
+            var resultSet = new List<PlayerTripHistoryDetail>();
+            var searchOptions = GetTripSearchOption();
+            var playerTrips = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
+            if (playerTrips == null || playerTrips.Count() == 0) return resultSet;
+
+            var playerTripGroups = playerTrips.GroupBy(p => p.TripNumber);
+            if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
+
+            var precisionValue = 0; // TODO: need to get from configuration 
+
+            foreach (var tripDetail in playerTripGroups)
+            {
+                var tripHistory = new PlayerTripHistoryDetail();
+                tripHistory.TripNumber = tripDetail.ElementAt(0).TripNumber;
+                tripHistory.TripStartDTO = tripDetail.ElementAt(0).TripStartDTO.ToString(DateFormat);
+                tripHistory.TripEndDTO = tripDetail.ElementAt(0).TripEndDTO.ToString(DateFormat);
+                tripHistory.CoinIn = GetFormattedAmount(tripDetail.Sum(x => x.CoinIn) ?? 0, precisionValue);
+
+                tripHistory.ActualWinORLoss = GetFormattedAmount(tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, precisionValue);
+                tripHistory.AverageBet = GetFormattedAmount(tripDetail.Sum(x => x.AverageBet) ?? 0, precisionValue);
+                tripHistory.AvgDailySpend = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailySpend) ?? 0, precisionValue);
+                tripHistory.AvgDailyTheo = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, precisionValue);
+                tripHistory.AvgDailyWin = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyWin) ?? 0, precisionValue);
+
+                resultSet.Add(tripHistory);
+            }
+
+            return resultSet;
+
+
+
+
+
+            //return new List<PlayerTripDetail>() {
+            //    new PlayerTripDetail(){
+            //        ActualWinORLoss = 0,
+            //        AverageBet=0,
+            //        AvgDailySpend=0,
+
+            //        AvgDailyTheo  =0,
+            //        AvgDailyWin =0,
+            //        BucketAwardRedeemed=0,
+            //        BuyIn=0,
+            //        CoinIn=0,
+            //        CompDollarsUsed=0,
+            //        DiscretionaryComps=0,
+            //        Jackpot=0,
+            //        NumberOfDays=0,
+            //        OfferRedeemed=0,
+            //        PointsRedeemed=0,
+            //        PointsToPromo=0,
+            //        PrizeRedeemed=0,
+            //        RatingTypeName = String.Empty,
+            //        Spend   =0,
+            //        Theo=0,
+            //        TierPointsAdjustment=0,
+            //        TimePlayed=0,
+            //        TripEndDTO = DateTime.Now,
+            //        TripNumber=10,
+            //        TripStartDTO=DateTime.Now.AddDays(-2),
+            //        UniversalPromoAdjusted=0,
+            //        UniversalPromoRedeemed=0
+            //    },
+            //    new PlayerTripDetail(){
+            //        ActualWinORLoss = 0,
+            //        AverageBet=0,
+            //        AvgDailySpend=0,
+            //        AvgDailyTheo  =0,
+            //        AvgDailyWin =0,
+            //        BucketAwardRedeemed=0,
+            //        BuyIn=0,
+            //        CoinIn=0,
+            //        CompDollarsUsed=0,
+            //        DiscretionaryComps=0,
+            //        Jackpot=0,
+            //        NumberOfDays=0,
+            //        OfferRedeemed=0,
+            //        PointsRedeemed=0,
+            //        PointsToPromo=0,
+            //        PrizeRedeemed=0,
+            //        RatingTypeName = String.Empty,
+            //        Spend   =0,
+            //        Theo=0,
+            //        TierPointsAdjustment=0,
+            //        TimePlayed=0,
+            //        TripEndDTO = DateTime.Now,
+            //        TripNumber=11,
+            //        TripStartDTO=DateTime.Now.AddDays(-2),
+            //        UniversalPromoAdjusted=0,
+            //        UniversalPromoRedeemed=0
+            //    },
+            //};
         }
 
-        #endregion
     }
 }
