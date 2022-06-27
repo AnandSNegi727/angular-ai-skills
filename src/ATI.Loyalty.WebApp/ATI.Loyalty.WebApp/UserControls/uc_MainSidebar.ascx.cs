@@ -61,6 +61,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("uc_MainSidebar load start");
             _Dap = false;
             _Deceased = false;
             _TempPlayer = false;
@@ -92,7 +93,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
+                LoggingManager.WriteInfo("uc_MainSidebar GetNavigationMenus start");
                 GetNavigationMenus(sessionInfo.ADGroups);
+                LoggingManager.WriteInfo("uc_MainSidebar GetNavigationMenus end");
 
                 if (base.Session[PLAYER_ID] != null)
                 {
@@ -103,18 +106,29 @@ namespace ATI.Loyalty.WebApp.UserControls
                         #region " DAP , Deceased, TempPlayer, IsPinLocked"
 
                         PlayerManager objPlayerManager = new PlayerManager();
+                        LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased start");
                         _Deceased = objPlayerManager.PlayerDeceased(PlayerId);
+                        LoggingManager.WriteInfo("uc_MainSidebar PlayerDeceased end and IsTempPlayer start ");
+                        
                         _TempPlayer = objPlayerManager.IsTempPlayer(PlayerId);
+                        LoggingManager.WriteInfo("uc_MainSidebar IsTempPlayer end and IsPlayerPinLocked start ");
                         _IsPinLocked = objPlayerManager.IsPlayerPinLocked(PlayerId);
+
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerPinLocked end and IsDap start ");
                         _Dap = IsDap();
                         Session["DAP"] = _Dap;
+                        LoggingManager.WriteInfo("uc_MainSidebar IsDap end and IsArchived start ");
                         Archived = IsArchived();
+                        LoggingManager.WriteInfo("uc_MainSidebar IsArchived end ");
                         Session["Archived"] = Archived;
                         #endregion
 
                         #region "  MergeVictim Player "
                         MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerMergeVictim start ");
                         _IsMergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerId);
+
+                        LoggingManager.WriteInfo("uc_MainSidebar IsPlayerMergeVictim end ");
                         #endregion // MergeVictim Player
 
                         #region " Player Pin " 
@@ -125,7 +139,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                             PlayerID = PlayerId,
                             EncryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey
                         };
+
+                        LoggingManager.WriteInfo("uc_MainSidebar GetPin start ");
                         objPin.GetPin();
+                        LoggingManager.WriteInfo("uc_MainSidebar GetPin end ");
                         if (objPin != null)
                         {
                             Session[PLAYER_PIN_INFO] = objPin;
@@ -137,9 +154,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         #endregion
                     }
                 }
+                LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar start ");
                 SetCardArtImageToMenuSideBar();
+                LoggingManager.WriteInfo("uc_MainSidebar SetCardArtImageToMenuSideBar end ");
             }
-
+            LoggingManager.WriteInfo("uc_MainSidebar load end");
 
         }
 
