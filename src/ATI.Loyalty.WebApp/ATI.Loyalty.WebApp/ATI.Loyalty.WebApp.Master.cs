@@ -113,6 +113,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                LoggingManager.WriteInfo("Master load start");
                 if (Session[GROUP_PERMISSIONS] != null)
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -124,21 +125,30 @@ namespace ATI.Loyalty.WebApp
                 #region EARNING RULE PROGRESS CHECK
                 if (!IsPostBack)
                 {
+                    LoggingManager.WriteInfo("Master load first time");
                     Session["InvalidPassword"] = "InvalidPassword";
                     OverrideAuth.OverrideTypeID = (long)OverRideType.EventBlock;
                     wdgOverrideAuth.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
                     wdgWindowSuccess.WindowState = Infragistics.Web.UI.LayoutControls.DialogWindowState.Hidden;
 
+                    LoggingManager.WriteInfo("Master GetConfigInfoByCode start");
                     DataSet dsConfig = ConfigDetailsDAL.GetConfigInfoByCode(CARD_SWIPE_SERVICE_URL);
+
+                    LoggingManager.WriteInfo("Master GetConfigInfoByCode end");
                     if (dsConfig != null && dsConfig.Tables != null && dsConfig.Tables.Count > 0 && dsConfig.Tables[0].Rows != null && dsConfig.Tables[0].Rows.Count > 0 && dsConfig.Tables[0].Rows[0][CONFIGVAL1] != null)
                         ServiceURL.Value = dsConfig.Tables[0].Rows[0][CONFIGVAL1].ToString().TrimEnd(BACKSLASH) + CARD_SWIPE_SERVICE_URL_EXTENSION;
 
+                    
 
                     TierConfigManager tierConfigManager = new TierConfigManager();
+
+                    LoggingManager.WriteInfo("Master GetTierConfigSliceDetals start");
                     DataSet dsTierCount = tierConfigManager.GetTierConfigSliceDetals();
 
+                    LoggingManager.WriteInfo("Master GetTierConfigSliceDetals end");
                     Session[SESSION_LABEL_COUNT] = dsTierCount.Tables[0].Rows.Count;
 
+                    LoggingManager.WriteInfo("Master GetProperty start");
                     DataSet ds = PlayerDAL.GetProperty();
                     if (ds.Tables.Count > 0)
                     {
@@ -151,13 +161,16 @@ namespace ATI.Loyalty.WebApp
                             ddlProperty.Items.Insert(0, new ListItem(PROPERTY_OPTION, ZERO));
                         }
                     }
+                    LoggingManager.WriteInfo("Master GetProperty end");
                     BindInHouse();
                     SetInputFocus();
 
                     SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
 
                     PropertyDetailDAL propDetailDal = new PropertyDetailDAL();
+                    LoggingManager.WriteInfo("Master GetPropertyByPropID start");
                     DataSet dsrows = propDetailDal.GetPropertyByPropID(Convert.ToInt32(Session["DefaultProp"].ToString())); ;
+                    LoggingManager.WriteInfo("Master GetPropertyByPropID end");
                     lblDefaultPropName.Text = dsrows.Tables[0].Rows[0]["PropertyName"].ToString();
                     Session["DefaultPropName"] = dsrows.Tables[0].Rows[0]["PropertyName"].ToString();
                     if (Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]))
@@ -253,7 +266,10 @@ namespace ATI.Loyalty.WebApp
                 if (Session[DEFAULT_PROP] != null)
                 {
                     ConfigDetailsManager objPropConfig = new ConfigDetailsManager();
+                    LoggingManager.WriteInfo("Master GetConfigPropertyDetails start");
                     ConfigInfo objPropConfigInfoDtl = objPropConfig.GetConfigPropertyDetails(Convert.ToInt64(Session[DEFAULT_PROP]));
+
+                    LoggingManager.WriteInfo("Master GetConfigPropertyDetails end");
                     objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
                     if (objPropConfigInfoDtl != null)
                     {
@@ -279,7 +295,9 @@ namespace ATI.Loyalty.WebApp
                 {
                     try
                     {
+                        LoggingManager.WriteInfo("Master OpenWebConfiguration start");
                         Configuration conf = WebConfigurationManager.OpenWebConfiguration(System.Web.Hosting.HostingEnvironment.ApplicationVirtualPath);
+                        LoggingManager.WriteInfo("Master OpenWebConfiguration end");
                         SessionStateSection section = (SessionStateSection)conf.GetSection("system.web/sessionState");
                         int systemtimeout = (int)section.Timeout.TotalMinutes;
 
@@ -330,7 +348,9 @@ namespace ATI.Loyalty.WebApp
                     }
                     
                     MenuManager ObjMenu = new MenuManager();
-                    menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));  
+                    LoggingManager.WriteInfo("Master getAccessMenu start");
+                    menuDetailsInfos = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+                    LoggingManager.WriteInfo("Master getAccessMenu end");
                 }
                 var parentMenus = menuDetailsInfos.Where(menu => menu.ParentAccessMenuId.Equals(0) && menu.HasAccess.Equals("Y"));
                 if (parentMenus != null)
@@ -349,6 +369,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+            LoggingManager.WriteInfo("Master load end");
         }
 
         private void BindInHouse()
@@ -372,6 +393,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="ImageClickEventArgs"/> instance containing the event data.</param>
         protected void ImgSearch_Click(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("ImgSearch_Click click start");
             Session[PLAYER_ID] = null;
             Session[Universal_Player_Session] = null;
             Session["PlayerInfo"] = null;
@@ -381,7 +403,7 @@ namespace ATI.Loyalty.WebApp
             DateTime dt = DateTime.MinValue;
 
             Session["PlayerSearchSessionData"] = null;
-
+            
             bool isUniversalId = CheckIfUniversalId(txtPlayerId.Text.Trim());
 
             bool isArchivedAccount = chkArchivedAccount.Checked;
@@ -439,7 +461,10 @@ namespace ATI.Loyalty.WebApp
                     if (txtPlayerId.Text.Trim().Length >= 15 && txtPlayerId.Text.Contains("%") && txtPlayerId.Text.Contains("?"))
                     {
                         string cardNumber = txtPlayerId.Text.Trim().Substring(1, 13);
+                        LoggingManager.WriteInfo("ImgSearch_Click GetUniversalPlayerIDByCardNumber start");
                         txtPlayerId.Text = objPlayer.GetUniversalPlayerIDByCardNumber(cardNumber);
+
+                        LoggingManager.WriteInfo("ImgSearch_Click GetUniversalPlayerIDByCardNumber end");
                     }
 
                     bool isParsed = false;
@@ -447,32 +472,43 @@ namespace ATI.Loyalty.WebApp
                     if (isParsed)
                     {
                         //Call ticket Proc--  get universal ID;
+                        LoggingManager.WriteInfo("ImgSearch_Click USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard start");
                         string univID = objPlayer.USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard(txtPlayerId.Text);
+                        LoggingManager.WriteInfo("ImgSearch_Click USP_UC_PL_ExternalID_GetUniversalPlayerByEncoreCard end");
                         if (!string.IsNullOrEmpty(univID))
                             txtPlayerId.Text = univID;
                     }
 
                     string uvPlayerId = string.Empty;
                     string externalPlayerID = string.Empty;
+                    LoggingManager.WriteInfo("ImgSearch_Click AdjustUniversalPlayerIdLengthPlayerSearch start");
                     (uvPlayerId, externalPlayerID) = AdjustUniversalPlayerIdLengthPlayerSearch(txtPlayerId.Text.Trim());
+
+                    LoggingManager.WriteInfo("ImgSearch_Click AdjustUniversalPlayerIdLengthPlayerSearch end");
                     txtPlayerId.Text = Utitlity.StringModifier.DisplayPlayerID(uvPlayerId, externalPlayerID);
 
                     GroupPermissionInfo objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+                    LoggingManager.WriteInfo("ImgSearch_Click PlayerExists start");
                     long Ln_Flag = objPlayer.PlayerExists(uvPlayerId,
                         objGroupPermission.VIEWDISCREET, isArchivedAccount);
+
+                    LoggingManager.WriteInfo("ImgSearch_Click PlayerExists end");
                     if (Ln_Flag > 0)
                     {
                         Session[PLAYER_ID] = Ln_Flag;
                         hdnsearch.Value = ZERO;
                         Session["flagPop"] = null;
+                        LoggingManager.WriteInfo("ImgSearch_Click PlayerDashBoard.aspx redirect");
                         Response.Redirect("PlayerDashBoard.aspx?UPlayerId=" + uvPlayerId + "&PlayerId=" + Ln_Flag + "&Searched=true");
                     }
                     else
                     {
+                        LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                         DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Trim(), null, PName.Trim(), PName.Trim(), txtcity.Text.Trim(),
                         txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
                         ddlInHouse.SelectedValue, 100, clientTime, isArchivedAccount);
 
+                        LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
                         if (dsplayerinfo.Tables.Count > 0)
                         {
                             RedirectUser(PName, dsplayerinfo);
@@ -537,10 +573,12 @@ namespace ATI.Loyalty.WebApp
                     }
                 PName = PName.Trim();
 
+                LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                 DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Length == 1 ? null : PName, PName, PName.Length == 1 ? null : PName, PName.Length == 1 ? null : PName, txtcity.Text.Trim(),
                     txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
                     100, clientTime, isArchivedAccount);
 
+                LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
                 if (dsplayerinfo.Tables.Count > 0)
                 {
                     RedirectUser(PName, dsplayerinfo);

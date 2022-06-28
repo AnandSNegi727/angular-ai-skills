@@ -134,6 +134,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string AD_GROUP = "AdGroup";
         public const string DAPOVERRIDE = "DAPOVERRIDE";
         public const string FunctionName = "FunctionName";
+        public const string PLAYER_INFO = "PlayerInfoData";
         #endregion
 
         #region Seeded Bucket
