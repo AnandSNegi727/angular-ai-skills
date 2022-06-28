@@ -25,7 +25,7 @@
             height: 60px;
             width: 70px;
             padding: 10px;
-            background-color: Black;
+            background-color: #7B1FA2;
             font-size: 24px;
             color: White;
             text-align: center;
