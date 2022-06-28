@@ -53,13 +53,25 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["TripDataPoints"] = value;
         }
 
+        private IEnumerable<PlayerTripDetail> _playerTripDetails
+        {
+            get => (ViewState["PlayerTripDetail"] != null) ? (IEnumerable<PlayerTripDetail>)ViewState["PlayerTripDetail"] : null;
+            set => ViewState["PlayerTripDetail"] = value;
+        }
+
+        private IEnumerable<PropertyGroups> _propertyGroups
+        {
+            get => (ViewState["PropertyGroups"] != null) ? (IEnumerable<PropertyGroups>)ViewState["PropertyGroups"] : null;
+            set => ViewState["PropertyGroups"] = value;
+        }
+
         public string DateFormat
         {
             get
             {
                 HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
                 if (hdnDateFormat == null) return string.Empty;
-                return hdnDateFormat.Value;
+                return hdnDateFormat.Value.Replace('D', 'd');
             }
         }
 
@@ -202,7 +214,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+                if (_propertyGroups == null || _propertyGroups.Count() == 0)
+                {
+                    _propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
+                }
+                List<PropertyGroups> propertyGroups = _propertyGroups.Where(p => p.Active).ToList();
+
                 ddlProperty.Items.Clear();
                 if (propertyGroups != null && propertyGroups.Count != 0)
                 {
@@ -791,65 +808,6 @@ namespace ATI.Loyalty.WebApp
             return propertyList;
         }
 
-        private bool getGraphDates(out DateTime startDate, out DateTime endDate, out string errorString)
-        {
-            bool goodDates = true;
-            string selValue = ddldbTripsDateRange.SelectedValue;
-            errorString = string.Empty;
-
-            startDate = new DateTime(1900, 1, 1);
-            endDate = DateTime.Now;
-            switch (Convert.ToInt32(ddldbTripsDateRange.SelectedValue))
-            {
-                case (int)DateFilter.PastMonth:
-                    startDate = DateTime.Today.AddMonths(-1).Date;
-                    break;
-                case (int)DateFilter.PastTwoMonths:
-                    startDate = DateTime.Today.AddMonths(-2).Date;
-                    break;
-                case (int)DateFilter.PastThreeMonths:
-                    startDate = DateTime.Today.AddMonths(-3).Date;
-                    break;
-                case (int)DateFilter.PastSixMonths:
-                    startDate = DateTime.Today.AddMonths(-6).Date;
-                    break;
-                case (int)DateFilter.PastYear:
-                    startDate = DateTime.Today.AddYears(-1).Date;
-                    break;
-                case (int)DateFilter.PastTwoYear:
-                    startDate = DateTime.Today.AddYears(-2).Date;
-                    break;
-                case (int)DateFilter.YTD:
-                    int year = DateTime.Now.Year;
-                    startDate = new DateTime(year, 1, 1).Date;
-                    break;
-                case (int)DateFilter.Custom:
-                    if (!DateTime.TryParseExact(txtdbTripsCustomFrom.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out startDate))
-                    {
-                        goodDates = false;
-                        errorString = "Invalid Start Date. Please use MM/DD/YYYY";
-                    }
-                    else
-                    {
-                        startDate = startDate.Date;
-                    }
-                    if (!DateTime.TryParseExact(txtdbTripsCustomTo.Text, DATE_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.None, out endDate))
-                    {
-                        goodDates = false;
-                        errorString = "Invalid End Date. Please use MM/DD/YYYY";
-                    }
-                    break;
-                case (int)DateFilter.MTD:
-                    var now = DateTime.Now;
-                    startDate = new DateTime(now.Year, now.Month, 1);
-                    break;
-                default:
-                    endDate = DateTime.Now;
-                    break;
-            }
-            return goodDates;
-        }
-
         protected void btnTripSave_click(object sender, EventArgs e)
         {
             TripManager objTripManager = new TripManager();
@@ -943,7 +901,6 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 gvTripList.Visible = true;
-                var playerTrips = GetPlayerTrips();
                 var dataPointIds = new List<byte>();
 
                 var dataPoints = _tripDetailedViewConfiguration != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0
@@ -990,8 +947,7 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                 }
-
-                gvTripList.DataSource = playerTrips;
+                gvTripList.DataSource = GetPlayerTrips();
                 gvTripList.DataBind();
 
             }
@@ -1134,97 +1090,138 @@ namespace ATI.Loyalty.WebApp
         {
             var resultSet = new List<PlayerTripHistoryDetail>();
             var searchOptions = GetTripSearchOption();
-            var playerTrips = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
-            if (playerTrips == null || playerTrips.Count() == 0) return resultSet;
+            if (_playerTripDetails == null || _playerTripDetails.Count() == 0)
+            {
+                _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
+            }
+            if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-            var playerTripGroups = playerTrips.GroupBy(p => p.TripNumber);
+            var playerTripGroups = _playerTripDetails.GroupBy(p => p.TripNumber);
             if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
 
-            var precisionValue = 0; // TODO: need to get from configuration 
+            var precisionValue = 4; // TODO: need to get from configuration 
 
             foreach (var tripDetail in playerTripGroups)
             {
-                var tripHistory = new PlayerTripHistoryDetail();
-                tripHistory.TripNumber = tripDetail.ElementAt(0).TripNumber;
-                tripHistory.TripStartDTO = tripDetail.ElementAt(0).TripStartDTO.ToString(DateFormat);
-                tripHistory.TripEndDTO = tripDetail.ElementAt(0).TripEndDTO.ToString(DateFormat);
+                var tripHistory = new PlayerTripHistoryDetail
+                {
+                    TripNumber = tripDetail.ElementAt(0).TripNumber,
+                    TripStartDTO = tripDetail.ElementAt(0).TripStartDTO.ToString(DateFormat),
+                    TripEndDTO = tripDetail.ElementAt(0).TripEndDTO.ToString(DateFormat),
+                    CoinIn = GetFormattedAmount(tripDetail.Sum(x => x.CoinIn) ?? 0, precisionValue),
+                    ActualWinORLoss = GetFormattedAmount(tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, precisionValue),
+                    AverageBet = GetFormattedAmount(tripDetail.Sum(x => x.AverageBet) ?? 0, precisionValue),
+                    AvgDailySpend = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailySpend) ?? 0, precisionValue),
+                    AvgDailyTheo = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, precisionValue),
+                    AvgDailyWin = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyWin) ?? 0, precisionValue),
+                    Theo = GetFormattedAmount(tripDetail.Sum(x => x.Theo) ?? 0, precisionValue),
+                    BucketAwardRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, precisionValue),
+                    BuyIn = GetFormattedAmount(tripDetail.Sum(x => x.BuyIn) ?? 0, precisionValue)
+                };
                 tripHistory.CoinIn = GetFormattedAmount(tripDetail.Sum(x => x.CoinIn) ?? 0, precisionValue);
+                tripHistory.CompDollarsUsed = GetFormattedAmount(tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, precisionValue);
+                tripHistory.DiscretionaryComps = GetFormattedAmount(tripDetail.Sum(x => x.DiscretionaryComps) ?? 0, precisionValue);
+                tripHistory.Jackpot = GetFormattedAmount(tripDetail.Sum(x => x.Jackpot) ?? 0, precisionValue);
+                tripHistory.NumberOfDays = GetNumberOfDays(tripDetail);
+                tripHistory.OfferRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.OfferRedeemed) ?? 0, precisionValue);
+                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, precisionValue);
+                tripHistory.PointsToPromo = GetFormattedAmount(tripDetail.Sum(x => x.PointsToPromo) ?? 0, precisionValue);
+                tripHistory.PrizeRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, precisionValue);
+                tripHistory.Spend = GetFormattedAmount(tripDetail.Sum(x => x.Spend) ?? 0, precisionValue);
+                tripHistory.TierPointsAdjustment = GetFormattedAmount(tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, precisionValue);
+                tripHistory.TimePlayed = GetFormattedAmount(tripDetail.Sum(x => x.TimePlayed) ?? 0, precisionValue);
+                tripHistory.UniversalPromoAdjusted = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, precisionValue);
+                tripHistory.UniversalPromoRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, precisionValue);
 
-                tripHistory.ActualWinORLoss = GetFormattedAmount(tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, precisionValue);
-                tripHistory.AverageBet = GetFormattedAmount(tripDetail.Sum(x => x.AverageBet) ?? 0, precisionValue);
-                tripHistory.AvgDailySpend = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailySpend) ?? 0, precisionValue);
-                tripHistory.AvgDailyTheo = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, precisionValue);
-                tripHistory.AvgDailyWin = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyWin) ?? 0, precisionValue);
+                tripHistory.PlayerTripRatings = new List<PlayerTripHistoryDetail>() { new PlayerTripHistoryDetail() { RatingTypeName = "Tables" } };
 
                 resultSet.Add(tripHistory);
             }
 
             return resultSet;
-
-
-
-
-
-            //return new List<PlayerTripDetail>() {
-            //    new PlayerTripDetail(){
-            //        ActualWinORLoss = 0,
-            //        AverageBet=0,
-            //        AvgDailySpend=0,
-
-            //        AvgDailyTheo  =0,
-            //        AvgDailyWin =0,
-            //        BucketAwardRedeemed=0,
-            //        BuyIn=0,
-            //        CoinIn=0,
-            //        CompDollarsUsed=0,
-            //        DiscretionaryComps=0,
-            //        Jackpot=0,
-            //        NumberOfDays=0,
-            //        OfferRedeemed=0,
-            //        PointsRedeemed=0,
-            //        PointsToPromo=0,
-            //        PrizeRedeemed=0,
-            //        RatingTypeName = String.Empty,
-            //        Spend   =0,
-            //        Theo=0,
-            //        TierPointsAdjustment=0,
-            //        TimePlayed=0,
-            //        TripEndDTO = DateTime.Now,
-            //        TripNumber=10,
-            //        TripStartDTO=DateTime.Now.AddDays(-2),
-            //        UniversalPromoAdjusted=0,
-            //        UniversalPromoRedeemed=0
-            //    },
-            //    new PlayerTripDetail(){
-            //        ActualWinORLoss = 0,
-            //        AverageBet=0,
-            //        AvgDailySpend=0,
-            //        AvgDailyTheo  =0,
-            //        AvgDailyWin =0,
-            //        BucketAwardRedeemed=0,
-            //        BuyIn=0,
-            //        CoinIn=0,
-            //        CompDollarsUsed=0,
-            //        DiscretionaryComps=0,
-            //        Jackpot=0,
-            //        NumberOfDays=0,
-            //        OfferRedeemed=0,
-            //        PointsRedeemed=0,
-            //        PointsToPromo=0,
-            //        PrizeRedeemed=0,
-            //        RatingTypeName = String.Empty,
-            //        Spend   =0,
-            //        Theo=0,
-            //        TierPointsAdjustment=0,
-            //        TimePlayed=0,
-            //        TripEndDTO = DateTime.Now,
-            //        TripNumber=11,
-            //        TripStartDTO=DateTime.Now.AddDays(-2),
-            //        UniversalPromoAdjusted=0,
-            //        UniversalPromoRedeemed=0
-            //    },
-            //};
         }
+
+        private IEnumerable<PlayerTripHistoryDetail> GetTripRatings(long tripNumber)
+        {
+            var tripRatings = new List<PlayerTripHistoryDetail>();
+            if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return tripRatings;
+            var playerTrips = _playerTripDetails.Where(x => x.TripNumber == tripNumber).ToList();
+            if (playerTrips == null || playerTrips.Count == 0) return tripRatings;
+            var ratingGroups = playerTrips.GroupBy(p => p.RatingTypeName);
+
+            foreach (var rating in ratingGroups)
+            {
+                tripRatings.Add(new PlayerTripHistoryDetail()
+                {
+                    RatingTypeName = rating.Key,
+                    ActualWinORLoss = GetFormattedAmount(rating.Sum(r => r.ActualWinORLoss) ?? 0, 4),
+                    AverageBet = GetFormattedAmount(rating.Sum(r => r.AverageBet) ?? 0, 4),
+                    AvgDailyTheo = GetFormattedAmount(rating.Sum(r => r.AvgDailyTheo) ?? 0, 4),
+                    AvgDailyWin = GetFormattedAmount(rating.Sum(r => r.AvgDailyWin) ?? 0, 4),
+                    AvgDailySpend = GetFormattedAmount(rating.Sum(r => r.AvgDailySpend) ?? 0, 4)
+                });
+            }
+            return tripRatings;
+
+        }
+
+        private string GetNumberOfDays(IGrouping<long, PlayerTripDetail> tripDetail)
+        {
+            var numberOfDays = tripDetail.FirstOrDefault(t => t.NumberOfDays != null || t.NumberOfDays != 0)?.NumberOfDays ?? 0;
+            return numberOfDays.ToString();
+        }
+
+        protected void GvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                string selectedRowValue = gvTripList.DataKeys[e.Row.RowIndex].Value.ToString();
+                Literal ltrChildGrid = (Literal)e.Row.FindControl("ltrChildGrid");
+                PlaceHolder PlaceHolder1 = (PlaceHolder)e.Row.FindControl("PlaceHolder1");
+
+                if (long.TryParse(selectedRowValue, out long tripNumber))
+                {
+                    var tripRatings = GetTripRatings(tripNumber);
+                    if (tripRatings != null && tripRatings.Count() != 0)
+                    {
+                        GridView gv = new GridView();
+                        gv.DataSource = tripRatings;
+                        gv.DataBind();
+                        // e.Row.Controls.Add(gv);
+                        //PlaceHolder1.Controls.Add(gv);
+                        //GridView gvTripRatings = e.Row.FindControl("gvRunningBalance") as GridView;
+                        //gvTripRatings.DataSource = tripRatings;
+                        //gvTripRatings.DataBind();
+                    }
+                }
+            }
+        }
+
+
+        public string AddChildGridRow(object tripNumber)
+        {
+            //string formatedString = string.Empty;
+            ////if (bucketViewType.ToString().Equals((string)GetLocalResourceObject("BucketType1"), StringComparison.InvariantCultureIgnoreCase))
+            ////{
+            ////formatedString = String.Format(@"</td></tr><tr id ='tr{0}' class='collapsed-row'><td></td><td colspan='100' style='padding:0px; margin:0px;'>", tripNumber);
+            //formatedString = String.Format(@"<tr id ='tr{0}' class='collapsed-row'><td></td><td colspan='3' style='padding:0px; margin:0px;'>", tripNumber);
+            ////}
+            ////if (bucketViewType.ToString().Equals((string)GetLocalResourceObject("BucketType2"), StringComparison.InvariantCultureIgnoreCase))
+            ////{
+            ////    formatedString = String.Format(@"</td></tr>", tripNumber);
+            ////}
+            //return formatedString;
+
+            string formatedString = string.Empty;
+            if (tripNumber != null)
+            {
+                //string id = string.Format("tr{0}", tripNumber.ToString().Split(' ')[0].Replace('/', '-'));
+                formatedString = string.Format(@"</td></tr><tr id ='{0}' class='collapsed-row'><td colspan='100' style='padding:0px; margin:0px;'>", tripNumber);
+            }
+            return formatedString;
+
+        }
+
 
     }
 }

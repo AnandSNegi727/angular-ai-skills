@@ -3,7 +3,7 @@
 <%@ Register TagPrefix="igE" Namespace="Infragistics.Web.UI.EditorControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<link href="CSS/CustomGridView.css" rel="stylesheet" />
+<link href="/CSS/CustomGridView.css" rel="stylesheet" />
 <style type="text/css">
     .multiselect-container {
         width: 404px !important;
@@ -114,8 +114,42 @@
                         <div id="divdbTripGraph">
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
-                            <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
+
+
+                            <div style="overflow: scroll;" id="tdTripsTheGraph">
+
+                                <asp:GridView runat="server" ID="gvTripList" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                    DataKeyNames="TripNumber" Height="100%" Width="100%" GridLines="None" CssClass="table table-head-fixed text-nowrap"
+                                    OnRowDataBound="GvTripList_RowDataBound">
+
+                                    <Columns>
+                                       <%-- <asp:TemplateField >
+                                            <ItemTemplate>
+                                                <%# AddChildGridRow(Eval("TripNumber")) %>
+                                                <asp:GridView runat="server" ID="gvRunningBalance" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                                    DataKeyNames="TripNumber" GridLines="None" CssClass="table table-head-fixed text-nowrap" ShowHeader="false">
+                                                    <Columns>
+                                                        <asp:BoundField DataField="RatingTypeName" HeaderText=" Rating Type" />
+                                                    </Columns>
+                                                </asp:GridView>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>--%>
+                                        <asp:TemplateField HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left">
+                                            <HeaderTemplate>
+                                                <div>Trip Number</div>
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+
+                                    </Columns>
+
+                                </asp:GridView>
+
+
+                                <asp:GridView ID="gvTripList2" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true"
+                                    OnRowDataBound="GvTripList_RowDataBound" DataKeyNames="TripNumber">
                                     <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
                                     <Columns>
                                         <asp:TemplateField>
@@ -123,9 +157,27 @@
                                                 <div class="text-center">Trip Number </div>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                                <asp:LinkButton ID="lnkTripNumber1" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
+                                                <asp:Literal ID="ltrChildGrid" runat="server">
+                                                </asp:Literal>
+                                                <asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder>
                                             </ItemTemplate>
                                         </asp:TemplateField>
+
+                                        <asp:TemplateField>
+                                            <ItemTemplate>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <%--     <asp:TemplateField>
+                                            <ItemTemplate>
+                                                <%# AddNewRow(Eval("TripNumber")) %>
+                                                <asp:GridView ID="gvTripRatings" runat="server" Width="100%" GridLines="None" ShowHeader="false" AutoGenerateColumns="false" DataKeyNames="TripNumber" AllowPaging="false">
+                                                    <Columns>
+                                                        <asp:BoundField DataField="RatingTypeName" />
+                                                    </Columns>
+                                                </asp:GridView>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>--%>
                                     </Columns>
                                     <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
                                     <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
@@ -231,10 +283,10 @@
         RenderMultiSelectDropDownProperty();
         $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
 
-            var prm = Sys.WebForms.PageRequestManager.getInstance();
-            prm.add_endRequest(function () {
-                RenderMultiSelectDropDownProperty();
-            });
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDownProperty();
+        });
     });
 
 
@@ -331,7 +383,7 @@
             }
         });
 
-     
+
 
         if ($('#ddldbTripsDateRange').val() == 'custom') {
             $('#divdbTripsCustomDate').show();

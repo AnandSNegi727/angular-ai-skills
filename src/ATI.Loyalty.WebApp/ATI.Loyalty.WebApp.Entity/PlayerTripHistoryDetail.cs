@@ -62,5 +62,7 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public string PointsToPromo { get; set; }
 
+        public IEnumerable<PlayerTripHistoryDetail> PlayerTripRatings { get; set; }
+
     }
 }
