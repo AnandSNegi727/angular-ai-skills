@@ -329,7 +329,7 @@ namespace ATI.Loyalty.WebApp
                             _objManager.InsertGroupPlayer(InvitedPlayers, _objSessionInfo.LoginName);
                         }
                         string message = string.Format("Record {0} successfully", (hidID.Value == "0" ? "inserted" : "updated"));
-                        #region Invalidate Cache fpr Player Groups
+                        #region Invalidate Cache for Player Groups
                         InvalidateCache(InvitedPlayers);
                         #endregion
                         ClearControls();
@@ -704,8 +704,11 @@ namespace ATI.Loyalty.WebApp
             {
                 cacheKeys.Add(key + PlayerGroups);
             }
-           
-            ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+
+            if(cacheKeys != null && cacheKeys.Count > 0)
+            {
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+            }         
         }
 
         /// <summary>
@@ -806,7 +809,11 @@ namespace ATI.Loyalty.WebApp
                             else
                             {
                                 txtPlayerId.Text = string.Empty;
-                                ShowMessage(true, "Player Uploaded Successfully");                                
+                                ShowMessage(true, "Player Uploaded Successfully");
+                                if(Convert.ToInt64(hidID.Value) > 0)
+                                {
+                                    InvalidateCache(objDictionary);
+                                }                           
                                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1",
                                     "dismissPop();", true);
                                 if (Convert.ToInt64(hidID.Value) > 0)
@@ -859,8 +866,24 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+               
                 if (Convert.ToInt64(hidID.Value) > 0)
+                {
+                    Dictionary<string, PlayerGroupUpload> keys = new Dictionary<string, PlayerGroupUpload>();
+                    DataSet ds = _objManager.GetPlayerListByGroup(Convert.ToInt64(hidID.Value));
+                    if(ds != null && ds.Tables[0].Rows.Count > 0)
+                    {                     
+                        foreach (DataRow dr in ds.Tables[0].Rows)
+                        {
+                            keys.Add(dr["UniversalPlayerID"].ToString(), new PlayerGroupUpload());
+                        }                       
+                    }
+                    if(keys.Count > 0)
+                    {
+                        InvalidateCache(keys);
+                    }
                     _objManager.ClearList(new GroupDetail { Id = Convert.ToInt64(hidID.Value) });
+                }                   
                 else
                     InvitedPlayers = new Dictionary<string, PlayerGroupUpload>();
                 ShowMessage(true, "List Cleared");                
