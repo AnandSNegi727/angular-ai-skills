@@ -15,11 +15,11 @@ using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using EBBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 
-namespace HALo.BulkUpdateUtility.API_Helper
+namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
 {
     public class ApiHelper
     {
-        private const string DbConnectionString = "HALoCoreDB";
+        private const string DbConnectionString = GlobalConstants.LOYALTY_DB;
         private readonly long _userId;
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;

@@ -5,10 +5,10 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using ATI.Loyalty.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public abstract class BaseUploader : IUploader
     {

@@ -181,6 +181,9 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int DetailViewMaxLastMonthAllowed = 18;
 
 
+        public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
+
+
         #endregion
 
 

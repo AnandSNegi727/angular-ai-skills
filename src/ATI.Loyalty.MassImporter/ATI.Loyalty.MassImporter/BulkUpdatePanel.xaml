@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HALo.BulkUpdateUtility.BulkUpdatePanel"
+﻿<UserControl x:Class="ATI.Loyalty.BulkUpdateUtility.BulkUpdatePanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -165,7 +165,7 @@
 
             <Image Grid.Column="0" Grid.Row="2" Source="/ATI.Loyalty.MassImporter;component/Images/img7.png" Stretch="Uniform"></Image>
             <Label Grid.Column="1" Grid.Row="2" FontWeight="Bold" Margin="10,12" VerticalAlignment="Center" Content="{x:Static lang:Resource.UPDATEPLAYERDATAINOASISLOYALTY}" Height="26"/>
-            <Grid Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" VerticalAlignment="Center" Name="UpdateHALoRegion" Height="230" Margin="4,1,0,83" Grid.RowSpan="3">
+            <Grid Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" VerticalAlignment="Center" Name="UpdateATILoyaltyRegion" Height="230" Margin="4,1,0,83" Grid.RowSpan="3">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="153*"/>
                     <ColumnDefinition Width="246*"/>
@@ -191,20 +191,20 @@
                 </Grid.RowDefinitions>
 
                 <Label Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right" Content="{x:Static lang:Resource.OPEN}" Height="26" Margin="0,0,10.333,0" Width="40"/>
-                <ProgressBar Grid.Row="2" VerticalAlignment="Center" Height="26" Style="{StaticResource FlatProgressBar}" Value="50" Name="HALoOpenProgressBar" Grid.ColumnSpan="2" Margin="153,0,0.333,0"/>
-                <Label Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Name="HALoOpenProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="26" Margin="87,0,52,0" Width="107"/>
+                <ProgressBar Grid.Row="2" VerticalAlignment="Center" Height="26" Style="{StaticResource FlatProgressBar}" Value="50" Name="ATILoyaltyOpenProgressBar" Grid.ColumnSpan="2" Margin="153,0,0.333,0"/>
+                <Label Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Name="ATILoyaltyOpenProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="26" Margin="87,0,52,0" Width="107"/>
 
                 <Label Grid.Column="0" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Right" Content="{x:Static lang:Resource.RECORDSVALIDATED}" Height="25" Margin="0,0.333,10.333,0.667" Width="104"/>
-                <ProgressBar Grid.Row="4" VerticalAlignment="Center" Height="25" Style="{StaticResource FlatProgressBar}" Value="50" Name="HALoUpdateProgressBar" Grid.ColumnSpan="2" Margin="153,0.333,0.333,0.667"/>
-                <Label Grid.Column="1" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center" Name="HALoUpdateProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="25" Margin="87,0,52,1" Width="107"/>
+                <ProgressBar Grid.Row="4" VerticalAlignment="Center" Height="25" Style="{StaticResource FlatProgressBar}" Value="50" Name="ATILoyaltyUpdateProgressBar" Grid.ColumnSpan="2" Margin="153,0.333,0.333,0.667"/>
+                <Label Grid.Column="1" Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Center" Name="ATILoyaltyUpdateProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="25" Margin="87,0,52,1" Width="107"/>
 
                 <Label Grid.Column="0" Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Right" Content="{x:Static lang:Resource.LOYALTYUPDATE}" Height="25" Margin="0,0.667,10.333,0.333" Width="90"/>
-                <ProgressBar Grid.Row="6" VerticalAlignment="Center" Height="25" Style="{StaticResource FlatProgressBar}" Name="HALoProcessedProgressBar" Grid.ColumnSpan="2" Margin="153,0.667,0.333,0.333"/>
-                <Label Grid.Column="1" Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Center" Name="HALoProcessedProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="25" Margin="87,1,52,0" Width="107"/>
+                <ProgressBar Grid.Row="6" VerticalAlignment="Center" Height="25" Style="{StaticResource FlatProgressBar}" Name="ATILoyaltyProcessedProgressBar" Grid.ColumnSpan="2" Margin="153,0.667,0.333,0.333"/>
+                <Label Grid.Column="1" Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Center" Name="ATILoyaltyProcessedProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="25" Margin="87,1,52,0" Width="107"/>
 
                 <Label Grid.Column="0" Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Right" Content="{x:Static lang:Resource.LOYALTYUPDATEERROR}" Height="26" Margin="0,0,10.333,0" Width="132"/>
-                <ProgressBar Grid.Row="8" VerticalAlignment="Center" Height="26" Style="{StaticResource FlatProgressBar}" Name="HALoErrorProgressBar" Grid.ColumnSpan="2" Margin="153,0,0.333,0"/>
-                <Label Grid.Column="1" Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Center" Name="HALoErrorProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="26" Margin="87,0,52,0" Width="107"/>
+                <ProgressBar Grid.Row="8" VerticalAlignment="Center" Height="26" Style="{StaticResource FlatProgressBar}" Name="ATILoyaltyErrorProgressBar" Grid.ColumnSpan="2" Margin="153,0,0.333,0"/>
+                <Label Grid.Column="1" Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Center" Name="ATILoyaltyErrorProgressLabel" Content="{x:Static lang:Resource.INTIALRECORDS}" Height="26" Margin="87,0,52,0" Width="107"/>
 
                 <Button Grid.Column="2" Grid.Row="8" Margin="4.667,4.333,5,0.333" Style="{StaticResource FlatButton}" Name="BtnReprocess" Click="BtnReprocess_Click" Grid.RowSpan="2">
                     <Button.Background>

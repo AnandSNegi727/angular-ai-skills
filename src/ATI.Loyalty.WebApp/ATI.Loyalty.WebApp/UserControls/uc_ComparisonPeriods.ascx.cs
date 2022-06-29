@@ -20,6 +20,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     public partial class uc_ComparisonPeriods : System.Web.UI.UserControl
     {
         public char TripPrdAttributeType { get; set; }
+        public bool ShowPropertyRatingPanel { get; set; } = true;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -27,12 +28,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ResetControls();
                 GetTripViewForEnterpriseLevel();
+                if(!ShowPropertyRatingPanel)
+                {
+                    pnlRatingProperty.Visible = false;
+                }
             }
         }
         private void GetTripViewForEnterpriseLevel()
         {
-            BindPropertyGroup();            
-            BindRatingTypes();
+            if(pnlRatingProperty.Visible)
+            {
+                BindPropertyGroup();
+                BindRatingTypes();
+            }            
             //Get the period Attributes
             List<TripPeriodAttributes> tripPeriodAttributes = GetTripPeriodAttributes();
 
@@ -479,7 +487,24 @@ namespace ATI.Loyalty.WebApp.UserControls
             TripSummaryView tripSummaryView = null;
             try
             {
-                tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
+                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
+                {
+                    var CacheTripSumaryView = (CacheTripSummaryView)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                    if(CacheTripSumaryView != null)
+                    {
+                        tripSummaryView = CacheTripSumaryView.TripSummaryView;
+                    }
+                    else
+                    {
+                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                        Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView } ;
+                    }
+                }
+                else
+                {
+                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
+                }                
             }
             catch (Exception ex)
             {

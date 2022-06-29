@@ -1,4 +1,4 @@
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     partial class BulkUpdateUtilityInstaller
     {
