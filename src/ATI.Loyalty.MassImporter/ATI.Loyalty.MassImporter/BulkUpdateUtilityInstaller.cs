@@ -7,7 +7,7 @@ using System.DirectoryServices;
 using System.Linq;
 using System.Configuration;
 using System.Web.Configuration;
-
+using ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.BulkUpdateUtility
 {
@@ -20,7 +20,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
         }
 
         const string DATABASE_CONNECTION_SETUP_KEY = "HALOCORECONNECTION";
-        const string ATI_LOYALTY_CORE_DB_KEY = "ATILoyaltyDB";
+        const string ATI_LOYALTY_CORE_DB_KEY = GlobalConstants.LOYALTY_DB;
         const string TARGET_DIRECTORY_KEY = "targetDir";
         
 

@@ -58,7 +58,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
         static BulkUpdateDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create("ATILoyaltyDB");
+            db = factory.Create(GlobalConstants.LOYALTY_DB);
             string timeout = ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;           
         }

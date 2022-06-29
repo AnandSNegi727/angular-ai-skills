@@ -14,7 +14,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
     public class AuthenticationDAL
     {
         #region Private Constants
-        private const string DB_CONNECTION_NAME = "ATILoyaltyDB";
+        private const string DB_CONNECTION_NAME = GlobalConstants.LOYALTY_DB;
         private const string COMMA = ",";
         private const string BULK_UPDATE = "BULKUPDATE";
         private const string ROW_FILTER = "DefaultFlag = 1";

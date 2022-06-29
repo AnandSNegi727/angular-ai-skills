@@ -19,7 +19,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
 {
     public class ApiHelper
     {
-        private const string DbConnectionString = "ATILoyaltyDB";
+        private const string DbConnectionString = GlobalConstants.LOYALTY_DB;
         private readonly long _userId;
         public string ConnectionString { get; } =
             ConfigurationManager.ConnectionStrings[DbConnectionString].ConnectionString;

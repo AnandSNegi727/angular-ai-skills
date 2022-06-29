@@ -61,7 +61,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
             string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
             UserVerificationBadge.Visibility = Visibility.Visible;
             UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-            IConfigurationBLL configBll = new ConfigurationBLL("ATILoyaltyDB");
+            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTY_DB);
             UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
             App.UniverseProperty = configBll.GetPropertyByPropID(21);
             UserVerificationBadge.ToolTip = propertyDetail.PropertyName;

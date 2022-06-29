@@ -18,7 +18,7 @@ namespace ATI.Loyalty.BulkUpdateUtility
     /// </summary>
     public partial class LoginPanel : UserControl
     {   
-        private const string DB_CONNECTION_STRING = "ATILoyaltyDB";
+        private const string DB_CONNECTION_STRING = GlobalConstants.LOYALTY_DB;
         private string errorString = string.Empty;
         public event EventHandler LoginSuccessful;
 
