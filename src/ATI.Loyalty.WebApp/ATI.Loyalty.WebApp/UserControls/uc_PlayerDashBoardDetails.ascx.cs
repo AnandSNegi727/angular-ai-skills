@@ -1240,8 +1240,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         btnBucketFrz.Visible = false;
                     }
 
-                    #endregion                    
-                    BindMasterData();
+                    #endregion                                        
 
                     #region PlayerWallet_Flag
 
