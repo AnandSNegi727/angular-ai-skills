@@ -435,6 +435,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private string GetDataPointDisplayName(string dataPointsName)
         {
+            //TODO : To Remove this list with DB value.
             string DisplayName = string.Empty;
             switch(dataPointsName)
             {
@@ -486,6 +487,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private string GetColumnHeader(string columnName, string dynamicValue)
         {
+            //TODO : To Remove this with DB value.
             string columnHeader = string.Empty;
             switch (columnName)
             {
@@ -552,6 +554,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private List<TripPeriodMappingAttributeValues> GetEnterpriseComparisionPeriods()
         {
+            //TODO : Remove this with DB value.
             return new List<TripPeriodMappingAttributeValues>() {
                 new TripPeriodMappingAttributeValues {
                     Value1 = "12",
@@ -570,6 +573,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private List<TripPeriodAttributes> GetAllComparisionPeriod()
         {
+            //TODO : To remove this with DB saved value.
             string json = @"[
     {
                 'TripPeriodAttributeID': 105,
@@ -607,6 +611,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             return tripPeriodAttributes;
         }
 
+        //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.
         private void GenerateTripNewGrid()
         { 
             gvTripList.Columns.Clear();
