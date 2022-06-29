@@ -1,14 +1,14 @@
 /*=================================================================================    
 * Author        : Umesh 
 * Created On    : 29th May 2015   
-* Description   : Point HALo Processor
+* Description   : Point ATI Loyalty Processor
 ================================================================================== */
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class PointHALoProcessor : BaseHALoProcessor
+    public class PointATILoyaltyProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long recordId)
         {

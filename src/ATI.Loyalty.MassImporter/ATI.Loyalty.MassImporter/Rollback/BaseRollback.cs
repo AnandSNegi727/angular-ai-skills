@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.IO;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Entities;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.Rollback
+namespace ATI.Loyalty.BulkUpdateUtility.Rollback
 {
     public abstract class BaseRollback : IRollBack
     {

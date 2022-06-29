@@ -1,9 +1,9 @@
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class PlayerAwardProcessor : BaseHALoProcessor
+    public class PlayerAwardProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long runId)
         {

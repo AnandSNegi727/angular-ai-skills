@@ -18,11 +18,11 @@ using ATI.BulkUpdateUtility.Logger;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.MassImporter.Resources;
 
-namespace HALo.BulkUpdateUtility.DAL
+namespace ATI.Loyalty.BulkUpdateUtility.DAL
 {
     /// <summary>
     /// Bulk Update Data Access Layer
@@ -58,7 +58,7 @@ namespace HALo.BulkUpdateUtility.DAL
         static BulkUpdateDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create("HALoCoreDB");
+            db = factory.Create("ATILoyaltyDB");
             string timeout = ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;           
         }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HALo.BulkUpdateUtility.Entities
+namespace ATI.Loyalty.BulkUpdateUtility.Entities
 {
     public class UpdateType
     {

@@ -9,12 +9,12 @@ using System.Data;
 using System.Data.Common;
 using System.Text;
 
-namespace HALo.BulkUpdateUtility.DAL
+namespace ATI.Loyalty.BulkUpdateUtility.DAL
 {
     public class AuthenticationDAL
     {
         #region Private Constants
-        private const string DB_CONNECTION_NAME = "HALoCoreDB";
+        private const string DB_CONNECTION_NAME = "ATILoyaltyDB";
         private const string COMMA = ",";
         private const string BULK_UPDATE = "BULKUPDATE";
         private const string ROW_FILTER = "DefaultFlag = 1";

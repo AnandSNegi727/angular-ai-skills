@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class PickXEntryHALoProcessor : BaseHALoProcessor
+    public class CompATILoyaltyProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long recordId)
         {
-            return BulkUpdateDAL.ProcessPickXEntry(recordId);
+            return BulkUpdateDAL.ProcessMassCompUpdate(recordId);
         }
 
         protected override bool PollProgress(out ProgressEventArgs progress)
@@ -19,7 +19,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
             progress = new ProgressEventArgs();
             int openCount, processedCount, errorCount, totalCount;
 
-            bool result = BulkUpdateDAL.GetPickXEntryBatchProgress(RunID, out openCount, out processedCount, out errorCount, out totalCount);
+            bool result = BulkUpdateDAL.GetPlayerCompBatchProgress(RunID, out openCount, out processedCount, out errorCount, out totalCount);
 
             if (result)
             {

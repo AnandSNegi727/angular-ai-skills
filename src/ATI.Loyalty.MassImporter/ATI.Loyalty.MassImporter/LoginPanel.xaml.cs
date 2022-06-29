@@ -7,18 +7,18 @@ using System.Windows.Input;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.Interface;
 using ATI.Loyalty.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using ATI.Loyalty.MassImporter.Resources;
 using MassImporter = ATI.Loyalty.MassImporter;
 
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     /// <summary>
     /// Interaction logic for LoginPanel.xaml
     /// </summary>
     public partial class LoginPanel : UserControl
     {   
-        private const string DB_CONNECTION_STRING = "HALoCoreDB";
+        private const string DB_CONNECTION_STRING = "ATILoyaltyDB";
         private string errorString = string.Empty;
         public event EventHandler LoginSuccessful;
 

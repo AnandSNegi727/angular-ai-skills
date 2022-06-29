@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 
 
-namespace HALo.BulkUpdateUtility.Rollback
+namespace ATI.Loyalty.BulkUpdateUtility.Rollback
 {
     public class BucketExclusionRollback : BaseRollback
     {

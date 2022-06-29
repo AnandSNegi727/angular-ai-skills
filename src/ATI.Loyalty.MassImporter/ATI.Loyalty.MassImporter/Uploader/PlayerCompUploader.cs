@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using ATI.Loyalty.Common.Utilities;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class PlayerCompUploader : BaseUploader
     {

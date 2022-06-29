@@ -5,12 +5,12 @@ using System.Reflection;
 using System.Threading;
 using System.Timers;
 using ATI.Loyalty.Common.Shared;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 using MassImporter = ATI.Loyalty.MassImporter;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public abstract class BaseHALoProcessor : IHALoProcessor
+    public abstract class BaseATILoyaltyProcessor : IATILoyaltyProcessor
     {
         List<long> _uploadIdList = null;
         int _index = 0;
@@ -38,11 +38,11 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
                 || uploadType == UpdateTypes.BucketAwardBlackout
                 || uploadType == UpdateTypes.BucketAwardExcludedTimePeriod)
             {
-                _processThread = new Thread(() => ProcessHALo(RunID));
+                _processThread = new Thread(() => ProcessATILoyalty(RunID));
             }
             else
             {
-                _processThread = new Thread(ProcessHALo);
+                _processThread = new Thread(ProcessATILoyalty);
             }
             //Start Thread and Polling Timer
             _processThread.Start();
@@ -123,8 +123,8 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
             }
         }
 
-        /// <summary>Processes the halo.</summary>
-        private void ProcessHALo()
+        /// <summary>Processes the ATI Loyalty.</summary>
+        private void ProcessATILoyalty()
         {
             while (_index < _uploadIdList.Count)
             {
@@ -145,7 +145,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
                 StopTimer();
 
                 //Force Timer Update.
-                PollHALoProgress();
+                PollATILoyaltyProgress();
 
                 if (!_complete)
                 {
@@ -156,10 +156,10 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
         }
 
         /// <summary>
-        /// Processes the halo.
+        /// Processes the ATI Loyalty.
         /// </summary>
         /// <param name="runId">The run identifier.</param>
-        private void ProcessHALo(long runId)
+        private void ProcessATILoyalty(long runId)
         {
             bool result = UpdateRecord(runId);
             if (!result)
@@ -177,7 +177,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
                 StopTimer();
 
                 //Force Timer Update.
-                PollHALoProgress();
+                PollATILoyaltyProgress();
 
                 if (!_complete)
                 {
@@ -188,7 +188,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
         }
 
         /// <summary>Polls the ha lo progress.</summary>
-        private void PollHALoProgress()
+        private void PollATILoyaltyProgress()
         {
             if (_complete)
             {
@@ -244,7 +244,7 @@ namespace HALo.BulkUpdateUtility.HALoProcessor
         /// <param name="e">The <see cref="ElapsedEventArgs"/> instance containing the event data.</param>
         void pollTimer_Elapsed(object sender, ElapsedEventArgs e)
         {
-            PollHALoProgress();
+            PollATILoyaltyProgress();
         }
 
         void StartTimer()
