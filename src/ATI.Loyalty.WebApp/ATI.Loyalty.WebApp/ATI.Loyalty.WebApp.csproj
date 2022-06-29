@@ -78,7 +78,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-60-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-22-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-25-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-5-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -564,6 +564,7 @@
     <Content Include="CSS\bucket-vertical-slice.css" />
     <Content Include="CSS\comping-group-permission.css" />
     <Content Include="CSS\CustomGridView.css" />
+    <Content Include="CSS\dashboard-trips.css" />
     <Content Include="CSS\enroll-new-player.css" />
     <Content Include="CSS\manage-campaign-edit.css" />
     <Content Include="CSS\manage-campaign-master-offer-edit.css" />
@@ -3913,6 +3914,7 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Enums\BucketTypes.cs" />
+    <Compile Include="Enums\DateFilter.cs" />
     <Compile Include="Enums\ModalType.cs" />
     <Compile Include="Enums\PlayerArchiveScheduleType.cs" />
     <Compile Include="Event Management\ucOfferSearch.ascx.cs">
