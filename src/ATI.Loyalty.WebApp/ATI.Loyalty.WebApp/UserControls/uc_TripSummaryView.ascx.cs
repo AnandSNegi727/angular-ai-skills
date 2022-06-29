@@ -22,6 +22,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
+using CommonShared = ATI.Loyalty.Common.Shared;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -138,20 +139,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else
                     {
-                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
                         Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
                     }
                 }
                 else
                 {
-                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
                     Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
                 }
 
                 if (tripSummaryView != null)
                 {
-                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewPropertySettingKey)).ToList();
-                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.SummaryViewRatingSettingKey)).ToList();
+                    List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
+                    List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.RatingSettingKey)).ToList();
 
                     foreach (var property in properties)
                     {
@@ -341,13 +342,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else
                     {
-                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
                         Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
                     }
                 }
                 else
                 {
-                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
                     Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
                 }
 
