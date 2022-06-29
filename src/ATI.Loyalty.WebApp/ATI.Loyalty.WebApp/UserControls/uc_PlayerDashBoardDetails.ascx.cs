@@ -1342,15 +1342,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             #endregion                     
         }
-
-
-        private void BindMasterData()
-        {
-            //ddlPropertyTrip.Items.Insert(0, "All");
-            //ddlRatingType.Items.Insert(0, "All");
-            //ddlPropertyTrip.SelectedIndex = 0;
-            //ddlRatingType.SelectedIndex = 0;
-        }
+       
         protected DataTable GetPlayerArchivalStatus(long playerId)
         {
             PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());

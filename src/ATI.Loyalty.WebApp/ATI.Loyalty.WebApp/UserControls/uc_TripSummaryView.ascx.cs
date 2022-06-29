@@ -54,8 +54,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindRatingTypes();
                 BindPropertyGroup();
                 SetSelectedPropertyAndRatingType();
-                //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
-                BuildTripSummaryViewGrid();                
+                GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
+                //BuildTripSummaryViewGrid(); // TODO: Use this function for further trip summary data work.               
             }           
         }
 
@@ -217,7 +217,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-            Session["IsRedirect"] = true;
+            Session["IsRedirect"] = true;            
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
                 if (e.Row.Cells[0].Text == "Property")
