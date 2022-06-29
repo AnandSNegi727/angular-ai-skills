@@ -306,6 +306,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu Page_load start");
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -319,13 +320,21 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             if (!IsPostBack)
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName start");
                 SetBucketViewsName();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetBucketViewsName end and SetPermission start");                
                 SetPermission();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu SetPermission end and InitializeAuthorizeModalPopup start");                
                 InitializeAuthorizeModalPopup();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu InitializeAuthorizeModalPopup end and BindddlAdjustCompEarning start");                
                 BindddlAdjustCompEarning();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlAdjustCompEarning end and BindddlTierReason start");                
                 BindddlTierReason();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlTierReason end and BindddlLinkReason start");                
                 BindddlLinkReason();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and ShowAuthorizationPopup start");                
                 ShowAuthorizationPopup();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowAuthorizationPopup end");
             }
 
             var path = System.IO.Path.GetFileName(Request.Path).Replace(".aspx", string.Empty).ToLower();
@@ -342,16 +351,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                     navigatePath = "dashboardplayerearningsTier";
                 }
             }
-            AddNavLinkClassToAllLink(navigatePath);
 
+            
+            AddNavLinkClassToAllLink(navigatePath);
+            
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption start");
             this.ShowHideProfitabilityOption();
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowHideProfitabilityOption end and DisplayOverride start");            
             DisplayOverride();
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu DisplayOverride end");
+            LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu Page_load end");
         }
 
 
         private void ShowHideProfitabilityOption()
         {
-            GroupPermissionInfo groupPermissionInfo = GetMenusPermission();
+            GroupPermissionInfo groupPermissionInfo;
+            if (Session[GROUP_PERMISSION] != null)
+            {
+                groupPermissionInfo = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+            }
+            else
+            {
+                groupPermissionInfo = GetMenusPermission();
+                Session[GROUP_PERMISSION] = groupPermissionInfo;
+            }
             bool isTempPlayer;
             bool isProfitabilityVisible = groupPermissionInfo != null && groupPermissionInfo.VIEWPROFITABILITYTAB && !(_Dap || _Deceased || _IsMergeVictim || (bool.TryParse(Session["TempPlayer"]?.ToString(), out isTempPlayer) && isTempPlayer) || Archived);
             a1nkProfitability.Visible = isProfitabilityVisible;
@@ -750,7 +774,16 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!string.IsNullOrEmpty(UPlayerId) && !PlayerId.Equals(0))
             {
-                GroupPermissionInfo groupPermissionInfo = GetMenusPermission();
+                GroupPermissionInfo groupPermissionInfo;
+                if (Session[GROUP_PERMISSION] != null)
+                {
+                    groupPermissionInfo = (GroupPermissionInfo)Session[GROUP_PERMISSION];
+                }
+                else
+                {
+                    groupPermissionInfo = GetMenusPermission();
+                    Session[GROUP_PERMISSION] = groupPermissionInfo;
+                }
 
                 #region // Player info menus
                 alnkTierHistory.Visible = groupPermissionInfo.VIEWTIERHISTORYTAB;
@@ -818,7 +851,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (groupPermissionInfo.VIEWKIOSKPROMOTIONSTAB)
                 {
                     SetupKioskManagerTab(groupPermissionInfo);
-                    
+
                 }
                 alnkKioskPromotions.Attributes.Add("onclick", $"openKioskManager('{Browser}','{KioskURL}')");
                 #endregion

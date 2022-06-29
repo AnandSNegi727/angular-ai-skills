@@ -70,6 +70,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         List<Color> colors = new List<Color>();
         List<string> StringLabel = new List<string>();
         List<string> SelectedParameters = null;
+        List<BucketViewInfo> validatedBucketViews = null;
 
         bool RetrieveCompBalanceLocally = StaticGlobalInfo.objConfigInfo.RetrieveCompBalanceLocally;
         ConfigDetailsManager _configDetailsManager = new ConfigDetailsManager();
@@ -135,7 +136,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <summary>
         /// The print card method
         /// </summary>
-        private const string PRINT_CARD_METHOD = "printcard();";      
+        private const string PRINT_CARD_METHOD = "printcard();";
         /// <summary>
         /// The login properties
         /// </summary>
@@ -480,6 +481,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control started");
             Session[PLAYER_DASHBOARD] = null;
             Session["UnlockPin"] = null;
             hdnIsCommentEnabled.Value = "false";
@@ -508,7 +510,18 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), PRINT_CARD_ENROLL_SCRIPT, printscript, true);
             }
 
-            lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim(), Archived);
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerInfo started");
+
+            if (Session[PLAYER_INFO] != null)
+            {
+                lstPlayerInfo = (List<PlayerInfo>)Session[PLAYER_INFO];
+            }
+            else
+            {
+                lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim(), Archived);
+                Session[PLAYER_INFO] = lstPlayerInfo;
+            }
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerInfo end");
             if (objGroupPermission.DATADISPLAYVIEW || objGroupPermission.DATADISPLAYCUSTOMVIEW)
             {
                 dvUserSelectedData.Visible = true;
@@ -526,16 +539,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                 && Session["DefaultProp"] != null
                 && Convert.ToString(Session["str_UniversalPlayerID"]) != Convert.ToString(Session["LastLoggedPlayer"]))
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog started");
                 PlayerAccessLogDAL.InsertPlayerAccessLog(Convert.ToString(Session["username"]),
                     Convert.ToInt64(Session["DefaultProp"]),
                     Convert.ToString(Session["str_UniversalPlayerID"]));
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails InsertPlayerAccessLog end");
                 Session["LastLoggedPlayer"] = Session["str_UniversalPlayerID"];
             }
 
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ExclusionManager constructor start");
             _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ExclusionManager constructor end");
 
             if (!IsPostBack)
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails First time called");
                 String connString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                 lstPlayerPhoneInfo = null;
                 _printStatus = false;
@@ -547,14 +567,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                     SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                     Session[MERGE_PLAYER] = false;
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin start");
                     GetPlayerPin();
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerPin end");
                     if (lstPlayerInfo.Count > 0)
                     {
                         ViewState[PLAYER_NAME] = Convert.ToString(lstPlayerInfo[0].MIDDLENAME);
                         lblPlayerName.Text = lstPlayerInfo[0].MIDDLENAME;
                         ConfigurationBLL bll = new ConfigurationBLL();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetAnyProperties start");
                         List<UC_X_Property> propList = bll.GetAnyProperties(PropertyID: lstPlayerInfo[0].EnrollmentPropertyId);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetAnyProperties end");
                         if (!propList.IsNullOrEmpty<UC_X_Property>())
                         {
                             lblEnrolledAt.Text = propList.FirstOrDefault().PropertyName;
@@ -590,7 +615,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         lblOccupation.ToolTip = lstPlayerInfo[0].Occupation;
                         lblOccupation.Text = lblOccupation.Text + lstPlayerInfo[0].Occupation;
                         lblDOB.Text = lstPlayerInfo[0].DATEOFBIRTH == DateTime.MinValue ? string.Empty : lstPlayerInfo[0].DATEOFBIRTH.ToShortDateString();
-                        
+
                         btnCr.Visible = lstPlayerInfo[0].IsCredit;
                         btnLt.Visible = lstPlayerInfo[0].IsLimited;
 
@@ -648,8 +673,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
 
                     #endregion
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails REWARDS_ACTIVE_CONFIG get start");
 
                     ConfigInfo ObjConfigInfo = ConfigDetailsDAL.Get(REWARDS_ACTIVE_CONFIG);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails REWARDS_ACTIVE_CONFIG get  end");
                     if (ObjConfigInfo.REWARDSACTIVE != YES || !objGroupPermission.VIEWPATRONACHIEVER)
                     {
                         ListItem one = ddlPlayerInfo.Items.FindByText(ACHIEVERS);
@@ -669,11 +697,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     pnlMembersince.Visible = objGroupPermission.DISPLAYMEMBERSINCEDATE;
                     ddlProperty.Enabled = objGroupPermission.VIEWALLTRIPHISTORYGRAPH;
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ValidatePropertyConfig  start");
                     if (!ObjMgr.ValidatePropertyConfig(sbPropPlay.ToString(), playerID, objGroupPermission.ISSUECOMP.ToString()))
                     {
                         btnIssueComp.Visible = false;
                         btnIssueCompInactive.Visible = true;
                     }
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ValidatePropertyConfig  end");
 
                     long _intplayerID = Convert.ToInt64(Session[PLAYER_ID]);
 
@@ -688,8 +719,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         TimeZoneInfo localZone = TimeZoneInfo.FindSystemTimeZoneById(Session["TimeZone"].ToString());
                         clientTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, localZone);
                     }
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPatronExclusionsPlanStatus  start");
                     List<PlayerExclusionFlagStatus> status = _manager.GetPatronExclusionsPlanStatus(_intplayerID, clientTime);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPatronExclusionsPlanStatus  end");
                     if (status != null && status.Any())
                     {
                         var playerExclusion = status.Where(x => x.IsPlayerExclusion == true && x.IsLocalExclusion == false && x.IsConfigurableExclusion == false).FirstOrDefault();
@@ -716,13 +749,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
 
                     }
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased  start");
                     _Deceased = objPlayerManager.PlayerDeceased(_intplayerID);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased  end and IsTempPlayer start");
                     _TempPlayer = objPlayerManager.IsTempPlayer(_intplayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsTempPlayer end");
 
                     PlayerDAL ObjPlayerInfo = new PlayerDAL();
                     List<PlayerInfo> lstPlayerTierInfo = new List<PlayerInfo>();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerTierInfo start");
                     lstPlayerTierInfo = PlayerDAL.getPlayerTierInfo(str_UniversalPlayerID.Trim());
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerTierInfo end");
                     if (lstPlayerInfo.Count > 0)
                     {
                         if (lstPlayerInfo[0].IsPlayerMerged)
@@ -731,7 +771,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                             Merge = false;
                     }
                     DataTable res = new DataTable();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus start");
+                    
                     res = GetPlayerArchivalStatus(_intplayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus end");
                     bool archived = false;
                     bool doNotArchived = false;
                     Boolean.TryParse(res.Rows[0]["Archived"].ToString(), out archived);
@@ -750,15 +795,23 @@ namespace ATI.Loyalty.WebApp.UserControls
                         lnkReprintCard.Visible = objGroupPermission.PRINTCARD;
                     }
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateLineChart start");
                     PopulateLineChart();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateLineChart end");
                     Session[IS_PLAYER_MERGED] = Merge;
                     pnlBucketAwards.Visible = objGroupPermission.VIEWPROMOBALANCES;
                     pnlBucket.Visible = objGroupPermission.VIEWPROMOBALANCES;
 
                     PlayerDAL playerDal = new PlayerDAL();
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerPhoneInfo start");
                     lstPlayerPhoneInfo = PlayerDAL.getPlayerPhoneInfo(str_UniversalPlayerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getPlayerPhoneInfo end and GetDominantProperty start");
+
                     DataSet DsDominantProperty = PlayerDAL.GetDominantProperty(playerID);
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetDominantProperty end");
                     hdnDefaultPropId.Value = String.Empty;
                     hdnDefaultPropName.Value = String.Empty;
 
@@ -772,9 +825,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     if (!objGroupPermission.PRINTCARD)
                         BtnPrintCard.Visible = false;
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls start");
                     transferPage(0);
                     HideRefreshGraphButton();
                     ClubInfo();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls end");
                     #endregion
 
                     #region Dominant Property
@@ -800,7 +857,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (Session[DEFAULT_PROP] != null)
                     {
                         PropertyDetailManager _propertyDetailManager = new PropertyDetailManager();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropIDs start");
                         DataSet DsDefaultProperty = _propertyDetailManager.GetPropertyByPropID(Convert.ToInt64(Session[DEFAULT_PROP]));
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPropertyByPropID end");
                         if (DsDefaultProperty.Tables.Count > 0)
                         {
                             hdnDefaultPropId.Value = Convert.ToString(DsDefaultProperty.Tables[0].Rows[0][DEFAULT_PROPERTY_ID]);
@@ -865,7 +926,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     #region Discretionary Comp
 
                     UserSessionManager objUserSessionManager = new UserSessionManager();
+                    LoggingManager.WriteError("uc_PlayerDashBoardDetails ADGroupUserPropertyAccess start");
+
                     DataSet dsProperty = objUserSessionManager.ADGroupUserPropertyAccess(Convert.ToString(Session["ADGroupList"]));
+
+                    LoggingManager.WriteError("uc_PlayerDashBoardDetails ADGroupUserPropertyAccess end");
                     DataView dv = dsProperty.Tables[0].DefaultView;
                     dv.RowFilter = DEFAULT_FLAG;
                     string strDecMethod = String.Empty;
@@ -910,9 +975,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         btnIssueCompInactive.Visible = true;
                     }
 
-
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails more UI start");
                     transferPage(0);
                     HideRefreshGraphButton();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails more UI end");
 
                     #endregion
 
@@ -920,10 +987,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (objGroupPermission.VIEWCOMMENTS)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction start");
                         PlayerRestriction playerCommentRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerID, Restrictions.PlayerComment, DateTime.Now, objGroupPermission.DAPOVERRIDE);
 
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction end");
                         CommentDAL dal = new CommentDAL();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive start");
                         DataSet comments = dal.GetActive(Convert.ToInt64(Session[PLAYER_ID]), objSessionInfo.ADGroups, objSessionInfo.LoginName);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetActive end");
                         if (comments != null && comments.Tables.Count > 0 && comments.Tables[0].Rows.Count > 0)
                         {
                             btnCmntCount.Visible = true;
@@ -934,8 +1007,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                             DataTable dt = dvComment.ToTable();
 
                             ADGroupDepartmentDAL departmentDal = new ADGroupDepartmentDAL();
+                            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetADGroupDepartmentXref start");
                             var departments = departmentDal.GetADGroupDepartmentXref(null, objSessionInfo.ADGroups);
 
+                            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetADGroupDepartmentXref end");
                             if (departments == null || departments.Tables.Count == 0 || departments.Tables[0].Rows.Count == 0)
                             {
                                 foreach (DataRow row in dt.Rows)
@@ -966,7 +1041,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerHostByPlayerID start");
                         var ds = _hostDetailDal.GetPlayerHostByPlayerID(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerHostByPlayerID end");
                         if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
                             btnAssociatedHosts.Visible = true;
@@ -989,7 +1067,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerCheckedInHotel start");
                         var isCheckedIn = objPlayerManager.IsPlayerCheckedInHotel(playerID, Convert.ToString(Session["ADGroupList"]));
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerCheckedInHotel end");
                         if (isCheckedIn)
                             btnHt.Visible = true;
                         else
@@ -1002,7 +1083,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel start");
                         var isLodgedIn = objPlayerManager.IsPlayerLoggedInHotel(playerID, _lnPropId);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerLoggedInHotel end");
                         if (isLodgedIn)
                             btnLd.Visible = true;
                         else
@@ -1015,7 +1099,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0 && _lnPropId != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerInHouse start");
                         var isInHouse = objPlayerManager.IsPlayerInHouse(playerID, _lnPropId);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails IsPlayerInHouse end");
                         if (isInHouse)
                             btnIh.Visible = true;
                         else
@@ -1030,7 +1117,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerBadProfileDetails start");
                         var ds = objPlayerManager.PlayerBadProfileDetails(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerBadProfileDetails end");
                         if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                         {
                             btnBd.Visible = true;
@@ -1051,7 +1141,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased start");
                         var isDeceased = objPlayerManager.PlayerDeceased(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDeceased end");
                         if (isDeceased)
                             btnDe.Visible = true;
                         else
@@ -1068,7 +1161,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDonotContact start");
                         var isDonotContact = objPlayerManager.PlayerDonotContact(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PlayerDonotContact end");
                         if (isDonotContact)
                             btnNc.Visible = true;
                         else
@@ -1085,7 +1181,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     if (playerID != 0)
                     {
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getInterests start");
                         DataSet dsPlayerInterets = getInterests(playerID);
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getInterests end");
                         if (dsPlayerInterets != null && dsPlayerInterets.Tables.Count > 0 && dsPlayerInterets.Tables[0].Rows.Count > 0)
                         {
                             btnInt.Visible = true;
@@ -1096,12 +1195,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     #region Transportation Group
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails HasScheduledTours start");
                     btnTr.Visible = (playerID > 0) && objPlayerManager.HasScheduledTours(playerID);
 
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails HasScheduledTours end");
                     #endregion
 
                     #region Corporate Award
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails start");
                     CorporateRewardInfo rewardInfo = objPlayerManager.GetPlayerFlagParticipantTypeDetails(playerID, _lnPropId);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFlagParticipantTypeDetails end");
 
                     btnEp.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsEarner : false;
                     btnEr.Visible = (rewardInfo.AssociatedPlayers.Count > 0) ? rewardInfo.AssociatedPlayers[0].IsRedeemer : false;
@@ -1118,7 +1221,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     if (playerID != 0)
                     {
                         List<FrozenBucket> frozenBuckets = new List<FrozenBucket>();
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFrozenBuckets start");
                         frozenBuckets = BucketApiHandler.ApiAccess.GetPlayerFrozenBuckets(playerID).ToList();
+
+                        LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerFrozenBuckets end");
                         if (frozenBuckets.Any())
                         {
                             btnBucketFrz.Visible = true;
@@ -1134,11 +1240,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         btnBucketFrz.Visible = false;
                     }
 
-                    #endregion                    
-                    BindMasterData();
+                    #endregion                                        
 
                     #region PlayerWallet_Flag
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayer_WalletAccountInfo start");
                     btnWT.Visible = objPlayerManager.GetPlayer_WalletAccountInfo(playerID);
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayer_WalletAccountInfo end");
                     #endregion
                 }
 
@@ -1146,28 +1254,54 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     ErrorLoggerDAL.ErrorLog(PAGE_LOAD, PLAYER_DASHBOARD_DETAILS, ex.Message);
                 }
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage start");
                 GetPlayerImage();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage end");
                 checkAllParameter();
                 BindDateRange();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty start");
                 BindProperty(playerID);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty end");
                 if (Archived)
                 {
                     lnkReprintCard.OnClientClick = "javascript:launchcard(Tier, 'Alert');)";
                 }
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPlayer start");
+
                 BindPlayer(playerID);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPlayer end");
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateBalances start");
                 PopulateBalances();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateBalances end");
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails SetProperty start");
                 SetProperty();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails SetProperty end and BindPieChartTitle start");
                 BindPieChartTitle();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPieChartTitle end and GetExpiration start");
                 GetExpiration();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetExpiration end and EnableDisablePinLockControl start");
                 EnableDisablePinLockControl();
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails EnableDisablePinLockControl end");
                 if (string.IsNullOrEmpty(Convert.ToString(Session["IdVerified"])))
                 {
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ShowPlayerVerificationPopUp start");
                     ShowPlayerVerificationPopUp();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ShowPlayerVerificationPopUp end");
                 }
                 Session[GlobalConstants.ISSUE_COMP_DCOMP] = null;
             }
             if (Session[GlobalConstants.ISSUE_COMP_DCOMP] != null)
             {
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ISSUE_COMP_DCOMP start");
                 BindPlayer(playerID);
                 PopulateBalances();
                 SetProperty();
@@ -1175,9 +1309,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 GetExpiration();
                 EnableDisablePinLockControl();
                 Session[GlobalConstants.ISSUE_COMP_DCOMP] = null;
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails ISSUE_COMP_DCOMP end");
             }
             hdnPlayerID.Value = playerID.ToString();
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction start");
             PlayerRestriction playerCardPrintRestricted = _exclusionManager.GetPlayerRestriction(propertyId, playerID, Restrictions.PrintCards, DateTime.Now, objGroupPermission.DAPOVERRIDE);
+
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerRestriction end");
             hdnDAPPlayer.Value = playerCardPrintRestricted != null && playerCardPrintRestricted.IsRestricted ? "true" : "false";
             hdnExclusionMessage.Value = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerCardPrintRestricted.ExclusionPlan != null ? playerCardPrintRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), STOP_PARENT, STOP_PARENT_SCRIPT, true);
@@ -1187,7 +1327,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (!objGroupPermission.DATADISPLAYVIEW
                     && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
                 {
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph start");
                     getGraph();
+
+                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph end");
                 }
             }
 
@@ -1196,19 +1339,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 btnPC.Visible = objPlayerManager.GetPlayer_PBTCashAccountInfo(playerID);
             }
-            #endregion
-
-            btnNewTripSummary_Click(null, null);           
+            #endregion                     
         }
-
-
-        private void BindMasterData()
-        {
-            ddlPropertyTrip.Items.Insert(0, "All");
-            ddlRatingType.Items.Insert(0, "All");
-            ddlPropertyTrip.SelectedIndex = 0;
-            ddlRatingType.SelectedIndex = 0;
-        }
+       
         protected DataTable GetPlayerArchivalStatus(long playerId)
         {
             PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
@@ -3824,7 +3957,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (!isTierAndPromo)
                     {
-                        extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
+                        validatedBucketViews= validatedBucketViews?? ValidateBucketViews(extendedBucketViewList);
+                        extendedBucketViewList = validatedBucketViews;
                     }
 
                     if (isAwards)
@@ -3986,6 +4120,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void BindBalanceSummary(long propertyId)
         {
+            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindBalanceSummary start");
             var gamingDateTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetPropertyGamingDate(propertyId, DateTimeOffset.Now);
             var propertyDateTime = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
 
@@ -4007,17 +4142,31 @@ namespace ATI.Loyalty.WebApp.UserControls
                     BucketViewCollection.ForEach(bv => { dtBucketViews.Rows.Add(bv.Id); });
                 }
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
                 Task<DataSet> dsEarnedToday = GetPlayerEarnedTodayBalanceAsync(playerID, propertyId, gamingDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
                 Task<List<PlayerBucketBalanceInfo>> playerBucketBalanceInfos = GetPlayerBucketBalancesAsync(playerID, propertyId, propertyDateTime, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerBucketBalancesAsync start");
                 _playerBucketBalanceInfo = playerBucketBalanceInfos.Result;
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerBucketBalancesAsync end");
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances first start");
                 _bucketViewBalances = GetBucketBalances(false);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances second start");
                 _bucketAwardBalances = GetBucketBalances(true);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulatePinnedBucketBalance start");
                 PopulatePinnedBucketBalance();
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulatePinnedBucketBalance end");
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances third start");
+
                 var tierAndPromoBalance = GetBucketBalances(false, true);
+
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetBucketBalances third end");
 
                 #region // Tier Points bucket
 
@@ -4041,7 +4190,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 tierPoints.Balance = tierPoints.Balance.Replace("-", string.Empty);
                                 spnTierPoints.Attributes.Add("class", "float-right badge bg-danger");
-                                spnTierPoints.InnerText = $"({ tierPoints.Balance})";
+                                spnTierPoints.InnerText = $"({tierPoints.Balance})";
                             }
                             spnTierPoints.InnerText = (!Merge) ? !string.IsNullOrWhiteSpace(spnTierPoints.InnerText) && spnTierPoints.InnerText != Zero ? spnTierPoints.InnerText : tierPoints.Balance : ZERO;
                             spnPointsEarnedToday.InnerText = GetTierPointEarnToday(pointBucketId, dsEarnedToday.Result);
@@ -4054,6 +4203,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 }
 
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails Tier Points end");
                 #endregion
 
                 #region // Universal Promo bucket
@@ -4095,20 +4246,25 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
 
                 }
-
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPromoAwardAndOfferBalance end");
                 #endregion
 
                 #region // Earned today bucket balance
                 var dsEarnedTodayBucketsBalances = dsEarnedToday.Result;
                 PopulateEarnedTodayBucketBalance(dsEarnedTodayBucketsBalances);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails PopulateEarnedTodayBucketBalance end");
                 #endregion
 
                 #region // Oasis Comp Bucket & Bind Primary Point Bucket Balance
 
                 BindOasisCompBucket(_playerBucketBalanceInfo, dsEarnedTodayBucketsBalances);
 
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindOasisCompBucket end");
+
                 BindPrimaryPointBucketBalance(_playerBucketBalanceInfo, dsEarnedTodayBucketsBalances);
+
+                LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindPrimaryPointBucketBalance end");
 
                 #endregion
             }
@@ -4370,7 +4526,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                                          && (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0)
                                          )?.ToList();
 
-            extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
+            validatedBucketViews = validatedBucketViews ?? ValidateBucketViews(extendedBucketViewList);
+            extendedBucketViewList = validatedBucketViews;
 
             if (extendedBucketViewList.Any())
             {
@@ -4786,113 +4943,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
         }
-
-        protected void btnNewTripSummary_Click(object sender, EventArgs e)
-        {
-            gvTripList.Columns.Clear();
-            gvTripList.DataSource = null;
-            gvTripList.DataBind();
-            GenerateTripNewGrid();
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "trActualWin", "ToggleGridView(trActualWin);", true);
-        }
-
-        private void GenerateTripNewGrid()
-        {
-            gvTripList.Visible = true;
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Trip Data", DataField = "TripData" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last Trip", DataField = "LastTrip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 6 Trip", DataField = "Last6Trip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 1 Month", DataField = "Last1Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 2 Months", DataField = "Last2Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 3 Months", DataField = "Last3Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Months", DataField = "Last12Month" });
-            DataSet ds = new DataSet();
-            DataTable dt = new DataTable();
-            dt.Columns.Add("TripData");
-            dt.Columns.Add("LastTrip");
-            dt.Columns.Add("Last6Trip");
-            dt.Columns.Add("Last1Month");
-            dt.Columns.Add("Last2Month");
-            dt.Columns.Add("Last3Month");
-            dt.Columns.Add("Last12Month");
-            dt.Rows.Add("Property", "MDL,PHL,XXL-Maryland Live Hotel and Casino,Philly Live Hotel and Casino, Xtra Live Hotel and Casino", "", "MDL- Maryland Live Hotel and Casino ",
-                "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino,Xtra Live Hotel and Casino", "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino," +
-                "Xtra Live Hotel and Casino", "MDL,PHL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino");
-            dt.Rows.Add("Dates", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021");
-            dt.Rows.Add("Rated Days", "3 days", "27 days", "5 days", "4 days", "6 days", "8 days");
-            dt.Rows.Add("Number Of Trips", "1 trips", "6 trips", "4 trips", "3 trips", "2 trips", "5 Trips");
-            dt.Rows.Add("Time Played", "10.43", "60.23", "14.34", "12.98", "15.84", "17.98");
-            dt.Rows.Add("Total Actual Win/Loss", "$123.23", "$12.78", "$4.5", "$98.80", "$356", "$453");
-            dt.Rows.Add("Slots", "$250", "$350", "$450", "$150", "$125", "$340");
-            dt.Rows.Add("Table Games", "$252", "$353", "$455", "$157", "$128", "$347");
-            dt.Rows.Add("Race & SportsBook", "$254", "$354", "$456", "$157", "$129", "$349");
-            dt.Rows.Add("Total Theo", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.3");
-            dt.Rows.Add("ADT", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$36.78");
-            dt.Rows.Add("ADW", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.34");
-            dt.Rows.Add("Comps Used", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$12.34");
-            dt.Rows.Add("Discretionary Comps", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24");
-            ds.Tables.Add(dt);
-            gvTripList.DataSource = dt;
-            gvTripList.DataBind();
-        }
-
-        protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            Session["IsRedirect"] = true;
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                if (e.Row.Cells[0].Text == "Property")
-                {
-                    for (int i = 1; i < gvTripList.Columns.Count; i++)
-                    {
-                        String[] arrOfStr = e.Row.Cells[i].Text.Split('-');
-                        if (arrOfStr != null && arrOfStr.Length > 1)
-                        {
-                            e.Row.Cells[i].Text = arrOfStr[0];
-                            e.Row.Cells[i].ToolTip = arrOfStr[1];
-                        }
-                    }
-                }
-                if (e.Row.Cells[0].Text == "Number Of Trips")
-                {
-                    for (int i = 1; i < gvTripList.Columns.Count; i++)
-                    {
-                        HyperLink hpc = new HyperLink();
-                        hpc.Text = e.Row.Cells[i].Text;
-                        hpc.ForeColor = Color.Blue;
-                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[GlobalConstants.PLAYER_ID] + "&";
-                        e.Row.Cells[i].Controls.Add(hpc);
-                    }
-                }
-                if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {
-                    e.Row.Cells[0].ID = "trActualWin";
-                    e.Row.Cells[0].AddCssClass("fa fa-caret-down");
-                    e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
-                }
-                if (e.Row.Cells[0].Text == "Slots" || e.Row.Cells[0].Text == "Table Games" || e.Row.Cells[0].Text == "Race &amp; SportsBook")
-                {
-                    for (int i = 0; i < gvTripList.Columns.Count; i++)
-                    {
-                        if (i == 0)
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
-                        }
-                        else
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
-                        }
-                        e.Row.Cells[i].Font.Italic = true;
-                        e.Row.Cells[i].BorderStyle = BorderStyle.None;
-                        e.Row.Cells[i].BorderWidth = 0;
-                        e.Row.Cells[i].Style.Add("padding-left", "40px;");
-
-                    }
-                }
-            }
-
-        }
-
+       
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
             var resultset = new List<PopupBucketBalanceInfo>();

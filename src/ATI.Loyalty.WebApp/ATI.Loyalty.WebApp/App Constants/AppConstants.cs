@@ -134,6 +134,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string AD_GROUP = "AdGroup";
         public const string DAPOVERRIDE = "DAPOVERRIDE";
         public const string FunctionName = "FunctionName";
+        public const string PLAYER_INFO = "PlayerInfoData";
         #endregion
 
         #region Seeded Bucket
@@ -178,6 +179,9 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int DetailViewMaxLastTripAllowed = 999;
         public const int DetailViewMaxLastDaysAllowed = 550;
         public const int DetailViewMaxLastMonthAllowed = 18;
+
+
+        public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
 
 
         #endregion
