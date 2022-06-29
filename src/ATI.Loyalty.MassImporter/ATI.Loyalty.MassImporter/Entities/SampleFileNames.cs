@@ -1,5 +1,5 @@
 
-namespace HALo.BulkUpdateUtility.Entities
+namespace ATI.Loyalty.BulkUpdateUtility.Entities
 {
     public class SampleFileNames
     {

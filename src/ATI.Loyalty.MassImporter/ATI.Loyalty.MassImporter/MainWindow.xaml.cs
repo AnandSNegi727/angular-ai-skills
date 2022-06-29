@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using ATI.Loyalty.Common.Business.System.Configuration;
 using ATI.Loyalty.Common.Shared;
 
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -61,7 +61,7 @@ namespace HALo.BulkUpdateUtility
             string uriString = App.IsRestrictTransaction ? @"/Images/redbadge.png" : @"/Images/greenbadge.png";
             UserVerificationBadge.Visibility = Visibility.Visible;
             UserVerificationBadge.Source = new BitmapImage(new Uri(uriString, UriKind.Relative));
-            IConfigurationBLL configBll = new ConfigurationBLL("HALoCoreDB");
+            IConfigurationBLL configBll = new ConfigurationBLL(GlobalConstants.LOYALTY_DB);
             UC_X_Property propertyDetail = configBll.GetPropertyByPropID(App.UserDefaultPropId);
             App.UniverseProperty = configBll.GetPropertyByPropID(21);
             UserVerificationBadge.ToolTip = propertyDetail.PropertyName;

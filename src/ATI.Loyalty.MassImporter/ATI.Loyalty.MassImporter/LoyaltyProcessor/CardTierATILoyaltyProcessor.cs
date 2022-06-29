@@ -4,13 +4,13 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using Ati.Buckets.Models.Messages.Request;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class CardTierHALoProcessor : BaseHALoProcessor
+    public class CardTierATILoyaltyProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long runId)
         {

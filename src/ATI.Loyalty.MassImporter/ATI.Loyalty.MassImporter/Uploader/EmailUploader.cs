@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class EmailUploader : BaseUploader
     {

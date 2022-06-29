@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace HALo.BulkUpdateUtility.Interfaces
+namespace ATI.Loyalty.BulkUpdateUtility.Interfaces
 {
     public interface IRollBack
     {

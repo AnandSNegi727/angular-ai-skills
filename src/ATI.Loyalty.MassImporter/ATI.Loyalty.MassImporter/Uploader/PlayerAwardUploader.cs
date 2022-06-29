@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using ATI.BulkUpdateUtility.Entities;
 using ATI.Loyalty.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using ATI.Loyalty.MassImporter.Resources;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class PlayerAwardUploader : BaseUploader
     {
