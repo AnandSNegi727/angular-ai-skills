@@ -8,6 +8,12 @@
     .multiselect-container {
         width: 404px !important;
     }
+
+    .rating {
+        padding: 0 !important;
+        vertical-align: top !important;
+        border-top: 0px !important;
+    }
 </style>
 
 <script type="text/javascript">
@@ -115,25 +121,112 @@
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
 
-
                             <div style="overflow: scroll;" id="tdTripsTheGraph">
+                                <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">
+                                                <div class="text-center">Trip Number</div>
+                                            </th>
 
-                                <asp:GridView runat="server" ID="gvTripList" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
+                                            <th scope="col">
+                                                <div class="text-center">From</div>
+                                            </th>
+
+                                            <th scope="col">
+                                                <div class="text-center">To</div>
+                                            </th>
+
+                                            <th scope="col">
+                                                <div class="text-center">Property</div>
+                                            </th>
+
+                                            <% foreach (var item in _configuredDataPoints)
+                                                {%>
+                                            <th scope="col">
+                                                <div class="text-center"><%: item.Value %></div>
+                                            </th>
+                                            <%} %>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <%-- foreach start for rows --%>
+                                        <% 
+                                            foreach (var playerTrip in _playerTripHistoryDetail)
+                                            {%>
+                                        <tr onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')" class="pl-rating">
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="#"><%: playerTrip.TripNumber %></a>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center" onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')">
+                                                    <%: playerTrip.TripStartDTO %>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <%: playerTrip.TripEndDTO %>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <a id="lnkProp<%:playerTrip.TripNumber %>" href="#"><%: playerTrip.Property %></a>
+                                                </div>
+                                            </td>
+
+                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                                {%>
+                                            <td scope="col">
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, playerTrip)) %>
+                                            </td>
+
+                                            <%} %>
+                                        </tr>
+
+                                        <%-- checking for rating types  --%>
+                                        <% if (playerTrip.PlayerTripRatings != null && playerTrip.PlayerTripRatings.Count() > 0)
+                                            { %>
+                                        <%-- rating types rows  --%>
+
+                                        <% var PlayerTripRatings = playerTrip.PlayerTripRatings.OrderBy(rating => rating.RatingTypeName);
+                                            foreach (var tripRating in PlayerTripRatings)
+                                            {%>
+                                        <tr id="tr_<%: playerTrip.TripNumber %>" class="font-italic font-weight-light displayNone">
+                                            <td scope="col" colspan="3" class="rating">
+                                                <div class="text-right">
+                                                    <%: tripRating.RatingTypeName %>
+                                                </div>
+                                            </td>
+
+                                            <td scope="col" class="rating">
+                                                <div class="text-center">-</div>
+                                            </td>
+                                            <%-- generating rows and colums based on data points --%>
+                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                                {%>
+                                            <td scope='col' class="rating">
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating, "text-center",  true)) %>
+                                            </td>
+
+                                            <%} %>
+                                        </tr>
+                                        <%} %>
+
+                                        <%} %>
+
+                                        <%-- foreach end --%>
+                                        <%} %>
+                                    </tbody>
+                                </table>
+
+
+                                <asp:GridView runat="server" ID="gvTripList" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False" Visible="false"
                                     DataKeyNames="TripNumber" Height="100%" Width="100%" GridLines="None" CssClass="table table-head-fixed text-nowrap"
                                     OnRowDataBound="GvTripList_RowDataBound">
 
                                     <Columns>
-                                       <%-- <asp:TemplateField >
-                                            <ItemTemplate>
-                                                <%# AddChildGridRow(Eval("TripNumber")) %>
-                                                <asp:GridView runat="server" ID="gvRunningBalance" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
-                                                    DataKeyNames="TripNumber" GridLines="None" CssClass="table table-head-fixed text-nowrap" ShowHeader="false">
-                                                    <Columns>
-                                                        <asp:BoundField DataField="RatingTypeName" HeaderText=" Rating Type" />
-                                                    </Columns>
-                                                </asp:GridView>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>--%>
                                         <asp:TemplateField HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left">
                                             <HeaderTemplate>
                                                 <div>Trip Number</div>
@@ -143,13 +236,23 @@
                                             </ItemTemplate>
                                         </asp:TemplateField>
 
-                                    </Columns>
 
+                                        <asp:TemplateField>
+                                            <ItemTemplate>
+                                                <%# AddChildGridRow(Eval("TripNumber")) %>
+                                                <asp:GridView runat="server" ID="gvTripRatings" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="true"
+                                                    DataKeyNames="TripNumber" GridLines="None" CssClass="table table-head-fixed text-nowrap" ShowHeader="false">
+                                                    <Columns>
+                                                        <asp:BoundField DataField="RatingTypeName" HeaderText=" Rating Type" />
+                                                    </Columns>
+                                                </asp:GridView>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
                                 </asp:GridView>
 
-
                                 <asp:GridView ID="gvTripList2" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true"
-                                    OnRowDataBound="GvTripList_RowDataBound" DataKeyNames="TripNumber">
+                                    OnRowDataBound="GvTripList_RowDataBound" DataKeyNames="TripNumber" Visible="false">
                                     <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
                                     <Columns>
                                         <asp:TemplateField>
@@ -391,6 +494,40 @@
         else {
             $('#divdbTripsCustomDate').hide();
         }
+    }
+
+    function togglePlayerRatings(tripNumber) {
+        var selectedRowId = 'tr_' + tripNumber;
+        //$('#gvPlayerTripHistory > tbody  > tr').each(function (index, tr) {
+
+        //    debugger;
+        //    if (tr.id != '' && tr.id == selectedRowId) {
+        //        $('#' + tr.id).show();
+        //    }
+        //    else if (tr.id != '') {
+        //        $('#' + tr.id).hide();
+        //    }
+        //});
+
+
+        // pl-rating
+
+        $('.pl-rating').each(function (index) {
+
+            debugger;
+
+
+            //if (tr.id != '' && tr.id == selectedRowId) {
+            //    $('#' + tr.id).show();
+            //}
+            //else if (tr.id != '') {
+            //    $('#' + tr.id).hide();
+            //}
+        });
+
+
+
 
     }
+
 </script>

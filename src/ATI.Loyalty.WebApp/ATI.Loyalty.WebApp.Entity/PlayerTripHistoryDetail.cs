@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp.Entity
 {
+    [Serializable]
     public class PlayerTripHistoryDetail
     {
         public long TripNumber { get; set; }
