@@ -487,24 +487,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             TripSummaryView tripSummaryView = null;
             try
             {
-                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
-                {
-                    var CacheTripSumaryView = (CacheTripSummaryView)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
-                    if(CacheTripSumaryView != null)
-                    {
-                        tripSummaryView = CacheTripSumaryView.TripSummaryView;
-                    }
-                    else
-                    {
-                        tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                        Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView } ;
-                    }
-                }
-                else
-                {
-                    tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryView };
-                }                
+                tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
             }
             catch (Exception ex)
             {
