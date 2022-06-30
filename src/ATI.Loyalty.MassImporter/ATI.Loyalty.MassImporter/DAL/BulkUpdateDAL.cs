@@ -1214,6 +1214,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         db.AddInParameter(dbCommand, "@patronEmailID", DbType.Int64, patronEmailID);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                        db.AddInParameter(dbCommand, "@IsEditCreditAccount", DbType.Boolean, App.IsEditCreditAccountGranted);
                         SafeData safeData = new SafeData();
                         ds = db.ExecuteDataSet(dbCommand);                      
                     }
@@ -1279,6 +1280,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         db.AddInParameter(dbCommand, "@patronTelephoneId", DbType.Int64, patronTelephoneId);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                        db.AddInParameter(dbCommand, "@IsEditCreditAccount", DbType.Boolean, App.IsEditCreditAccountGranted);
                         SafeData safeData = new SafeData();
                         ds = db.ExecuteDataSet(dbCommand);                        
                     }
