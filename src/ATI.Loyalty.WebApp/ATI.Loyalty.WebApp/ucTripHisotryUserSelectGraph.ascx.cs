@@ -1087,8 +1087,7 @@ namespace ATI.Loyalty.WebApp
                 tripHistory.Jackpot = GetFormattedAmount(tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
                 tripHistory.NumberOfDays = GetNumberOfDays(tripDetail);
                 tripHistory.OfferRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
-                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
-                tripHistory.PointsToPromo = GetFormattedAmount(tripDetail.Sum(x => x.PointsToPromo) ?? 0, PrecisionValue);
+                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);                
                 tripHistory.PrizeRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
                 tripHistory.Spend = GetFormattedAmount(tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
                 tripHistory.TierPointsAdjustment = GetFormattedAmount(tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
@@ -1161,8 +1160,7 @@ namespace ATI.Loyalty.WebApp
                             t.DiscretionaryComps = GetFormattedAmount(ratingGroup.Sum(rg => rg.DiscretionaryComps) ?? 0, PrecisionValue);
                             t.Jackpot = GetFormattedAmount(ratingGroup.Sum(rg => rg.Jackpot) ?? 0, PrecisionValue);
                             t.OfferRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.OfferRedeemed) ?? 0, PrecisionValue);
-                            t.PointsRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);
-                            t.PointsToPromo = GetFormattedAmount(ratingGroup.Sum(rg => rg.PointsToPromo) ?? 0, PrecisionValue);
+                            t.PointsRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);          
                             t.PrizeRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PrizeRedeemed) ?? 0, PrecisionValue);
                             t.Spend = GetFormattedAmount(ratingGroup.Sum(rg => rg.Spend) ?? 0, PrecisionValue);
                             t.Theo = GetFormattedAmount(ratingGroup.Sum(rg => rg.Theo) ?? 0, PrecisionValue);
