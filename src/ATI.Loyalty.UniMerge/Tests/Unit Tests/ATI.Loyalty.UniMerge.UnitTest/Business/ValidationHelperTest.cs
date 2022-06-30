@@ -1105,7 +1105,7 @@ namespace QuickMerge.UnitTest.Business
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
             // Act and Assert
-            Assert.IsFalse(_validationHelper.PlayersContainPBTCashAccount(victim, survivor, out string error));
+            Assert.IsFalse(_validationHelper.HasActivePbtCashAccount(victim, survivor, out string error));
             Assert.IsNull(error);
         }
 
@@ -1118,7 +1118,7 @@ namespace QuickMerge.UnitTest.Business
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
             // Act and Assert
-            Assert.IsTrue(_validationHelper.PlayersContainPBTCashAccount(victim, survivor, out string error));
+            Assert.IsTrue(_validationHelper.HasActivePbtCashAccount(victim, survivor, out string error));
             Assert.AreEqual(error, "Action not allowed due to Account Status - Active PBT Cash Account");
         }
 

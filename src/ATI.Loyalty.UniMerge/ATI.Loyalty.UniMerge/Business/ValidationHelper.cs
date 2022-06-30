@@ -522,7 +522,7 @@ namespace QuickMerge.Business
         /// <returns>
         ///   <c>true</c> if [players have PBTCashAccount ] [the specified player information]; otherwise, <c>false</c>.
         /// </returns>
-        public bool PlayersContainPBTCashAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
+        public bool HasActivePbtCashAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
         {
             var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
 

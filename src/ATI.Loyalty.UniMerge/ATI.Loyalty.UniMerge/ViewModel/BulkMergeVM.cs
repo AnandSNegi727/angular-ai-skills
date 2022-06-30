@@ -843,8 +843,8 @@ namespace QuickMerge.ViewModel
                             }
                             #endregion
 
-                            #region Victim and Survivor Players Are Linked Together
-                            else if (helper.PlayersContainPBTCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                            #region Player Has An Active PBT Cash Account
+                            else if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
                             {
                                 result = false;
                             }

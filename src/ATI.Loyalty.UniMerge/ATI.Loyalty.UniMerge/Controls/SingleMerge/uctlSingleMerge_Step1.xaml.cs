@@ -448,8 +448,8 @@ namespace QuickMerge.Controls.SingleMerge
                 }
                 #endregion
 
-                #region Victim and Survivor Players Are Linked Together
-                if (helper.PlayersContainPBTCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                #region Player Has An Active PBT Cash Account
+                if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
                 {
                     LoggingManager.WriteError($" {errorMessage}.");
                     MergeUtlity.ShowMessage(errorMessage);
