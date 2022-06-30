@@ -412,7 +412,7 @@ namespace QuickMerge.UnitTest.Business
             _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string> ());
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
-
+            App.CanMergeCreditLimitedPlayer = true;
             // Act and Assert
             Assert.IsTrue(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
             Assert.AreEqual(error, "Merge cannot be performed for Credit/Credit Limited Player");
@@ -456,7 +456,7 @@ namespace QuickMerge.UnitTest.Business
             _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>());
             PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
             PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
-
+            App.CanMergeCreditLimitedPlayer = true;
             // Act and Assert
             Assert.IsFalse(_validationHelper.IsPlayerCreditOrLimited(victim, survivor, out string error));
             Assert.IsNull(error);
@@ -1094,6 +1094,32 @@ namespace QuickMerge.UnitTest.Business
             // Assert
             Assert.IsFalse(result);
             Assert.AreEqual(error, string.Empty);
+        }
+
+        [TestMethod]
+        public void PlayersContainPBTCashAccount_Success()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>());
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>());
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+            // Act and Assert
+            Assert.IsFalse(_validationHelper.PlayersContainPBTCashAccount(victim, survivor, out string error));
+            Assert.IsNull(error);
+        }
+
+        [TestMethod]
+        public void PlayersContainPBTCashAccount_VictimHasPBTCashFlag()
+        {
+            // Arrange
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(11)).Returns(new List<string>() { "PBTCash" });
+            _uniMergeWebService.Setup(x => x.GetPlayerFlagTypes(12)).Returns(new List<string>() { "PBTCash" });
+            PlayerInfo victim = new PlayerInfo() { PlayerId = 11, UniversalPlayerId = "AX000000001" };
+            PlayerInfo survivor = new PlayerInfo() { PlayerId = 12, UniversalPlayerId = "AX000000002" };
+            // Act and Assert
+            Assert.IsTrue(_validationHelper.PlayersContainPBTCashAccount(victim, survivor, out string error));
+            Assert.AreEqual(error, "Action not allowed due to Account Status - Active PBT Cash Account");
         }
 
         #endregion

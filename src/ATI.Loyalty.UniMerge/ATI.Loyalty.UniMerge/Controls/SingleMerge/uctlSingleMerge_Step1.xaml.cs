@@ -447,6 +447,15 @@ namespace QuickMerge.Controls.SingleMerge
                     return false;
                 }
                 #endregion
+
+                #region Victim and Survivor Players Are Linked Together
+                if (helper.PlayersContainPBTCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
             }
             else
             {
