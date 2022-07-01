@@ -14,6 +14,10 @@
         vertical-align: top !important;
         border-top: 0px !important;
     }
+
+    .tblfooter {
+    
+    }
 </style>
 
 <script type="text/javascript">
@@ -46,7 +50,7 @@
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
-                <div class="card card-widget">
+                <div class="card card-widget mb-0">
                     <div class="card-body">
                         <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
@@ -63,39 +67,15 @@
                             </div>
                         </div>
 
-
                         <div id="divdbTripDropDown" class="row">
                             <div class="col-2 col-md-2">
                                 Date Range
-                                    <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
-                                    </asp:DropDownList>
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
+                                </asp:DropDownList>
+                            </div>
 
-                                <div id="divdbTripsCustomDate" style="display: none;">
-                                    <div class="dbTripStatic50">
-                                        <label class='dbTripsLabel'>From</label>
-                                    </div>
-                                    <asp:TextBox ID="txtdbTripsCustomFrom" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                    <img id="imgdbTripsStart" runat="server" onclick="dbTripShowCal('dbTripCalendarStart');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                    <div style="z-index: 999; background-color: Aqua;">
-                                        <igE:WebMonthCalendar ID="dbTripCalendarStart" runat="server" ChangeMonthToDateClicked="true"
-                                            CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                            StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                            <ClientEvents SelectionChanged="set_txtdbTripsCustomFrom" />
-                                        </igE:WebMonthCalendar>
-                                    </div>
-                                    <div class="dbTripStatic50">
-                                        <label class='dbTripsLabel'>To</label>
-                                    </div>
-                                    <asp:TextBox ID="txtdbTripsCustomTo" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                    <img id="imgdbTripsTo" runat="server" onclick="dbTripShowCal('dbTripCalendarTo');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                    <div style="z-index: 999; background-color: Aqua;">
-                                        <igE:WebMonthCalendar ID="dbTripCalendarTo" runat="server" ChangeMonthToDateClicked="true"
-                                            CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                            StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                            <ClientEvents SelectionChanged="set_txtdbTripsCustomTo" />
-                                        </igE:WebMonthCalendar>
-                                    </div>
-                                </div>
+                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none">
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="form-control form-control-sm" MaxLength="3" />
                             </div>
 
                             <div class="col-3 col-md-3">
@@ -161,7 +141,7 @@
                                                 </div>
                                             </td>
                                             <td scope="col">
-                                                <div class="text-center" onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')">
+                                                <div class="text-center">
                                                     <%: playerTrip.TripStartDTO %>
                                                 </div>
                                             </td>
@@ -172,7 +152,7 @@
                                             </td>
                                             <td scope="col">
                                                 <div class="text-center">
-                                                    <a id="lnkProp<%:playerTrip.TripNumber %>" href="#"><%: playerTrip.Property %></a>
+                                                    <%: playerTrip.Property %>
                                                 </div>
                                             </td>
 
@@ -193,7 +173,7 @@
                                         <% var PlayerTripRatings = playerTrip.PlayerTripRatings.OrderBy(rating => rating.RatingTypeName);
                                             foreach (var tripRating in PlayerTripRatings)
                                             {%>
-                                        <tr id="tr_<%: playerTrip.TripNumber %>" class="font-italic font-weight-light displayNone">
+                                        <tr id="tr_<%: playerTrip.TripNumber %>" class="font-italic font-weight-light displayNone plrating-<%:playerTrip.TripNumber %>">
                                             <td scope="col" colspan="3" class="rating">
                                                 <div class="text-right">
                                                     <%: tripRating.RatingTypeName %>
@@ -207,7 +187,7 @@
                                             <%foreach (var dataPoint in _configuredDataPoints)
                                                 {%>
                                             <td scope='col' class="rating">
-                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating, "text-center",  true)) %>
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating,  true)) %>
                                             </td>
 
                                             <%} %>
@@ -218,79 +198,15 @@
 
                                         <%-- foreach end --%>
                                         <%} %>
+
+                                        <tr class="tblfooter" style="color: White; background-color: #424342; font-weight: bold;">
+                                            <td colspan="4" class="text-right">Total</td>
+                                            <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
+                                        </tr>
+
                                     </tbody>
                                 </table>
 
-
-                                <asp:GridView runat="server" ID="gvTripList" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False" Visible="false"
-                                    DataKeyNames="TripNumber" Height="100%" Width="100%" GridLines="None" CssClass="table table-head-fixed text-nowrap"
-                                    OnRowDataBound="GvTripList_RowDataBound">
-
-                                    <Columns>
-                                        <asp:TemplateField HeaderStyle-CssClass="text-left" ItemStyle-CssClass="text-left">
-                                            <HeaderTemplate>
-                                                <div>Trip Number</div>
-                                            </HeaderTemplate>
-                                            <ItemTemplate>
-                                                <asp:LinkButton ID="lnkTripNumber" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-
-
-                                        <asp:TemplateField>
-                                            <ItemTemplate>
-                                                <%# AddChildGridRow(Eval("TripNumber")) %>
-                                                <asp:GridView runat="server" ID="gvTripRatings" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="true"
-                                                    DataKeyNames="TripNumber" GridLines="None" CssClass="table table-head-fixed text-nowrap" ShowHeader="false">
-                                                    <Columns>
-                                                        <asp:BoundField DataField="RatingTypeName" HeaderText=" Rating Type" />
-                                                    </Columns>
-                                                </asp:GridView>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                    </Columns>
-                                </asp:GridView>
-
-                                <asp:GridView ID="gvTripList2" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true"
-                                    OnRowDataBound="GvTripList_RowDataBound" DataKeyNames="TripNumber" Visible="false">
-                                    <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
-                                    <Columns>
-                                        <asp:TemplateField>
-                                            <HeaderTemplate>
-                                                <div class="text-center">Trip Number </div>
-                                            </HeaderTemplate>
-                                            <ItemTemplate>
-                                                <asp:LinkButton ID="lnkTripNumber1" runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
-                                                <asp:Literal ID="ltrChildGrid" runat="server">
-                                                </asp:Literal>
-                                                <asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-
-                                        <asp:TemplateField>
-                                            <ItemTemplate>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>
-                                        <%--     <asp:TemplateField>
-                                            <ItemTemplate>
-                                                <%# AddNewRow(Eval("TripNumber")) %>
-                                                <asp:GridView ID="gvTripRatings" runat="server" Width="100%" GridLines="None" ShowHeader="false" AutoGenerateColumns="false" DataKeyNames="TripNumber" AllowPaging="false">
-                                                    <Columns>
-                                                        <asp:BoundField DataField="RatingTypeName" />
-                                                    </Columns>
-                                                </asp:GridView>
-                                            </ItemTemplate>
-                                        </asp:TemplateField>--%>
-                                    </Columns>
-                                    <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                    <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
-                                    <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
-                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
-                                        NextPageText="Next" LastPageText="Last" />
-                                    <EmptyDataTemplate>
-                                        No Criteria Exist.
-                                    </EmptyDataTemplate>
-                                </asp:GridView>
                             </div>
                         </div>
                     </div>
@@ -302,15 +218,18 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+
         $('#ddldbTripsDateRange').on('change', function () {
-            if ($(this).val() == 10) {
-                $('#divdbTripsCustomDate').show();
+            $('#txtTripPeriodValue').val('');
+            var slectedText = $(this).find('option:selected').text();
+            if (slectedText == 'Last Trip' || slectedText == 'Last Days' || slectedText == 'Last Month') {
+                $('#dvTripPeriod').show();
             }
             else {
-                $('#divdbTripsCustomDate').hide();
+                $('#dvTripPeriod').hide();
             }
-
         });
+
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
@@ -320,23 +239,24 @@
             }
         });
 
-
-
-        if ($('#<%=gvTripList.ClientID %>').is(':visible')) {
+        if ($('#gvPlayerTripHistory').is(':visible')) {
             expandChart(true);
         }
         else {
             expandChart(false);
         }
-        if ($('#ddldbTripsDateRange').val() == 'custom') {
-            $('#divdbTripsCustomDate').show();
+
+        var selectedText = $('#ddldbTripsDateRange option:selected').text();
+        if (selectedText == 'Last Trip' || selectedText == 'Last Days' || selectedText == 'Last Month') {
+            $('#dvTripPeriod').show();
         }
         else {
-            $('#divdbTripsCustomDate').hide();
+            $('#dvTripPeriod').hide();
         }
 
     });
     function expandChart(showChart) {
+
         if (showChart) {
             /* $('#divdbTripDropDown').slideUp();*/
             $('#divdbTripGraph').slideDown();
@@ -497,36 +417,7 @@
     }
 
     function togglePlayerRatings(tripNumber) {
-        var selectedRowId = 'tr_' + tripNumber;
-        //$('#gvPlayerTripHistory > tbody  > tr').each(function (index, tr) {
-
-        //    debugger;
-        //    if (tr.id != '' && tr.id == selectedRowId) {
-        //        $('#' + tr.id).show();
-        //    }
-        //    else if (tr.id != '') {
-        //        $('#' + tr.id).hide();
-        //    }
-        //});
-
-
-        // pl-rating
-
-        $('.pl-rating').each(function (index) {
-
-            debugger;
-
-
-            //if (tr.id != '' && tr.id == selectedRowId) {
-            //    $('#' + tr.id).show();
-            //}
-            //else if (tr.id != '') {
-            //    $('#' + tr.id).hide();
-            //}
-        });
-
-
-
+        $('.plrating-' + tripNumber).toggle();
 
     }
 
