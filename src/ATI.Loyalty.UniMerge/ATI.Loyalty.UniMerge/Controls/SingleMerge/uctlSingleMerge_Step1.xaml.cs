@@ -447,6 +447,15 @@ namespace QuickMerge.Controls.SingleMerge
                     return false;
                 }
                 #endregion
+
+                #region Player Has An Active PBT Cash Account
+                if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                {
+                    LoggingManager.WriteError($" {errorMessage}.");
+                    MergeUtlity.ShowMessage(errorMessage);
+                    return false;
+                }
+                #endregion
             }
             else
             {
