@@ -20,12 +20,12 @@ using System.Web.UI.WebControls;
 using CommonShared = ATI.Loyalty.Common.Shared;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class ucTripHisotryUserSelectGraph : System.Web.UI.UserControl
     {
-
         #region Variable 
 
         private const string DATE_FORMAT = "MM/dd/yyyy";
@@ -62,6 +62,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["configuredDataPoints"] = value;
         }
 
+        public List<TripPeriodAttributes> _tripPeriodAttributes
+        {
+            get => (ViewState["TripPeriodAttributes"] != null) ? (List<TripPeriodAttributes>)ViewState["TripPeriodAttributes"] : null;
+            set => ViewState["TripPeriodAttributes"] = value;
+        }
+
         public IEnumerable<PlayerTripHistoryDetail> _playerTripHistoryDetail
         {
             get => (ViewState["PlayerTripHistoryDetail"] != null) ? (IEnumerable<PlayerTripHistoryDetail>)ViewState["PlayerTripHistoryDetail"] : null;
@@ -89,7 +95,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                return 2;
+                return 4;
             }
         }
 
@@ -134,7 +140,8 @@ namespace ATI.Loyalty.WebApp
                 BindRatingTypes();
                 BindPropertyGroup();
                 BindTripDetailSettings();
-                BuildGridData();
+                BuildDataPoints();
+                GetPlayerTrips();
             }
         }
 
@@ -143,12 +150,16 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindDateRange()
         {
-            var dateRanges = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
-            if (dateRanges != null && dateRanges.Count >= 0)
+            if (_tripPeriodAttributes == null || _tripPeriodAttributes.Count == 0)
+            {
+                _tripPeriodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
+            }
+
+            if (_tripPeriodAttributes != null && _tripPeriodAttributes.Count >= 0)
             {
                 ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                 ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
-                ddldbTripsDateRange.DataSource = dateRanges;
+                ddldbTripsDateRange.DataSource = _tripPeriodAttributes;
                 ddldbTripsDateRange.DataBind();
             }
             var li = new ListItem { Text = "Select", Value = "-1" };
@@ -269,12 +280,22 @@ namespace ATI.Loyalty.WebApp
 
         private TripDataSearchOption GetTripSearchOption()
         {
+            DateTime fromDate = DateTime.Now;
+            DateTime toDate = DateTime.Now;
+            var periodAttributeConfig = _tripDetailedViewConfiguration?.PeriodAttributeValues.FirstOrDefault();
+            if (periodAttributeConfig != null
+                && _tripPeriodAttributes.Any(d => d.TripPeriodAttributeID == periodAttributeConfig.TripPeriodAttributeID))
+            {
+                TripPeriodAttributes tripPeriod = _tripPeriodAttributes.FirstOrDefault(t => t.TripPeriodAttributeID == periodAttributeConfig.TripPeriodAttributeID);
+                (fromDate, toDate) = GetDateRange(tripPeriod.TripPeriodAttributeDisplayName, periodAttributeConfig.Value1);
+            }
+
             return new TripDataSearchOption()
             {
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
-                FromDate = Convert.ToDateTime("2022-04-10"),
-                ToDate = Convert.ToDateTime("2022-06-30"),
+                FromDate = fromDate,   
+                ToDate = toDate,       
                 PropertyID = PropertyId,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetPropertySelection(),
@@ -391,15 +412,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnTripData_Click(object sender, EventArgs e)
         {
-            string popupHeaderTitle = "Trip Data";
-            string pageName = "TripData";
-            string popupHeight = "400px";
-
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
-
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            GetPlayerTrips();
         }
 
         protected void btnExport_Click(object sender, EventArgs e)
@@ -407,7 +420,7 @@ namespace ATI.Loyalty.WebApp
 
         }
 
-        private void BuildGridData()
+        private void BuildDataPoints()
         {
             try
             {
@@ -434,10 +447,6 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                 }
-
-                _playerTripHistoryDetail = GetPlayerTrips();
-
-
             }
             catch (Exception ex)
             {
@@ -474,54 +483,61 @@ namespace ATI.Loyalty.WebApp
         private IEnumerable<PlayerTripHistoryDetail> GetPlayerTrips()
         {
             var resultSet = new List<PlayerTripHistoryDetail>();
-            var searchOptions = GetTripSearchOption();
-            if (_playerTripDetails == null || _playerTripDetails.Count() == 0)
+            try
             {
+                var searchOptions = GetTripSearchOption();
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
-            }
-            if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
+                if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-            var playerTripGroups = _playerTripDetails.GroupBy(p => p.TripNumber);
-            if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
+                var playerTripGroups = _playerTripDetails.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
+                if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
 
-            foreach (var tripDetail in playerTripGroups)
-            {
-                var tripHistory = new PlayerTripHistoryDetail
+                foreach (var tripDetail in playerTripGroups)
                 {
-                    TripNumber = tripDetail.ElementAt(0).TripNumber,
-                    TripStartDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripStartDTO),
-                    TripEndDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripEndDTO),
-                    CoinIn = GetFormattedAmount(tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
-                    ActualWinORLoss = GetFormattedAmount(tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
-                    AverageBet = GetFormattedAmount(tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
-                    AvgDailySpend = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
-                    AvgDailyTheo = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
-                    AvgDailyWin = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
-                    Theo = GetFormattedAmount(tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
-                    BucketAwardRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
-                    BuyIn = GetFormattedAmount(tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
-                };
-                tripHistory.CompDollarsUsed = GetFormattedAmount(tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, PrecisionValue);
-                tripHistory.DiscretionaryComps = GetFormattedAmount(tripDetail.Sum(x => x.DiscretionaryComps) ?? 0, PrecisionValue);
-                tripHistory.Jackpot = GetFormattedAmount(tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
-                tripHistory.NumberOfDays = GetNumberOfDays(tripDetail.ToList());
-                tripHistory.OfferRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
-                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
-                tripHistory.PrizeRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
-                tripHistory.Spend = GetFormattedAmount(tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
-                tripHistory.TierPointsAdjustment = GetFormattedAmount(tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
-                tripHistory.TimePlayed = GetFormattedAmount(tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
-                tripHistory.UniversalPromoAdjusted = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
-                tripHistory.UniversalPromoRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
+                    var tripHistory = new PlayerTripHistoryDetail
+                    {
+                        TripNumber = tripDetail.ElementAt(0).TripNumber,
+                        TripStartDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripStartDTO),
+                        TripEndDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripEndDTO),
+                        CoinIn = GetFormattedAmount(tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
+                        ActualWinORLoss = GetFormattedAmount(tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
+                        AverageBet = GetFormattedAmount(tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
+                        AvgDailySpend = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
+                        AvgDailyTheo = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
+                        AvgDailyWin = GetFormattedAmount(tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
+                        Theo = GetFormattedAmount(tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
+                        BucketAwardRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
+                        BuyIn = GetFormattedAmount(tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
+                    };
+                    tripHistory.CompDollarsUsed = GetFormattedAmount(tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, PrecisionValue);
+                    tripHistory.DiscretionaryComps = GetFormattedAmount(tripDetail.Sum(x => x.DiscretionaryComps) ?? 0, PrecisionValue);
+                    tripHistory.Jackpot = GetFormattedAmount(tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
+                    tripHistory.NumberOfDays = GetNumberOfDays(tripDetail.ToList());
+                    tripHistory.OfferRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PrizeRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.Spend = GetFormattedAmount(tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
+                    tripHistory.TierPointsAdjustment = GetFormattedAmount(tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
+                    tripHistory.TimePlayed = GetFormattedAmount(tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
+                    tripHistory.UniversalPromoAdjusted = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
+                    tripHistory.UniversalPromoRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
 
-                (string propCode, string propName) = GetProperty(tripDetail.ToList());
-                tripHistory.PropertyCode = propCode;
-                tripHistory.PropertyName = propName;
+                    (string propCode, string propName) = GetProperty(tripDetail.ToList());
+                    tripHistory.PropertyCode = propCode;
+                    tripHistory.PropertyName = propName;
 
-                tripHistory.PlayerTripRatings = GetTripRatings(tripDetail.ToList());
-                resultSet.Add(tripHistory);
+                    tripHistory.PlayerTripRatings = GetTripRatings(tripDetail.ToList());
+                    resultSet.Add(tripHistory);
+                }
+                _playerTripHistoryDetail = resultSet;
+
+                return resultSet;
             }
-
+            catch (Exception ex)
+            {
+                _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>();
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
             return resultSet;
         }
 
@@ -600,20 +616,22 @@ namespace ATI.Loyalty.WebApp
         private (string, string) GetProperty(List<PlayerTripDetail> tripDetails)
         {
             if (tripDetails == null || tripDetails.Count == 0) return (String.Empty, String.Empty);
-            List<string> tripPropertyIds = tripDetails.GroupBy(t => t.CorpProp)?.Select(t => t.Key).ToList();
+            List<long> tripPropertyIds = tripDetails.GroupBy(t => t.PropertyID)?.Select(t => t.Key).ToList();
             IEnumerable<Property> porpertyCollection = _propertyGroups.SelectMany(b => b.PropertyGroupsProperties).Distinct();
-            List<String> properties = new List<string>();
+            List<Property> properties = new List<Property>();
 
-            //for (int i = 0; i < tripDetails.Count; i++)
-            //{
-            //    if (!properties.Contains(tripDetails[i].PropertyID.ToString()))
-            //    {
-            //        properties.Add(tripDetails[i].PropertyID.ToString());
-            //    }
-            //}
-            string result = string.Join(",", properties.Select(p => p));
-            var propCode = "MDL";
-            var propName = "";
+            if (tripPropertyIds == null || tripPropertyIds.Count == 0) return (string.Empty, string.Empty);
+            for (int i = 0; i < tripPropertyIds.Count; i++)
+            {
+                Property property = porpertyCollection.FirstOrDefault(p => p.PropertyId == tripPropertyIds[i]);
+                if (property != null
+                    && !properties.Any(p => p.PropertyId == property.PropertyId))
+                {
+                    properties.Add(property);
+                }
+            }
+            string propCode = string.Join(",", properties.Select(p => p.CorpProp));
+            string propName = string.Join(",", properties.Select(p => p.PropertyName));
             return (propCode, propName);
         }
 
@@ -851,13 +869,11 @@ namespace ATI.Loyalty.WebApp
 
         private string GetLocalDateTime(DateTimeOffset dateTime)
         {
-            var result = (LocalZone != null)
+            DateTime datetime = (LocalZone != null)
                ? TimeZoneInfo.ConvertTimeFromUtc(Convert.ToDateTime(dateTime.UtcDateTime), LocalZone)
                : dateTime.UtcDateTime.ToLocalTime();
 
-            //return result;
-
-            return String.Empty;
+            return datetime.ToString(DateFormat);
         }
 
         private string GetContent(string amountText, bool isRatingBreakDown = false)
@@ -874,6 +890,68 @@ namespace ATI.Loyalty.WebApp
             }
 
             return result;
+        }
+
+        private (DateTime, DateTime) GetDateRange(string periodAttribute, string dynamicValue)
+        {
+            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
+            DateTime tripEndDate = currentPropertyDateTime;
+            DateTime startDate;
+            switch (periodAttribute)
+            {
+                case AppConstants.LastTripPeriodAttribute:
+                case AppConstants.LTD:
+                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
+                    break;
+                case AppConstants.LastMonthPeriodAttribute:
+                    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
+                    break;
+                case AppConstants.LastDaysPeriodAttribute:
+                    startDate = currentPropertyDateTime.AddDays(-Convert.ToInt32(dynamicValue));
+                    break;
+                case AppConstants.MTD:
+                    startDate = new DateTime(currentPropertyDateTime.Year, currentPropertyDateTime.Month, 1);
+                    break;
+                case AppConstants.YTD:
+                    startDate = new DateTime(currentPropertyDateTime.Year, 1, 1);
+                    break;
+                default:
+                    startDate = currentPropertyDateTime;
+                    break;
+            }
+            return (startDate, tripEndDate);
+        }
+
+        protected void DdldbTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddldbTripsDateRange.SelectedIndex == 0) return;
+            var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
+            if (slectedValue != null)
+                switch (slectedValue)
+                {
+                    // TODO
+
+                    //case AppConstants.LastTripPeriodAttribute:
+                    //case AppConstants.LTD:
+                    //    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
+                    //    break;
+                    //case AppConstants.LastMonthPeriodAttribute:
+                    //    startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
+                    //    break;
+                    //case AppConstants.LastDaysPeriodAttribute:
+                    //    startDate = currentPropertyDateTime.AddDays(-Convert.ToInt32(dynamicValue));
+                    //    break;
+                    //case AppConstants.MTD:
+                    //    startDate = new DateTime(currentPropertyDateTime.Year, currentPropertyDateTime.Month, 1);
+                    //    break;
+                    //case AppConstants.YTD:
+                    //    startDate = new DateTime(currentPropertyDateTime.Year, 1, 1);
+                    //    break;
+                    default:
+                        // startDate = currentPropertyDateTime;
+                        break;
+                }
+
         }
     }
 }

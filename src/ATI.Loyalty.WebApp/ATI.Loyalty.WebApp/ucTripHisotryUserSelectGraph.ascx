@@ -69,10 +69,10 @@
                             </div>
                         </div>
 
-                        <div id="divdbTripDropDown" class="row">
+                        <div id="divdbTripDropDown" class="row mb-4">
                             <div class="col-2 col-md-2">
                                 Date Range
-                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" AutoPostBack="true">
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged">
                                 </asp:DropDownList>
                             </div>
 
@@ -89,11 +89,12 @@
                                 <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
-
-                            <div class="col-2 col-md-2 p-3">
+                            <div class="col-1 col-md-1 pt-3 mt-1">
+                                <asp:LinkButton runat="server" ID="btnTripData" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                            </div>
+                            <div class="col-2 col-md-2 p-3 displayNone">
                                 <div class="btn-group btn-group-sm p-1">
-                                    <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
-                                    <button type="button" class="btn btn-secondary">
+                                    <button type="button" class="btn btn-secondary displayNone">
                                         <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
                                     </button>
                                 </div>
@@ -133,7 +134,7 @@
                                     </thead>
                                     <tbody>
                                         <% if (IsDisplayPlayerTripHistory)
-                                        {%>
+                                            {%>
 
                                         <%-- foreach start for rows --%>
                                         <% 
@@ -210,6 +211,14 @@
                                             <td colspan="4" class="text-right">Total</td>
                                             <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
                                         </tr>
+                                        <%}
+                                            else
+                                            {  %>
+                                        <tr>
+                                            <td colspan=" 30">
+                                                <span class="error">No Trip Data exist for the Player for the Selected Filters</span>
+                                            </td>
+                                        </tr>
 
                                         <%} %>
                                     </tbody>
@@ -223,7 +232,7 @@
         </div>
     </ContentTemplate>
 </asp:UpdatePanel>
-
+<script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
 <script type="text/javascript">
     $(document).ready(function () {
 
@@ -247,7 +256,7 @@
             }
         });
 
-        if ($('#gvPlayerTripHistory').is(':visible')) {
+        if ($('#gvPlayerTripHistory').is(':visible') || $('#gvPlayerTripHistory').length > 0) {
             expandChart(true);
         }
         else {
