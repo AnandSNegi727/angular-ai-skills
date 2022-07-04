@@ -159,11 +159,19 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
+        public const string CURRENT_TRIP = "Current Trip";
+        public const string MTD = "MTD";
+        public const string YTD = "YTD";
+        public const string LTD = "LTD";
         public const int ComparisionPeriodCount = 6;
         public const int MaxDataPointsCount = 12;
         public const string PropertySettingKey = "Property";
         public const string RatingSettingKey = "RatingType";
         public const string PrecisionSettingKey = "Precision";
+        public const string DataPoint = "DataPoint";
+        public const string TotalValue = "TotalValue";
+        public const string RatingDataField = "RatingTypeName";
+        public const string RatingValueField = "RatingTypeID";
 
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
