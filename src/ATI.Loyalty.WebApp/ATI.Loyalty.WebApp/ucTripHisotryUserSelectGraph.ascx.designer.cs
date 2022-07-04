@@ -60,58 +60,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddldbTripsDateRange;
 
         /// <summary>
-        /// txtdbTripsCustomFrom control.
+        /// txtTripPeriodValue control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtdbTripsCustomFrom;
-
-        /// <summary>
-        /// imgdbTripsStart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlImage imgdbTripsStart;
-
-        /// <summary>
-        /// dbTripCalendarStart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar dbTripCalendarStart;
-
-        /// <summary>
-        /// txtdbTripsCustomTo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtdbTripsCustomTo;
-
-        /// <summary>
-        /// imgdbTripsTo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlImage imgdbTripsTo;
-
-        /// <summary>
-        /// dbTripCalendarTo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Infragistics.Web.UI.EditorControls.WebMonthCalendar dbTripCalendarTo;
+        protected global::System.Web.UI.WebControls.TextBox txtTripPeriodValue;
 
         /// <summary>
         /// lblRatingType control.
@@ -157,23 +112,5 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnTripData;
-
-        /// <summary>
-        /// gvTripList control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvTripList;
-
-        /// <summary>
-        /// gvTripList2 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvTripList2;
     }
 }

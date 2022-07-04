@@ -11,7 +11,9 @@ namespace ATI.Loyalty.WebApp.Entity
     {
         public long TripNumber { get; set; }
 
-        public string Property { get; set; }
+        public string PropertyCode { get; set; }
+
+        public string PropertyName { get; set; }
 
         public string TripStartDTO { get; set; }
 

@@ -159,16 +159,8 @@ namespace ATI.Loyalty.WebApp
             Session["PlayerDashBoard"] = null;
             if (Session["UserSessionData"] == null)
                 Response.Redirect("Login.aspx");
-            if (Session["GROUPPERMISSIONS"] != null)
-            {
-                //objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
-                //objSessionInfo = (SessionInfo)Session["UserSessionData"];
-            }
-            else
-            {
-                Response.Redirect("Login.aspx");
-            }
-            //str_UniversalPlayerID = Convert.ToString(Session["str_UniversalPlayerID"]);
+            if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
+           
             try
             {
                 playerID = Convert.ToInt64(Session["PlayerId"]);
