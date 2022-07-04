@@ -132,9 +132,12 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        <% if (IsDisplayPlayerTripHistory)
+                                        {%>
+
                                         <%-- foreach start for rows --%>
                                         <% 
-                                            if (_playerTripHistoryDetail  != null && _playerTripHistoryDetail.Count() != 0)
+                                            if (_playerTripHistoryDetail != null && _playerTripHistoryDetail.Count() != 0)
                                             {
                                                 foreach (var playerTrip in _playerTripHistoryDetail)
                                                 {%>
@@ -207,6 +210,8 @@
                                             <td colspan="4" class="text-right">Total</td>
                                             <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
                                         </tr>
+
+                                        <%} %>
                                     </tbody>
                                 </table>
 
