@@ -123,6 +123,9 @@
   <data name="COMPARISON_PERIOD" xml:space="preserve">
     <value>Comparison Period</value>
   </data>
+  <data name="DATE_COLUMN" xml:space="preserve">
+    <value>Dates</value>
+  </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
