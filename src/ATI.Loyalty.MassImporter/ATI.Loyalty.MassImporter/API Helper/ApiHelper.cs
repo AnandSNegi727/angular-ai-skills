@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
+using Ati.Buckets.Models.Messages;
 using Ati.Buckets.Models.Messages.Request;
 using Ati.Buckets.Models.Messages.Request.BulkUploads;
 using Ati.BulkUpdateUtility.API_Helper;
@@ -186,19 +187,39 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
         }
         #endregion
 
-        #region Bulk Bucket Adjustments
+        #region Bulk Bucket Adjustments - Publish to Transaction Service
         public long AddBucketAdjustment(AddBulkBucketAdjustmentRequestMessage addBulkBucketAdjustmentRequestMessage)
         {
-            return BucketApiAccessLayer.AddBucketAdjustment(addBulkBucketAdjustmentRequestMessage);
+            //return BucketApiAccessLayer.AddBucketAdjustment(addBulkBucketAdjustmentRequestMessage);
+            long result = 1;
+            try
+            {
+                RestApiHelper.PostPublisherMessage(addBulkBucketAdjustmentRequestMessage, "bulkupload", MessageType.AddBulkBucketAdjustment);
+            }
+            catch (Exception ex)
+            {
+                result = -1;
+            }
+            return result;
         }
 
         #endregion
 
-        #region Issue Comp Bulk Adjustment
+        #region Issue Comp Bulk Adjustment- Publish to Transaction Service
 
         public long AddIssueCompAdjustment(IssueBulkCompRequestMessage bulkCompRequestMessage)
         {
-            return BucketApiAccessLayer.AddIssueCompAdjustment(bulkCompRequestMessage);
+            //return BucketApiAccessLayer.AddIssueCompAdjustment(bulkCompRequestMessage);
+            long result = 1;
+            try
+            {
+                RestApiHelper.PostPublisherMessage(bulkCompRequestMessage, "bulkupload", MessageType.IssueBulkComp);
+            }
+            catch (Exception ex)
+            {
+                result = -1;
+            }
+            return result;
         }
 
         #endregion
