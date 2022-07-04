@@ -1,10 +1,7 @@
 using Ati.Buckets.Models.BO;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
-using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
 using ATI.Loyalty.WebApp.App_Constants;
@@ -12,23 +9,18 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Enums;
-using ATI.Loyalty.WebApp.Utils;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using CommonShared = ATI.Loyalty.Common.Shared;
-using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.Common.Shared.Utilities;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -83,7 +75,7 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["RatingTypes"] = value;
         }
 
-        public string DateFormat
+        private string DateFormat
         {
             get
             {
@@ -94,13 +86,19 @@ namespace ATI.Loyalty.WebApp
         }
 
         // TODO: need to get from configuration 
-        public int PrecisionValue
+        private int PrecisionValue
         {
             get
             {
                 return 2;
             }
         }
+
+        private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
+
+        private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
+
+        private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
 
         #endregion
 
@@ -255,15 +253,15 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private TripDataSearchOption GetTripSearchOption(long propertyId = 0)
+        private TripDataSearchOption GetTripSearchOption()
         {
             return new TripDataSearchOption()
             {
-                PlayerID = 109172,
-                PromoBucketViewID = 102,
+                PlayerID = PlayerID,
+                PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = Convert.ToDateTime("2022-04-10"),
                 ToDate = Convert.ToDateTime("2022-06-30"),
-                PropertyID = propertyId,
+                PropertyID = PropertyId,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetPropertySelection(),
                 TripDataPoints = GetTripDetailDataPoints(),
@@ -275,7 +273,8 @@ namespace ATI.Loyalty.WebApp
         {
             List<RatingType> ratingTypes = new List<RatingType>();
             if (_tripDetailedViewConfiguration != null
-                && _tripDetailedViewConfiguration.TripConfigurationSettings != null && _tripDetailedViewConfiguration.TripConfigurationSettings.Count > 0)
+                && !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty()
+                && _tripDetailedViewConfiguration.TripConfigurationSettings.Count > 0)
             {
                 var ratingTypesConfig = _tripDetailedViewConfiguration.TripConfigurationSettings.Where(t => t.SettingKey.Equals(AppConstants.RatingSettingKey));
                 if (ratingTypesConfig != null && ratingTypesConfig.Count() > 0)
@@ -317,10 +316,18 @@ namespace ATI.Loyalty.WebApp
         private List<Property> GetPropertySelection()
         {
             List<Property> propertyList = new List<Property>();
-
-            // TODO :need to select from dropdown list
-            propertyList.Add(new Property() { PropertyGroupId = 2, PropertyId = 1 });
-
+            foreach (ListItem item in ddlProperty.Items)
+            {
+                if (item.Selected && long.TryParse(item.Value, out long pgroupId))
+                {
+                    var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
+                    propertyList.Add(new Property()
+                    {
+                        PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                        PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
+                    });
+                }
+            }
             return propertyList;
         }
 
@@ -485,14 +492,17 @@ namespace ATI.Loyalty.WebApp
                 tripHistory.Jackpot = GetFormattedAmount(tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
                 tripHistory.NumberOfDays = GetNumberOfDays(tripDetail.ToList());
                 tripHistory.OfferRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
-                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);                
+                tripHistory.PointsRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
                 tripHistory.PrizeRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
                 tripHistory.Spend = GetFormattedAmount(tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
                 tripHistory.TierPointsAdjustment = GetFormattedAmount(tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
                 tripHistory.TimePlayed = GetFormattedAmount(tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
                 tripHistory.UniversalPromoAdjusted = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
                 tripHistory.UniversalPromoRedeemed = GetFormattedAmount(tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
-                tripHistory.Property = GetProperty(tripDetail.ToList());
+
+                (string propCode, string propName) = GetProperty(tripDetail.ToList());
+                tripHistory.PropertyCode = propCode;
+                tripHistory.PropertyName = propName;
 
                 tripHistory.PlayerTripRatings = GetTripRatings(tripDetail.ToList());
                 resultSet.Add(tripHistory);
@@ -558,7 +568,7 @@ namespace ATI.Loyalty.WebApp
                             t.DiscretionaryComps = GetFormattedAmount(ratingGroup.Sum(rg => rg.DiscretionaryComps) ?? 0, PrecisionValue);
                             t.Jackpot = GetFormattedAmount(ratingGroup.Sum(rg => rg.Jackpot) ?? 0, PrecisionValue);
                             t.OfferRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.OfferRedeemed) ?? 0, PrecisionValue);
-                            t.PointsRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);          
+                            t.PointsRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);
                             t.PrizeRedeemed = GetFormattedAmount(ratingGroup.Sum(rg => rg.PrizeRedeemed) ?? 0, PrecisionValue);
                             t.Spend = GetFormattedAmount(ratingGroup.Sum(rg => rg.Spend) ?? 0, PrecisionValue);
                             t.Theo = GetFormattedAmount(ratingGroup.Sum(rg => rg.Theo) ?? 0, PrecisionValue);
@@ -573,21 +583,24 @@ namespace ATI.Loyalty.WebApp
             return tripPlayerRatings;
         }
 
-        private string GetProperty(List<PlayerTripDetail> tripDetails)
+        private (string, string) GetProperty(List<PlayerTripDetail> tripDetails)
         {
-            if (tripDetails == null || tripDetails.Count == 0) return String.Empty;
+            if (tripDetails == null || tripDetails.Count == 0) return (String.Empty, String.Empty);
+            List<string> tripPropertyIds = tripDetails.GroupBy(t => t.CorpProp)?.Select(t => t.Key).ToList();
+            IEnumerable<Property> porpertyCollection = _propertyGroups.SelectMany(b => b.PropertyGroupsProperties).Distinct();
             List<String> properties = new List<string>();
 
-            for (int i = 0; i < tripDetails.Count; i++)
-            {
-                if (!properties.Contains(tripDetails[i].PropertyID.ToString()))
-                {
-                    properties.Add(tripDetails[i].PropertyID.ToString());
-                }
-            }
-            var result = string.Join(",", properties.Select(p => p));
+            //for (int i = 0; i < tripDetails.Count; i++)
+            //{
+            //    if (!properties.Contains(tripDetails[i].PropertyID.ToString()))
+            //    {
+            //        properties.Add(tripDetails[i].PropertyID.ToString());
+            //    }
+            //}
+            string result = string.Join(",", properties.Select(p => p));
             var propCode = "MDL";
-            return propCode;
+            var propName = "";
+            return (propCode, propName);
         }
 
         private string GetNumberOfDays(List<PlayerTripDetail> tripDetail)
@@ -706,6 +719,8 @@ namespace ATI.Loyalty.WebApp
         {
             StringBuilder stringBuilder = new StringBuilder();
             var result = "<td class='text-center'>##</td>";
+
+
             if (_configuredDataPoints.Any() && _playerTripHistoryDetail.Any())
             {
                 for (int i = 0; i < _configuredDataPoints.Count; i++)

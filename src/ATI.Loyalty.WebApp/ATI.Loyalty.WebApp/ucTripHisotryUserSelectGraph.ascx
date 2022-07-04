@@ -16,7 +16,6 @@
     }
 
     .tblfooter {
-    
     }
 </style>
 
@@ -28,6 +27,9 @@
         prm.add_endRequest(function () {
             RenderMultiSelectDropDownRating();
         });
+
+        $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
+
     });
 
     function RenderMultiSelectDropDownRating() {
@@ -70,12 +72,12 @@
                         <div id="divdbTripDropDown" class="row">
                             <div class="col-2 col-md-2">
                                 Date Range
-                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
 
                             <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none">
-                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="form-control form-control-sm" MaxLength="3" />
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" AutoPostBack="true" />
                             </div>
 
                             <div class="col-3 col-md-3">
@@ -132,8 +134,10 @@
                                     <tbody>
                                         <%-- foreach start for rows --%>
                                         <% 
-                                            foreach (var playerTrip in _playerTripHistoryDetail)
-                                            {%>
+                                            if (_playerTripHistoryDetail  != null && _playerTripHistoryDetail.Count() != 0)
+                                            {
+                                                foreach (var playerTrip in _playerTripHistoryDetail)
+                                                {%>
                                         <tr onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')" class="pl-rating">
                                             <td scope="col">
                                                 <div class="text-center">
@@ -151,8 +155,8 @@
                                                 </div>
                                             </td>
                                             <td scope="col">
-                                                <div class="text-center">
-                                                    <%: playerTrip.Property %>
+                                                <div class="text-center" title="<%:playerTrip.PropertyName %>">
+                                                    <%: playerTrip.PropertyCode %>
                                                 </div>
                                             </td>
 
@@ -187,7 +191,7 @@
                                             <%foreach (var dataPoint in _configuredDataPoints)
                                                 {%>
                                             <td scope='col' class="rating">
-                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating,  true)) %>
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating, true)) %>
                                             </td>
 
                                             <%} %>
@@ -198,12 +202,11 @@
 
                                         <%-- foreach end --%>
                                         <%} %>
-
+                                        <%} %>
                                         <tr class="tblfooter" style="color: White; background-color: #424342; font-weight: bold;">
                                             <td colspan="4" class="text-right">Total</td>
                                             <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
                                         </tr>
-
                                     </tbody>
                                 </table>
 
