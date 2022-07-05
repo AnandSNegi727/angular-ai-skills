@@ -201,5 +201,3 @@
         </div>
     </div>
 </div>
-
-<asp:HiddenField ID="hdnTripPrdAttributeType" runat="server" />
