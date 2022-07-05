@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Reflection;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.Messages;
@@ -10,6 +11,7 @@ using Ati.Buckets.Models.Messages.Request;
 using Ati.Buckets.Models.Messages.Request.BulkUploads;
 using Ati.BulkUpdateUtility.API_Helper;
 using Ati.BulkUpdateUtility.Entities.Enums;
+using ATI.BulkUpdateUtility.Logger;
 using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
@@ -190,7 +192,6 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
         #region Bulk Bucket Adjustments - Publish to Transaction Service
         public long AddBucketAdjustment(AddBulkBucketAdjustmentRequestMessage addBulkBucketAdjustmentRequestMessage)
         {
-            //return BucketApiAccessLayer.AddBucketAdjustment(addBulkBucketAdjustmentRequestMessage);
             long result = 1;
             try
             {
@@ -198,6 +199,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
             }
             catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -209,7 +211,6 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
 
         public long AddIssueCompAdjustment(IssueBulkCompRequestMessage bulkCompRequestMessage)
         {
-            //return BucketApiAccessLayer.AddIssueCompAdjustment(bulkCompRequestMessage);
             long result = 1;
             try
             {
@@ -217,6 +218,7 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
             }
             catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -232,8 +234,9 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
             {
                 RestApiHelper.PostPublisherMessage(updateRequestMessage, BusConstant.RoutingKey.BulkTierRoutingKey, "MASSTIERUPDATE");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -246,8 +249,9 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
             {
                 RestApiHelper.PostPublisherMessage(transactionObject, routingKey, transactionType);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
@@ -260,8 +264,9 @@ namespace ATI.Loyalty.BulkUpdateUtility.API_Helper
             {
                 RestApiHelper.PostPublisherMessage(reprocessRetransmitRequestMessage, BusConstant.RoutingKey.BulkUpdatesRoutingKey, "MASSTIERUPDATE");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerBulkUpload.LogError(MethodBase.GetCurrentMethod().Name, "ApiHelper", ex.ToString());
                 result = -1;
             }
             return result;
