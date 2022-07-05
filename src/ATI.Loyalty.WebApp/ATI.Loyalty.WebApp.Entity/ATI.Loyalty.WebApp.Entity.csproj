@@ -330,6 +330,7 @@
     <Compile Include="BucketAwardTransaction.cs" />
     <Compile Include="BucketTier.cs" />
     <Compile Include="BUSAddress.cs" />
+    <Compile Include="CacheTripSummaryViewConfig.cs" />
     <Compile Include="Campaign.cs" />
     <Compile Include="CampaignEmailAddress.cs" />
     <Compile Include="CampaignEmailNotificationToken.cs" />
