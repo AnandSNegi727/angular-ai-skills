@@ -103,8 +103,6 @@ namespace ATI.Loyalty.WebApp
 
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
-        private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
-
         private TimeZoneInfo LocalZone
         {
             get
@@ -295,8 +293,7 @@ namespace ATI.Loyalty.WebApp
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = fromDate,   
-                ToDate = toDate,       
-                PropertyID = PropertyId,
+                ToDate = toDate,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetPropertySelection(),
                 TripDataPoints = GetTripDetailDataPoints(),
