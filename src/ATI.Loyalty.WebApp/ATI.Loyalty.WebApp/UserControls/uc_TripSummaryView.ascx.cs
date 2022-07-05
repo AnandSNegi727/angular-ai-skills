@@ -28,7 +28,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         #region Variables, Constants and ViewState
 
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
-        private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
@@ -787,7 +786,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ToDate = toDate,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
-                PropertyID = PropertyId,
                 TripDataPoints = GetSelectedDataPoints(),
                 RatingTypes = GetSelectedRatingTypes()
             };
