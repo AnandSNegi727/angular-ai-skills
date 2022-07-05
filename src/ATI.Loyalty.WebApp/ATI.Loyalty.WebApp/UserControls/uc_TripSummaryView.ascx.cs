@@ -4,22 +4,22 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Drawing;
-using Newtonsoft.Json;
 using Ati.Buckets.Models.BO;
-using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Utils;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.Entity;
 using System.Collections.Generic;
+using ATI.Loyalty.WebApp.CommonHelper;
+using Ati.Buckets.Models.BO.BucketView;
 using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.Common.Shared.Utilities;
 using Ati.Buckets.Models.BO.TripConfiguration;
+using CommonShared = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
-using CommonShared = ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -27,14 +27,10 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
         #region Variables, Constants and ViewState
 
-        private long PlayerId = 0;
-        private int SessionUserId
-        {
-            get
-            {
-                return Convert.ToInt32(Session["LoginUserId"]);
-            }
-        }
+        private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
+        private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
+        private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
+        private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
         private List<TripDataPoints> DataPoints
         {
@@ -54,7 +50,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["PropertyGroups"] = value;
         }
 
-        public List<PlayerTripDetail> PlayerTripSummary
+        private List<PlayerTripDetail> PlayerTripSummary
         {
             get => (ViewState["PlayerTripSummary"] != null) ? (List<PlayerTripDetail>)ViewState["PlayerTripSummary"] : null;
             set => ViewState["PlayerTripSummary"] = value;
@@ -68,12 +64,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (!IsPostBack)
             {
-                string PlayerId = "0";
-                if ((this.Parent.FindControl("hdnPlayerID") as HiddenField) != null)
-                {
-                    PlayerId = (this.Parent.FindControl("hdnPlayerID") as HiddenField).Value;
-                }
-                this.PlayerId = Convert.ToInt64(PlayerId);
                 BindRatingTypes();
                 BindPropertyGroup();
                 SetSelectedPropertyAndRatingType();
@@ -99,8 +89,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (properties != null && properties.Count != 0)
                 {
                     lstPropertyTrip.DataSource = properties.OrderBy(p => p.Name);
-                    lstPropertyTrip.DataTextField = GlobalConstants.NAME;
-                    lstPropertyTrip.DataValueField = GlobalConstants.ID;
+                    lstPropertyTrip.DataTextField = CommonShared.GlobalConstants.NAME;
+                    lstPropertyTrip.DataValueField = CommonShared.GlobalConstants.ID;
                     lstPropertyTrip.DataBind();
                 }
 
@@ -108,7 +98,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (item.Value != "-1")
                     {
-                        List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = PropertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+                        List<Property> PropertyGroupsProperties = PropertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
 
                         if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                         {
@@ -120,7 +110,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -149,7 +139,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -191,7 +181,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -250,7 +240,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         HyperLink hpc = new HyperLink();
                         hpc.Text = e.Row.Cells[i].Text;
                         hpc.ForeColor = Color.Blue;
-                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[GlobalConstants.PLAYER_ID] + "&";
+                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&";
                         e.Row.Cells[i].Controls.Add(hpc);
                     }
                 }
@@ -308,7 +298,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -336,13 +326,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     TripPeriodAttributes tripPeriodDetail = tripPeriodMappings
                         .Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
 
-                    if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
-                    {
-                        continue;
-                    }
-
-                    //Adding Column
-
                     string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
                     if (!string.IsNullOrEmpty(columnHeader))
                     {
@@ -367,11 +350,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         TripPeriodAttributes tripPeriodDetail = tripPeriodMappings.Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
 
-                        if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
-                        {
-                            continue;
-                        }
-
                         (DateTime fromDate, DateTime toDate) = GetDateRange(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1, tripStartDate, tripEndDate);
 
                         string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
@@ -389,59 +367,50 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 periodicalTripDetail = PlayerTripSummary
                                     .Where(x =>
-                                    (x.TripStartDTO == distinctTrips.First().TripStartDTO &&
-                                     x.TripEndDTO == distinctTrips.Last().TripEndDTO))
+                                    (x.TripStartDTO >= distinctTrips.First().TripStartDTO &&
+                                     x.TripEndDTO <= distinctTrips.Last().TripEndDTO))
                                     .ToList();
                             }
                         }
                         else
                         {
                             periodicalTripDetail = PlayerTripSummary
-                                .Where(x => (x.TripStartDTO == fromDate && x.TripEndDTO == toDate))
+                                .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate))
                                 .ToList();
+
+                            if(tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
+                            {
+                                //periodicalTripDetail = model updation is pending
+                            }
                         }
 
-                        if (periodicalTripDetail.IsNullOrEmpty())
-                        {
-                            //TODO:Show Error Msg
-                        }
-                        else
-                        {
+                        if (!periodicalTripDetail.IsNullOrEmpty())
+                        {                        
                             var ratingTypeGrouped = periodicalTripDetail.GroupBy(x => x.RatingTypeName).ToList();
-
                             foreach (var dataPoint in tripDataPoints)
                             {
-                                DataRow[] foundRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Total {dataPoint.TripDataPointDisplayName}'");
+                                string seachExpression = dataPoint.TripDataPointName.Trim() == TripDataPointsConstants.NUMBER_OF_RATED_DAYS ? dataPoint.TripDataPointDisplayName
+                                    : $"Total {dataPoint.TripDataPointDisplayName}";
+
+                                DataRow[] foundRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
                                 if (foundRow != null && foundRow.Length > 0)
                                 {
-                                    foundRow[0][columnHeader] = GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, ratingTypeGrouped, ratingsDT);
+                                    foundRow[0][columnHeader] = GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT);
                                 }
                             }
                         }
+                        (string propCode,string propName) = GetProperty(periodicalTripDetail);
+                        DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("PROPERTY")}'");
+                        propertyRow[0][columnHeader] = propCode;
                     }
                 }
-
-                //TODO: Once model will get updated will uncomment the below code
-
-                //foreach (var comparisionPeriodData in comparisionPeriodGroupedData)
-                //{
-                //    //TODO: Please check for comparison period data as new model dont have comparison period Id.
-                //    //foreach (var data in comparisionPeriodData)
-                //    //{
-                //    //    properties.Add(data.PropertyName);
-
-                //    //}
-                //    properties = properties.Distinct().ToList();
-                //    string.Join(",", properties);
-                //}
-
                 dsPlayersTripsDetails.Tables.Add(playerTripsDT);
                 dsPlayersTripsDetails.Tables.Add(ratingsDT);
 
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
             return dsPlayersTripsDetails;
         }
@@ -485,7 +454,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             foreach (var points in tripDataPoints)
             {
                 row = dataTable.NewRow();
-                row[Localize("TRIP_DATA")] = $"Total {points.TripDataPointDisplayName}";
+                row[Localize("TRIP_DATA")] = points.TripDataPointName.Trim() == TripDataPointsConstants.NUMBER_OF_RATED_DAYS? points.TripDataPointDisplayName : $"Total {points.TripDataPointDisplayName}";
                 dataTable.Rows.Add(row);
             }
 
@@ -515,6 +484,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case AppConstants.LTD:
                     columnHeader = columnName;
                     break;
+                case AppConstants.CURRENT_TRIP:
+                    columnHeader = columnName;
+                    break;
                 default:
                     columnHeader = string.Empty;
                     break;
@@ -524,13 +496,14 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private (DateTime, DateTime) GetDateRange(string periodAttribute, string dynamicValue, DateTime tripStartDate, DateTime tripEndDate)
         {
-            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
+            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
             tripEndDate = currentPropertyDateTime;
             DateTime startDate = currentPropertyDateTime;
             switch (periodAttribute)
             {
-                case AppConstants.LastTripPeriodAttribute:
                 case AppConstants.LTD:
+                case AppConstants.CURRENT_TRIP:
+                case AppConstants.LastTripPeriodAttribute:
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
@@ -552,18 +525,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             return (startDate, tripEndDate);
         }
 
-        private decimal GetTotalValue(List<PlayerTripDetail> playerTripSummaryView, string dataPoint,
+        private decimal GetTotalValue(List<PlayerTripDetail> playerTripSummaryView, string dataPoint,string periodAttribute,
             List<IGrouping<string, PlayerTripDetail>> ratingWisePlayerDetails, DataTable ratingsDataTable)
         {
             decimal? result = 0;
 
-            switch (dataPoint)
+            switch (dataPoint.Trim())
             {
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
                     result = playerTripSummaryView.Sum(x => x.ActualWinORLoss);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.ACTUAL_WIN_LOSS);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.ACTUAL_WIN_LOSS, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.ActualWinORLoss).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -573,7 +546,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.Spend);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.SPEND);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.SPEND, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.Spend).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -583,7 +556,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.AvgDailySpend);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.ADS);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.ADS, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.AvgDailySpend).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -593,7 +566,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.Theo);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow =RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.THEO);
+                        DataRow dataRow =RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.THEO, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.Theo).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -603,7 +576,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.AvgDailyTheo);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_DAILY_THEO);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_DAILY_THEO, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.AvgDailyTheo).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -613,7 +586,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.AvgDailyWin);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_DAILY_WIN);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_DAILY_WIN, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.AvgDailyWin).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -627,7 +600,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.CoinIn);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.COIN_IN);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.COIN_IN, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.CoinIn).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -637,7 +610,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.BuyIn);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY_IN);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY_IN, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.BuyIn).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -647,21 +620,21 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.AverageBet);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_BET);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.AVERAGE_BET, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.AverageBet).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    result = playerTripSummaryView.Sum(x => x.NumberOfDays);
+                    result = playerTripSummaryView.DistinctBy(x => x.TripNumber).Sum(x => x.NumberOfDays);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
                     result = playerTripSummaryView.Sum(x => x.UniversalPromoAdjusted);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.UniversalPromoAdjusted).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -672,7 +645,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.TierPointsAdjustment);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.TIER_POINTS_ADJUSTMENT);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.TIER_POINTS_ADJUSTMENT, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.TierPointsAdjustment).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -682,7 +655,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.CompDollarsUsed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.COMP_DOLLERS_USED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.COMP_DOLLERS_USED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.CompDollarsUsed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -692,7 +665,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.DiscretionaryComps);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.DISCRETIONARY_COMPS);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.DISCRETIONARY_COMPS, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.DiscretionaryComps).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -702,7 +675,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.PointsRedeemed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.POINTS_REDEEMED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.POINTS_REDEEMED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.PointsRedeemed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -712,7 +685,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.UniversalPromoRedeemed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.UniversalPromoRedeemed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -722,7 +695,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.OfferRedeemed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.OFFER_REDEEMED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.OFFER_REDEEMED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.OfferRedeemed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -732,7 +705,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.BucketAwardRedeemed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUCKET_AWARD_REDEEMED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUCKET_AWARD_REDEEMED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.BucketAwardRedeemed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -742,7 +715,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.PrizeRedeemed);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.PRIZE_REDEEMED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.PRIZE_REDEEMED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.PrizeRedeemed).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -751,7 +724,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.PointsEarned);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.POINTS_EARNED);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.POINTS_EARNED, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.PointsEarned).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -760,7 +733,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.TierPointsEarned);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.EARNED_TIER_POINTS);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.EARNED_TIER_POINTS, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.TierPointsEarned).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
@@ -769,16 +742,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     result = playerTripSummaryView.Sum(x => x.BuyIn); // TODO: Need to Discuss
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY);
+                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY, periodAttribute);
                         dataRow[AppConstants.TotalValue] = (item.Select(x => x.BuyIn).Sum());
                         ratingsDataTable.Rows.Add(dataRow);
                     }
                     break;
-
-                case TripDataPointsConstants.POINTS_TO_PROMO:
-                    result = playerTripSummaryView.Sum(x => x.PointsEarned); // TODO: Need To Discuss
-                    break;
-
                 default:
                     break;                    
             }
@@ -811,50 +779,34 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private TripDataSearchOption GetTripSearchOption(DateTime fromDate, DateTime toDate)
         {
-
-            var x = JsonConvert.SerializeObject(new TripDataSearchOption()
-            {
-                PlayerID = 109133,
-                PromoBucketViewID = 102,
-                FromDate = Convert.ToDateTime("2021-04-10"),
-                ToDate = Convert.ToDateTime("2022-06-30"),
-                UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
-                Properties = GetSelectedProperties(),
-                TripDataPoints = GetSelectedDataPoints(),
-                RatingTypes = GetSelectedRatingTypes()
-            });
-
             return new TripDataSearchOption()
             {
-                PlayerID = 109133,
-                PromoBucketViewID = 102,
-                FromDate = Convert.ToDateTime("2018-06-30"), //fromDate,
+                PlayerID = PlayerID,
+                PromoBucketViewID = (short)UniversalPromoBucketViewId,
+                FromDate = fromDate,
                 ToDate = toDate,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
-                PropertyID = 0,
+                PropertyID = PropertyId,
                 TripDataPoints = GetSelectedDataPoints(),
                 RatingTypes = GetSelectedRatingTypes()
             };
         }
 
-        public List<Ati.Buckets.Models.BO.TripConfiguration.Property> GetSelectedProperties()
+        public List<Property> GetSelectedProperties()
         {
-            List<Ati.Buckets.Models.BO.TripConfiguration.Property> selectedProperties = new List<Ati.Buckets.Models.BO.TripConfiguration.Property>();
-            var propertiesSelected = lstPropertyTrip.Items.Cast<ListItem>().Where(item => item.Selected).Count();
-
-            if (propertiesSelected > 0)
+            List<Property> selectedProperties = new List<Property>();
+            foreach (ListItem item in lstPropertyTrip.Items)
             {
-                //TODO: Need to work on selected properties
-                //foreach (ListItem item in lstPropertyTrip.Items)
-                //{
-                //if (item.Selected)
-                //{
-                Ati.Buckets.Models.BO.TripConfiguration.Property propertyIds =
-                    new Ati.Buckets.Models.BO.TripConfiguration.Property { PropertyGroupId = 2, PropertyId = 1 };// Convert.ToInt32(item.Value) };
-                selectedProperties.Add(propertyIds);
-                //}
-                //}
+                if (item.Selected && long.TryParse(item.Value, out long pgroupId))
+                {
+                    var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
+                    selectedProperties.Add(new Property()
+                    {
+                        PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                        PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
+                    });
+                }
             }
             return selectedProperties;
         }
@@ -890,19 +842,44 @@ namespace ATI.Loyalty.WebApp.UserControls
             return dataPoints;
         }
 
-        private DataRow RatingBasedCalculation(IGrouping<string, PlayerTripDetail> ratingWisePlayerDetail,DataTable ratingsDataTable,string dataPointName)
+        private DataRow RatingBasedCalculation(IGrouping<string, PlayerTripDetail> ratingWisePlayerDetail,DataTable ratingsDataTable,string dataPointName,string periodAttribute)
         {
             if (!ratingsDataTable.Columns.Contains(AppConstants.DataPoint))
             {
                 ratingsDataTable.Columns.Add(AppConstants.DataPoint);
                 ratingsDataTable.Columns.Add(AppConstants.RatingSettingKey);
                 ratingsDataTable.Columns.Add(AppConstants.TotalValue);
+                ratingsDataTable.Columns.Add(AppConstants.PeriodAttribute);
             }
+            
             DataRow dataRow = ratingsDataTable.NewRow();
             dataRow[AppConstants.DataPoint] = dataPointName;
             dataRow[AppConstants.RatingSettingKey] = ratingWisePlayerDetail.Key;
+            dataRow[AppConstants.PeriodAttribute] = periodAttribute;
 
             return dataRow;
+        }
+
+        private (string, string) GetProperty(List<PlayerTripDetail> tripDetails)
+        {
+            if (tripDetails == null || tripDetails.Count == 0) return (String.Empty, String.Empty);
+            List<long> tripPropertyIds = tripDetails.GroupBy(t => t.PropertyID)?.Select(t => t.Key).ToList();
+            IEnumerable<Property> porpertyCollection = PropertyGroups.SelectMany(b => b.PropertyGroupsProperties).Distinct();
+            List<Property> properties = new List<Property>();
+
+            if (tripPropertyIds == null || tripPropertyIds.Count == 0) return (string.Empty, string.Empty);
+            for (int i = 0; i < tripPropertyIds.Count; i++)
+            {
+                Property property = porpertyCollection.FirstOrDefault(p => p.PropertyId == tripPropertyIds[i]);
+                if (property != null
+                    && !properties.Any(p => p.PropertyId == property.PropertyId))
+                {
+                    properties.Add(property);
+                }
+            }
+            string propCode = string.Join(",", properties.Select(p => p.CorpProp));
+            string propName = string.Join(",", properties.Select(p => p.PropertyName));
+            return (propCode, propName);
         }
 
         //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.
@@ -964,7 +941,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex.ToString());
+                CommonShared.LoggingManager.WriteError(ex.ToString());
             }
         }
 

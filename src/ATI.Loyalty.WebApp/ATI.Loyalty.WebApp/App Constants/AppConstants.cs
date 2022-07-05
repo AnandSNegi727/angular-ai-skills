@@ -170,6 +170,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string PrecisionSettingKey = "Precision";
         public const string DataPoint = "DataPoint";
         public const string TotalValue = "TotalValue";
+        public const string PeriodAttribute = "PeriodAttribute";
         public const string RatingDataField = "RatingTypeName";
         public const string RatingValueField = "RatingTypeID";
 
