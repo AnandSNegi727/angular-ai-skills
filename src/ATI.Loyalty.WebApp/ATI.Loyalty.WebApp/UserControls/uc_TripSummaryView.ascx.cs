@@ -781,9 +781,9 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             return new TripDataSearchOption()
             {
-                PlayerID = 109172,
+                PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
-                FromDate = Convert.ToDateTime("2018-06-30"), //fromDate,
+                FromDate = fromDate,
                 ToDate = toDate,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
