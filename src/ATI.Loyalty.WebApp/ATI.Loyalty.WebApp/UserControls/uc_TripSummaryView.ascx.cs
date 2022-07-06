@@ -5,6 +5,7 @@ using System.Text;
 using System.Web.UI;
 using System.Drawing;
 using Ati.Buckets.Models.BO;
+using ATI.Loyalty.WebApp.Enums;
 using ATI.Loyalty.WebApp.Utils;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
@@ -54,6 +55,31 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["PlayerTripSummary"] != null) ? (List<PlayerTripDetail>)ViewState["PlayerTripSummary"] : null;
             set => ViewState["PlayerTripSummary"] = value;
         }
+        
+        private int PrecisionValue
+        {
+            get
+            {
+                int precisionValue = 4;
+                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
+                {
+                    var cacheTripSumaryView = (CacheTripSummaryViewConfig)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                    if (cacheTripSumaryView != null
+                      && cacheTripSumaryView.TripSummaryView != null
+                      && cacheTripSumaryView.TripSummaryView.TripConfigurationSettings != null)
+                    {
+                        var settingValue = cacheTripSumaryView.TripSummaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
+                        if (int.TryParse(settingValue, out int precision))
+                        {
+                            precisionValue = precision;
+                        }
+                    }
+                }
+                return precisionValue;
+            }
+        }
+
+
 
         #endregion
 
@@ -66,8 +92,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindRatingTypes();
                 BindPropertyGroup();
                 SetSelectedPropertyAndRatingType();
-                GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
-                //PlayerTripSummaryViewGrid(); //TODO: Uncomment when UI Changes Started
+                //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
+                PlayerTripSummaryViewGrid(); //TODO: Uncomment when UI Changes Started
             }
         }
 
@@ -344,6 +370,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                 {
+                    int precision = PrecisionValue;
                     List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
                     foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
                     {
@@ -379,7 +406,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                             if(tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
                             {
-                                //periodicalTripDetail = model updation is pending
+                                periodicalTripDetail = periodicalTripDetail.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
                             }
                         }
 
@@ -394,13 +421,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] foundRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
                                 if (foundRow != null && foundRow.Length > 0)
                                 {
-                                    foundRow[0][columnHeader] = GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT);
+                                    foundRow[0][columnHeader] = GetFormattedAmount(GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT),precision);
                                 }
                             }
-                        }
-                        (string propCode,string propName) = GetProperty(periodicalTripDetail);
-                        DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("PROPERTY")}'");
-                        propertyRow[0][columnHeader] = propCode;
+
+                            (string propCode, string propName) = GetProperty(periodicalTripDetail);
+                            DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("PROPERTY")}'");
+                            propertyRow[0][columnHeader] = propCode;
+                            DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("DATE_COLUMN")}'");
+                            dateRow[0][columnHeader] = $"{fromDate.ToShortDateString()}-{toDate.ToShortDateString()}";
+                        }                        
                     }
                 }
                 dsPlayersTripsDetails.Tables.Add(playerTripsDT);
@@ -737,15 +767,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                         ratingsDataTable.Rows.Add(dataRow);
                     }
                     break;
-                case TripDataPointsConstants.BUY:
-                    result = playerTripSummaryView.Sum(x => x.BuyIn); // TODO: Need to Discuss
-                    foreach (var item in ratingWisePlayerDetails)
-                    {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY, periodAttribute);
-                        dataRow[AppConstants.TotalValue] = (item.Select(x => x.BuyIn).Sum());
-                        ratingsDataTable.Rows.Add(dataRow);
-                    }
-                    break;
                 default:
                     break;
             }
@@ -851,7 +872,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             
             DataRow dataRow = ratingsDataTable.NewRow();
-            dataRow[AppConstants.DataPoint] = dataPointName;
+            dataRow[AppConstants.DataPoint] = dataPointName.Trim() == TripDataPointsConstants.NUMBER_OF_RATED_DAYS ? dataPointName.Trim() : $"Total {dataPointName.Trim()}";
             dataRow[AppConstants.RatingSettingKey] = ratingWisePlayerDetail.Key;
             dataRow[AppConstants.PeriodAttribute] = periodAttribute;
 
@@ -878,6 +899,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             string propCode = string.Join(",", properties.Select(p => p.CorpProp));
             string propName = string.Join(",", properties.Select(p => p.PropertyName));
             return (propCode, propName);
+        }
+        private string GetFormattedAmount(decimal amount, int precision)
+        {
+            string formattedAmount = string.Empty;
+            decimal value = Convert.ToDecimal(amount);
+            string decimalFormat = $"F{precision}";
+            decimal step = (decimal)Math.Pow(10, Convert.ToDouble(precision));
+            value = (Math.Truncate(step * value)) / step;
+            formattedAmount = value.ToString(decimalFormat);
+            return formattedAmount;
         }
 
         //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.

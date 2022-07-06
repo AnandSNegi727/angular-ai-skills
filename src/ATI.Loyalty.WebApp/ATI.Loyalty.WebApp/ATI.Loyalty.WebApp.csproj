@@ -3917,6 +3917,7 @@
     <Compile Include="Enums\DateFilter.cs" />
     <Compile Include="Enums\ModalType.cs" />
     <Compile Include="Enums\PlayerArchiveScheduleType.cs" />
+    <Compile Include="Enums\TripStatus.cs" />
     <Compile Include="Event Management\ucOfferSearch.ascx.cs">
       <DependentUpon>ucOfferSearch.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
