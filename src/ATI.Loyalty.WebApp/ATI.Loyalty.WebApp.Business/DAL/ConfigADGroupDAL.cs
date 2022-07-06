@@ -223,6 +223,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             catch (SqlException ex)
             {
                 errorMessage = ex.Message;
+                logger.InsertLog("ConfigADGroupDAL", "SaveADGroupPropertyList", ex);
 
             }
             catch (Exception ex)
