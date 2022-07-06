@@ -321,7 +321,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (result != null && (result.Tables.Count == 0 || result.Tables.Count > 2))
                     {
-                        lblError.Text = "Choose  a valid .xlxs file.";
+                        lblError.Text = "Choose  a valid .xlsx file.";
 
                     }
                 }
@@ -360,9 +360,9 @@ namespace ATI.Loyalty.WebApp
                 string enable = string.Empty;
                 foreach (DataRow dr in _GroupPemissions)
                 {
-                    ADGroupName = dr[0].ToString();
-                    functionCode = dr[1].ToString();
-                    enable = dr[4].ToString();
+                    ADGroupName = dr["User Group"].ToString();
+                    functionCode = dr["Permission Name"].ToString();
+                    enable = dr["Enable(Y/N)"].ToString();
                     ADGroupRecord = adGroupList.FirstOrDefault(a => a.Name.Equals(ADGroupName));
                     if (dicPermissionFunction.ContainsKey(functionCode) && ADGroupRecord != null)
                     {
@@ -398,10 +398,10 @@ namespace ATI.Loyalty.WebApp
             string propertyName = string.Empty;
             foreach (var row in _ADGroups)
             {
-                propertyName = (string)row[1];
+                propertyName = (string)row["property"];
                 if (dicProperty.ContainsKey(propertyName))
                 {
-                    dtADGroups.Rows.Add(dicProperty[propertyName], row[0], SafeDataUtil.SafeBool((string)row[2]), null);
+                    dtADGroups.Rows.Add(dicProperty[propertyName], row["User Group"], SafeDataUtil.SafeBool((string)row["Global(Y/N)"]), null);
                 }
 
                 if (dtADGroups != null && dtADGroups.Rows.Count > 0)

@@ -662,8 +662,8 @@
                                     <asp:Panel runat="server" ID="pnltdfns" Visible="false">
                                         <div class="row form-group">
                                             <div class="col text-left">
-                                                <asp:Button ID="btnImportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClientClick="return CallPopUp()" Text="<%$ Resources: BtnImportPermissions %>" />
-                                                <asp:Button ID="btnExportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClick="btnExportPermissions_Click" Text="<%$ Resources: BtnExportPermissions %>" />
+                                                <asp:Button ID="btnImportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClientClick="return CallPopUp()" Text="<%$ Resources: ImportPermissions %>" />
+                                                <asp:Button ID="btnExportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClick="btnExportPermissions_Click" Text="<%$ Resources: ExportPermissions %>" />
                                                 <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$ Resources: DownloadSample %>"></asp:LinkButton>
                                             </div>
                                             <div class="col text-right">
