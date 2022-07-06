@@ -16,68 +16,22 @@
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
-
+    <link href="CSS/dashboard-trips.css" rel="stylesheet" />
     <!-- Bootstrap 4 -->
     <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <style type="text/css">
-        .nv-link {
-            color: black;
-            font-weight: 600;
-        }
-
-        .trp-link {
-            border: none;
-            background-color: white;
-            color: #007bff;
-            cursor: pointer;
-            text-decoration-line: underline;
-        }
-
-        .scroll-hght {
-            height: 200px;
-        }
-
-        #tbl-buckets tbody {
-            line-height: 0.5 !important;
-        }
-
-
-        #tbl-buckets tr:hover td {
-            background-color: aliceblue
-        }
-
-        #grdVwRatingType tbody {
-            line-height: 0.5 !important;
-        }
 
         .multiselect-container {
             width: 100% !important;
         }
-
-        .tripstabs {
-            color: #007bff !important;
-            border: 1px solid #d1d1d1;
-            border-bottom: none;
-            border-bottom-left-radius: 0 !important;
-            border-bottom-right-radius: 0 !important;
-            background-color: #fff !important;
-        }
-
-            .tripstabs:hover {
-                color: #000 !important;
-            }
-
-        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-            color: #000 !important;
-        }
+        
     </style>
 
     <script type="text/javascript">
         function LaunchRatingListPopUp() {
             $("#divRatingPopup").modal({ backdrop: 'static', keyboard: false });
         }
-
 
     </script>
 
