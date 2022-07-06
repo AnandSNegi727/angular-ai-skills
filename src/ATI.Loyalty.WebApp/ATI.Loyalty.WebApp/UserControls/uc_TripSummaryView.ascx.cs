@@ -27,6 +27,7 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
         #region Variables, Constants and ViewState
 
+        private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
         private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -62,14 +63,22 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (Session["GROUPPERMISSIONS"] != null)
             {
-                BindRatingTypes();
-                BindPropertyGroup();
-                SetSelectedPropertyAndRatingType();
-                GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
-                //PlayerTripSummaryViewGrid(); //TODO: Uncomment when UI Changes Started
+                groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
+
+            if (groupPermission != null) //TODO : To add VIEWTRIPSUMMARY Permission.
+            {
+                if (!IsPostBack)
+                {
+                    BindRatingTypes();
+                    BindPropertyGroup();
+                    SetSelectedPropertyAndRatingType();
+                    //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
+                    PlayerTripSummaryViewGrid(); 
+                }
+            }                        
         }
 
         #endregion
@@ -214,13 +223,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
 
-        #region DataSet generate and grid view binding.
+        #region DataSet generate and grid view binding.               
 
         protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             Session["IsRedirect"] = true;
             if (e.Row.RowType == DataControlRowType.DataRow)
-            {
+            {                
+                SetRedColorForNegativeValuesInCell(e.Row);
                 if (e.Row.Cells[0].Text == "Property")
                 {
                     for (int i = 1; i < gvTripList.Columns.Count; i++)
@@ -229,7 +239,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (arrOfStr != null && arrOfStr.Length > 1)
                         {
                             e.Row.Cells[i].Text = arrOfStr[0];
-                            e.Row.Cells[i].ToolTip = arrOfStr[1];
+                            e.Row.Cells[i].ToolTip = arrOfStr[1];                          
                         }
                     }
                 }
@@ -245,10 +255,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }
                 if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {
+                {                    
                     e.Row.Cells[0].ID = "trActualWin";
                     e.Row.Cells[0].AddCssClass("fa fa-caret-down");
-                    e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
+                    string NumberofRows = "2";
+                    e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin, " + NumberofRows + ");");
                 }
                 if (e.Row.Cells[0].Text == "Slots" || e.Row.Cells[0].Text == "Table Games" || e.Row.Cells[0].Text == "Race &amp; SportsBook")
                 {
@@ -272,6 +283,36 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        /// <summary>
+        /// Method to show red color in negative cell value.
+        /// </summary>
+        /// <param name="gridViewRow"></param>
+        private void SetRedColorForNegativeValuesInCell(GridViewRow gridViewRow)
+        {
+            try
+            {
+                if(gridViewRow != null)
+                {
+                    for (int i = 1; i < gvTripList.Columns.Count; i++)
+                    {
+                        decimal n;
+                        bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out n);
+                        if (isNumeric)
+                        {
+                            if (n < 0)
+                            {
+                                gridViewRow.Cells[i].ForeColor = Color.Red;
+                            }
+                        }
+                    }
+                }                             
+            }
+            catch(Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
         private void ResetGridView()
         {
             gvTripList.Columns.Clear();
@@ -288,19 +329,19 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ResetGridView();
                 ds = GenerateDataSetForGrid();
 
-                //TODO: Have to remove these hard coded Header Text and data field with dataset header text.
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Trip Data", DataField = "Trip Data" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Trip", DataField = "Last 12 Trip" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 10 Day", DataField = "Last 10 Day" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 5 Month", DataField = "Last 5 Month" });
-                gvTripList.DataSource = ds.Tables[0];
+                DataTable mainDataset = ds.Tables[0];
+                for (int i = 0; i < mainDataset.Columns.Count; i++)
+                {                    
+                    gvTripList.Columns.Add(new BoundField() { HeaderText = mainDataset.Columns[i].ColumnName, DataField = mainDataset.Columns[i].ColumnName });                    
+                }                
+                gvTripList.DataSource = mainDataset;
                 gvTripList.DataBind();
             }
             catch (Exception ex)
             {
                 CommonShared.LoggingManager.WriteError(ex.ToString());
             }
-        }
+        }        
 
         /// <summary>
         /// Method to generate gridview data.
@@ -778,7 +819,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         private TripDataSearchOption GetTripSearchOption(DateTime fromDate, DateTime toDate)
-        {
+        {           
             return new TripDataSearchOption()
             {
                 PlayerID = PlayerID,
@@ -926,7 +967,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             gvTripList.DataSource = dt;
             gvTripList.DataBind();
         }
-
+        
         #region Backend API calls.
 
         private void GetPlayerTripSummary(DateTime fromDate, DateTime toDate)
@@ -949,7 +990,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #endregion
     }
-
+    
     //TODO : Cache can be used like this. Can discuss for that? 
     public class CacheTripSummaryView
     {
