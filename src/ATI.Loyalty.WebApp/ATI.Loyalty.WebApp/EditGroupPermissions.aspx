@@ -122,16 +122,17 @@
 
         #ctl00_ContentPlaceHolder1_grdPrntBckt_ctl01_chkPrntchkdAll {
             /*height: 25px; 
-            width: 18px;*/ 
+            width: 18px;*/
             margin-left: 62px;
         }
 
         .SearchBtn {
             background-image: url('./Images/buttonView.png')
         }
+
         .btn-expnd {
             padding: .175rem .75rem !important;
-            vertical-align:top !important;
+            vertical-align: top !important;
         }
     </style>
 
@@ -143,40 +144,39 @@
 
         function checkAllGridRows(objRef) {
             var isParentChecked = $('#' + objRef.id)[0].checked;
-                
-                var consolidatedLength =  $("#<%=grdPrntBckt.ClientID%> input[class*='chkConsolidatedAtrr']:checkbox").length;
-                for ( var i = 0; i < consolidatedLength; i++ ) {
-                    //Check/uncheck all checkboxes in childgrid list according to main checkbox 
-                    var childChkBoxRef=$("#<%=grdPrntBckt.ClientID%> input[class*='chkConsolidatedAtrr']:checkbox")[i];
-                    checkChildAll(childChkBoxRef,isParentChecked);
+
+            var consolidatedLength = $("#<%=grdPrntBckt.ClientID%> input[class*='chkConsolidatedAtrr']:checkbox").length;
+            for (var i = 0; i < consolidatedLength; i++) {
+                //Check/uncheck all checkboxes in childgrid list according to main checkbox 
+                var childChkBoxRef = $("#<%=grdPrntBckt.ClientID%> input[class*='chkConsolidatedAtrr']:checkbox")[i];
+                checkChildAll(childChkBoxRef, isParentChecked);
+            }
+
+            //Check/uncheck all checkboxes in list according to main checkbox 
+            $("#<%=grdPrntBckt.ClientID %> tr").each(function (index, value) {
+                var checkboxId = $("#<%=grdPrntBckt.ClientID %> input[id*='chkPrntRow']:checkbox")[index].id;
+                     if (checkboxId != " ") {
+                         $("#" + checkboxId).prop("checked", isParentChecked);
+                     }
+                 });
+        }
+
+        function checkChildAll(objRef, isTrue) {
+            var parentRow = objRef.parentNode.parentNode.nextSibling;
+            var childTableId = $('#' + parentRow.id).find('table')[0].id;
+
+            $('#' + childTableId + ' tr').each(function (index, value) {
+                //Skip first(header) row
+                var $tds = $(this).find('td');
+                if ($tds[0].children.length >= 0) {
+                    var cntrdId = $tds[0].children[0].id;
+                    var cntrlType = $('#' + cntrdId).attr('type');
+                    if (cntrlType == "checkbox") {
+                        $("#" + cntrdId).prop("checked", isTrue);
+                    }
                 }
-
-                //Check/uncheck all checkboxes in list according to main checkbox 
-                 $("#<%=grdPrntBckt.ClientID %> tr").each(function (index, value) {
-                        var checkboxId=$("#<%=grdPrntBckt.ClientID %> input[id*='chkPrntRow']:checkbox")[index].id;
-                        if(checkboxId!=" ")
-                        {
-                            $("#" + checkboxId).prop("checked", isParentChecked);
-                        }
-                 });               
-            }
-
-       function checkChildAll(objRef, isTrue) {
-                var parentRow = objRef.parentNode.parentNode.nextSibling;
-                var childTableId = $('#' + parentRow.id).find('table')[0].id;
-
-                $('#' + childTableId + ' tr').each(function (index, value) {
-                    //Skip first(header) row
-                        var $tds = $(this).find('td');
-                        if ($tds[0].children.length >= 0) {
-                            var cntrdId = $tds[0].children[0].id;
-                            var cntrlType = $('#' + cntrdId).attr('type');
-                            if (cntrlType == "checkbox") {
-                                $("#" + cntrdId).prop("checked", isTrue);
-                            }
-                        }
-                });
-            }
+            });
+        }
 
 
         function ExpandCollapseBtnHide() {
@@ -238,22 +238,22 @@
 
             $('#' + childTable.id + ' tr').each(function (index, value) {
                 //Skip first(header) row
-                    countLoop++;
-                    var $tds = $(this).find('td');
-                    if ($tds[0].children.length >= 0) {
-                        var cntrdId = $tds[0].children[0].id;
-                        var cntrlType = $('#' + cntrdId).attr('type');
-                        if (cntrlType == "checkbox") {
-                            if ($('#' + cntrdId)[0].checked == false) {
-                                 //Header checkbox uncheck
-                                 $("#ctl00_ContentPlaceHolder1_grdPrntBckt_ctl01_chkPrntchkdAll").prop("checked", $('#' + cntrdId)[0].checked);
-                                countFalse++;
-                            }
-                            else {
-                                countTrue++;
-                            }
+                countLoop++;
+                var $tds = $(this).find('td');
+                if ($tds[0].children.length >= 0) {
+                    var cntrdId = $tds[0].children[0].id;
+                    var cntrlType = $('#' + cntrdId).attr('type');
+                    if (cntrlType == "checkbox") {
+                        if ($('#' + cntrdId)[0].checked == false) {
+                            //Header checkbox uncheck
+                            $("#ctl00_ContentPlaceHolder1_grdPrntBckt_ctl01_chkPrntchkdAll").prop("checked", $('#' + cntrdId)[0].checked);
+                            countFalse++;
+                        }
+                        else {
+                            countTrue++;
                         }
                     }
+                }
             });
 
             if (countFalse >= countTrue) {
@@ -273,9 +273,8 @@
         }
 
         function checkAll(objRef) {
-            
-            if(objRef.checked == false)
-            {
+
+            if (objRef.checked == false) {
                 $("#ctl00_ContentPlaceHolder1_grdPrntBckt_ctl01_chkPrntchkdAll").prop("checked", false);
             }
             var parentRow = objRef.parentNode.parentNode.nextSibling;
@@ -283,16 +282,25 @@
 
             $('#' + childTableId + ' tr').each(function (index, value) {
                 //Skip first(header) row
-                    var $tds = $(this).find('td');
-                    if ($tds[0].children.length >= 0) {
-                        var cntrdId = $tds[0].children[0].id;
-                        var cntrlType = $('#' + cntrdId).attr('type');
-                        if (cntrlType == "checkbox") {
-                            $("#" + cntrdId).prop("checked", $('#' + objRef.id)[0].checked);
-                        }
+                var $tds = $(this).find('td');
+                if ($tds[0].children.length >= 0) {
+                    var cntrdId = $tds[0].children[0].id;
+                    var cntrlType = $('#' + cntrdId).attr('type');
+                    if (cntrlType == "checkbox") {
+                        $("#" + cntrdId).prop("checked", $('#' + objRef.id)[0].checked);
                     }
+                }
             });
         }
+
+        function CallPopUp()
+        {
+           
+            var queryParam = "BrowseFile.aspx?adgroupid=" + <%= ddlUsergrp.SelectedValue%>;
+            showModelPopup('Browse File', queryParam , '', '', '', '100px');
+            return false;
+        }
+
 
 
     </script>
@@ -350,7 +358,7 @@
 
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
-              <div class="card card-outline card-info">
+            <div class="card card-outline card-info">
                 <div class="card-header">
                     <h3 class="card-title"><%=Localize("ScreenName") %></h3>
                     <div class="card-tools">
@@ -363,7 +371,7 @@
                 <div class="card-body">
                     <div class="row form-group">
                         <div class="col-2">
-                           <asp:Label runat="server" ID="lblUserId" Text="<%$ Resources: Lbl_UsrGrp %>" />
+                            <asp:Label runat="server" ID="lblUserId" Text="<%$ Resources: Lbl_UsrGrp %>" />
                             <asp:DropDownList ID="ddlUsergrp" runat="server" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlUsergrp_SelectedIndexChanged" AutoPostBack="True">
                             </asp:DropDownList>
                         </div>
@@ -483,7 +491,7 @@
 
                                         <div class="row">
                                             <div class="col-5 col-md-5">
-                                                 <span class="text-bold">Sites NOT Associated</span>
+                                                <span class="text-bold">Sites NOT Associated</span>
                                                 <asp:TextBox ID="txtSitesFilter" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="UnSelectedSearchList()" onsearch="UnSelectedSearchList()"
                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                 <asp:ListBox ID="LstNonselectedsites" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -512,7 +520,7 @@
                                             </div>
 
                                             <div class="col-5 col-md-5">
-                                                 <span class="text-bold">Sites Associated</span>
+                                                <span class="text-bold">Sites Associated</span>
                                                 <asp:TextBox ID="txtSelectedFilter" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="SelectedSearchList()" onsearch="SelectedSearchList()" MaxLength="80"
                                                     runat="server" placeholder="Search"></asp:TextBox>
                                                 <asp:ListBox ID="lstselectedSites" runat="server" Height="200px" onchange="checkdefaultsitesetting();" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
@@ -523,7 +531,7 @@
                                     <asp:Panel runat="server" Visible="false" ID="tdloc">
                                         <div class="row">
                                             <div class="col-5 col-md-5">
-                                                 <span class="text-bold">NOT Associated</span>
+                                                <span class="text-bold">NOT Associated</span>
                                                 <asp:TextBox ID="txtFilterLoc" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="UnLocSelectedSearchList()" onsearch="UnLocSelectedSearchList()"
                                                     MaxLength="80" runat="server" placeholder="Search"></asp:TextBox>
                                                 <asp:ListBox ID="LstNonSelectedLocation" runat="server" Height="200px" CssClass="form-control form-control-sm border-top-0" DataTextField="Name" DataValueField="Id" SelectionMode="Multiple"></asp:ListBox>
@@ -552,7 +560,7 @@
                                             </div>
 
                                             <div class="col-5 col-md-5">
-                                                 <span class="text-bold">Associated</span>
+                                                <span class="text-bold">Associated</span>
                                                 <asp:TextBox ID="txtFilterSlctdLoc" TextMode="Search" CssClass="form-control form-control-sm" onkeyup="LocSelectedSearchList()" onsearch="LocSelectedSearchList()" MaxLength="80"
                                                     runat="server" placeholder="Search"></asp:TextBox>
                                                 <asp:ListBox ID="LstSelectedLocation" runat="server" Height="200px" onchange="checkdefaultsitesetting();" CssClass="form-control form-control-sm border-top-0" SelectionMode="Multiple" DataTextField="Name" DataValueField="Id"></asp:ListBox>
@@ -580,11 +588,11 @@
 
                                     <div id="tdBucketAssociation" runat="server" visible="false">
 
-                                         <div class="row">
+                                        <div class="row">
                                             <div class="form-group col-4 col-md-4">
-                                            <asp:Panel ID="p1" runat="server" DefaultButton="btnPrmsnSrch">
-                                                <asp:TextBox ID="txtBcktPrmsnFltr" runat="server" CssClass="form-control form-control-sm" AutoCompleteType="Search" MaxLength="50" TextMode="Search" Placeholder="Search">
-                                                </asp:TextBox>
+                                                <asp:Panel ID="p1" runat="server" DefaultButton="btnPrmsnSrch">
+                                                    <asp:TextBox ID="txtBcktPrmsnFltr" runat="server" CssClass="form-control form-control-sm" AutoCompleteType="Search" MaxLength="50" TextMode="Search" Placeholder="Search">
+                                                    </asp:TextBox>
                                                 </asp:Panel>
                                             </div>
 
@@ -594,7 +602,7 @@
                                         </div>
 
                                         <div class="row">
-                                            <div class="form-group col-12 col-md-12 scroll-y" style="height:500px;">
+                                            <div class="form-group col-12 col-md-12 scroll-y" style="height: 500px;">
                                                 <asp:UpdatePanel ID="updtePnlBcktAsstn" runat="server">
                                                     <ContentTemplate>
                                                         <asp:GridView ID="grdPrntBckt" runat="server" DataKeyNames="BucketViewId" Width="100%" GridLines="None"
@@ -634,7 +642,7 @@
                                                                     </ItemTemplate>
                                                                 </asp:TemplateField>
                                                             </Columns>
-                                                            <emptydatarowstyle forecolor="Red" HorizontalAlign="Center" Font-Size="Medium"/>
+                                                            <EmptyDataRowStyle ForeColor="Red" HorizontalAlign="Center" Font-Size="Medium" />
                                                         </asp:GridView>
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>
@@ -642,7 +650,7 @@
                                         </div>
                                     </div>
 
-                                     <div class="row">
+                                    <div class="row">
                                         <div class="form-group col-12 col-md-12 text-center">
                                             <asp:Label ID="lblMessage" runat="server"></asp:Label>
                                         </div>
@@ -650,31 +658,41 @@
 
                                 </div>
 
-                                <div class="card-footer text-right">
+                                <div class="card-footer ">
                                     <asp:Panel runat="server" ID="pnltdfns" Visible="false">
-                                        <asp:Button ID="btnEditFunSave" runat="server" OnClick="btnEditFunSave_click" CssClass="btn btn-sm btn-info" OnClientClick="setReloadFalse();" Text="<%$ Resources: Btn_Save %>" />
-                                        <asp:Button ID="btnEditFunCancel" runat="server" OnClick="btnEditFunCancel_click" CssClass="btn btn-sm btn-secondary" Text="<%$ Resources: Btn_Cancel %>" />
+                                        <div class="row form-group">
+                                            <div class="col text-left">
+                                                <asp:Button ID="btnImportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClientClick="return CallPopUp()" Text="<%$ Resources: BtnImportPermissions %>" />
+                                                <asp:Button ID="btnExportPermissions" runat="server" CssClass="btn btn-sm btn-info " OnClick="btnExportPermissions_Click" Text="<%$ Resources: BtnExportPermissions %>" />
+                                                <asp:LinkButton ID="lbDownloadSampleXls" runat="server" Font-Underline="true" OnClick="lbDownloadSampleXls_Click" Text="<%$ Resources: DownloadSample %>"></asp:LinkButton>
+                                            </div>
+                                            <div class="col text-right">
+                                                <asp:Button ID="btnEditFunSave" runat="server" OnClick="btnEditFunSave_click" CssClass="btn btn-sm btn-info " OnClientClick="setReloadFalse();" Text="<%$ Resources: Btn_Save %>" />
+                                                <asp:Button ID="btnEditFunCancel" runat="server" OnClick="btnEditFunCancel_click" CssClass="btn btn-sm btn-secondary" Text="<%$ Resources: Btn_Cancel %>" />
+                                            </div>
+                                        </div>
+
                                     </asp:Panel>
 
-                                    <asp:Panel runat="server" ID="pnltdsites" Visible="false">
+                                    <asp:Panel runat="server" ID="pnltdsites" Visible="false" CssClass="text-right">
                                         <asp:Button ID="BtnSaveSites" runat="server" Text="<%$ Resources: Btn_Save %>" CssClass="btn-sm btn btn-info" OnClick="BtnSaveSites_Click" />
                                         <asp:Button ID="btnCancelSites" runat="server" Text="<%$ Resources: Btn_Cancel %>" CssClass="btn-sm btn btn-secondary"
                                             OnClick="btnCancelSites_Click" />
                                     </asp:Panel>
 
-                                    <asp:Panel runat="server" ID="pnltdloc" Visible="false">
+                                    <asp:Panel runat="server" ID="pnltdloc" Visible="false" CssClass="text-right">
                                         <asp:Button ID="BtnSaveLocation" runat="server" Text="<%$ Resources: Btn_Save %>" CssClass="btn btn-sm btn-info"
                                             OnClick="BtnSaveLocation_Click" />
                                         <asp:Button ID="BtnCancelLocation" runat="server" Text="<%$ Resources: Btn_Cancel %>" CssClass="btn btn-sm btn-secondary"
                                             OnClick="BtnCancelLocation_Click" />
                                     </asp:Panel>
 
-                                    <asp:Panel runat="server" ID="pnltdCopyPermissions" Visible="false">
+                                    <asp:Panel runat="server" ID="pnltdCopyPermissions" Visible="false" CssClass="text-right">
                                         <asp:Button ID="btnSave" runat="server" Text="<%$ Resources: Btn_Save %>" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" />
                                         <asp:Button ID="btnCancel" runat="server" Text="<%$ Resources: Btn_Cancel %>" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" />
                                     </asp:Panel>
 
-                                    <asp:Panel runat="server" ID="pnltdBucketAssociation" Visible="false">
+                                    <asp:Panel runat="server" ID="pnltdBucketAssociation" Visible="false" CssClass="text-right">
                                         <asp:Button ID="btnPrmsnSave" runat="server" Text="<%$ Resources: Btn_Save %>" OnClick="btnPrmsnSave_Click" CssClass="btn btn-sm btn-info" />
                                         <asp:Button ID="btnBcktCancel" runat="server" Text="<%$ Resources: Btn_Cancel %>" CssClass="btn btn-sm btn-secondary" OnClick="btnBcktCancel_Click" />
                                     </asp:Panel>
@@ -718,65 +736,65 @@
     </script>
 
     <script type="text/javascript" language="javascript">
-                        function UnSelectedSearchList() {
+        function UnSelectedSearchList() {
 
-                var selectionEl = document.getElementById('<%= LstNonselectedsites.ClientID %>');
-                var tb = document.getElementById('<%= txtSitesFilter.ClientID %>');
-                var str = tb.value;
-                str = str.toLowerCase();
-                // cache the jQuery object of the <select> element
-                var $el = $(selectionEl);
-                if (!$el.data("options")) {
-                    // cache all the options inside the <select> element for easy recover
-                    $el.data("options", $el.find("option").clone());
-                }
-                var newOptions = $el.data("options").filter(function () {
-                    var text = $(this).text();
-                    text = text.toLowerCase();
-                    return text.match(str);
-                });
-                $el.empty().append(newOptions);
-            };
+            var selectionEl = document.getElementById('<%= LstNonselectedsites.ClientID %>');
+                            var tb = document.getElementById('<%= txtSitesFilter.ClientID %>');
+            var str = tb.value;
+            str = str.toLowerCase();
+            // cache the jQuery object of the <select> element
+            var $el = $(selectionEl);
+            if (!$el.data("options")) {
+                // cache all the options inside the <select> element for easy recover
+                $el.data("options", $el.find("option").clone());
+            }
+            var newOptions = $el.data("options").filter(function () {
+                var text = $(this).text();
+                text = text.toLowerCase();
+                return text.match(str);
+            });
+            $el.empty().append(newOptions);
+        };
 
-            function SelectedSearchList() {
+        function SelectedSearchList() {
 
-                var selectionEl = document.getElementById('<%= lstselectedSites.ClientID %>');
+            var selectionEl = document.getElementById('<%= lstselectedSites.ClientID %>');
                 var tb = document.getElementById('<%= txtSelectedFilter.ClientID %>');
-                var str = tb.value;
-                str = str.toLowerCase();
-                // cache the jQuery object of the <select> element
-                var $el = $(selectionEl);
-                if (!$el.data("options")) {
-                    // cache all the options inside the <select> element for easy recover
-                    $el.data("options", $el.find("option").clone());
-                }
-                var newOptions = $el.data("options").filter(function () {
-                    var text = $(this).text();
-                    text = text.toLowerCase();
-                    return text.match(str);
-                });
-                $el.empty().append(newOptions);
-            };
+            var str = tb.value;
+            str = str.toLowerCase();
+            // cache the jQuery object of the <select> element
+            var $el = $(selectionEl);
+            if (!$el.data("options")) {
+                // cache all the options inside the <select> element for easy recover
+                $el.data("options", $el.find("option").clone());
+            }
+            var newOptions = $el.data("options").filter(function () {
+                var text = $(this).text();
+                text = text.toLowerCase();
+                return text.match(str);
+            });
+            $el.empty().append(newOptions);
+        };
 
-            function UnLocSelectedSearchList() {
+        function UnLocSelectedSearchList() {
 
-                var selectionEl = document.getElementById('<%= LstNonSelectedLocation.ClientID %>');
+            var selectionEl = document.getElementById('<%= LstNonSelectedLocation.ClientID %>');
                 var tb = document.getElementById('<%= txtFilterLoc.ClientID %>');
-                var str = tb.value;
-                str = str.toLowerCase();
-                // cache the jQuery object of the <select> element
-                var $el = $(selectionEl);
-                if (!$el.data("options")) {
-                    // cache all the options inside the <select> element for easy recover
-                    $el.data("options", $el.find("option").clone());
-                }
-                var newOptions = $el.data("options").filter(function () {
-                    var text = $(this).text();
-                    text = text.toLowerCase();
-                    return text.match(str);
-                });
-                $el.empty().append(newOptions);
-            };
+            var str = tb.value;
+            str = str.toLowerCase();
+            // cache the jQuery object of the <select> element
+            var $el = $(selectionEl);
+            if (!$el.data("options")) {
+                // cache all the options inside the <select> element for easy recover
+                $el.data("options", $el.find("option").clone());
+            }
+            var newOptions = $el.data("options").filter(function () {
+                var text = $(this).text();
+                text = text.toLowerCase();
+                return text.match(str);
+            });
+            $el.empty().append(newOptions);
+        };
 
         function LocSelectedSearchList() {
 

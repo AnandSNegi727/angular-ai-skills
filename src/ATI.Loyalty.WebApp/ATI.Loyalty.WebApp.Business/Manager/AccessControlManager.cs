@@ -91,10 +91,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="blGlobalPrivilagr">if set to <c>true</c> [bl global privilagr].</param>
         /// <param name="functionCategoryId">The function category identifier.</param>
         /// <returns></returns>
-        public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null)
+        public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null, bool? isExport = null)
         {
             DataSet dsADGroup = new DataSet();
-            dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId);
+            dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId,isExport);
             return dsADGroup;
         }
 
@@ -105,9 +105,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="FunctionList">The function list.</param>
         /// <param name="updatedBy">The updated by.</param>
         /// <returns></returns>
-        public bool createFunctionGroup(long GroupId, string FunctionList, string updatedBy)
+        public bool createFunctionGroup(DataTable dtFunctionGroup,string updatedBy)
         {
-            return _accessControlDAL.createFunctionGroup(GroupId, FunctionList, updatedBy);
+            return _accessControlDAL.createFunctionGroup(dtFunctionGroup, updatedBy);
         }
 
         /// <summary>

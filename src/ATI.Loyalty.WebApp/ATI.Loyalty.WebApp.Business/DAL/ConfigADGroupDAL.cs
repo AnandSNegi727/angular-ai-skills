@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ATI.Loyalty.WebApp.Entity;
 using System.Data.Common;
 using Microsoft.Practices.EnterpriseLibrary.Data;
@@ -12,6 +10,9 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using static System.Reflection.MethodBase;
 using ATI.Loyalty.WebApp.Business;
+using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
+using System.Transactions;
+using System.Data.SqlClient;
 
 namespace ATI.Loyalty.WebApp.BUSINESS
 {
@@ -186,37 +187,51 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <summary>
         /// Saves the ad group property list.
         /// </summary>
-        /// <param name="ADGroupID">The ad group identifier.</param>
-        /// <param name="PropertyIDs">The property i ds.</param>
-        /// <param name="UpdatedBy">The updated by.</param>
-        /// <param name="DefaultPropertyID">The default property identifier.</param>
+        /// <param name="dtADGroup">datatable containg all the ADGroups to be saved</param>
+        /// <param name="isBulk">determines whether this is a bulk operation</param>
+        /// <param name="createdBy"> user who created it</param>
+        /// <param name="isUpdate">determines if newly created or updated</param>
         /// <returns></returns>
-        public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
+        public Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            SqlDatabase database = new SqlDatabase(db.ConnectionString);
             logger = new LogDAL();
-            DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins");
             int ret = 0;
-
-            db.AddInParameter(dbCommand, "ADGroupId", DbType.Int64, ADGroupID);
-            db.AddInParameter(dbCommand, "SiteIds", DbType.String, PropertyIDs);
-            db.AddInParameter(dbCommand, "CreatedBy", DbType.String, UpdatedBy);
-            if (DefaultPropertyID > 0)
-            {
-                db.AddInParameter(dbCommand, "DefaultSiteId", DbType.Int32, DefaultPropertyID);
-            }
+            long identityValue=-1;
+            string errorMessage = string.Empty;
             try
             {
-                ret = db.ExecuteNonQuery(dbCommand);
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_X_ADGroupSiteXref_ins"))
+                    {
+                        database.AddInParameter(dbCommand, "ADGroup", SqlDbType.Structured, dtADGroup);
+                        database.AddInParameter(dbCommand, "Isbulk", DbType.Boolean, isBulk);
+                        database.AddInParameter(dbCommand, "IsUpdate", DbType.Boolean, isUpdate);
+                        database.AddInParameter(dbCommand, "CreatedBy", DbType.String, createdBy);
+                        db.AddOutParameter(dbCommand, "ADGroupId", DbType.Int16, 1);
+
+                        ret = database.ExecuteNonQuery(dbCommand);
+                        string output = database.GetParameterValue(dbCommand, "ADGroupId").ToString();
+                        identityValue =Convert.ToInt64( output);
+                        scope.Complete();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                errorMessage = ex.Message;
+
             }
             catch (Exception ex)
             {
                 logger.InsertLog("ConfigADGroupDAL", "SaveADGroupPropertyList", ex);
-                return false;
+                return Tuple.Create(identityValue, errorMessage);
             }
 
-            return (ret > 0);
+            return Tuple.Create(identityValue, errorMessage);
         }
 
         /// <summary>

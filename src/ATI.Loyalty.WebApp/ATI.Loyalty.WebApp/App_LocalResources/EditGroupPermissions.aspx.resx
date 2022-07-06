@@ -120,6 +120,12 @@
   <data name="AdGroupNotExist" xml:space="preserve">
     <value>No Data Exist for Selected AdGroup:</value>
   </data>
+  <data name="BtnExportPermissions" xml:space="preserve">
+    <value>Export Permissions</value>
+  </data>
+  <data name="BtnImportPermissions" xml:space="preserve">
+    <value>Import Permissions</value>
+  </data>
   <data name="Btn_Bucket_Perm" xml:space="preserve">
     <value>Edit Bucket Associations</value>
   </data>
@@ -155,6 +161,9 @@
   </data>
   <data name="Copy_Persmission_SuccessMsg" xml:space="preserve">
     <value>Permission saved successfully for user group :</value>
+  </data>
+  <data name="DownloadSample" xml:space="preserve">
+    <value>Download Sample</value>
   </data>
   <data name="Dv_Ctrgry" xml:space="preserve">
     <value>Category:</value>
