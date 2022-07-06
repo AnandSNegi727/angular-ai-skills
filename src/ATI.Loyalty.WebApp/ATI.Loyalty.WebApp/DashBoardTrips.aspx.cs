@@ -21,11 +21,17 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Common;
+using Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO;
+using System.Web.UI.HtmlControls;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardTrips : System.Web.UI.Page
     {
+        //TO-DO --- Development is in progress , not removing commented and unused code once done , will remove unused and commented code
+
         #region Variable Declaration
         List<string> StringLabel = new List<string>();
         List<string> SelectedParameters = null;
@@ -44,14 +50,14 @@ namespace ATI.Loyalty.WebApp
                     ? ViewState["UniPromoBucketViewName"].ToString()
                     : null;
             set => ViewState["UniPromoBucketViewName"] = value;
-        }       
+        }
         protected string TierPointBucketViewName
         {
             get => (ViewState["TierPointBucketViewName"] != null)
                    ? ViewState["TierPointBucketViewName"].ToString()
                    : null;
             set => ViewState["TierPointBucketViewName"] = value;
-        }       
+        }
 
         protected LifeToTripHistory _totalTripDetails
         {
@@ -59,6 +65,14 @@ namespace ATI.Loyalty.WebApp
                     ? (LifeToTripHistory)ViewState["LifeToTripHistory"]
                     : null;
             set => ViewState["LifeToTripHistory"] = value;
+        }
+
+        protected TripCardDetails _tripCardDetails
+        {
+            get => (ViewState["TripCardDetails"] != null)
+                    ? (TripCardDetails)ViewState["TripCardDetails"]
+                    : null;
+            set => ViewState["TripCardDetails"] = value;
         }
 
         protected int _ratingIndex
@@ -131,6 +145,9 @@ namespace ATI.Loyalty.WebApp
         }
 
         private const string DATE_FORMAT = "MM/dd/yyyy";
+        private const string BTNCSS = "btn bg-olive";
+        private const string BTNCSS_ACTIVE = "btn bg-olive active";
+        private const string CLASS = "class";
         #endregion
 
         #region Property Declaration
@@ -160,7 +177,6 @@ namespace ATI.Loyalty.WebApp
             if (Session["UserSessionData"] == null)
                 Response.Redirect("Login.aspx");
             if (Session["GROUPPERMISSIONS"] == null) { Response.Redirect("Login.aspx"); }
-           
             try
             {
                 playerID = Convert.ToInt64(Session["PlayerId"]);
@@ -168,10 +184,11 @@ namespace ATI.Loyalty.WebApp
                 if (!Page.IsPostBack)
                 {
                     btnDateTripHistry.AddCssClass("active");
-                    BindDateRange();
-                    BindBucket();
-                    BindAllTripDataWithBuckets();
+                    //BindDateRange();
+                    //BindBucket();
+                    //BindAllTripDataWithBuckets();
 
+                    BindAllDataForTripRatings();
                     //New new stuff
                     if (viewGraph2() > 0)
                     {
@@ -185,9 +202,9 @@ namespace ATI.Loyalty.WebApp
                     }
                     PopulateLineChart();
                     checkAllParameter();
-                }                
+                }
                 DisplayPropertyName();
-                if(Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]) == true)
+                if (Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]) == true)
                 {
                     tripHistryTab_Click(btnPlyrTrpHstry, null);
                 }
@@ -200,7 +217,7 @@ namespace ATI.Loyalty.WebApp
 
         private void LoadUniversalTierBucketViewName()
         {
-            if(string.IsNullOrWhiteSpace(UniPromoBucketViewName))
+            if (string.IsNullOrWhiteSpace(UniPromoBucketViewName))
             {
                 UniPromoBucketViewName = GetUniversalPromoBucketViewName();
             }
@@ -225,7 +242,8 @@ namespace ATI.Loyalty.WebApp
                 hidTripNumber.Value = para[0];
                 hidPropertyID.Value = para[1];
 
-                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(playerID, Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
+                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(109172, 5, 1, DateTime.Now, new List<Properties>(), new List<RatingIds>());
+                //DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(playerID, Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
                 if (ds != null)
                 {
                     if (ds.Tables.Count > 0)
@@ -301,11 +319,11 @@ namespace ATI.Loyalty.WebApp
             var dataSource = Enum.GetValues(typeof(DateFilter))
                                                     .Cast<DateFilter>()
                                                     .ToDictionary(i => (int)i, i => string.Concat(i.ToString().Select(x => Char.IsUpper(x) ? " " + x : x.ToString())));
-            ddlLtdTripsDateRange.DataSource = dataSource;
-            ddlLtdTripsDateRange.DataTextField = "Value";
-            ddlLtdTripsDateRange.DataValueField = "Key";
-            ddlLtdTripsDateRange.DataBind();
-            ddlLtdTripsDateRange.SelectedValue = Convert.ToString((int)DateFilter.LTD);
+            //ddlLtdTripsDateRange.DataSource = dataSource;
+            //ddlLtdTripsDateRange.DataTextField = "Value";
+            //ddlLtdTripsDateRange.DataValueField = "Key";
+            //ddlLtdTripsDateRange.DataBind();
+            //ddlLtdTripsDateRange.SelectedValue = Convert.ToString((int)DateFilter.LTD);
 
 
             ddlPreSetView.DataSource = dataSource;
@@ -373,13 +391,13 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void ddlPreSetView_SelectedIndexChanged1(object sender, EventArgs e)
-        {
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "changeDisplay", "DisplayRefresh();", true);
-            dvCustomStrtDateChart.Visible = dvCustomEndDateChart.Visible = ddlLtdTripsDateRange.SelectedItem.Text.Trim().Equals(DateFilter.Custom.ToString(), StringComparison.InvariantCultureIgnoreCase);
-            if (viewGraph2() == 0) getGraph();
+        //protected void ddlPreSetView_SelectedIndexChanged1(object sender, EventArgs e)
+        //{
+        //    //ScriptManager.RegisterStartupScript(Page, this.GetType(), "changeDisplay", "DisplayRefresh();", true);
+        //    dvCustomStrtDateChart.Visible = dvCustomEndDateChart.Visible = ddlLtdTripsDateRange.SelectedItem.Text.Trim().Equals(DateFilter.Custom.ToString(), StringComparison.InvariantCultureIgnoreCase);
+        //    if (viewGraph2() == 0) getGraph();
 
-        }
+        //}
         /// <summary>
         /// Handles the Click event of the btnLineGraph control.
         /// </summary>
@@ -678,198 +696,198 @@ namespace ATI.Loyalty.WebApp
 
         #region "Life To Date Trip And Chart Functions"
 
-        private void BindAllTripDataWithBuckets()
-        {
-            try
-            {
-                short defaultPrecision = 2;
-                long playerID = Convert.ToInt64(Session["PlayerId"]);
-                (DateTime? startDate, DateTime? endDate) = GetStartEndDateTime(Convert.ToInt32(ddlLtdTripsDateRange.SelectedValue));
-                (int loginPropertyId, string timeZone) = GetTimeZoneAndLoginPropertyID();
-                int.TryParse(Session["LoginUserId"]?.ToString(), out var userId);
-                var propertyDateTime = WebAppPageHelper.GetPropertyDateTime(loginPropertyId);
-                DataSet dataset = objTripManager.GetAllTripHistoryWithBuckets(playerID, startDate, endDate, GetSelectedBuckets(), userId, propertyDateTime, this.GetAdGroupList());
+        //private void BindAllTripDataWithBuckets()
+        //{
+        //    try
+        //    {
+        //        short defaultPrecision = 2;
+        //        long playerID = Convert.ToInt64(Session["PlayerId"]);
+        //        (DateTime? startDate, DateTime? endDate) = GetStartEndDateTime(Convert.ToInt32(ddlLtdTripsDateRange.SelectedValue));
+        //        (int loginPropertyId, string timeZone) = GetTimeZoneAndLoginPropertyID();
+        //        int.TryParse(Session["LoginUserId"]?.ToString(), out var userId);
+        //        var propertyDateTime = WebAppPageHelper.GetPropertyDateTime(loginPropertyId);
+        //        DataSet dataset = objTripManager.GetAllTripHistoryWithBuckets(playerID, startDate, endDate, GetSelectedBuckets(), userId, propertyDateTime, this.GetAdGroupList());
 
-                if (dataset.HasData(0))
-                {
-                    TripHistory tripHistory = new TripHistory
-                    {
-                        TripDetails = ConversionHelper.ConvertDataTableToList<TripDetails>(dataset.Tables[0]),
-                        BucketViewDetails = ConversionHelper.ConvertDataTableToList<BucketViewDetails>(dataset.Tables[1])
-                    };
+        //        if (dataset.HasData(0))
+        //        {
+        //            TripHistory tripHistory = new TripHistory
+        //            {
+        //                TripDetails = ConversionHelper.ConvertDataTableToList<TripDetails>(dataset.Tables[0]),
+        //                BucketViewDetails = ConversionHelper.ConvertDataTableToList<BucketViewDetails>(dataset.Tables[1])
+        //            };
 
-                    _lifeToTripBucketsHistory = new List<BucketViewDetails>();
+        //            _lifeToTripBucketsHistory = new List<BucketViewDetails>();
 
-                    var tripList = tripHistory.BucketViewDetails.GroupBy(p => p.TripNumber).ToList();
+        //            var tripList = tripHistory.BucketViewDetails.GroupBy(p => p.TripNumber).ToList();
 
-                    if (tripList != null)
-                    {
-                        foreach (var trip in tripList)
-                        {
-                            var lifeToTripBucketsHistory = new List<BucketViewDetails>();
-                            if (trip != null)
-                            {
-                                foreach (var bckt in trip)
-                                {
+        //            if (tripList != null)
+        //            {
+        //                foreach (var trip in tripList)
+        //                {
+        //                    var lifeToTripBucketsHistory = new List<BucketViewDetails>();
+        //                    if (trip != null)
+        //                    {
+        //                        foreach (var bckt in trip)
+        //                        {
 
-                                    if (!lifeToTripBucketsHistory.Any(b => b.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID))
-                                    {
-                                        BucketViewDetails viewDetails = new BucketViewDetails
-                                        {
-                                            TripNumber = bckt.TripNumber,
-                                            ConsolidatedOrDefaultBvID = bckt.ConsolidatedOrDefaultBvID,
-                                            BucketViewDisplayName = bckt.BucketViewDisplayName,
-                                            BucketViewName = bckt.BucketViewName,
-                                            DataPrecision = bckt.DataPrecision,
-                                            CurrencySymbol = tripHistory.BucketViewDetails.FirstOrDefault(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber && !string.IsNullOrEmpty(x.CurrencySymbol))?.CurrencySymbol,
-                                            PromoAdjusted = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoAdjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            PromoBalanceUsed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoBalanceUsed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            Earning = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            Adjusted = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            TierPoints = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.TierPoints), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            CompRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.CompRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            PrizeRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PrizeRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            BucketAwardsRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.BucketAwardsRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            PointEarned = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning) + tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
-                                            BucketCategory = string.IsNullOrEmpty(bckt.BucketCategory) ? bckt.BucketCategory : bckt.BucketCategory.Trim()
-                                        };
-                                        lifeToTripBucketsHistory.Add(viewDetails);
-                                    }
+        //                            if (!lifeToTripBucketsHistory.Any(b => b.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID))
+        //                            {
+        //                                BucketViewDetails viewDetails = new BucketViewDetails
+        //                                {
+        //                                    TripNumber = bckt.TripNumber,
+        //                                    ConsolidatedOrDefaultBvID = bckt.ConsolidatedOrDefaultBvID,
+        //                                    BucketViewDisplayName = bckt.BucketViewDisplayName,
+        //                                    BucketViewName = bckt.BucketViewName,
+        //                                    DataPrecision = bckt.DataPrecision,
+        //                                    CurrencySymbol = tripHistory.BucketViewDetails.FirstOrDefault(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber && !string.IsNullOrEmpty(x.CurrencySymbol))?.CurrencySymbol,
+        //                                    PromoAdjusted = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoAdjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    PromoBalanceUsed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PromoBalanceUsed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    Earning = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    Adjusted = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    TierPoints = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.TierPoints), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    CompRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.CompRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    PrizeRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.PrizeRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    BucketAwardsRedeemed = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.BucketAwardsRedeemed), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    PointEarned = GetFormattedAmount(tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Earning) + tripHistory.BucketViewDetails.Where(x => x.ConsolidatedOrDefaultBvID == bckt.ConsolidatedOrDefaultBvID && x.TripNumber == bckt.TripNumber).Sum(xy => xy.Adjusted), string.IsNullOrEmpty(bckt.DataPrecision.ToString()) ? defaultPrecision : bckt.DataPrecision),
+        //                                    BucketCategory = string.IsNullOrEmpty(bckt.BucketCategory) ? bckt.BucketCategory : bckt.BucketCategory.Trim()
+        //                                };
+        //                                lifeToTripBucketsHistory.Add(viewDetails);
+        //                            }
 
-                                }
-                            }
+        //                        }
+        //                    }
 
-                            _lifeToTripBucketsHistory.AddRange(lifeToTripBucketsHistory);
-                        }
-                    }
+        //                    _lifeToTripBucketsHistory.AddRange(lifeToTripBucketsHistory);
+        //                }
+        //            }
 
-                    #region //Total trip history calculation
+        //            #region //Total trip history calculation
 
-                    decimal profitability = 0;
-                    short profitabilityAmountPrecision = 0;
-                    string profitabilitySelectedCurrencySymbol = string.Empty;
-                    var firstTrip = tripHistory?.TripDetails?.FirstOrDefault();
-                    if (firstTrip != null)
-                    {
-                        profitability = firstTrip.Profitability;
-                        profitabilityAmountPrecision = firstTrip.ProfitabilityAmountPrecision;
-                        profitabilitySelectedCurrencySymbol = firstTrip.ProfitabilitySelectedCurrencySymbol;
-                    }
-
-
-
-                    var bucketViewGroup = _lifeToTripBucketsHistory.GroupBy(lf => lf.ConsolidatedOrDefaultBvID).ToList();
-
-                    var bucketViewListMain = new List<BucketViewDetails>();
-                    if (bucketViewGroup != null)
-                    {
-                        foreach (var bckt in bucketViewGroup)
-                        {
-                            List<BucketViewDetails> result = bckt.ToList<BucketViewDetails>();
-                            var models = new BucketViewDetails()
-                            {
-                                TripNumber = result.FirstOrDefault().TripNumber,
-                                ConsolidatedOrDefaultBvID = bckt.FirstOrDefault().ConsolidatedOrDefaultBvID,
-                                BucketViewDisplayName = bckt.FirstOrDefault().BucketViewDisplayName,
-                                BucketViewName = bckt.FirstOrDefault().BucketViewName,
-                                DataPrecision = bckt.FirstOrDefault().DataPrecision,
-                                CurrencySymbol = bckt.FirstOrDefault().CurrencySymbol,
-                                PromoAdjusted = bckt.Sum(b => b.PromoAdjusted),
-                                PromoBalanceUsed = bckt.Sum(b => b.PromoBalanceUsed),
-                                Earning = bckt.Sum(b => b.Earning),
-                                Adjusted = bckt.Sum(b => b.Adjusted),
-                                TierPoints = bckt.Sum(b => b.TierPoints),
-                                CompRedeemed = bckt.Sum(b => b.CompRedeemed),
-                                PrizeRedeemed = bckt.Sum(b => b.PrizeRedeemed),
-                                BucketAwardsRedeemed = bckt.Sum(b => b.BucketAwardsRedeemed),
-                                PointEarned = bckt.Sum(b => b.PointEarned),
-                                BucketCategory = bckt.FirstOrDefault().BucketCategory,
-                            };
-
-                            bucketViewListMain.Add(models);
-                        }
-                    }
+        //            decimal profitability = 0;
+        //            short profitabilityAmountPrecision = 0;
+        //            string profitabilitySelectedCurrencySymbol = string.Empty;
+        //            var firstTrip = tripHistory?.TripDetails?.FirstOrDefault();
+        //            if (firstTrip != null)
+        //            {
+        //                profitability = firstTrip.Profitability;
+        //                profitabilityAmountPrecision = firstTrip.ProfitabilityAmountPrecision;
+        //                profitabilitySelectedCurrencySymbol = firstTrip.ProfitabilitySelectedCurrencySymbol;
+        //            }
 
 
-                    _totalTripDetails = new LifeToTripHistory
-                    {
-                        // Total Trip history details
-                        TotalTrips = tripHistory.TripDetails.Count(),
-                        TotalProperties = tripHistory.TripDetails.GroupBy(x => x.PropertyID).Select(y => y.First()).Count(),
-                        StartDate = tripHistory.TripDetails.Min(x => x.StartDate).ToShortDateString(),
-                        EndDate = tripHistory.TripDetails.Max(x => x.EndDate).ToShortDateString(),
-                        DaysPlayed = tripHistory.TripDetails.Sum(x => x.DaysPlayed),
-                        TheoWin = FormatUtility.GetFormattedAmount(tripHistory.TripDetails.Sum(x => x.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                        ActualWin = FormatUtility.GetFormattedAmount(tripHistory.TripDetails.Sum(x => x.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                        Profitability = FormatUtility.GetFormattedAmount(profitability, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                        ProfitabilityToolTip = FormatUtility.GetFormattedAmount(profitability, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol),
-                        PromoAdjusted = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.PromoAdjusted), Convert.ToInt16(bucketViewListMain.Where(p => p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
-                        PromoBalanceUsed = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.PromoBalanceUsed), Convert.ToInt16(bucketViewListMain.Where(p => p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
-                        TierPoints = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.TierPoints), Convert.ToInt16(bucketViewListMain.Where(t => t.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
-                        TripBucketViewDetails = bucketViewListMain
-                    };
 
-                    #endregion
+        //            var bucketViewGroup = _lifeToTripBucketsHistory.GroupBy(lf => lf.ConsolidatedOrDefaultBvID).ToList();
 
-                    #region //Single Trip history data
-                    //For Single Trip history use _singleTripDetails viewstate
+        //            var bucketViewListMain = new List<BucketViewDetails>();
+        //            if (bucketViewGroup != null)
+        //            {
+        //                foreach (var bckt in bucketViewGroup)
+        //                {
+        //                    List<BucketViewDetails> result = bckt.ToList<BucketViewDetails>();
+        //                    var models = new BucketViewDetails()
+        //                    {
+        //                        TripNumber = result.FirstOrDefault().TripNumber,
+        //                        ConsolidatedOrDefaultBvID = bckt.FirstOrDefault().ConsolidatedOrDefaultBvID,
+        //                        BucketViewDisplayName = bckt.FirstOrDefault().BucketViewDisplayName,
+        //                        BucketViewName = bckt.FirstOrDefault().BucketViewName,
+        //                        DataPrecision = bckt.FirstOrDefault().DataPrecision,
+        //                        CurrencySymbol = bckt.FirstOrDefault().CurrencySymbol,
+        //                        PromoAdjusted = bckt.Sum(b => b.PromoAdjusted),
+        //                        PromoBalanceUsed = bckt.Sum(b => b.PromoBalanceUsed),
+        //                        Earning = bckt.Sum(b => b.Earning),
+        //                        Adjusted = bckt.Sum(b => b.Adjusted),
+        //                        TierPoints = bckt.Sum(b => b.TierPoints),
+        //                        CompRedeemed = bckt.Sum(b => b.CompRedeemed),
+        //                        PrizeRedeemed = bckt.Sum(b => b.PrizeRedeemed),
+        //                        BucketAwardsRedeemed = bckt.Sum(b => b.BucketAwardsRedeemed),
+        //                        PointEarned = bckt.Sum(b => b.PointEarned),
+        //                        BucketCategory = bckt.FirstOrDefault().BucketCategory,
+        //                    };
 
-                    _singleTripDetails = new List<SingleTripHistory>();
+        //                    bucketViewListMain.Add(models);
+        //                }
+        //            }
 
-                    tripHistory.TripDetails?.ForEach(trip =>
-                    {
-                        SingleTripHistory objsingletrip = new SingleTripHistory
-                        {
-                            TripNumber = trip.Trip,
-                            PropertyID = trip.PropertyID,
-                            Property = trip.Property,
-                            StartDate = trip.StartDate.ToShortDateString(),
-                            EndDate = trip.EndDate.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : trip.EndDate.ToShortDateString(),
-                            DaysPlayed = trip.DaysPlayed,
-                            TheoWin = FormatUtility.GetFormattedAmount(trip.TheoWin, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                            ActualWin = FormatUtility.GetFormattedAmount(trip.ActualWin, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
-                            IsOfferRedmdNegtve = trip.OffersRedeemed < 0,
-                            OffersRedeemed = FormatUtility.GetFormattedAmount(trip.OffersRedeemed, defaultPrecision, trip.NonPromoOfferCurrency, IstrimExpected: true),
-                            TripStatus = trip.TripStatus,
-                            TripType = trip.TripType,
-                            IsPromoAdjustedNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoAdjusted < 0,
-                            PromoAdjusted = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoAdjusted ?? Convert.ToDecimal(0.00),
-                                                                             Convert.ToInt16(_lifeToTripBucketsHistory.Where(p => p.TripNumber == trip.Trip && p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
-                                                                             _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
-                                                                             IstrimExpected: true),
 
-                            IsPromoBlncdUsdNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoBalanceUsed < 0,
-                            PromoBalanceUsed = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoBalanceUsed ?? Convert.ToDecimal(0.00),
-                                                                             Convert.ToInt16(_lifeToTripBucketsHistory.Where(p => p.TripNumber == trip.Trip && p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
-                                                                             _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
-                                                                             IstrimExpected: true),
+        //            _totalTripDetails = new LifeToTripHistory
+        //            {
+        //                // Total Trip history details
+        //                TotalTrips = tripHistory.TripDetails.Count(),
+        //                TotalProperties = tripHistory.TripDetails.GroupBy(x => x.PropertyID).Select(y => y.First()).Count(),
+        //                StartDate = tripHistory.TripDetails.Min(x => x.StartDate).ToShortDateString(),
+        //                EndDate = tripHistory.TripDetails.Max(x => x.EndDate).ToShortDateString(),
+        //                DaysPlayed = tripHistory.TripDetails.Sum(x => x.DaysPlayed),
+        //                TheoWin = FormatUtility.GetFormattedAmount(tripHistory.TripDetails.Sum(x => x.TheoWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
+        //                ActualWin = FormatUtility.GetFormattedAmount(tripHistory.TripDetails.Sum(x => x.ActualWin), profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
+        //                Profitability = FormatUtility.GetFormattedAmount(profitability, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
+        //                ProfitabilityToolTip = FormatUtility.GetFormattedAmount(profitability, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol),
+        //                PromoAdjusted = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.PromoAdjusted), Convert.ToInt16(bucketViewListMain.Where(p => p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
+        //                PromoBalanceUsed = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.PromoBalanceUsed), Convert.ToInt16(bucketViewListMain.Where(p => p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
+        //                TierPoints = FormatUtility.GetFormattedAmount(bucketViewListMain.Sum(x => x.TierPoints), Convert.ToInt16(bucketViewListMain.Where(t => t.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision), bucketViewListMain.Where(x => !string.IsNullOrEmpty(x.CurrencySymbol) && x.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol, IstrimExpected: true),
+        //                TripBucketViewDetails = bucketViewListMain
+        //            };
 
-                            IsTierPntErnNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.TierPoints < 0,
-                            TierPointEarn = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.TierPoints ?? Convert.ToDecimal(0.00),
-                                                                             Convert.ToInt16(_lifeToTripBucketsHistory.Where(t => t.TripNumber == trip.Trip && t.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
-                                                                             _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
-                                                                             IstrimExpected: true),
+        //            #endregion
 
-                            BucketAwardsRedeemed = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip).FirstOrDefault()?.BucketAwardsRedeemed ?? Convert.ToDecimal(0.00),
-                        };
-                        _singleTripDetails.Add(objsingletrip);
-                    });
-                    _singleTripDetails = _singleTripDetails.OrderByDescending(x => x.TripNumber).ToList();
+        //            #region //Single Trip history data
+        //            //For Single Trip history use _singleTripDetails viewstate
 
-                    #endregion
-                }
-                else
-                {
-                    _totalTripDetails = null;
-                    _lifeToTripBucketsHistory = null;
-                    _singleTripDetails = null;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("BindAllTripDataWithBuckets", "DashBoardTrips", ex.ToString());
-            }
-        }
+        //            _singleTripDetails = new List<SingleTripHistory>();
+
+        //            tripHistory.TripDetails?.ForEach(trip =>
+        //            {
+        //                SingleTripHistory objsingletrip = new SingleTripHistory
+        //                {
+        //                    TripNumber = trip.Trip,
+        //                    PropertyID = trip.PropertyID,
+        //                    Property = trip.Property,
+        //                    StartDate = trip.StartDate.ToShortDateString(),
+        //                    EndDate = trip.EndDate.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : trip.EndDate.ToShortDateString(),
+        //                    DaysPlayed = trip.DaysPlayed,
+        //                    TheoWin = FormatUtility.GetFormattedAmount(trip.TheoWin, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
+        //                    ActualWin = FormatUtility.GetFormattedAmount(trip.ActualWin, profitabilityAmountPrecision, profitabilitySelectedCurrencySymbol, IstrimExpected: true),
+        //                    IsOfferRedmdNegtve = trip.OffersRedeemed < 0,
+        //                    OffersRedeemed = FormatUtility.GetFormattedAmount(trip.OffersRedeemed, defaultPrecision, trip.NonPromoOfferCurrency, IstrimExpected: true),
+        //                    TripStatus = trip.TripStatus,
+        //                    TripType = trip.TripType,
+        //                    IsPromoAdjustedNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoAdjusted < 0,
+        //                    PromoAdjusted = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoAdjusted ?? Convert.ToDecimal(0.00),
+        //                                                                     Convert.ToInt16(_lifeToTripBucketsHistory.Where(p => p.TripNumber == trip.Trip && p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
+        //                                                                     _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
+        //                                                                     IstrimExpected: true),
+
+        //                    IsPromoBlncdUsdNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoBalanceUsed < 0,
+        //                    PromoBalanceUsed = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.PromoBalanceUsed ?? Convert.ToDecimal(0.00),
+        //                                                                     Convert.ToInt16(_lifeToTripBucketsHistory.Where(p => p.TripNumber == trip.Trip && p.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
+        //                                                                     _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Promo", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
+        //                                                                     IstrimExpected: true),
+
+        //                    IsTierPntErnNegtve = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.TierPoints < 0,
+        //                    TierPointEarn = FormatUtility.GetFormattedAmount(_lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.TierPoints ?? Convert.ToDecimal(0.00),
+        //                                                                     Convert.ToInt16(_lifeToTripBucketsHistory.Where(t => t.TripNumber == trip.Trip && t.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.DataPrecision),
+        //                                                                     _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip && xc.BucketCategory.Equals("Tier", StringComparison.InvariantCultureIgnoreCase)).FirstOrDefault()?.CurrencySymbol,
+        //                                                                     IstrimExpected: true),
+
+        //                    BucketAwardsRedeemed = _lifeToTripBucketsHistory.Where(xc => xc.TripNumber == trip.Trip).FirstOrDefault()?.BucketAwardsRedeemed ?? Convert.ToDecimal(0.00),
+        //                };
+        //                _singleTripDetails.Add(objsingletrip);
+        //            });
+        //            _singleTripDetails = _singleTripDetails.OrderByDescending(x => x.TripNumber).ToList();
+
+        //            #endregion
+        //        }
+        //        else
+        //        {
+        //            _totalTripDetails = null;
+        //            _lifeToTripBucketsHistory = null;
+        //            _singleTripDetails = null;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ErrorLoggerDAL.ErrorLog("BindAllTripDataWithBuckets", "DashBoardTrips", ex.ToString());
+        //    }
+        //}
 
         private DateTime ValidateDate(string dateValue, out string errorString)
         {
@@ -906,12 +924,12 @@ namespace ATI.Loyalty.WebApp
                 lstValidBucketViews = bucketViewInfo;
             }
 
-            ddlBuckets.Items.Clear();
-            ddlBuckets.AppendDataBoundItems = true;
-            ddlBuckets.DataSource = lstValidBucketViews.OrderBy(x => x.DisplayName);
-            ddlBuckets.DataTextField = "DisplayName";
-            ddlBuckets.DataValueField = "Id";
-            ddlBuckets.DataBind();
+            //ddlBuckets.Items.Clear();
+            //ddlBuckets.AppendDataBoundItems = true;
+            //ddlBuckets.DataSource = lstValidBucketViews.OrderBy(x => x.DisplayName);
+            //ddlBuckets.DataTextField = "DisplayName";
+            //ddlBuckets.DataValueField = "Id";
+            //ddlBuckets.DataBind();
 
 
             lstValidBucketViews = lstValidBucketViews.OrderBy(x => x.DisplayName).ToList();
@@ -921,10 +939,10 @@ namespace ATI.Loyalty.WebApp
             ddlChartBuckets.DataValueField = "Id";
             ddlChartBuckets.DataBind();
 
-            foreach (ListItem bucket in ddlBuckets.Items)
-            {
-                bucket.Selected = true;
-            }
+            //foreach (ListItem bucket in ddlBuckets.Items)
+            //{
+            //    bucket.Selected = true;
+            //}
         }
 
         private List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> ValidateBucketViews(List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> bucketViewsList)
@@ -1074,6 +1092,12 @@ namespace ATI.Loyalty.WebApp
                     lifeToTrpHstry.Visible = true;
                     plyrTripHstry.Visible = false;
                     break;
+                case "btnActivityCharts":
+                    //Schedules
+                    btnDateTripHistry.AddCssClass("active");
+                    lifeToTrpHstry.Visible = true;
+                    plyrTripHstry.Visible = false;
+                    break;
                 case "btnPlyrTrpHstry":
                     //Agreements
                     btnPlyrTrpHstry.AddCssClass("active");
@@ -1098,7 +1122,9 @@ namespace ATI.Loyalty.WebApp
                 hidTripNumber.Value = para[0];
                 hidPropertyID.Value = para[1];
 
-                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
+                DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(109172, 5, 1, DateTime.Now, new List<Properties>(), new List<RatingIds>());
+
+                //DataSet ds = objTripManager.USP_UC_PL_TripHistory_TripRatingList(Convert.ToInt64(Session["PlayerId"]), Convert.ToInt64(hidTripNumber.Value), Convert.ToInt64(hidPropertyID.Value));
                 if (ds != null)
                 {
                     if (ds.Tables.Count > 0)
@@ -1130,14 +1156,14 @@ namespace ATI.Loyalty.WebApp
             catch { };
         }
 
-        protected void ddlLtdTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            dvCustomStrtDate.Visible = dvCustomEndDate.Visible = ddlLtdTripsDateRange.SelectedItem.Text.Trim().Equals(DateFilter.Custom.ToString(), StringComparison.InvariantCultureIgnoreCase);
-            if (!dvCustomStrtDate.Visible)
-            {
-                BindAllTripDataWithBuckets();
-            }
-        }
+        //protected void ddlLtdTripsDateRange_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    dvCustomStrtDate.Visible = dvCustomEndDate.Visible = ddlLtdTripsDateRange.SelectedItem.Text.Trim().Equals(DateFilter.Custom.ToString(), StringComparison.InvariantCultureIgnoreCase);
+        //    if (!dvCustomStrtDate.Visible)
+        //    {
+        //        BindAllTripDataWithBuckets();
+        //    }
+        //}
 
         private (DateTime?, DateTime?) GetStartEndDateTime(int selectedValue, bool isGraph = false)
         {
@@ -1173,8 +1199,8 @@ namespace ATI.Loyalty.WebApp
                     if (!isGraph)
                     {
                         //int year1 = DateTime.Now.Year;
-                        startDate = Convert.ToDateTime(txtStartDate.Text);  //new DateTime(year1, 1, 1);//ValidateDate(txtStartDateFilter.Text, out errorString);
-                        endDate = Convert.ToDateTime(txtEndDate.Text);      //new DateTime(year1, 1, 1);//ValidateDate(txtEndDateFilter.Text, out errorString);
+                        //startDate = Convert.ToDateTime(txtStartDate.Text);  //new DateTime(year1, 1, 1);//ValidateDate(txtStartDateFilter.Text, out errorString);
+                        //endDate = Convert.ToDateTime(txtEndDate.Text);      //new DateTime(year1, 1, 1);//ValidateDate(txtEndDateFilter.Text, out errorString);
                     }
                     else
                     {
@@ -1193,32 +1219,7 @@ namespace ATI.Loyalty.WebApp
             return (startDate, endDate);
         }
 
-        private List<BucketIds> GetSelectedBuckets()
-        {
-            List<BucketIds> selectedBuckets = new List<BucketIds>();
-            var bucketsSeleted = ddlBuckets.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
-            if (bucketsSeleted > 0)
-            {
-                foreach (ListItem item in ddlBuckets.Items)
-                {
-                    if (item.Selected)
-                    {
-                        BucketIds bucket = new BucketIds { BucketId = Convert.ToInt32(item.Value) };
-                        selectedBuckets.Add(bucket);
-                    }
-                }
-            }
-
-            //Seeded Buckets Add always 
-            BucketIds tierBctId = new BucketIds { BucketId = GetTierPromoBucketViewId() };
-            BucketIds prmoBcktId = new BucketIds { BucketId = PromoBucketViewId };
-            selectedBuckets.Add(tierBctId);
-            selectedBuckets.Add(prmoBcktId);
-
-
-            return selectedBuckets;
-        }
 
         private int GetPromoBucketViewID()
         {
@@ -1257,7 +1258,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
-            BindAllTripDataWithBuckets();
+            BindAllDataForTripRatings(true);
         }
 
         private string GetShortTimeZoneFormat(string timeZoneStandardName)
@@ -1382,6 +1383,413 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
+
+        #region "Trip Ratings"
+
+        private void BindAllDataForTripRatings(bool isSearch = false)
+        {
+            ResetTripRatingControls(isSearch);
+            BindPropertyGroup();
+            BindRatingTypes();
+            BindTripDetailCard(isSearch);
+            BindTripRatingCards(isSearch);
+        }
+
+        private void BindTripDetailCard(bool isSearch)
+        {
+            try
+            {
+                if (_tripCardDetails == null || isSearch)
+                {
+                    long playerId = Convert.ToInt64(Session["PlayerId"]);
+                    int? tripNumber = string.IsNullOrEmpty(txtTripNumber.Text) ? 0 : Convert.ToInt32(txtTripNumber.Text);
+                    int? ratingId = string.IsNullOrEmpty(txtRatingId.Text) ? 0 : Convert.ToInt32(txtRatingId.Text);
+                    DateTime? gamingDate = string.IsNullOrEmpty(txtGamingDate.Text) ? DateTime.Now : Convert.ToDateTime(txtGamingDate.Text);
+                    DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(playerId, tripNumber, ratingId, gamingDate, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
+
+                    if (dataset.HasData(0))
+                    {
+                        List<TripCard> tripCardDetails = ConversionHelper.ConvertDataTableToList<TripCard>(dataset.Tables[0]);
+                        List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[1]);
+
+
+                        TripCardDetails cardDetails = new TripCardDetails()
+                        {
+                            TripCardData = tripCardDetails,
+                            TripRatingPoint = ratingDataPoints,
+                        };
+
+                        _tripCardDetails = cardDetails;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void BindTripRatingCards(bool isSearch)
+        {
+            try
+            {
+                //For Single Trip history use _singleTripDetails viewstate
+
+                _singleTripDetails = new List<SingleTripHistory>()
+                {
+                    new SingleTripHistory()
+                    {
+                        TripNumber = 3,
+                        PropertyID = 1,
+                        Property = "Samshan",
+                        StartDate = DateTime.Now.ToShortDateString(),
+                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
+                        DaysPlayed = 20,
+                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
+                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
+                        IsOfferRedmdNegtve = true,
+                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
+                        TripStatus = "Open",
+                        TripType = "Baduta",
+                        IsPromoAdjustedNegtve = false,
+                        PromoAdjusted = "234",
+                        IsPromoBlncdUsdNegtve = true,
+                        PromoBalanceUsed = "686",
+                        IsTierPntErnNegtve = true,
+                        TierPointEarn = "3543",
+                        BucketAwardsRedeemed = 123,
+                    },
+                    new SingleTripHistory()
+                    {
+                        TripNumber = 4,
+                        PropertyID = 1,
+                        Property = "Samshan",
+                        StartDate = DateTime.Now.ToShortDateString(),
+                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
+                        DaysPlayed = 20,
+                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
+                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
+                        IsOfferRedmdNegtve = true,
+                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
+                        TripStatus = "Open",
+                        TripType = "Baduta",
+                        IsPromoAdjustedNegtve = false,
+                        PromoAdjusted = "234",
+                        IsPromoBlncdUsdNegtve = true,
+                        PromoBalanceUsed = "686",
+                        IsTierPntErnNegtve = true,
+                        TierPointEarn = "3543",
+                        BucketAwardsRedeemed = 123,
+                    },
+                    new SingleTripHistory()
+                    {
+                        TripNumber = 5,
+                        PropertyID = 1,
+                        Property = "Samshan",
+                        StartDate = DateTime.Now.ToShortDateString(),
+                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
+                        DaysPlayed = 20,
+                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
+                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
+                        IsOfferRedmdNegtve = true,
+                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
+                        TripStatus = "Open",
+                        TripType = "Baduta",
+                        IsPromoAdjustedNegtve = false,
+                        PromoAdjusted = "234",
+                        IsPromoBlncdUsdNegtve = true,
+                        PromoBalanceUsed = "686",
+                        IsTierPntErnNegtve = true,
+                        TierPointEarn = "3543",
+                        BucketAwardsRedeemed = 123,
+                    },
+                    new SingleTripHistory()
+                    {
+                        TripNumber = 6,
+                        PropertyID = 1,
+                        Property = "Samshan",
+                        StartDate = DateTime.Now.ToShortDateString(),
+                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
+                        DaysPlayed = 20,
+                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
+                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
+                        IsOfferRedmdNegtve = true,
+                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
+                        TripStatus = "Open",
+                        TripType = "Baduta",
+                        IsPromoAdjustedNegtve = false,
+                        PromoAdjusted = "234",
+                        IsPromoBlncdUsdNegtve = true,
+                        PromoBalanceUsed = "686",
+                        IsTierPntErnNegtve = true,
+                        TierPointEarn = "3543",
+                        BucketAwardsRedeemed = 123,
+                    },
+                };
+
+                _singleTripDetails = _singleTripDetails.OrderByDescending(x => x.TripNumber).ToList();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+        private void ResetTripRatingControls(bool isSearch)
+        {
+            if (!isSearch)
+            {
+                txtTripNumber.Text = String.Empty;
+                txtRatingId.Text = String.Empty;
+                txtGamingDate.Text = String.Empty;
+            }
+        }
+
+        private void BindPropertyGroup()
+        {
+            try
+            {
+                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+
+                ddlPropertyGroup.Items.Clear();
+                if (propertyGroups != null && propertyGroups.Count != 0)
+                {
+                    ddlPropertyGroup.DataSource = propertyGroups.OrderBy(p => p.Name);
+                    ddlPropertyGroup.DataTextField = "Name";
+                    ddlPropertyGroup.DataValueField = "ID";
+                    ddlPropertyGroup.DataBind();
+
+                    foreach (ListItem item in ddlPropertyGroup.Items)
+                    {
+                        //Select all property default
+                        item.Selected = true;
+
+                        if (item.Value != "-1")
+                        {
+                            List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+
+                            if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
+                            {
+                                var str = String.Join(",", PropertyGroupsProperties.Select(p => p.PropertyName));
+                                item.Attributes.Add("title", str);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private List<Properties> GetAllSelectedPropertyIds()
+        {
+            List<Properties> selectedProperties = new List<Properties>();
+            var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (selected > 0)
+            {
+                foreach (ListItem item in ddlPropertyGroup.Items)
+                {
+                    if (item.Selected)
+                    {
+                        Properties properties = new Properties { PropertyID = Convert.ToInt32(item.Value) };
+                        selectedProperties.Add(properties);
+                    }
+                }
+            }
+
+            return selectedProperties;
+        }
+
+        private List<RatingIds> GetAllSelectedRatingIds()
+        {
+            List<RatingIds> selectedRatings = new List<RatingIds>();
+            var selected = ddlRatingType.Items.Cast<ListItem>().Where(item => item.Selected).Count();
+
+            if (selected > 0)
+            {
+                foreach (ListItem item in ddlRatingType.Items)
+                {
+                    if (item.Selected)
+                    {
+                        RatingIds rating = new RatingIds { RatingId = Convert.ToInt32(item.Value) };
+                        selectedRatings.Add(rating);
+                    }
+                }
+            }
+
+            return selectedRatings;
+        }
+
+        #region Paging With Ratings
+        protected void btnFirstTrp_Click(object sender, EventArgs e)
+        {
+            RemovePagingCss();
+            lblFrstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
+            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
+            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
+            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
+        }
+
+        protected void btnPreviousTrp_Click(object sender, EventArgs e)
+        {
+            RemovePagingCss();
+            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
+            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
+            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
+            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
+        }
+
+        protected void btnNxtTrp_Click(object sender, EventArgs e)
+        {
+            RemovePagingCss();
+            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
+            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
+            lblNxtTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
+            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
+        }
+
+        protected void btnLstTrp_Click(object sender, EventArgs e)
+        {
+            RemovePagingCss();
+            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
+            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
+            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
+            lblLstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
+        }
+
+        private void RemovePagingCss()
+        {
+            lblFrstTrp.Attributes.Remove("class");
+            lblPrvsTrp.Attributes.Remove("class");
+            lblNxtTrp.Attributes.Remove("class");
+            lblLstTrp.Attributes.Remove("class");
+        }
+
+        private void GetNextRatingsFromPage(int pageNumber)
+        {
+            int numberOfObjectsPerPage = 4;
+            var queryResultPage = _singleTripDetails.Skip(numberOfObjectsPerPage * pageNumber).Take(numberOfObjectsPerPage);
+        }
+
+        #endregion
+
+        private void BindRatingTypes()
+        {
+            try
+            {
+                List<RatingType> ratingTypes = ApiHelper.RestApiAccess.GetAllRatingsType();
+                ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
+                || x.RatingTypeName == AppConstants.ManTableRatingType
+                || x.RatingTypeName == AppConstants.CardSpendRatingType
+                || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.OtherRatingType);
+
+                ddlRatingType.Items.Clear();
+                if (ratingTypes != null && ratingTypes.Count != 0)
+                {
+                    ddlRatingType.DataSource = ratingTypes.OrderBy(p => p.RatingTypeName);
+                    ddlRatingType.DataTextField = "RatingTypeName";
+                    ddlRatingType.DataValueField = "RatingTypeID";
+                    ddlRatingType.DataBind();
+
+                    foreach (ListItem rating in ddlRatingType.Items)
+                    {
+                        rating.Selected = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        #endregion
     }
+
+    //public class Pager
+    //{
+    //    public Pager(
+    //        int totalItems,
+    //        int currentPage = 1,
+    //        int pageSize = 4,
+    //        int maxPages = 10)
+    //    {
+    //        // calculate total pages
+    //        var totalPages = (int)Math.Ceiling((decimal)totalItems / (decimal)pageSize);
+
+    //        // ensure current page isn't out of range
+    //        if (currentPage < 1)
+    //        {
+    //            currentPage = 1;
+    //        }
+    //        else if (currentPage > totalPages)
+    //        {
+    //            currentPage = totalPages;
+    //        }
+
+    //        int startPage, endPage;
+    //        if (totalPages <= maxPages)
+    //        {
+    //            // total pages less than max so show all pages
+    //            startPage = 1;
+    //            endPage = totalPages;
+    //        }
+    //        else
+    //        {
+    //            // total pages more than max so calculate start and end pages
+    //            var maxPagesBeforeCurrentPage = (int)Math.Floor((decimal)maxPages / (decimal)2);
+    //            var maxPagesAfterCurrentPage = (int)Math.Ceiling((decimal)maxPages / (decimal)2) - 1;
+    //            if (currentPage <= maxPagesBeforeCurrentPage)
+    //            {
+    //                // current page near the start
+    //                startPage = 1;
+    //                endPage = maxPages;
+    //            }
+    //            else if (currentPage + maxPagesAfterCurrentPage >= totalPages)
+    //            {
+    //                // current page near the end
+    //                startPage = totalPages - maxPages + 1;
+    //                endPage = totalPages;
+    //            }
+    //            else
+    //            {
+    //                // current page somewhere in the middle
+    //                startPage = currentPage - maxPagesBeforeCurrentPage;
+    //                endPage = currentPage + maxPagesAfterCurrentPage;
+    //            }
+    //        }
+
+    //        // calculate start and end item indexes
+    //        var startIndex = (currentPage - 1) * pageSize;
+    //        var endIndex = Math.Min(startIndex + pageSize - 1, totalItems - 1);
+
+    //        // create an array of pages that can be looped over
+    //        var pages = Enumerable.Range(startPage, (endPage + 1) - startPage);
+
+    //        // update object instance with all pager properties required by the view
+    //        TotalItems = totalItems;
+    //        CurrentPage = currentPage;
+    //        PageSize = pageSize;
+    //        TotalPages = totalPages;
+    //        StartPage = startPage;
+    //        EndPage = endPage;
+    //        StartIndex = startIndex;
+    //        EndIndex = endIndex;
+    //        Pages = pages;
+    //    }
+
+    //    public int TotalItems { get; private set; }
+    //    public int CurrentPage { get; private set; }
+    //    public int PageSize { get; private set; }
+    //    public int TotalPages { get; private set; }
+    //    public int StartPage { get; private set; }
+    //    public int EndPage { get; private set; }
+    //    public int StartIndex { get; private set; }
+    //    public int EndIndex { get; private set; }
+    //    public IEnumerable<int> Pages { get; private set; }
+    //}
 }
 
