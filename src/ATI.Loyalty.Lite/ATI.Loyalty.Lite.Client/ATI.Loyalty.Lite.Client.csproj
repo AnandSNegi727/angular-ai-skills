@@ -510,6 +510,9 @@
     <Compile Include="UserControls\uctlFlagPlayerLT.xaml.cs">
       <DependentUpon>uctlFlagPlayerLT.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\uctlFlagPlayerPC.xaml.cs">
+      <DependentUpon>uctlFlagPlayerPC.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\uctlFlagPlayerTempAddress.xaml.cs">
       <DependentUpon>uctlFlagPlayerTempAddress.xaml</DependentUpon>
     </Compile>
@@ -960,6 +963,10 @@
     <Page Include="UserControls\uctlFlagPlayerLT.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\uctlFlagPlayerPC.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\uctlFlagPlayerTempAddress.xaml">
       <SubType>Designer</SubType>

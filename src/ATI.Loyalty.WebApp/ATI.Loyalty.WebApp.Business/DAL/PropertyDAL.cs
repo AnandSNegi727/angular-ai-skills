@@ -145,6 +145,45 @@ namespace BUSINESS.DAL
             return lstProperties;
         }
 
+        /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+
+        public List<Property> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        {
+            List<Property> lstProperties = new List<Property>();
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
+            db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
+            db.AddInParameter(dbCommand, "@FlagTypeName", DbType.String, playerFlagTypeName);
+            try
+            {
+                using (DataSet dsProperty = db.ExecuteDataSet(dbCommand))
+                {
+                    if (dsProperty != null && dsProperty.Tables != null && dsProperty.Tables.Count > 0)
+                    {
+                        foreach (DataRow row in dsProperty.Tables[0].Rows)
+                        {
+                            lstProperties.Add(new Property()
+                            {
+                                PropertyName = row["PropertyName"] == DBNull.Value ? string.Empty : Convert.ToString(row["PropertyName"])
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+
+            return lstProperties;
+        }
+
         #region Property Image Methods
         /// <summary>
         /// Inserts the property image.

@@ -870,6 +870,7 @@
     <Content Include="DcompBucketConfiguration.aspx" />
     <Content Include="DcompBucketParameter.aspx" />
     <Content Include="PageNotFound.aspx" />
+    <Content Include="pcFlagPopUp.aspx" />
     <Content Include="Player Enrollment Configuration\ucDuplicate.ascx" />
     <Content Include="Player Enrollment Configuration\ucEnrollmentDefaults.ascx" />
     <Content Include="Player Enrollment Configuration\ucEnrollmentType.ascx" />
@@ -4552,6 +4553,13 @@
     </Compile>
     <Compile Include="PageNotFound.aspx.designer.cs">
       <DependentUpon>PageNotFound.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="pcFlagPopUp.aspx.cs">
+      <DependentUpon>pcFlagPopUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="pcFlagPopUp.aspx.designer.cs">
+      <DependentUpon>pcFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="Player Enrollment Configuration\ucDuplicate.ascx.cs">
       <DependentUpon>ucDuplicate.ascx</DependentUpon>

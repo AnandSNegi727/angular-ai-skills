@@ -186,4 +186,9 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSocialNetwork { get; set; }
         public bool BadSMS { get; set; }
     }
+
+    public class PropertyDetail
+    {
+        public string PropertyName { get; set; }
+    }
 }
