@@ -93,9 +93,17 @@ namespace ATI.Loyalty.WebApp.Business
         /// <returns></returns>
         public DataSet getFunctionsForUSerGroupAll(long GroupId, bool blGlobalPrivilagr, long? functionCategoryId = null, bool? isExport = null)
         {
-            DataSet dsADGroup = new DataSet();
-            dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId,isExport);
-            return dsADGroup;
+            DataSet dsADGroup = _accessControlDAL.getFunctionsForUSerGroupAll(GroupId, blGlobalPrivilagr, functionCategoryId,isExport);
+          
+            DataSet ds= new DataSet();
+            if (dsADGroup != null && dsADGroup.Tables.Count > 0 && dsADGroup.Tables[0].Rows.Count>0)
+            {
+                DataView dv = dsADGroup.Tables[0].DefaultView;
+                dv.Sort = "FunctionCode";
+               ds.Tables.Add( dv.ToTable());
+
+            }
+            return ds;
         }
 
         /// <summary>
