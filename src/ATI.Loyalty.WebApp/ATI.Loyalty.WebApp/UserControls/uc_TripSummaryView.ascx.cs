@@ -4,8 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Drawing;
+using BUSINESS.Utitlity;
 using Ati.Buckets.Models.BO;
-using ATI.Loyalty.WebApp.Enums;
+using ATI.Loyalty.Models.Enums;
 using ATI.Loyalty.WebApp.Utils;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
@@ -421,7 +422,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] foundRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
                                 if (foundRow != null && foundRow.Length > 0)
                                 {
-                                    foundRow[0][columnHeader] = GetFormattedAmount(GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT),precision);
+                                    foundRow[0][columnHeader] = CurrencyHelper.GetFormattedAmount(string.Empty,GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT),precision);
                                 }
                             }
 
@@ -899,17 +900,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string propCode = string.Join(",", properties.Select(p => p.CorpProp));
             string propName = string.Join(",", properties.Select(p => p.PropertyName));
             return (propCode, propName);
-        }
-        private string GetFormattedAmount(decimal amount, int precision)
-        {
-            string formattedAmount = string.Empty;
-            decimal value = Convert.ToDecimal(amount);
-            string decimalFormat = $"F{precision}";
-            decimal step = (decimal)Math.Pow(10, Convert.ToDouble(precision));
-            value = (Math.Truncate(step * value)) / step;
-            formattedAmount = value.ToString(decimalFormat);
-            return formattedAmount;
-        }
+        }        
 
         //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.
         private void GenerateTripNewGrid()
