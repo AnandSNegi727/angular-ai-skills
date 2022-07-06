@@ -8,7 +8,6 @@
     .multiselect-container {
         width: 404px !important;
     }
-
     .rating {
         padding: 0 !important;
         vertical-align: top !important;
@@ -16,6 +15,9 @@
     }
 
     .tblfooter {
+        color: #000;
+        background-color: #ede9e9;
+        font-weight: bold;
     }
 </style>
 
@@ -72,12 +74,12 @@
                         <div id="divdbTripDropDown" class="row mb-4">
                             <div class="col-2 col-md-2">
                                 Date Range
-                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged">
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
 
-                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none">
-                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" AutoPostBack="true" />
+                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
                             </div>
 
                             <div class="col-3 col-md-3">
@@ -90,7 +92,7 @@
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
                             <div class="col-1 col-md-1 pt-3 mt-1">
-                                <asp:LinkButton runat="server" ID="btnTripData" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
+                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
                             </div>
                             <div class="col-2 col-md-2 p-3 displayNone">
                                 <div class="btn-group btn-group-sm p-1">
@@ -100,6 +102,13 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div id ="dvMessage" runat="server" class="row">
+                            <div class="col col-md text-center mb-3">
+                                <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                            </div>
+                        </div>
+
                         <div id="divdbTripGraph">
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
@@ -145,7 +154,7 @@
                                         <tr onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')" class="pl-rating">
                                             <td scope="col">
                                                 <div class="text-center">
-                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="#"><%: playerTrip.TripNumber %></a>
+                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
                                             <td scope="col">
@@ -207,7 +216,7 @@
                                         <%-- foreach end --%>
                                         <%} %>
                                         <%} %>
-                                        <tr class="tblfooter" style="color: White; background-color: #424342; font-weight: bold;">
+                                        <tr class="tblfooter">
                                             <td colspan="4" class="text-right">Total</td>
                                             <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
                                         </tr>
@@ -215,7 +224,7 @@
                                             else
                                             {  %>
                                         <tr>
-                                            <td colspan=" 30">
+                                            <td colspan="30" class="text-center pt-4" >
                                                 <span class="error">No Trip Data exist for the Player for the Selected Filters</span>
                                             </td>
                                         </tr>
@@ -235,18 +244,6 @@
 <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
 <script type="text/javascript">
     $(document).ready(function () {
-
-        $('#ddldbTripsDateRange').on('change', function () {
-            $('#txtTripPeriodValue').val('');
-            var slectedText = $(this).find('option:selected').text();
-            if (slectedText == 'Last Trip' || slectedText == 'Last Days' || slectedText == 'Last Month') {
-                $('#dvTripPeriod').show();
-            }
-            else {
-                $('#dvTripPeriod').hide();
-            }
-        });
-
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
@@ -262,16 +259,8 @@
         else {
             expandChart(false);
         }
-
-        var selectedText = $('#ddldbTripsDateRange option:selected').text();
-        if (selectedText == 'Last Trip' || selectedText == 'Last Days' || selectedText == 'Last Month') {
-            $('#dvTripPeriod').show();
-        }
-        else {
-            $('#dvTripPeriod').hide();
-        }
-
     });
+
     function expandChart(showChart) {
 
         if (showChart) {

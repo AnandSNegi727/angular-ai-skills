@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Drawing;
+using BUSINESS.Utitlity;
 using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Models.Enums;
 using ATI.Loyalty.WebApp.Utils;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.WebApp.Common;
@@ -29,7 +31,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
-        private long PropertyId => Convert.ToInt64(Session["DefaultProp"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
 
@@ -56,6 +57,31 @@ namespace ATI.Loyalty.WebApp.UserControls
             get => (ViewState["PlayerTripSummary"] != null) ? (List<PlayerTripDetail>)ViewState["PlayerTripSummary"] : null;
             set => ViewState["PlayerTripSummary"] = value;
         }
+        
+        private int PrecisionValue
+        {
+            get
+            {
+                int precisionValue = 4;
+                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
+                {
+                    var cacheTripSumaryView = (CacheTripSummaryViewConfig)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                    if (cacheTripSumaryView != null
+                      && cacheTripSumaryView.TripSummaryView != null
+                      && cacheTripSumaryView.TripSummaryView.TripConfigurationSettings != null)
+                    {
+                        var settingValue = cacheTripSumaryView.TripSummaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
+                        if (int.TryParse(settingValue, out int precision))
+                        {
+                            precisionValue = precision;
+                        }
+                    }
+                }
+                return precisionValue;
+            }
+        }
+
+
 
         #endregion
 
@@ -353,7 +379,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataTable playerTripsDT = new DataTable();
             DataTable ratingsDT = new DataTable();
             DateTime tripEndDate = DateTime.Now;
-            DateTime tripStartDate  = DateTime.Now;
+            DateTime tripStartDate = DateTime.Now;
             try
             {
                 TripSummaryView tripSummaryViewConfiguration = GetTripSummaryViewConfiguration();
@@ -386,6 +412,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                 {
+                    int precision = PrecisionValue;
                     List<PlayerTripDetail> periodicalTripDetail = new List<PlayerTripDetail>();
                     foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
                     {
@@ -421,7 +448,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                             if(tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
                             {
-                                //periodicalTripDetail = model updation is pending
+                                periodicalTripDetail = periodicalTripDetail.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
                             }
                         }
 
@@ -436,13 +463,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] foundRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{seachExpression}'");
                                 if (foundRow != null && foundRow.Length > 0)
                                 {
-                                    foundRow[0][columnHeader] = GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT);
+                                    foundRow[0][columnHeader] = CurrencyHelper.GetFormattedAmount(string.Empty,GetTotalValue(periodicalTripDetail, dataPoint.TripDataPointName, columnHeader, ratingTypeGrouped, ratingsDT),precision);
                                 }
                             }
-                        }
-                        (string propCode,string propName) = GetProperty(periodicalTripDetail);
-                        DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("PROPERTY")}'");
-                        propertyRow[0][columnHeader] = propCode;
+
+                            (string propCode, string propName) = GetProperty(periodicalTripDetail);
+                            DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("PROPERTY")}'");
+                            propertyRow[0][columnHeader] = propCode;
+                            DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{Localize("DATE_COLUMN")}'");
+                            dateRow[0][columnHeader] = $"{fromDate.ToShortDateString()}-{toDate.ToShortDateString()}";
+                        }                        
                     }
                 }
                 dsPlayersTripsDetails.Tables.Add(playerTripsDT);
@@ -461,7 +491,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             TripSummaryView tripSummaryViewConfiguration;
             if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
             {
-                var cacheTripSumaryView = (CacheTripSummaryView)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                var cacheTripSumaryView = (CacheTripSummaryViewConfig)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
                 if (cacheTripSumaryView != null)
                 {
                     tripSummaryViewConfiguration = cacheTripSumaryView.TripSummaryView;
@@ -469,13 +499,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                 else
                 {
                     tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
+                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryViewConfig() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
                 }
             }
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
+                Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryViewConfig() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
             }
 
             return tripSummaryViewConfiguration;
@@ -779,20 +809,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                         ratingsDataTable.Rows.Add(dataRow);
                     }
                     break;
-                case TripDataPointsConstants.BUY:
-                    result = playerTripSummaryView.Sum(x => x.BuyIn); // TODO: Need to Discuss
-                    foreach (var item in ratingWisePlayerDetails)
-                    {
-                        DataRow dataRow = RatingBasedCalculation(item, ratingsDataTable, TripDataPointsConstants.BUY, periodAttribute);
-                        dataRow[AppConstants.TotalValue] = (item.Select(x => x.BuyIn).Sum());
-                        ratingsDataTable.Rows.Add(dataRow);
-                    }
-                    break;
                 default:
-                    break;                    
+                    break;
             }
             return Convert.ToDecimal(result);
-        }            
+        }
 
         private List<TripPeriodAttributes> GetAllComparisionPeriod()
         {
@@ -828,7 +849,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ToDate = toDate,
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
-                PropertyID = PropertyId,
                 TripDataPoints = GetSelectedDataPoints(),
                 RatingTypes = GetSelectedRatingTypes()
             };
@@ -894,7 +914,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             
             DataRow dataRow = ratingsDataTable.NewRow();
-            dataRow[AppConstants.DataPoint] = dataPointName;
+            dataRow[AppConstants.DataPoint] = dataPointName.Trim() == TripDataPointsConstants.NUMBER_OF_RATED_DAYS ? dataPointName.Trim() : $"Total {dataPointName.Trim()}";
             dataRow[AppConstants.RatingSettingKey] = ratingWisePlayerDetail.Key;
             dataRow[AppConstants.PeriodAttribute] = periodAttribute;
 
@@ -921,7 +941,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string propCode = string.Join(",", properties.Select(p => p.CorpProp));
             string propName = string.Join(",", properties.Select(p => p.PropertyName));
             return (propCode, propName);
-        }
+        }        
 
         //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.
         private void GenerateTripNewGrid()
@@ -976,7 +996,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (PlayerTripSummary == null || PlayerTripSummary.Count == 0)
                 {
-                    TripDataSearchOption tripDataSearchOption =  GetTripSearchOption(fromDate, toDate);
+                    TripDataSearchOption tripDataSearchOption = GetTripSearchOption(fromDate, toDate);
                     PlayerTripSummary = ApiHelper.RestApiAccess.GetPlayerTripSummary(tripDataSearchOption).ToList();
                 }
             }
@@ -989,21 +1009,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         #endregion
 
         #endregion
-    }
-    
-    //TODO : Cache can be used like this. Can discuss for that? 
-    public class CacheTripSummaryView
-    {
-        public DateTime CachedTime { get; set; }
-        public TripSummaryView TripSummaryView { get; set; }
-    }
-
-    public class CachePlayerTripSummary
-    {
-        public DateTime DateTime { get; set; }
-
-        //TODO : Fetched Raw data from backend API for player specific trip summary view
-        //public TripSummaryViewInfo TripSummaryViewInfo { get; set; }
     }
 
 }
