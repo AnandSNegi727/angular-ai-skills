@@ -2,248 +2,237 @@
 <%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.ListControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 <%@ Register TagPrefix="igE" Namespace="Infragistics.Web.UI.EditorControls" Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
 
-
-
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igch" %>
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.UltraChart.Resources.Appearance" TagPrefix="igchartprop" %>
-<%@ Register Assembly="Infragistics35.WebUI.UltraWebChart.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.UltraChart.Data" TagPrefix="igchartdata" %>
-<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="igE" %>
-<%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
-    Namespace="Infragistics.Web.UI.GridControls" TagPrefix="ig" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
-
+<link href="/CSS/CustomGridView.css" rel="stylesheet" />
 <style type="text/css">
-    .dbTripAll {
-        width: 24%;
-        display: inline-block;
-        vertical-align: top;
+    .multiselect-container {
+        width: 404px !important;
+    }
+    .rating {
+        padding: 0 !important;
+        vertical-align: top !important;
+        border-top: 0px !important;
     }
 
-    #DivHeaderRow {
-        display: none;
-    }
-
-    .dbTripsLabel {
+    .tblfooter {
+        color: #000;
+        background-color: #ede9e9;
         font-weight: bold;
     }
-
-    .divdbTripThin select, .divdbTripThinRight select {
-        width: 100%;
-    }
-
-    .dbTripStatic50 {
-        width: 50px;
-        display: inline-block;
-    }
-
-    .dbTripsEntireBox {
-        background: #D6D5D4;
-    }
-
-    .divdbTripsel2 {
-        height: 140px;
-        background: #fff;
-        overflow-y: auto;
-        padding: 5px;
-    }
-
-    #tdTripsTheGraph {
-        height: 300px;
-        overflow: auto;
-    }
-
-   
 </style>
 
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        RenderMultiSelectDropDownRating();
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDownRating();
+        });
+
+        $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
+
+    });
+
+    function RenderMultiSelectDropDownRating() {
+        $('#<%=ddlTripRatingType.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select Rating Type----',
+            nSelectedText: 'selected',
+            allSelectedText: 'All Rating Types',
+            selectAllText: 'Select all'
+        });
+    }
+
+</script>
 <asp:UpdatePanel ID="updTrips" runat="server">
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
-                <div class="card card-widget">
-
-                    <div class="card-header">
-                        <h3 class="card-title">Player Trip History</h3>
-                        <div class="card-tools">
-                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                <i class="fas fa-expand"></i>
-                            </button>
-                        </div>
-                    </div>
-
+                <div class="card card-widget mb-0">
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
                                 <span style="color: black;">Loading Grid, Please Wait...</span>
                             </div>
                         </div>
-                        <div id="dbTripTabs" class="row form-group">
-                           <%-- <div class="col col-md">
-                                <div id="dbTripSetGraph" class="btn btn-sm btn-block btn-info">Hide Graph Setting </div>
-                            </div>--%>
-                            <div class="col-4 col-md-4">
-                                <asp:Button ID="btntdTripBuildGraph" runat="server" OnClick="btntdTripBuildGraph_click" Text="Build Grid Display"
-                                    CssClass="btn btn-sm btn-info btn-block" OnClientClick="javascript:ShowProgressBar();javascript:ClearSearch();" />
-                            </div>
+
+                        <div id="dbTripTabs" class="row form-group displayNone">
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="Save Search Settings" Visible="false" />
                             </div>
-                             <div class="col-4 col-md-4">
+                            <div class="col-4 col-md-4">
                                 <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="Export" />
                             </div>
                         </div>
-                        <div id="divdbTripDropDown">
-                            <div class="row form-group">
-                                <div class="col-2 col-md-2">                                  
-                                        <div class="form-group">
-                                            Rating Type
-                                    <asp:DropDownList ID="tdTripDdlRatingType" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
-                                        <asp:ListItem Value="dbTripSlot" Text="Slot"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripTable" Text="Table"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripNonG" Text="Non Gaming"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripOther" Text="Other"></asp:ListItem>
-                                        <asp:ListItem Value="dbTripAll" Text="All" Selected="True"></asp:ListItem>
-                                    </asp:DropDownList>
-                                        </div>                                   
-                                </div>
-                                <div class="col-3 col-md-3">
-                                     <div class="form-group">
 
-                                        Property                                        
-                                          <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-                                         </div>
-                                </div>
-                                <div class="col-2 col-md-2">
-                                    <div class="form-group">
-                                            Date Range
-                                    <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm">
-                                    </asp:DropDownList>
-                                        </div>
-                                        <div id="divdbTripsCustomDate" style="display: none;">
-                                            <div class="dbTripStatic50">
-                                                <label class='dbTripsLabel'>From</label>
-                                            </div>
-                                            <asp:TextBox ID="txtdbTripsCustomFrom" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                            <img id="imgdbTripsStart" runat="server" onclick="dbTripShowCal('dbTripCalendarStart');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                            <div style="z-index: 999; background-color: Aqua;">
-                                                <igE:WebMonthCalendar ID="dbTripCalendarStart" runat="server" ChangeMonthToDateClicked="true"
-                                                    CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                                    StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                                    <ClientEvents SelectionChanged="set_txtdbTripsCustomFrom" />
-                                                </igE:WebMonthCalendar>
-                                            </div>
-                                            <div class="dbTripStatic50">
-                                                <label class='dbTripsLabel'>To</label>
-                                            </div>
-                                            <asp:TextBox ID="txtdbTripsCustomTo" runat="server" ClientIDMode="Static" CssClass="inputDate" Width="90"></asp:TextBox>
-                                            <img id="imgdbTripsTo" runat="server" onclick="dbTripShowCal('dbTripCalendarTo');" src="~/Images/calendar_icon.png" style="width: 22px; height: 20px; vertical-align: middle;" alt="calendar" />
-                                            <div style="z-index: 999; background-color: Aqua;">
-                                                <igE:WebMonthCalendar ID="dbTripCalendarTo" runat="server" ChangeMonthToDateClicked="true"
-                                                    CssClass="calendar" EnableMonthDropDown="True" EnableWeekNumbers="true" EnableYearDropDown="True"
-                                                    StyleSetName="Default" Width="100px" ClientIDMode="Static">
-                                                    <ClientEvents SelectionChanged="set_txtdbTripsCustomTo" />
-                                                </igE:WebMonthCalendar>
-                                            </div>
-                                        </div>
-                                </div>
-                                <div class="col-3 col-md-3">
-                                        <div class="form-group">
-                                            Bucket                                        
-                                            <asp:ListBox ID="ddlBucket" runat="server" SelectionMode="Multiple" Height="0%" CssClass="border-0 form-control form-control-sm" Width="0%" />
-                                        </div>
-                                </div>
-                                <div class="col-2 col-md-2 p-3">
-                                   <div class="btn-group btn-group-sm p-1">
-                                       <asp:LinkButton runat="server" ID="btnTripData" Text="Trip Data" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
-                                       <button type="button" class="btn btn-secondary">
-                                           <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                       </button>
-                                    </div>
-                                </div>
-
+                        <div id="divdbTripDropDown" class="row mb-4">
+                            <div class="col-2 col-md-2">
+                                Date Range
+                                <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
+                                </asp:DropDownList>
                             </div>
 
-                            <div class="divdbTripsel2 from-group border rounded p-2" style="display:none">
-
-                                <div>
-                                    <asp:CheckBox ID="ckDataNumDays" Text="# of Days Played" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkAdjusted" runat="server" Text="Adjusted" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkAwardRedeemed" runat="server" Text="Award Redeemed" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataTierPoints" Text="Tier Points" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataDisComp" Text="Discretionary Comps Redeemed" runat="server" CssClass="form-check dbTripAll" Visible="false" />
-                                    <asp:CheckBox ID="ckDataTotalAc" Text="Total Actual" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ckDataTotalTheo" Text="Total Theo" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="ChkCompIssued" Text="Comp Issued" runat="server" CssClass="form-check dbTripAll" Visible="false" />
-                                    <asp:CheckBox ID="chkCmpRdmd" Text="POS Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkPriceRdmed" Text="Prize Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                </div>
-
-                                <div style="clear: both;">
-                                    <asp:CheckBox ID="ckDataAvgDayTheo" Text="Average Daily Theo" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkUniversalPromoAdjusted" Text="Universal Promo Adjusted" runat="server" CssClass="form-check dbTripAll" />
-                                    <asp:CheckBox ID="chkUniversalPromoRedeemed" Text="Universal Promo Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                </div>
-
-                                <div style="clear: both;"></div>
-
-                                <asp:CheckBox ID="ckDataAvgDayWorth" Text="Average Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripOther" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataPitAvgDayTheo" Text="Average Pit Daily Theo" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitAvgDayWorth" Text="Average Pit Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripTable" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataSlotTotalAc" Text="Total Slot Actual" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotAvgDayTheo" Text="Average Slot Daily Theo" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotAvgWorth" Text="Average Slot Daily Worth" runat="server" CssClass="form-check dbTripAll dbTripSlot" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataNonGEarn" Text="Non-Gaming Earned" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataNonGRedeem" Text="Non-Gaming Redeemed" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataNonGSpend" Text="Non-Gaming Spend" runat="server" CssClass="form-check dbTripAll dbTripNonG" />
-                                <asp:CheckBox ID="ckDataOfferRedeem" Text="Offer Redeemed" runat="server" CssClass="form-check dbTripAll" />
-                                <asp:CheckBox ID="ckDataOthEarned" Text="Other Earned" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthRedeem" Text="Other Redeemed" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataSlotEarn" Text="Slot Earned" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotRedeem" Text="Slot Redeemed" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotTotalCoin" Text="Total Coin In" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataOthTotAc" Text="Total Other Actual" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthTotTheo" Text="Total Other Theo" runat="server" CssClass="form-check dbTripAll dbTripOther" />
-                                <asp:CheckBox ID="ckDataOthTotTimePlay" Text="Total Other Time Played" runat="server" CssClass="form-check dbTripAll dbTripOther" Visible="false" Enabled="false" />
-                                <asp:CheckBox ID="ckDataPitAc" Text="Total Pit Actual" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitTheo" Text="Total Pit Theo" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataPitTimePlay" Text="Total Pit Time Played" runat="server" CssClass="form-check dbTripAll dbTripTable" />
-                                <asp:CheckBox ID="ckDataSlotTotalTheo" Text="Total Slot Theo" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="ckDataSlotTotalTime" Text="Total Slots Time Played" runat="server" CssClass="form-check dbTripAll dbTripSlot" />
-                                <asp:CheckBox ID="chkDataTableEarn" Text="Table Earned" runat="server" CssClass="form-check dbTripAll dbTripTable" />
+                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
                             </div>
 
+                            <div class="col-3 col-md-3">
+                                <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                                <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                            </div>
+
+                            <div class="col-3 col-md-3">
+                                <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                                <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                            </div>
+                            <div class="col-1 col-md-1 pt-3 mt-1">
+                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
+                            </div>
+                            <div class="col-2 col-md-2 p-3 displayNone">
+                                <div class="btn-group btn-group-sm p-1">
+                                    <button type="button" class="btn btn-secondary displayNone">
+                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
+
+                        <div id ="dvMessage" runat="server" class="row">
+                            <div class="col col-md text-center mb-3">
+                                <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                            </div>
+                        </div>
+
                         <div id="divdbTripGraph">
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
-                            <div style="overflow: scroll;" onscroll="OnScrollDiv(this)" id="tdTripsTheGraph">
-                                <asp:GridView ID="gvTripList" runat="server" GridLines="None" AutoGenerateColumns="false" OnRowCommand="gvTripList_RowCommand" CssClass="table table-head-fixed text-nowrap" ShowFooter="true">
-                                    <%--<AlternatingRowStyle CssClass="p4 rowstyle"></AlternatingRowStyle>--%>
-                                    <Columns>
-                                         <asp:TemplateField>
-                                                <HeaderTemplate>
-                                                      <div class="text-center">
-                                                                                       Trip Number
-                                                         </div>
-                                                </HeaderTemplate>
-                                                <ItemTemplate>
-                                                    <asp:LinkButton ID="lnkTripNumber"  runat="server" Text='<%# Eval("TripNumber")%>' CommandName="EditData" CommandArgument='<%# ((GridViewRow)Container).RowIndex %>'></asp:LinkButton>
-                                                </ItemTemplate>
-                                          </asp:TemplateField>
-                                    </Columns>
-                                    <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                    <%--<HeaderStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyHeaderCSS"></HeaderStyle>--%>
-                                    <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS"/>
-                                    <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
-                                        NextPageText="Next" LastPageText="Last" />
-                                    <EmptyDataTemplate>
-                                        No Criteria Exist.
-                                    </EmptyDataTemplate>
-                                </asp:GridView>
+
+                            <div style="overflow: scroll;" id="tdTripsTheGraph">
+                                <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">
+                                                <div class="text-center">Trip Number</div>
+                                            </th>
+
+                                            <th scope="col">
+                                                <div class="text-center">From</div>
+                                            </th>
+
+                                            <th scope="col">
+                                                <div class="text-center">To</div>
+                                            </th>
+
+                                            <th scope="col">
+                                                <div class="text-center">Property</div>
+                                            </th>
+
+                                            <% foreach (var item in _configuredDataPoints)
+                                                {%>
+                                            <th scope="col">
+                                                <div class="text-center"><%: item.Value %></div>
+                                            </th>
+                                            <%} %>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (IsDisplayPlayerTripHistory)
+                                            {%>
+
+                                        <%-- foreach start for rows --%>
+                                        <% 
+                                            if (_playerTripHistoryDetail != null && _playerTripHistoryDetail.Count() != 0)
+                                            {
+                                                foreach (var playerTrip in _playerTripHistoryDetail)
+                                                {%>
+                                        <tr onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')" class="pl-rating">
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)"><%: playerTrip.TripNumber %></a>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <%: playerTrip.TripStartDTO %>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center">
+                                                    <%: playerTrip.TripEndDTO %>
+                                                </div>
+                                            </td>
+                                            <td scope="col">
+                                                <div class="text-center" title="<%:playerTrip.PropertyName %>">
+                                                    <%: playerTrip.PropertyCode %>
+                                                </div>
+                                            </td>
+
+                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                                {%>
+                                            <td scope="col">
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, playerTrip)) %>
+                                            </td>
+
+                                            <%} %>
+                                        </tr>
+
+                                        <%-- checking for rating types  --%>
+                                        <% if (playerTrip.PlayerTripRatings != null && playerTrip.PlayerTripRatings.Count() > 0)
+                                            { %>
+                                        <%-- rating types rows  --%>
+
+                                        <% var PlayerTripRatings = playerTrip.PlayerTripRatings.OrderBy(rating => rating.RatingTypeName);
+                                            foreach (var tripRating in PlayerTripRatings)
+                                            {%>
+                                        <tr id="tr_<%: playerTrip.TripNumber %>" class="font-italic font-weight-light displayNone plrating-<%:playerTrip.TripNumber %>">
+                                            <td scope="col" colspan="3" class="rating">
+                                                <div class="text-right">
+                                                    <%: tripRating.RatingTypeName %>
+                                                </div>
+                                            </td>
+
+                                            <td scope="col" class="rating">
+                                                <div class="text-center">-</div>
+                                            </td>
+                                            <%-- generating rows and colums based on data points --%>
+                                            <%foreach (var dataPoint in _configuredDataPoints)
+                                                {%>
+                                            <td scope='col' class="rating">
+                                                <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, tripRating, true)) %>
+                                            </td>
+
+                                            <%} %>
+                                        </tr>
+                                        <%} %>
+
+                                        <%} %>
+
+                                        <%-- foreach end --%>
+                                        <%} %>
+                                        <%} %>
+                                        <tr class="tblfooter">
+                                            <td colspan="4" class="text-right">Total</td>
+                                            <%= HttpUtility.HtmlDecode(GenerateGridFooter()) %>
+                                        </tr>
+                                        <%}
+                                            else
+                                            {  %>
+                                        <tr>
+                                            <td colspan="30" class="text-center pt-4" >
+                                                <span class="error">No Trip Data exist for the Player for the Selected Filters</span>
+                                            </td>
+                                        </tr>
+
+                                        <%} %>
+                                    </tbody>
+                                </table>
+
                             </div>
                         </div>
                     </div>
@@ -252,18 +241,9 @@
         </div>
     </ContentTemplate>
 </asp:UpdatePanel>
-
+<script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
 <script type="text/javascript">
     $(document).ready(function () {
-        $('#ddldbTripsDateRange').on('change', function () {
-            if ($(this).val() == 10) {
-                $('#divdbTripsCustomDate').show();
-            }
-            else {
-                $('#divdbTripsCustomDate').hide();
-            }
-
-        });
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
@@ -273,44 +253,23 @@
             }
         });
 
-        $('#tdTripDdlRatingType').change(function () {
-            var toShow = $(this).val();
-            $('.dbTripAll > input').each(function () {
-                $(this).attr("checked", false);
-            });
-            $('.dbTripAll').hide();
-            $('.' + toShow).show();
-        });
-
-        var toShow = $('#tdTripDdlRatingType').val();
-        $('.dbTripAll').hide();
-        $('.' + toShow).show();
-
-        if ($('#<%=gvTripList.ClientID %>').is(':visible')) {
+        if ($('#gvPlayerTripHistory').is(':visible') || $('#gvPlayerTripHistory').length > 0) {
             expandChart(true);
         }
         else {
             expandChart(false);
         }
-        if ($('#ddldbTripsDateRange').val() == 'custom') {
-            $('#divdbTripsCustomDate').show();
-        }
-        else {
-            $('#divdbTripsCustomDate').hide();
-        }
-
-        RenderMultiSelectDropDown();
-        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
-        $("#<%=ddlBucket.ClientID%>").multiselect('updateButtonText');
     });
+
     function expandChart(showChart) {
+
         if (showChart) {
-           /* $('#divdbTripDropDown').slideUp();*/
+            /* $('#divdbTripDropDown').slideUp();*/
             $('#divdbTripGraph').slideDown();
             $('#dbTripSetGraph').text('Expand Graph Setting');
         }
         else {
-           /* $('#divdbTripDropDown').slideDown();*/
+            /* $('#divdbTripDropDown').slideDown();*/
             $('#divdbTripGraph').slideUp();
             $('#dbTripSetGraph').text('Hide Graph Setting');
 
@@ -333,53 +292,33 @@
         $('.calendar').hide();
     }
 
-    function RenderMultiSelectDropDown() {
-        $('#<%=ddlBucket.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left property-class',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            includeSelectAllOption: true,
-            selectAllNumber: false,
-            nonSelectedText: '----Select Bucket----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Buckets',
-            selectAllText: 'Select All'
-        });
-
+    function RenderMultiSelectDropDownProperty() {
 
         $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left property-class',
+            buttonClass: 'form-control form-control-sm text-left',
             buttonWidth: '100%',
             maxHeight: 300,
             numberDisplayed: 1,
             includeSelectAllOption: true,
-            selectAllNumber: false,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
             nonSelectedText: '----Select Property----',
-            nSelectedText: 'Selected',
+            nSelectedText: 'selected',
             allSelectedText: 'All Properties',
-            selectAllText: 'Select All'
+            selectAllText: 'Select all'
         });
     }
 
-    <%--function SearchBucket() {
-        var selection = document.getElementById('<%= cblBucket.ClientID %>');
-        var tb = document.getElementById('<%= txtSearchBucket.ClientID %>');
-        var str = tb.value;
-        str = str.toLowerCase();
-        // cache the jQuery object of the <select> element
-        var $el = $(selection);
-        if (!$el.data("tr")) {
-            // cache all the options inside the <select> element for easy recover
-            $el.data("tr", $el.find("tr").clone());
-        }
-        var newOptions = $el.data("tr").filter(function () {
-            var text = $(this).text();
-            text = text.toLowerCase();
-            return text.match(str);
+    $(document).ready(function () {
+        RenderMultiSelectDropDownProperty();
+        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
+
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            RenderMultiSelectDropDownProperty();
         });
-        $el.empty().append(newOptions);
-    }--%>
+    });
+
+
 
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
@@ -437,55 +376,6 @@
         document.getElementById('DivFooterRow').scrollLeft = Scrollablediv.scrollLeft;
     }
 
-    <%--function selectProp() {
-        var chkBoxList = document.getElementById('<%=cklProperty.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            chkBoxCount[i].checked = document.getElementById('<%=chkAllProp.ClientID%>').checked;
-        }
-    }
-
-    function selectBucket() {
-        var key = document.getElementById('<%=txtSearchBucket.ClientID%>').value;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = "";
-        SearchBucket();
-        var chkBoxList = document.getElementById('<%=cblBucket.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            chkBoxCount[i].checked = document.getElementById('<%=chkAllBucket.ClientID%>').checked;
-        }
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = key;
-        SearchBucket();
-    }
-
-    function selectAllProp() {
-        var chkBoxList = document.getElementById('<%=cklProperty.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-        var checked = true;
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            checked = checked && chkBoxCount[i].checked;
-        }
-        document.getElementById('<%=chkAllProp.ClientID%>').checked = checked;
-    }
-
-    function selectAllBucket() {
-        var key = document.getElementById('<%=txtSearchBucket.ClientID%>').value;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = "";
-        SearchBucket();
-        var chkBoxList = document.getElementById('<%=cblBucket.ClientID%>');
-        var chkBoxCount = chkBoxList.getElementsByTagName("input");
-        var checked = true;
-
-        for (var i = 0; i < chkBoxCount.length; i++) {
-            checked = checked && chkBoxCount[i].checked;
-        }
-        document.getElementById('<%=chkAllBucket.ClientID%>').checked = checked;
-        document.getElementById('<%=txtSearchBucket.ClientID%>').value = key;
-        SearchBucket();
-    }--%>
 
     function ShowProgressBar() {
         document.getElementById('dvProgressBar').style.visibility = 'visible';
@@ -522,25 +412,7 @@
             }
         });
 
-        $('#tdTripDdlRatingType').change(function () {
-            var toShow = $(this).val();
-            $('.dbTripAll > input').each(function () {
-                $(this).attr("checked", false);
-            });
-            $('.dbTripAll').hide();
-            $('.' + toShow).show();
-        });
 
-        var toShow = $('#tdTripDdlRatingType').val();
-        $('.dbTripAll').hide();
-        $('.' + toShow).show();
-
-        <%--if ($('#<%=gvTripList.ClientID %>').is(':visible')) {
-            expandChart(true);
-        }
-        else {
-            expandChart(false);
-        }--%>
 
         if ($('#ddldbTripsDateRange').val() == 'custom') {
             $('#divdbTripsCustomDate').show();
@@ -548,7 +420,11 @@
         else {
             $('#divdbTripsCustomDate').hide();
         }
-
-        RenderMultiSelectDropDown();
     }
+
+    function togglePlayerRatings(tripNumber) {
+        $('.plrating-' + tripNumber).toggle();
+
+    }
+
 </script>

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace HALo.BulkUpdateUtility.Interfaces
+namespace ATI.Loyalty.BulkUpdateUtility.Interfaces
 {
-    public interface IHALoProcessor
+    public interface IATILoyaltyProcessor
     {
         void BeginProcess(long runId, List<long> uploadIdList, UpdateTypes uploadType, bool isNewBatch, bool isReprocess, bool isRetransmit);
 

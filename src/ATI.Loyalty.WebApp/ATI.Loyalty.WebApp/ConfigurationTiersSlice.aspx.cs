@@ -24,6 +24,7 @@ using ATI.Loyalty.WebApp.Utils;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -59,6 +60,8 @@ namespace ATI.Loyalty.WebApp
         private const string REDIRECTED_MSG = "RedirectedMessage";
         private const string VIEW_TIER_CONFIG_PERMISSION = "VIEWTIERCONFIG";
         private const string CONFIGURE_TIER_DETAIL_KEY = "ConfigureTierDetail";
+        private const string ClubsInfo = "ClubsInfo";
+        private const string PropertyInfo = "PropertyInfo";
 
         public List<int> ExistingSortOrder
         {
@@ -1019,6 +1022,12 @@ namespace ATI.Loyalty.WebApp
                     objTierConfigManager.UpdateSliceStatus(tierID, tierName, threshold, autoPromote, autoDemote, invitationOnly, visible, sortOrder, activeFlag, objSessionInfo.LoginName, atiTierId, ballyTierId, ballyTierId2, diaplayExpiration, printExpirationDate);
                     Session[REDIRECTED_MSG] = Localize("LblTierUpdatedMsg");
                 }
+
+                #region Invalidate cache
+                List<string> cacheKeys = new List<string>();
+                cacheKeys.Add(ClubsInfo);
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys,PropertyInfo);
+                #endregion
 
                 //Reload Data after Save
                 Response.Redirect("ConfigurationTiersSlice.aspx");

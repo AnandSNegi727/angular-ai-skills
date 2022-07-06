@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace HALo.BulkUpdateUtility.Interfaces
+namespace ATI.Loyalty.BulkUpdateUtility.Interfaces
 {
     public interface IUploader
     {

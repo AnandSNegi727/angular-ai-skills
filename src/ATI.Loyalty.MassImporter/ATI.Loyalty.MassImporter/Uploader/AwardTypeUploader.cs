@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 using ATI.BulkUpdateUtility.Logger;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Common.Shared;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
 using ATI.Loyalty.MassImporter.Resources;
-using TimeZoneHelper = HALo.BulkUpdateUtility.Helper.TimeZoneHelper;
+using TimeZoneHelper = ATI.Loyalty.BulkUpdateUtility.Helper.TimeZoneHelper;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class AwardTypeUploader : BaseUploader
     {

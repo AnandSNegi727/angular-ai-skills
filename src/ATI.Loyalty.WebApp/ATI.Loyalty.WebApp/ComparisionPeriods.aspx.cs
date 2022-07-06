@@ -11,7 +11,22 @@ namespace ATI.Loyalty.WebApp
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-           
+            if (!IsPostBack)
+            {
+
+                string TripPrdAttributeType = "0";
+                if(Session["TripPrdAttributeType"] != null && !string.IsNullOrEmpty(Session["TripPrdAttributeType"].ToString()))
+                {
+                    TripPrdAttributeType = Session["TripPrdAttributeType"].ToString();
+                }                
+                ucComparisonPeriods.TripPrdAttributeType = char.Parse(TripPrdAttributeType);
+                bool ShowPopertyRatingPanel = true;
+                if(Session["ShowPopertyRatingPanel"] != null)
+                {
+                    ShowPopertyRatingPanel = Convert.ToBoolean(Session["ShowPopertyRatingPanel"]);
+                }
+                ucComparisonPeriods.ShowPropertyRatingPanel = ShowPopertyRatingPanel;
+            }            
         }
 
         protected void btnSave_Click(object sender, EventArgs e)

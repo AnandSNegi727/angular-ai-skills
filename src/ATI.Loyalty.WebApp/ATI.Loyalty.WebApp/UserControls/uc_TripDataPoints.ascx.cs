@@ -1,5 +1,6 @@
 ﻿using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -197,7 +198,7 @@ namespace ATI.Loyalty.WebApp
                     lstDoNotDisplay.DataBind();
                 }
 
-                TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(AppConstants.SummaryViewIdentifier, true, true, true);
+                TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
                 if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
                 {
                     List<TripDataPointUserAttributeMapping> dataPointsDisplay = tripSummaryView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
@@ -226,7 +227,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
     }

@@ -3,11 +3,11 @@ using System.Reflection;
 using System.Threading;
 using System.Timers;
 using ATI.Loyalty.Common.Shared;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 using MassImporter = ATI.Loyalty.MassImporter;
 
-namespace HALo.BulkUpdateUtility.CMSProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.CMSProcessor
 {
     class CMSProcessor
     {

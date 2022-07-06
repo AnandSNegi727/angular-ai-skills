@@ -1240,8 +1240,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         btnBucketFrz.Visible = false;
                     }
 
-                    #endregion                    
-                    BindMasterData();
+                    #endregion                                        
 
                     #region PlayerWallet_Flag
 
@@ -1340,20 +1339,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 btnPC.Visible = objPlayerManager.GetPlayer_PBTCashAccountInfo(playerID);
             }
-            #endregion
-
-            btnNewTripSummary_Click(null, null);                       
-            LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control end");
+            #endregion                     
         }
-
-
-        private void BindMasterData()
-        {
-            ddlPropertyTrip.Items.Insert(0, "All");
-            ddlRatingType.Items.Insert(0, "All");
-            ddlPropertyTrip.SelectedIndex = 0;
-            ddlRatingType.SelectedIndex = 0;
-        }
+       
         protected DataTable GetPlayerArchivalStatus(long playerId)
         {
             PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
@@ -4955,113 +4943,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
         }
-
-        protected void btnNewTripSummary_Click(object sender, EventArgs e)
-        {
-            gvTripList.Columns.Clear();
-            gvTripList.DataSource = null;
-            gvTripList.DataBind();
-            GenerateTripNewGrid();
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "trActualWin", "ToggleGridView(trActualWin);", true);
-        }
-
-        private void GenerateTripNewGrid()
-        {
-            gvTripList.Visible = true;
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Trip Data", DataField = "TripData" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last Trip", DataField = "LastTrip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 6 Trip", DataField = "Last6Trip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 1 Month", DataField = "Last1Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 2 Months", DataField = "Last2Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 3 Months", DataField = "Last3Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Months", DataField = "Last12Month" });
-            DataSet ds = new DataSet();
-            DataTable dt = new DataTable();
-            dt.Columns.Add("TripData");
-            dt.Columns.Add("LastTrip");
-            dt.Columns.Add("Last6Trip");
-            dt.Columns.Add("Last1Month");
-            dt.Columns.Add("Last2Month");
-            dt.Columns.Add("Last3Month");
-            dt.Columns.Add("Last12Month");
-            dt.Rows.Add("Property", "MDL,PHL,XXL-Maryland Live Hotel and Casino,Philly Live Hotel and Casino, Xtra Live Hotel and Casino", "", "MDL- Maryland Live Hotel and Casino ",
-                "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino,Xtra Live Hotel and Casino", "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino," +
-                "Xtra Live Hotel and Casino", "MDL,PHL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino");
-            dt.Rows.Add("Dates", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021");
-            dt.Rows.Add("Rated Days", "3 days", "27 days", "5 days", "4 days", "6 days", "8 days");
-            dt.Rows.Add("Number Of Trips", "1 trips", "6 trips", "4 trips", "3 trips", "2 trips", "5 Trips");
-            dt.Rows.Add("Time Played", "10.43", "60.23", "14.34", "12.98", "15.84", "17.98");
-            dt.Rows.Add("Total Actual Win/Loss", "$123.23", "$12.78", "$4.5", "$98.80", "$356", "$453");
-            dt.Rows.Add("Slots", "$250", "$350", "$450", "$150", "$125", "$340");
-            dt.Rows.Add("Table Games", "$252", "$353", "$455", "$157", "$128", "$347");
-            dt.Rows.Add("Race & SportsBook", "$254", "$354", "$456", "$157", "$129", "$349");
-            dt.Rows.Add("Total Theo", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.3");
-            dt.Rows.Add("ADT", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$36.78");
-            dt.Rows.Add("ADW", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.34");
-            dt.Rows.Add("Comps Used", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$12.34");
-            dt.Rows.Add("Discretionary Comps", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24");
-            ds.Tables.Add(dt);
-            gvTripList.DataSource = dt;
-            gvTripList.DataBind();
-        }
-
-        protected void gvTripList_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            Session["IsRedirect"] = true;
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                if (e.Row.Cells[0].Text == "Property")
-                {
-                    for (int i = 1; i < gvTripList.Columns.Count; i++)
-                    {
-                        String[] arrOfStr = e.Row.Cells[i].Text.Split('-');
-                        if (arrOfStr != null && arrOfStr.Length > 1)
-                        {
-                            e.Row.Cells[i].Text = arrOfStr[0];
-                            e.Row.Cells[i].ToolTip = arrOfStr[1];
-                        }
-                    }
-                }
-                if (e.Row.Cells[0].Text == "Number Of Trips")
-                {
-                    for (int i = 1; i < gvTripList.Columns.Count; i++)
-                    {
-                        HyperLink hpc = new HyperLink();
-                        hpc.Text = e.Row.Cells[i].Text;
-                        hpc.ForeColor = Color.Blue;
-                        hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[GlobalConstants.PLAYER_ID] + "&";
-                        e.Row.Cells[i].Controls.Add(hpc);
-                    }
-                }
-                if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {
-                    e.Row.Cells[0].ID = "trActualWin";
-                    e.Row.Cells[0].AddCssClass("fa fa-caret-down");
-                    e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin);");
-                }
-                if (e.Row.Cells[0].Text == "Slots" || e.Row.Cells[0].Text == "Table Games" || e.Row.Cells[0].Text == "Race &amp; SportsBook")
-                {
-                    for (int i = 0; i < gvTripList.Columns.Count; i++)
-                    {
-                        if (i == 0)
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
-                        }
-                        else
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
-                        }
-                        e.Row.Cells[i].Font.Italic = true;
-                        e.Row.Cells[i].BorderStyle = BorderStyle.None;
-                        e.Row.Cells[i].BorderWidth = 0;
-                        e.Row.Cells[i].Style.Add("padding-left", "40px;");
-
-                    }
-                }
-            }
-
-        }
-
+       
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
             var resultset = new List<PopupBucketBalanceInfo>();

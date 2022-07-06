@@ -1,11 +1,11 @@
 using Ati.Buckets.Models.Messages.Request.BulkUploads;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class PlayerCompsHALoProcessor : BaseHALoProcessor
+    public class PlayerCompsATILoyaltyProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long runId)
         {

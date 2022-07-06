@@ -18,11 +18,11 @@ using ATI.BulkUpdateUtility.Logger;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
-using HALo.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using ATI.Loyalty.MassImporter.Resources;
 
-namespace HALo.BulkUpdateUtility.DAL
+namespace ATI.Loyalty.BulkUpdateUtility.DAL
 {
     /// <summary>
     /// Bulk Update Data Access Layer
@@ -58,7 +58,7 @@ namespace HALo.BulkUpdateUtility.DAL
         static BulkUpdateDAL()
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            db = factory.Create("HALoCoreDB");
+            db = factory.Create(GlobalConstants.LOYALTY_DB);
             string timeout = ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString();
             _bulkConnectionTimeout = int.TryParse(timeout, out _bulkConnectionTimeout) ? _bulkConnectionTimeout : 300;           
         }
@@ -1214,6 +1214,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         db.AddInParameter(dbCommand, "@patronEmailID", DbType.Int64, patronEmailID);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                        db.AddInParameter(dbCommand, "@IsEditCreditAccount", DbType.Boolean, App.IsEditCreditAccountGranted);
                         SafeData safeData = new SafeData();
                         ds = db.ExecuteDataSet(dbCommand);                      
                     }
@@ -1279,6 +1280,7 @@ namespace HALo.BulkUpdateUtility.DAL
                         db.AddInParameter(dbCommand, "@patronTelephoneId", DbType.Int64, patronTelephoneId);
                         db.AddInParameter(dbCommand, "@UserPropertyId", DbType.Int64, App.UserDefaultPropId);
                         db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, App.IsDAPOVERRIDEGranted);
+                        db.AddInParameter(dbCommand, "@IsEditCreditAccount", DbType.Boolean, App.IsEditCreditAccountGranted);
                         SafeData safeData = new SafeData();
                         ds = db.ExecuteDataSet(dbCommand);                        
                     }
