@@ -60,6 +60,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.DropDownList ddldbTripsDateRange;
 
         /// <summary>
+        /// dvTripPeriod control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvTripPeriod;
+
+        /// <summary>
         /// txtTripPeriodValue control.
         /// </summary>
         /// <remarks>
@@ -105,12 +114,30 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox ddlProperty;
 
         /// <summary>
-        /// btnTripData control.
+        /// btnTripHistorySearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnTripData;
+        protected global::System.Web.UI.WebControls.LinkButton btnTripHistorySearch;
+
+        /// <summary>
+        /// dvMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvMessage;
+
+        /// <summary>
+        /// lblMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMessage;
     }
 }

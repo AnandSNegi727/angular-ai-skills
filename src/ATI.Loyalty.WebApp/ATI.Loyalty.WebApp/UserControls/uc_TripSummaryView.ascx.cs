@@ -311,7 +311,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataTable playerTripsDT = new DataTable();
             DataTable ratingsDT = new DataTable();
             DateTime tripEndDate = DateTime.Now;
-            DateTime tripStartDate  = DateTime.Now;
+            DateTime tripStartDate = DateTime.Now;
             try
             {
                 TripSummaryView tripSummaryViewConfiguration = GetTripSummaryViewConfiguration();
@@ -419,7 +419,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             TripSummaryView tripSummaryViewConfiguration;
             if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
             {
-                var cacheTripSumaryView = (CacheTripSummaryView)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                var cacheTripSumaryView = (CacheTripSummaryViewConfig)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
                 if (cacheTripSumaryView != null)
                 {
                     tripSummaryViewConfiguration = cacheTripSumaryView.TripSummaryView;
@@ -427,13 +427,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                 else
                 {
                     tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
+                    Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryViewConfig() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
                 }
             }
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryView() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
+                Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] = new CacheTripSummaryViewConfig() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
             }
 
             return tripSummaryViewConfiguration;
@@ -747,10 +747,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     break;
                 default:
-                    break;                    
+                    break;
             }
             return Convert.ToDecimal(result);
-        }            
+        }
 
         private List<TripPeriodAttributes> GetAllComparisionPeriod()
         {
@@ -933,7 +933,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (PlayerTripSummary == null || PlayerTripSummary.Count == 0)
                 {
-                    TripDataSearchOption tripDataSearchOption =  GetTripSearchOption(fromDate, toDate);
+                    TripDataSearchOption tripDataSearchOption = GetTripSearchOption(fromDate, toDate);
                     PlayerTripSummary = ApiHelper.RestApiAccess.GetPlayerTripSummary(tripDataSearchOption).ToList();
                 }
             }
@@ -946,21 +946,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         #endregion
 
         #endregion
-    }
-
-    //TODO : Cache can be used like this. Can discuss for that? 
-    public class CacheTripSummaryView
-    {
-        public DateTime CachedTime { get; set; }
-        public TripSummaryView TripSummaryView { get; set; }
-    }
-
-    public class CachePlayerTripSummary
-    {
-        public DateTime DateTime { get; set; }
-
-        //TODO : Fetched Raw data from backend API for player specific trip summary view
-        //public TripSummaryViewInfo TripSummaryViewInfo { get; set; }
     }
 
 }
