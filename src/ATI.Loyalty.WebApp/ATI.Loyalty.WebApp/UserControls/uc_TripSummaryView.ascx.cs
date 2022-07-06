@@ -102,7 +102,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     BindPropertyGroup();
                     SetSelectedPropertyAndRatingType();
                     //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
-                    PlayerTripSummaryViewGrid(); 
+                    PlayerTripSummaryViewGrid();               
                 }
             }                        
         }
@@ -257,6 +257,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (e.Row.RowType == DataControlRowType.DataRow)
             {                
                 SetRedColorForNegativeValuesInCell(e.Row);
+                ExpandableCollapsableOnDataPoints(sender, e.Row);
+                AllignRatingTypeSubData(e.Row);                
+
                 if (e.Row.Cells[0].Text == "Property")
                 {
                     for (int i = 1; i < gvTripList.Columns.Count; i++)
@@ -265,7 +268,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (arrOfStr != null && arrOfStr.Length > 1)
                         {
                             e.Row.Cells[i].Text = arrOfStr[0];
-                            e.Row.Cells[i].ToolTip = arrOfStr[1];                          
+                            e.Row.Cells[i].ToolTip = arrOfStr[1];
                         }
                     }
                 }
@@ -279,35 +282,81 @@ namespace ATI.Loyalty.WebApp.UserControls
                         hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&";
                         e.Row.Cells[i].Controls.Add(hpc);
                     }
-                }
-                if (e.Row.Cells[0].Text == "Total Actual Win/Loss")
-                {                    
-                    e.Row.Cells[0].ID = "trActualWin";
-                    e.Row.Cells[0].AddCssClass("fa fa-caret-down");
-                    string NumberofRows = "2";
-                    e.Row.Cells[0].Attributes.Add("onclick", "ToggleGridView(trActualWin, " + NumberofRows + ");");
-                }
-                if (e.Row.Cells[0].Text == "Slots" || e.Row.Cells[0].Text == "Table Games" || e.Row.Cells[0].Text == "Race &amp; SportsBook")
-                {
-                    for (int i = 0; i < gvTripList.Columns.Count; i++)
-                    {
-                        if (i == 0)
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Center;
-                        }
-                        else
-                        {
-                            e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
-                        }
-                        e.Row.Cells[i].Font.Italic = true;
-                        e.Row.Cells[i].BorderStyle = BorderStyle.None;
-                        e.Row.Cells[i].BorderWidth = 0;
-                        e.Row.Cells[i].Style.Add("padding-left", "40px;");
-
-                    }
-                }
+                }                               
             }
         }
+
+        private void AllignRatingTypeSubData(GridViewRow gridViewRow)
+        {
+            try
+            {
+
+                if(RatingTypes != null)
+                {
+                    var matches = RatingTypes.Where(p => p.RatingTypeName.Equals(gridViewRow.Cells[0].Text , StringComparison.CurrentCultureIgnoreCase));
+                    if (matches != null && matches.Count() > 0)
+                    {
+                        for (int i = 0; i < gvTripList.Columns.Count; i++)
+                        {
+                            if (i == 0)
+                            {
+                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Center;
+                            }
+                            else
+                            {
+                                gridViewRow.Cells[i].HorizontalAlign = HorizontalAlign.Left;
+                            }
+                            gridViewRow.Cells[i].Font.Italic = true;
+                            gridViewRow.Cells[i].BorderStyle = BorderStyle.None;
+                            gridViewRow.Cells[i].BorderWidth = 0;
+                            gridViewRow.Cells[i].Style.Add("padding-left", "40px;");
+                        }
+                    }
+                }                
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// This method adds Expand and collapse on row containing sub data.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="gridViewRow"></param>
+        private void ExpandableCollapsableOnDataPoints(object sender, GridViewRow gridViewRow)
+        {
+            try
+            {
+                if(gridViewRow != null)
+                {                    
+                    var DataPointNameArr = gridViewRow.Cells[0].Text.Split(new[] { "Total" }, StringSplitOptions.None);
+                    if(DataPointNameArr != null && DataPointNameArr.Length >= 2)
+                    {
+                        var DataPointName = DataPointNameArr[1];
+                        DataPointName = DataPointName.Replace(" ", string.Empty);                        
+                        var dataSource = ((sender as GridView).DataSource) as DataTable;
+                        var newDt = dataSource.Select(string.Format("Type ='{0}' ", DataPointName));
+                        string NumberofRows = newDt.Length.ToString();
+                        if(newDt.Length > 0)
+                        {
+                            DataPointName = DataPointName.Replace("/", "");
+                            gridViewRow.Cells[0].ID = DataPointName;
+                            gridViewRow.Cells[0].AddCssClass("fa fa-caret-down");
+                            string MethodName = "ToggleGridView(" + DataPointName + ", " + NumberofRows + ");";
+                            gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), DataPointName, MethodName, true);
+                        }                        
+                    }                    
+                }                
+            }
+            catch(Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
 
         /// <summary>
         /// Method to show red color in negative cell value.
@@ -321,6 +370,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 1; i < gvTripList.Columns.Count; i++)
                     {
+                        if(gridViewRow.Cells[i].Text.Equals("&nbsp;"))
+                        {
+                            gridViewRow.Cells[i].Text = "-";
+                        }
+
                         decimal n;
                         bool isNumeric = decimal.TryParse(gridViewRow.Cells[i].Text, out n);
                         if (isNumeric)
@@ -353,13 +407,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 ResetGridView();
-                dt = GenerateDataSetForGrid();
-
-                //TODO: Have to remove these hard coded Header Text and data field with dataset header text.
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Trip Data", DataField = "Trip Data" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Trip", DataField = "Last 12 Trip" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 10 Day", DataField = "Last 10 Day" });
-                gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 5 Month", DataField = "Last 5 Month" });
+                dt = GenerateDataSetForGrid();                
+                for (int i = 0; i < dt.Columns.Count; i++)
+                {
+                    if(!dt.Columns[i].ColumnName.Equals("Type"))
+                    {
+                        gvTripList.Columns.Add(new BoundField() { HeaderText = dt.Columns[i].ColumnName, DataField = dt.Columns[i].ColumnName });
+                    }                    
+                }                
                 gvTripList.DataSource = dt;
                 gvTripList.DataBind();
             }
@@ -1114,7 +1169,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Months", DataField = "Last12Month" });
             DataSet ds = new DataSet();
             DataTable dt = new DataTable();
-            dt.Columns.Add("TripData");
+            dt.Columns.Add("TripData");            
             dt.Columns.Add("LastTrip");
             dt.Columns.Add("Last6Trip");
             dt.Columns.Add("Last1Month");
@@ -1136,7 +1191,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             dt.Rows.Add("ADT", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$36.78");
             dt.Rows.Add("ADW", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.34");
             dt.Rows.Add("Comps Used", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$12.34");
-            dt.Rows.Add("Discretionary Comps", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24");
+            dt.Rows.Add("Discretionary Comps", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24"); 
+            dt.Rows.Add("Total Bucket Award Redeemed", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24");
             ds.Tables.Add(dt);
             gvTripList.DataSource = dt;
             gvTripList.DataBind();
