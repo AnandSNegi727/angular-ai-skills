@@ -11481,7 +11481,8 @@ namespace ATI.Loyalty.Lite.Business
             db.AddInParameter(dbCommand, "@BadSMS", DbType.String, ContactSMS.BadSMS);
             db.AddInParameter(dbCommand, "@OptIn", DbType.Boolean, ContactSMS.OptIn);
             db.AddInParameter(dbCommand, "@Preferred", DbType.Boolean, ContactSMS.Preferred);
-            db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSMS.ContactStatusTypeID);
+            if(ContactSMS.ContactStatusTypeID > 0 )                
+                db.AddInParameter(dbCommand, "@ContactStatusTypeID", DbType.Int64, ContactSMS.ContactStatusTypeID);
             try
             {
                 var obj = db.ExecuteScalar(dbCommand);
