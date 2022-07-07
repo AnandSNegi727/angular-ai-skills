@@ -779,7 +779,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (tripCriteria.Country != null && tripCriteria.Country.CountryCodeId != Convert.ToInt64(ddlcountry.SelectedValue))
                         {
-                            long selectedCountryID = getCountryCodeId(Convert.ToInt64(ddlcountry.SelectedValue));
+                            long selectedCountryID = getCountryCodeId(tripCriteria.Country.CountryCodeId);
                             if (selectedCountryID != Convert.ToInt64(ddlcountry.SelectedValue))
                                 isChanged = true;                                                                                  
                         }
