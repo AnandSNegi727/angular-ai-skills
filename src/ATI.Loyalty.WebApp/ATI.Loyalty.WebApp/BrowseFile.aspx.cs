@@ -180,7 +180,7 @@ namespace ATI.Loyalty.WebApp
                     validFileTypes = new string[] { "csv" };
                     if (!ValidateFileExtension(strFileType, validFileTypes))
                     {
-                        lblError.Text = "Choose valid csv file.";
+                        lblError.Text =(string) GetLocalResourceObject("InvalidcsvError");
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), DV_BROWSEPROGRESS_HIDE, DV_BROWSEPROGRESS_HIDE_FUNCTION, true);
                         return;
                     }
@@ -266,7 +266,7 @@ namespace ATI.Loyalty.WebApp
             string permissionFilePath = Server.MapPath(".") + "\\" + Convert.ToString(System.Guid.NewGuid());
             if (!ValidateFileExtension(strExtension, validFileTypes))
             {
-                lblError.Text = "Choose valid xlsx file.";
+                lblError.Text = (string)GetLocalResourceObject("InvalidxlsxError");
             }
             else
             {
@@ -321,7 +321,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if (result != null && (result.Tables.Count == 0 || result.Tables.Count > 2))
                     {
-                        lblError.Text = "Choose  a valid .xlsx file.";
+                        lblError.Text = (string)GetLocalResourceObject("InvalidxlsxError");
 
                     }
                 }
@@ -345,7 +345,7 @@ namespace ATI.Loyalty.WebApp
             {
                 DataTable dt = ds.Tables[0];
 
-                Dictionary<string, long> dicPermissionFunction = new Dictionary<string, long>();
+                Dictionary<string, long> dicPermissionFunction = new Dictionary<string, long>(StringComparer.InvariantCultureIgnoreCase);
                 string functionCode = string.Empty;
                 foreach (DataRow row in dt.Rows)
                 {
@@ -387,7 +387,7 @@ namespace ATI.Loyalty.WebApp
             dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
             dtADGroups.Columns.Add("ADGroupId", typeof(long));
 
-            Dictionary<string, long> dicProperty = new Dictionary<string, long>();
+            Dictionary<string, long> dicProperty = new Dictionary<string, long>(StringComparer.InvariantCultureIgnoreCase);
             foreach (DataRow row in properties.Tables[0].Rows)
             {
                 if (!dicProperty.ContainsKey((string)row["PropertyName"]))

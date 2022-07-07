@@ -533,6 +533,7 @@
     <Content Include="AdministrationReportDynamic.aspx" />
     <Content Include="AdministrationTransport.aspx" />
     <Content Include="Agreements.aspx" />
+    <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
