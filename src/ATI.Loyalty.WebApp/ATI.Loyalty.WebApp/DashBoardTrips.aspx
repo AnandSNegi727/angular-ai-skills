@@ -28,18 +28,10 @@
         
     </style>
 
-    <script type="text/javascript">
-        function LaunchRatingListPopUp() {
-            $("#divRatingPopup").modal({ backdrop: 'static', keyboard: false });
-        }
-
-    </script>
 
 </asp:Content>
 
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
-
-
 
     <script type="text/javascript">      
 
@@ -94,269 +86,25 @@
             });
         }
 
-        $(document).ready(function () {
-            ltdExpandChart(true);
-            ltdBucketExpandChart(true);
-
-            $('#ddlLtdTripsDateRange').on('change', function () {
-                if ($(this).val() == 10) {
-                    $('#divLtdTripsCustomDate').show();
-                }
-                else {
-                    $('#divLtdTripsCustomDate').hide();
-                }
-            });
-            if ($('#ddlLtdTripsDateRange').val() == 10) {
-                $('#divLtdTripsCustomDate').show();
-            } else {
-                $('#divLtdTripsCustomDate').hide();
-            }
-
-            $('#ltdTripSetGraph').click(function () {
-                if ($('#divltdTripDropDown').is(":visible")) {
-                    ltdExpandChart(true);
-                }
-                else {
-                    ltdExpandChart(false);
-                }
-            });
-
-            $('#ltdBucketSetGraph').click(function () {
-                if ($('#dvBucktDrpDwn').is(":visible")) {
-                    ltdBucketExpandChart(true);
-                }
-                else {
-                    ltdBucketExpandChart(false);
-                }
-            });
-
-            $('#btnExpandCollapse').click(function () {
-                const height = document.querySelector('#pnlLife').offsetHeight;
-                if (height == "315") {
-                    GridExpandCompress(height);
-                }
-                else {
-                    GridExpandCompress(height);
-                }
-            });
-        });
-
-
-        function set_str_date1(sender, args) {
-            var vardate = new String(args.get_dates()[0]);
-            var Dt = args.get_dates()[0];
-            document.getElementById('<%=txtfrom.ClientID%>').focus();
-            document.getElementById('<%=txtfrom.ClientID%>').value = Dt.format("MM/dd/yyyy");
-           <%-- //document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'none';--%>
-            document.getElementById('<%=btnLineGraph.ClientID%>').style.display = 'block';
-        }
-
-        function set_str_date2(sender, args) {
-            var vardate = new String(args.get_dates()[0]);
-            var Dt = args.get_dates()[0];
-            document.getElementById('<%=txtTo.ClientID%>').focus();
-            document.getElementById('<%=txtTo.ClientID%>').value = Dt.format("MM/dd/yyyy");
-          <%--  //document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'none';--%>
-            document.getElementById('<%=btnLineGraph.ClientID%>').style.display = 'block';
-        }
-
-        function DisplayRefresh() {
-            document.getElementById('<%=btnLineGraph.ClientID%>').style.display = 'block';
-        }
-        function HideRefresh() {
-            document.getElementById('<%=btnLineGraph.ClientID%>').style.display = 'none';
-        }
-       <%-- function AskConfirmation1() {
-            document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'none';
-            if (document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display == 'block') {
-                document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'none';
-            }
-            else {
-                document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'block';
-            }
-        }--%>
-
-       <%-- function AskConfirmation2() {
-            document.getElementById('<%=CalendarViewmaster.ClientID%>').style.display = 'none';
-            if (document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display == 'block') {
-                document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'none';
-            }
-            else {
-                document.getElementById('<%=WebMonthCalendar1.ClientID%>').style.display = 'block';
-            }
-        }--%>
-        function ValidateInputs() {
-
-            var txtto = document.getElementById('<%=txtTo.ClientID%>');
-            var txtfrom = document.getElementById('<%=txtfrom.ClientID%>');
-
-            var valuetxt = "";
-            if (txtfrom.value != "  /  /    " && txtfrom.value != "") {
-                if (!isDateWithValidYear(txtfrom.value)) {
-                    alert("Invalid Date Format");
-                    valuetxt = "";
-                    txtfrom.value = "";
-                    return false;
-                }
-                else {
-                    valuetxt = txtfrom.value;
-                    //return true;
-                }
-            }
-            if (txtto.value != "  /  /    " && txtto.value != "") {
-                if (!isDateWithValidYear(txtto.value)) {
-                    alert("Invalid Date Format");
-                    valuetxt = "";
-                    txtto.value = "";
-                    return false;
-                }
-                else {
-                    valuetxt = txtto.value;
-                    //return true;
-                }
-            }
-            if (valuetxt != "")
-                return true;
-        }
-        function isDateWithValidYear(dateStr) {
-            var datePat = /^(\d{1,2})(\/|-)(\d{1,2})\2(\d{2}|\d{4})$/;
-
-            // To require a 4 digit year entry, use this line instead:
-            //var datePat = /^(\d{1,2})(\/|-)(\d{1,2})\2(\d{2})$/;
-
-            var matchArray = dateStr.match(datePat); // is the format ok?
-            if (matchArray == null) {
-                //alert("Date is not in a valid format.")
-                return false;
-            }
-
-            month = matchArray[1]; // parse date into variables
-            day = matchArray[3];
-            year = matchArray[4];
-
-
-            if (month < 1 || month > 12) { // check month range
-                //alert("Month must be between 1 and 12.");
-                return false;
-            }
-
-            if (day < 1 || day > 31) {
-                //alert("Day must be between 1 and 31.");
-                return false;
-            }
-
-            if ((month == 4 || month == 6 || month == 9 || month == 11) && day == 31) {
-                //alert("Month "+month+" doesn't have 31 days!")
-                return false
-            }
-
-            if (month == 2) {
-                // check for february 29th
-                var isleap = (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0));
-                if (day > 29 || (day == 29 && !isleap)) {
-                    //alert("February " + year + " doesn't have " + day + " days!");
-                    return false;
-                }
-            }
-
-            return true;  // date is valid
-        }
-        function ShowLineGraphMessage() {
-            if (document.getElementById('dvMsg') != null) {
-                document.getElementById('dvMsg').style.display = 'block';
-            }
-        }
-
-        function ltdExpandChart(showChart) {
-            if (showChart) {
-                $('#divltdTripDropDown').css("visibility", "hidden");
-                $('#divltdTripDropDown').slideUp();
-                $('#divltdTripGraph').slideDown();
-                $('#ltdTripSetGraph').text('Date Range Setting');
-            }
-            else {
-                $('#divltdTripDropDown').css("visibility", "visible");
-                $('#divltdTripDropDown').slideDown();
-                $('#divltdTripGraph').slideUp();
-                $('#ltdTripSetGraph').text('Hide Date Range Setting');
-            }
-        }
-
-        function ltdBucketExpandChart(showChart) {
-            if (showChart) {
-                $('#dvBucktDrpDwn').css("visibility", "hidden");
-                $('#dvBucktDrpDwn').slideUp();
-                $('#divltdTripGraph').slideDown();
-                $('#ltdBucketSetGraph').text('Bucket Filter');
-            }
-            else {
-                $('#dvBucktDrpDwn').css("visibility", "visible");
-                $('#dvBucktDrpDwn').slideDown();
-                $('#divltdTripGraph').slideUp();
-                $('#ltdBucketSetGraph').text('Hide Bucket Filter');
-            }
-        }
-
-        function GridExpandCompress(height) {
-            if (height == "315") {
-                $('#icBtnExpandCollapse').removeClass('fa-expand');
-                $('#icBtnExpandCollapse').addClass('fa-compress');
-                document.getElementById('pnlLife').style.height = "640px";
-                $('#dvTripGridDisplay').css("visibility", "hidden");
-            }
-            else {
-                $('#icBtnExpandCollapse').removeClass('fa-compress');
-                $('#icBtnExpandCollapse').addClass('fa-expand');
-                document.getElementById('pnlLife').style.height = "315px";
-                $('#dvTripGridDisplay').css("visibility", "visible");
-            }
-        }
-
-        function ValidateDates() {
-            var ddlValue = $('#ddlLtdTripsDateRange').val();
-            if (ddlValue == 10) {
-                var txtfrom = $('#txtStartDateFilter').val();
-                var txtto = $('#txtEndDateFilter').val();
-                if (txtto.length == 0 && !isDateWithValidYear(txtfrom)) {
-                    $('#txtStartDateFilter').focus();
-                    return false;
-                }
-                else if (txtfrom.length == 0 && !isDateWithValidYear(txtto)) {
-                    $('#txtEndDateFilter').focus();
-                    return false;
-                }
-            }
-        }
-        function SetTrip(sender, tripNumber, propertyNo) {
-            $('#hdnTrip').val(tripNumber + "|" + propertyNo);
-            $('#' + sender.id).siblings()[0].click();
-        }
-
     </script>
 
     <div class="card">
         <div class="card-header">
             <ul class="card-title nav nav-pills ml-auto p-2">
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Trip History" />
+                    <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
                 </li>
                 <li class="nav-item">
-                    <asp:LinkButton ID="btnDateTripHistry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Ratings" />
+                    <asp:LinkButton ID="btnPlayerRatings" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Player Ratings" />
                 </li>
                 <li class="nav-item">
                     <asp:LinkButton ID="btnActivityCharts" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs" Text="Activity Charts" />
                 </li>
             </ul>
-
-            <%--<div class="card-tools">
-                <button type="button" class="btn btn-tool mt-1" data-card-widget="maximize">
-                    <i class="fas fa-expand"></i>
-                </button>
-            </div>--%>
         </div>
 
-        <div id="lifeToTrpHstry" runat="server" class="card-body" style="min-height: 680px;">
-            <asp:UpdatePanel runat="server" ID="UpdPnlLfeTrpHstry">
+        <div id="dvTripPlayerRatings" runat="server" class="card-body" style="min-height: 680px;">
+            <asp:UpdatePanel runat="server" ID="UpdPnlTripPlayerRatings">
                 <ContentTemplate>
                     <div class="row form-group mt-3">
                         <div class="col col-md">
@@ -469,7 +217,7 @@
                                 <div class="col-12 col-md-12">
                                     <div class="card card-info">
                                         <div class="card-header">
-                                            <h3 class="card-title">35 Trip Ratings</h3>
+                                            <h3 class="card-title"><%: _singleTripDetails.Count %> Trip Ratings</h3>
                                             <div class="card-tools">
                                                 <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                                     <i class="fas fa-expand"></i>
@@ -493,10 +241,11 @@
                                                 <div class="col-3 col-md-3">
                                                     <div class="card shadow-lg scroll-y" style="height: 450px;">
                                                         <div class="card-header">
-                                                            <h3 class="card-title">
-                                                                <asp:LinkButton ID="lnkTrpNmbr" ClientIDMode="Static" OnClick="lnkTrpNmbr_Click" runat="server"></asp:LinkButton>
-                                                                <input type="button" class="trp-link" id="btntrp<%: item.TripNumber%>" onclick="SetTrip(this, '<%: item.TripNumber%>','<%: item.PropertyID%>')" value="Rating Id: <%: item.TripNumber %>" />
-                                                            </h3>
+                                                            <div class="row">
+                                                                <div class="col-12 col-md-12">
+                                                                    <span class="text-bold">Rating ID</span>  <span><%: item.TripNumber %></span>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                         <!-- /.card-header -->
                                                         <div class="card-body">
@@ -609,60 +358,6 @@
                                                                     <span><%: item.OffersRedeemed %></span>
                                                                 </div>
                                                             </div>
-                                                          
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: UniPromoBucketViewName + " Adjusted" %>" class="text-bold"><%: UniPromoBucketViewName + " Adjusted" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6" style="color: red;">
-                                                                    <span><%: item.PromoAdjusted %></span>
-                                                                </div>
-                                                            </div>
-                                                           
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: UniPromoBucketViewName + " Adjusted" %>" class="text-bold"><%: UniPromoBucketViewName + " Adjusted" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6">
-                                                                    <span><%:  item.PromoAdjusted %></span>
-                                                                </div>
-                                                            </div>
-                                                          
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: UniPromoBucketViewName + " Used" %>" class="text-bold"><%: UniPromoBucketViewName + " Used" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6" style="color: red;">
-                                                                    <span><%:  item.PromoBalanceUsed%></span>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: UniPromoBucketViewName + " Used" %>" class="text-bold"><%: UniPromoBucketViewName + " Used" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6">
-                                                                    <span><%:  item.PromoBalanceUsed %></span>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: TierPointBucketViewName + " Earned" %>" class="text-bold"><%: TierPointBucketViewName + " Earned" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6" style="color: red;">
-                                                                    <span><%: item.TierPointEarn %></span>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="row">
-                                                                <div class="col-6 col-md-6">
-                                                                    <span title="<%: TierPointBucketViewName + " Earned" %>" class="text-bold"><%: TierPointBucketViewName + " Earned" %></span>
-                                                                </div>
-                                                                <div class="col-6 col-md-6">
-                                                                    <span><%: item.TierPointEarn %></span>
-                                                                </div>
-                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -687,6 +382,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-3 col-md-3"></div>
                         <div class="col-9 col-md-9">
@@ -706,6 +402,7 @@
                             </div>
                         </div>
                     </div>
+
                     <asp:UpdateProgress ID="updateProgress" runat="server">
                         <ProgressTemplate>
                             <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
@@ -713,7 +410,6 @@
                             </div>
                         </ProgressTemplate>
                     </asp:UpdateProgress>
-
                 </ContentTemplate>
             </asp:UpdatePanel>
         </div>
@@ -725,244 +421,11 @@
                 <div class="dbTripsEntireBox" id="divGraph2" runat="server">
                     <ucUserSeletedGraph:ucTripHisotryUserSelectGraph ID="ucUserSeletedGraph" runat="server" />
                 </div>
-                <div id="divGraph1" runat="server" class="row">
-
-                    <div class="col-12 col-sm-12">
-                        <div class="card card-widget">
-                            <div class="card-header">
-                                <h3 class="card-title">PLAYER TRIP HISTORY - Lifetime Trips for Slot Ratings at &nbsp;<asp:Label ID="lblDefaultProperty" runat="server"></asp:Label></h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                        <i class="fas fa-expand"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="row" style="min-height: 327px;">
-
-                                    <div class="col-3 col-md-3 border-right">
-                                        <asp:UpdatePanel ID="updCharCriteria" runat="server">
-                                            <ContentTemplate>
-                                                <div class="form-group">
-                                                    Choose a Pre-Set View
-                                                <asp:DropDownList ID="ddlPreSetView" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable">
-                                                </asp:DropDownList>
-                                                </div>
-                                                <div class="form-group">
-                                                    Buckets
-                                              <asp:DropDownList ID="ddlChartBuckets" runat="server" AutoPostBack="true" CssClass="form-control form-control-sm searchable">
-                                              </asp:DropDownList>
-                                                </div>
-                                                <div class="form-group">
-                                                    <%--<label style="font-weight: bold;">Create a custom View</label>--%>
-                                                    <div class="row">
-                                                        <div class="col col-md" id="dvCustomStrtDateChart" runat="server" visible="false">
-                                                            From
-                                                    <div class="input-group date datePicker" id="fromDate" data-target-input="nearest">
-                                                        <asp:TextBox ID="txtfrom" placeholder="From" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#fromDate" onchange="DisplayRefresh"></asp:TextBox>
-                                                        <div class="input-group-append" data-target="#fromDate" data-toggle="datetimepicker">
-                                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                        </div>
-                                                    </div>
-                                                        </div>
-                                                        <div class="col col-md" id="dvCustomEndDateChart" runat="server" visible="false">
-                                                            To      
-                                                      <div class="input-group date datePicker" id="toDate" data-target-input="nearest">
-                                                          <asp:TextBox ID="txtTo" placeholder="To" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" data-target="#toDate" onchange="DisplayRefresh"></asp:TextBox>
-                                                          <div class="input-group-append" data-target="#toDate" data-toggle="datetimepicker">
-                                                              <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                          </div>
-                                                      </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="form-group float-right">
-                                                    <asp:Button CssClass="btn btn-sm btn-info" ID="btnLineGraph" runat="server" OnClientClick="return ValidateInputs();"
-                                                        BorderStyle="None" OnClick="btnLineGraph_Click" Text="Refresh Chart" />
-                                                </div>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-                                    </div>
-
-
-                                    <div class="col-9 col-md-9 displayNone">
-                                        <asp:UpdatePanel runat="server" ID="upd3">
-                                            <ContentTemplate>
-
-                                                <div id="dvMsg" style="position: absolute; width: 569px; height: 250px; background-color: white; display: none;">
-                                                    <table>
-                                                        <tr>
-                                                            <td align="center" valign="middle" style="height: 250px; width: 570px;">
-                                                                <h4>No Activity</h4>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-
-                                                <div class="row" style="max-width: 1100px; overflow: auto; height: 325px">
-                                                    <%--<div class="col-8 col-md-8">--%>
-                                                    <igch:UltraChart ID="UltraChart1" runat="server" ChartType="LineChart" Version="10.3"
-                                                        CandleChart-HighLowVisible="True" Height="300px" Width="806px">
-                                                        <Legend Visible="True" BorderThickness="0">
-                                                            <Margins Left="50" Bottom="0" Right="0" Top="0" />
-                                                        </Legend>
-                                                        <ColorModel AlphaLevel="150">
-                                                        </ColorModel>
-                                                        <LineChart StartStyle="Square">
-                                                            <LineAppearances>
-                                                                <igchartprop:LineAppearance>
-                                                                    <LineStyle MidPointAnchors="True" />
-                                                                    <IconAppearance>
-                                                                        <PE ElementType="None" />
-                                                                    </IconAppearance>
-                                                                </igchartprop:LineAppearance>
-                                                            </LineAppearances>
-                                                        </LineChart>
-                                                        <Axis>
-                                                            <PE ElementType="None" Fill="Cornsilk" StrokeOpacity="225" />
-                                                            <X LineThickness="1" TickmarkInterval="0" Visible="True" Extent="20">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels Font="Verdana, 7pt" HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;"
-                                                                    Orientation="Horizontal" VerticalAlign="Center">
-                                                                    <SeriesLabels Font="Verdana, 7pt" HorizontalAlign="Center" Orientation="Horizontal"
-                                                                        VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </X>
-                                                            <Y Extent="10" LineThickness="1" TickmarkInterval="20" TickmarkStyle="Smart" Visible="True">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels Font="Verdana, 7pt" HorizontalAlign="Far" ItemFormatString="&lt;DATA_VALUE:00.##&gt;"
-                                                                    Orientation="Horizontal" VerticalAlign="Center">
-                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="VerticalLeftFacing" VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </Y>
-                                                            <Y2 TickmarkInterval="0" Visible="False">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels HorizontalAlign="Near" ItemFormatString="&lt;DATA_VALUE:00.##&gt;" Orientation="Horizontal"
-                                                                    VerticalAlign="Center">
-                                                                    <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </Y2>
-                                                            <X2 TickmarkInterval="0" Visible="False">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels HorizontalAlign="Near" ItemFormatString="&lt;ITEM_LABEL&gt;" Orientation="VerticalLeftFacing"
-                                                                    VerticalAlign="Center">
-                                                                    <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </X2>
-                                                            <Z TickmarkInterval="0" Visible="True">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
-                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </Z>
-                                                            <Z2 TickmarkInterval="0" Visible="True">
-                                                                <MajorGridLines AlphaLevel="255" Color="Gainsboro" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="True" />
-                                                                <MinorGridLines AlphaLevel="255" Color="LightGray" DrawStyle="Dot" Thickness="1"
-                                                                    Visible="False" />
-                                                                <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
-                                                                    <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
-                                                                    </SeriesLabels>
-                                                                </Labels>
-                                                            </Z2>
-                                                        </Axis>
-                                                        <TitleBottom ClipText="False" HorizontalAlign="Far" Location="Bottom">
-                                                        </TitleBottom>
-                                                        <Border Color="206, 207, 206" />
-                                                        <Tooltips EnableFadingEffect="True" />
-                                                    </igch:UltraChart>
-                                                    <%--</div>--%>
-                                                    <%--<div class="col col-md">--%>
-                                                    <asp:CheckBoxList ID="chkBoxListParameters" runat="server" AutoPostBack="True" OnSelectedIndexChanged="chkBoxListParameters_SelectedIndexChanged"
-                                                        RepeatColumns="1" RepeatDirection="Horizontal" CellPadding="1" CellSpacing="5" />
-                                                    <%--</div>--%>
-                                                </div>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-                                    </div>
-
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
             </div>
         </asp:Panel>
     </div>
 
     <%--Rating type Modal Pop up--%>
-
-    <div id="divRatingPopup" class="modal fade">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-info">
-                    <h4 class="modal-title">Total no. of ratings :
-                        <asp:Label ID="lblRatingsCnt" Style="font-weight: bolder;" runat="server">
-                        </asp:Label>
-                    </h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <asp:UpdatePanel runat="server" ID="updPnlRtngType" UpdateMode="Conditional">
-                    <ContentTemplate>
-                        <div class="modal-body scroll-y" style="max-height: 500px;">
-                            <div class="row">
-                                <div class="col-12 col-md-12">
-                                    <asp:GridView ID="grdVwRatingType" runat="server" AutoGenerateColumns="false" Width="100%" GridLines="None" CssClass="table text-nowrap">
-                                        <Columns>
-                                            <asp:BoundField ItemStyle-Width="50%" DataField="Name" HeaderText="Name" />
-                                            <asp:BoundField ItemStyle-Width="50%" DataField="Value" HeaderText="Value" />
-                                        </Columns>
-                                        <EmptyDataTemplate>
-                                            <div class="row form-group">
-                                                <div class="col col-md text-bold text-center">
-                                                    <span>No Rating found for player.</span>
-                                                </div>
-                                            </div>
-                                        </EmptyDataTemplate>
-                                    </asp:GridView>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="modal-footer">
-                            <div class="row pt-2">
-                                <div class="col-12">
-                                    <asp:Button ID="btnPrevious" runat="server" CssClass="btn btn-sm btn-primary" OnClick="btnPrevious_Click" Text="Previous Rating"></asp:Button>
-                                    <asp:Button ID="btnNext" runat="server" CssClass="btn btn-sm btn-info" OnClick="btnNext_Click" Text="Next Rating"></asp:Button>
-                                </div>
-                            </div>
-                        </div>
-                    </ContentTemplate>
-                </asp:UpdatePanel>
-            </div>
-        </div>
-    </div>
 
     <uc1:ucMessage ID="ucAlert" runat="server" />
 
