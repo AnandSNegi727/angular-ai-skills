@@ -45,7 +45,7 @@ namespace ATI.Loyalty.WebApp
 
         private List<Country> Countries
         {
-            get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : null;
+            get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : new List<Country>();
             set => ViewState[COUNTRY] = value;
         }
 
@@ -214,7 +214,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -319,7 +319,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblTripCriteriaErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Red;
-                LoggingManager.WriteError(ex);                
+                LoggingManager.WriteError(ex.ToString());                
             }            
         }        
         
@@ -362,7 +362,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -414,7 +414,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }        
         
@@ -524,7 +524,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }            
         }
 
@@ -578,7 +578,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
