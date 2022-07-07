@@ -644,7 +644,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                                 var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSocial") as CheckBox;
-                                var chkStatus = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
+                                var chkStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
                                 var objContactSocial = new ContactSocial
                                 {
                                     PlayerSocialID = Convert.ToInt64(rdbPreferred.Tag),
@@ -655,7 +655,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
-                                    ContactStatusTypeID = Convert.ToInt16(chkStatus.Text)
+                                    ContactStatusTypeID = Convert.ToInt64(chkStatusType.Text)
                                 };
                                 clientmanager.UpdateContactInfoSocial(objContactSocial);
                             }
@@ -676,7 +676,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 var rdbPreferred = GetDescendantFromName(item.Control, "RdbRadioButton") as RadioButton;
                                 var chkOpt = GetDescendantFromName(item.Control, "chkBoxOptIn") as CheckBox;
                                 var chkBad = GetDescendantFromName(item.Control, "chkBoxBadSMS") as CheckBox;
-                                var chkStatus = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
+                                var chkStatusType = GetDescendantFromName(item.Control, "txtStatusType") as TextBlock;
                                 var objContactSMS = new ContactSMS
                                 {
                                     PlayerSMSID = Convert.ToInt64(rdbPreferred.Tag),
@@ -687,7 +687,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                     OptIn = Convert.ToBoolean(chkOpt.IsChecked),
                                     Status = true,
                                     PlayerID = ClientManager.AccountDetails.PlayerId,
-                                    ContactStatusTypeID = Convert.ToInt16(chkStatus.Text)
+                                    ContactStatusTypeID = Convert.ToInt64(chkStatusType.Text)
 
                                 };
                                 clientmanager.UpdateContactInfoSMS(objContactSMS);
