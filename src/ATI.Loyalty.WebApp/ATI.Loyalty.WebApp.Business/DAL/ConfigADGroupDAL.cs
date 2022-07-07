@@ -219,6 +219,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
                         ret = database.ExecuteNonQuery(dbCommand);
                         string output = database.GetParameterValue(dbCommand, "ADGroupId").ToString();
+
+                        if(!string.IsNullOrEmpty(output))
                         identityValue = Convert.ToInt64(output);
                         scope.Complete();
                     }
