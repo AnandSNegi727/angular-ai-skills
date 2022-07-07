@@ -3,6 +3,7 @@
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"
              xmlns:userControls="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"             
              xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"  
              mc:Ignorable="d" 
@@ -33,7 +34,31 @@
                     <Canvas Margin="10,10,-10,-10">
                         <Label Name="lblCR3"  Content=" Credit" Canvas.Left="67" Canvas.Top="29" Visibility="Collapsed" FontWeight="Bold" FontSize="14" Height="40" />
                         <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="Cr" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#7B1FA2"  TextAlignment="Center" />
-                        <Label Name="lblMessage" Visibility="Collapsed" Canvas.Left="0" Canvas.Top="239" FontSize="14" Height="74" Width="463" />
+
+                        <ig:XamGrid  Background="GhostWhite" 
+                                     x:Name="PropertiesxamGrid" 
+                                     Margin="0,0,0,0"  
+                                     Canvas.Top="90" 
+                                     HorizontalAlignment="Left"
+                                     VerticalAlignment="Top" 
+                                     AutoGenerateColumns="False" 
+                                     ColumnWidth="*" 
+                                     Width="150" 
+                                     Height="200">
+                            <ig:XamGrid.Columns>
+                                <ig:TemplateColumn Key="PropertyName" HeaderText="Properties" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                    <ig:TemplateColumn.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PropertyName}"></TextBlock>
+                                        </DataTemplate>
+                                    </ig:TemplateColumn.ItemTemplate>
+                                </ig:TemplateColumn>
+                            </ig:XamGrid.Columns>
+                            <ig:XamGrid.SortingSettings>
+                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                            </ig:XamGrid.SortingSettings>
+                        </ig:XamGrid>
+                        <Label Name="lblMessage" Visibility="Collapsed" Canvas.Left="0" Canvas.Top="289" FontSize="14" Height="74" Width="463" />
                         <Button Name="Editbutton" Click="Editbutton_Click" Canvas.Left="367" Canvas.Top="310"  Content="Edit" Background="{DynamicResource TitleBackGroundColor}" Foreground="Gray" Margin="0 0 10 0" Height="25" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
                     </Canvas>
                     <Canvas Background="#404040" Margin="0,363,0,-356" Height="35">

@@ -404,6 +404,35 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+        [OperationBehavior]
+        public List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        {
+            List<PropertyDetail> prpList = new List<PropertyDetail>();
+
+            try
+            {
+                prpList = ATILoyaltyLiteDataAccess.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = SOURCETYPE;
+                ATILoyaltyLiteDataAccess.LogError(objErr);
+            }
+
+            return prpList;
+        }
+
+        /// <summary>
         /// Gets the override types.
         /// </summary>
         /// <returns>List&lt;OverrideTypeInfo&gt;.</returns>

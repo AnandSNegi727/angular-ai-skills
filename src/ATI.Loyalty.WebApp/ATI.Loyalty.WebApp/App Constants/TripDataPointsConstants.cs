@@ -18,7 +18,6 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string TIME_PLAYED = "TimePlayed";
         public const string COIN_IN = "CoinIn";
         public const string BUY_IN = "BuyIn";
-        public const string BUY = "Buy";
         public const string AVERAGE_BET = "AverageBet";
         public const string NUMBER_OF_RATED_DAYS = "NumberofRatedDays";
         public const string COMPS_EARNED = "CompsEarned";

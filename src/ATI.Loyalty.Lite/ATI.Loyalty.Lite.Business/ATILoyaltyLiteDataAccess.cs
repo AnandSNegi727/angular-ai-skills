@@ -124,6 +124,10 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         private const string PLAYERID = "@PlayerId";
         /// <summary>
+        /// The flag type name
+        /// </summary>
+        private const string FLAGTYPENAME = "@FlagTypeName";
+        /// <summary>
         /// The eventid
         /// </summary>
         private const string EVENTID = "@EventID";
@@ -473,10 +477,6 @@ namespace ATI.Loyalty.Lite.Business
         /// The accounttype
         /// </summary>
         private const string ACCOUNTTYPE = "ACCOUNTTYPE";
-        /// <summary>
-        /// The external flag value
-        /// </summary>
-        private const string FLAG_TYPE_NAME = "FlagTypeName";
         /// <summary>
         /// The external flag l
         /// </summary>
@@ -872,6 +872,7 @@ namespace ATI.Loyalty.Lite.Business
             return objDomaininfo;
 
         }
+
         /// <summary>
         /// Method to list all the properties
         /// </summary>
@@ -887,7 +888,6 @@ namespace ATI.Loyalty.Lite.Business
                 HALo.SideCar.Business.SideCarTableAdapters.PropertyList_GetActiveTableAdapter objPropAdr = new HALo.SideCar.Business.SideCarTableAdapters.PropertyList_GetActiveTableAdapter();
                 SideCar.PropertyList_GetActiveDataTable objPropertTbl = new SideCar.PropertyList_GetActiveDataTable();
                 objPropAdr.Fill(objPropertTbl);
-
 
                 foreach (var items in objPropertTbl)
                 {
@@ -906,10 +906,7 @@ namespace ATI.Loyalty.Lite.Business
                     objprop.Region = items.Region;
                     objprop.TimeZone = items.TimeZone;
                     objPorperty.Add(objprop);
-
                 }
-
-
             }
             catch (Exception ex)
             {
@@ -921,8 +918,6 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-
-
 
             return objPorperty;
         }
@@ -19343,6 +19338,43 @@ namespace ATI.Loyalty.Lite.Business
                 record.SetInt64(4, value.PlayerId);
                 yield return record;
             }
+        }
+
+        /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+        public static List<PropertyDetail> GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName)
+        {
+            var lstProperties = new List<PropertyDetail>();
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            var db = factory.Create(GlobalConstants.PennDB);
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
+
+            db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
+            db.AddInParameter(dbCommand, FLAGTYPENAME, DbType.String, playerFlagTypeName);
+            try
+            {
+                var ds = db.ExecuteDataSet(dbCommand);
+                if (ds.HasData(0))
+                {
+                    lstProperties = ConversionHelper.ConvertDataTableToList<PropertyDetail>(ds.Tables[0]);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLogInfo objErr = new ErrorLogInfo();
+                objErr.Active = true;
+                objErr.LogDate = DateTime.Now;
+                objErr.LogMessage = ex.ToString();
+                objErr.LogType = MethodBase.GetCurrentMethod().Name;
+                objErr.SourceType = LOYALTY_LITE;
+                LogError(objErr);
+            }
+            return lstProperties;
         }
     }
 }
