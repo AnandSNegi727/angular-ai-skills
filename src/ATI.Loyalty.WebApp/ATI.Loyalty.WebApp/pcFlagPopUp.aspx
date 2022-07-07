@@ -26,7 +26,7 @@
             height: 60px;
             width: 70px;
             padding: 10px;
-            background-color: #7B1FA2;
+            background-color: #154360;
             font-size: 24px;
             color: White;
             text-align: center;
@@ -68,7 +68,7 @@
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Properties"/>
+                                        <asp:BoundField DataField="PropertyName" HeaderText="Property Name"/>
                                     </Columns>
                                 </asp:GridView>
                             </div>
