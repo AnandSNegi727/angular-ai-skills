@@ -302,13 +302,14 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_SaveADGroupPropertyList_SavesDataPerfectly()
         {
             //Arrange 
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Returns(true);
+            var tupletoReturn = Tuple.Create<long, string>(1,"Test");
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>())).Returns(tupletoReturn);
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
-            bool result = false;
-            result = _configADGroupManager.SaveADGroupPropertyList(0, string.Empty, string.Empty, 0);
+            long result =-1;
+            result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(),false, string.Empty,false).Item1;
             //Assert
-            Assert.AreEqual(true, result);
+            Assert.IsTrue (result>-1);
         }
 
 
@@ -320,18 +321,18 @@ namespace WebApp.UnitTest.Manager
         {
 
             //Arrange 
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Throws(new Exception { });
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception { });
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
-            bool result = false;
+            long result = -1;
             try
             {
-                result = _configADGroupManager.SaveADGroupPropertyList(0, string.Empty, string.Empty, 0);
+                result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(), false, string.Empty, false).Item1;
             }
             catch (Exception ex)
             {
                 //Assert
-                Assert.AreEqual(false, result);
+                Assert.AreEqual(-1, result);
                 Assert.AreEqual("Moq", ex.Source);
                 Assert.AreEqual("System.Exception", ex.GetType().ToString());
             }

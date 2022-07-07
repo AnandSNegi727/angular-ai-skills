@@ -53,7 +53,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="ADGroupName">Name of the ad group.</param>
         /// <param name="Global">if set to <c>true</c> [global].</param>
         /// <returns></returns>
-        public long SaveADGroup(long ADGroupID, string ADGroupName, bool Global)
+        public long SaveADGroup( long ADGroupID, string ADGroupName, bool Global)
         {
             long savedID = 0;
 
@@ -101,9 +101,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public bool SaveADGroupPropertyList(long ADGroupID, string PropertyIDs, string UpdatedBy, int DefaultPropertyID)
+        public Tuple<long,string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate)
         {
-            return configAdGroupDal.SaveADGroupPropertyList(ADGroupID, PropertyIDs, UpdatedBy, DefaultPropertyID);
+            return configAdGroupDal.SaveADGroupPropertyList(dtADGroup, isBulk, createdBy, isUpdate);
         }
 
         /// <summary>
