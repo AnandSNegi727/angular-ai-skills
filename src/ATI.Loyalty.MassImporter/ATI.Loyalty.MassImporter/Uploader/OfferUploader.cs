@@ -1,10 +1,10 @@
 using System;
 using System.Windows.Documents;
 using ATI.Loyalty.Common.Utilities;
-using HALo.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
 using System.Collections.Generic;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class OfferUploader : BaseUploader
     {

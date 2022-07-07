@@ -14,6 +14,8 @@ using System.Reflection;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CommonShared = ATI.Loyalty.Common.Shared;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -107,9 +109,9 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewPropertySettingKey,
+                        SettingKey = AppConstants.PropertySettingKey,
                         SettingValue = propertyId.PropertyId.ToString(),
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
             }
             foreach (var ratingId in ratingIds)
@@ -118,9 +120,9 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewRatingSettingKey,
+                        SettingKey = AppConstants.RatingSettingKey,
                         SettingValue = ratingId.RatingId.ToString(),
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
             }
 
@@ -129,9 +131,9 @@ namespace ATI.Loyalty.WebApp
 
                     new TripConfigurationSetting
                     {
-                        SettingKey = AppConstants.SummaryViewPrecisionSettingKey,
+                        SettingKey = AppConstants.PrecisionSettingKey,
                         SettingValue = precission,
-                        TripConfigurationType = AppConstants.SummaryViewIdentifier
+                        TripConfigurationType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER
                     });
 
             tripSummaryView.CreatedBy = SessionUserId;
@@ -197,7 +199,7 @@ namespace ATI.Loyalty.WebApp
                         IsVisibleOnUI = true,
                         SortOrder = (byte)(i + 1),
                         TripDataPointID = Convert.ToByte(lstBoxDataPoint.Items[i].Value),
-                        TripDataPointType = AppConstants.SummaryViewIdentifier.ToString()
+                        TripDataPointType = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER.ToString()
                     });
                 }
             }

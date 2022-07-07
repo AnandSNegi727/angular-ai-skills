@@ -304,7 +304,7 @@
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold">Ih</TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#154360" Margin="5" Name="bdrPbtCash" Visibility="Collapsed">
-                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" ToolTip="PBT Cash Account">PC</TextBlock>
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" ToolTip="PBT Cash Account" MouseLeftButtonUp="PC_MouseLeftButtonUp">PC</TextBlock>
                                                     </Border>
                                                     <Border Height="25" Width="25" Background="#42A5F5" Margin="5" Name="bdrWallet" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" ToolTip="Wallet">WT</TextBlock>

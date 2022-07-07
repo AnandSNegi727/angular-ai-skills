@@ -15,6 +15,7 @@
     <link href="Themes/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Themes/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
+    <link href="CSS/CustomGridView.css" rel="stylesheet" />
 
     <!-- jQuery -->
     <script type="text/javascript" src="Themes/plugins/jquery/jquery.min.js"></script>
@@ -46,65 +47,34 @@
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
                 <div class="card card-outline card-info">
-                    <div id="IncompleteProfile" visible="true" runat="server" class="card-body" style="height: 200px;">
-                        <div class="IncompleteBox">
-                            Cr
-                        </div>
-                        <div class="row form-group">
-                            <div class="col-12 col-md-12">
-                                <table>
-                                    <tr>
-                                        <td>Credit </td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                </table>
+                    <div id="IncompleteProfile" visible="true" runat="server" class="card-body" style="height: 400px;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div class="IncompleteBox">
+                                         CR
+                                     </div>
+                                </td>
+                                <td>
+                                    <div class="row form-group" style="padding-left:10px;">
+                                        <div class ="col col-md">
+                                            Credit
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
+                            <div class="col col-md" style="height: 295px; overflow-x:auto; width:auto">
+                                <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="3"
+                                    ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
+                                    AllowPaging="False" PageSize="10" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center">
+                                    <Columns>
+                                        <asp:BoundField DataField="PropertyName" HeaderText="Property Name"/>
+                                    </Columns>
+                                </asp:GridView>
                             </div>
                         </div>
 

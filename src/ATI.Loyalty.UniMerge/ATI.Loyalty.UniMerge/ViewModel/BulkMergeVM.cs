@@ -842,6 +842,13 @@ namespace QuickMerge.ViewModel
                                 result = false;
                             }
                             #endregion
+
+                            #region Player Has An Active PBT Cash Account
+                            else if (helper.HasActivePbtCashAccount(mergeDetail.VictimPlayer, mergeDetail.SurvivorPlayer, out errorMessage))
+                            {
+                                result = false;
+                            }
+                            #endregion
                         }
                         else
                         {

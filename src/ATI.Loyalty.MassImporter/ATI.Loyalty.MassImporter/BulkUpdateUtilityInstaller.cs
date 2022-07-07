@@ -7,9 +7,9 @@ using System.DirectoryServices;
 using System.Linq;
 using System.Configuration;
 using System.Web.Configuration;
+using ATI.Loyalty.Common.Shared;
 
-
-namespace HALo.BulkUpdateUtility
+namespace ATI.Loyalty.BulkUpdateUtility
 {
     [RunInstaller(true)]
     public partial class BulkUpdateUtilityInstaller : System.Configuration.Install.Installer
@@ -20,7 +20,7 @@ namespace HALo.BulkUpdateUtility
         }
 
         const string DATABASE_CONNECTION_SETUP_KEY = "HALOCORECONNECTION";
-        const string HALO_CORE_DB_KEY = "HaloCoreDB";
+        const string ATI_LOYALTY_CORE_DB_KEY = GlobalConstants.LOYALTY_DB;
         const string TARGET_DIRECTORY_KEY = "targetDir";
         
 
@@ -34,7 +34,7 @@ namespace HALo.BulkUpdateUtility
 
            if (connectionstring == null)
            {
-               throw new InstallException("You did not specify a HaloCore database to use!");
+               throw new InstallException("You did not specify ATILoyalty database to use!");
            }
 
            try
@@ -43,7 +43,7 @@ namespace HALo.BulkUpdateUtility
 
                Configuration config = ConfigurationManager.OpenExeConfiguration(path);
 
-               config.ConnectionStrings.ConnectionStrings[HALO_CORE_DB_KEY].ConnectionString = connectionstring;
+               config.ConnectionStrings.ConnectionStrings[ATI_LOYALTY_CORE_DB_KEY].ConnectionString = connectionstring;
 
                config.Save();
            }

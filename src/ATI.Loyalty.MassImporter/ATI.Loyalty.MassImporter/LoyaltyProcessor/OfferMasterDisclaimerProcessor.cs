@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class OfferMasterDisclaimerProcessor : BaseHALoProcessor
+    public class OfferMasterDisclaimerProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long recordId)
         {

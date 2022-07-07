@@ -18,6 +18,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -64,19 +65,27 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
             try
             {
-                long PlayerID = ClientManager.AccountDetails.PlayerId;
+                long playerID = ClientManager.AccountDetails.PlayerId;
                 txtBlockOpenContactInfo.Visibility = Visibility.Visible;
                 lblCR3.Visibility = Visibility.Visible;
+                PropertiesxamGrid.Visibility = Visibility.Visible;
                 Editbutton.IsEnabled = true;
                 lblMessage.Visibility = Visibility.Collapsed;
                 var isPlayerDapDeceasedMergedArchived = IsPlayerDapDeceasedMergedArchived();
                 if (isPlayerDapDeceasedMergedArchived)
                 {
+                    PropertiesxamGrid.Visibility = Visibility.Collapsed;
                     Editbutton.IsEnabled = false;
                     string message = GetRestrictionMessage();
                     lblMessage.Content = isDap ? message :ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
                     lblMessage.Visibility = Visibility.Visible;
                     lblMessage.Foreground = new SolidColorBrush(Colors.Red);
+                }
+                else
+                {
+                    var propList = ClientManager.GetAllPlayerRelatedProperties(playerID,
+                                                                               PlayerFlagType.Credit.GetDescription());
+                    PropertiesxamGrid.ItemsSource = propList;
                 }
             }
             catch (Exception ex)

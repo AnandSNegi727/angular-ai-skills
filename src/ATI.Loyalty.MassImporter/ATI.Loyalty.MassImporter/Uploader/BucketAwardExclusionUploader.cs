@@ -1,13 +1,13 @@
 using ATI.BulkUpdateUtility.Logger;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.MassImporter.Resources;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Entities;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Entities;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace HALo.BulkUpdateUtility.Uploader
+namespace ATI.Loyalty.BulkUpdateUtility.Uploader
 {
     public class BucketAwardExclusionUploader : BaseUploader
     {

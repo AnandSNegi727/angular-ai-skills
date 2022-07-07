@@ -42,6 +42,13 @@ namespace ATI.Loyalty.WebApp
                 ViewState[CITIES] = value;
             }
         }
+
+        private List<Country> Countries
+        {
+            get => (ViewState[COUNTRY] != null) ? (List<Country>)ViewState[COUNTRY] : new List<Country>();
+            set => ViewState[COUNTRY] = value;
+        }
+
         public long SelectedTripId { get; set; }
 
         private const string COUNTRY = "Country";
@@ -199,6 +206,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 var countries = ApiHelper.RestApiAccess.GetAllCountry();
+                Countries = countries;
                 if (countries != null && countries.Count > 0)
                 {
                     UIUtility.BindDropDown(ddlcountry, countries, GlobalConstants.COUNTRY_NAME, COUNTRY_CODE_ID);                    
@@ -206,7 +214,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -276,9 +284,13 @@ namespace ATI.Loyalty.WebApp
                         txtTripCriteriaTripDescription.ToolTip = tripDetails.TripDefinitionDescription;
                         if(tripDetails.Country != null)
                         {
-                            ddlcountry.SelectedValue = tripDetails.Country.CountryCodeId.ToString();
-                            FillStatesNotIncluded(tripDetails.Country.CountryCodeId);
-                            pnlState.Enabled = true;
+                            long selectedCountryID = GetCountryCodeId(tripDetails.Country.CountryCodeId);
+                            if(selectedCountryID > 0)
+                            {
+                                ddlcountry.SelectedValue = selectedCountryID.ToString();
+                                FillStatesNotIncluded(selectedCountryID);
+                                pnlState.Enabled = true;
+                            }                                                       
                         }                           
 
                         if(tripDetails.States != null && tripDetails.States.Count > 0)
@@ -307,9 +319,23 @@ namespace ATI.Loyalty.WebApp
             {
                 lblTripCriteriaErrorMessage.Text = Localize("ERROR_SEE_LOG_FOR_MORE_DETAILS");
                 lblTripCriteriaErrorMessage.ForeColor = System.Drawing.Color.Red;
-                LoggingManager.WriteError(ex);                
+                LoggingManager.WriteError(ex.ToString());                
             }            
-        }             
+        }        
+        
+        /// <summary>
+        /// This method gets the country code id from based on viewstate country code master id.
+        /// </summary>
+        /// <param name="CountryCodeId"></param>
+        /// <returns></returns>
+        private long GetCountryCodeId(long CountryCodeId)
+        {
+            long selectedCountryID = 0;
+            var Country = Countries.Where(x => x.CountryCodeMasterID == CountryCodeId).FirstOrDefault();
+            if (Country != null)
+                selectedCountryID = Country.CountryCodeId;
+            return selectedCountryID;
+        }
 
         private void FillStatesNotIncluded(long CountryCodeId)
         {
@@ -341,7 +367,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -393,7 +419,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }        
         
@@ -503,7 +529,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch(Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }            
         }
 
@@ -548,13 +574,16 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                lblTripCriteriaErrorMessage.Text = string.Empty;
-                long selectedCountryID = Convert.ToInt64(ddlcountry.SelectedValue);
-                FillStatesNotIncluded(selectedCountryID);
+                lblTripCriteriaErrorMessage.Text = string.Empty;                
+                long selectedCountryID = GetCountryCodeId(Convert.ToInt64(ddlcountry.SelectedValue));
+                if (selectedCountryID > 0)
+                {                    
+                    FillStatesNotIncluded(selectedCountryID);
+                }                               
             }
             catch (Exception ex)
             {
-                LoggingManager.WriteError(ex);
+                LoggingManager.WriteError(ex.ToString());
             }
         }
 
@@ -585,15 +614,18 @@ namespace ATI.Loyalty.WebApp
                 tripCriteria.TripTypeName = txtTripCriteriaTripType.Text;
 
                 List<Country> countryDetails = new List<Country>();
-                long CountryCodeId = Convert.ToInt64(ddlcountry.SelectedValue); 
-                if(CountryCodeId > 0)
+                long selectedCountryID = 0;
+                var Country = Countries.Where(x => x.CountryCodeId == Convert.ToInt64(ddlcountry.SelectedValue)).FirstOrDefault();
+                if (Country != null)
+                    selectedCountryID = Country.CountryCodeMasterID;                
+                if (selectedCountryID > 0)
                 {
-                    tripCriteria.Country = new Country() { CountryCodeId = CountryCodeId };
-                }      
+                    tripCriteria.Country = new Country() { CountryCodeId = selectedCountryID };
+                }
                 else
                 {
                     tripCriteria.Country = new Country();
-                }
+                }                                 
 
                 List<State> stateDetails = new List<State>();
                 for (int i = 0; i < lstStateIncluded.Items.Count; i++)
@@ -752,7 +784,9 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (tripCriteria.Country != null && tripCriteria.Country.CountryCodeId != Convert.ToInt64(ddlcountry.SelectedValue))
                         {
-                            isChanged = true;
+                            long selectedCountryID = GetCountryCodeId(tripCriteria.Country.CountryCodeId);
+                            if (selectedCountryID != Convert.ToInt64(ddlcountry.SelectedValue))
+                                isChanged = true;                                                                                  
                         }
                         else if(tripCriteria.Country == null && Convert.ToInt64(ddlcountry.SelectedValue) > 0)
                         {

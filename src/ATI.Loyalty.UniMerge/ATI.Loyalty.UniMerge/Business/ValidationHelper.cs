@@ -198,14 +198,17 @@ namespace QuickMerge.Business
 
             victimPlayerInfo.IsCredit = victimPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
             victimPlayerInfo.IsLimited = victimPlayerFlagTypes.Contains(PlayerFlagType.CreditLimited.GetDescription());
-            
+
             survivorPlayerInfo.IsCredit = survivorPlayerFlagTypes.Contains(PlayerFlagType.Credit.GetDescription());
             survivorPlayerInfo.IsLimited = survivorPlayerFlagTypes.Contains(PlayerFlagType.CreditLimited.GetDescription());
-            
+
             errorMessage = null;
             if (victimPlayerInfo.IsCredit || victimPlayerInfo.IsLimited)
             {
-                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
+                errorMessage = !App.CanMergeCreditLimitedPlayer
+                    ? ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedNoPermissionErrorMessage
+                    : ATI.Loyalty.UniMerge.Properties.Resources.CreditAndLimitedErrorMessage;
+                
                 _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
                                                             survivorPlayerInfo.PlayerId,
                                                             App.CurrentUserId,
@@ -232,7 +235,6 @@ namespace QuickMerge.Business
                     return true;
                 }
             }
-
             return false;
         }
 
@@ -465,14 +467,17 @@ namespace QuickMerge.Business
             playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(victimPlayerId);
             if (playerWalletAccountExists)
             {
-                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.WalletErrorMessage;
+                errorMessage = !App.IsWalletMergeAllowed 
+                    ? ATI.Loyalty.UniMerge.Properties.Resources.WalletNoPermissionErrorMessage 
+                    : ATI.Loyalty.UniMerge.Properties.Resources.WalletErrorMessage;
+
                 _serviceClient.InsertMergeFailedForValidation(victimPlayerId,
                                                             survivorPlayerId,
                                                             App.CurrentUserId,
                                                             App.UserDefaultPropId,
                                                             errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
             }
-            if(!playerWalletAccountExists)
+            if (!playerWalletAccountExists)
             {
                 playerWalletAccountExists = _serviceClient.PlayerWalletAccountExists(survivorPlayerId) && !App.IsWalletMergeAllowed;
                 if (playerWalletAccountExists)
@@ -485,6 +490,7 @@ namespace QuickMerge.Business
                                                                 errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
                 }
             }
+
             return playerWalletAccountExists;
         }
 
@@ -505,6 +511,38 @@ namespace QuickMerge.Business
                                                             errorMessage, -1, (Int16)CoreCommonEnums.ApplicationType.UniMerge, mergeAction, mergeSessionId);
             }
             return isVictimPlayerLinkedToSurvivor;
+        }
+
+        /// <summary>
+        /// Determines whether [players have PBTCashAccount] [the specified player information].
+        /// </summary>
+        /// <param name="victimPlayerInfo">The player information.</param>
+        /// <param name="survivorPlayerInfo">The survivor player information.</param>
+        /// <param name="errorMessage">The error message.</param>
+        /// <returns>
+        ///   <c>true</c> if [players have PBTCashAccount ] [the specified player information]; otherwise, <c>false</c>.
+        /// </returns>
+        public bool HasActivePbtCashAccount(PlayerInfo victimPlayerInfo, PlayerInfo survivorPlayerInfo, out string errorMessage)
+        {
+            var victimPlayerFlagTypes = _serviceClient.GetPlayerFlagTypes(victimPlayerInfo.PlayerId);
+
+            bool playerPBTCashAccountExists = victimPlayerFlagTypes.Contains(PlayerFlagType.PBTCash.GetDescription());
+
+            errorMessage = null;
+            if (playerPBTCashAccountExists)
+            {
+                errorMessage = ATI.Loyalty.UniMerge.Properties.Resources.PBTCashAccountErrorMessage;
+                _serviceClient.InsertMergeFailedForValidation(victimPlayerInfo.PlayerId,
+                                                            survivorPlayerInfo.PlayerId,
+                                                            App.CurrentUserId,
+                                                            App.UserDefaultPropId,
+                                                            string.Format(errorMessage, victimPlayerInfo.UniversalPlayerId),
+                                                            -1,
+                                                            (Int16)CoreCommonEnums.ApplicationType.UniMerge);
+                return true;
+            }
+
+            return false;
         }
 
         #endregion

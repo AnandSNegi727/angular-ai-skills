@@ -15,6 +15,8 @@ using System.Reflection;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using ATI.Loyalty.WebApp.App_Constants;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using CommonShared = ATI.Loyalty.Common.Shared;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -66,7 +68,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 _ = new TripDetailedView();
-                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(AppConstants.DetailViewIdentifier, true, true, true);
+                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
                 if (tripDetailedView != null)
                 {
                     List<PropertyIds> lstOfProperty = new List<PropertyIds>();
@@ -167,14 +169,14 @@ namespace ATI.Loyalty.WebApp
 
             if (tripConfigurations != null && tripConfigurations.Count > 0)
             {
-                List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey)).ToList();
+                List<TripConfigurationSetting> configurationSettings = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)).ToList();
                 foreach (TripConfigurationSetting property in configurationSettings)
                 {
                     PropertyIds propertyIds = new PropertyIds { PropertyId = Convert.ToInt32(property.SettingValue) };
                     lstOfProperty.Add(propertyIds);
                 }
 
-                List<TripConfigurationSetting> ratingConfig = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey)).ToList();
+                List<TripConfigurationSetting> ratingConfig = tripConfigurations.Where(x => x.SettingKey.Equals(AppConstants.RatingSettingKey)).ToList();
                 foreach (TripConfigurationSetting rating in ratingConfig)
                 {
                     RatingIds ratingIds = new RatingIds { RatingId = Convert.ToInt32(rating.SettingValue) };
@@ -246,12 +248,12 @@ namespace ATI.Loyalty.WebApp
                     ddlPropertyGroup.DataValueField = "ID";
                     ddlPropertyGroup.DataBind();
 
-                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey)))
+                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey)))
                     {
                         foreach (ListItem property in ddlPropertyGroup.Items)
                         {
                             bool IsPropertySelected = false;
-                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewPropertySettingKey) && x.SettingValue.Equals(property.Value));
+                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.PropertySettingKey) && x.SettingValue.Equals(property.Value));
                             property.Selected = IsPropertySelected;
                         }
                     }
@@ -293,6 +295,7 @@ namespace ATI.Loyalty.WebApp
                 || x.RatingTypeName == AppConstants.ManTableRatingType
                 || x.RatingTypeName == AppConstants.CardSpendRatingType
                 || x.RatingTypeName == AppConstants.VoidTableRatingType
+                || x.RatingTypeName == AppConstants.Parimutuel
                 || x.RatingTypeName == AppConstants.OtherRatingType);
 
                 ddlRatingType.Items.Clear();
@@ -303,12 +306,12 @@ namespace ATI.Loyalty.WebApp
                     ddlRatingType.DataValueField = "RatingTypeID";
                     ddlRatingType.DataBind();
 
-                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey)))
+                    if (tripConfigurations != null && tripConfigurations.Count > 0 && tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey)))
                     {
                         foreach (ListItem rating in ddlRatingType.Items)
                         {
                             bool IsPropertySelected = false;
-                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.SummaryViewRatingSettingKey) && x.SettingValue.Equals(rating.Value));
+                            IsPropertySelected = tripConfigurations.Any(x => x.SettingKey.Equals(AppConstants.RatingSettingKey) && x.SettingValue.Equals(rating.Value));
                             rating.Selected = IsPropertySelected;
                         }
                     }
@@ -331,7 +334,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(TripPrdAttributeType);
+                List<TripPeriodAttributes> periodAttributes = ApiHelper.RestApiAccess.GetAllPeriodAttributes(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
 
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
@@ -370,7 +373,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPntType);
+                List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
 
                 lstDtaPntNotIncluded.Items.Clear();
                 if (tripDataPoints != null && tripDataPoints.Count != 0)
@@ -676,7 +679,7 @@ namespace ATI.Loyalty.WebApp
                         IsVisibleOnUI = true,
                         SortOrder = (byte)(i + 1),
                         TripDataPointID = Convert.ToByte(lstDtPntIncluded.Items[i].Value),
-                        TripDataPointType = AppConstants.DetailViewIdentifier.ToString()
+                        TripDataPointType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER.ToString()
                     });
                 }
             }
@@ -766,9 +769,9 @@ namespace ATI.Loyalty.WebApp
 
                         new TripConfigurationSetting
                         {
-                            SettingKey = AppConstants.SummaryViewPropertySettingKey,
+                            SettingKey = AppConstants.PropertySettingKey,
                             SettingValue = propertyId.PropertyId.ToString(),
-                            TripConfigurationType = AppConstants.DetailViewIdentifier
+                            TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });
                 }
             }
@@ -781,9 +784,9 @@ namespace ATI.Loyalty.WebApp
 
                         new TripConfigurationSetting
                         {
-                            SettingKey = AppConstants.SummaryViewRatingSettingKey,
+                            SettingKey = AppConstants.RatingSettingKey,
                             SettingValue = ratingId.RatingId.ToString(),
-                            TripConfigurationType = AppConstants.DetailViewIdentifier
+                            TripConfigurationType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER
                         });
                 }
             }
@@ -906,8 +909,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                _ = new TripDetailedView();
-                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(AppConstants.DetailViewIdentifier, true, true, true);
+                TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
                 BindAndResetPageControls(tripDetailedView);
             }
             catch (Exception ex)

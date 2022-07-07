@@ -3,13 +3,13 @@ using System.Data;
 using ATI.Loyalty.Common.Bus;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Utility.Utilities;
-using HALo.BulkUpdateUtility.API_Helper;
-using HALo.BulkUpdateUtility.DAL;
-using HALo.BulkUpdateUtility.Interfaces;
+using ATI.Loyalty.BulkUpdateUtility.API_Helper;
+using ATI.Loyalty.BulkUpdateUtility.DAL;
+using ATI.Loyalty.BulkUpdateUtility.Interfaces;
 
-namespace HALo.BulkUpdateUtility.HALoProcessor
+namespace ATI.Loyalty.BulkUpdateUtility.ATILoyaltyProcessor
 {
-    public class PhoneHALoProcessor : BaseHALoProcessor
+    public class PhoneATILoyaltyProcessor : BaseATILoyaltyProcessor
     {
         protected override bool UpdateRecord(long recordId)
         {

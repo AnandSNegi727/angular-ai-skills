@@ -3886,5 +3886,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             PlayerSearchButton_Click(new object(), new RoutedEventArgs());
             e.Handled = true;
         }
+
+        /// <summary>
+        /// Handles the MouseLeftButtonUp event of the PC control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs" /> instance containing the event data.</param>
+        private void PC_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.PBTCashPopup);
+        }
     }
 }
