@@ -11,6 +11,7 @@ using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace BUSINESS.DAL
 {
@@ -164,15 +165,9 @@ namespace BUSINESS.DAL
             {
                 using (DataSet dsProperty = db.ExecuteDataSet(dbCommand))
                 {
-                    if (dsProperty != null && dsProperty.Tables != null && dsProperty.Tables.Count > 0)
+                    if (dsProperty.HasData(0))
                     {
-                        foreach (DataRow row in dsProperty.Tables[0].Rows)
-                        {
-                            lstProperties.Add(new Property()
-                            {
-                                PropertyName = row["PropertyName"] == DBNull.Value ? string.Empty : Convert.ToString(row["PropertyName"])
-                            });
-                        }
+                        lstProperties= ConversionHelper.ConvertDataTableToList<Property>(dsProperty.Tables[0]);
                     }
                 }
             }

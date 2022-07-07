@@ -19359,13 +19359,10 @@ namespace ATI.Loyalty.Lite.Business
             try
             {
                 var ds = db.ExecuteDataSet(dbCommand);
-                lstProperties = ds?.Tables[0]?
-                                    .AsEnumerable()
-                                    .Select(x => new PropertyDetail 
-                                                { 
-                                                    PropertyName = x.Field<string>("PropertyName") 
-                                                } 
-                                    ).ToList();
+                if (ds.HasData(0))
+                {
+                    lstProperties = ConversionHelper.ConvertDataTableToList<PropertyDetail>(ds.Tables[0]);
+                }
             }
             catch (Exception ex)
             {
