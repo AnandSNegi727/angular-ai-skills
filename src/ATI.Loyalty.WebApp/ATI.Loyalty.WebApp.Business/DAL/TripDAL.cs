@@ -17,6 +17,7 @@ using BUSINESS.ExtendedBucketModels;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
 using ATI.Loyalty.Common.Data.TVPs;
 using ATI.Loyalty.Common.Shared.Utilities;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -162,31 +163,47 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long tripnumber, long propertyid)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
         {
-            DataSet ds = new DataSet();
-
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_TripRatingList");
-
-            if (playerID != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
-                db.AddInParameter(dbCommand, "@tripnumber", DbType.Int64, tripnumber);
-                db.AddInParameter(dbCommand, "@propertyid", DbType.Int64, propertyid);
-            }
-
+            DataSet dsTrip = new DataSet();
             try
             {
-                ds = db.ExecuteDataSet(dbCommand);
+                using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
+                {
+                    using (SqlCommand command = new SqlCommand { CommandText = "dbo.usp_TripDetailPlayerRatings_Sel", CommandType = CommandType.StoredProcedure, Connection = connection })
+                    {
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@PlayerID", Value = playerID, SqlDbType = SqlDbType.BigInt });
+                        
+
+                        if (tripnumber == 0)
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = null, SqlDbType = SqlDbType.BigInt });
+                        else
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = tripnumber, SqlDbType = SqlDbType.BigInt });
+
+                        //command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
+                        //command.Parameters.Add(new SqlParameter { ParameterName = "@GamingDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
+                        command.Parameters.Add(new SqlParameter { ParameterName = "@Properties", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tProperties" });
+                        //command.Parameters.Add(new SqlParameter { ParameterName = "@DataPoints", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tDataPoints" });
+
+                        if (command.Connection.State != ConnectionState.Open)
+                        {
+                            command.Connection.Open();
+                        }
+
+                        SqlDataAdapter da = new SqlDataAdapter
+                        {
+                            SelectCommand = command
+                        };
+
+                        da.Fill(dsTrip);
+                    }
+                }
             }
             catch (Exception ex)
             {
-                ErrorLoggerDAL.ErrorLog("USP_UC_PL_TripHistory_TripRatingList", "TripDAL", ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            return ds;
-
+            return dsTrip;
         }
         /// <summary>
         /// Usps the uc x property get by key.
