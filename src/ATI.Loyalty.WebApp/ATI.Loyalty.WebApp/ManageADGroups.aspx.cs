@@ -318,7 +318,7 @@ namespace ATI.Loyalty.WebApp
             {
                 int deletedADGroup = adGroupManager.DeleteADGroup(Convert.ToInt64(hidADGroupID.Value));
 
-                if (deletedADGroup == 1)
+                if (deletedADGroup >-1)
                 {
                     ddlProperty.Items.Clear();
                     lstADGroup.SelectedIndex = -1;

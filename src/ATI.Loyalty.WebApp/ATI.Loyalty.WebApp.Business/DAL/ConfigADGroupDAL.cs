@@ -167,18 +167,22 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
             try
             {
-                using (var reader = db.ExecuteReader(dbCommand))
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    while (reader.Read())
+                    using (var reader = db.ExecuteReader(dbCommand))
+
                     {
-                        deleted = reader.GetInt32(reader.GetOrdinal("RESULT"));
+                        while (reader.Read())
+                        {
+                            deleted = reader.GetInt32(reader.GetOrdinal("RESULT"));
+                        }
                     }
                 }
             }
             catch (Exception ex)
             {
                 logger.InsertLog("ConfigADGroupDAL", "UpdateADGroup", ex);
-                deleted = 0;
+                deleted = -1;
             }
 
             return deleted;
@@ -199,7 +203,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             SqlDatabase database = new SqlDatabase(db.ConnectionString);
             logger = new LogDAL();
             int ret = 0;
-            long identityValue=-1;
+            long identityValue = -1;
             string errorMessage = string.Empty;
             try
             {
@@ -215,7 +219,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
                         ret = database.ExecuteNonQuery(dbCommand);
                         string output = database.GetParameterValue(dbCommand, "ADGroupId").ToString();
-                        identityValue =Convert.ToInt64( output);
+                        identityValue = Convert.ToInt64(output);
                         scope.Complete();
                     }
                 }
