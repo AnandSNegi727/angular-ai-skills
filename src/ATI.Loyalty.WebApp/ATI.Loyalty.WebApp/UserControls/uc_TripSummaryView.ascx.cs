@@ -260,15 +260,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ExpandableCollapsableOnDataPoints(sender, e.Row);
                 AllignRatingTypeSubData(e.Row);                
 
-                if (e.Row.Cells[0].Text == "Property")
+                if (e.Row.Cells[0].Text == AppConstants.PrecisionSettingKey)
                 {
                     for (int i = 1; i < gvTripList.Columns.Count; i++)
                     {
                         String[] arrOfStr = e.Row.Cells[i].Text.Split('-');
                         if (arrOfStr != null && arrOfStr.Length > 1)
                         {
-                            e.Row.Cells[i].Text = arrOfStr[0];
-                            e.Row.Cells[i].ToolTip = arrOfStr[1];
+                            e.Row.Cells[i].Text = AddEllipsisToPropertyRow(arrOfStr[1]);
+                            //e.Row.Cells[i].ToolTip = arrOfStr[1];
                         }
                     }
                 }
@@ -284,6 +284,39 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                 }                               
             }
+        }
+
+        /// <summary>
+        /// Add ellipsis code to property codes.
+        /// </summary>
+        /// <param name="PropertyCodes"></param>
+        /// <returns></returns>
+        private string AddEllipsisToPropertyRow(string PropertyCodes)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            try
+            {                
+                var PropertyCodesArr = PropertyCodes.Split(',');
+                if (PropertyCodesArr != null)
+                {
+                    for(int i = 0; i < PropertyCodesArr.Length; i++)
+                    {
+                        if (i == 3)
+                        {
+                            break;
+                        }
+                        stringBuilder.Append(", " + PropertyCodesArr[i]);                        
+                    }                    
+                    stringBuilder = stringBuilder.Remove(0, 2);
+                    stringBuilder.Replace("\n", "").Replace("\r", "");
+                    stringBuilder.Append(" ...");
+                }                
+            }
+            catch(Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+            return stringBuilder.ToString();
         }
 
         private void AllignRatingTypeSubData(GridViewRow gridViewRow)
@@ -337,7 +370,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         var DataPointName = DataPointNameArr[1];
                         DataPointName = DataPointName.Replace(" ", string.Empty);                        
                         var dataSource = ((sender as GridView).DataSource) as DataTable;
-                        var newDt = dataSource.Select(string.Format("Type ='{0}' ", DataPointName));
+                        var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", DataPointName));
                         string NumberofRows = newDt.Length.ToString();
                         if(newDt.Length > 0)
                         {
@@ -410,7 +443,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dt = GenerateDataSetForGrid();                
                 for (int i = 0; i < dt.Columns.Count; i++)
                 {
-                    if(!dt.Columns[i].ColumnName.Equals("Type"))
+                    if(!dt.Columns[i].ColumnName.Equals(AppConstants.TYPE))
                     {
                         gvTripList.Columns.Add(new BoundField() { HeaderText = dt.Columns[i].ColumnName, DataField = dt.Columns[i].ColumnName });
                     }                    
