@@ -104,16 +104,6 @@ namespace ATI.Loyalty.WebApp
         #endregion
 
         #region " Trip Ratings Function's "
-        private static decimal GetFormattedAmount(decimal amount, int tierPointDataPrecision)
-        {
-            string formattedAmount = string.Empty;
-            decimal value = Convert.ToDecimal(amount);
-            string decimalFormat = $"F{tierPointDataPrecision}";
-            decimal step = (decimal)Math.Pow(10, Convert.ToDouble(tierPointDataPrecision));
-            value = (Math.Truncate(step * value)) / step;
-            formattedAmount = string.Format("{0}", value.ToString(decimalFormat));
-            return Convert.ToDecimal(formattedAmount);
-        }
 
         protected decimal GetDecimalFormat(string decimalNo)
         {
