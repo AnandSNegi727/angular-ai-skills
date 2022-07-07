@@ -14,6 +14,7 @@ using System.Web.UI;
 using ATI.Loyalty.WebApp.Resources;
 using System.Drawing;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -36,12 +37,21 @@ namespace ATI.Loyalty.WebApp
             {
                 Initialize();
                 var isPlayerDapDeceasedMergedArchived = IsDapDeceasedMergedArchived(out var message);
+                grdProperties.Visible = true;
                 if (isPlayerDapDeceasedMergedArchived)
                 {
+                    grdProperties.Visible = false;
                     BtnEditCr.Enabled = false;
                     lblMessage.Text = isDap ? message : Globalize("NotAllowedAccountStatus");
                     lblMessage.Visible = true;
                     lblMessage.ForeColor = Color.Red;
+                }
+                else
+                {
+                    var _propertyDAL = new PropertyDAL();
+                    var propertyList = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.Credit.GetDescription());
+                    grdProperties.DataSource = propertyList;
+                    grdProperties.DataBind();
                 }
             }
             catch (Exception ex)
