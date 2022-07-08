@@ -576,10 +576,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblTripCriteriaErrorMessage.Text = string.Empty;                
                 long selectedCountryID = GetCountryCodeId(Convert.ToInt64(ddlcountry.SelectedValue));
-                if (selectedCountryID > 0)
-                {                    
-                    FillStatesNotIncluded(selectedCountryID);
-                }                               
+                FillStatesNotIncluded(selectedCountryID);
             }
             catch (Exception ex)
             {
