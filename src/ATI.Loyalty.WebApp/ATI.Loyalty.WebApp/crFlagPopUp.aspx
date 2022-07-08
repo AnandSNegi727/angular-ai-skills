@@ -72,7 +72,7 @@
                                     AllowPaging="False" PageSize="10" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Properties"/>
+                                        <asp:BoundField DataField="PropertyName" HeaderText="Property Name"/>
                                     </Columns>
                                 </asp:GridView>
                             </div>
