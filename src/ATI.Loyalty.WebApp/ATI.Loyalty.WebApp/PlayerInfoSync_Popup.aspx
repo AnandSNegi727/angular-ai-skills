@@ -30,21 +30,7 @@
 
         function Cancel() {
             parent.hideModalPopup('lgCommonModalPopup1');
-        }
-
-        function doTimerSync() {
-            document.getElementById('dvProgress').style.display = "block";
-            var remainderTimer;
-
-            clearTimeout(remainderTimer);
-
-            remainderTimer = setTimeout("SyncClick()", 5000);
-
-        }
-        function SyncClick() {
-            document.getElementById('dvProgress').style.display = "none";
-            document.getElementById('<%=hdnLnkSync.ClientID %>').click();
-        }
+        }        
 
         function DisplayStatus() {
             document.getElementById('syncTable').style.display = "none";
@@ -176,11 +162,8 @@
 
                     </table>
                 </div>
-                <div class="modal-footer text-right">
-                    <asp:LinkButton ID="hdnLnkSync" runat="server" CssClass="displayNone" OnClick="hdnLnkSync_Click"></asp:LinkButton>
-                    <asp:Button ID="BtnSync" runat="server" Text="Next" CssClass="btn btn-sm btn-info" OnClick="BtnSync_Click" />
-                    <asp:Button ID="imgStopSync" Text="Stop" CssClass="btn btn-sm btn-secondary" runat="server" OnClick="imgStopSync_Click" />
-                    <asp:HiddenField runat="server" ID="hdnSync" />
+                <div class="modal-footer text-right">                    
+                    <asp:Button ID="BtnSync" runat="server" Text="Next" CssClass="btn btn-sm btn-info" OnClick="BtnSync_Click" />                                        
                 </div>
             </div>
         </div>
