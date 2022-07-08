@@ -52,7 +52,7 @@ namespace ATI.Loyalty.WebApp
         private const string Content_Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         private const string Content_Disposition = "content-disposition";
         private const string TemplateFileName = "UserGroupAndPermissionUploadTemplate.xlsx";
-        private const string ExportFileName = "UserGroupAndPermissionUploadTemplate.xlsx";
+        private const string ExportFileName = "UserGroupAndPermissionUpload.xlsx";
         private const string Exlsheet1 = "ADGroups";
         private const string Exlsheet2 = "GroupPermissions";
         private const string ColUserGroup = "User Group";
