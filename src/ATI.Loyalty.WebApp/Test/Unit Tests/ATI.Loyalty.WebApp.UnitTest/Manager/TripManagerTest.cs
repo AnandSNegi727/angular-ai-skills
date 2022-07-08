@@ -162,11 +162,11 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Returns_ValidData()
         {
             //Arrange
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Returns(new DataSet { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<List<Properties>>(), It.IsAny<List<RatingIds>>())).Returns(new DataSet { });
 
             //Act
             DataSet ds = null;
-            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0);
+            ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0,DateTime.Now,new List<Properties>(), new List<RatingIds>());
 
             //Assert
             Assert.AreEqual(0, ds.Tables.Count);
@@ -179,12 +179,12 @@ namespace WebApp.UnitTest.Manager
         public void Execute_When_GetTripHistory_RatingList_Throws_SystemException_Error()
         {
             //Arrange 
-            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>())).Throws(new Exception { });
+            _tripDal.Setup(fake => fake.USP_UC_PL_TripHistory_TripRatingList(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<List<Properties>>(), It.IsAny<List<RatingIds>>())).Throws(new Exception { });
             //Act
             DataSet ds = null;
             try
             {
-                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0);
+                ds = _tripManager.USP_UC_PL_TripHistory_TripRatingList(0, 0, 0, DateTime.Now, new List<Properties>(), new List<RatingIds>());
             }
             catch (Exception ex)
             {

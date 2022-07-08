@@ -220,10 +220,10 @@ namespace UnitTests.Manager
         public void Execute_createFunctionGroup_When_Function_Is_Created()
         {
             //Arrange
-            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>())).Returns(true);
+            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<DataTable>(), It.IsAny<string>())).Returns(true);
 
             //Act
-            var actual = _accessControlManager.createFunctionGroup(1, "T1", "User");
+            var actual = _accessControlManager.createFunctionGroup(new DataTable(), "User");
 
             //Assert
             Assert.IsTrue(actual);
@@ -236,10 +236,10 @@ namespace UnitTests.Manager
         public void Execute_createFunctionGroup_When_Function_IsNot_Created()
         {
             //Arrange
-            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>())).Returns(false);
+            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<DataTable>(), It.IsAny<string>())).Returns(false);
 
             //Act
-            var actual = _accessControlManager.createFunctionGroup(1, "T1", "User");
+            var actual = _accessControlManager.createFunctionGroup(new DataTable(), "User");
 
             //Assert
             Assert.IsFalse(actual);
@@ -254,14 +254,14 @@ namespace UnitTests.Manager
         {
 
             //Arrange
-            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>())).Throws(new Exception());
+            _accessControlDAL.Setup(x => x.createFunctionGroup(It.IsAny<DataTable>(), It.IsAny<string>())).Throws(new Exception());
 
             //Act
             DataSet ds = null;
             try
             {
 
-                var actual = _accessControlManager.createFunctionGroup(1, "T1", "User");
+                var actual = _accessControlManager.createFunctionGroup(new DataTable(), "User");
             }
             catch (Exception ex)
             {

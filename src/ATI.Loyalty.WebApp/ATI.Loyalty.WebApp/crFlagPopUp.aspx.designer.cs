@@ -42,6 +42,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl IncompleteProfile;
 
         /// <summary>
+        /// grdProperties control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView grdProperties;
+
+        /// <summary>
         /// lblMessage control.
         /// </summary>
         /// <remarks>

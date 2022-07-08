@@ -8,6 +8,8 @@ using BUSINESS.ExtendedBucketModels;
 using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
+using TripConfig = Ati.Buckets.Models.BO.TripConfiguration;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -85,9 +87,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long tripnumber, long propertyid)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
         {
-            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(playerID, tripnumber, propertyid);
+            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(playerID, tripnumber, ratingId, gamingDate, propertyIds, dataPoints);
         }
         /// <summary>
         /// Gets the trip history details.
@@ -276,5 +278,38 @@ namespace ATI.Loyalty.WebApp.Business
         {
             TripBucketViewDetails = new List<BucketViewDetails>();
         }
+    }
+
+    [Serializable]
+    public class TripCard
+    {
+        public long TripNumber { get; set; }
+        public string TripType { get; set; }
+        public string TripStatus { get; set; }
+        public string PropertyName { get; set; }
+    }
+
+
+
+    [Serializable]
+    public class RatingDataPoints
+    {
+        public string Name { get; set; }
+
+        public string Value { get; set; }
+    }
+
+    [Serializable]
+    public class TripCardDetails
+    {
+        public List<TripCard> TripCardData { get; set; }
+        public List<RatingDataPoints> TripRatingPoint { get; set; }
+
+    }
+
+    [Serializable]
+    public class Properties
+    {
+        public long PropertyID { get; set; }
     }
 }

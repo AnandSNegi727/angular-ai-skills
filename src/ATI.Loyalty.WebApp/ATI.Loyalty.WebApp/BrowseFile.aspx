@@ -29,6 +29,10 @@
         function dvBrowseProgressHide() {
             document.getElementById('dvBrowseProgress').style.display = "none";
         }
+        function HidePopUp() {
+            parent.hideModalPopup('lgCommonModalPopup1');
+
+        }
 
     </script>
 </head>
