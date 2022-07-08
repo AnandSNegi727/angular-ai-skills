@@ -468,12 +468,12 @@ namespace ATI.Loyalty.WebApp
                                 if (dataPointKey.Equals(TripDataPointsConstants.BUY_IN)
                                     || dataPointKey.Equals(TripDataPointsConstants.COIN_IN))
                                 {
-                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName, true);
                                     dataPointKey = TripDataPointsConstants.WAGER;
+                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName);
                                 }
                                 else
                                 {
-                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName, false);
+                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName);
                                 }
 
                                 if (!_configuredDataPoints.Any(d => d.Key.Equals(dataPointKey)))
@@ -491,7 +491,7 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private static string GetHeaderColumnText(string tripDataPointName, string tripDataPointDisplayName, bool IsWager)
+        private static string GetHeaderColumnText(string tripDataPointName, string tripDataPointDisplayName)
         {
             string columnName = tripDataPointDisplayName;
             switch (tripDataPointName)
@@ -503,16 +503,17 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                 case TripDataPointsConstants.TIME_PLAYED:
-                case TripDataPointsConstants.WAGER:
                 case TripDataPointsConstants.AVERAGE_BET:
                 case TripDataPointsConstants.JACKPOT:
-                    columnName = !IsWager ? $"Total {tripDataPointDisplayName}" : $"Total {TripDataPointsConstants.WAGER}";
+                    columnName = $"Total {tripDataPointDisplayName}";
                     break;
 
+                case TripDataPointsConstants.WAGER:
+                    columnName = $"Total {TripDataPointsConstants.WAGER}";
+                    break;
                 default:
                     break;
             }
-
             return columnName;
         }
 
@@ -540,32 +541,32 @@ namespace ATI.Loyalty.WebApp
                         TripNumber = tripDetail.ElementAt(0).TripNumber,
                         TripStartDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripStartDTO),
                         TripEndDTO = GetLocalDateTime(tripDetail.ElementAt(0).TripEndDTO),
-                        CoinIn = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
-                        ActualWinORLoss = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
-                        AverageBet = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
-                        AvgDailySpend = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
-                        AvgDailyTheo = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
-                        AvgDailyWin = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
-                        Theo = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
-                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
-                        BuyIn = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
+                        CoinIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CoinIn) ?? 0, PrecisionValue),
+                        ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.ActualWinORLoss) ?? 0, PrecisionValue),
+                        AverageBet = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AverageBet) ?? 0, PrecisionValue),
+                        AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailySpend) ?? 0, PrecisionValue),
+                        AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyTheo) ?? 0, PrecisionValue),
+                        AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.AvgDailyWin) ?? 0, PrecisionValue),
+                        Theo = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Theo) ?? 0, PrecisionValue),
+                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BucketAwardRedeemed) ?? 0, PrecisionValue),
+                        BuyIn = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.BuyIn) ?? 0, PrecisionValue)
                     };
-                    tripHistory.CompDollarsUsed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, PrecisionValue);
-                    tripHistory.DiscretionaryComps = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.DiscretionaryComps) ?? 0, PrecisionValue);
-                    tripHistory.Jackpot = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
+                    tripHistory.CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompDollarsUsed) ?? 0, PrecisionValue);
+                    tripHistory.DiscretionaryComps = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.DiscretionaryComps) ?? 0, PrecisionValue);
+                    tripHistory.Jackpot = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Jackpot) ?? 0, PrecisionValue);
                     tripHistory.NumberOfDays = GetNumberOfDays(tripDetail.ToList());
-                    tripHistory.OfferRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.PointsRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
-                    tripHistory.Spend = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
-                    tripHistory.TierPointsAdjustment = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
-                    tripHistory.TimePlayed = (tripDetail.Sum(x => x.TimePlayed) ?? 0).ToString(); //  FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
-                    tripHistory.UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
-                    tripHistory.UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.OfferRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
+                    tripHistory.Spend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
+                    tripHistory.TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
+                    tripHistory.TimePlayed = (tripDetail.Sum(x => x.TimePlayed) ?? 0).ToString(); //  FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
+                    tripHistory.UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
+                    tripHistory.UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
 
-                    tripHistory.Wager = CalculateWaterAmont(tripDetail.ToList());
-                    tripHistory.CompsEarned = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.CompsEarned) ?? 0, PrecisionValue);
-                    tripHistory.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(CurrencySymbol, tripDetail.Sum(x => x.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
+                    tripHistory.Wager = CalculateWagerAmont(tripDetail.ToList());
+                    tripHistory.CompsEarned = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.CompsEarned) ?? 0, PrecisionValue);
+                    tripHistory.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
 
                     (string propCode, string propName) = GetProperty(tripDetail.ToList());
                     tripHistory.PropertyCode = propCode;
@@ -586,11 +587,11 @@ namespace ATI.Loyalty.WebApp
             return resultSet;
         }
 
-        private string CalculateWaterAmont(List<PlayerTripDetail> tripDetail)
+        private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
         {
             decimal buyIn = tripDetail.Sum(t => t.BuyIn) ?? 0;
             decimal coinIn = tripDetail.Sum(t => t.CoinIn) ?? 0;
-            return FormatUtility.GetFormattedAmount(CurrencySymbol, buyIn + coinIn, PrecisionValue);
+            return FormatUtility.GetFormattedAmount(String.Empty, buyIn + coinIn, PrecisionValue);
         }
 
         //todo : need to move in common shared 
@@ -617,27 +618,27 @@ namespace ATI.Loyalty.WebApp
                     tripPlayerRatings.Add(new PlayerTripHistoryDetail()
                     {
                         RatingTypeName = rating.RatingTypeName,
-                        ActualWinORLoss = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        AverageBet = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        AvgDailySpend = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        AvgDailyTheo = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        AvgDailyWin = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        BuyIn = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        CoinIn = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        CompDollarsUsed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        DiscretionaryComps = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        Jackpot = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        OfferRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        PointsRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        PrizeRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        Spend = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        Theo = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        TierPointsAdjustment = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
-                        Wager = FormatUtility.GetFormattedAmount(CurrencySymbol, 0, PrecisionValue),
+                        ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        AverageBet = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        BuyIn = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        CoinIn = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        DiscretionaryComps = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        Jackpot = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        Spend = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        Theo = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
+                        Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
                     });
                 }
             }
@@ -651,32 +652,32 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (t.RatingTypeName.Equals(ratingGroup.Key))
                         {
-                            t.ActualWinORLoss = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.ActualWinORLoss) ?? 0, PrecisionValue);
-                            t.AverageBet = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.AverageBet) ?? 0, PrecisionValue);
-                            t.AvgDailySpend = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.AvgDailySpend) ?? 0, PrecisionValue);
-                            t.AvgDailyTheo = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.AvgDailyTheo) ?? 0, PrecisionValue);
-                            t.AvgDailyWin = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.AvgDailyWin) ?? 0, PrecisionValue);
-                            t.BucketAwardRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.BucketAwardRedeemed) ?? 0, PrecisionValue);
-                            t.BuyIn = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.BuyIn) ?? 0, PrecisionValue);
-                            t.CoinIn = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.CoinIn) ?? 0, PrecisionValue);
-                            t.CompDollarsUsed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.CompDollarsUsed) ?? 0, PrecisionValue);
-                            t.DiscretionaryComps = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.DiscretionaryComps) ?? 0, PrecisionValue);
-                            t.Jackpot = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.Jackpot) ?? 0, PrecisionValue);
-                            t.OfferRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.OfferRedeemed) ?? 0, PrecisionValue);
-                            t.PointsRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);
-                            t.PrizeRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.PrizeRedeemed) ?? 0, PrecisionValue);
-                            t.Spend = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.Spend) ?? 0, PrecisionValue);
-                            t.Theo = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.Theo) ?? 0, PrecisionValue);
-                            t.TierPointsAdjustment = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.TierPointsAdjustment) ?? 0, PrecisionValue);
-                            t.UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.UniversalPromoAdjusted) ?? 0, PrecisionValue);
-                            t.UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.UniversalPromoRedeemed) ?? 0, PrecisionValue);
-                            t.CompsEarned = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.CompsEarned) ?? 0, PrecisionValue);
-                            t.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(CurrencySymbol, ratingGroup.Sum(rg => rg.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
+                            t.ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.ActualWinORLoss) ?? 0, PrecisionValue);
+                            t.AverageBet = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AverageBet) ?? 0, PrecisionValue);
+                            t.AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailySpend) ?? 0, PrecisionValue);
+                            t.AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailyTheo) ?? 0, PrecisionValue);
+                            t.AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.AvgDailyWin) ?? 0, PrecisionValue);
+                            t.BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.BucketAwardRedeemed) ?? 0, PrecisionValue);
+                            t.BuyIn = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.BuyIn) ?? 0, PrecisionValue);
+                            t.CoinIn = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CoinIn) ?? 0, PrecisionValue);
+                            t.CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CompDollarsUsed) ?? 0, PrecisionValue);
+                            t.DiscretionaryComps = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.DiscretionaryComps) ?? 0, PrecisionValue);
+                            t.Jackpot = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Jackpot) ?? 0, PrecisionValue);
+                            t.OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.OfferRedeemed) ?? 0, PrecisionValue);
+                            t.PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PointsRedeemed) ?? 0, PrecisionValue);
+                            t.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PrizeRedeemed) ?? 0, PrecisionValue);
+                            t.Spend = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Spend) ?? 0, PrecisionValue);
+                            t.Theo = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.Theo) ?? 0, PrecisionValue);
+                            t.TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.TierPointsAdjustment) ?? 0, PrecisionValue);
+                            t.UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.UniversalPromoAdjusted) ?? 0, PrecisionValue);
+                            t.UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.UniversalPromoRedeemed) ?? 0, PrecisionValue);
+                            t.CompsEarned = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.CompsEarned) ?? 0, PrecisionValue);
+                            t.PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, ratingGroup.Sum(rg => rg.PointsRedeemedAtEGM) ?? 0, PrecisionValue);
+                            t.Wager = CalculateWagerAmont(ratingGroup.ToList());
                         }
                     });
                 }
             }
-
             return tripPlayerRatings;
         }
 
@@ -697,7 +698,6 @@ namespace ATI.Loyalty.WebApp
                     properties.Add(property);
                 }
             }
-
             var propCodes = properties.Count > 3
                 ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
                 : string.Join(",  ", properties.Select(p => p.CorpProp));
@@ -718,100 +718,92 @@ namespace ATI.Loyalty.WebApp
             switch (dataPointName)
             {
                 case TripDataPointsConstants.ACTUAL_WIN_LOSS:
-                    result = GetContent(tripHistoryDetail.ActualWinORLoss);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.ActualWinORLoss);
                     break;
 
                 case TripDataPointsConstants.SPEND:
-                    result = GetContent(tripHistoryDetail.Spend);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.Spend);
                     break;
 
                 case TripDataPointsConstants.ADS:
-                    result = GetContent(tripHistoryDetail.AvgDailySpend);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailySpend);
                     break;
 
                 case TripDataPointsConstants.THEO:
-                    result = GetContent(tripHistoryDetail.Theo);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.Theo);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_THEO:
-                    result = GetContent(tripHistoryDetail.AvgDailyTheo);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailyTheo);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_DAILY_WIN:
-                    result = GetContent(tripHistoryDetail.AvgDailyWin);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.AvgDailyWin);
                     break;
 
                 case TripDataPointsConstants.TIME_PLAYED:
                     result = isRating ? GetTimeSpendsContent("-", isRating) : GetTimeSpendsContent(tripHistoryDetail.TimePlayed, false);
                     break;
 
-                // need to be remove
-                case TripDataPointsConstants.COIN_IN:
-                    result = GetContent(tripHistoryDetail.CoinIn);
-                    break;
-                // need to be remove
-                case TripDataPointsConstants.BUY_IN:
-                    result = GetContent(tripHistoryDetail.BuyIn);
-                    break;
 
                 case TripDataPointsConstants.WAGER:
-                    result = GetContent(tripHistoryDetail.Wager);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.Wager);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_BET:
-                    result = GetContent(tripHistoryDetail.AverageBet);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.AverageBet);
                     break;
 
                 case TripDataPointsConstants.JACKPOT:
-                    result = GetContent(tripHistoryDetail.Jackpot);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.Jackpot);
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
-                    result = isRating ? GetContent("-", isRating) : GetContent(tripHistoryDetail.NumberOfDays);
+                    result = isRating ? GetContent(string.Empty, "-", isRating) : GetContent(string.Empty, tripHistoryDetail.NumberOfDays);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
-                    result = GetContent(tripHistoryDetail.UniversalPromoAdjusted);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.UniversalPromoAdjusted);
                     break;
 
                 case TripDataPointsConstants.TIER_POINTS_ADJUSTMENT:
-                    result = GetContent(tripHistoryDetail.TierPointsAdjustment);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.TierPointsAdjustment);
                     break;
 
                 case TripDataPointsConstants.COMP_DOLLERS_USED:
-                    result = GetContent(tripHistoryDetail.CompDollarsUsed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.CompDollarsUsed);
                     break;
 
                 case TripDataPointsConstants.DISCRETIONARY_COMPS:
-                    result = GetContent(tripHistoryDetail.DiscretionaryComps);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.DiscretionaryComps);
                     break;
 
                 case TripDataPointsConstants.POINTS_REDEEMED:
-                    result = GetContent(tripHistoryDetail.PointsRedeemed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.PointsRedeemed);
                     break;
 
                 case TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED:
-                    result = GetContent(tripHistoryDetail.UniversalPromoRedeemed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.UniversalPromoRedeemed);
                     break;
 
                 case TripDataPointsConstants.OFFER_REDEEMED:
-                    result = GetContent(tripHistoryDetail.OfferRedeemed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.OfferRedeemed);
                     break;
 
                 case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
-                    result = GetContent(tripHistoryDetail.BucketAwardRedeemed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.BucketAwardRedeemed);
                     break;
 
                 case TripDataPointsConstants.PRIZE_REDEEMED:
-                    result = GetContent(tripHistoryDetail.PrizeRedeemed);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.PrizeRedeemed);
                     break;
 
                 case TripDataPointsConstants.POINTS_REDEEMED_AT_EGM:
-                    result = GetContent(tripHistoryDetail.PointsRedeemedAtEGM);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.PointsRedeemedAtEGM);
                     break;
 
                 case TripDataPointsConstants.COMPS_EARNED:
-                    result = GetContent(tripHistoryDetail.CompsEarned);
+                    result = GetContent(CurrencySymbol, tripHistoryDetail.CompsEarned);
                     break;
 
                 default:
@@ -834,108 +826,108 @@ namespace ATI.Loyalty.WebApp
                     {
                         case TripDataPointsConstants.ACTUAL_WIN_LOSS:
                             var actualWinOrLoss = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.ActualWinORLoss));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(actualWinOrLoss.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, actualWinOrLoss.ToString())));
                             break;
 
                         case TripDataPointsConstants.SPEND:
                             var spend = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Spend));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(spend.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, spend.ToString())));
                             break;
 
                         case TripDataPointsConstants.ADS:
                             var avgDailySpend = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailySpend));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(avgDailySpend.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailySpend.ToString())));
                             break;
 
                         case TripDataPointsConstants.THEO:
                             var theo = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Theo));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(theo.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, theo.ToString())));
                             break;
 
                         case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                             var avgDailyTheo = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyTheo));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(avgDailyTheo.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyTheo.ToString())));
                             break;
 
                         case TripDataPointsConstants.AVERAGE_DAILY_WIN:
                             var avgDailyWin = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AvgDailyWin));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(avgDailyWin.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, avgDailyWin.ToString())));
                             break;
 
                         case TripDataPointsConstants.TIME_PLAYED:
                             var timePlayed = _playerTripHistoryDetail.Sum(p => Convert.ToDouble(p.TimePlayed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(GetTimeSpan(timePlayed))));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, GetTimeSpan(timePlayed))));
                             break;
 
-                        case TripDataPointsConstants.COIN_IN:
-                            var coinIn = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CoinIn));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(coinIn.ToString())));
+                        case TripDataPointsConstants.WAGER:
+                            var wager = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Wager));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, wager.ToString())));
                             break;
 
-                        case TripDataPointsConstants.BUY_IN:
-                            var buyIn = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.BuyIn));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(buyIn.ToString())));
-                            break;
 
                         case TripDataPointsConstants.AVERAGE_BET:
                             var averageBet = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.AverageBet));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(averageBet.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, averageBet.ToString())));
                             break;
 
                         case TripDataPointsConstants.JACKPOT:
                             var jackpot = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Jackpot));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(jackpot.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, jackpot.ToString())));
                             break;
 
                         case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
                             var numberOfDays = _playerTripHistoryDetail.Sum(p => Convert.ToInt32(p.NumberOfDays));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(numberOfDays.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, numberOfDays.ToString())));
                             break;
 
                         case TripDataPointsConstants.UNIVERSAL_PROMO_ADJUSTED:
                             var universalPromoAdjusted = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.UniversalPromoAdjusted));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(universalPromoAdjusted.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, universalPromoAdjusted.ToString())));
                             break;
-
 
                         case TripDataPointsConstants.TIER_POINTS_ADJUSTMENT:
                             var tierPointsAdjustment = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.TierPointsAdjustment));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(tierPointsAdjustment.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, tierPointsAdjustment.ToString())));
                             break;
 
                         case TripDataPointsConstants.COMP_DOLLERS_USED:
                             var compDollarsUsed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CompDollarsUsed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(compDollarsUsed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, compDollarsUsed.ToString())));
                             break;
 
                         case TripDataPointsConstants.DISCRETIONARY_COMPS:
                             var discretionaryComps = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.DiscretionaryComps));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(discretionaryComps.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, discretionaryComps.ToString())));
                             break;
 
                         case TripDataPointsConstants.POINTS_REDEEMED:
                             var pointsRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(pointsRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsRedeemed.ToString())));
                             break;
 
                         case TripDataPointsConstants.UNIVERSAL_PROMO_REDEEMED:
                             var universalPromoRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.UniversalPromoRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(universalPromoRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, universalPromoRedeemed.ToString())));
                             break;
 
                         case TripDataPointsConstants.OFFER_REDEEMED:
                             var offerRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.OfferRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(offerRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, offerRedeemed.ToString())));
                             break;
 
                         case TripDataPointsConstants.BUCKET_AWARD_REDEEMED:
                             var bucketAwardRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.BucketAwardRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(bucketAwardRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, bucketAwardRedeemed.ToString())));
                             break;
 
                         case TripDataPointsConstants.PRIZE_REDEEMED:
                             var prizeRedeemed = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PrizeRedeemed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(prizeRedeemed.ToString())));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, prizeRedeemed.ToString())));
+                            break;
+
+                        case TripDataPointsConstants.POINTS_REDEEMED_AT_EGM:
+                            var pointsRedeemedAtEGM = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.PointsRedeemedAtEGM));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, pointsRedeemedAtEGM.ToString())));
                             break;
 
                         default:
@@ -956,17 +948,17 @@ namespace ATI.Loyalty.WebApp
             return datetime.ToString(DateFormat);
         }
 
-        private string GetContent(string amountText, bool isRatingBreakDown = false)
+        private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
         {
             string result;
             if (amountText.Contains("-") && !isRatingBreakDown)
             {
                 amountText = amountText.Replace("-", String.Empty);
-                result = $"<div class='text-center error'>({amountText})</div>";
+                result = $"<div class='text-center error'>({currencySymbol}{amountText})</div>";
             }
             else
             {
-                result = $"<div class='text-center'>{amountText}</div>";
+                result = $"<div class='text-center'>{currencySymbol}{amountText}</div>";
             }
 
             return result;

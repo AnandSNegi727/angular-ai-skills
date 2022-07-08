@@ -535,6 +535,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
+            lnkPlayerTripHistory.Visible = false;
+            if (objGroupPermission.VIEWTRIPSTAB)
+            {
+                lnkPlayerTripHistory.Visible = true;
+            }
+
             if (Session["username"] != null
                 && Session["DefaultProp"] != null
                 && Convert.ToString(Session["str_UniversalPlayerID"]) != Convert.ToString(Session["LastLoggedPlayer"]))
