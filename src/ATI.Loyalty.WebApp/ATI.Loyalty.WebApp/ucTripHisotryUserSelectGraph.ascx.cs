@@ -469,12 +469,8 @@ namespace ATI.Loyalty.WebApp
                                     || dataPointKey.Equals(TripDataPointsConstants.COIN_IN))
                                 {
                                     dataPointKey = TripDataPointsConstants.WAGER;
-                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName);
                                 }
-                                else
-                                {
-                                    columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName);
-                                }
+                                columnDisplayName = GetHeaderColumnText(dataPointKey, dpoint.TripDataPointDisplayName);
 
                                 if (!_configuredDataPoints.Any(d => d.Key.Equals(dataPointKey)))
                                 {
@@ -615,31 +611,34 @@ namespace ATI.Loyalty.WebApp
                 {
                     var rating = RatingTypes.FirstOrDefault(r => r.RatingTypeID.Equals(ratingTypeId));
                     if (rating == null) continue;
-                    tripPlayerRatings.Add(new PlayerTripHistoryDetail()
+
+                    var ratingDetail = new PlayerTripHistoryDetail
                     {
-                        RatingTypeName = rating.RatingTypeName,
-                        ActualWinORLoss = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        AverageBet = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        AvgDailySpend = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        AvgDailyTheo = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        AvgDailyWin = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        BucketAwardRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        BuyIn = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        CoinIn = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        CompDollarsUsed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        DiscretionaryComps = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        Jackpot = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        OfferRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        PointsRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        PointsRedeemedAtEGM = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        Spend = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        Theo = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                        Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue),
-                    });
+                        RatingTypeName = rating.RatingTypeName
+                    };
+
+                    ratingDetail.ActualWinORLoss =
+                    ratingDetail.AverageBet =
+                    ratingDetail.AvgDailySpend =
+                    ratingDetail.AvgDailyTheo =
+                    ratingDetail.AvgDailyWin =
+                    ratingDetail.BucketAwardRedeemed =
+                    ratingDetail.BuyIn =
+                    ratingDetail.CoinIn =
+                    ratingDetail.CompDollarsUsed =
+                    ratingDetail.DiscretionaryComps =
+                    ratingDetail.Jackpot =
+                    ratingDetail.OfferRedeemed =
+                    ratingDetail.PointsRedeemed =
+                    ratingDetail.PointsRedeemedAtEGM =
+                    ratingDetail.PrizeRedeemed =
+                    ratingDetail.Spend =
+                    ratingDetail.Theo =
+                    ratingDetail.TierPointsAdjustment =
+                    ratingDetail.UniversalPromoAdjusted =
+                    ratingDetail.UniversalPromoRedeemed =
+                    ratingDetail.Wager = FormatUtility.GetFormattedAmount(String.Empty, 0, PrecisionValue);
+                    tripPlayerRatings.Add(ratingDetail);
                 }
             }
 
