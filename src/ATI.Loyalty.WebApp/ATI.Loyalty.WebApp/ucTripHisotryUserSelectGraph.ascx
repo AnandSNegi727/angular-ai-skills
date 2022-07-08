@@ -4,10 +4,12 @@
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <link href="/CSS/CustomGridView.css" rel="stylesheet" />
+
 <style type="text/css">
     .multiselect-container {
         width: 404px !important;
     }
+
     .rating {
         padding: 0 !important;
         vertical-align: top !important;
@@ -19,6 +21,7 @@
         background-color: #ede9e9;
         font-weight: bold;
     }
+
 </style>
 
 <script type="text/javascript">
@@ -103,7 +106,7 @@
                             </div>
                         </div>
 
-                        <div id ="dvMessage" runat="server" class="row">
+                        <div id="dvMessage" runat="server" class="row">
                             <div class="col col-md text-center mb-3">
                                 <asp:Label ID="lblMessage" runat="server"></asp:Label>
                             </div>
@@ -113,24 +116,24 @@
                             <div style="overflow: hidden;" id="DivHeaderRow">
                             </div>
 
-                            <div style="overflow: scroll;" id="tdTripsTheGraph">
+                            <div style="overflow: scroll; height: 350px" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
                                         <tr>
-                                            <th scope="col">
+                                            <th scope="col" class="tblheader">
                                                 <div class="text-center">Trip Number</div>
                                             </th>
 
-                                            <th scope="col">
+                                            <th scope="col" class="tblheader">
                                                 <div class="text-center">From</div>
                                             </th>
 
-                                            <th scope="col">
+                                            <th scope="col" class="tblheader">
                                                 <div class="text-center">To</div>
                                             </th>
 
-                                            <th scope="col">
-                                                <div class="text-center">Property</div>
+                                            <th scope="col" class="tblheader">
+                                                <div class="text-center">Trip Property</div>
                                             </th>
 
                                             <% foreach (var item in _configuredDataPoints)
@@ -151,23 +154,24 @@
                                             {
                                                 foreach (var playerTrip in _playerTripHistoryDetail)
                                                 {%>
-                                        <tr onclick="togglePlayerRatings('<%: playerTrip.TripNumber %>')" class="pl-rating">
-                                            <td scope="col">
+                                        <tr onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')" class="pl-rating">
+                                            <td scope="col" class="tblheader">
                                                 <div class="text-center">
+                                                    <i class="fa fa-caret-right"></i>
                                                     <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
-                                            <td scope="col">
+                                            <td scope="col" class="tblheader">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripStartDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col">
+                                            <td scope="col" class="tblheader">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripEndDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col">
+                                            <td scope="col" class="tblheader">
                                                 <div class="text-center" title="<%:playerTrip.PropertyName %>">
                                                     <%: playerTrip.PropertyCode %>
                                                 </div>
@@ -224,7 +228,7 @@
                                             else
                                             {  %>
                                         <tr>
-                                            <td colspan="30" class="text-center pt-4" >
+                                            <td colspan="30" class="text-center pt-4">
                                                 <span class="error">No Trip Data exist for the Player for the Selected Filters</span>
                                             </td>
                                         </tr>
@@ -422,9 +426,17 @@
         }
     }
 
-    function togglePlayerRatings(tripNumber) {
+    function togglePlayerRatings(sender, tripNumber) {
+        var element = $(sender).find('i')[0];
+        if ($(element).hasClass('fa-caret-down')) {
+            $(element).removeClass("fa-caret-down");
+            $(element).addClass("fa-caret-right");
+        }
+        else {
+            $(element).removeClass("fa-caret-right");
+            $(element).addClass("fa-caret-down");
+        }
         $('.plrating-' + tripNumber).toggle();
-
     }
 
 </script>

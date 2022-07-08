@@ -194,21 +194,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         #endregion
 
-
-        #region "Trip Detailed grid view "
-
-        public const string ActualWinLoss = "Actual Win/Loss";
-        public const string Spend = "Spend";
-        public const string ADS = "ADS";
-        public const string Theo = "Theo";
-        public const string AvgDailyTheo = "Avg Daily Theo";
-        public const string AvgDailyWin = "Avg Daily Win";
-        public const string TimePlayed = "Time Played";
-        public const string CoinIn = "Coin In";
-        public const string BuyIn = "Buy In";
-        public const string AverageBet = "Average Bet";
-        public const string Jackpot = "Jackpot";
-
-        #endregion
+        // TODO, setting default as USD, disscusion is under process 
+        public const string TRIPS_CURRENCY_SYMBOL = "$";
     }
 }

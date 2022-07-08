@@ -79,7 +79,7 @@
                     <li class="nav-item">
                         <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false">Balances</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
                         <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" aria-controls="custom-tabs-three-messages" aria-selected="false">Player Trip History</a>
                     </li>
                 </ul>
