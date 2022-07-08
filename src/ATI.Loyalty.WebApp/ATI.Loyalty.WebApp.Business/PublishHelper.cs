@@ -17,8 +17,19 @@ namespace BUSINESS
         public void PublishMessage(DataSet ds, long? sessionUserId)
         {
             UC_ST_Transaction transactionObject = new UC_ST_Transaction();
-            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            RestApiHelper restApiAccessLayer = null;
+            if (ds.Tables[0].Rows.Count > 0)
             {
+                restApiAccessLayer = new RestApiHelper(connectionString, LoggingManagerSerilog.Log, sessionUserId ?? 0);
+            }
+            else
+            {
+                return;
+            }
+
+            for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+            {                
                 transactionObject.TransactionID = IdGenerator.Next();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
                 transactionObject.TransactionXML = ds.Tables[0].Rows[i]["TransactionXML"].ToString();
@@ -33,10 +44,9 @@ namespace BUSINESS
                 transactionObject.PropertyCode = ds.Tables[0].Rows[i]["PropertyCode"].ToString();
                 transactionObject.PlayerID = Convert.ToInt64(ds.Tables[0].Rows[i]["PlayerID"]);
 
-            }
-            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-            RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
-            restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+                restApiAccessLayer.PostPublisherMessage(transactionObject, BusConstant.RoutingKey.PatronLogix, transactionObject.TransactionType);
+            }            
+            
         }
 
         /// <summary>

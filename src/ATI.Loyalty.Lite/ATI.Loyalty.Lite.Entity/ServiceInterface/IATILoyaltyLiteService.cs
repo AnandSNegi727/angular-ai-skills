@@ -93,6 +93,15 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         List<PropertyInfo> getPropertyList();
 
         /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+        [OperationContract]
+        List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName);
+
+        /// <summary>
         /// Gets the override types.
         /// </summary>
         /// <returns></returns>

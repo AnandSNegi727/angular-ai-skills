@@ -3679,7 +3679,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
             string popupHeaderTitle = "Credit";
             string pageName = "crFlagPopUp";
-            string popupHeight = "280px";
+            string popupHeight = "459px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+        
+        protected void btnPC_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "PBT Cash Account";
+            string pageName = "pcFlagPopUp";
+            string popupHeight = "459px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");

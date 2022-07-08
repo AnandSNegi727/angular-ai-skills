@@ -1909,6 +1909,27 @@ namespace ATI.Loyalty.Lite.Client.Manager
         }
 
         /// <summary>
+        /// Retrieves the list of player flag related properties
+        /// </summary>
+        /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
+        /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
+        /// <returns>list of properties related to the passed in player</returns>
+        public static List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        {
+            List<PropertyDetail> PropertyList = new List<PropertyDetail>();
+            try
+            {
+                PropertyList = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
+            }
+            catch (Exception ex)
+            {
+                logEvent(LogLevel.ERROR, "Error in Client Manager getPropertyList :: " + ex.ToString());
+            }
+            return PropertyList;
+        }
+
+        /// <summary>
         /// Method to get the Tier info
         /// </summary>
         /// <param name="adGroupIds">The ad group ids.</param>
