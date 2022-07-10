@@ -93,8 +93,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindRatingTypes();
                 BindPropertyGroup();
                 SetSelectedPropertyAndRatingType();
-                //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
-                PlayerTripSummaryViewGrid(); //TODO: Uncomment when UI Changes Started
+                GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
+                //PlayerTripSummaryViewGrid(); //TODO: Uncomment when UI Changes Started
             }
         }
 
