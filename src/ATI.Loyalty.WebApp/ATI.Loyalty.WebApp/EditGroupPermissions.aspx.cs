@@ -52,6 +52,7 @@ namespace ATI.Loyalty.WebApp
         private const string Content_Type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         private const string Content_Disposition = "content-disposition";
         private const string TemplateFileName = "UserGroupAndPermissionUploadTemplate.xlsx";
+        private const string ExportFileName = "UserGroupAndPermissionUpload.xlsx";
         private const string Exlsheet1 = "ADGroups";
         private const string Exlsheet2 = "GroupPermissions";
         private const string ColUserGroup = "User Group";
@@ -1484,14 +1485,14 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet GroupPermissions = GetPermissonsData(false);
-                CreateXLWorkbook(GroupPermissions);
+                CreateXLWorkbook(GroupPermissions,TemplateFileName);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-        private void CreateXLWorkbook(DataSet GroupPermissions)
+        private void CreateXLWorkbook(DataSet GroupPermissions,string fielName)
         {
             using (XLWorkbook wb = new XLWorkbook())
             {
@@ -1509,7 +1510,7 @@ namespace ATI.Loyalty.WebApp
                 Response.Buffer = true;
                 Response.Charset = "";
                 Response.ContentType = Content_Type;
-                Response.AddHeader(Content_Disposition, AttachmentFile + TemplateFileName);
+                Response.AddHeader(Content_Disposition, AttachmentFile + fielName);
                 using (MemoryStream MyMemoryStream = new MemoryStream())
                 {
                     wb.SaveAs(MyMemoryStream);
@@ -1570,7 +1571,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet GroupPermissions = GetPermissonsData(true);
-                CreateXLWorkbook(GroupPermissions);
+                CreateXLWorkbook(GroupPermissions,ExportFileName);
             }
             catch (Exception ex)
             {

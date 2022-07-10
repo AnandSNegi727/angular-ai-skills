@@ -177,6 +177,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                             deleted = reader.GetInt32(reader.GetOrdinal("RESULT"));
                         }
                     }
+                    scope.Complete();
                 }
             }
             catch (Exception ex)
