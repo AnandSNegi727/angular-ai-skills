@@ -49,64 +49,44 @@
             selectAllText: 'Select All'
         });
 
-    }
-
-    function SetMultiselectDropdownOnUserControl() {
-        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
-        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
-    }    
+    }      
 
     $(document).ready(function () {
-        RenderMultiSelectDropDownOnUserControl();
-        SetMultiselectDropdownOnUserControl();
+        RenderMultiSelectDropDownOnUserControl();        
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
-            RenderMultiSelectDropDownOnUserControl();
-            SetMultiselectDropdownOnUserControl();
+            RenderMultiSelectDropDownOnUserControl();            
         })
     });
-
-    function minmax(value, min, max) {
-        if (parseInt(value) < min || isNaN(parseInt(value)))
-            return "";
-        else if (parseInt(value) > max)
-            return max;
-        else return value;
-    }
-
-    function ToggleGridView(sender, rowCount) {
-        if ($('#' + sender.id).hasClass("fa-caret-down")) {            
-            var prevTr = $('#' + sender.id).closest('tr').next(),
-                nextTr = prevTr.next();
-
-            var index = 0;
-            while ((index < rowCount)) {
-                prevTr.hide();
-
-                prevTr = nextTr;
-                nextTr = nextTr.closest('tr').next();
-                index++;
-            }
-            $('#' + sender.id).attr("class", "fa fa-caret-right");
+    
+    function ToggleGridView(sender) {        
+        var element = $(sender)[0].children[0];
+        if ($(element).hasClass('fa-caret-down')) {
+            $(element).removeClass("fa-caret-down");
+            $(element).addClass("fa-caret-right");
         }
-        else {            
-            var prevTr = $('#' + sender.id).closest('tr').next(),
-                nextTr = prevTr.next();
-
-            var index = 0;
-            while ((index < rowCount)) {
-                prevTr.show();
-
-                prevTr = nextTr;
-                nextTr = nextTr.closest('tr').next();
-                index++;
-            }
-
-            $('#' + sender.id).attr("class", "fa fa-caret-down");
+        else {
+            $(element).removeClass("fa-caret-right");
+            $(element).addClass("fa-caret-down");
         }
+        $('.tr_' + sender.id ).toggle();
     }
 
 </script>
+
+<style type="text/css">
+  .hiddencol
+  {
+    display: none;
+  }
+
+  .ratingrowalign{           
+      font-style: italic !important;
+      border-width:0px !important;
+      border-style:none !important;
+      padding-left : 40px !important; 
+  }
+</style>
 
 <div class="row">
     <div class="col-12 col-md-12">
@@ -122,11 +102,11 @@
             <asp:UpdatePanel ID="updPlayerTripSummary" runat="server">
                 <ContentTemplate>
                     <div class="row form-group ml-2" style="font-size: small">
-                        <div class="col-2 col-md-2">
+                        <div id="dvRatingType" class="col-2 col-md-2">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
                             <asp:ListBox ID="lstRatingType" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" runat="server"></asp:ListBox>
                         </div>
-                        <div class="col-2 col-md-2">
+                        <div id="dvProperty" class="col-2 col-md-2">
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
                             <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width"></asp:ListBox>
                         </div>
@@ -154,14 +134,13 @@
                     <div class="row">
                         <div class="col-12 col-md-12">
                             <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound"
-                                AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowFooter="true" ShowHeaderWhenEmpty="true" >
-                                <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />
-                                <FooterStyle BackColor="#424342" Font-Bold="True" ForeColor="White" CssClass="MyFooterCSS" />
+                                AutoGenerateColumns="false" CssClass="table table-head-fixed text-nowrap" ShowHeaderWhenEmpty="true" >
+                                <PagerStyle CssClass="pagination" HorizontalAlign="Center" VerticalAlign="Middle" />                                
                                 <PagerSettings Mode="NumericFirstLast" FirstPageText="First" PreviousPageText="Previous"
                                     NextPageText="Next" LastPageText="Last" />
                                 <EmptyDataTemplate>
                                     <div class="error" align="center"><%= Localize("NO_DATA_EXIST") %></div>                                    
-                                </EmptyDataTemplate>
+                                </EmptyDataTemplate>                               
                             </asp:GridView>
                         </div>
                     </div>

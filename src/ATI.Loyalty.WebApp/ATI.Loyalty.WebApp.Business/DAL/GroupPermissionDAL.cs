@@ -906,6 +906,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.VIEWPLAYPLUS = true;
                         }
+                        else if(dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
+                        {
+                            ObjGroupPermissionInfo.VIEWTRIPSUMMARY = true;
+                        }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWRUNNINGBALANCESTAB") { ObjGroupPermissionInfo.VIEWRUNNINGBALANCESTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCOMPEARNINGSTAB") { ObjGroupPermissionInfo.VIEWCOMPEARNINGSTAB = true; }

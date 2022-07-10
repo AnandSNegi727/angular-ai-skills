@@ -535,6 +535,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
+            if (objGroupPermission.VIEWTRIPSUMMARY)
+            {
+                dvTripSummaryView.Visible = true;
+            }
+            else
+            {
+                dvTripSummaryView.Visible = false;
+            }
+
             lnkPlayerTripHistory.Visible = false;
             if (objGroupPermission.VIEWTRIPSTAB)
             {
