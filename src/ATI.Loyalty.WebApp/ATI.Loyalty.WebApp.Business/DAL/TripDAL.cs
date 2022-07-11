@@ -163,27 +163,41 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
         {
             DataSet dsTrip = new DataSet();
+            string commandText = IsRatingCards ? "dbo.usp_UC_PL_TripHistory_TripRating" : "dbo.usp_TripDetailPlayerRatings_Sel";
+
             try
             {
                 using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
                 {
-                    using (SqlCommand command = new SqlCommand { CommandText = "dbo.usp_TripDetailPlayerRatings_Sel", CommandType = CommandType.StoredProcedure, Connection = connection })
+                    using (SqlCommand command = new SqlCommand { CommandText = commandText, CommandType = CommandType.StoredProcedure, Connection = connection })
                     {
                         command.Parameters.Add(new SqlParameter { ParameterName = "@PlayerID", Value = playerID, SqlDbType = SqlDbType.BigInt });
-                        
 
                         if (tripnumber == 0)
-                            command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = null, SqlDbType = SqlDbType.BigInt });
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = null });
                         else
                             command.Parameters.Add(new SqlParameter { ParameterName = "@TripNumber", Value = tripnumber, SqlDbType = SqlDbType.BigInt });
 
-                        //command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
-                        //command.Parameters.Add(new SqlParameter { ParameterName = "@GamingDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
                         command.Parameters.Add(new SqlParameter { ParameterName = "@Properties", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tProperties" });
-                        //command.Parameters.Add(new SqlParameter { ParameterName = "@DataPoints", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tDataPoints" });
+
+                        if (IsRatingCards)
+                        {
+                            if (ratingId == 0)
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null});
+                            else
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
+
+                            if (string.IsNullOrEmpty(gamingDate.ToString()))
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = null});
+                            else
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
+
+
+                            command.Parameters.Add(new SqlParameter { ParameterName = "@RatingTypeID", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tRatingTypeID" });
+                        }
 
                         if (command.Connection.State != ConnectionState.Open)
                         {
