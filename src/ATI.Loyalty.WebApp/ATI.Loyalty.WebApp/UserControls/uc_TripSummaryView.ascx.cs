@@ -152,7 +152,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 || x.RatingTypeName == AppConstants.ManTableRatingType
                 || x.RatingTypeName == AppConstants.CardSpendRatingType
                 || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.OtherRatingType);
+                || x.RatingTypeName == AppConstants.OtherRatingType
+                || x.RatingTypeName == AppConstants.Parimutuel);
 
                 lstRatingType.Items.Clear();
                 if (RatingTypes != null && RatingTypes.Count != 0)
@@ -551,7 +552,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             string dataPointsDispName = dataPointName == TripDataPointsConstants.COIN_IN 
                 || dataPointName == TripDataPointsConstants.BUY_IN
-                ?  AppConstants.WAGER
+                ?  TripDataPointsConstants.WAGER
                 :  dataPoint.TripDataPointDisplayName.Trim();
             
 
@@ -722,7 +723,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         if (item.Key != null)
                         {
-                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{AppConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
+                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.CoinIn).Sum()
@@ -730,14 +731,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             else
                             {
-                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, AppConstants.WAGER);
+                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, TripDataPointsConstants.WAGER);
                                 dataRow[columnHeader] = item.Select(x => x.CoinIn).Sum()
                                     + item.Select(x => x.BuyIn).Sum();
                                 playerTripDT.Rows.Add(dataRow);
                             }
                         }
                     }
-                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, AppConstants.WAGER, columnHeader);
+                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, TripDataPointsConstants.WAGER, columnHeader);
                     break;
 
                 case TripDataPointsConstants.BUY_IN:
@@ -751,7 +752,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         if (item.Key != null)
                         {
-                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{AppConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
+                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.BuyIn).Sum()
@@ -759,14 +760,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             else
                             {
-                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, AppConstants.WAGER);
+                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, TripDataPointsConstants.WAGER);
                                 dataRow[columnHeader] = item.Select(x => x.BuyIn).Sum()
                                     + item.Select(x => x.CoinIn).Sum();
                                 playerTripDT.Rows.Add(dataRow);
                             }
                         }
                     }
-                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, AppConstants.WAGER, columnHeader);
+                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, TripDataPointsConstants.WAGER, columnHeader);
                     break;
 
                 case TripDataPointsConstants.AVERAGE_BET:
