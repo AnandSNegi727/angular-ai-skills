@@ -127,7 +127,7 @@
     <value>Dates</value>
   </data>
   <data name="NO_DATA_EXIST" xml:space="preserve">
-    <value>No trip data exist for the Player for the Selected Filters</value>
+    <value>No trip data exist for the player for the selected filters.</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
