@@ -1,4 +1,50 @@
-﻿
+﻿.nv-link {
+    color: black;
+    font-weight: 600;
+}
+
+.trp-link {
+    border: none;
+    background-color: white;
+    color: #007bff;
+    cursor: pointer;
+    text-decoration-line: underline;
+}
+
+.scroll-hght {
+    height: 200px;
+}
+
+#tbl-buckets tbody {
+    line-height: 0.5 !important;
+}
+
+
+#tbl-buckets tr:hover td {
+    background-color: aliceblue
+}
+
+#grdVwRatingType tbody {
+    line-height: 0.5 !important;
+}
+
+.tripstabs {
+    color: #007bff !important;
+    border: 1px solid #d1d1d1;
+    border-bottom: none;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    background-color: #fff !important;
+}
+
+    .tripstabs:hover {
+        color: #000 !important;
+    }
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #000 !important;
+}
+
 #trpheader {
     padding: 0 0 !important;
     border-bottom: none;
@@ -55,7 +101,7 @@
 }
 
 #tdTripsTheGraph {
-    height: 300px;
+    height: 350px;
     overflow: auto;
 }
 

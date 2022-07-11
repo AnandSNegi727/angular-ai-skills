@@ -79,7 +79,7 @@
                     <li class="nav-item">
                         <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false">Balances</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
                         <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" aria-controls="custom-tabs-three-messages" aria-selected="false">Player Trip History</a>
                     </li>
                 </ul>
@@ -247,7 +247,7 @@
                                                     <asp:Button ID="btnIh" Text="Ih" Class="btn btn-sm playerFlagIh" Visible="false" runat="server" />
                                                     <asp:Button ID="btnBucketFrz" runat="server" CssClass="btn btn-sm playerFlagFZ" OnClick="btnBucketFrz_Click" Text="FZ" ToolTip="Frozen Account" />
                                                     <asp:Button ID="btnAR" runat="server" CssClass="btn btn-sm playerFlagAR" OnClick="btnAR_Click" Text="AR" /><%--Done--%>
-                                                    <asp:Button ID="btnPC" runat="server" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="PBT Cash Account" /><%--Done--%>
+                                                    <asp:Button ID="btnPC" runat="server" OnClick="btnPC_Click" Visible="false" CssClass="btn btn-sm playerFlagPC" Text="PC" ToolTip="PBT Cash Account" /><%--Done--%>
                                                     <asp:Button ID="btnWT" runat="server" Visible="false" CssClass="btn btn-sm playerFlagWT" Text="WT" ToolTip="Wallet" /><%--Done--%>
                                                     <asp:Button ID="btnNA" runat="server" CssClass="btn btn-sm playerFlagNA" OnClick="btnNA_Click" Text="NA" /><%--Done--%>
                                                     <asp:Button ID="btnBalanceExp" runat="server" OnClick="btnBalanceExp_Click" CssClass="btn btn-sm playerFlagBX" Text="BX" />

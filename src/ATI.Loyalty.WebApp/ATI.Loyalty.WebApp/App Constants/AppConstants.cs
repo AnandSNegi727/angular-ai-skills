@@ -159,11 +159,19 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
+        public const string CURRENT_TRIP = "Current Trip";
+        public const string MTD = "MTD";
+        public const string YTD = "YTD";
+        public const string LTD = "LTD";
         public const int ComparisionPeriodCount = 6;
         public const int MaxDataPointsCount = 12;
         public const string PropertySettingKey = "Property";
         public const string RatingSettingKey = "RatingType";
         public const string PrecisionSettingKey = "Precision";
+        public const string PeriodAttribute = "PeriodAttribute";
+        public const string RatingDataField = "RatingTypeName";
+        public const string RatingValueField = "RatingTypeID";
+        public const string TYPE = "Type";
 
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
@@ -186,21 +194,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
         #endregion
 
-
-        #region "Trip Detailed grid view "
-
-        public const string ActualWinLoss = "Actual Win/Loss";
-        public const string Spend = "Spend";
-        public const string ADS = "ADS";
-        public const string Theo = "Theo";
-        public const string AvgDailyTheo = "Avg Daily Theo";
-        public const string AvgDailyWin = "Avg Daily Win";
-        public const string TimePlayed = "Time Played";
-        public const string CoinIn = "Coin In";
-        public const string BuyIn = "Buy In";
-        public const string AverageBet = "Average Bet";
-        public const string Jackpot = "Jackpot";
-
-        #endregion
+        // TODO, setting default as USD, disscusion is under process 
+        public const string TRIPS_CURRENCY_SYMBOL = "$";
     }
 }

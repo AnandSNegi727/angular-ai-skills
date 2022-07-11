@@ -16,6 +16,7 @@ namespace ATI.Loyalty.WebApp
         ConfigADGroupManager adGroupManager = new ConfigADGroupManager();
         string UserName = string.Empty;
         bool GlobalPrivilege = false;
+        private const string USER_SESSION_DATA = "UserSessionData";
 
         #endregion
 
@@ -181,37 +182,36 @@ namespace ATI.Loyalty.WebApp
 
             if (ValidADGroup())
             {
+                SessionInfo sessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
+                UserName = sessionInfo.LoginName;
                 long adGroupId = Convert.ToInt64(hidADGroupID.Value);
                 string adGroupName = txtActiveDirectoryGroup.Text;
                 bool global = checkBoxGlobal.Checked;
+                long savedId = 0;
+                string errorMessage = string.Empty;
 
-                long savedId = adGroupManager.SaveADGroup(adGroupId, adGroupName, global);
+                DataTable dtADGroups = new DataTable();
+                dtADGroups.Columns.Add("PropertyID", typeof(long));
+                dtADGroups.Columns.Add("ADGroupName", typeof(string));
+                dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
+                dtADGroups.Columns.Add("ADGroupId", typeof(long));
 
-                string propertyIds = "";
-                //adGroup already exists, so getting list of adGroupProperties to modify
-                if (adGroupId != -1)
+                long? _adGroupId = null;
+                bool isUpdated = false;
+                if (adGroupId > 0)
                 {
-                    for (int i = ddlProperty.Items.Count - 1; i >= 0; i--)
-                    {
-                        propertyIds = propertyIds + ddlProperty.Items[i].Value.ToString() + ",";
-                    }
-
-                    if (propertyIds != "")
-                    {
-                        propertyIds = propertyIds.Substring(0, propertyIds.Length - 1);
-                    }
-                }
-                //adGroup does not exist, so getting selected adGroupProperty to insert, not whole list
-                else
-                {
-                    propertyIds = ddlProperty.SelectedValue.ToString();
+                    _adGroupId = adGroupId;
+                    isUpdated = true;
                 }
 
+                dtADGroups.Rows.Add(ddlProperty.SelectedValue, adGroupName, global, _adGroupId);
 
                 if (ddlProperty.SelectedValue != "")
                 {
                     //saving adGroupProperty if person has picked one
-                    adGroupManager.SaveADGroupPropertyList(savedId, propertyIds, UserName, Convert.ToInt32(ddlProperty.SelectedValue));
+                    var result = adGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, isUpdated);
+                    savedId = result.Item1;
+                    errorMessage = result.Item2;
                 }
 
                 SearchADGroups();
@@ -227,8 +227,12 @@ namespace ATI.Loyalty.WebApp
                 {
                     lstADGroup.SelectedIndex = -1;
                     ResetADGroup();
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
 
-                    lblMessage.Text = "AD Group not saved. Please try again.";
+                    if (!string.IsNullOrEmpty(errorMessage))
+                        lblMessage.Text = errorMessage;
+                    else
+                        lblMessage.Text = "AD Group not saved. Please try again.";
                 }
 
             }
@@ -310,33 +314,32 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnDeleteADGroup_Click1(object sender, EventArgs e)
         {
-            bool deletedADGroupProperty = false;
-            int deletedADGroup = 0;
-            
-            deletedADGroupProperty = adGroupManager.SaveADGroupPropertyList(Convert.ToInt64(hidADGroupID.Value), "", UserName, 0);
+            try
+            {
+                int deletedADGroup = adGroupManager.DeleteADGroup(Convert.ToInt64(hidADGroupID.Value));
 
-            if (deletedADGroupProperty)
-            {
-                ddlProperty.Items.Clear();
-                deletedADGroup = adGroupManager.DeleteADGroup(Convert.ToInt64(hidADGroupID.Value));
-            }
+                if (deletedADGroup >-1)
+                {
+                    ddlProperty.Items.Clear();
+                    lstADGroup.SelectedIndex = -1;
+                    SearchADGroups();
+                    ResetADGroup();
+                    lblMessage.ForeColor = System.Drawing.Color.Green;
+                    lblMessage.Text = "AD Group has been deleted.";
 
-            if (deletedADGroup == 1)
-            {
-                lstADGroup.SelectedIndex = -1;
-                SearchADGroups();
-                ResetADGroup();
-                lblMessage.ForeColor = System.Drawing.Color.Green;
-                lblMessage.Text = "AD Group has been deleted.";
-                
+                }
+                else
+                {
+                    lblMessage.Text = "AD Group not deleted. Please try again.";
+                }
+                DataBindAllPropertiesList();
             }
-            else
+            catch (Exception ex)
             {
-                lblMessage.Text = "AD Group not deleted. Please try again.";
+                ErrorLoggerDAL.ErrorLog("btnDeleteADGroup", "ManageADGroups", ex.ToString());
+
             }
-            DataBindAllPropertiesList();
         }
-
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             SearchADGroups();

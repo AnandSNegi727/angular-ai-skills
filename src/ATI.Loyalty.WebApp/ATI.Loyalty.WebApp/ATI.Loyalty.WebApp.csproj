@@ -87,7 +87,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.External.DataMagine.1.0.0-1-Daily\lib\net462\ATI.Loyalty.External.DataMagine.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Models, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-11-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Models.1.0.0-18-Daily\lib\netstandard2.0\ATI.Loyalty.Models.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.PlayerPin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.PlayerPin.1.0.0-1-Daily\lib\net462\ATI.Loyalty.PlayerPin.dll</HintPath>
@@ -533,6 +533,7 @@
     <Content Include="AdministrationReportDynamic.aspx" />
     <Content Include="AdministrationTransport.aspx" />
     <Content Include="Agreements.aspx" />
+    <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
@@ -870,6 +871,7 @@
     <Content Include="DcompBucketConfiguration.aspx" />
     <Content Include="DcompBucketParameter.aspx" />
     <Content Include="PageNotFound.aspx" />
+    <Content Include="pcFlagPopUp.aspx" />
     <Content Include="Player Enrollment Configuration\ucDuplicate.ascx" />
     <Content Include="Player Enrollment Configuration\ucEnrollmentDefaults.ascx" />
     <Content Include="Player Enrollment Configuration\ucEnrollmentType.ascx" />
@@ -4552,6 +4554,13 @@
     </Compile>
     <Compile Include="PageNotFound.aspx.designer.cs">
       <DependentUpon>PageNotFound.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="pcFlagPopUp.aspx.cs">
+      <DependentUpon>pcFlagPopUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="pcFlagPopUp.aspx.designer.cs">
+      <DependentUpon>pcFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="Player Enrollment Configuration\ucDuplicate.ascx.cs">
       <DependentUpon>ucDuplicate.ascx</DependentUpon>
@@ -8356,7 +8365,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\ManageGroups.aspx.resx" />
-    <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx" />
+    <Content Include="App_LocalResources\EditGroupPermissions.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ConfigEBucketViewException.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardPBTAward.aspx.resx">
       <SubType>Designer</SubType>

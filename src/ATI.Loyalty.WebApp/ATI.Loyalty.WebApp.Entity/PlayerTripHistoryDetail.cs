@@ -11,7 +11,9 @@ namespace ATI.Loyalty.WebApp.Entity
     {
         public long TripNumber { get; set; }
 
-        public string Property { get; set; }
+        public string PropertyCode { get; set; }
+
+        public string PropertyName { get; set; }
 
         public string TripStartDTO { get; set; }
 
@@ -61,7 +63,11 @@ namespace ATI.Loyalty.WebApp.Entity
 
         public string PrizeRedeemed { get; set; }
 
-        public string PointsToPromo { get; set; }
+        public string PointsRedeemedAtEGM { get; set; }
+
+        public string CompsEarned { get; set; }
+
+        public string Wager { get; set; }
 
         public IEnumerable<PlayerTripHistoryDetail> PlayerTripRatings { get; set; }
 
