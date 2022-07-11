@@ -1733,6 +1733,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 
+            objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
         }
         #endregion
 

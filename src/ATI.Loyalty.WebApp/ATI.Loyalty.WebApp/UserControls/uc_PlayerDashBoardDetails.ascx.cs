@@ -535,14 +535,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
-            if (objGroupPermission.VIEWTRIPSUMMARY)
-            {
-                dvTripSummaryView.Visible = true;
-            }
-            else
-            {
-                dvTripSummaryView.Visible = false;
-            }
+            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;            
 
             lnkPlayerTripHistory.Visible = false;
             if (objGroupPermission.VIEWTRIPSTAB)
