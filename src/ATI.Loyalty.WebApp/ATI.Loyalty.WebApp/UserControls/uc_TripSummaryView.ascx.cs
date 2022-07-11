@@ -122,8 +122,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     lstPropertyTrip.Enabled = false;
                     BindRatingTypes();
                     BindPropertyGroup();
-                    SetSelectedPropertyAndRatingType();
-                    //GenerateTripNewGrid();  //TODO : This function fills dummy data, to be removed.
+                    SetSelectedPropertyAndRatingType();                    
                     PlayerTripSummaryViewGrid();               
                 }
             }                        
@@ -1341,53 +1340,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
             }            
         }
-
-        //TODO : Remove this method as it is not needed, as it fills dummy data to gridview, but can be used for dev testing purpose.
-        private void GenerateTripNewGrid()
-        {
-            gvTripList.Columns.Clear();
-            gvTripList.DataSource = null;
-            gvTripList.DataBind();
-
-            gvTripList.Visible = true;
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Trip Data", DataField = "TripData" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last Trip", DataField = "LastTrip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 6 Trip", DataField = "Last6Trip" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 1 Month", DataField = "Last1Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 2 Months", DataField = "Last2Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 3 Months", DataField = "Last3Month" });
-            gvTripList.Columns.Add(new BoundField() { HeaderText = "Last 12 Months", DataField = "Last12Month" });
-            DataSet ds = new DataSet();
-            DataTable dt = new DataTable();
-            dt.Columns.Add("TripData");            
-            dt.Columns.Add("LastTrip");
-            dt.Columns.Add("Last6Trip");
-            dt.Columns.Add("Last1Month");
-            dt.Columns.Add("Last2Month");
-            dt.Columns.Add("Last3Month");
-            dt.Columns.Add("Last12Month");
-            dt.Rows.Add("Property", "MDL,PHL,XXL-Maryland Live Hotel and Casino,Philly Live Hotel and Casino, Xtra Live Hotel and Casino", "", "MDL- Maryland Live Hotel and Casino ",
-                "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino,Xtra Live Hotel and Casino", "MDL,PHL,XXL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino," +
-                "Xtra Live Hotel and Casino", "MDL,PHL- Maryland Live Hotel and Casino,Philly Live Hotel and Casino");
-            dt.Rows.Add("Dates", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021", "01/23/2021-02/23/2021");
-            dt.Rows.Add("Rated Days", "3 days", "27 days", "5 days", "4 days", "6 days", "8 days");
-            dt.Rows.Add("Number Of Trips", "1 trips", "6 trips", "4 trips", "3 trips", "2 trips", "5 Trips");
-            dt.Rows.Add("Time Played", "10.43", "60.23", "14.34", "12.98", "15.84", "17.98");
-            dt.Rows.Add("Total Actual Win/Loss", "$123.23", "$12.78", "$4.5", "$98.80", "$356", "$453");
-            dt.Rows.Add("Slots", "$250", "$350", "$450", "$150", "$125", "$340");
-            dt.Rows.Add("Table Games", "$252", "$353", "$455", "$157", "$128", "$347");
-            dt.Rows.Add("Race & SportsBook", "$254", "$354", "$456", "$157", "$129", "$349");
-            dt.Rows.Add("Total Theo", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.3");
-            dt.Rows.Add("ADT", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$36.78");
-            dt.Rows.Add("ADW", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$42.34");
-            dt.Rows.Add("Comps Used", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$12.34");
-            dt.Rows.Add("Discretionary Comps", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24"); 
-            dt.Rows.Add("Total Bucket Award Redeemed", "$123.30", "$34.5", "$45.4", "$98.90", "$34.5", "$13.24");
-            ds.Tables.Add(dt);
-            gvTripList.DataSource = dt;
-            gvTripList.DataBind();
-        }
-
+        
         #endregion
 
 
