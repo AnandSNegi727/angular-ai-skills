@@ -590,13 +590,6 @@ namespace ATI.Loyalty.WebApp
             return FormatUtility.GetFormattedAmount(String.Empty, buyIn + coinIn, PrecisionValue);
         }
 
-        //todo : need to move in common shared 
-        private string GetTimeSpan(double duration)
-        {
-            TimeSpan t = TimeSpan.FromSeconds(duration);
-            return t.ToString("hh\\:mm\\:ss");
-        }
-
         private IEnumerable<PlayerTripHistoryDetail> GetTripRatings(List<PlayerTripDetail> tripDetails)
         {
             var tripPlayerRatings = new List<PlayerTripHistoryDetail>();
@@ -855,7 +848,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.TIME_PLAYED:
                             var timePlayed = _playerTripHistoryDetail.Sum(p => Convert.ToDouble(p.TimePlayed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, GetTimeSpan(timePlayed))));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, WebAppPageHelper.GetTimeSpan(timePlayed))));
                             break;
 
                         case TripDataPointsConstants.WAGER:
@@ -975,7 +968,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (double.TryParse(duration, out double timeSpends))
                 {
-                    result = $"<div class='text-center'>{GetTimeSpan(timeSpends)}</div>";
+                    result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
                 }
             }
 
