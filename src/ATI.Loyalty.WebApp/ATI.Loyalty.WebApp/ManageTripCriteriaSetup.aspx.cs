@@ -574,12 +574,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                lblTripCriteriaErrorMessage.Text = string.Empty;                
-                long selectedCountryID = GetCountryCodeId(Convert.ToInt64(ddlcountry.SelectedValue));
-                if (selectedCountryID > 0)
-                {                    
-                    FillStatesNotIncluded(selectedCountryID);
-                }                               
+                lblTripCriteriaErrorMessage.Text = string.Empty;
+                long selectedCountryID = 0;
+                var Country = Countries.Where(x => x.CountryCodeId == Convert.ToInt64(ddlcountry.SelectedValue)).FirstOrDefault();
+                if (Country != null)
+                    selectedCountryID = Country.CountryCodeMasterID;                
+                FillStatesNotIncluded(selectedCountryID);
             }
             catch (Exception ex)
             {

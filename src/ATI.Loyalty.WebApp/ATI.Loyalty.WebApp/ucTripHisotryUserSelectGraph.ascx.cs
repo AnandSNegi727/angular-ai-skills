@@ -158,17 +158,30 @@ namespace ATI.Loyalty.WebApp
                 _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
             }
 
+            bool IsNavigation = false;            
+            if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
+            {
+                IsNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
+            }
+
             if (!IsPostBack)
             {
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
-                BindTripDetailSettings();
+                if(!IsNavigation)
+                {
+                    BindTripDetailSettings();
+                }     
+                else
+                {
+                    BindTripSummarySelectedPoints();
+                }
                 BuildDataPoints();
                 if (IsValidSearch()) { GetPlayerTrips(); }
             }
             ShowHidePeriodValueControl();
-        }
+        }        
 
         /// <summary>
         /// Binds the date range.
@@ -300,6 +313,59 @@ namespace ATI.Loyalty.WebApp
                         rating.Selected = IsPropertySelected;
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// This method sets the values coming from trip summary screen to trip history controls.
+        /// </summary>
+        private void BindTripSummarySelectedPoints()
+        {
+            try
+            {
+                if (Request.QueryString[AppConstants.TRIP_DATE_RANGE] != null)
+                {
+                    var DateRange = Convert.ToString(Request.QueryString[AppConstants.TRIP_DATE_RANGE]);
+
+                    // Set date range and period value as per query string 
+                    if (!_tripPeriodAttributes.IsNullOrEmpty())
+                    {
+                        var tripPeriodAttribute = _tripPeriodAttributes.Where(x => x.TripPeriodAttributeDisplayName.Equals(DateRange)).FirstOrDefault();
+                        if (tripPeriodAttribute != null)
+                        {
+                            ddldbTripsDateRange.SelectedValue = tripPeriodAttribute.TripPeriodAttributeID.ToString();
+                        }
+                    }
+
+                    var Value = Convert.ToString(Request.QueryString[AppConstants.TRIP_PERIOD_VALUE]);
+                    txtTripPeriodValue.Text = Value;
+                }
+
+                if (Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] != null)
+                {
+                    List<Property> selectedProperties = (List<Property>)Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES];
+                    foreach (ListItem property in ddlProperty.Items)
+                    {
+                        bool IsPropertySelected = false;
+                        IsPropertySelected = selectedProperties.Any(x => x.PropertyGroupId == Convert.ToInt64(property.Value));
+                        property.Selected = IsPropertySelected;
+                    }
+                }
+
+                if (Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] != null)
+                {
+                    List<RatingType> selectedRatings = (List<RatingType>)Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE];
+                    foreach (ListItem rating in ddlTripRatingType.Items)
+                    {
+                        bool IsPropertySelected = false;
+                        IsPropertySelected = selectedRatings.Any(x => x.RatingTypeID == Convert.ToInt64(rating.Value));
+                        rating.Selected = IsPropertySelected;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -597,13 +663,6 @@ namespace ATI.Loyalty.WebApp
             return FormatUtility.GetFormattedAmount(String.Empty, (buyIn + coinIn), PrecisionValue);
         }
 
-        //todo : need to move in common shared 
-        private string GetTimeSpan(double duration)
-        {
-            TimeSpan t = TimeSpan.FromSeconds(duration);
-            return t.ToString("hh\\:mm\\:ss");
-        }
-
         private IEnumerable<PlayerTripHistoryDetail> GetTripRatings(List<PlayerTripDetail> tripDetails)
         {
             var tripPlayerRatings = new List<PlayerTripHistoryDetail>();
@@ -862,7 +921,7 @@ namespace ATI.Loyalty.WebApp
 
                         case TripDataPointsConstants.TIME_PLAYED:
                             var timePlayed = _playerTripHistoryDetail.Sum(p => Convert.ToDouble(p.TimePlayed));
-                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, GetTimeSpan(timePlayed))));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, WebAppPageHelper.GetTimeSpan(timePlayed))));
                             break;
 
                         case TripDataPointsConstants.WAGER:
@@ -982,7 +1041,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (double.TryParse(duration, out double timeSpends))
                 {
-                    result = $"<div class='text-center'>{GetTimeSpan(timeSpends)}</div>";
+                    result = $"<div class='text-center'>{WebAppPageHelper.GetTimeSpan(timeSpends)}</div>";
                 }
             }
 

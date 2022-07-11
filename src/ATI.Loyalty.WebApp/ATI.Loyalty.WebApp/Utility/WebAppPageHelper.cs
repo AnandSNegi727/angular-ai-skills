@@ -91,5 +91,11 @@ namespace ATI.Loyalty.WebApp.Utils
         {            
             return TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
         }
+
+        public static string GetTimeSpan(double duration)
+        {
+            TimeSpan t = TimeSpan.FromSeconds(duration);
+            return t.ToString("hh\\:mm\\:ss");
+        }
     }
 }

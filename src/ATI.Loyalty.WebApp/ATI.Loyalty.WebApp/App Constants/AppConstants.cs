@@ -155,7 +155,6 @@ namespace ATI.Loyalty.WebApp.App_Constants
         #endregion
 
         #region Trip Summary Views
-
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
@@ -190,6 +189,12 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
+        public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
+        public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+
+        public const string TRIP_DATE_RANGE = "TripDateRange";
+        public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
+        public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";
 
 
         #endregion
