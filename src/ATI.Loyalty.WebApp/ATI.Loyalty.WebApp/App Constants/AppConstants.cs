@@ -155,7 +155,6 @@ namespace ATI.Loyalty.WebApp.App_Constants
         #endregion
 
         #region Trip Summary Views
-        public const string WAGER = "Wager";
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
