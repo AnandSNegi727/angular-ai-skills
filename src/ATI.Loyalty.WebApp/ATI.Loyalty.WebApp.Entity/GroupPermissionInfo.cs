@@ -3726,5 +3726,10 @@ namespace ATI.Loyalty.WebApp.Entity
         public bool VOIDPRIVATEAWARD { get; set; }
         public bool VOIDPRIVATEAWARDBATCHUPLOAD { get; set; }
 
+        /// <summary>
+        /// Allow user to view trip summary in webapp.
+        /// </summary>
+        public bool VIEWTRIPSUMMARY { get; set; }
+
     }
 }
