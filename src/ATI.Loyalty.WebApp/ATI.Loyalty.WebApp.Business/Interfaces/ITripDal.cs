@@ -14,14 +14,6 @@ namespace BUSINESS.Interfaces
     public interface ITripDal
     {
         /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        DataSet GetTripsDetails(int playerID, string user);
-
-        /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
