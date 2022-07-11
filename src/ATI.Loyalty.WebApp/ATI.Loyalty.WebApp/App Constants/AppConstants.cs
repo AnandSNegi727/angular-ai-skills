@@ -155,7 +155,6 @@ namespace ATI.Loyalty.WebApp.App_Constants
         #endregion
 
         #region Trip Summary Views
-
         public const string LastTripPeriodAttribute = "Last Trip";
         public const string LastDaysPeriodAttribute = "Last Days";
         public const string LastMonthPeriodAttribute = "Last Month";
@@ -190,25 +189,17 @@ namespace ATI.Loyalty.WebApp.App_Constants
 
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
+        public const string TRIP_SUMMARY_SELECTED_RATING_TYPE = "TripSummarySelectedRatingTypes";
+        public const string TRIP_SUMMARY_SELECTED_PROPERTIES = "TripSummarySelectedProperties";
+
+        public const string TRIP_DATE_RANGE = "TripDateRange";
+        public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
+        public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";
 
 
         #endregion
 
-
-        #region "Trip Detailed grid view "
-
-        public const string ActualWinLoss = "Actual Win/Loss";
-        public const string Spend = "Spend";
-        public const string ADS = "ADS";
-        public const string Theo = "Theo";
-        public const string AvgDailyTheo = "Avg Daily Theo";
-        public const string AvgDailyWin = "Avg Daily Win";
-        public const string TimePlayed = "Time Played";
-        public const string CoinIn = "Coin In";
-        public const string BuyIn = "Buy In";
-        public const string AverageBet = "Average Bet";
-        public const string Jackpot = "Jackpot";
-
-        #endregion
+        // TODO, setting default as USD, disscusion is under process 
+        public const string TRIPS_CURRENCY_SYMBOL = "$";
     }
 }

@@ -34,7 +34,7 @@
                     </StackPanel>
                     <Canvas Margin="10,10,-10,-10">
                         <Label Name="lblPC"  Content=" PBT Cash Account" Canvas.Left="67" Canvas.Top="29" Visibility="Collapsed" FontWeight="Bold" FontSize="14" Height="40" />
-                        <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="PC" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#7B1FA2"  TextAlignment="Center" />
+                        <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="PC" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#154360"  TextAlignment="Center" />
                         
                         <ig:XamGrid  Background="GhostWhite" 
                                      x:Name="PropertiesxamGrid" 
@@ -47,7 +47,7 @@
                                      Width="150" 
                                      Height="200">
                             <ig:XamGrid.Columns>
-                                <ig:TemplateColumn Key="PropertyName" HeaderText="Properties" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property Name" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
                                     <ig:TemplateColumn.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding PropertyName}"></TextBlock>

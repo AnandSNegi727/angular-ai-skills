@@ -906,6 +906,10 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.VIEWPLAYPLUS = true;
                         }
+                        else if(dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWTRIPSUMMARY")
+                        {
+                            ObjGroupPermissionInfo.VIEWTRIPSUMMARY = true;
+                        }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWRUNNINGBALANCESTAB") { ObjGroupPermissionInfo.VIEWRUNNINGBALANCESTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCOMPEARNINGSTAB") { ObjGroupPermissionInfo.VIEWCOMPEARNINGSTAB = true; }
@@ -1729,6 +1733,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VOIDPRIVATEAWARD = false;
             objGroupPermissionInfo.VOIDPRIVATEAWARDBATCHUPLOAD = false;
 
+            objGroupPermissionInfo.VIEWTRIPSUMMARY = false;
         }
         #endregion
 

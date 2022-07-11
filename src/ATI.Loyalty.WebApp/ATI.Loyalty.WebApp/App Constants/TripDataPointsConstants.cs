@@ -35,6 +35,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string POINTS_TO_PROMO = "PointstoPromo";
         public const string SLOT_ATT_PD_PAYOUT = "SlotAttPdPayout";
         public const string JACKPOT = "Jackpot";
+        public const string POINTS_REDEEMED_AT_EGM = "PointsRedeemedAtEGM";
+        public const string WAGER = "Wager";
 
         #endregion
 
