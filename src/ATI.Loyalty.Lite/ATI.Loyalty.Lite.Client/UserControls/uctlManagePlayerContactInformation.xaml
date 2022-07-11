@@ -310,20 +310,11 @@
                                                 <DataTemplate>
                                                     <Grid Width="60">
                                                         <CheckBox Name="chkBoxBadSocial" IsEnabled="true" IsChecked="{Binding BadSocial}" Loaded="GridControl_Loaded"></CheckBox>
+                                                        <TextBlock Name="txtStatusType" IsEnabled="False" Text="{Binding ContactStatusTypeID}" Loaded="GridControl_Loaded" Visibility="Hidden"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
-                                        </ig:TemplateColumn>
-
-                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
-                                            <ig:TemplateColumn.ItemTemplate>
-                                                <DataTemplate>
-                                                    <Grid Width="60">
-                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}" Loaded="GridControl_Loaded"></ComboBox>
-                                                    </Grid>
-                                                </DataTemplate>
-                                            </ig:TemplateColumn.ItemTemplate>
-                                        </ig:TemplateColumn>
+                                        </ig:TemplateColumn>                                      
 
                                     </ig:XamGrid.Columns>
 
@@ -366,20 +357,12 @@
                                                 <DataTemplate>
                                                     <Grid Width="60">
                                                         <CheckBox Name="chkBoxBadSMS" IsEnabled="true" IsChecked="{Binding BadSMS}" Loaded="GridControl_Loaded"></CheckBox>
-                                                    </Grid>
-                                                </DataTemplate>
-                                            </ig:TemplateColumn.ItemTemplate>
-                                        </ig:TemplateColumn>
+                                                        <TextBlock Name="txtStatusType" IsEnabled="False" Text="{Binding ContactStatusTypeID}" Loaded="GridControl_Loaded" Visibility="Hidden"></TextBlock>
 
-                                        <ig:TemplateColumn HeaderText="ContactStatusTypeID" Key="ContactStatusTypeID" Visibility=" Hidden">
-                                            <ig:TemplateColumn.ItemTemplate>
-                                                <DataTemplate>
-                                                    <Grid Width="60">
-                                                        <ComboBox Name="cbxStatusType" IsEnabled="true" SelectedValue="{Binding ContactStatusTypeID}" Loaded="GridControl_Loaded"></ComboBox>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ig:TemplateColumn.ItemTemplate>
-                                        </ig:TemplateColumn>
+                                        </ig:TemplateColumn>                                     
                                     </ig:XamGrid.Columns>
 
                                     <ig:XamGrid.SortingSettings>

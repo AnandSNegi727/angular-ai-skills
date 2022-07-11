@@ -31,7 +31,6 @@
             color: White;
             text-align: center;
         }
-
     </style>
     <script type="text/javascript">
         function RedirectParent() {
@@ -72,8 +71,9 @@
                                     AllowPaging="False" PageSize="10" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Properties"/>
+                                        <asp:BoundField DataField="PropertyName" HeaderText="Property Name"/>
                                     </Columns>
+                                    <RowStyle CssClass="bdrClrTransparent"/>
                                 </asp:GridView>
                             </div>
                         </div>

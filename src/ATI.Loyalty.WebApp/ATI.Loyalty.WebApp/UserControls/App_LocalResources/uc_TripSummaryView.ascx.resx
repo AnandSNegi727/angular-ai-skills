@@ -126,6 +126,9 @@
   <data name="DATE_COLUMN" xml:space="preserve">
     <value>Dates</value>
   </data>
+  <data name="NO_DATA_EXIST" xml:space="preserve">
+    <value>No trip data exist for the player for the selected filters.</value>
+  </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
