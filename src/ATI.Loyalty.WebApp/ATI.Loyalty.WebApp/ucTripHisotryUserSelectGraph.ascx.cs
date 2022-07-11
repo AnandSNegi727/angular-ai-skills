@@ -32,6 +32,8 @@ namespace ATI.Loyalty.WebApp
 
         private const string DATE_FORMAT = "MM/dd/yyyy";
         private const string TOTAL = "Total";
+        private const string TRIP = "Trip";
+        
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
         private TripDetailedView _tripDetailedViewConfiguration
@@ -502,11 +504,15 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
                 case TripDataPointsConstants.JACKPOT:
-                    columnName = $"Total {tripDataPointDisplayName}";
+                    columnName = $"{TOTAL} {tripDataPointDisplayName}";
+                    break;
+
+                case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
+                    columnName = $"{TRIP} {tripDataPointDisplayName}";
                     break;
 
                 case TripDataPointsConstants.WAGER:
-                    columnName = $"Total {TripDataPointsConstants.WAGER}";
+                    columnName = $"{TOTAL} {TripDataPointsConstants.WAGER}";
                     break;
                 default:
                     break;
@@ -557,7 +563,7 @@ namespace ATI.Loyalty.WebApp
                     tripHistory.PrizeRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.PrizeRedeemed) ?? 0, PrecisionValue);
                     tripHistory.Spend = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.Spend) ?? 0, PrecisionValue);
                     tripHistory.TierPointsAdjustment = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.TierPointsAdjustment) ?? 0, PrecisionValue);
-                    tripHistory.TimePlayed = (tripDetail.Sum(x => x.TimePlayed) ?? 0).ToString(); //  FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.TimePlayed) ?? 0, PrecisionValue);
+                    tripHistory.TimePlayed = (tripDetail.Sum(x => x.TimePlayed) ?? 0).ToString();
                     tripHistory.UniversalPromoAdjusted = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.UniversalPromoAdjusted) ?? 0, PrecisionValue);
                     tripHistory.UniversalPromoRedeemed = FormatUtility.GetFormattedAmount(String.Empty, tripDetail.Sum(x => x.UniversalPromoRedeemed) ?? 0, PrecisionValue);
 
