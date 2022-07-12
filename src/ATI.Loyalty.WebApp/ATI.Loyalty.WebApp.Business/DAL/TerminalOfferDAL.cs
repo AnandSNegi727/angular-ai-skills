@@ -118,34 +118,6 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        public static long UpdateTerminal(Terminal terminal)
-        {
-            long saved = 1;
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("OFR.USP_UC_X_Terminal_Update");
-            db.AddInParameter(dbCommand, "@TerminalID", DbType.String, terminal.TerminalID);
-            db.AddInParameter(dbCommand, "@HALoID", DbType.String, terminal.HALoID);
-            db.AddInParameter(dbCommand, "@POSTerminalID", DbType.String, terminal.POSTerminalID);
-            db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, terminal.PropertyID);
-            db.AddInParameter(dbCommand, "@Active", DbType.Boolean, terminal.Active);
-            db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, terminal.UpdatedBy);
-            try
-            {
-                var obj = db.ExecuteScalar(dbCommand);
-
-                if (obj != null)
-                {
-                    saved = (long)obj;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("UpdateTerminal", "TerminalOfferDAL", ex.Message);
-            }
-            return saved;
-        }
-
         public static DataSet GetTerminalbyID(long terminalID)
         {
             DataSet ds = new DataSet();

@@ -17,35 +17,8 @@ namespace ATI.Loyalty.Rewards.DAL
         }
 
         #region Type Lookup
-        public List<PrizeExpirationType> GetPrizeExpirationTypeList()
-        {
-            List<PrizeExpirationType> list = new List<PrizeExpirationType>();
 
-            if (!_conn.IsConnected && !_conn.Connect())
-                return null;
-
-            try
-            {
-                IDbCommand cmd = _conn.CreateProcedure("FLX.usp_UC_X_PrizeExpirationType_Get");
-                //cmd.Parameters.Add(_conn.NewParameter("ADGroupIds", DbType.String, null));
-
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        var data = new PrizeExpirationType();
-                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
-                        data.Name = reader.GetString(reader.GetOrdinal("ExpirationType"));
-                        list.Add(data);
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-
-            return list;
-        }
+        
         public List<ExpirationStartType> GetExpirationStartTypeList()
         {
             List<ExpirationStartType> list = new List<ExpirationStartType>();
