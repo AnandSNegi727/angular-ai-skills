@@ -279,20 +279,20 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session["IsRedirect"] = true;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                var DataPointDisplayNameArr = e.Row.Cells[0].Text.Split(new[] { Total }, StringSplitOptions.None);
-                if(DataPointDisplayNameArr != null && DataPointDisplayNameArr.Length > 0)
+                var dataPointDisplayNameArr = e.Row.Cells[0].Text.Split(new[] { Total }, StringSplitOptions.None);
+                if(dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
                 {
-                    string DataPointName = string.Empty;
-                    if(DataPointDisplayNameArr.Length >= 2)
+                    string dataPointName = string.Empty;
+                    if(dataPointDisplayNameArr.Length >= 2)
                     {
-                        DataPointName = DataPointDisplayNameArr[1].Replace(" ", string.Empty);
+                        dataPointName = dataPointDisplayNameArr[1].Replace(" ", string.Empty);
                     }
                     else
                     {
-                        DataPointName = DataPointDisplayNameArr[0].Replace(" ", string.Empty);
+                        dataPointName = dataPointDisplayNameArr[0].Replace(" ", string.Empty);
                     }
-                    GridViewCellFormatting(e.Row, DataPointName);
-                    ExpandableCollapsableTotals(sender, e.Row, DataPointName);                    
+                    GridViewCellFormatting(e.Row, dataPointName);
+                    ExpandableCollapsableTotals(sender, e.Row, dataPointName);                    
                 }
                 AlignRatingTypeRows(e.Row);
             }
@@ -341,15 +341,15 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private List<long> GetSelectedPropertyGroupIds()
         {
-            List<long> PropertyGroupIds = new List<long>();
+            List<long> propertyGroupIds = new List<long>();
             foreach (ListItem item in lstPropertyTrip.Items)
             {
                 if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                 {
-                    PropertyGroupIds.Add(pgroupId);
+                    propertyGroupIds.Add(pgroupId);
                 }
             }
-            return PropertyGroupIds;
+            return propertyGroupIds;
         }
 
         private string GetDateRange(string ComparisionPeriod, out string Value)
@@ -458,18 +458,18 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="gridViewRow"></param>
-        private void ExpandableCollapsableTotals(object sender, GridViewRow gridViewRow, string DataPointName)
+        private void ExpandableCollapsableTotals(object sender, GridViewRow gridViewRow, string dataPointName)
         {
             try
             {
                 if (gridViewRow != null)
                 {
                     var dataSource = ((sender as GridView).DataSource) as DataTable;
-                    var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", DataPointName));
+                    var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", dataPointName));
                     if (newDt.Length > 0)
                     {
-                        DataPointName = DataPointName.Replace("/", "");
-                        gridViewRow.Cells[0].ID = DataPointName;
+                        dataPointName = dataPointName.Replace("/", "");
+                        gridViewRow.Cells[0].ID = dataPointName;
 
                         HtmlGenericControl iTag = new HtmlGenericControl("i");
                         iTag.TagName = "i";
@@ -482,9 +482,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                         spanTag.Style.Add("font-weight", "900");
                         gridViewRow.Cells[0].Controls.Add(spanTag);
 
-                        string MethodName = "ToggleGridView(" + DataPointName + ");";
+                        string MethodName = "ToggleGridView(" + dataPointName + ");";
                         gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), DataPointName, MethodName, true);
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), dataPointName, MethodName, true);
                     }
                 }              
             }
@@ -499,13 +499,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// adding dot to empty value, setting precision on decimal values,etc.
         /// </summary>
         /// <param name="gridViewRow"></param>
-        private void GridViewCellFormatting(GridViewRow gridViewRow, string DataPointName)
+        private void GridViewCellFormatting(GridViewRow gridViewRow, string dataPointName)
         {
             try
             {
                 if(gridViewRow != null)
                 {                                        
-                    switch (DataPointName)
+                    switch (dataPointName)
                     {
                         case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
                             for (int i = 2; i < gvTripList.Columns.Count; i++)
