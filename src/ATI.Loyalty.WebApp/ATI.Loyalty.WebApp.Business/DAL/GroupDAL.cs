@@ -345,7 +345,7 @@ namespace ATI.Loyalty.WebApp.Business
                         InsertUserTransactionData(objSqlCon, lstPlayer, userID);
                         scope.Complete();
                     }
-                   
+
                 }
                 catch (Exception ex)
                 {
@@ -512,6 +512,29 @@ namespace ATI.Loyalty.WebApp.Business
             return objReturn;
         }
 
+        /// <summary>
+        /// Clears the list.
+        /// </summary>
+        /// <param name="objEntity">The object entity.</param>
+        /// <returns></returns>
+        public static long ClearList(GroupDetail objEntity)
+        {
+            long saved = 0;
+            try
+            {
+                DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_GROUP_Delete");
+                db.AddInParameter(dbCommand, "@ID", DbType.Int64, objEntity.Id);
+                var obj = db.ExecuteNonQuery(dbCommand);
+                saved = Convert.ToInt64(obj);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("ClearList", "PlayerGroupDAL", ex.Message);
+            }
+            return saved;
+        }
 
         /// <summary>
         /// Gets the player list by group.
