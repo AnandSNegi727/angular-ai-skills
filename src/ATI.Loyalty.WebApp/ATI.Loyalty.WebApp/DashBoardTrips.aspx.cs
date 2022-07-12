@@ -12,15 +12,21 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO;
+using System.Dynamic;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardTrips : System.Web.UI.Page
     {
-        #region " Variables, Property "
-        
+        #region " Variables, Properties "
+
         readonly TripManager objTripManager = new TripManager();
 
+        private IEnumerable<PropertyGroups> _propertyGroups
+        {
+            get => (ViewState["PropertyGroups"] != null) ? (IEnumerable<PropertyGroups>)ViewState["PropertyGroups"] : null;
+            set => ViewState["PropertyGroups"] = value;
+        }
         protected TripCardDetails _tripCardDetails
         {
             get => (ViewState["TripCardDetails"] != null)
@@ -29,22 +35,23 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["TripCardDetails"] = value;
         }
 
-        protected List<SingleTripHistory> _singleTripDetails
+        protected List<List<ExpandoObject>> _allRatingData
         {
-            get => (ViewState["SingleTripHistory"] != null)
-                    ? (List<SingleTripHistory>)ViewState["SingleTripHistory"]
+            get => (Session["TripRatingHistory"] != null)
+                    ? (List<List<ExpandoObject>>)Session["TripRatingHistory"]
                     : null;
-            set => ViewState["SingleTripHistory"] = value;
+            set => Session["TripRatingHistory"] = value;
         }
 
         private const string BTNCSS = "btn bg-olive";
         private const string BTNCSS_ACTIVE = "btn bg-olive active";
         private const string CLASS = "class";
 
+
         #endregion
 
         #region " Page Events "
-       
+
         protected void Page_Load(object sender, EventArgs e)
         {
 
@@ -57,10 +64,6 @@ namespace ATI.Loyalty.WebApp
                 if (!Page.IsPostBack)
                 {
                     BindAllDataForTripRatings();
-                }
-                if (Session["IsRedirect"] != null && Convert.ToBoolean(Session["IsRedirect"]) == true)
-                {
-                    tripHistryTab_Click(btnPlyrTrpHstry, null);
                 }
             }
             catch (Exception ex)
@@ -88,6 +91,7 @@ namespace ATI.Loyalty.WebApp
                     btnPlayerRatings.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = true;
+                    SearchTripsAndTripRatings();
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
@@ -98,6 +102,13 @@ namespace ATI.Loyalty.WebApp
         }
         protected void lnkSearch_Click(object sender, EventArgs e)
         {
+            SearchTripsAndTripRatings();
+        }
+
+        private void SearchTripsAndTripRatings()
+        {
+            _tripCardDetails = null;
+            _allRatingData = null;
             BindAllDataForTripRatings(true);
         }
 
@@ -112,7 +123,7 @@ namespace ATI.Loyalty.WebApp
             return isNumeric ? Convert.ToDecimal(decimalNo) : Convert.ToDecimal(decimalNo.Remove(0, 1));
         }
 
-        protected string GetFormatedString(string currency, decimal amount)
+        protected string GetFormatedString(decimal amount, string currency = "$")
         {
             bool isNegative = amount < 0;
 
@@ -132,15 +143,18 @@ namespace ATI.Loyalty.WebApp
             }
 
             return formattedAmount;
-        } 
+        }
 
         private void BindAllDataForTripRatings(bool isSearch = false)
         {
-            ResetTripRatingControls(isSearch);
-            BindPropertyGroup();
-            BindRatingTypes();
+            if (!isSearch)
+            {
+                BindPropertyGroup();
+                BindRatingTypes();
+            }
             BindTripDetailCard(isSearch);
             BindTripRatingCards(isSearch);
+            ResetTripRatingControls(isSearch);
         }
 
         private void BindTripDetailCard(bool isSearch)
@@ -149,11 +163,7 @@ namespace ATI.Loyalty.WebApp
             {
                 if (_tripCardDetails == null || isSearch)
                 {
-                    long playerId = Convert.ToInt64(Session["PlayerId"]);
-                    int? tripNumber = string.IsNullOrEmpty(txtTripNumber.Text) ? 0 : Convert.ToInt32(txtTripNumber.Text);
-                    int? ratingId = string.IsNullOrEmpty(txtRatingId.Text) ? 0 : Convert.ToInt32(txtRatingId.Text);
-                    DateTime? gamingDate = string.IsNullOrEmpty(txtGamingDate.Text) ? DateTime.Now : Convert.ToDateTime(txtGamingDate.Text);
-                    DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(playerId, tripNumber, ratingId, gamingDate, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
+                    DataSet dataset = GetTripRatingData(false);
 
                     if (dataset.HasData(0))
                     {
@@ -164,7 +174,7 @@ namespace ATI.Loyalty.WebApp
                         TripCardDetails cardDetails = new TripCardDetails()
                         {
                             TripCardData = tripCardDetails,
-                            TripRatingPoint = ratingDataPoints,
+                            TripRatingPoint = ratingDataPoints.OrderBy(x => x.Name).ToList(),
                         };
 
                         _tripCardDetails = cardDetails;
@@ -181,107 +191,74 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                //For Single Trip history use _singleTripDetails viewstate
-
-                _singleTripDetails = new List<SingleTripHistory>()
+                if (_allRatingData == null || isSearch)
                 {
-                    new SingleTripHistory()
-                    {
-                        TripNumber = 3,
-                        PropertyID = 1,
-                        Property = "Samshan",
-                        StartDate = DateTime.Now.ToShortDateString(),
-                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
-                        DaysPlayed = 20,
-                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
-                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
-                        IsOfferRedmdNegtve = true,
-                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
-                        TripStatus = "Open",
-                        TripType = "Baduta",
-                        IsPromoAdjustedNegtve = false,
-                        PromoAdjusted = "234",
-                        IsPromoBlncdUsdNegtve = true,
-                        PromoBalanceUsed = "686",
-                        IsTierPntErnNegtve = true,
-                        TierPointEarn = "3543",
-                        BucketAwardsRedeemed = 123,
-                    },
-                    new SingleTripHistory()
-                    {
-                        TripNumber = 4,
-                        PropertyID = 1,
-                        Property = "Samshan",
-                        StartDate = DateTime.Now.ToShortDateString(),
-                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
-                        DaysPlayed = 20,
-                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
-                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
-                        IsOfferRedmdNegtve = true,
-                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
-                        TripStatus = "Open",
-                        TripType = "Baduta",
-                        IsPromoAdjustedNegtve = false,
-                        PromoAdjusted = "234",
-                        IsPromoBlncdUsdNegtve = true,
-                        PromoBalanceUsed = "686",
-                        IsTierPntErnNegtve = true,
-                        TierPointEarn = "3543",
-                        BucketAwardsRedeemed = 123,
-                    },
-                    new SingleTripHistory()
-                    {
-                        TripNumber = 5,
-                        PropertyID = 1,
-                        Property = "Samshan",
-                        StartDate = DateTime.Now.ToShortDateString(),
-                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
-                        DaysPlayed = 20,
-                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
-                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
-                        IsOfferRedmdNegtve = true,
-                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
-                        TripStatus = "Open",
-                        TripType = "Baduta",
-                        IsPromoAdjustedNegtve = false,
-                        PromoAdjusted = "234",
-                        IsPromoBlncdUsdNegtve = true,
-                        PromoBalanceUsed = "686",
-                        IsTierPntErnNegtve = true,
-                        TierPointEarn = "3543",
-                        BucketAwardsRedeemed = 123,
-                    },
-                    new SingleTripHistory()
-                    {
-                        TripNumber = 6,
-                        PropertyID = 1,
-                        Property = "Samshan",
-                        StartDate = DateTime.Now.ToShortDateString(),
-                        EndDate = DateTime.Now.ToShortDateString().Equals(DateTime.MinValue.Date.ToShortDateString()) ? string.Empty : DateTime.Now.ToShortDateString(),
-                        DaysPlayed = 20,
-                        TheoWin = FormatUtility.GetFormattedAmount(1200, 3, "$", IstrimExpected: true),
-                        ActualWin = FormatUtility.GetFormattedAmount(130, 3, "$", IstrimExpected: true),
-                        IsOfferRedmdNegtve = true,
-                        OffersRedeemed = FormatUtility.GetFormattedAmount(145, 2, "$", IstrimExpected: true),
-                        TripStatus = "Open",
-                        TripType = "Baduta",
-                        IsPromoAdjustedNegtve = false,
-                        PromoAdjusted = "234",
-                        IsPromoBlncdUsdNegtve = true,
-                        PromoBalanceUsed = "686",
-                        IsTierPntErnNegtve = true,
-                        TierPointEarn = "3543",
-                        BucketAwardsRedeemed = 123,
-                    },
-                };
+                    DataSet dataset = GetTripRatingData(true);
 
-                _singleTripDetails = _singleTripDetails.OrderByDescending(x => x.TripNumber).ToList();
+                    if (dataset.HasData(0))
+                    {
+                        DataView view = dataset.Tables[0].DefaultView;
+                        view.Sort = "Rating ID DESC";
+                        DataTable sortedDataTable = view.ToTable();
+
+                        List<List<ExpandoObject>> collectionOfRatings = new List<List<ExpandoObject>>();
+                        foreach (DataRow row in sortedDataTable.Rows)
+                        {
+                            List<ExpandoObject> listOfRating = new List<ExpandoObject>();
+                            foreach (DataColumn column in sortedDataTable.Columns)
+                            {
+                                if (!string.IsNullOrEmpty(row[column].ToString()))
+                                {
+                                    dynamic ratings = new ExpandoObject();
+                                    ratings.HeaderName = column.ColumnName;
+                                    ratings.HeaderValue = row[column].ToString();
+                                    listOfRating.Add(ratings);
+                                }
+                            }
+                            collectionOfRatings.Add(listOfRating);
+                        }
+                        _allRatingData = collectionOfRatings;
+                        dvPaging.Visible = _allRatingData.Count > 4;
+                        //GetPagingNumberFromList(_allRatingData.Count);
+
+                    }
+                }
+
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+        //TO-DO
+
+        //private void GetPagingNumberFromList(int numberOfRatings)
+        //{
+        //    if (numberOfRatings > 0)
+        //    {
+        //        int page = numberOfRatings / 4;
+        //        int noOfPage = numberOfRatings % 4;
+        //        if (noOfPage != 0)
+        //        {
+        //            page++;
+        //        }
+        //    }
+        //}
+
+        private DataSet GetTripRatingData(bool isRating)
+        {
+            long playerId = Convert.ToInt64(Session["PlayerId"]);
+            int? tripNumber = string.IsNullOrEmpty(txtTripNumber.Text) ? 0 : Convert.ToInt32(txtTripNumber.Text);
+            int? ratingId = string.IsNullOrEmpty(txtRatingId.Text) ? 0 : Convert.ToInt32(txtRatingId.Text);
+            DateTime? gamingDate = null;
+            if (!string.IsNullOrEmpty(txtGamingDate.Text))
+            {
+                gamingDate = Convert.ToDateTime(txtGamingDate.Text);
+            }
+            DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(isRating, playerId, tripNumber, ratingId, gamingDate, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
+            return dataset;
+        }
+
         private void ResetTripRatingControls(bool isSearch)
         {
             if (!isSearch)
@@ -296,7 +273,11 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                List<PropertyGroups> propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true)?.Where(x => x.Active).ToList();
+                if (_propertyGroups == null || _propertyGroups.Count() == 0)
+                {
+                    _propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
+                }
+                List<PropertyGroups> propertyGroups = _propertyGroups.Where(p => p.Active).ToList();
 
                 ddlPropertyGroup.Items.Clear();
                 if (propertyGroups != null && propertyGroups.Count != 0)
@@ -370,10 +351,13 @@ namespace ATI.Loyalty.WebApp
             {
                 foreach (ListItem item in ddlPropertyGroup.Items)
                 {
-                    if (item.Selected)
+                    if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
-                        Properties properties = new Properties { PropertyID = Convert.ToInt32(item.Value) };
-                        selectedProperties.Add(properties);
+                        var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
+                        selectedProperties.Add(new Properties()
+                        {
+                            PropertyID = propertyGroup.TransactionPropertyGroupID,
+                        });
                     }
                 }
             }
@@ -406,7 +390,6 @@ namespace ATI.Loyalty.WebApp
         {
             RemovePagingCss();
             lblFrstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
-            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
             lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
             lblLstTrp.Attributes.Add(CLASS, BTNCSS);
         }
@@ -415,7 +398,6 @@ namespace ATI.Loyalty.WebApp
         {
             RemovePagingCss();
             lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
             lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
             lblLstTrp.Attributes.Add(CLASS, BTNCSS);
         }
@@ -424,7 +406,6 @@ namespace ATI.Loyalty.WebApp
         {
             RemovePagingCss();
             lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
             lblNxtTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
             lblLstTrp.Attributes.Add(CLASS, BTNCSS);
         }
@@ -433,7 +414,6 @@ namespace ATI.Loyalty.WebApp
         {
             RemovePagingCss();
             lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblPrvsTrp.Attributes.Add(CLASS, BTNCSS);
             lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
             lblLstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
         }
@@ -441,7 +421,6 @@ namespace ATI.Loyalty.WebApp
         private void RemovePagingCss()
         {
             lblFrstTrp.Attributes.Remove("class");
-            lblPrvsTrp.Attributes.Remove("class");
             lblNxtTrp.Attributes.Remove("class");
             lblLstTrp.Attributes.Remove("class");
         }
@@ -449,7 +428,7 @@ namespace ATI.Loyalty.WebApp
         private void GetNextRatingsFromPage(int pageNumber)
         {
             int numberOfObjectsPerPage = 4;
-            var queryResultPage = _singleTripDetails.Skip(numberOfObjectsPerPage * pageNumber).Take(numberOfObjectsPerPage);
+            var queryResultPage = _allRatingData.Skip(numberOfObjectsPerPage * pageNumber).Take(numberOfObjectsPerPage);
         }
 
         #endregion
