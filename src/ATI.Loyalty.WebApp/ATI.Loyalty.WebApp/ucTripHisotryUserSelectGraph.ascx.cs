@@ -33,7 +33,7 @@ namespace ATI.Loyalty.WebApp
         private const string DATE_FORMAT = "MM/dd/yyyy";
         private const string TOTAL = "Total";
         private const string TRIP = "Trip";
-        
+
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
         private TripDetailedView _tripDetailedViewConfiguration
@@ -158,7 +158,7 @@ namespace ATI.Loyalty.WebApp
                 _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
             }
 
-            bool IsNavigation = false;            
+            bool IsNavigation = false;
             if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
             {
                 IsNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
@@ -169,10 +169,10 @@ namespace ATI.Loyalty.WebApp
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
-                if(!IsNavigation)
+                if (!IsNavigation)
                 {
                     BindTripDetailSettings();
-                }     
+                }
                 else
                 {
                     BindTripSummarySelectedPoints();
@@ -181,7 +181,7 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidSearch()) { GetPlayerTrips(); }
             }
             ShowHidePeriodValueControl();
-        }        
+        }
 
         /// <summary>
         /// Binds the date range.
@@ -1170,31 +1170,21 @@ namespace ATI.Loyalty.WebApp
             {
                 isBuyInexist = _allDataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == TripDataPointsConstants.BUY_IN);
                 if (isBuyInexist) break;
-
-                //if (dataPoint != null && dataPoint.TripDataPointName == TripDataPointsConstants.BUY_IN)
-                //{ 
-                //    isBuyInexist
-                //}
             }
             return isBuyInexist;
         }
 
         private bool IsCoinInExist()
         {
-            bool isBuyInexist = false;
+            bool isCoinInExist = false;
             var dataPoints = _tripDetailedViewConfiguration?.DataPointAttributeValues;
             if (dataPoints.IsNullOrEmpty()) return false;
             foreach (var item in dataPoints)
             {
-                isBuyInexist = _allDataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == TripDataPointsConstants.COIN_IN);
-                if (isBuyInexist) break;
-
-                //if (dataPoint != null && dataPoint.TripDataPointName == TripDataPointsConstants.BUY_IN)
-                //{ 
-                //    isBuyInexist
-                //}
+                isCoinInExist = _allDataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == TripDataPointsConstants.COIN_IN);
+                if (isCoinInExist) break;
             }
-            return isBuyInexist;
+            return isCoinInExist;
         }
 
     }
