@@ -340,24 +340,30 @@ namespace ATI.Loyalty.WebApp
 
                 if (Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] != null)
                 {
-                    List<Property> selectedProperties = (List<Property>)Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES];
-                    foreach (ListItem property in ddlProperty.Items)
+                    List<long> selectedProperties = (List<long>)Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES];
+                    if(selectedProperties != null && selectedProperties.Count > 0)
                     {
-                        bool IsPropertySelected = false;
-                        IsPropertySelected = selectedProperties.Any(x => x.PropertyGroupId == Convert.ToInt64(property.Value));
-                        property.Selected = IsPropertySelected;
-                    }
+                        foreach (ListItem property in ddlProperty.Items)
+                        {
+                            bool IsPropertySelected = false;
+                            IsPropertySelected = selectedProperties.Any(x => x == Convert.ToInt64(property.Value));
+                            property.Selected = IsPropertySelected;
+                        }
+                    }                    
                 }
 
                 if (Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] != null)
                 {
                     List<RatingType> selectedRatings = (List<RatingType>)Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE];
-                    foreach (ListItem rating in ddlTripRatingType.Items)
+                    if(selectedRatings != null && selectedRatings.Count > 0)
                     {
-                        bool IsPropertySelected = false;
-                        IsPropertySelected = selectedRatings.Any(x => x.RatingTypeID == Convert.ToInt64(rating.Value));
-                        rating.Selected = IsPropertySelected;
-                    }
+                        foreach (ListItem rating in ddlTripRatingType.Items)
+                        {
+                            bool IsPropertySelected = false;
+                            IsPropertySelected = selectedRatings.Any(x => x.RatingTypeID == Convert.ToInt64(rating.Value));
+                            rating.Selected = IsPropertySelected;
+                        }
+                    }                    
                 }
             }
             catch (Exception ex)
