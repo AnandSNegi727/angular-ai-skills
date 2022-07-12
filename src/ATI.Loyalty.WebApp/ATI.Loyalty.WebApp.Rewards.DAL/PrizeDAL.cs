@@ -17,8 +17,35 @@ namespace ATI.Loyalty.Rewards.DAL
         }
 
         #region Type Lookup
+        public List<PrizeExpirationType> GetPrizeExpirationTypeList()
+        {
+            List<PrizeExpirationType> list = new List<PrizeExpirationType>();
 
-        
+            if (!_conn.IsConnected && !_conn.Connect())
+                return null;
+
+            try
+            {
+                IDbCommand cmd = _conn.CreateProcedure("FLX.usp_UC_X_PrizeExpirationType_Get");
+                //cmd.Parameters.Add(_conn.NewParameter("ADGroupIds", DbType.String, null));
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var data = new PrizeExpirationType();
+                        data.ID = reader.GetInt64(reader.GetOrdinal("ID"));
+                        data.Name = reader.GetString(reader.GetOrdinal("ExpirationType"));
+                        list.Add(data);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return list;
+        }
         public List<ExpirationStartType> GetExpirationStartTypeList()
         {
             List<ExpirationStartType> list = new List<ExpirationStartType>();
@@ -283,7 +310,7 @@ namespace ATI.Loyalty.Rewards.DAL
                         data.PrizeCode = reader.GetString(reader.GetOrdinal("PrizeCode"));
                         data.ExpirationTypeID = (ExpirationType)reader.GetInt64(reader.GetOrdinal("ExpirationType"));
                         data.Quantity = reader.GetInt32(reader.GetOrdinal("Quantity"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                       
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                         switch (data.ExpirationTypeID)
                         {
                             case ExpirationType.None:
@@ -653,7 +680,7 @@ namespace ATI.Loyalty.Rewards.DAL
                         data.RollingPeriodType = reader.GetInt64(reader.GetOrdinal("RollingPeriodType"));
                         data.RollingStartType = reader.GetInt64(reader.GetOrdinal("RollingStartType"));
                         data.RollingEndTime = reader.GetDateTime(reader.GetOrdinal("RollingDate"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                       
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                     }
                     else
                     {
@@ -848,7 +875,7 @@ namespace ATI.Loyalty.Rewards.DAL
                         data.ToValue = reader.GetInt32(reader.GetOrdinal("ToValue"));
                         data.ToPeriod = reader.GetInt64(reader.GetOrdinal("ToPeriod"));
                         data.ToEndTime = reader.GetDateTime(reader.GetOrdinal("ToEndTime"));
-                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));                        
+                        data.Active = reader.GetBoolean(reader.GetOrdinal("Active"));
                     }
                     else
                     {
