@@ -53,13 +53,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Ati.Buckets.Gateway.Client, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-13-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
+      <HintPath>..\..\..\..\nugetPackages\Ati.Buckets.Gateway.Client.1.0.0-14-Daily\lib\netstandard2.0\Ati.Buckets.Gateway.Client.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Authentication, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Authentication.1.0.0-1-Daily\lib\net462\ATI.Loyalty.Common.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-69-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-25-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
@@ -3137,10 +3140,6 @@
     <Content Include="Site.Master" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\..\2\src\ATI.Loyalty.Framework\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data.csproj">
-      <Project>{23da63d9-9f1b-4106-b02a-36bfc517a0db}</Project>
-      <Name>ATI.Loyalty.Common.Data</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\ATI.Loyalty.WebApp.Business\ATI.Loyalty.WebApp.Business.csproj">
       <Project>{A36EA930-5365-460D-8458-2AB2B361E17C}</Project>
       <Name>ATI.Loyalty.WebApp.Business</Name>

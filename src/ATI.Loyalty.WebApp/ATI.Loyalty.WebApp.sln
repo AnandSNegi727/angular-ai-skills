@@ -43,8 +43,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.WebApp.Doorman.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.WebApp.DoormanTest", "ATI.Loyalty.WebApp.Doorman\ATI.Loyalty.WebApp.DoormanTest\ATI.Loyalty.WebApp.DoormanTest.csproj", "{31700135-678D-40ED-AD96-3EEC18A8232B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATI.Loyalty.Common.Data", "..\..\..\..\2\src\ATI.Loyalty.Framework\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data\ATI.Loyalty.Common.Data.csproj", "{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -274,24 +272,6 @@ Global
 		{31700135-678D-40ED-AD96-3EEC18A8232B}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{31700135-678D-40ED-AD96-3EEC18A8232B}.Release|x86.ActiveCfg = Release|Any CPU
 		{31700135-678D-40ED-AD96-3EEC18A8232B}.Release|x86.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Debug|x86.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|Mixed Platforms.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|x86.ActiveCfg = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.DebugLocal|x86.Build.0 = Debug|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|x86.ActiveCfg = Release|Any CPU
-		{23DA63D9-9F1B-4106-B02A-36BFC517A0DB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -309,8 +289,8 @@ Global
 		{31700135-678D-40ED-AD96-3EEC18A8232B} = {8929C12D-630C-4782-A213-16FF26845865}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = ges\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;ges\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Common.6.0.1304.0\lib\NET45;seLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Logging.6.0.1304.0\lib\NET45
-		EnterpriseLibraryConfigurationToolBinariesPath = ges\Unity.2.1.505.0\lib\NET35;ges\Unity.Interception.2.1.505.0\lib\NET35;ges\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
 		SolutionGuid = {B6C04EA8-739E-47BA-A87D-3087AA4C1E83}
+		EnterpriseLibraryConfigurationToolBinariesPath = ges\Unity.2.1.505.0\lib\NET35;ges\Unity.Interception.2.1.505.0\lib\NET35;ges\EnterpriseLibrary.Common.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Logging.5.0.505.0\lib\NET35;ges\EnterpriseLibrary.Data.5.0.505.0\lib\NET35
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = ges\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;ges\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Common.6.0.1304.0\lib\NET45;seLibrary.Data.6.0.1304.0\lib\NET45;seLibrary.Logging.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal
