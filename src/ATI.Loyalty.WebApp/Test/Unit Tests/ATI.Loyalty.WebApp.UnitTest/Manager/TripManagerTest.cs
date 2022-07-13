@@ -38,44 +38,6 @@ namespace WebApp.UnitTest.Manager
         #endregion
 
         #region Test Methods
-        /// <summary>
-        /// Executes the when get trips details returns valid data.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripsDetails_Returns_ValidData()
-        {
-            //Arrange
-            _tripDal.Setup(fake => fake.GetTripsDetails(It.IsAny<int>(), It.IsAny<string>())).Returns(new DataSet { });
-
-            //Act
-            DataSet ds = null;
-            ds = _tripManager.GetTripsDetails(0, string.Empty);
-            //Assert
-            Assert.AreEqual(0, ds.Tables.Count);
-        }
-
-        /// <summary>
-        /// Executes the when get trips details throws system exception error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripsDetails_Throws_SystemException_Error()
-        {
-            //Arrange 
-            _tripDal.Setup(fake => fake.GetTripsDetails(It.IsAny<int>(), It.IsAny<string>())).Throws(new Exception { });
-            //Act
-            DataSet ds = null;
-            try
-            {
-                ds = _tripManager.GetTripsDetails(0, string.Empty);
-            }
-
-            catch (Exception ex)
-            {
-                Assert.AreEqual(null, ds);
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
 
         /// <summary>
         /// Executes the when get trip history returns valid data.
