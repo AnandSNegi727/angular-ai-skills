@@ -126,8 +126,17 @@
   <data name="DATE_COLUMN" xml:space="preserve">
     <value>Dates</value>
   </data>
+  <data name="EXPORT_DATA" xml:space="preserve">
+    <value>Export Data</value>
+  </data>
   <data name="NO_DATA_EXIST" xml:space="preserve">
     <value>No trip data exist for the player for the selected filters.</value>
+  </data>
+  <data name="NO_PROPERTY_SELECTED_MSG" xml:space="preserve">
+    <value>Please select at least one Property.</value>
+  </data>
+  <data name="NO_RATING_SELECTED_MSG" xml:space="preserve">
+    <value>Please select at least one Rating Type.</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
@@ -143,6 +152,9 @@
   </data>
   <data name="RATING_TYPE" xml:space="preserve">
     <value>Rating Type</value>
+  </data>
+  <data name="SAVE_SEARCH_SETTINGS" xml:space="preserve">
+    <value>Save Search Settings</value>
   </data>
   <data name="TRIP_DATA" xml:space="preserve">
     <value>Trip Data</value>
