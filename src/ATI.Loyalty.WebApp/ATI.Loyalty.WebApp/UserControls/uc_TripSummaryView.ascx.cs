@@ -816,7 +816,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY] = new CacheTripSummaryViewConfig() { CachedTime = DateTime.Now, TripSummaryView = tripSummaryViewConfiguration };
                 _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryViewConfiguration);
             }
 
