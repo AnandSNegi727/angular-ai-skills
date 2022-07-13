@@ -1,5 +1,6 @@
 ﻿using ATI.Loyalty.Common.Data.BackendAPIHelper;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using System;
 using System.Configuration;
 using System.Web;
@@ -33,6 +34,18 @@ namespace ATI.Loyalty.WebApp.Common
 				}
 				return new RestApiHelper(ConnectionString, LoggingManagerSerilog.Log, SessionUserId, menuId);
 			}
+		}
+
+		public static double CacheExpirationInSecond()
+        {
+			double expirationTime = 0;
+			string value = RestApiAccess.GetConfigValueFromConfigCode(ConfigSectionNames.CACHE_EXPIRATION_IN_SECS);
+			if (value != null && double.TryParse(value, out expirationTime)) { }
+			else
+			{
+				expirationTime = 900; // By default 15 min.
+			}
+			return expirationTime;
 		}
 	}
 }

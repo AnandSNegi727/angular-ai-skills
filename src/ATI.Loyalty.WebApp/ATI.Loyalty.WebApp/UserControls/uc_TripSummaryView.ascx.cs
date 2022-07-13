@@ -101,41 +101,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private double? _cacheExpirationInSecond;
-        public double CacheExpirationInSecond
-        {
-            get
-            {
-                if (!_cacheExpirationInSecond.HasValue)
-                {
-                    double expiration;
-                    var value = ApiHelper.RestApiAccess.GetConfigValueFromConfigCode(ConfigSectionNames.CACHE_EXPIRATION_IN_SECS);
-                    if (value != null && double.TryParse(value, out expiration))
-                    {
-                        _cacheExpirationInSecond = expiration;
-                    }
-                    else
-                    {
-                        _cacheExpirationInSecond = 900; // By default 15 min.
-                    }
-                }
-
-                return _cacheExpirationInSecond.GetValueOrDefault();
-            }
-            set
-            {
-                _cacheExpirationInSecond = value;
-            }
-        }
-
-
         #endregion
 
         #region UserControl Load
 
         public uc_TripSummaryView()
         {
-            _cacheUtil = CacheUtil.GetInstance(this.CacheExpirationInSecond);
+            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
         }
 
         protected void Page_Load(object sender, EventArgs e)
