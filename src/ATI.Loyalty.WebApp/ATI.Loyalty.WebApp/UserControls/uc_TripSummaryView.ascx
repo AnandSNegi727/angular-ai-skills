@@ -149,13 +149,13 @@
                         </div>
                         <div class="col-2 col-md-2" style="display: none;">
                             <div class="btn-group btn-group-sm ml-5">
-                                <asp:LinkButton runat="server" ID="lnkSaveSearchSettings" Text="Save Search Settings" Width="150px" CssClass="btn btn-info"></asp:LinkButton>
+                                <asp:LinkButton runat="server" ID="lnkSaveSearchSettings" Text="<%$Resources:SAVE_SEARCH_SETTINGS %>" Width="150px" CssClass="btn btn-info"></asp:LinkButton>
 
                             </div>
                         </div>
                         <div class="col-1 col-md-1" style="display: none;">
                             <div class="btn-group btn-group-sm">
-                                <asp:LinkButton runat="server" ID="lnkExportData" Text="Export Data" CssClass="btn btn-info"></asp:LinkButton>
+                                <asp:LinkButton runat="server" ID="lnkExportData" Text="<%$Resources:EXPORT_DATA %>" CssClass="btn btn-info"></asp:LinkButton>
                             </div>
                         </div>
                     </div>
