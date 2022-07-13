@@ -40,6 +40,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string Three = "3";
         internal const int min_count = 0;
         internal const long Seven = 7;
+        internal const long DefaultCachedTimeInSec = 900;
         /// <summary>
         /// The promo award
         /// </summary>

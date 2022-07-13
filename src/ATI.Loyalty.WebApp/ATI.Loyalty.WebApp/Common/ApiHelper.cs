@@ -43,7 +43,7 @@ namespace ATI.Loyalty.WebApp.Common
 			if (value != null && double.TryParse(value, out expirationTime)) { }
 			else
 			{
-				expirationTime = 900; // By default 15 min.
+				expirationTime = App_Constants.AppConstants.DefaultCachedTimeInSec;
 			}
 			return expirationTime;
 		}

@@ -1065,14 +1065,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         break;
                     }
-                    decimal? totalBuyIn = IsBuyInExist() ? playerTripSummaryView.Sum(x => x.BuyIn):0;
+                    decimal? totalBuyIn = IsDataPointExist(TripDataPointsConstants.BUY_IN) ? playerTripSummaryView.Sum(x => x.BuyIn):0;
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.CoinIn) + totalBuyIn;
                     foreach (var item in ratingWisePlayerDetails)
                     {
                         if (item.Key != null)
                         {
                             foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                            decimal? ratedBuyIn = IsBuyInExist() ? item.Select(x => x.BuyIn).Sum() : 0;
+                            decimal? ratedBuyIn = IsDataPointExist(TripDataPointsConstants.BUY_IN) ? item.Select(x => x.BuyIn).Sum() : 0;
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.CoinIn).Sum()
@@ -1095,7 +1095,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         break;
                     }
-                    decimal? totalCoinIn = IsCoinInExist() ? playerTripSummaryView.Sum(x => x.CoinIn) : 0;
+                    decimal? totalCoinIn = IsDataPointExist(TripDataPointsConstants.COIN_IN) ? playerTripSummaryView.Sum(x => x.CoinIn) : 0;
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BuyIn)
                         + totalCoinIn;
                     foreach (var item in ratingWisePlayerDetails)
@@ -1103,7 +1103,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         if (item.Key != null)
                         {
                             foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                            decimal? ratedCoinIn = IsCoinInExist() ? item.Select(x => x.CoinIn).Sum() : 0;
+                            decimal? ratedCoinIn = IsDataPointExist(TripDataPointsConstants.COIN_IN) ? item.Select(x => x.CoinIn).Sum() : 0;
                             if (foundRow != null && foundRow.Length > 0)
                             {
                                 foundRow[0][columnHeader] = item.Select(x => x.BuyIn).Sum()
@@ -1380,32 +1380,18 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private bool IsBuyInExist()
+        private bool IsDataPointExist(string dataPoint)
         {
-            bool isBuyInexist = false;
+            bool isDataPointExist = false;
             TripSummaryView tripSummaryView = GetTripSummaryViewConfiguration();
             var dataPoints = tripSummaryView?.DataPointAttributeValues;
             if (dataPoints.IsNullOrEmpty()) return false;
             foreach (var item in dataPoints)
             {
-                isBuyInexist = DataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == TripDataPointsConstants.BUY_IN);
-                if (isBuyInexist) break;
+                isDataPointExist = DataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == dataPoint);
+                if (isDataPointExist) break;
             }
-            return isBuyInexist;
-        }
-
-        private bool IsCoinInExist()
-        {
-            bool isCoinInExist = false;
-            TripSummaryView tripSummaryView = GetTripSummaryViewConfiguration();
-            var dataPoints = tripSummaryView?.DataPointAttributeValues;
-            if (dataPoints.IsNullOrEmpty()) return false;
-            foreach (var item in dataPoints)
-            {
-                isCoinInExist = DataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == TripDataPointsConstants.COIN_IN);
-                if (isCoinInExist) break;
-            }
-            return isCoinInExist;
+            return isDataPointExist;
         }
 
         #endregion
