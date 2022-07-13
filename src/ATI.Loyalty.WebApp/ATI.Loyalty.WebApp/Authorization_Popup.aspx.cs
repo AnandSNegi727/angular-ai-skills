@@ -434,9 +434,9 @@ namespace ATI.Loyalty.WebApp
             {
                 dsfun.Clear();
                 string _GroupList = string.Empty;
-                if (Session[AD_GROUP_LIST] != null)
+                if (ViewState[AD_GROUP_LIST] != null)
                 {
-                    _GroupList = Convert.ToString(Session[AD_GROUP_LIST]);
+                    _GroupList = Convert.ToString(ViewState[AD_GROUP_LIST]);
                 }
 
                 GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
@@ -646,7 +646,7 @@ namespace ATI.Loyalty.WebApp
 
                     #endregion Set User Property Access
 
-                    Session[AD_GROUP_LIST] = adsgroup.ToString();
+                    ViewState[AD_GROUP_LIST] = adsgroup.ToString();
                     ViewState["password1"] = TxtAuthorisationPwd.Text.Trim();
                     LoginName = objUserSessionInfo.Userid;
 
@@ -1009,7 +1009,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             // getting secondary user AdGroupId
-            var adGroups = (string)Session[AD_GROUP_LIST];
+            var adGroups = (string)ViewState[AD_GROUP_LIST];
             if (adGroupList != null && adGroupList.Any())
             {
                 var adGroup = adGroupList.Where(x => x.GroupName == adGroups.TrimEnd(',')).FirstOrDefault();
