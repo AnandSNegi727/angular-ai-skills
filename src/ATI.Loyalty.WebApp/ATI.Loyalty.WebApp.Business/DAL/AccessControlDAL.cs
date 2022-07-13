@@ -143,10 +143,12 @@ namespace ATI.Loyalty.WebApp.Business
             long? _groupId = null;
             if (isExport == null || !isExport.Value)
                 _groupId = GroupId;
+            else
+                db.AddInParameter(dbCommand, "IsExport", DbType.Boolean, isExport);
+
             db.AddInParameter(dbCommand, "ADGroupID", DbType.Int64, _groupId);
             db.AddInParameter(dbCommand, "Global", DbType.Boolean, blGlobalPrivilagr);
             db.AddInParameter(dbCommand, "FunctionCategoryID", DbType.Int64, functionCategoryId);
-            db.AddInParameter(dbCommand, "IsExport", DbType.Boolean, isExport);
             try
             {
                 dsADGroup = db.ExecuteDataSet(dbCommand);

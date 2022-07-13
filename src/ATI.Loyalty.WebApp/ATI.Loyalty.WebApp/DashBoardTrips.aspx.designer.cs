@@ -51,15 +51,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvTripPlayerRatings;
 
         /// <summary>
-        /// UpdPnlTripPlayerRatings control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpdPnlTripPlayerRatings;
-
-        /// <summary>
         /// txtTripNumber control.
         /// </summary>
         /// <remarks>
@@ -132,6 +123,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lnkSearch;
 
         /// <summary>
+        /// dvPaging control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvPaging;
+
+        /// <summary>
         /// lblFrstTrp control.
         /// </summary>
         /// <remarks>
@@ -150,24 +150,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton btnFirstTrp;
 
         /// <summary>
-        /// lblPrvsTrp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblPrvsTrp;
-
-        /// <summary>
-        /// btnPreviousTrp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnPreviousTrp;
-
-        /// <summary>
         /// lblNxtTrp control.
         /// </summary>
         /// <remarks>
@@ -177,13 +159,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl lblNxtTrp;
 
         /// <summary>
-        /// btnNxtTrp control.
+        /// ddlPaging control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnNxtTrp;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPaging;
 
         /// <summary>
         /// lblLstTrp control.
@@ -202,15 +184,6 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnLstTrp;
-
-        /// <summary>
-        /// updateProgress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdateProgress updateProgress;
 
         /// <summary>
         /// plyrTripHstry control.
