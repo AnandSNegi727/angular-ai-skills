@@ -67,16 +67,16 @@
 
                         <div id="dbTripTabs" class="row form-group displayNone">
                             <div class="col-4 col-md-4">
-                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="Save Search Settings" Visible="false" />
+                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" Visible="false" />
                             </div>
                             <div class="col-4 col-md-4">
-                                <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="Export" />
+                                <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="<%$Resources:EXPORT%>" />
                             </div>
                         </div>
 
                         <div id="divdbTripDropDown" class="row mb-4">
                             <div class="col-2 col-md-2">
-                                Date Range
+                                <%= Localize("DATE_RANGE") %>
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </div>
@@ -86,16 +86,16 @@
                             </div>
 
                             <div class="col-3 col-md-3">
-                                <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                                <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE%>"></asp:Label>
                                 <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
                             <div class="col-3 col-md-3">
-                                <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                                <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY%>"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
                             <div class="col-1 col-md-1 pt-3 mt-1">
-                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
+                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
                             </div>
                             <div class="col-2 col-md-2 p-3 displayNone">
                                 <div class="btn-group btn-group-sm p-1">
@@ -121,19 +121,19 @@
                                     <thead>
                                         <tr>
                                             <th scope="col" class="tblheader">
-                                                <div class="text-center">Trip Number</div>
+                                                <div class="text-center"><%= Localize("TRIP_NUMBER") %></div>
                                             </th>
 
                                             <th scope="col" class="tblheader">
-                                                <div class="text-center">From</div>
+                                                <div class="text-center"><%= Localize("FROM") %></div>
                                             </th>
 
                                             <th scope="col" class="tblheader">
-                                                <div class="text-center">To</div>
+                                                <div class="text-center"><%= Localize("TO") %></div>
                                             </th>
 
                                             <th scope="col" class="tblheader">
-                                                <div class="text-center">Trip Property</div>
+                                                <div class="text-center"><%= Localize("TRIP_PROPERTY") %></div>
                                             </th>
 
                                             <% foreach (var item in _configuredDataPoints)
@@ -229,7 +229,7 @@
                                             {  %>
                                         <tr>
                                             <td colspan="30" class="text-center pt-4">
-                                                <span class="error">No Trip Data exist for the Player for the Selected Filters</span>
+                                                <span class="error"><%= Localize("NO_TRIP_DATA") %></span>
                                             </td>
                                         </tr>
 

@@ -45,17 +45,6 @@ namespace ATI.Loyalty.WebApp.Business
         #region  GETTRIPHISTORYDETAILS 
 
         /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        public DataSet GetTripsDetails(int playerID, string user)
-        {
-            return _tripDal.GetTripsDetails(playerID, user);
-        }
-
-        /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
@@ -87,9 +76,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
         {
-            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(playerID, tripnumber, ratingId, gamingDate, propertyIds, dataPoints);
+            return _tripDal.USP_UC_PL_TripHistory_TripRatingList(IsRatingCards,playerID, tripnumber, ratingId, gamingDate, propertyIds, dataPoints);
         }
         /// <summary>
         /// Gets the trip history details.

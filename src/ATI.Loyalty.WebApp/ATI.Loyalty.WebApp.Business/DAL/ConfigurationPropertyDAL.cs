@@ -271,28 +271,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #region GET CONFIGURATION HOST PROPERTY DETAILS
 
-        /// <summary>
-        /// Gets the configuration host property details.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet getConfigurationHostPropertyDetails()
-        {
-            DataSet dsHostPropertyDetails = new DataSet();
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_X_HostPropertyConnect_Get");
-            try
-            {
-                dsHostPropertyDetails = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("getConfigurationHostPropertyDetails", "ConfigurationPropertyDAL", ex.Message);
-            }
-
-            return dsHostPropertyDetails;
-        }
-
         #endregion
 
         #region UPDATE CONFIGURATION PROPERTY

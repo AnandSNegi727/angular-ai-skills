@@ -16,7 +16,7 @@ namespace BUSINESS.DAL
     public class TerminalOfferDAL
     {
         #region Member Variables
-                
+
         public readonly Database _db;
         public readonly LogDAL _logger;
 
