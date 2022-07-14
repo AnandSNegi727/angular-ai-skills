@@ -1,7 +1,11 @@
 using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared.Constants.Configuration;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration;
 using ATI.Loyalty.Models.BO.Config.TripConfiguration.SearchOption;
@@ -35,6 +39,8 @@ namespace ATI.Loyalty.WebApp
         private const string TRIP = "Trip";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
+
+        private readonly ICacheUtil _cacheUtil;
 
         private TripDetailedView _tripDetailedViewConfiguration
         {
@@ -109,12 +115,11 @@ namespace ATI.Loyalty.WebApp
                 int precisionValue = 4;
                 if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
                 {
-                    var cacheTripSumaryView = (CacheTripSummaryViewConfig)Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG];
+                    var cacheTripSumaryView = _cacheUtil.GetCachedObject<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY);
                     if (cacheTripSumaryView != null
-                        && cacheTripSumaryView.TripSummaryView != null
-                        && cacheTripSumaryView.TripSummaryView.TripConfigurationSettings != null)
+                        && cacheTripSumaryView.TripConfigurationSettings != null)
                     {
-                        var settingValue = cacheTripSumaryView.TripSummaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
+                        var settingValue = cacheTripSumaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
                         if (int.TryParse(settingValue, out int precision))
                         {
                             precisionValue = precision;
@@ -146,6 +151,10 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+        public ucTripHisotryUserSelectGraph()
+        {
+            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
+        }
         protected void Page_Load(object sender, EventArgs e)
         {
             if (_tripDetailedViewConfiguration == null)
