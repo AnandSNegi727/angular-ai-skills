@@ -37,6 +37,7 @@ namespace ATI.Loyalty.WebApp
         private const string DATE_FORMAT = "MM/dd/yyyy";
         private const string TOTAL = "Total";
         private const string TRIP = "Trip";
+        private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
@@ -149,6 +150,8 @@ namespace ATI.Loyalty.WebApp
 
         public bool IsDisplayPlayerTripHistory => _playerTripDetails != null && _playerTripDetails.Any();
 
+        GroupPermissionInfo objGroupPermission;
+
         #endregion
 
         public ucTripHisotryUserSelectGraph()
@@ -157,6 +160,11 @@ namespace ATI.Loyalty.WebApp
         }
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GROUP_PERMISSIONS] != null)
+            {
+                objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
+            }
+
             if (_tripDetailedViewConfiguration == null)
             {
                 _tripDetailedViewConfiguration = ApiHelper.RestApiAccess.GetTripDetailByType(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true);
@@ -167,10 +175,10 @@ namespace ATI.Loyalty.WebApp
                 _allDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER);
             }
 
-            bool IsNavigation = false;
+            bool isNavigation = false;
             if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
             {
-                IsNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
+                isNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
             }
 
             if (!IsPostBack)
@@ -178,7 +186,7 @@ namespace ATI.Loyalty.WebApp
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
-                if (!IsNavigation)
+                if (!isNavigation)
                 {
                     BindTripDetailSettings();
                 }
@@ -190,6 +198,7 @@ namespace ATI.Loyalty.WebApp
                 if (IsValidSearch()) { GetPlayerTrips(); }
             }
             ShowHidePeriodValueControl();
+            EnableDisableControl();
         }
 
         /// <summary>
@@ -353,7 +362,7 @@ namespace ATI.Loyalty.WebApp
                 if (Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] != null)
                 {
                     List<long> selectedProperties = (List<long>)Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES];
-                    if(selectedProperties != null && selectedProperties.Count > 0)
+                    if (selectedProperties != null && selectedProperties.Count > 0)
                     {
                         foreach (ListItem property in ddlProperty.Items)
                         {
@@ -361,13 +370,13 @@ namespace ATI.Loyalty.WebApp
                             IsPropertySelected = selectedProperties.Any(x => x == Convert.ToInt64(property.Value));
                             property.Selected = IsPropertySelected;
                         }
-                    }                    
+                    }
                 }
 
                 if (Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] != null)
                 {
                     List<RatingType> selectedRatings = (List<RatingType>)Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE];
-                    if(selectedRatings != null && selectedRatings.Count > 0)
+                    if (selectedRatings != null && selectedRatings.Count > 0)
                     {
                         foreach (ListItem rating in ddlTripRatingType.Items)
                         {
@@ -375,7 +384,7 @@ namespace ATI.Loyalty.WebApp
                             IsPropertySelected = selectedRatings.Any(x => x.RatingTypeID == Convert.ToInt64(rating.Value));
                             rating.Selected = IsPropertySelected;
                         }
-                    }                    
+                    }
                 }
             }
             catch (Exception ex)
@@ -436,11 +445,14 @@ namespace ATI.Loyalty.WebApp
                 if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                    propertyList.Add(new Property()
+                    if (!propertyList.Any(p => p.PropertyGroupId.Equals(propertyGroup.TransactionPropertyGroupID)))
                     {
-                        PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
-                        PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
-                    });
+                        propertyList.Add(new Property()
+                        {
+                            PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                            PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
+                        });
+                    }
                 }
             }
             return propertyList;
@@ -1128,12 +1140,12 @@ namespace ATI.Loyalty.WebApp
                 isValid = false;
                 lblMessage.Text = Localize("MSG_DATE_RANGE");
             }
-            else if (ratingTypes == null || ratingTypes.Count == 0)
+            else if (ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_RAING_TYPE");
             }
-            else if (properties == null || properties.Count == 0)
+            else if (properties.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("MSG_PROPERTY");
@@ -1200,6 +1212,16 @@ namespace ATI.Loyalty.WebApp
                 if (isCoinInExist) break;
             }
             return isCoinInExist;
+        }
+
+        private void EnableDisableControl()
+        {
+            btnTripHistorySearch.Enabled = objGroupPermission.DATADISPLAYCUSTOMVIEW;
+            btnTripHistorySearch.RemoveCssClass("disabled");
+            if (!btnTripHistorySearch.Enabled)
+            {
+                btnTripHistorySearch.AddCssClass("disabled");
+            }
         }
 
     }
