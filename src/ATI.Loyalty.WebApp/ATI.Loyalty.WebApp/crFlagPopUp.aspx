@@ -45,35 +45,30 @@
 
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
-                <div class="card card-outline card-info">
-                    <div id="IncompleteProfile" visible="true" runat="server" class="card-body" style="height: 400px;">
-                        <table>
-                            <tr>
-                                <td>
-                                    <div class="IncompleteBox">
-                                         CR
-                                     </div>
-                                </td>
-                                <td>
-                                    <div class="row form-group" style="padding-left:10px;">
-                                        <div class ="col col-md">
-                                            Credit
+                <div class="card-body">
+                    <div id="IncompleteProfile" visible="true" runat="server" style="height: 325px;">
+                        
+                        <div class="row form-group">
+                                    <div class="col-2 col-md-2">
+                                        <div class="IncompleteBox">
+                                            Cr
                                         </div>
                                     </div>
-                                </td>
-                            </tr>
-                        </table>
+                                    <div class="col-8 col-md-8">
+                                        <span>Credit</span>
+                                    </div>
+                          </div>
 
                         <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
-                            <div class="col col-md" style="height: 295px; overflow-x:auto; width:auto">
+                            <div class="col col-md" style="height: 236px; overflow-x:auto; width:auto">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="3"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="10" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Property Name"/>
+                                        <asp:BoundField DataField="PropertyName" HeaderText="Property" />
                                     </Columns>
-                                    <RowStyle CssClass="bdrClrTransparent"/>
+                                    <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>
                             </div>
                         </div>
