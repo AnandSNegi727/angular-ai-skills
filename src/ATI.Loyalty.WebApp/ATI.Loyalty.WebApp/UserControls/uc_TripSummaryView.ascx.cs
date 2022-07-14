@@ -120,13 +120,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (groupPermission != null && groupPermission.VIEWTRIPSUMMARY)
             {
                 if (!IsPostBack)
-                {
-                    lstRatingType.Enabled = false;
-                    lstPropertyTrip.Enabled = false;
+                {                                        
                     BindRatingTypes();
                     BindPropertyGroup();
                     SetSelectedPropertyAndRatingType();
-                    PlayerTripSummaryViewGrid();
+                    if (IsValidSearch()) { PlayerTripSummaryViewGrid(); }                                  
                 }
             }
         }
@@ -1377,8 +1375,48 @@ namespace ATI.Loyalty.WebApp.UserControls
                         playerTripDT.Rows.Add(dataRow);
                     }
                 }
-            }
+            }            
         }
+
+        #endregion
+
+        #region Search Trip summary and validate search method.
+
+        protected void btnTripSummarySearch_Click(object sender, EventArgs e)
+        {
+            if (IsValidSearch())
+            {
+                PlayerTripSummaryViewGrid();
+            }
+            updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
+            updPlayerTripSummary.Update();
+        }
+
+        private bool IsValidSearch()
+        {
+            bool isValid = true;
+            lblMessage.Attributes.Add("class", "");
+            var properties = GetSelectedProperties();
+            var ratingTypes = GetSelectedRatingTypes();
+
+            if (ratingTypes.IsNullOrEmpty())
+            {
+                isValid = false;
+                lblMessage.Text = Localize("NO_RATING_SELECTED_MSG");
+            }
+            else if (properties.IsNullOrEmpty())
+            {
+                isValid = false;
+                lblMessage.Text = Localize("NO_PROPERTY_SELECTED_MSG");
+            }
+
+            if (!isValid)
+            {
+                lblMessage.Attributes.Add("class", "error");
+            }
+            return isValid;
+        }
+
 
         private bool IsDataPointExist(string dataPoint)
         {
@@ -1394,8 +1432,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             return isDataPointExist;
         }
 
-        #endregion
-
+        #endregion 
 
         #region Backend API calls.
 
@@ -1417,7 +1454,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             CommonShared.LoggingManager.WriteInfo("Player trip summary data fetched successfully from API");
         }
 
-        #endregion
-
+        #endregion               
+       
     }
 }

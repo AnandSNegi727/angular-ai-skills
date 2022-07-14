@@ -110,6 +110,9 @@
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
                             <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width"></asp:ListBox>
                         </div>
+                        <div class="col-1 col-md-1 pt-3 mt-1">
+                            <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
+                        </div>
                         <div class="col-2 col-md-2 p-3" style="display: none;">
                             <div class="btn-group btn-group-sm ml-5">
                                 <asp:LinkButton runat="server" ID="btnTripData" Text="<%$Resources:TRIP_DATA %>" Width="100px" CssClass="btn btn-info" OnClick="btnTripData_Click"></asp:LinkButton>
@@ -131,6 +134,13 @@
                             <asp:TextBox ID="txtPredominantActivity" runat="server" CssClass="form-control form-control-sm" Text="Table Games" Enabled="false" />
                         </div>
                     </div>
+
+                    <div id="dvMessage" runat="server" class="row">
+                        <div class="col col-md text-center mb-3">
+                            <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="col-12 col-md-12">
                             <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound"
