@@ -26,37 +26,6 @@ namespace ATI.Loyalty.WebApp.Business
         #region GETTRIPHISTORYDETAILS
 
         /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        public DataSet GetTripsDetails(int playerID, string user)
-        {
-            DataSet dsComp = new DataSet();
-
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
-            DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_PL_TripHistory_Get");
-
-            if (playerID != 0)
-            {
-                db.AddInParameter(dbCommand, "@PlayerID", DbType.Int32, playerID);
-            }
-
-            try
-            {
-                dsComp = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetTripHistory", "TripDAL", ex.Message);
-            }
-            return dsComp;
-
-        }
-
-        /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>

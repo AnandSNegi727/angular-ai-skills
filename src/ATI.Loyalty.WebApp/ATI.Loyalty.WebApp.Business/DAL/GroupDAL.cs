@@ -345,7 +345,7 @@ namespace ATI.Loyalty.WebApp.Business
                         InsertUserTransactionData(objSqlCon, lstPlayer, userID);
                         scope.Complete();
                     }
-                   
+
                 }
                 catch (Exception ex)
                 {

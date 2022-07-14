@@ -59,11 +59,6 @@ namespace BUSINESS.Interfaces
         /// <returns></returns>
         DataSet GetAllPrintersInProperty(long PropertyID);
         /// <summary>
-        /// Gets the configuration host property details.
-        /// </summary>
-        /// <returns></returns>
-        DataSet getConfigurationHostPropertyDetails();
-        /// <summary>
         /// Updates the configuration property.
         /// </summary>
         /// <param name="PropertID"></param>

@@ -136,17 +136,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
         #region GET CONFIGURATION HOST PROPERTY DETAILS
 
-        /// <summary>
-        /// Gets the configuration host property details.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet getConfigurationHostPropertyDetails()
-        {
-            DataSet dsHostProperty = new DataSet();
-            dsHostProperty = _configurationPropertyDAL.getConfigurationHostPropertyDetails();
-            return dsHostProperty;
-        }
-
         #endregion
 
         #region UPDATE CONFIGURATION PROPERTY

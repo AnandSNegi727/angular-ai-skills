@@ -138,22 +138,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         /// <summary>
-        /// Executes the when get configuration host property details returns valid dataset.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_getConfigurationHostPropertyDetails_Returns_Valid_Dataset()
-        {
-            //Arrange
-            _configurationPropertyDAL.Setup(fake => fake.getConfigurationHostPropertyDetails()).Returns(new DataSet { });
-            //Act
-            DataSet ds = null;
-            ds = _configurationPropertyManager.getConfigurationHostPropertyDetails();
-            //Assert
-            Assert.IsNotNull(ds);
-            Assert.AreEqual(0, ds.Tables.Count);
-        }
-
-        /// <summary>
         /// Executes the when update configuration property returns true.
         /// </summary>
         [TestMethod]
