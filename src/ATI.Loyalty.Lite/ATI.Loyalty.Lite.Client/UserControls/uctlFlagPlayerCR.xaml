@@ -43,10 +43,10 @@
                                      VerticalAlignment="Top" 
                                      AutoGenerateColumns="False" 
                                      ColumnWidth="*" 
-                                     Width="150" 
+                                     Width="200" 
                                      Height="200">
                             <ig:XamGrid.Columns>
-                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property Name" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
                                     <ig:TemplateColumn.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding PropertyName}"></TextBlock>
