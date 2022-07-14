@@ -632,14 +632,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             gvTripList.Visible = true;
         }
 
-        private void PlayerTripSummaryViewGrid()
+        private void PlayerTripSummaryViewGrid(bool isCustomSearch = false)
         {
             CommonShared.LoggingManager.WriteInfo("Rendering player trip summary data");
             DataTable dt = new DataTable();
             try
             {
                 ResetGridView();
-                dt = GenerateDataSetForGrid();
+                dt = GenerateDataSetForGrid(isCustomSearch);
                 for (int i = 0; i < dt.Columns.Count; i++)
                 {
                     if (!dt.Columns[i].ColumnName.Equals(AppConstants.TYPE))
@@ -669,7 +669,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// Method to generate gridview data.
         /// </summary>
         /// <returns></returns>
-        private DataTable GenerateDataSetForGrid()
+        private DataTable GenerateDataSetForGrid(bool isCustomSearch)
         {
             DataTable playerTripsDT = new DataTable();
             DateTime tripEndDate = DateTime.Now;
@@ -708,7 +708,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         tripEndDate = toDate;
                     }
 
-                    GetPlayerTripSummary(tripStartDate, tripEndDate);
+                    GetPlayerTripSummary(tripStartDate, tripEndDate, isCustomSearch);
 
                     if (PlayerTripSummary != null && PlayerTripSummary.Count > 0)
                     {
@@ -1386,7 +1386,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             if (IsValidSearch())
             {
-                PlayerTripSummaryViewGrid();
+                PlayerTripSummaryViewGrid(isCustomSearch: true);
             }
             updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
             updPlayerTripSummary.Update();
@@ -1436,12 +1436,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #region Backend API calls.
 
-        private void GetPlayerTripSummary(DateTime fromDate, DateTime toDate)
+        private void GetPlayerTripSummary(DateTime fromDate, DateTime toDate,bool isCustomSearch)
         {
             CommonShared.LoggingManager.WriteInfo("Fetching player trip summary data from API");
             try
             {
-                if (PlayerTripSummary == null || PlayerTripSummary.Count == 0)
+                if (PlayerTripSummary == null || PlayerTripSummary.Count == 0 || isCustomSearch)
                 {
                     TripDataSearchOption tripDataSearchOption = GetTripSearchOption(fromDate, toDate);
                     PlayerTripSummary = ApiHelper.RestApiAccess.GetPlayerTripSummary(tripDataSearchOption).ToList();
