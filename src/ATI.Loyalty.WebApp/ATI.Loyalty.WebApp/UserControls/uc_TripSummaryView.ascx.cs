@@ -1399,12 +1399,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             var properties = GetSelectedProperties();
             var ratingTypes = GetSelectedRatingTypes();
 
-            if (ratingTypes == null || ratingTypes.Count == 0)
+            if (ratingTypes.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("NO_RATING_SELECTED_MSG");
             }
-            else if (properties == null || properties.Count == 0)
+            else if (properties.IsNullOrEmpty())
             {
                 isValid = false;
                 lblMessage.Text = Localize("NO_PROPERTY_SELECTED_MSG");
