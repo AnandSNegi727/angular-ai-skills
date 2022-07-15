@@ -3685,9 +3685,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
+            
             string popupHeaderTitle = "Credit";
             string pageName = "crFlagPopUp";
-            string popupHeight = "459px";
+            string popupHeight = "386px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -3699,7 +3700,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "PBT Cash Account";
             string pageName = "pcFlagPopUp";
-            string popupHeight = "459px";
+            string popupHeight = "337px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");

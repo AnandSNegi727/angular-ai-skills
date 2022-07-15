@@ -21,7 +21,6 @@
         background-color: #ede9e9;
         font-weight: bold;
     }
-
 </style>
 
 <script type="text/javascript">
@@ -136,12 +135,15 @@
                                                 <div class="text-center"><%= Localize("TRIP_PROPERTY") %></div>
                                             </th>
 
-                                            <% foreach (var item in _configuredDataPoints)
-                                                {%>
+                                            <% if (_configuredDataPoints != null && _configuredDataPoints.Count != 0)
+                                                {
+                                                    foreach (var item in _configuredDataPoints)
+                                                    {%>
                                             <th scope="col">
                                                 <div class="text-center"><%: item.Value %></div>
                                             </th>
-                                            <%} %>
+                                            <%}
+                                                }%>
                                         </tr>
                                     </thead>
                                     <tbody>
