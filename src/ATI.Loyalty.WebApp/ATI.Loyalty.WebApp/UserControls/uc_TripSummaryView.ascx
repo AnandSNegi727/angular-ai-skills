@@ -107,7 +107,7 @@
                         </div>
                         <div id="dvProperty" class="col-3 col-md-3">
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
-                            <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%"></asp:ListBox>
+                            <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width"></asp:ListBox>
                         </div>
                         <div class="col-1 col-md-1 pt-3 mt-1">
                             <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
