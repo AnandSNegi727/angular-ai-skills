@@ -14,9 +14,6 @@ using BUSINESS.ExtendedBucketModels;
 using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using System.Web.UI;
 using CommonShared = ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Business.Manager.Interface;
-using ATI.Loyalty.Common.Shared.Constants.Configuration;
-using ATI.Loyalty.Common.Business.Utilities;
 
 namespace ATI.Loyalty.WebApp.UserControls
 {
@@ -25,12 +22,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         public char TripPrdAttributeType { get; set; }
         public bool ShowPropertyRatingPanel { get; set; } = true;
 
-        private readonly ICacheUtil _cacheUtil;
-
-        public uc_ComparisonPeriods()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
         protected void Page_Load(object sender, EventArgs e)
         {
             if(!IsPostBack)
@@ -416,7 +407,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                 if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
                 {
-                    _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryView);
                     List<TripConfigurationSetting> properties = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.PropertySettingKey)).ToList();
                     List<TripConfigurationSetting> ratings = (tripSummaryView.TripConfigurationSettings?.Where(x => x.SettingKey == AppConstants.RatingSettingKey)).ToList();
                     List<TripPeriodMappingAttributeValues> periodAttributes = tripSummaryView.PeriodAttributeValues.OrderBy(x => x.SortOrder).ToList();
