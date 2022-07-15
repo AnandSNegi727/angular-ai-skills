@@ -1441,7 +1441,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             CommonShared.LoggingManager.WriteInfo("Fetching player trip summary data from API");
             try
             {
-                if (PlayerTripSummary == null || PlayerTripSummary.Count == 0 || isCustomSearch)
+                if (PlayerTripSummary.IsNullOrEmpty() || isCustomSearch)
                 {
                     TripDataSearchOption tripDataSearchOption = GetTripSearchOption(fromDate, toDate);
                     PlayerTripSummary = ApiHelper.RestApiAccess.GetPlayerTripSummary(tripDataSearchOption).ToList();
