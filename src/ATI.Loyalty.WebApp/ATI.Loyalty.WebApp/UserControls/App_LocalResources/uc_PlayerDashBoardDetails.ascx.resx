@@ -117,10 +117,25 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CURRENT_TIER" xml:space="preserve">
+    <value>Current Tier: </value>
+  </data>
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
   </data>
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
+  </data>
+  <data name="POINTS_TO_EARN_NEXT_TIER" xml:space="preserve">
+    <value>Points to Earn Next Tier </value>
+  </data>
+  <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
+    <value>Points to Retain Tier </value>
+  </data>
+  <data name="TIER_POINTS" xml:space="preserve">
+    <value>Tier Points </value>
+  </data>
+  <data name="VIEW_TIER_DETAILS" xml:space="preserve">
+    <value>View Tier Details</value>
   </data>
 </root>
