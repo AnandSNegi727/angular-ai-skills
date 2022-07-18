@@ -66,7 +66,6 @@
 
                         <div id="dbTripTabs" class="row form-group displayNone">
                             <div class="col-4 col-md-4">
-                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" Visible="false" />
                             </div>
                             <div class="col-4 col-md-4">
                                 <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="<%$Resources:EXPORT%>" />
@@ -80,7 +79,7 @@
                                 </asp:DropDownList>
                             </div>
 
-                            <div class="col-2 col-md-2 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
+                            <div class="col-1 col-md-1 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
                             </div>
 
@@ -93,16 +92,23 @@
                                 <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY%>"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
-                            <div class="col-1 col-md-1 pt-3 mt-1">
-                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" Width="100px" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
-                            </div>
-                            <div class="col-2 col-md-2 p-3 displayNone">
-                                <div class="btn-group btn-group-sm p-1">
-                                    <button type="button" class="btn btn-secondary displayNone">
-                                        <i id="btnSearchIcon" class="fa fa-chevron-circle-right"></i>
-                                    </button>
+
+                            <div class="col col-md">
+                                <div class="row">
+                                    <div class="col-3 col-md-3 pt-3 mt-1">
+                                        <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" Width="100%" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
+                                    </div>
+
+                                    <div class="col-3 col-md-3 pt-3 mt-1" id="dvTripData" runat="server">
+                                        <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Width="100%" Text="Trip Data" OnClick="BtnTripData_Click" />
+                                    </div>
+
+                                    <div class="col-4 col-md-4 pt-3 mt-1" id="dvTripSaveSettings" runat="server">
+                                        <asp:Button ID="btnTripSave" Width="120%" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" />
+                                    </div>
                                 </div>
                             </div>
+
                         </div>
 
                         <div id="dvMessage" runat="server" class="row">
@@ -112,9 +118,6 @@
                         </div>
 
                         <div id="divdbTripGraph">
-                            <div style="overflow: hidden;" id="DivHeaderRow">
-                            </div>
-
                             <div style="overflow: scroll; height: 350px" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
@@ -324,8 +327,6 @@
         });
     });
 
-
-
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
         headerHeight = $(".MyHeaderCSS").height();
@@ -381,7 +382,6 @@
         document.getElementById('DivHeaderRow').scrollLeft = Scrollablediv.scrollLeft;
         document.getElementById('DivFooterRow').scrollLeft = Scrollablediv.scrollLeft;
     }
-
 
     function ShowProgressBar() {
         document.getElementById('dvProgressBar').style.visibility = 'visible';

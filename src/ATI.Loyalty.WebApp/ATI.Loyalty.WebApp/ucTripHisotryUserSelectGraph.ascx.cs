@@ -152,6 +152,8 @@ namespace ATI.Loyalty.WebApp
 
         GroupPermissionInfo objGroupPermission;
 
+        private int SessionUserId => Convert.ToInt32(Session["LoginUserId"]);
+
         #endregion
 
         public ucTripHisotryUserSelectGraph()
@@ -258,11 +260,11 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                if (_propertyGroups == null || _propertyGroups.Count() == 0)
+                if (_propertyGroups.IsNullOrEmpty())
                 {
                     _propertyGroups = ApiHelper.RestApiAccess.GetAllPropertyGroups(true);
                 }
-                List<PropertyGroups> propertyGroups = _propertyGroups.Where(p => p.Active).ToList();
+                List<PropertyGroups> propertyGroups = _propertyGroups?.Where(p => p.Active).ToList();
 
                 ddlProperty.Items.Clear();
                 if (propertyGroups != null && propertyGroups.Count != 0)
@@ -458,8 +460,20 @@ namespace ATI.Loyalty.WebApp
             return propertyList;
         }
 
-        // TODO : we have another PBI to save user specific setting 
-        protected void btnTripSave_click(object sender, EventArgs e)
+        protected void BtnTripData_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Trip Data";
+            string pageName = "TripData";
+            string popupHeight = "400px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripDataPointType=d','','','lg','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+
+        protected void BtnTripSave_click(object sender, EventArgs e)
         {
             TripManager objTripManager = new TripManager();
 
@@ -685,8 +699,10 @@ namespace ATI.Loyalty.WebApp
 
         private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
         {
-            decimal buyIn = IsBuyInExist() ? tripDetail.Sum(t => t.BuyIn) ?? 0 : 0;
-            decimal coinIn = IsCoinInExist() ? tripDetail.Sum(t => t.CoinIn) ?? 0 : 0;
+            bool isBuyInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.BUY_IN);
+            bool isCoinInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.COIN_IN);
+            decimal buyIn = isBuyInExist ? tripDetail.Sum(t => t.BuyIn) ?? 0 : 0;
+            decimal coinIn = isCoinInExist ? tripDetail.Sum(t => t.CoinIn) ?? 0 : 0;
             return FormatUtility.GetFormattedAmount(String.Empty, (buyIn + coinIn), PrecisionValue);
         }
 
@@ -1224,5 +1240,52 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        #region // Save Search Settings 
+
+        // 
+        private TripDetailedView CreateTripDetailData()
+        {
+            TripDetailedView tripDetailedView = new TripDetailedView();
+            try
+            {
+                tripDetailedView.UserID = SessionUserId;
+                tripDetailedView.TripConfigurationSettings = GetTripConfigurationSetting(GetSelectedPropertyGroups(), GetSelectedRatingTypes());
+                tripDetailedView.PeriodAttributeValues = GetTripPeriodAttributes();
+                tripDetailedView.DataPointAttributeValues = GetTripDataPointAttributes();
+                tripDetailedView.CreatedBy = SessionUserId;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+            return tripDetailedView;
+        }
+
+        private object GetSelectedRatingTypes()
+        {
+            throw new NotImplementedException();
+        }
+
+        private object GetSelectedPropertyGroups()
+        {
+            throw new NotImplementedException();
+        }
+
+        private List<TripDataPointUserAttributeMapping> GetTripDataPointAttributes()
+        {
+            throw new NotImplementedException();
+        }
+
+        private List<TripPeriodMappingAttributeValues> GetTripPeriodAttributes()
+        {
+            throw new NotImplementedException();
+        }
+
+        private List<TripConfigurationSetting> GetTripConfigurationSetting(object value1, object value2)
+        {
+            throw new NotImplementedException();
+        }
+
+        #endregion
     }
 }

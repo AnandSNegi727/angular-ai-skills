@@ -101,6 +101,11 @@
                     </div>
                 </div>
             </div>
+            <div class="row">
+                <div class =" col col-md">
+                    <asp:Button ID="btnSaveDataPoint" runat="server" Text="Save" CssClass="btn btn-sm btn-info" Width="60px"/>
+                </div>
+            </div>
         </div>
     </form>
 

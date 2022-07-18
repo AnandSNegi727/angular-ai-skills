@@ -13,13 +13,13 @@ namespace ATI.Loyalty.WebApp
     public partial class TripData : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
-        {            
-            string TripDataPointType = "0";
-            if (Session["TripDataPointType"] != null && !string.IsNullOrEmpty(Session["TripDataPointType"].ToString()))
+        {
+            if (Request.QueryString != null
+                && Request.QueryString["tripDataPointType"] != null
+                && Char.TryParse(Request.QueryString["tripDataPointType"].ToString(), out char dataPointType))
             {
-                TripDataPointType = Session["TripDataPointType"].ToString();
+                ucTripDataPoints.TripDataPointType = dataPointType;
             }
-            ucTripDataPoints.TripDataPointType = char.Parse(TripDataPointType);
         }
     }
 }
