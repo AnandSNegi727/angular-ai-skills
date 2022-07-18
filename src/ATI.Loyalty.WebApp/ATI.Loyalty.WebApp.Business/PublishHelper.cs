@@ -91,7 +91,7 @@ namespace BUSINESS
             return restApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
         }
 
-        public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
+        public void PublishMessageToOutbound(DataSet ds,string universalPlayerId, long? sessionUserId)
         {
             List<string> cacheKeys = new List<string>();
             var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
@@ -121,20 +121,16 @@ namespace BUSINESS
                 {
                     transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                 }
-                if(transactionObject.PlayerID.HasValue)
-                {
-                    string universalPlayerID = PlayerDAL.GetUniversalPlayerID(transactionObject.PlayerID.Value);
-                    cacheKeys.Add(universalPlayerID + "- PlayerInfo");
+                if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase) && !string.IsNullOrEmpty(universalPlayerId))
+                { 
+                    cacheKeys.Add(universalPlayerId + "- PlayerInfo");
+                    restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
                 }
                
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();
                 restApiAccessLayer.PostPublisherMessage(transactionObject,routingKey , ((TransactionType)transactionObject.OutboundTransactionTypeID).ToTransactionString());
-            }
-            if (cacheKeys != null && cacheKeys.Count > 0)
-            {
-                restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
             }
         }
 
