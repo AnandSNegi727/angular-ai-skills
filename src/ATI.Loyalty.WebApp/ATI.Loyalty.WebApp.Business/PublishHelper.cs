@@ -123,7 +123,7 @@ namespace BUSINESS
                 }
                 if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase) && !string.IsNullOrEmpty(universalPlayerId))
                 { 
-                    cacheKeys.Add(universalPlayerId + "- PlayerInfo");
+                    cacheKeys.Add(universalPlayerId + "-PlayerInfo");
                     restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
                 }
                
