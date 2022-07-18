@@ -1371,31 +1371,28 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataTable playerTripDT, string tripDataPointName, string columnHeader)
         {
             List<RatingType> selectedRatings = GetSelectedRatingTypes();
-
-            if (selectedRatings.Count > ratingWisePlayerDetails.Count)
+                        
+            List<RatingType> intersectedRatingTypes = selectedRatings
+                .Where(p => !ratingWisePlayerDetails
+                .Any(p2 => p2.Key == p.RatingTypeName))
+                .ToList();
+            DataRow[] foundRow = null;
+            foreach (var item in intersectedRatingTypes)
             {
-                List<RatingType> intersectedRatingTypes = selectedRatings
-                    .Where(p => !ratingWisePlayerDetails
-                    .Any(p2 => p2.Key == p.RatingTypeName))
-                    .ToList();
-                DataRow[] foundRow = null;
-                foreach (var item in intersectedRatingTypes)
+                foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
+                if (foundRow != null && foundRow.Length > 0)
                 {
-                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                    if (foundRow != null && foundRow.Length > 0)
-                    {
-                        foundRow[0][columnHeader] = 0;
-                    }
-                    else
-                    {
-                        DataRow dataRow = playerTripDT.NewRow();
-                        dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
-                        dataRow[AppConstants.TYPE] = tripDataPointName;
-                        dataRow[columnHeader] = 0;
-                        playerTripDT.Rows.Add(dataRow);
-                    }
+                    foundRow[0][columnHeader] = 0;
                 }
-            }            
+                else
+                {
+                    DataRow dataRow = playerTripDT.NewRow();
+                    dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
+                    dataRow[AppConstants.TYPE] = tripDataPointName;
+                    dataRow[columnHeader] = 0;
+                    playerTripDT.Rows.Add(dataRow);
+                }
+            }                      
         }
 
         #endregion
