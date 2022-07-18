@@ -422,7 +422,7 @@ namespace ATI.Loyalty.WebApp
 
                     AccessControlManager objAccessControlManager = new AccessControlManager();
                     AdGroupSites = objAccessControlManager.getSitesforAdGroupAsCSV(string.Empty, adsgroup);
-                    Session["ADGroupList"] = adsgroup;
+                    ViewState["ADGroupList"] = adsgroup;
 
                     ViewState["password1"] = TxtAuthorisationPwd.Text.Trim();
                     LoginName = objUserSessionInfo.Userid;
