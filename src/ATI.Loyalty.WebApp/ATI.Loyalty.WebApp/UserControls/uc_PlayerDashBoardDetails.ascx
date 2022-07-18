@@ -95,7 +95,7 @@
                                         <div class="card card-widget">
                                             <div class="card-header">
                                                 <asp:DropDownList ID="ddlPlayerInfo" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerInfo_SelectedIndexChanged">
-                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>
+                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>  
                                                     <asp:ListItem Text="Tier Info" Value="2"></asp:ListItem>
                                                     <asp:ListItem Text="Player Images" Value="3"></asp:ListItem>
                                                     <%--<asp:ListItem Text="Achievers" Value="4"></asp:ListItem>--%> <%--Bug 475327: PO's UI Feedback -2--%>
@@ -149,30 +149,45 @@
                                                                 </p>
                                                             </div>
                                                         </div>
+
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Current Tier Image: </b>
+                                                                    <b><%=Localize("CURRENT_TIER") %></b>
+                                                                    <asp:LinkButton ID="lbViewTierDetails" runat="server" Font-Underline="true" OnClick="lbViewTierDetails_Click" Font-Italic="true" Text="<%$ Resources: VIEW_TIER_DETAILS %>">                                                                       
+                                                                    </asp:LinkButton>                                                                                                                                                                                                               
                                                                 </p>
                                                             </div>
                                                             <div class="col-6 col-sm-6">
-                                                                <asp:PlaceHolder ID="pnlExpiration" runat="server">
-                                                                    <p class="text-muted text-sm">
-                                                                        <b>Tier Expiration: </b>
-                                                                        <asp:Label ID="lblTierExpiration" runat="server" />
-                                                                    </p>
-                                                                </asp:PlaceHolder>
+                                                                <p class="text-muted text-sm">
+                                                                    <b><%=Localize("TIER_POINTS") %></b>
+                                                                    <asp:Label ID="lblTierPoints" runat="server" />
+                                                                </p>
                                                             </div>
                                                         </div>
+
+                                                        
                                                         <div class="row">
                                                             <div class="col-6 col-sm-6">
                                                                 <asp:Image ID="imgTierImage" runat="server" Height="75px" Width="145px" />
                                                             </div>
-                                                               <div class="col-6 col-sm-6">
+
+                                                            <div class="col-6 col-sm-6">
+
+                                                               <div class="row-6 row-sm-6">
                                                                 <p class="text-muted text-sm">
-                                                                    <b>Occupation: </b>
-                                                                    <asp:Label ID="lblOccupation" runat="server" />
+                                                                    <b><%=Localize("POINTS_TO_RETAIN_TIER") %></b>
+                                                                    <asp:Label ID="lblPointsToRetainTier" runat="server" />
                                                                 </p>
+                                                            </div>   
+
+                                                               <div class="row-6 row-sm-6">
+                                                                <p class="text-muted text-sm">
+                                                                    <b><%=Localize("POINTS_TO_EARN_NEXT_TIER") %></b>
+                                                                    <asp:Label ID="lblPointsToEarnNextTier" runat="server" />
+                                                                </p>
+                                                            </div>
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -183,7 +198,6 @@
                                                 <asp:Panel ID="pnlClubInfo" runat="server" Visible="false" CssClass="row">
                                                     <div class="col-sm-6 col-md-6">
                                                         <asp:Image ID="ImgCrntTier" Height="80px" Width="150px" runat="server" />
-
                                                         <p class="text-muted text-sm">
                                                             <b>Current <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
                                                             <asp:Label ID="lblcrntTier" runat="server"></asp:Label>
@@ -470,91 +484,7 @@
                         </div>
 
                         <div class="row" style="display:none">
-                            <div class="col-md-6 col-6">
-                                <div class="card card-widget">
-                                    <div class="card-header">
-                                        <h3 class="card-title">Tier Info</h3>
-                                        <div class="card-tools">
-                                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                                <i class="fas fa-expand"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <asp:UpdatePanel ID="updTierInfo" runat="server">
-                                        <ContentTemplate>
-                                            <div class="card-body tierinfo">
-
-                                                <dl>
-                                                    <dt>PROGRESS</dt>
-                                                </dl>
-                                                <dl class="row">
-                                                    <dt class="col-sm-4">Current Tier 
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblCurrentTier" runat="server" Text="" />
-                                                    </dd>
-                                                    <dt class="col-sm-4">Tier Points
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblCurrentTierPoints" runat="server" Text="" />
-                                                    </dd>
-                                                    <dt class="col-sm-4">Points to Retain Tier 
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblPointsToRetainTier" runat="server" Text="" />
-                                                    </dd>
-                                                </dl>
-
-                                                <dl class="row">
-                                                    <dt class="col-sm-4">Next Tier 
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblNextTierName" runat="server" Text="" />
-                                                    </dd>
-                                                    <dt class="col-sm-4">Points Required 
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblTierPointsRequired" runat="server" Text="" />
-                                                    </dd>
-                                                    <dt class="col-sm-4">Points to Earn Next Tier
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblPointsToEarnNextTier" runat="server" Text="" />
-                                                    </dd>
-
-                                                </dl>
-                                                <dl>
-                                                    <dt>NEXT SCHEDULED EXPIRATIONS
-                                                    </dt>
-                                                </dl>
-                                                <dl class="row">
-                                                    <dt class="col-sm-4">Next Tier Expiration 
-                                                    </dt>
-                                                    <dd class="col-sm-8">
-                                                        <asp:Label ID="lblNextTierExpiration" runat="server" Text="" />
-                                                    </dd>
-                                                </dl>
-                                                <dl class="row">
-                                                    <dt class="col-sm-6">Next Tier Points Expiration 
-                                                    </dt>
-                                                    <dd class="col-sm-6">
-                                                        <asp:Label ID="lblNextTierPointsExpiration" runat="server" Text="" />
-
-                                                    </dd>
-                                                </dl>
-                                            </div>
-
-                                            <div class="card-footer">
-                                                <div class="text-right">
-                                                    <asp:Button ID="btnViewTierHistory" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnViewTierHistory_Click" Text="View Tier History" />
-                                                </div>
-                                            </div>
-
-                                        </ContentTemplate>
-                                    </asp:UpdatePanel>
-                                </div>
-                            </div>
-                            <div class="col-md-6 col-6">
+                        <div class="col-md-6 col-6">
                                 <asp:UpdatePanel ID="updTheoWin" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="card card-widget">
