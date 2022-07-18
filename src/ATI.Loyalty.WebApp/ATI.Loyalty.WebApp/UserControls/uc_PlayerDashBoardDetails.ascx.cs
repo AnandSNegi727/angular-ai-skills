@@ -379,6 +379,8 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string HOSTS = "Hosts";
         private const string MERGE_ERROR_FLAG_MESSAGE_KEY = "MergeErrorFlagMessage";
         private const string TIER_SUMMARY = "Tier Summary";
+        private const string TIER_SUMMARY_PAGE_NAME = "ViewTierInformation_Popup";
+        private const string TIER_SUMMARY_POPUP_HEIGHT = "400px";
         #endregion
 
         private List<BucketViewInfo> BucketViewCollection => GetBucketViewInfo();
@@ -3789,8 +3791,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                 && (Session["DisableotherFunctionsEditPatron"] == null))
                 {
                     string popupHeaderTitle = TIER_SUMMARY;
-                    string pageName = "ViewTierInformation_Popup";
-                    string popupHeight = "400px";
+                    string pageName = TIER_SUMMARY_PAGE_NAME;
+                    string popupHeight = TIER_SUMMARY_POPUP_HEIGHT;
 
                     StringBuilder jsScriptBuilder = new StringBuilder();
                     jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
