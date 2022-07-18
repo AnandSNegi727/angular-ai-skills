@@ -127,13 +127,13 @@
     <value>Player Archival Status</value>
   </data>
   <data name="POINTS_TO_EARN_NEXT_TIER" xml:space="preserve">
-    <value>Points to Earn Next Tier </value>
+    <value>Points to Earn Next Tier: </value>
   </data>
   <data name="POINTS_TO_RETAIN_TIER" xml:space="preserve">
-    <value>Points to Retain Tier </value>
+    <value>Points to Retain Tier: </value>
   </data>
   <data name="TIER_POINTS" xml:space="preserve">
-    <value>Tier Points </value>
+    <value>Tier Points: </value>
   </data>
   <data name="VIEW_TIER_DETAILS" xml:space="preserve">
     <value>View Tier Details</value>
