@@ -1855,7 +1855,7 @@ namespace BUSINESS.SyncPlayer
                 }
                 if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase) && !string.IsNullOrEmpty(universalPlayerId))
                 {
-                    cacheKeys.Add(universalPlayerId + "-PlayerInfo");
+                    cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
                 }
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
