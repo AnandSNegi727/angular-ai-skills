@@ -187,16 +187,15 @@
                                                         </td>
                                                     </tr>
 
-                                                    <%  foreach (var dataPoints in _tripCardDetails.TripRatingPoint)
+                                                    <%  foreach (var dataPoints in _tripCardDetails.TripDataPoints)
                                                         { %>
                                                     <tr>
                                                         <td class="nv-link"><%: dataPoints.Name %></td>
                                                         <%
-                                                            decimal dtValue = Convert.ToDecimal(dataPoints.Value);
-                                                            if (Math.Sign(dtValue).Equals(-1))
+                                                            if (dataPoints.Value.StartsWith("(") && dataPoints.Value.EndsWith(")"))
                                                             { %>
 
-                                                        <td style="color: red;"><%: GetFormatedString(dtValue,dataPoints.CurrencySymbol) %></td>
+                                                        <td style="color: red;"><%: dataPoints.Value %></td>
                                                         <% }
                                                             else
                                                             { %>

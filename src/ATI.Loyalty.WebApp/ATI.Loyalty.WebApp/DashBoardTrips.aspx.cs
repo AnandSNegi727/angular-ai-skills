@@ -31,6 +31,8 @@ namespace ATI.Loyalty.WebApp
         private const string STARTDATETIME = "Start Date Time";
         private const string TRANDATETIME = "Transaction Date Time";
         private const string RATINGDATADESC = "Rating ID DESC";
+        private const string NOOFRATINGDT = "NumberofRatedDays";
+        private const string TIMEPLAYEDDT = "TimePlayed";
 
 
         readonly TripManager objTripManager = new TripManager();
@@ -106,7 +108,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         protected void lnkSearch_Click(object sender, EventArgs e)
-        {   
+        {
             //TODO
             //SearchTripsAndTripRatings();
         }
@@ -157,7 +159,7 @@ namespace ATI.Loyalty.WebApp
             return isNumeric ? Convert.ToDecimal(decimalNo) : Convert.ToDecimal(decimalNo.Remove(0, 1));
         }
 
-        protected string GetFormatedString(decimal amount, string currency)
+        protected string GetFormatedString(decimal amount, string currency = "$")
         {
             bool isNegative = amount < 0;
 
@@ -204,11 +206,45 @@ namespace ATI.Loyalty.WebApp
                         List<TripCard> tripCardDetails = ConversionHelper.ConvertDataTableToList<TripCard>(dataset.Tables[0]);
                         List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[1]);
 
+                        List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
+
+                        foreach (var dtValue in ratingDataPoints)
+                        {
+                            if (dtValue.Name.IsIn(NOOFRATINGDT, TIMEPLAYEDDT))
+                            {
+                                ratingDatas.Add(new RatingDataPoints()
+                                {
+                                    Name = dtValue.Name,
+                                    Value = dtValue.Value
+                                });
+                            }
+                            else
+                            {
+                                decimal negativeVal = Convert.ToDecimal(dtValue.Value);
+                                if (Math.Sign(negativeVal).Equals(-1))
+                                {
+                                    ratingDatas.Add(new RatingDataPoints()
+                                    {
+                                        Name = dtValue.Name,
+                                        Value = GetFormatedString(negativeVal)
+                                    });
+                                }
+                                else
+                                {
+                                    ratingDatas.Add(new RatingDataPoints()
+                                    {
+                                        Name = dtValue.Name,
+                                        Value = $"${dtValue.Value}"
+                                    });
+                                }
+                            }
+                        }
+
 
                         TripCardDetails cardDetails = new TripCardDetails()
                         {
                             TripCardData = tripCardDetails,
-                            TripRatingPoint = ratingDataPoints.OrderBy(x => x.Name).ToList(),
+                            TripDataPoints = ratingDatas.OrderBy(x => x.Name).ToList(),
                         };
 
                         _tripCardDetails = cardDetails;
@@ -256,7 +292,7 @@ namespace ATI.Loyalty.WebApp
                                         {
                                             string negativeVal = row[column].ToString();
                                             negativeVal = negativeVal.Replace("-", string.Empty);
-                                            ratings.HeaderValue= $"({negativeVal})";
+                                            ratings.HeaderValue = $"({negativeVal})";
                                         }
                                         else
                                         {
@@ -501,6 +537,8 @@ namespace ATI.Loyalty.WebApp
                 lblFrstTrp.Attributes.Add("class", "btn paging-bg");
                 lblLstTrp.Attributes.Add("class", "btn paging-bg");
             }
+            if (ddlPaging.SelectedIndex == 0)
+                btnFirstTrp_Click(null, null);
         }
 
         #endregion

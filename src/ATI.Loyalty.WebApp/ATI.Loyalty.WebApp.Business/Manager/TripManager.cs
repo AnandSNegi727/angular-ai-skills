@@ -292,7 +292,7 @@ namespace ATI.Loyalty.WebApp.Business
     public class TripCardDetails
     {
         public List<TripCard> TripCardData { get; set; }
-        public List<RatingDataPoints> TripRatingPoint { get; set; }
+        public List<RatingDataPoints> TripDataPoints { get; set; }
 
     }
 
