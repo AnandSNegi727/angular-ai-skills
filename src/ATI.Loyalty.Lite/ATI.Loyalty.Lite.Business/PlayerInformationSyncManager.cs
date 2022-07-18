@@ -108,7 +108,7 @@ namespace ATI.Loyalty.Lite.Business
                     {
                         //Sending 0 propertyID so that it can send the request to own CMS as well
                         SyncPlayerData syncPlayer = new SyncPlayerData(playerId, universalPlayerId, "", transEmployee, 0, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged);
-                        syncPlayer.SyncPlayer(userId);
+                        syncPlayer.SyncPlayer(userId,universalPlayerId);
                     }
                     catch (Exception ex)
                     {
@@ -147,7 +147,7 @@ namespace ATI.Loyalty.Lite.Business
                     {
                         //Sending 0 propertyID so that it can send the request to own CMS as well
                         SyncPlayerData syncPlayer = new SyncPlayerData(playerId, universalPlayerId, "", transEmployee, 0, profileChanged, addressChanged, emailChanged, identChanged, stopChanged, phoneChanged, clubChanged);
-                        syncPlayer.SyncPlayerPin(PlayerPin, DefaultPropId,userId);
+                        syncPlayer.SyncPlayerPin(PlayerPin, DefaultPropId, userId, universalPlayerId);
                     }
                     catch (Exception ex)
                     {

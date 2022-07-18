@@ -33,6 +33,7 @@ namespace BUSINESS.SyncPlayer
         /// </summary>
         private PennUnivDBDB db = new PennUnivDBDB();
         private IExclusionManager _exclusionManager = new ExclusionManager(GlobalConstants.PennDB);
+        private const string PlayerInfo = "PlayerInfo";
 
         /// <summary>
         /// The property identifier
@@ -132,7 +133,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void SyncPlayer(long userId)
+        public void SyncPlayer(long userId,string universalPlayerId)
         {
             try
             {
@@ -162,7 +163,7 @@ namespace BUSINESS.SyncPlayer
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                         DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(property.PropertyID));
-                        PostPublisherMessage(ds, userId);
+                        PostPublisherMessage(ds, userId, universalPlayerId);
                     }
                     catch (Exception ex)
                     {
@@ -183,7 +184,7 @@ namespace BUSINESS.SyncPlayer
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                         DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(property.PropertyID));
-                        PostPublisherMessage(ds,userId);
+                        PostPublisherMessage(ds,userId, string.Empty);
                     }
                     catch (Exception ex)
                     {
@@ -220,7 +221,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void EnrollForeignPlayer(long pushEnrollmentPropertyId,long userId, long? sourceProperty = null)
+        public void EnrollForeignPlayer(long pushEnrollmentPropertyId,long userId,string universalPlayerId, long? sourceProperty = null)
         {
             try
             {
@@ -286,29 +287,29 @@ namespace BUSINESS.SyncPlayer
                             var s2smessage126Enroll = ToPlayerEnrollmentS2SMessage126(playerObj, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126Enroll, S2SVersion.S2S126);
                            DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
-                            PostPublisherMessage(ds,userId);
+                            PostPublisherMessage(ds,userId, string.Empty);
 
                             var s2smessage126 = ToPlayerUpdateS2SMessage126(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                            DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
-                            PostPublisherMessage(dsNew,userId);
+                            PostPublisherMessage(dsNew,userId, universalPlayerId);
                         }
                         else
                         {
                             var s2smessage151Enroll = ToPlayerEnrollmentS2SMessage151(playerObj, playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyAddPlayerRequest.s2sMessage>(s2smessage151Enroll, S2SVersion.S2S151);
                           DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
-                            PostPublisherMessage(ds,userId);
+                            PostPublisherMessage(ds,userId, string.Empty);
 
                             var s2smessage151 = ToPlayerUpdateS2SMessage151(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                            DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(playerObj.PropertyID));
-                            PostPublisherMessage(dsNew,userId);
+                            PostPublisherMessage(dsNew,userId, string.Empty);
                         }
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId,universalPlayerId, true);
                         }
                     }
                 }
@@ -875,7 +876,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void SyncPlayerPin(string pin, long sourcePropertyId,long userId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(string pin, long sourcePropertyId,long userId,string universalPlayerId, bool isForeignEnrollment = false)
         {
             long messageId = 0;
 
@@ -933,7 +934,7 @@ namespace BUSINESS.SyncPlayer
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
 
                 DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, propertyforpin.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(propertyforpin.PropertyID));
-                PostPublisherMessage(dsNew,userId);
+                PostPublisherMessage(dsNew,userId, universalPlayerId);
             }
 
             foreach (UC_X_Property propertyforpin in otherBallyPropertyList)
@@ -943,7 +944,7 @@ namespace BUSINESS.SyncPlayer
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
 
                 DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, propertyforpin.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.OasisLoyaltyLiteApp, null, null, "N", PUSHPropertyMODValue(propertyforpin.PropertyID));
-                PostPublisherMessage(dsNew,userId);
+                PostPublisherMessage(dsNew,userId, string.Empty);
             }
         }
 
@@ -1823,10 +1824,12 @@ namespace BUSINESS.SyncPlayer
 
         }
 
-        private void PostPublisherMessage(DataSet ds, long? sessionUserId)
-        {         
+        private void PostPublisherMessage(DataSet ds, long? sessionUserId,string universalPlayerId)
+        {
+           
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
+                List<string> cacheKeys = new List<string>();
                 string routingKey = BusConstant.RoutingKey.OutboundMessage;
                 UC_ST_OutboundTransaction transactionObject = new UC_ST_OutboundTransaction();
                 transactionObject.MessageID = Convert.ToInt64(ds.Tables[0].Rows[i]["MessageID"]);
@@ -1849,6 +1852,11 @@ namespace BUSINESS.SyncPlayer
                 if (!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
                 {
                     transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
+                }
+                if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase))
+                {
+                    cacheKeys.Add(universalPlayerId + "-PlayerInfo");
+                    AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
                 }
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
