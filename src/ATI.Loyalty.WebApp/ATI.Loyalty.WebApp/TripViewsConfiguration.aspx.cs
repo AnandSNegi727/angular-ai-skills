@@ -15,6 +15,8 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using CommonShared = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Utilities;
 
 
 namespace ATI.Loyalty.WebApp
@@ -25,6 +27,8 @@ namespace ATI.Loyalty.WebApp
 
         private GroupPermissionInfo groupPermission = null;
 
+        private readonly ICacheUtil _cacheUtil;
+
         private int SessionUserId
         {
             get
@@ -34,6 +38,11 @@ namespace ATI.Loyalty.WebApp
         }
 
         #endregion
+
+        public TripViewsConfiguration()
+        {
+            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -61,6 +70,7 @@ namespace ATI.Loyalty.WebApp
                     if (IsTripConfigurationChanged(tripSummaryView))
                     {
                         ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
+                        _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryView);
                         ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
                     }
                     else

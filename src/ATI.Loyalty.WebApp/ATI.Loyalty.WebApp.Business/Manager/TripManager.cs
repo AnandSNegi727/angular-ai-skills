@@ -45,17 +45,6 @@ namespace ATI.Loyalty.WebApp.Business
         #region  GETTRIPHISTORYDETAILS 
 
         /// <summary>
-        /// Gets the trips details.
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="user">The user.</param>
-        /// <returns></returns>
-        public DataSet GetTripsDetails(int playerID, string user)
-        {
-            return _tripDal.GetTripsDetails(playerID, user);
-        }
-
-        /// <summary>
         /// Usps the uc pl trip history trips.
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
