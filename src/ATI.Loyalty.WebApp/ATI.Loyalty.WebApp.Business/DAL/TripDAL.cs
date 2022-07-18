@@ -163,7 +163,7 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
+        public DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<Properties> propertyIds, List<RatingIds> dataPoints)
         {
             DataSet dsTrip = new DataSet();
             string commandText = IsRatingCards ? "dbo.usp_UC_PL_TripHistory_TripRating" : "dbo.usp_TripDetailPlayerRatings_Sel";
@@ -183,18 +183,21 @@ namespace ATI.Loyalty.WebApp.Business
 
                         command.Parameters.Add(new SqlParameter { ParameterName = "@Properties", Value = propertyIds.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tProperties" });
 
+                       
+
                         if (IsRatingCards)
                         {
                             if (ratingId == 0)
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null});
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = null });
                             else
                                 command.Parameters.Add(new SqlParameter { ParameterName = "@RatingID", Value = ratingId, SqlDbType = SqlDbType.BigInt });
 
                             if (string.IsNullOrEmpty(gamingDate.ToString()))
-                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = null});
+                                command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = null });
                             else
                                 command.Parameters.Add(new SqlParameter { ParameterName = "@GameDate", Value = gamingDate, SqlDbType = SqlDbType.DateTime });
 
+                            //command.Parameters.Add(new SqlParameter { ParameterName = "@UseGamingDate ", Value = useGameDate, SqlDbType = SqlDbType.Bit });
 
                             command.Parameters.Add(new SqlParameter { ParameterName = "@RatingTypeID", Value = dataPoints.ToDataTable(), SqlDbType = SqlDbType.Structured, TypeName = "dbo.tRatingTypeID" });
                         }
