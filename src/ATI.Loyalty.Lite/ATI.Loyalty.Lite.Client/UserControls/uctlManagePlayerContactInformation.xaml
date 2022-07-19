@@ -178,8 +178,24 @@
                                         <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
                                     </ig:XamGrid.SelectionSettings>
                                     <ig:XamGrid.Columns>
-                                        <ig:TextColumn Key="EmailTypeDesc" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
-                                        <ig:TextColumn Key="EmailAddress" HeaderText="Email Address" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn Key="EmailTypeDesc" HeaderText="Type" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding EmailTypeDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn Key="EmailAddress" HeaderText="Email Address" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding EmailAddress}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
                                         <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -232,8 +248,24 @@
                                         <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
                                     </ig:XamGrid.SelectionSettings>
                                     <ig:XamGrid.Columns>
-                                        <ig:TextColumn Key="PhoneTypeDesc" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
-                                        <ig:TextColumn Key="FormattedPhoneNumber" HeaderText="Phone Number" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn Key="PhoneTypeDesc" HeaderText="Type" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding PhoneTypeDesc}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn Key="FormattedPhoneNumber" HeaderText="Phone Number" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding FormattedPhoneNumber}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
                                         <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn" >
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -285,8 +317,24 @@
                                         <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
                                     </ig:XamGrid.SelectionSettings>
                                     <ig:XamGrid.Columns>
-                                        <ig:TextColumn Key="Type" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
-                                        <ig:TextColumn Key="AccountIdentifier" HeaderText="Social Network Account" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn Key="Type" HeaderText="Type" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding Type}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn Key="AccountIdentifier" HeaderText="Social Network Account" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding AccountIdentifier}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
                                         <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
@@ -332,8 +380,24 @@
                                         <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
                                     </ig:XamGrid.SelectionSettings>
                                     <ig:XamGrid.Columns>
-                                        <ig:TextColumn Key="Type" HeaderText="Type" IsReadOnly="True"></ig:TextColumn>
-                                        <ig:TextColumn Key="FormattedPhoneNumber" HeaderText="SMS Account" IsReadOnly="True" Width="300"></ig:TextColumn>
+                                        <ig:TemplateColumn Key="Type" HeaderText="Type" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding Type}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
+                                        <ig:TemplateColumn Key="FormattedPhoneNumber" HeaderText="SMS Account" IsReadOnly="True">
+                                            <ig:TemplateColumn.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Width="60">
+                                                        <TextBlock Text="{Binding FormattedPhoneNumber}"></TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ig:TemplateColumn.ItemTemplate>
+                                        </ig:TemplateColumn>
                                         <ig:TemplateColumn HeaderText="Opt-In" Key="OptIn">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
