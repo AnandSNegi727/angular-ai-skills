@@ -27,7 +27,7 @@ namespace ATI.Loyalty.WebApp
 
         private GroupPermissionInfo groupPermission = null;
 
-        private readonly ICacheUtil _cacheUtil;
+        private ICacheUtil _cacheUtil;
 
         private int SessionUserId
         {
@@ -39,10 +39,7 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        public TripViewsConfiguration()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
+        
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,6 +50,10 @@ namespace ATI.Loyalty.WebApp
 
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
+                if (_cacheUtil == null)
+                {
+                    _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
+                }
             }
             else
             {
