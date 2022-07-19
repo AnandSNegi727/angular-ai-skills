@@ -2,6 +2,21 @@
     color: black;
     font-weight: 600;
 }
+.paging-bg {
+    background-color: #17a2b8;
+}
+
+    .paging-bg a {
+        color: #fff !important;
+    }
+
+.paging-active {
+    background-color: #1493C2;
+}
+
+    .paging-active a {
+        color: #fff;
+    }
 
 .trp-link {
     border: none;
