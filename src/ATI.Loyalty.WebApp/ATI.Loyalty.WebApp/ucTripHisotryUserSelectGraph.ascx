@@ -64,14 +64,6 @@
                             </div>
                         </div>
 
-                        <div id="dbTripTabs" class="row form-group displayNone">
-                            <div class="col-4 col-md-4">
-                            </div>
-                            <div class="col-4 col-md-4">
-                                <asp:Button ID="btnExport" runat="server" CssClass="btn btn-sm btn-info btn-block" OnClick="btnExport_Click" Text="<%$Resources:EXPORT%>" />
-                            </div>
-                        </div>
-
                         <div id="divdbTripDropDown" class="row mb-4">
                             <div class="col-2 col-md-2">
                                 <%= Localize("DATE_RANGE") %>

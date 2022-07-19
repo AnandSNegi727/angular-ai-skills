@@ -1,17 +1,20 @@
-﻿using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Business;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
+using ATI.Loyalty.WebApp.App_Constants;
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
+using CommonShared = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using System.Reflection;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class TripData : System.Web.UI.Page
     {
+        private const string SUCCESS = "SUCCESS";
+        private const string ERROR = "ERROR";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Request.QueryString != null
@@ -21,5 +24,59 @@ namespace ATI.Loyalty.WebApp
                 ucTripDataPoints.TripDataPointType = dataPointType;
             }
         }
+
+        protected void BtnSaveDataPoint_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var dataPoints = GetTripDataPointAttributes();
+                if (IsValidDataPoints(dataPoints))
+                {
+                    Session[AppConstants.TRIP_DATA_POINT] = dataPoints;
+                    ShowMessage(SUCCESS, "Data points saved successfully.");
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowMessage(ERROR, "Unable to save data points.");
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private void ShowMessage(string type, string message)
+        {
+            lblMessage.Text = message;
+            lblMessage.ForeColor = (type.Equals(ERROR)) ? System.Drawing.Color.Red : System.Drawing.Color.Green;
+        }
+
+        private List<TripDataPointUserAttributeMapping> GetTripDataPointAttributes()
+        {
+            List<TripDataPointUserAttributeMapping> lstTripDataPoints = new List<TripDataPointUserAttributeMapping>();
+            if (ucTripDataPoints.FindControl("lstDisplay") is ListBox lstBox && lstBox.Items.Count > 0)
+            {
+                for (byte i = 0; i < lstBox.Items.Count; i++)
+                {
+                    lstTripDataPoints.Add(new TripDataPointUserAttributeMapping
+                    {
+                        IsVisibleOnUI = true,
+                        SortOrder = (byte)(i + 1),
+                        TripDataPointID = Convert.ToByte(lstBox.Items[i].Value),
+                        TripDataPointType = CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER.ToString()
+                    });
+                }
+            }
+            return lstTripDataPoints;
+        }
+
+        private bool IsValidDataPoints(List<TripDataPointUserAttributeMapping> tripDataPointUserAttributes)
+        {
+            if (tripDataPointUserAttributes.IsNullOrEmpty())
+            {
+                ShowMessage(ERROR, "Please select at least one data point.");
+                return false;
+            }
+            return true;
+        }
+
     }
 }
