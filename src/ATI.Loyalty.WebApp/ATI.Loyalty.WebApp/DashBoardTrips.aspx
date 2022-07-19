@@ -102,210 +102,219 @@
         </div>
 
         <div id="dvTripPlayerRatings" runat="server" class="card-body" style="min-height: 680px;">
-            <%--<asp:UpdatePanel runat="server" ID="UpdPnlTripPlayerRatings">
-                <ContentTemplate>--%>
-            <div class="row form-group mt-3">
-                <div class="col col-md">
-                    <span>Trip Number</span>
-                    <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
-                </div>
-
-                <div class="col col-md">
-                    <span>Rating ID</span>
-                    <asp:TextBox ID="txtRatingId" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
-                </div>
-
-                <div class="col col-md">
-                    <span>Gaming Date</span>
-                    <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
-                        <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
-                        <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
-                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col col-md">
-                    <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
-                    <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
-                </div>
-
-                <div class="col col-md">
-                    <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
-                    <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
-                </div>
-
-                <div class="col-1 col-md-1 mt-3 pt-1">
-                    <asp:LinkButton runat="server" ID="lnkSearch" Text="Search" CssClass="btn btn-sm btn-info" OnClick="lnkSearch_Click"></asp:LinkButton>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-3 col-md-3">
-                    <div class="card card-info">
-                        <div class="card-header">
-                            <h3 class="card-title">Trip Details</h3>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                    <i class="fas fa-expand"></i>
-                                </button>
-                            </div>
+            <asp:UpdatePanel runat="server" ID="UpdPnlTripPlayerRatings">
+                <ContentTemplate>
+                    <div class="row form-group mt-3">
+                        <div class="col col-md">
+                            <span>Trip Number</span>
+                            <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
-                        <div class="card-body bal-body scroll-y" style="height: 556px; overflow-x: hidden;">
-                            <div class="row">
-                                <div class="col col-md">
-                                    <table class="table table-head-fixed text-nowrap" id="tbl-buckets">
-                                        <tbody class="tr-height">
-                                            <% if (_tripCardDetails != null)
-                                                {%>
-                                            <tr>
-                                                <td class="nv-link">Trip Number</td>
-                                                <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripNumber %></td>
-                                            </tr>
-                                            <tr>
-                                                <td class="nv-link">Trip Type</td>
-                                                <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripType %></td>
-                                            </tr>
-                                            <tr>
-                                                <td class="nv-link">Trip Status</td>
-                                                <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
-                                            </tr>
-                                            <tr>
-                                                <td class="nv-link">Properties</td>
-                                                <td>
-                                                    <table class="table table-head-fixed text-nowrap">
-                                                        <tbody class="tr-height">
-                                                            <%  foreach (var property in _tripCardDetails.TripCardData)
-                                                                { %>
-                                                            <tr>
-                                                                <td><%: property.PropertyName %></td>
-                                                            </tr>
-                                                            <%  } %>
-                                                        </tbody>
-                                                    </table>
-                                                </td>
-                                            </tr>
+                        <div class="col col-md">
+                            <span>Rating ID</span>
+                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                        </div>
 
-                                            <%  foreach (var dataPoints in _tripCardDetails.TripRatingPoint)
-                                                { %>
-                                            <tr>
-                                                <td class="nv-link"><%: dataPoints.Name %></td>
-                                                <%
-                                                    decimal dtValue = Convert.ToDecimal(dataPoints.Value);
-                                                    if (Math.Sign(dtValue).Equals(-1))
-                                                    { %>
-
-                                                <td style="color: red;"><%: GetFormatedString(dtValue) %></td>
-                                                <% }
-                                                    else
-                                                    { %>
-
-                                                <td><%: dataPoints.Value %></td>
-
-                                                <% }%>
-                                            </tr>
-                                            <%  } %>
-
-                                            <%}
-                                                else
-                                                { %>
-                                            <tr>
-                                                <td class="nv-link">No Data found.</td>
-                                            </tr>
-                                            <%}   %>
-                                        </tbody>
-                                    </table>
+                        <div class="col col-md">
+                            <span>Gaming Date</span>
+                            <div class="input-group date datePicker" id="gameDate" data-target-input="nearest">
+                                <asp:TextBox ID="txtGamingDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" MaxLength="10" AutoPostBack="false" data-target="#gameDate" />
+                                <div class="input-group-append" data-target="#gameDate" data-toggle="datetimepicker">
+                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="col-9 col-md-9">
-                    <div class="row form-group">
-                        <div class="col-12 col-md-12">
+                        <div class="col col-md">
+                            <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
+                            <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                        </div>
+
+                        <div class="col col-md">
+                            <asp:Label ID="lblRatingType" runat="server" Text="Rating Type"></asp:Label>
+                            <asp:ListBox ID="ddlRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                        </div>
+
+                        <div class="col-1 col-md-1 mt-3 pt-1">
+                            <asp:LinkButton runat="server" ID="lnkSearch" Text="Search" CssClass="btn btn-sm btn-info" OnClick="lnkSearch_Click"></asp:LinkButton>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-3 col-md-3">
                             <div class="card card-info">
                                 <div class="card-header">
-                                    <h3 class="card-title"><%: _allRatingData!=null? _allRatingData.Count : 0 %> Trip Ratings</h3>
+                                    <h3 class="card-title">Trip Details</h3>
                                     <div class="card-tools">
                                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                             <i class="fas fa-expand"></i>
                                         </button>
                                     </div>
                                 </div>
-                                <div class="card-body balinfo">
-                                    <% if (_allRatingData != null)
-                                        {%>
-                                    <%  int count = 0;
-                                        foreach (var ratingList in _allRatingData)
-                                        { %>
-                                    <%  count++;
-                                        if (count == 1)
-                                        {%>
-                                    <div class="row form-group">
-                                        <%}%>
-                                        <div class="col-3 col-md-3">
-                                            <div class="card shadow-lg scroll-y" style="height: 450px; overflow-x: hidden;">
-                                                <!-- /.card-header -->
-                                                <div class="card-body">
-                                                    <%
-                                                        foreach (var ratingItems in ratingList.AsEnumerable())
-                                                        {
-                                                    %>
-                                                    <div class="row">
-                                                        <div class="col-6 col-md-6">
-                                                            <span class="text-bold"><%: ratingItems.ElementAt(0).Value %></span>
-                                                        </div>
-                                                        <div class="col-6 col-md-6">
-                                                            <span><%: ratingItems.ElementAt(1).Value %></span>
-                                                        </div>
-                                                    </div>
-                                                    <% }
-                                                    %>
-                                                </div>
+
+                                <div class="card-body bal-body scroll-y" style="height: 556px; overflow-x: hidden;">
+                                    <div class="row">
+                                        <div class="col col-md">
+                                            <table class="table table-head-fixed text-nowrap" id="tbl-buckets">
+                                                <tbody class="tr-height">
+                                                    <% if (_tripCardDetails != null)
+                                                        {%>
+                                                    <tr>
+                                                        <td class="nv-link">Trip Number</td>
+                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripNumber %></td>
+                                                    </tr>
+                                                    <tr class="displayNone">
+                                                        <td class="nv-link">Trip Type</td>
+                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripType %></td>
+                                                    </tr>
+                                                    <tr class="displayNone">
+                                                        <td class="nv-link">Trip Status</td>
+                                                        <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="nv-link">Properties</td>
+                                                        <td>
+                                                            <table class="table table-head-fixed text-nowrap">
+                                                                <tbody class="tr-height">
+                                                                    <%  foreach (var property in _tripCardDetails.TripCardData)
+                                                                        { %>
+                                                                    <tr>
+                                                                        <td><%: property.PropertyName %></td>
+                                                                    </tr>
+                                                                    <%  } %>
+                                                                </tbody>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+
+                                                    <%  foreach (var dataPoints in _tripCardDetails.TripDataPoints)
+                                                        { %>
+                                                    <tr>
+                                                        <td class="nv-link"><%: dataPoints.Name %></td>
+                                                        <%
+                                                            if (dataPoints.Value.StartsWith("(") && dataPoints.Value.EndsWith(")"))
+                                                            { %>
+
+                                                        <td style="color: red;"><%: dataPoints.Value %></td>
+                                                        <% }
+                                                            else
+                                                            { %>
+
+                                                        <td><%: dataPoints.Value %></td>
+
+                                                        <% }%>
+                                                    </tr>
+                                                    <%  } %>
+
+                                                    <%}
+                                                        else
+                                                        { %>
+                                                    <tr>
+                                                        <td class="nv-link">No Data found.</td>
+                                                    </tr>
+                                                    <%}   %>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-9 col-md-9">
+                            <div class="row form-group">
+                                <div class="col-12 col-md-12">
+                                    <div class="card card-info">
+                                        <div class="card-header">
+                                            <h3 class="card-title"><%: _allRatingData!=null? _allRatingData.Count : 0 %> Trip Ratings</h3>
+                                            <div class="card-tools">
+                                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                                    <i class="fas fa-expand"></i>
+                                                </button>
                                             </div>
                                         </div>
+                                        <div class="card-body balinfo">
+                                            <% if (_filterRatingData != null)
+                                                {%>
+                                            <%  int count = 0;
+                                                foreach (var ratingList in _filterRatingData)
+                                                { %>
+                                            <%  count++;
+                                                if (count == 1)
+                                                {%>
+                                            <div class="row form-group">
+                                                <%}%>
+                                                <div class="col-3 col-md-3">
+                                                    <div class="card shadow-lg scroll-y" style="height: 450px; overflow-x: hidden;">
+                                                        <!-- /.card-header -->
+                                                        <div class="card-body">
+                                                            <%
+                                                                foreach (var ratingItems in ratingList.AsEnumerable())
+                                                                {
+                                                            %>
+                                                            <div class="row">
+                                                                <div class="col-6 col-md-6">
+                                                                    <span class="text-bold"><%: ratingItems.ElementAt(0).Value %></span>
+                                                                </div>
+                                                                <% 
+                                                                    string _checkVal = ratingItems.ElementAt(1).Value.ToString();
+                                                                    if (_checkVal.StartsWith("(") && _checkVal.EndsWith(")"))
+                                                                    {%>
+                                                                <div class="col-6 col-md-6" style="color: red;">
+                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                </div>
 
-                                        <% if (count == 4) //4 trips in row
-                                            {
-                                                count = 0;
-                                                break;%>
-                                    </div>
-                                    <% }%> <% }%>
-                                    <%} %>
-                                    <% else
-                                        {%>
-                                    <div class="row form-group">
-                                        <div class="col-12 col-md-12">
-                                            <span class="text-bold">No Data found.</span>
+                                                                <% }
+                                                                    else
+                                                                    { %>
+                                                                <div class="col-6 col-md-6">
+                                                                    <span><%: ratingItems.ElementAt(1).Value %></span>
+                                                                </div>
+                                                                <% } %>
+                                                            </div>
+                                                            <% }
+                                                            %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <% if (count == 4) //4 trips in row
+                                                    {
+                                                        count = 0;
+                                                        break;%>
+                                            </div>
+                                            <% }%> <% }%>
+                                            <%} %>
+                                            <% else
+                                                {%>
+                                            <div class="row form-group">
+                                                <div class="col-12 col-md-12">
+                                                    <span class="text-bold">No Data found.</span>
+                                                </div>
+                                            </div>
+                                            <%} %>
                                         </div>
-                                    </div>
-                                    <%} %>
-                                </div>
-                                <div class="card-footer text-right">
-                                    <div id="dvPaging" runat="server" class="btn-group btn-group-toggle" data-toggle="buttons">
-                                        <label id="lblFrstTrp" runat="server" class="btn bg-olive active">
-                                            <asp:LinkButton ID="btnFirstTrp" runat="server" OnClick="btnFirstTrp_Click">First</asp:LinkButton>
-                                        </label>
-                                        <label id="lblNxtTrp" runat="server" class="btn bg-olive">
-                                            <asp:DropDownList runat="server" ID="ddlPaging">
-                                                <asp:ListItem Text="1" />
-                                                <asp:ListItem Text="2" />
-                                            </asp:DropDownList>
-                                        </label>
-                                        <label id="lblLstTrp" runat="server" class="btn bg-olive">
-                                            <asp:LinkButton ID="btnLstTrp" runat="server" OnClick="btnLstTrp_Click">Last</asp:LinkButton>
-                                        </label>
+                                        <div class="card-footer text-right">
+                                            <div id="dvPaging" runat="server" visible="false" class="btn-group btn-group-toggle" data-toggle="buttons">
+                                                <label id="lblFrstTrp" runat="server" class="btn paging-active">
+                                                    <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click">First</asp:LinkButton>
+                                                </label>
+                                                <label id="lblNxtTrp" runat="server" class="btn paging-bg">
+                                                    <asp:DropDownList runat="server" ID="ddlPaging" AutoPostBack="true" OnSelectedIndexChanged="ddlPaging_SelectedIndexChanged">
+                                                    </asp:DropDownList>
+                                                </label>
+                                                <label id="lblLstTrp" runat="server" class="btn paging-bg">
+                                                    <asp:LinkButton ID="btnLstTrp" runat="server" AutoPostBack="true" OnClick="btnLstTrp_Click">Last</asp:LinkButton>
+                                                </label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <%-- <asp:UpdateProgress ID="updateProgress" runat="server">
+                    <asp:UpdateProgress ID="updateProgress" runat="server">
                         <ProgressTemplate>
                             <div style="position: fixed; text-align: center; height: 100%; width: 100%; top: 20%; right: 10%; left: 0; z-index: 9999999;">
                                 <asp:Image ID="imgUpdateProgress" runat="server" ImageUrl="~/images/ajax-loader-black.gif" AlternateText="Loading...Please wait." ToolTip="Loading...Please wait." Style="padding: 10px; position: fixed; left: 60%;" />
@@ -313,7 +322,7 @@
                         </ProgressTemplate>
                     </asp:UpdateProgress>
                 </ContentTemplate>
-            </asp:UpdatePanel>--%>
+            </asp:UpdatePanel>
         </div>
     </div>
 

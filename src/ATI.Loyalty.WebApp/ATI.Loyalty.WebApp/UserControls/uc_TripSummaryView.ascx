@@ -72,6 +72,10 @@
         $('.tr_' + sender.id).toggle();
     }
 
+    function ShowWaitAnimation() {
+        document.getElementById("pageSpinner").style.display = "block";
+    }    
+
 </script>
 
 <style type="text/css">
@@ -99,7 +103,8 @@
                                 <i class="fas fa-expand"></i>
                             </button>
                         </div>
-                    </div>
+                    </div>    
+                                        
                     <div class="row mb-4" style="font-size: small">
                         <div id="dvRatingType" class="col-3 col-md-3">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
@@ -109,8 +114,9 @@
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
                             <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width"></asp:ListBox>
                         </div>
+
                         <div class="col-1 col-md-1 pt-3 mt-1">
-                            <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="Search" Width="100px" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
+                            <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="Search" Width="100px" OnClientClick="ShowWaitAnimation();" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
                         </div>
                         <div class="col-2 col-md-2 p-3" style="display: none;">
                             <div class="btn-group btn-group-sm ml-5">
@@ -134,11 +140,16 @@
                         </div>
                     </div>
 
-                    <div id="dvMessage" runat="server" class="row">
-                        <div class="col col-md text-center mb-3">
-                            <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                    <div id="dvMessage" runat="server" class="col"> 
+                        <div class="col col-md text-center text-info" id="pageSpinner" style="display: none">
+                            <span class="spinner-border spinner-border-sm" style="width: 2rem; height: 2rem;"></span>
                         </div>
-                    </div>
+                        <div class="col col-md text-center mb-3">                                
+                            <asp:Label ID="lblMessage" CssClass="error" runat="server"></asp:Label>
+                        </div>
+                    </div>                                            
+
+                    
 
                     <div class="row">
                         <div class="col-12 col-md-12">
@@ -167,7 +178,7 @@
                                 <asp:LinkButton runat="server" ID="lnkExportData" Text="<%$Resources:EXPORT_DATA %>" CssClass="btn btn-info"></asp:LinkButton>
                             </div>
                         </div>
-                    </div>
+                    </div>                        
                 </div>
             </div>
         </div>

@@ -75,6 +75,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["PlayerTripSummary"] = value;
         }
 
+        private DataTable PlayerTripSummaryDataTable
+        {
+            get => (ViewState["PlayerTripSummaryDataTable"] != null) ? (DataTable)ViewState["PlayerTripSummaryDataTable"] : new DataTable();
+            set => ViewState["PlayerTripSummaryDataTable"] = value;
+        }
+
         private string CurrencySymbol
         {
             get
@@ -285,23 +291,37 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session["IsRedirect"] = true;
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                var dataPointDisplayNameArr = e.Row.Cells[0].Text.Split(new[] { Total }, StringSplitOptions.None);
-                if(dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
-                {
-                    string dataPointName = string.Empty;
-                    if(dataPointDisplayNameArr.Length >= 2)
+                var dataSource = ((sender as GridView).DataSource) as DataTable;
+                string dataPointName = GetDataPointName(e.Row);
+                GridViewCellFormatting(e.Row, dataPointName);
+                ExpandableCollapsableTotals(dataSource, e.Row, dataPointName);
+                AlignRatingTypeRows(e.Row);
+            }
+        }
+
+        private string GetDataPointName(GridViewRow gridViewRow)
+        {
+            string dataPointName = string.Empty;
+            try
+            {
+                var dataPointDisplayNameArr = gridViewRow.Cells[0].Text.Split(new[] { Total }, StringSplitOptions.None);
+                if (dataPointDisplayNameArr != null && dataPointDisplayNameArr.Length > 0)
+                {                    
+                    if (dataPointDisplayNameArr.Length >= 2)
                     {
                         dataPointName = dataPointDisplayNameArr[1].Replace(" ", string.Empty);
                     }
                     else
                     {
                         dataPointName = dataPointDisplayNameArr[0].Replace(" ", string.Empty);
-                    }
-                    GridViewCellFormatting(e.Row, dataPointName);
-                    ExpandableCollapsableTotals(sender, e.Row, dataPointName);                    
+                    }                   
                 }
-                AlignRatingTypeRows(e.Row);
             }
+            catch(Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+            return dataPointName;
         }
 
         private void AddHyperlinks(GridViewRow gridViewRow)
@@ -464,13 +484,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="gridViewRow"></param>
-        private void ExpandableCollapsableTotals(object sender, GridViewRow gridViewRow, string dataPointName)
+        private void ExpandableCollapsableTotals(DataTable dataSource, GridViewRow gridViewRow, string dataPointName)
         {
             try
             {
                 if (gridViewRow != null)
-                {
-                    var dataSource = ((sender as GridView).DataSource) as DataTable;
+                {                    
                     var newDt = dataSource.Select(string.Format(AppConstants.TYPE + " ='{0}' ", dataPointName));
                     if (newDt.Length > 0)
                     {
@@ -653,9 +672,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         bf.ItemStyle.CssClass = "hiddencol";
                         gvTripList.Columns.Add(bf);
                     }
-                }
+                }                
                 gvTripList.DataSource = dt;
                 gvTripList.DataBind();
+                PlayerTripSummaryDataTable = dt;
             }
             catch (Exception ex)
             {
@@ -1351,31 +1371,28 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataTable playerTripDT, string tripDataPointName, string columnHeader)
         {
             List<RatingType> selectedRatings = GetSelectedRatingTypes();
-
-            if (selectedRatings.Count > ratingWisePlayerDetails.Count)
+                        
+            List<RatingType> intersectedRatingTypes = selectedRatings
+                .Where(p => !ratingWisePlayerDetails
+                .Any(p2 => p2.Key == p.RatingTypeName))
+                .ToList();
+            DataRow[] foundRow = null;
+            foreach (var item in intersectedRatingTypes)
             {
-                List<RatingType> intersectedRatingTypes = selectedRatings
-                    .Where(p => !ratingWisePlayerDetails
-                    .Any(p2 => p2.Key == p.RatingTypeName))
-                    .ToList();
-                DataRow[] foundRow = null;
-                foreach (var item in intersectedRatingTypes)
+                foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
+                if (foundRow != null && foundRow.Length > 0)
                 {
-                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                    if (foundRow != null && foundRow.Length > 0)
-                    {
-                        foundRow[0][columnHeader] = 0;
-                    }
-                    else
-                    {
-                        DataRow dataRow = playerTripDT.NewRow();
-                        dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
-                        dataRow[AppConstants.TYPE] = tripDataPointName;
-                        dataRow[columnHeader] = 0;
-                        playerTripDT.Rows.Add(dataRow);
-                    }
+                    foundRow[0][columnHeader] = 0;
                 }
-            }            
+                else
+                {
+                    DataRow dataRow = playerTripDT.NewRow();
+                    dataRow[Localize("TRIP_DATA")] = item.RatingTypeName;
+                    dataRow[AppConstants.TYPE] = tripDataPointName;
+                    dataRow[columnHeader] = 0;
+                    playerTripDT.Rows.Add(dataRow);
+                }
+            }                      
         }
 
         #endregion
@@ -1385,17 +1402,41 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected void btnTripSummarySearch_Click(object sender, EventArgs e)
         {
             if (IsValidSearch())
+            {                               
+                PlayerTripSummaryViewGrid(isCustomSearch: true);                
+            }            
+            else
             {
-                PlayerTripSummaryViewGrid(isCustomSearch: true);
+                ReapplyDynamicControlsOnGrid();
             }
             updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
             updPlayerTripSummary.Update();
         }
 
+        private void ReapplyDynamicControlsOnGrid()
+        {
+            try
+            {
+                foreach(GridViewRow row in gvTripList.Rows)
+                {
+                    string dataPointName = GetDataPointName(row);
+                    ExpandableCollapsableTotals(PlayerTripSummaryDataTable, row, dataPointName);
+                    if (dataPointName == NumberOfTrips)
+                    {
+                        AddHyperlinks(row);
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
         private bool IsValidSearch()
         {
             bool isValid = true;
-            lblMessage.Attributes.Add("class", "");
+            lblMessage.Text = string.Empty;
             var properties = GetSelectedProperties();
             var ratingTypes = GetSelectedRatingTypes();
 
@@ -1409,11 +1450,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 isValid = false;
                 lblMessage.Text = Localize("NO_PROPERTY_SELECTED_MSG");
             }
-
-            if (!isValid)
-            {
-                lblMessage.Attributes.Add("class", "error");
-            }
+            
             return isValid;
         }
 
