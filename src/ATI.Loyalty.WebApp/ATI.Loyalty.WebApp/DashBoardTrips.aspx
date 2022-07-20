@@ -24,6 +24,7 @@
         .multiselect-container {
             width: 100% !important;
         }
+
     </style>
 
 
@@ -32,14 +33,20 @@
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
 
     <script type="text/javascript">      
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
 
         $(document).ready(function () {
+
             RenderMultiSelectDropDownProperty();
             $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownProperty();
+                SetMultiselectDropdown();
             });
 
             RenderMultiSelectDropDownRating();
@@ -48,14 +55,15 @@
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownRating();
+                SetMultiselectDropdown();
             });
-
+            SetMultiselectDropdown();
         });
 
         function RenderMultiSelectDropDownProperty() {
 
             $('#<%=ddlPropertyGroup.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
+                buttonClass: 'form-control form-control-sm text-left custom-select',
                 buttonWidth: '100%',
                 maxHeight: 300,
                 numberDisplayed: 1,
@@ -71,7 +79,7 @@
         function RenderMultiSelectDropDownRating() {
 
             $('#<%=ddlRatingType.ClientID%>').multiselect({
-                buttonClass: 'form-control form-control-sm text-left',
+                buttonClass: 'form-control form-control-sm text-left custom-select',
                 buttonWidth: '100%',
                 maxHeight: 300,
                 numberDisplayed: 1,
@@ -127,7 +135,7 @@
 
                         <div class="col col-md">
                             <asp:Label ID="lblProperty" runat="server" Text="Property"></asp:Label>
-                            <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
+                            <asp:ListBox ID="ddlPropertyGroup" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle  custom-select form-control-sm-width" Width="0%" />
                         </div>
 
                         <div class="col col-md">
@@ -296,14 +304,14 @@
                                         </div>
                                         <div class="card-footer text-right">
                                             <div id="dvPaging" runat="server" visible="false" class="btn-group btn-group-toggle" data-toggle="buttons">
-                                                <label id="lblFrstTrp" runat="server" class="btn paging-active">
+                                                <label id="lblFrstTrp" runat="server" class="btn paging-active paging-btn">
                                                     <asp:LinkButton ID="btnFirstTrp" runat="server" AutoPostBack="true" OnClick="btnFirstTrp_Click">First</asp:LinkButton>
                                                 </label>
                                                 <label id="lblNxtTrp" runat="server" class="btn paging-bg">
-                                                    <asp:DropDownList runat="server" ID="ddlPaging" AutoPostBack="true" OnSelectedIndexChanged="ddlPaging_SelectedIndexChanged">
+                                                    <asp:DropDownList runat="server" ID="ddlPaging" Style="width: 120px!important" AutoPostBack="true" CssClass="form-control form-control-sm searchable" OnSelectedIndexChanged="ddlPaging_SelectedIndexChanged">
                                                     </asp:DropDownList>
                                                 </label>
-                                                <label id="lblLstTrp" runat="server" class="btn paging-bg">
+                                                <label id="lblLstTrp" runat="server" class="btn paging-bg paging-btn">
                                                     <asp:LinkButton ID="btnLstTrp" runat="server" AutoPostBack="true" OnClick="btnLstTrp_Click">Last</asp:LinkButton>
                                                 </label>
                                             </div>
