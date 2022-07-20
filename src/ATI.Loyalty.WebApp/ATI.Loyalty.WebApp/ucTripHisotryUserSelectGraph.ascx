@@ -96,7 +96,7 @@
                                     </div>
 
                                     <div class="col-4 col-md-4 pt-3 mt-1" id="dvTripSaveSettings" runat="server">
-                                        <asp:Button ID="btnTripSave" Width="120%" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" />
+                                        <asp:Button ID="btnTripSave" Width="120%" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                                     </div>
                                 </div>
                             </div>
@@ -244,6 +244,12 @@
 </asp:UpdatePanel>
 <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
 <script type="text/javascript">
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
+
     $(document).ready(function () {
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
@@ -311,10 +317,12 @@
 
     $(document).ready(function () {
         RenderMultiSelectDropDownProperty();
+        SetMultiselectDropdown();  
         $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
 
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
+            SetMultiselectDropdown();  
             RenderMultiSelectDropDownProperty();
         });
     });

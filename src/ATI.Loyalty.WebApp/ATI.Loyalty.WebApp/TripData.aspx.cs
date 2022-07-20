@@ -7,6 +7,8 @@ using CommonShared = ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using System.Reflection;
+using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -15,6 +17,8 @@ namespace ATI.Loyalty.WebApp
         private const string SUCCESS = "SUCCESS";
         private const string ERROR = "ERROR";
 
+        private int SessionUserId => Convert.ToInt32(Session["LoginUserId"]);
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Request.QueryString != null
@@ -22,6 +26,14 @@ namespace ATI.Loyalty.WebApp
                 && Char.TryParse(Request.QueryString["tripDataPointType"].ToString(), out char dataPointType))
             {
                 ucTripDataPoints.TripDataPointType = dataPointType;
+                ucTripDataPoints.SessionUserId = SessionUserId;
+                ucTripDataPoints.IsDisplayMaxDataPointLabel = false;
+
+                if (Session[AppConstants.TRIP_DATA_POINT] != null
+                    && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
+                {
+                    ucTripDataPoints.tripDataPointUserAttributeMappings = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+                }
             }
         }
 
