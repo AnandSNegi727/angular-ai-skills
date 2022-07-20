@@ -190,7 +190,7 @@
                                         <ig:TemplateColumn Key="EmailAddress" HeaderText="Email Address" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="100">
                                                         <TextBlock Text="{Binding EmailAddress}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -260,7 +260,7 @@
                                         <ig:TemplateColumn Key="FormattedPhoneNumber" HeaderText="Phone Number" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="100">
                                                         <TextBlock Text="{Binding FormattedPhoneNumber}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -329,7 +329,7 @@
                                         <ig:TemplateColumn Key="AccountIdentifier" HeaderText="Social Network Account" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="100">
                                                         <TextBlock Text="{Binding AccountIdentifier}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
@@ -392,7 +392,7 @@
                                         <ig:TemplateColumn Key="FormattedPhoneNumber" HeaderText="SMS Account" IsReadOnly="True">
                                             <ig:TemplateColumn.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Grid Width="60">
+                                                    <Grid Width="100">
                                                         <TextBlock Text="{Binding FormattedPhoneNumber}"></TextBlock>
                                                     </Grid>
                                                 </DataTemplate>
