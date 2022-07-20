@@ -2853,8 +2853,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (index == 0)
                 {
-                    pnlPlayerInfo.Visible = true;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = true;                   
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = true;
@@ -2865,31 +2864,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 1)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
                     pnlAchieverInfo.Visible = false;
                     pnlVoidAchiever.Visible = false;
-                }
-                else if (index == 2)
-                {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = true;
-                    tbPlayerImages.Visible = false;
-                    tbAchieverInfo.Visible = false;
-                    LblShowLinks.Visible = false;
-                    lbLinkedPlayer.Visible = false;
-                    pnlAchieverInfo.Visible = false;
-                    pnlVoidAchiever.Visible = false;
-                    ClubInfo();
-                }
+                }                
                 else if (index == 3)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = true;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
@@ -2900,8 +2885,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 4)
                 {
-                    pnlPlayerInfo.Visible = false;
-                    pnlClubInfo.Visible = false;
+                    pnlPlayerInfo.Visible = false;                    
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
@@ -3068,49 +3052,37 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
 
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
-                    ImgCrntTier.ImageUrl = imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
-                    lblcrntTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["Tier"]);
-
+                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);                  
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
-                    lblTierPoints.Text = lblcrnttierpoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
+                    lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
                     // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
                     //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"])));
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"] != DBNull.Value)
-                        retainTierDate = lblretainTierDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
+                        retainTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["Expirationdate"]).ToString("d");
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToRetainTier"].ToString(), out decimal amount);
-                    retainTierPoints = lblretainTier.Text = GetFormatedBalance(amount, dataPrecision, currency);
+                    retainTierPoints = GetFormatedBalance(amount, dataPrecision, currency);
 
-
-                    lblretainTier.Text = lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
+                    lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
                            ? $"{retainTierPoints} by {retainTierDate}"
                            : $"{retainTierPoints}";                                                                                                
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
-                    {
-                        var nxtTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"]);
-                        ImgNextTier.ImageUrl = LoadTierImageData(nxtTierID);
-                        //ImgNextTier.ImageUrl = "images/" + Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]) + ".png";
-                        lblnextTier.Text = Convert.ToString(DsTierProgressInfo.Tables[0].Rows[0]["NextTierName"]);
-
-                        decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"].ToString(), out decimal pointsRequiredforNextTier);
-
-                        lblPointsRequired.Text = GetFormatedBalance(pointsRequiredforNextTier, dataPrecision, currency);
-
+                    {                                                                      
                         // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
 
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"])));
                         if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"] != DBNull.Value)
-                            lblnextTierPointsDate.Text = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
+                            nextTierDate = Convert.ToDateTime(DsTierProgressInfo.Tables[0].Rows[0]["NextTierExpiration"]).ToString("d");
 
                         decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["PointsToEarnNextTier"].ToString(), out decimal pointsToEarnNextTier);
                         var nextTierPoints = GetFormatedBalance(pointsToEarnNextTier, dataPrecision, currency);
 
-                        lblnextTierPoints.Text = lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(lblnextTierPointsDate.Text))
-                             ? $"{nextTierPoints} Points by {lblnextTierPointsDate.Text}"
+                        lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(nextTierDate))
+                             ? $"{nextTierPoints} Points by {nextTierDate}"
                              : $"{nextTierPoints} Points";                        
                     }                    
                 }
