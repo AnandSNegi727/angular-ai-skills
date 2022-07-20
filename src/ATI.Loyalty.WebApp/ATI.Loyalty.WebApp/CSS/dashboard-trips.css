@@ -10,6 +10,10 @@
         color: #fff !important;
     }
 
+.paging-btn {
+    padding-top: .7rem !important
+}
+
 .paging-active {
     background-color: #1493C2;
 }

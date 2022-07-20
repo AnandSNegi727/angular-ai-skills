@@ -511,8 +511,8 @@ namespace ATI.Loyalty.WebApp
             GetNextRatingsFromPage();
             ddlPaging.SelectedIndex = 0;
             lblFrstTrp.Attributes.Remove("class");
-            lblFrstTrp.Attributes.Add("class", "btn paging-active");
-            lblLstTrp.Attributes.Add("class", "btn paging-bg");
+            lblFrstTrp.Attributes.Add("class", "btn paging-active paging-btn");
+            lblLstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
             lblNxtTrp.Attributes.Add("class", "btn paging-bg");
         }
 
@@ -522,8 +522,8 @@ namespace ATI.Loyalty.WebApp
             GetNextRatingsFromPage(lastPageNo);
             ddlPaging.SelectedIndex = 0;
             lblLstTrp.Attributes.Remove("class");
-            lblLstTrp.Attributes.Add("class", "btn paging-active");
-            lblFrstTrp.Attributes.Add("class", "btn paging-bg");
+            lblLstTrp.Attributes.Add("class", "btn paging-active paging-btn");
+            lblFrstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
             lblNxtTrp.Attributes.Add("class", "btn paging-bg");
         }
 
@@ -534,8 +534,8 @@ namespace ATI.Loyalty.WebApp
                 GetNextRatingsFromPage(Convert.ToInt32(ddlPaging.SelectedItem.Text));
                 lblNxtTrp.Attributes.Remove("class");
                 lblNxtTrp.Attributes.Add("class", "btn paging-active");
-                lblFrstTrp.Attributes.Add("class", "btn paging-bg");
-                lblLstTrp.Attributes.Add("class", "btn paging-bg");
+                lblFrstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
+                lblLstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
             }
             if (ddlPaging.SelectedIndex == 0)
                 btnFirstTrp_Click(null, null);
