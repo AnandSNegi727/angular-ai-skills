@@ -95,8 +95,7 @@
                                         <div class="card card-widget">
                                             <div class="card-header">
                                                 <asp:DropDownList ID="ddlPlayerInfo" runat="server" CssClass="form-control form-control-sm" AutoPostBack="true" OnSelectedIndexChanged="ddlPlayerInfo_SelectedIndexChanged">
-                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>  
-                                                    <asp:ListItem Text="Tier Info" Value="2"></asp:ListItem>
+                                                    <asp:ListItem Text="Player Info" Value="0"></asp:ListItem>                                                      
                                                     <asp:ListItem Text="Player Images" Value="3"></asp:ListItem>
                                                     <%--<asp:ListItem Text="Achievers" Value="4"></asp:ListItem>--%> <%--Bug 475327: PO's UI Feedback -2--%>
                                                 </asp:DropDownList>
@@ -194,41 +193,7 @@
                                                     <div class="col-5 text-center">
                                                         <asp:Image ID="playerImage" runat="server" ImageUrl="~/Images/NoImageFound.png" Style="max-width: 100%; height: 230px;" CssClass="img-circle" />
                                                     </div>
-                                                </asp:Panel>
-                                                <asp:Panel ID="pnlClubInfo" runat="server" Visible="false" CssClass="row">
-                                                    <div class="col-sm-6 col-md-6">
-                                                        <asp:Image ID="ImgCrntTier" Height="80px" Width="150px" runat="server" />
-                                                        <p class="text-muted text-sm">
-                                                            <b>Current <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
-                                                            <asp:Label ID="lblcrntTier" runat="server"></asp:Label>
-                                                        </p>
-                                                        <p class="text-muted text-sm">
-                                                            <b>Current <%=ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameTierPoints %>: </b>
-                                                            <asp:Label ID="lblcrnttierpoints" runat="server"></asp:Label>
-                                                        </p>
-                                                        <p class="text-muted text-sm">
-                                                            <b>Need to Retain <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
-                                                            <asp:Label ID="lblretainTier" runat="server"></asp:Label>
-                                                            <asp:Label ID="lblretainTierDate" runat="server" CssClass="displayNone"></asp:Label>
-                                                        </p>
-                                                    </div>
-                                                    <div class="col-sm-6 col-md-6">
-                                                        <asp:Image ID="ImgNextTier" Height="80px" Width="150px" runat="server" />
-                                                        <p class="text-muted text-sm">
-                                                            <b>Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
-                                                            <asp:Label ID="lblnextTier" runat="server"></asp:Label>
-                                                        </p>
-                                                        <p class="text-muted text-sm">
-                                                            <b>Points Required: </b>
-                                                            <asp:Label ID="lblPointsRequired" runat="server"></asp:Label>
-                                                        </p>
-                                                        <p class="text-muted text-sm">
-                                                            <b>Required to Next <%=ATI.Loyalty.WebApp.Global.TierDisplayName %>: </b>
-                                                            <asp:Label ID="lblnextTierPoints" runat="server"></asp:Label>
-                                                            <asp:Label ID="lblnextTierPointsDate" runat="server" CssClass="displayNone"></asp:Label>
-                                                        </p>
-                                                    </div>
-                                                </asp:Panel>
+                                                </asp:Panel>                                                
                                                 <asp:Panel ID="tbPlayerImages" runat="server" Visible="false" CssClass="row">
                                                     <div class="col-6 text-center">
                                                         <span class="text-bold">Profile Image</span>
