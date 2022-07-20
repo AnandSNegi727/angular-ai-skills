@@ -897,7 +897,9 @@ namespace ATI.Loyalty.WebApp
                             activeSiteAssociations = String.Join(COMMA_SEPERATOR, (from r in data select r.Field<long>(PROPERTY_ID)));
                         }
                         long defaultSite = (from r in data where r.Field<Boolean>(DEFAULT_FLAG) == true select r.Field<long>(PROPERTY_ID)).FirstOrDefault();
-                        objAccessControlManager.createADGroupSiteList(destinationAdgroupId, activeSiteAssociations, UserName, Convert.ToInt32(defaultSite));
+
+                        CreateADGroupSiteMapping(activeSiteAssociations, defaultSite, ddlCopyTo);
+                       
                     }
 
                     //Save Department Association
@@ -1164,8 +1166,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (defaultValue != 0)
                 {
-                    AccessControlManager objAccessControlManager = new AccessControlManager();
-                    objAccessControlManager.createADGroupSiteList(Convert.ToInt64(ddlUsergrp.SelectedValue.ToString()), strSiteIds, UserName, defaultValue);
+                    CreateADGroupSiteMapping(strSiteIds, defaultValue, ddlUsergrp);
                     lblMessage.Text = string.Empty;
                     Session["AssignedProperties"] = strSiteIds;
                 }
@@ -1210,6 +1211,28 @@ namespace ATI.Loyalty.WebApp
             }
 
 
+        }
+
+        private void CreateADGroupSiteMapping(string strSiteIds, long defaultValue, DropDownList ddADGroup)
+        {
+            DataTable dtADGroups = new DataTable();
+            dtADGroups.Columns.Add("PropertyID", typeof(long));
+            dtADGroups.Columns.Add("ADGroupName", typeof(string));
+            dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
+            dtADGroups.Columns.Add("ADGroupId", typeof(long));
+            dtADGroups.Columns.Add("IsDefaultProperty", typeof(bool));
+            bool isdefault = false;
+            foreach (var propid in strSiteIds.Split(','))
+            {
+                if (propid.Equals(defaultValue.ToString()))
+                    isdefault = true;
+
+                dtADGroups.Rows.Add(propid, ddADGroup.SelectedItem, false, ddADGroup.SelectedValue, isdefault);
+                isdefault = false;
+            }
+
+            ConfigADGroupManager objConfigADGroupManager = new ConfigADGroupManager();
+            objConfigADGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, false, true);
         }
 
         protected void btnCancelSites_Click(object sender, EventArgs e)
@@ -1485,14 +1508,14 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet GroupPermissions = GetPermissonsData(false);
-                CreateXLWorkbook(GroupPermissions,TemplateFileName);
+                CreateXLWorkbook(GroupPermissions, TemplateFileName);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-        private void CreateXLWorkbook(DataSet GroupPermissions,string fielName)
+        private void CreateXLWorkbook(DataSet GroupPermissions, string fielName)
         {
             using (XLWorkbook wb = new XLWorkbook())
             {
@@ -1571,7 +1594,7 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 DataSet GroupPermissions = GetPermissonsData(true);
-                CreateXLWorkbook(GroupPermissions,ExportFileName);
+                CreateXLWorkbook(GroupPermissions, ExportFileName);
             }
             catch (Exception ex)
             {
