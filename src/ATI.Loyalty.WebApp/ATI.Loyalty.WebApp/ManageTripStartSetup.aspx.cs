@@ -67,7 +67,7 @@ namespace ATI.Loyalty.WebApp
             {
                 //Reset All the Controls
                 ResetAndBindControls();
-
+                UIUtility.AddTooltipOnListboxItems(lstTrips);
                 //Get the Selected Trip Details
                 long selectedTripID = 0;
                 if (!string.IsNullOrEmpty(lstTrips.SelectedValue))
@@ -190,6 +190,7 @@ namespace ATI.Loyalty.WebApp
                 lstTrips.DataTextField = "Name";
                 lstTrips.DataValueField = "ID";
                 lstTrips.DataBind();
+                UIUtility.AddTooltipOnListboxItems(lstTrips);
             }
             catch (Exception ex)
             {
