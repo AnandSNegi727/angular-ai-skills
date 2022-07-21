@@ -40,9 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string TRIP = "Trip";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
-        private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
-
-        private readonly ICacheUtil _cacheUtil;
+        private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();        
 
         private TripDetailedView _tripDetailedViewConfiguration
         {
@@ -92,6 +90,12 @@ namespace ATI.Loyalty.WebApp
             set => ViewState["RatingTypes"] = value;
         }
 
+        private TripSummaryView PlayerTripSummaryViewConfig
+        {
+            get => (ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] != null) ? (TripSummaryView)ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] : null;
+            set => ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] = value;
+        }
+
         private string DateFormat
         {
             get
@@ -115,21 +119,33 @@ namespace ATI.Loyalty.WebApp
             get
             {
                 int precisionValue = 4;
-                if (Session[AppConstants.TRIP_SUMMARY_VIEW_CACHE_CONFIG] != null)
+                var cacheTripSumaryView = GetTripSummaryViewConfiguration();
+                if (cacheTripSumaryView != null
+                    && cacheTripSumaryView.TripConfigurationSettings != null)
                 {
-                    var cacheTripSumaryView = _cacheUtil.GetCachedObject<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY);
-                    if (cacheTripSumaryView != null
-                        && cacheTripSumaryView.TripConfigurationSettings != null)
+                    var settingValue = cacheTripSumaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
+                    if (int.TryParse(settingValue, out int precision))
                     {
-                        var settingValue = cacheTripSumaryView.TripConfigurationSettings.FirstOrDefault(t => t.SettingKey.Equals(AppConstants.PrecisionSettingKey))?.SettingValue;
-                        if (int.TryParse(settingValue, out int precision))
-                        {
-                            precisionValue = precision;
-                        }
+                        precisionValue = precision;
                     }
                 }
                 return precisionValue;
             }
+        }
+
+        private TripSummaryView GetTripSummaryViewConfiguration()
+        {
+            TripSummaryView tripSummaryViewConfiguration;
+            if (PlayerTripSummaryViewConfig != null)
+            {
+                tripSummaryViewConfiguration = PlayerTripSummaryViewConfig;
+            }
+            else
+            {
+                tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
+                PlayerTripSummaryViewConfig = tripSummaryViewConfiguration;
+            }
+            return tripSummaryViewConfiguration;
         }
 
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
@@ -156,11 +172,7 @@ namespace ATI.Loyalty.WebApp
         private int SessionUserId => Convert.ToInt32(Session["LoginUserId"]);
 
         #endregion
-
-        public ucTripHisotryUserSelectGraph()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
+        
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session[GROUP_PERMISSIONS] != null)

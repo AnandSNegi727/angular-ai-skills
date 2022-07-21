@@ -46,8 +46,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Hyphen = "-";
 
 
-        private GroupPermissionInfo groupPermission = null;
-        private readonly ICacheUtil _cacheUtil;
+        private GroupPermissionInfo groupPermission = null;       
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
@@ -82,6 +81,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             set => ViewState["PlayerTripSummaryDataTable"] = value;
         }
 
+        private TripSummaryView PlayerTripSummaryViewConfig
+        {
+            get => (ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] != null) ? (TripSummaryView)ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] : null;
+            set => ViewState[AppConstants.PLAYER_TRIP_SUMMARY_VIEW_CONFIG] = value;
+        }
+
         private string CurrencySymbol
         {
             get
@@ -110,12 +115,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #endregion
 
-        #region UserControl Load
-
-        public uc_TripSummaryView()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
+        #region UserControl Load        
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -808,18 +808,16 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private TripSummaryView GetTripSummaryViewConfiguration()
         {
-            TripSummaryView tripSummaryViewConfiguration;
-            var cacheTripSumaryView = _cacheUtil.GetCachedObject<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY);
-            if (cacheTripSumaryView != null)
+            TripSummaryView tripSummaryViewConfiguration;            
+            if (PlayerTripSummaryViewConfig != null)
             {
-                tripSummaryViewConfiguration = cacheTripSumaryView;
+                tripSummaryViewConfiguration = PlayerTripSummaryViewConfig;
             }
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryViewConfiguration);
+                PlayerTripSummaryViewConfig = tripSummaryViewConfiguration;                
             }
-
             return tripSummaryViewConfiguration;
         }
 
@@ -1372,8 +1370,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void AddingNoDataRowWithZero(List<IGrouping<string, PlayerTripDetail>> ratingWisePlayerDetails,
             DataTable playerTripDT, string tripDataPointName, string columnHeader)
         {
-            List<RatingType> selectedRatings = GetSelectedRatingTypes();
-            selectedRatings.RemoveAll(r => r.RatingTypeName == AppConstants.Parimutuel);
+            List<RatingType> selectedRatings = GetSelectedRatingTypes();            
 
             List<RatingType> intersectedRatingTypes = selectedRatings
                 .Where(p => !ratingWisePlayerDetails
@@ -1382,6 +1379,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             DataRow[] foundRow = null;
             foreach (var item in intersectedRatingTypes)
             {
+                item.RatingTypeName = item.RatingTypeName == AppConstants.Parimutuel ? AppConstants.RaceAndSports : item.RatingTypeName;
                 foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{tripDataPointName}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
                 if (foundRow != null && foundRow.Length > 0)
                 {
