@@ -278,7 +278,7 @@ namespace ATI.Loyalty.WebApp
                 var data = objPlayerManager.AddRemoveDeaceasedFlag(playerID, false, userName);
                 if (data != null && data.Tables.Count > 0 && data.Tables[0].Rows.Count > 0)
                 {
-                    publishHelper.PublishMessageToOutbound(data, userId);
+                    publishHelper.PublishMessageToOutbound(data, Session["str_UniversalPlayerID"].ToString(), userId);
                 }
                 var overrideDal = new OverrideDAL();
                 var overridetype = overrideDal.GetUC_X_OverrideTypeList(Convert.ToInt64(OverRideType.InactiveAccountAuthorization))[0];
