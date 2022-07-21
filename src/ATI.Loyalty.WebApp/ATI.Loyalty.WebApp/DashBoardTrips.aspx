@@ -95,8 +95,8 @@
     </script>
 
     <div class="card">
-        <div class="card-header">
-            <ul class="card-title nav nav-pills ml-auto p-2">
+        <div class="card-header" style="padding:0!important;">
+            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom:0px !important;">
                 <li class="nav-item">
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
                 </li>
