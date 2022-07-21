@@ -186,6 +186,7 @@ namespace ATI.Loyalty.WebApp
 
             if (!IsPostBack)
             {
+                Session[AppConstants.TRIP_DATA_POINT] = null;
                 BindDateRange();
                 BindRatingTypes();
                 BindPropertyGroup();
@@ -199,6 +200,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 BuildDataPoints();
                 if (IsValidSearch()) { GetPlayerTrips(); }
+
             }
             ShowHidePeriodValueControl();
             EnableDisableControl();
@@ -484,12 +486,15 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                long result = ApiHelper.RestApiAccess.CreateUpdateTripDetail(CreateTripDetailData());
+                var userTripDetailConfiguration = CreateTripDetailData();
+
+                long result = ApiHelper.RestApiAccess.CreateUpdateTripDetail(userTripDetailConfiguration);
                 if (result == -1)
                 {
                     lblMessage.Text = "Selected trip information settings has been saved.";
                     lblMessage.ForeColor = System.Drawing.Color.Green;
                     Session[AppConstants.TRIP_DATA_POINT] = null;
+                    _tripDetailedViewConfiguration = userTripDetailConfiguration;
                 }
                 else
                 {
@@ -701,7 +706,18 @@ namespace ATI.Loyalty.WebApp
             if (tripDetails == null || tripDetails.Count == 0) return tripPlayerRatings;
             var configuredRatingTypes = _tripDetailedViewConfiguration?.TripConfigurationSettings?.Where(x => x.SettingKey.Equals(AppConstants.RatingSettingKey));
             List<RatingType> ratingTypes = GetSelectedRatingTypes();
-            ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.Parimutuel);
+
+            if (ratingTypes.Any(r => r.RatingTypeName == AppConstants.Parimutuel))
+            {
+                var parimutuelRatingId = RatingTypes.FirstOrDefault(r => r.RatingTypeName == AppConstants.Parimutuel)?.RatingTypeID;
+                ratingTypes.RemoveAll(r => r.RatingTypeID == 7);
+
+                if (!ratingTypes.Any(r => r.RatingTypeName == AppConstants.RaceAndSports))
+                {
+                    var raceAndSports = RatingTypes.FirstOrDefault(r => r.RatingTypeName == AppConstants.RaceAndSports);
+                    if (raceAndSports != null) ratingTypes.Add(raceAndSports);
+                }
+            }
 
             foreach (RatingType ratingType in ratingTypes)
             {
@@ -1276,7 +1292,7 @@ namespace ATI.Loyalty.WebApp
         {
             List<TripDataPointUserAttributeMapping> tripDataPointUserAttributeMappingList = (Session[AppConstants.TRIP_DATA_POINT] != null)
                 ? (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT]
-                : new List<TripDataPointUserAttributeMapping>();
+                : _tripDetailedViewConfiguration.DataPointAttributeValues;
 
             return tripDataPointUserAttributeMappingList;
         }
