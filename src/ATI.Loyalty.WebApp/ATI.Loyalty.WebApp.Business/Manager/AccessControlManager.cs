@@ -128,19 +128,6 @@ namespace ATI.Loyalty.WebApp.Business
         }
 
         /// <summary>
-        /// Creates the ad group site list.
-        /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="defaultsite">The defaultsite.</param>
-        /// <returns></returns>
-        public bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int defaultsite)
-        {
-            return _accessControlDAL.createADGroupSiteList(GroupId, FunctionList, updatedBy, defaultsite);
-        }
-
-        /// <summary>
         /// Gets the sitesfor ad group.
         /// </summary>
         /// <param name="GroupId">The group identifier.</param>

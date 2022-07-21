@@ -148,7 +148,7 @@ namespace ATI.Loyalty.WebApp
                                         dsBadPinTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].ln_Value, _objPin.PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
                                         if(dsBadPinTransaction != null && dsBadPinTransaction.Tables.Count >0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsBadPinTransaction,string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -195,7 +195,7 @@ namespace ATI.Loyalty.WebApp
 
                                             if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                             {
-                                                publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
+                                                publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
                                             }
                                         }
                                     }
@@ -243,7 +243,7 @@ namespace ATI.Loyalty.WebApp
 
                                         if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
                                         }
                                     }
                                 }
@@ -289,7 +289,7 @@ namespace ATI.Loyalty.WebApp
                                         dsTransaction = PlayerPinDAL.TransactionInsert(DateTime.Now.Ticks, lstUniverseProp[0].Value, PlayerID, PlayerMode, "1.0.0", "UNIVERSEPINUPDATE", "Universe", strUniversalPlayerId, Convert.ToString(ds.Tables[0].Rows[0]["CorpProp"]), lstTransType[0].Value);
                                         if (dsTransaction != null && dsTransaction.Tables.Count > 0)
                                         {
-                                            publishHelper.PublishMessageToOutbound(dsTransaction, loginUserId);
+                                            publishHelper.PublishMessageToOutbound(dsTransaction,string.Empty, loginUserId);
                                         }
                                     }
                                 }

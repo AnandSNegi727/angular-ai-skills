@@ -273,66 +273,6 @@ namespace UnitTests.Manager
         }
 
         /// <summary>
-        /// Executes the create ad group site list when function is created.
-        /// </summary>
-        [TestMethod]
-        public void Execute_createADGroupSiteList_When_Function_Is_Created()
-        {
-            //Arrange
-            _accessControlDAL.Setup(x => x.createADGroupSiteList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Returns(true);
-
-            //Act
-            var actual = _accessControlManager.createADGroupSiteList(1, "T1", "User", 1);
-
-            //Assert
-            Assert.IsTrue(actual);
-        }
-
-        /// <summary>
-        /// Executes the create ad group site list when function is not created.
-        /// </summary>
-        [TestMethod]
-        public void Execute_createADGroupSiteList_When_Function_IsNot_Created()
-        {
-            //Arrange
-            _accessControlDAL.Setup(x => x.createADGroupSiteList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Returns(false);
-
-            //Act
-            var actual = _accessControlManager.createADGroupSiteList(1, "T1", "User", 1);
-
-            //Assert
-            Assert.IsFalse(actual);
-        }
-
-
-        /// <summary>
-        /// Executes the create ad group site list throws exception.
-        /// </summary>
-        [TestMethod]
-        public void Execute_createADGroupSiteList_Throws_Exception()
-        {
-
-            //Arrange
-            _accessControlDAL.Setup(x => x.createADGroupSiteList(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>())).Throws(new Exception());
-
-            //Act
-            DataSet ds = null;
-            try
-            {
-
-                var actual = _accessControlManager.createADGroupSiteList(1, "T1", "User", 1);
-            }
-            catch (Exception ex)
-            {
-                //Assert
-                Assert.AreEqual(null, ds);
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
-
-
-        /// <summary>
         /// Executes the get sitesfor ad group when valid data.
         /// </summary>
         [TestMethod]

@@ -40,15 +40,7 @@ namespace BUSINESS.Interfaces
         /// <param name="updatedBy">The updated by.</param>
         /// <returns></returns>
         bool createFunctionGroup(DataTable dtFunctionGroup, string updatedBy);
-        /// <summary>
-        /// Creates the ad group site list.
-        /// </summary>
-        /// <param name="GroupId">The group identifier.</param>
-        /// <param name="FunctionList">The function list.</param>
-        /// <param name="updatedBy">The updated by.</param>
-        /// <param name="DefualtSiteId">The defualt site identifier.</param>
-        /// <returns></returns>
-        bool createADGroupSiteList(long GroupId, string FunctionList, string updatedBy, int DefualtSiteId);
+   
         /// <summary>
         /// Gets the sitesfor ad group.
         /// </summary>
