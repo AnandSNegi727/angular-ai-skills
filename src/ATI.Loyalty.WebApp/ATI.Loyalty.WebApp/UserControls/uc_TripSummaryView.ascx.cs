@@ -260,9 +260,8 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "TripData";
             string popupHeight = "400px";
 
-            Session["TripDataPointType"] = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER;
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripDataPointType=S','','','lg','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
@@ -273,11 +272,10 @@ namespace ATI.Loyalty.WebApp.UserControls
             string popupHeaderTitle = "Comparison Period";
             string pageName = "ComparisionPeriods";
             string popupHeight = "400px";
-
-            Session["TripPrdAttributeType"] = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER;
+          
             Session["ShowPopertyRatingPanel"] = false;
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripPrdAttributeType=S','','','lg','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
