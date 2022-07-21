@@ -234,11 +234,13 @@ namespace ATI.Loyalty.WebApp
                     }
 
                     selectedDataPoints = new List<TripDataPoints>();
-                    foreach (TripDataPointUserAttributeMapping dataPoint in TripDataPointUserAttributeMappings)
+                    if (!TripDataPointUserAttributeMappings.IsNullOrEmpty())
                     {
-                        selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                        foreach (TripDataPointUserAttributeMapping dataPoint in TripDataPointUserAttributeMappings)
+                        {
+                            selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                        }
                     }
-
                 }
 
                 if (!selectedDataPoints.IsNullOrEmpty())

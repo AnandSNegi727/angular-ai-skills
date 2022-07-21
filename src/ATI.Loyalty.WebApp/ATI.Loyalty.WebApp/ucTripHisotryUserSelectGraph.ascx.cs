@@ -517,7 +517,7 @@ namespace ATI.Loyalty.WebApp
                     case AppConstants.LTD:
                     case AppConstants.MTD:
                     case AppConstants.YTD:
-                        if (IsValidSearch()) { GetPlayerTrips(); }
+                        if (IsValidSearch()) { BuildDataPoints(); GetPlayerTrips(); }
                         updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
                         updTrips.Update();
                         break;
@@ -537,10 +537,17 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                var dataPoints = _tripDetailedViewConfiguration != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0
-                   ? _tripDetailedViewConfiguration.DataPointAttributeValues
-                   : null;
-
+                var dataPoints = new List<TripDataPointUserAttributeMapping>();
+                if (Session[AppConstants.TRIP_DATA_POINT] != null)
+                {
+                    dataPoints = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+                }
+                else
+                {
+                    dataPoints = _tripDetailedViewConfiguration != null && _tripDetailedViewConfiguration.DataPointAttributeValues.Count > 0
+                        ? _tripDetailedViewConfiguration.DataPointAttributeValues
+                        : null;
+                }
                 if (_allDataPoints != null && dataPoints != null)
                 {
                     dataPoints = dataPoints.OrderBy(dp => dp.SortOrder).ToList();
