@@ -1,6 +1,8 @@
-﻿using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
+﻿using Ati.Buckets.Models.BO.TripConfiguration.TripDetailedView;
+using Ati.Buckets.Models.BO.TripConfiguration.TripSummaryView;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
@@ -9,6 +11,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Web.UI.WebControls;
+using CommonShared = ATI.Loyalty.Common.Shared;
+
 
 namespace ATI.Loyalty.WebApp
 {
@@ -16,12 +20,19 @@ namespace ATI.Loyalty.WebApp
     {
         public char TripDataPointType { get; set; }
 
+        public long SessionUserId { get; set; }
+
+        public bool IsDisplayMaxDataPointLabel { get; set; } = true;
+
+        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; } 
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Page.IsPostBack)
             {
                 BindTripDataPoints();
             }
+            spnMaxAllowed.Visible = IsDisplayMaxDataPointLabel;
         }
 
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
@@ -187,7 +198,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-
+                List<TripDataPoints> selectedDataPoints = null;
                 List<TripDataPoints> tripDataPoints = ApiHelper.RestApiAccess.GetAllTripDataPoints(TripDataPointType).ToList();
                 lstDoNotDisplay.Items.Clear();
                 if (tripDataPoints != null && tripDataPoints.Count > 0)
@@ -198,16 +209,42 @@ namespace ATI.Loyalty.WebApp
                     lstDoNotDisplay.DataBind();
                 }
 
-                TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                if (tripSummaryView != null && tripSummaryView.PeriodAttributeValues.Count > 0)
+                if (TripDataPointType == GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER)
                 {
-                    List<TripDataPointUserAttributeMapping> dataPointsDisplay = tripSummaryView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
-                    List<TripDataPoints> selectedDataPoints = new List<TripDataPoints>();
-                    foreach (TripDataPointUserAttributeMapping dataPoint in dataPointsDisplay)
+                    TripSummaryView tripSummaryView = ApiHelper.RestApiAccess.GetTripViews(GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
+                    if (tripSummaryView != null && tripSummaryView.DataPointAttributeValues.Count > 0)
                     {
-                        selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                        List<TripDataPointUserAttributeMapping> dataPointsDisplay = tripSummaryView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
+                        selectedDataPoints = new List<TripDataPoints>();
+                        foreach (TripDataPointUserAttributeMapping dataPoint in dataPointsDisplay)
+                        {
+                            selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                        }
+                    }
+                }
+                else if (TripDataPointType == GlobalConstants.TRIPDETAILVIEWIDENTIFIER)
+                {
+                    if (TripDataPointUserAttributeMappings.IsNullOrEmpty())
+                    {
+                        TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true, SessionUserId);
+                        if (tripDetailedView != null && tripDetailedView.DataPointAttributeValues.Count > 0)
+                        {
+                            TripDataPointUserAttributeMappings = tripDetailedView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
+                        }
                     }
 
+                    selectedDataPoints = new List<TripDataPoints>();
+                    if (!TripDataPointUserAttributeMappings.IsNullOrEmpty())
+                    {
+                        foreach (TripDataPointUserAttributeMapping dataPoint in TripDataPointUserAttributeMappings)
+                        {
+                            selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
+                        }
+                    }
+                }
+
+                if (!selectedDataPoints.IsNullOrEmpty())
+                {
                     lstDisplay.DataSource = selectedDataPoints;
                     lstDisplay.DataTextField = "TripDataPointDisplayName";
                     lstDisplay.DataValueField = "TripDataPointID";
@@ -222,8 +259,8 @@ namespace ATI.Loyalty.WebApp
                         lstDoNotDisplay.DataValueField = "TripDataPointID";
                         lstDoNotDisplay.DataBind();
                     }
-
                 }
+
             }
             catch (Exception ex)
             {

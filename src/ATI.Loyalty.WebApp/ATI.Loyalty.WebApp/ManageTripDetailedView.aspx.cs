@@ -24,8 +24,6 @@ namespace ATI.Loyalty.WebApp
     {
         #region " Variable, Properties and View State "
 
-        private const char TripPrdAttributeType = 'D';
-        private const char TripDataPntType = 'D';
         private int SessionUserId
         {
             get
