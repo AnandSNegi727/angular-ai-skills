@@ -101,9 +101,9 @@ namespace ATI.Loyalty.WebApp.BUSINESS
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        public Tuple<long,string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate)
+        public Tuple<long,string> SaveADGroupPropertyList(DataTable dtADGroup, bool isBulk, string createdBy, bool isUpdate,bool isGroupPropertyMapping)
         {
-            return configAdGroupDal.SaveADGroupPropertyList(dtADGroup, isBulk, createdBy, isUpdate);
+            return configAdGroupDal.SaveADGroupPropertyList(dtADGroup, isBulk, createdBy, isUpdate, isGroupPropertyMapping);
         }
 
         /// <summary>

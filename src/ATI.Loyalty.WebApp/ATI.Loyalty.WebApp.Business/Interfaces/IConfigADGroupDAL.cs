@@ -49,7 +49,7 @@ namespace BUSINESS.Interfaces
         /// <param name="UpdatedBy">The updated by.</param>
         /// <param name="DefaultPropertyID">The default property identifier.</param>
         /// <returns></returns>
-        Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup,bool isBulk ,string createdBy, bool isUpdate);
+        Tuple<long, string> SaveADGroupPropertyList(DataTable dtADGroup,bool isBulk ,string createdBy, bool isUpdate,bool IsGroupPropertyMapping);
 
         /// <summary>
         /// Gets the ad group property list.

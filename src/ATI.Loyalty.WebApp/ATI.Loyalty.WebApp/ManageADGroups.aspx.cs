@@ -195,6 +195,7 @@ namespace ATI.Loyalty.WebApp
                 dtADGroups.Columns.Add("ADGroupName", typeof(string));
                 dtADGroups.Columns.Add("GlobalFlag", typeof(bool));
                 dtADGroups.Columns.Add("ADGroupId", typeof(long));
+                dtADGroups.Columns.Add("IsDefaultProperty", typeof(bool));
 
                 long? _adGroupId = null;
                 bool isUpdated = false;
@@ -209,7 +210,7 @@ namespace ATI.Loyalty.WebApp
                 if (ddlProperty.SelectedValue != "")
                 {
                     //saving adGroupProperty if person has picked one
-                    var result = adGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, isUpdated);
+                    var result = adGroupManager.SaveADGroupPropertyList(dtADGroups, false, UserName, isUpdated,false);
                     savedId = result.Item1;
                     errorMessage = result.Item2;
                 }
