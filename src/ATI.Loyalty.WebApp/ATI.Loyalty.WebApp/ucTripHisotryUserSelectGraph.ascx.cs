@@ -1026,7 +1026,7 @@ namespace ATI.Loyalty.WebApp
 
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
-            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToShortDateString() : "-";
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : "-";
         }
 
         private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
