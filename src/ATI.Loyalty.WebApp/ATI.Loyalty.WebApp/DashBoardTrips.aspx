@@ -332,18 +332,17 @@
                 </ContentTemplate>
             </asp:UpdatePanel>
         </div>
-    </div>
 
-    <div id="plyrTripHstry" class="card-body" runat="server" visible="false">
-        <asp:Panel ID="pnlTripGridDisplay" runat="server">
-            <div id="dvTripGridDisplay">
-                <div class="dbTripsEntireBox" id="divGraph2" runat="server">
-                    <ucUserSeletedGraph:ucTripHisotryUserSelectGraph ID="ucUserSeletedGraph" runat="server" />
+        <div id="plyrTripHstry" class="card-body" runat="server" visible="false">
+            <asp:Panel ID="pnlTripGridDisplay" runat="server">
+                <div id="dvTripGridDisplay">
+                    <div class="dbTripsEntireBox" id="divGraph2" runat="server">
+                        <ucUserSeletedGraph:ucTripHisotryUserSelectGraph ID="ucUserSeletedGraph" runat="server" />
+                    </div>
                 </div>
-            </div>
-        </asp:Panel>
+            </asp:Panel>
+        </div>
     </div>
-
     <%--Rating type Modal Pop up--%>
 
     <uc1:ucMessage ID="ucAlert" runat="server" />

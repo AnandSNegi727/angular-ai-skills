@@ -184,7 +184,7 @@
                                                 <div class="row form-group">
                                                     <div class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRange" runat="server" Text="Date Range"></asp:Label>
-                                                        <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm searchable" runat="server"></asp:DropDownList>
+                                                        <asp:DropDownList ID="ddlDateRange" OnSelectedIndexChanged="ddlDateRange_SelectedIndexChanged" AutoPostBack="true" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                                     </div>
                                                     <div id="dvDteRnge" runat="server" visible="false" class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRangeInpt" runat="server" Text="Date Range Input"></asp:Label>

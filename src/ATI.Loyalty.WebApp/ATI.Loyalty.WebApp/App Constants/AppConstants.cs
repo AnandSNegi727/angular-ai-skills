@@ -180,7 +180,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string ManSlotRatingType = "Man.Slot";
         public const string VoidTableRatingType = "Void Table";
         public const string OtherRatingType = "Other";
-        public const string CardSpendRatingType = "CardSpend";       
+        public const string CardSpendRatingType = "CardSpend";
+        public const string Parimutuel = "Parimutuel";
 
         public const int DetailViewMaxDataPointAllowed = 20;
         public const int DetailViewMaxLastTripAllowed = 999;
@@ -196,7 +197,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string TRIP_PERIOD_VALUE = "TripPeriodValue";
         public const string IS_TRIP_SUMMARY_NAVIGATION = "IsTripSummaryNavigation";
         public const string TRIP_SUMMARY_VIEW_CACHE_KEY = "PlayerTripSummaryCacheData";
-
+        public const string TRIP_DATA_POINT = "TRIP_DATA_POINT";
 
         #endregion
 
