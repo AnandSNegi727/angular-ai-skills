@@ -24,7 +24,7 @@ namespace ATI.Loyalty.WebApp
 
         public bool IsDisplayMaxDataPointLabel { get; set; } = true;
 
-        public List<TripDataPointUserAttributeMapping> tripDataPointUserAttributeMappings { get; set; } 
+        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; } 
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -224,17 +224,17 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (TripDataPointType == GlobalConstants.TRIPDETAILVIEWIDENTIFIER)
                 {
-                    if (tripDataPointUserAttributeMappings.IsNullOrEmpty())
+                    if (TripDataPointUserAttributeMappings.IsNullOrEmpty())
                     {
                         TripDetailedView tripDetailedView = ApiHelper.RestApiAccess.GetTripDetailByType(GlobalConstants.TRIPDETAILVIEWIDENTIFIER, true, true, true, SessionUserId);
                         if (tripDetailedView != null && tripDetailedView.DataPointAttributeValues.Count > 0)
                         {
-                            tripDataPointUserAttributeMappings = tripDetailedView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
+                            TripDataPointUserAttributeMappings = tripDetailedView.DataPointAttributeValues.OrderBy(t => t.SortOrder).ToList();
                         }
                     }
 
                     selectedDataPoints = new List<TripDataPoints>();
-                    foreach (TripDataPointUserAttributeMapping dataPoint in tripDataPointUserAttributeMappings)
+                    foreach (TripDataPointUserAttributeMapping dataPoint in TripDataPointUserAttributeMappings)
                     {
                         selectedDataPoints.Add(tripDataPoints.Where(x => x.TripDataPointID == dataPoint.TripDataPointID).FirstOrDefault());
                     }

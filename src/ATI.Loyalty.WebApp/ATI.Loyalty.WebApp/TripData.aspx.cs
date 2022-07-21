@@ -32,7 +32,7 @@ namespace ATI.Loyalty.WebApp
                 if (Session[AppConstants.TRIP_DATA_POINT] != null
                     && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)
                 {
-                    ucTripDataPoints.tripDataPointUserAttributeMappings = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
+                    ucTripDataPoints.TripDataPointUserAttributeMappings = (List<TripDataPointUserAttributeMapping>)Session[AppConstants.TRIP_DATA_POINT];
                 }
             }
         }

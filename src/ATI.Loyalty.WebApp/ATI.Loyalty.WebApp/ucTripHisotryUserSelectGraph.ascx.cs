@@ -474,7 +474,7 @@ namespace ATI.Loyalty.WebApp
             string popupHeight = "400px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripDataPointType=D','','','lg','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripDataPointType={CommonShared.GlobalConstants.TRIPDETAILVIEWIDENTIFIER}','','','lg','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
@@ -1026,9 +1026,7 @@ namespace ATI.Loyalty.WebApp
 
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
-            //
-            //dateTime.Value.t
-            return dateTime != null ? dateTime.Value.ToString(DateFormat) : "-";
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToShortDateString() : "-";
         }
 
         private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
