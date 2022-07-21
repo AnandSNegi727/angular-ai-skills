@@ -710,7 +710,7 @@ namespace ATI.Loyalty.WebApp
             if (ratingTypes.Any(r => r.RatingTypeName == AppConstants.Parimutuel))
             {
                 var parimutuelRatingId = RatingTypes.FirstOrDefault(r => r.RatingTypeName == AppConstants.Parimutuel)?.RatingTypeID;
-                ratingTypes.RemoveAll(r => r.RatingTypeID == 7);
+                ratingTypes.RemoveAll(r => r.RatingTypeID == parimutuelRatingId);
 
                 if (!ratingTypes.Any(r => r.RatingTypeName == AppConstants.RaceAndSports))
                 {
