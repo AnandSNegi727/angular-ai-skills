@@ -1457,21 +1457,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             return isValid;
         }
 
-
-        //private bool IsDataPointExist(string dataPoint)
-        //{
-        //    bool isDataPointExist = false;
-        //    TripSummaryView tripSummaryView = GetTripSummaryViewConfiguration();
-        //    var dataPoints = tripSummaryView?.DataPointAttributeValues;
-        //    if (dataPoints.IsNullOrEmpty()) return false;
-        //    foreach (var item in dataPoints)
-        //    {
-        //        isDataPointExist = DataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName == dataPoint);
-        //        if (isDataPointExist) break;
-        //    }
-        //    return isDataPointExist;
-        //}
-
         #endregion 
 
         #region Backend API calls.
