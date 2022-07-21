@@ -41,6 +41,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Trip = "Trip";
         private const string Trips = "Trips";
         private const string Month = "Month";
+        private const string DAY = "Day";        
         private const string EmptyGridCellConstant = "&nbsp;";
         private const string Hyphen = "-";
 
@@ -259,7 +260,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string pageName = "TripData";
             string popupHeight = "400px";
 
-            Session["TripDataPointType"] = "S";
+            Session["TripDataPointType"] = CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER;
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','lg','{popupHeight}')");
 
@@ -383,12 +384,13 @@ namespace ATI.Loyalty.WebApp.UserControls
             string DateRange = string.Empty;
             try
             {
+
                 if (ComparisionPeriod.Equals(AppConstants.YTD) || ComparisionPeriod.Equals(AppConstants.MTD) ||
                     ComparisionPeriod.Equals(AppConstants.LTD) || ComparisionPeriod.Equals(AppConstants.CURRENT_TRIP))
                 {
                     DateRange = ComparisionPeriod;
                 }
-                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(Day))
+                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(DAY))                   
                 {
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
@@ -856,7 +858,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     columnHeader = $"Last {dynamicValue} Month";
                     break;
                 case AppConstants.LastDaysPeriodAttribute:
-                    columnHeader = $"Last {dynamicValue} Day";
+                    columnHeader = $"Last {dynamicValue} Days";
                     break;
                 case AppConstants.MTD:
                     columnHeader = columnName;
@@ -1157,6 +1159,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                         }
                     }
+                    AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, TripDataPointsConstants.AVERAGE_BET, columnHeader);
                     break;
 
                 case TripDataPointsConstants.NUMBER_OF_RATED_DAYS:
