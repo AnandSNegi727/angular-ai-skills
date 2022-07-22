@@ -46,7 +46,7 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission == null)
+            if (groupPermission == null || !groupPermission.MANAGETRIPDEFINITION)
             {
                 Response.Redirect("Error.aspx");
             }            
