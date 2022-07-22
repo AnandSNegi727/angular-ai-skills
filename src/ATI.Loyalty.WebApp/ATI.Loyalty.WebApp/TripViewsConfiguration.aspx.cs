@@ -46,13 +46,10 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
-            {                
-            }
-            else
+            if (groupPermission == null)
             {
                 Response.Redirect("Error.aspx");
-            }
+            }            
         }
         protected void btnSave_Click(object sender, EventArgs e)
         {
