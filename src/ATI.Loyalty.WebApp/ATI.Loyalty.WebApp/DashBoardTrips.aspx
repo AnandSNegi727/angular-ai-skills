@@ -153,7 +153,7 @@
                             <div class="card card-info">
                                 <div class="card-header">
                                     <h3 class="card-title">Trip Details</h3>
-                                    <div class="card-tools">
+                                    <div class="card-tools displayNone">
                                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                             <i class="fas fa-expand"></i>
                                         </button>
@@ -179,7 +179,7 @@
                                                         <td class="nv-link">Trip Status</td>
                                                         <td><%: _tripCardDetails.TripCardData.FirstOrDefault().TripStatus %></td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr class="displayNone">
                                                         <td class="nv-link">Properties</td>
                                                         <td>
                                                             <table class="table table-head-fixed text-nowrap">
@@ -235,7 +235,7 @@
                                     <div class="card card-info">
                                         <div class="card-header">
                                             <h3 class="card-title"><%: _allRatingData!=null? _allRatingData.Count : 0 %> Trip Ratings</h3>
-                                            <div class="card-tools">
+                                            <div class="card-tools displayNone">
                                                 <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                                     <i class="fas fa-expand"></i>
                                                 </button>
