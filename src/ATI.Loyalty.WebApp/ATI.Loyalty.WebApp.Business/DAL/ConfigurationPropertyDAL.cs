@@ -319,64 +319,68 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             bool ret = true;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_UpdateByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
-                db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
-                if (Active != "")
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    if (Active == "Active")
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                    DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_UpdateByCode");
+                    db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
+                    db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
+                    db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
+                    if (Active != "")
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, "True");
+                        if (Active == "Active")
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, "True");
+                        }
+                        else if (Active == "Inactive")
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, "False");
+                        }
+                        else
+                        {
+                            db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                        }
                     }
-                    else if (Active == "Inactive")
+
+                    db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
+                    db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
+                    db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
+                    db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
+                    db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
+                    db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
+                    db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
+                    db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
+                    db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
+                    db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
+
+                    db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
+                    db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
+                    db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
+                    db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
+                    db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
+                    db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
+                    db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
+                    db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
+                    db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
+                    db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
+                    db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
+                    db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
+                    if (ParentPropertyID != -1 && ChildProperty.Value)
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, "False");
+                        db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
+                        db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
                     }
-                    else
+
+                    Regex r = new Regex("^[a-zA-Z0-9]*$");
+                    if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
                     {
-                        db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                        db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
                     }
+                    db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
+                    db.ExecuteNonQuery(dbCommand);
+                    scope.Complete();
                 }
-
-                db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
-                db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
-                db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
-                db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
-                db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
-                db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
-                db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
-                db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
-                db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
-                db.AddInParameter(dbCommand, "@UpdatedBy", DbType.String, UpdatedBy);
-
-                db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
-                db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
-                db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
-                db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
-                db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
-                db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
-                db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
-                db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
-                db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
-                db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
-                db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
-                db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
-                if (ParentPropertyID != -1 && ChildProperty.Value)
-                {
-                    db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
-                    db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
-                }
-
-                Regex r = new Regex("^[a-zA-Z0-9]*$");
-                if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
-                {
-                    db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
-                }
-                db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
-                db.ExecuteNonQuery(dbCommand);
             }
             catch (Exception ex)
             {
@@ -435,53 +439,58 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             int res = 0;
             try
             {
-                DatabaseProviderFactory factory = new DatabaseProviderFactory();
-                Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-                DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_InsertByCode");
-                db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
-                db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
-                db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
-                db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
-                db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
-                db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
-                db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
-                db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
-                db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
-                db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
-                db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
-                db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
-                db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
-                db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
-
-                db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
-                db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
-                db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
-                db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
-                db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
-                db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
-                db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
-                db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
-                db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
-                db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
-
-                if (ParentPropertyID != -1 && ChildProperty.Value)
+                using (TransactionScope scope = new TransactionScope())
                 {
-                    db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
-                    db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
+                    DatabaseProviderFactory factory = new DatabaseProviderFactory();
+                    Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
+                    DbCommand dbCommand = db.GetStoredProcCommand("USP_UC_X_Property_InsertByCode");
+                    db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, PropertID);
+                    db.AddInParameter(dbCommand, "@PropertyName", DbType.String, PropertyName);
+                    db.AddInParameter(dbCommand, "@PropertyDesc", DbType.String, Description);
+                    db.AddInParameter(dbCommand, "@Active", DbType.String, Active);
+                    db.AddInParameter(dbCommand, "@Region", DbType.String, Region);
+                    db.AddInParameter(dbCommand, "@CalcTierPoints", DbType.Boolean, TierPoints);
+                    db.AddInParameter(dbCommand, "@CalcComps", DbType.Boolean, Comps);
+                    db.AddInParameter(dbCommand, "@CalcPoints", DbType.Boolean, Points);
+                    db.AddInParameter(dbCommand, "@IncludeFreePlay", DbType.Boolean, Freeplay);
+                    db.AddInParameter(dbCommand, "@TimeZone", DbType.String, Timezone);
+                    db.AddInParameter(dbCommand, "@CorpProp", DbType.String, CorpProp);
+                    db.AddInParameter(dbCommand, "@CorpPropMsg", DbType.String, CorpPropMsg);
+                    db.AddInParameter(dbCommand, "@TimeZoneDiff", DbType.String, TimezoneDiff);
+                    db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, CreatedBy);
+
+                    db.AddInParameter(dbCommand, "@DayLightSavingEnabled", DbType.Boolean, DayLightSavingEnabled);
+                    db.AddInParameter(dbCommand, "@CompOnDAP", DbType.Boolean, CompOnDAP);
+                    db.AddInParameter(dbCommand, "@CompXchEnabled", DbType.Boolean, CompXchEnabled);
+                    db.AddInParameter(dbCommand, "@CompXchLevel", DbType.String, CompXchLevel);
+                    db.AddInParameter(dbCommand, "@CompXchContributeForeign", DbType.Boolean, CompXchContributeForeign);
+                    db.AddInParameter(dbCommand, "@ZipCode", DbType.String, ZipCode);
+                    db.AddInParameter(dbCommand, "@DiscMethod", DbType.String, DiscMethod);
+                    db.AddInParameter(dbCommand, "@DiscComp", DbType.Boolean, DiscComp);
+                    db.AddInParameter(dbCommand, "@PropCode", DbType.String, PropCode);
+                    db.AddInParameter(dbCommand, "@DiscCompByTier", DbType.Boolean, DiscCompByTier);
+
+                    if (ParentPropertyID != -1 && ChildProperty.Value)
+                    {
+                        db.AddInParameter(dbCommand, "@ParentPropertyID", DbType.Int64, ParentPropertyID);
+                        db.AddInParameter(dbCommand, "@ChildProperty", DbType.Boolean, ChildProperty);
+                    }
+
+                    Regex r = new Regex("^[a-zA-Z0-9]*$");
+                    if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
+                    {
+                        db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
+                    }
+
+                    db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
+                    db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
+                    db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
+
+                    res = Convert.ToInt32(db.ExecuteScalar(dbCommand));
+                    ret = res > 0;
+
+                    scope.Complete();
                 }
-
-                Regex r = new Regex("^[a-zA-Z0-9]*$");
-                if (r.IsMatch(OasisCasinoCode) && !string.IsNullOrEmpty(OasisCasinoCode))
-                {
-                    db.AddInParameter(dbCommand, "@OasisCasinoCode", DbType.String, OasisCasinoCode);
-                }
-
-                db.AddInParameter(dbCommand, "@PBTPromoMethod", DbType.String, PBTPromoMethod);
-                db.AddInParameter(dbCommand, "@IsPromoPlayedMGMD", DbType.Boolean, includePromoPlayed);
-                db.AddInParameter(dbCommand, "@IsNonCasino", DbType.Boolean, isNonCasino);
-
-                res =Convert.ToInt32(db.ExecuteScalar(dbCommand));
-                ret = res > 0;
             }
             catch (Exception ex)
             {
