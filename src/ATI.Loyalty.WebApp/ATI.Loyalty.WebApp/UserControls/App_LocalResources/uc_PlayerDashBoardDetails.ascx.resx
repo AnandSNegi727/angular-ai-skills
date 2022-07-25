@@ -123,6 +123,9 @@
   <data name="MergeErrorFlagMessage" xml:space="preserve">
     <value>Errors were encountered during the Merge/Unmerge, which can be seen in User Transaction/Player Transaction Log.\nYou can retry failed steps from UniMerge Application.</value>
   </data>
+  <data name="OCCUPATION" xml:space="preserve">
+    <value>Occupation:</value>
+  </data>
   <data name="PlayerArchivalStatus" xml:space="preserve">
     <value>Player Archival Status</value>
   </data>
