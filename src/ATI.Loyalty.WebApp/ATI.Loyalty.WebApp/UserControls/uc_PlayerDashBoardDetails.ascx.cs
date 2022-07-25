@@ -621,7 +621,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                         {
                             divAccountType.Visible = true;
                             lblAccountType.Text = lstPlayerInfo[0].EnrollmentName;
-                        }                        
+                        }
+                        lblOccupation.ToolTip = lstPlayerInfo[0].Occupation;
+                        lblOccupation.Text = lblOccupation.Text + lstPlayerInfo[0].Occupation;
                         lblDOB.Text = lstPlayerInfo[0].DATEOFBIRTH == DateTime.MinValue ? string.Empty : lstPlayerInfo[0].DATEOFBIRTH.ToShortDateString();
 
                         btnCr.Visible = lstPlayerInfo[0].IsCredit;
