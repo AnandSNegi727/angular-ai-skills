@@ -34,18 +34,6 @@ namespace ATI.Loyalty.WebApp.Common
 				}
 				return new RestApiHelper(ConnectionString, LoggingManagerSerilog.Log, SessionUserId, menuId);
 			}
-		}
-
-		public static double CacheExpirationInSecond()
-        {
-			double expirationTime = 0;
-			string value = RestApiAccess.GetConfigValueFromConfigCode(ConfigSectionNames.CACHE_EXPIRATION_IN_SECS);
-			if (value != null && double.TryParse(value, out expirationTime)) { }
-			else
-			{
-				expirationTime = App_Constants.AppConstants.DefaultCachedTimeInSec;
-			}
-			return expirationTime;
-		}
+		}		
 	}
 }

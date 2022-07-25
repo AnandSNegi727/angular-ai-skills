@@ -36,7 +36,7 @@ namespace BUSINESS.Interfaces
         /// <param name="tripnumber">The tripnumber.</param>
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
-        DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, List<Properties> propertyIds, List<RatingIds> dataPoints);
+        DataSet USP_UC_PL_TripHistory_TripRatingList(bool IsRatingCards, long playerID, long? tripnumber, long? ratingId, DateTime? gamingDate, bool useGameDate, List<Properties> propertyIds, List<RatingIds> dataPoints);
 
         /// <summary>
         /// Usps the uc x property get by key.

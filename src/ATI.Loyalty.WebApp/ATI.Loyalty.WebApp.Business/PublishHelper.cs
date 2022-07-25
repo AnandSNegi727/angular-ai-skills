@@ -9,11 +9,14 @@ using System.Configuration;
 using System.Data;
 using ATI.Loyalty.Common.Utility.Utilities;
 using ATI.Loyalty.Common.Data.BackendAPIHelper;
+using System.Collections.Generic;
+using ATI.Loyalty.WebApp.Business;
 
 namespace BUSINESS
 {
     public class PublishHelper
     {
+        private const string PlayerInfo = "PlayerInfo";
         public void PublishMessage(DataSet ds, long? sessionUserId)
         {
             UC_ST_Transaction transactionObject = new UC_ST_Transaction();
@@ -88,8 +91,9 @@ namespace BUSINESS
             return restApiAccessLayer.PostPublisherMessage(redeemRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.RedeemPoints, out message);
         }
 
-        public void PublishMessageToOutbound(DataSet ds, long? sessionUserId)
+        public void PublishMessageToOutbound(DataSet ds,string universalPlayerId, long? sessionUserId)
         {
+            List<string> cacheKeys = new List<string>();
             var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             RestApiHelper restApiAccessLayer = new RestApiHelper(connectionString,LoggingManagerSerilog.Log, sessionUserId ?? 0);
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
@@ -116,7 +120,13 @@ namespace BUSINESS
                 if(!string.IsNullOrEmpty(Convert.ToString(ds.Tables[0].Rows[i]["UpdatedDate"])))
                 {
                     transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
-                }               
+                }
+                if(transactionObject.OutboundTransactionTypeID.Equals(TransactionType.PlayerUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
+                { 
+                    cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
+                    restApiAccessLayer.InvalidateCache(cacheKeys, PlayerInfo);
+                }
+               
                 transactionObject.UpdatedBy = ds.Tables[0].Rows[i]["UpdatedBy"].ToString();
                 transactionObject.PropertyMod = Convert.ToInt32(ds.Tables[0].Rows[i]["PropertyMod"]);
                 routingKey= routingKey + ".property" + transactionObject.PropertyID.ToString();

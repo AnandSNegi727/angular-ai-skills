@@ -303,11 +303,11 @@ namespace WebApp.UnitTest.Manager
         {
             //Arrange 
             var tupletoReturn = Tuple.Create<long, string>(1,"Test");
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>())).Returns(tupletoReturn);
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>())).Returns(tupletoReturn);
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
             long result =-1;
-            result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(),false, string.Empty,false).Item1;
+            result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(),false, string.Empty,false,false).Item1;
             //Assert
             Assert.IsTrue (result>-1);
         }
@@ -321,13 +321,13 @@ namespace WebApp.UnitTest.Manager
         {
 
             //Arrange 
-            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>())).Throws(new Exception { });
+            _dbop.Setup(fake => fake.SaveADGroupPropertyList(It.IsAny<DataTable>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>())).Throws(new Exception { });
             _configADGroupManager = new ConfigADGroupManager(_dbop.Object);
             //Act
             long result = -1;
             try
             {
-                result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(), false, string.Empty, false).Item1;
+                result = _configADGroupManager.SaveADGroupPropertyList(new DataTable(), false, string.Empty, false,false).Item1;
             }
             catch (Exception ex)
             {

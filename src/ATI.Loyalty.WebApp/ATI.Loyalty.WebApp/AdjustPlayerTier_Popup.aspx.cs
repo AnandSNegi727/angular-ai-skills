@@ -541,7 +541,7 @@ namespace ATI.Loyalty.WebApp
                             DataSet dsNew = new DataSet();
                             dsNew.Tables.Add(dsPlayersToForward.Tables[1].Copy());
                             PublishHelper publishHelper = new PublishHelper();
-                            publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                            publishHelper.PublishMessageToOutbound(dsNew, Session["str_UniversalPlayerID"].ToString(), loginUserId);
                         }
                     }
                     else

@@ -25,9 +25,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Properties
 
-        private GroupPermissionInfo groupPermission = null;
-
-        private readonly ICacheUtil _cacheUtil;
+        private GroupPermissionInfo groupPermission = null;        
 
         private int SessionUserId
         {
@@ -39,10 +37,7 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
-        public TripViewsConfiguration()
-        {
-            _cacheUtil = CacheUtil.GetInstance(ApiHelper.CacheExpirationInSecond());
-        }
+        
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -51,13 +46,10 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
-            {
-            }
-            else
+            if (groupPermission == null || !groupPermission.MANAGETRIPDEFINITION)
             {
                 Response.Redirect("Error.aspx");
-            }
+            }            
         }
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -69,8 +61,7 @@ namespace ATI.Loyalty.WebApp
 
                     if (IsTripConfigurationChanged(tripSummaryView))
                     {
-                        ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
-                        _cacheUtil.InsertObjectToCache<TripSummaryView>(AppConstants.TRIP_SUMMARY_VIEW_CACHE_KEY, tripSummaryView);
+                        ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());                      
                         ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
                     }
                     else

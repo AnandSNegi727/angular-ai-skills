@@ -13028,7 +13028,7 @@ namespace ATI.Loyalty.Lite.Business
                         if (playerID > 0)
                         {
                             BUSINESS.SyncPlayer.SyncPlayerData syncPlayer = new BUSINESS.SyncPlayer.SyncPlayerData(playerID, universalPlayerID, "", transEmployee, 0, true, true, true, true, false, true, true);
-                            syncPlayer.EnrollForeignPlayer(propertyId, userId, sourceProperty);
+                            syncPlayer.EnrollForeignPlayer(propertyId, userId,universalPlayerID, sourceProperty);
                         }
                     }
                     catch (Exception ex)

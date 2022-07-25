@@ -34,7 +34,7 @@ namespace ATI.Loyalty.WebApp
             if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
             {
                 if (!IsPostBack)
-                {                    
+                {
                     SearchTripPropertyGroup();
                     chkPropertyGroupActive.Checked = true;
                     PopulateProperty(lstPropertyGroupsExclude);
@@ -83,11 +83,11 @@ namespace ATI.Loyalty.WebApp
             List<TripsModelsRef.Property> validAvailableProperties = availableProperties;
             if (availableProperties != null && availableProperties.Any())
             {
-                if(propertyIds != null && propertyIds.Any())
+                if (propertyIds != null && propertyIds.Any())
                 {
-                    foreach(var property in propertyIds)
+                    foreach (var property in propertyIds)
                     {
-                        if(availableProperties.Where(x => x.PropertyId == property.PropertyId).Any())
+                        if (availableProperties.Where(x => x.PropertyId == property.PropertyId).Any())
                         {
                             validAvailableProperties = validAvailableProperties.Where(x => x.PropertyId != property.PropertyId).ToList();
                         }
@@ -128,12 +128,12 @@ namespace ATI.Loyalty.WebApp
                 foreach (ListItem lst in lstPropertyGroupSearch.Items)
                 {
                     lst.Attributes.Add("title", lst.Text);
-                }               
+                }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("SearchTripPropertyGroup", "ManageTripDefinition", ex.Message);
-            }            
+            }
         }
         protected void btnAddTripDefinition_Click(object sender, EventArgs e)
         {
@@ -162,7 +162,7 @@ namespace ATI.Loyalty.WebApp
             txtPropertyGroupSearch.Text = string.Empty;
             lblTripPropertyGroupErrorMessage.Text = String.Empty;
             PopulateProperty(lstPropertyGroupsExclude);
-            lblTripPropertyGroupErrorMessage.Text = string.Empty;               
+            lblTripPropertyGroupErrorMessage.Text = string.Empty;
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -200,6 +200,8 @@ namespace ATI.Loyalty.WebApp
                     lstProperties.Add(new TripsModelsRef.Property { PropertyId = Convert.ToInt64(lstPropertyGroupsInclude.Items[i].Value) });
                 }
 
+                if (!lstProperties.IsNullOrEmpty()) lstProperties = lstProperties.OrderBy(p => p.PropertyId).ToList();
+
                 tripPropertyGroup.PropertyGroupsProperties = lstProperties;
                 InsertUpdatePropertyGroup(tripPropertyGroup, sessionInfo.LoginName);
 
@@ -208,7 +210,7 @@ namespace ATI.Loyalty.WebApp
 
         private bool ValidateForm()
         {
-            ValidationsHelper validationhelper = new ValidationsHelper();            
+            ValidationsHelper validationhelper = new ValidationsHelper();
             if (string.IsNullOrWhiteSpace(txtPropertyGroupName.Text))
             {
                 lblTripPropertyGroupErrorMessage.Text = Localize("EMPTY_PROPERTY_GROUP_NAME");
@@ -321,7 +323,7 @@ namespace ATI.Loyalty.WebApp
             txtPropertyGroupDescription.Text = tripPropertyGroup.Description;
             chkPropertyGroupActive.Checked = tripPropertyGroup.Active;
 
-            PopulateProperty(lstPropertyGroupsExclude,tripPropertyGroup.PropertyGroupsProperties);
+            PopulateProperty(lstPropertyGroupsExclude, tripPropertyGroup.PropertyGroupsProperties);
             lstPropertyGroupsInclude.DataSource = tripPropertyGroup.PropertyGroupsProperties;
             lstPropertyGroupsInclude.DataTextField = "PropertyName";
             lstPropertyGroupsInclude.DataValueField = "PropertyId";
@@ -346,7 +348,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 if (result > 0)
-                {                    
+                {
                     SearchTripPropertyGroup();
                     SetUpdatedValueInPropertyLbox(propertyGroups.Active, propertyGroups.ID != 0 ? propertyGroups.ID.ToString() : result.ToString());
 
@@ -380,7 +382,7 @@ namespace ATI.Loyalty.WebApp
         private void SetUpdatedValueInPropertyLbox(bool Active, string Id)
         {
             var SelectedFilter = (ActiveFilter)Enum.Parse(typeof(ActiveFilter), ddlPropertyGroupSearch.SelectedItem.Text.ToString());
-            switch(SelectedFilter)
+            switch (SelectedFilter)
             {
                 case ActiveFilter.All:
                     lstPropertyGroupSearch.SelectedValue = Id;
@@ -388,7 +390,7 @@ namespace ATI.Loyalty.WebApp
                     break;
 
                 case ActiveFilter.Active:
-                    if(Active)
+                    if (Active)
                     {
                         lstPropertyGroupSearch.SelectedValue = Id;
                         lstPropertyGroupSearch_SelectedIndexChanged(null, null);
@@ -400,7 +402,7 @@ namespace ATI.Loyalty.WebApp
                     break;
 
                 case ActiveFilter.Inactive:
-                    if(!Active)
+                    if (!Active)
                     {
                         lstPropertyGroupSearch.SelectedValue = Id;
                         lstPropertyGroupSearch_SelectedIndexChanged(null, null);
@@ -410,7 +412,7 @@ namespace ATI.Loyalty.WebApp
                         ResetControls();
                     }
                     break;
-            }            
+            }
         }
 
         private bool TryParseHttpResponseExceptionMessage(string ExceptionMessage, out ErrorModel errorModel)

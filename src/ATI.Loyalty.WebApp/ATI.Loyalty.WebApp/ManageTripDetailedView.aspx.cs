@@ -24,8 +24,6 @@ namespace ATI.Loyalty.WebApp
     {
         #region " Variable, Properties and View State "
 
-        private const char TripPrdAttributeType = 'D';
-        private const char TripDataPntType = 'D';
         private int SessionUserId
         {
             get
@@ -294,8 +292,7 @@ namespace ATI.Loyalty.WebApp
                 ratingTypes.RemoveAll(x => x.RatingTypeName == AppConstants.ManSlotRatingType
                 || x.RatingTypeName == AppConstants.ManTableRatingType
                 || x.RatingTypeName == AppConstants.CardSpendRatingType
-                || x.RatingTypeName == AppConstants.VoidTableRatingType
-                || x.RatingTypeName == AppConstants.Parimutuel
+                || x.RatingTypeName == AppConstants.VoidTableRatingType                
                 || x.RatingTypeName == AppConstants.OtherRatingType);
 
                 ddlRatingType.Items.Clear();
