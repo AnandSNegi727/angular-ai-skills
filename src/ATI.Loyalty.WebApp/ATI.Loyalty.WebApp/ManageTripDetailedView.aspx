@@ -39,22 +39,31 @@
 
         $(document).ready(function () {
             RenderMultiSelectDropDownProperty();
+            SetMultiselectDropdown();
             $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
                 RenderMultiSelectDropDownProperty();
+                SetMultiselectDropdown();
             });
 
             RenderMultiSelectDropDownRating();
-            $("#<%=ddlPropertyGroup.ClientID%>").multiselect('updateButtonText');
+            SetMultiselectDropdown();
+            $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
 
             var prm = Sys.WebForms.PageRequestManager.getInstance();
             prm.add_endRequest(function () {
+                SetMultiselectDropdown();
                 RenderMultiSelectDropDownRating();
             });
 
         });
+
+        function SetMultiselectDropdown() {
+            $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+            $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+        }
 
         function RenderMultiSelectDropDownProperty() {
 
