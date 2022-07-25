@@ -1853,7 +1853,7 @@ namespace BUSINESS.SyncPlayer
                 {
                     transactionObject.UpdatedDate = Convert.ToDateTime(ds.Tables[0].Rows[i]["UpdatedDate"]);
                 }
-                if(transactionObject.TransactionTypeName.Equals("PlayerUpdate",StringComparison.InvariantCultureIgnoreCase) && !string.IsNullOrEmpty(universalPlayerId))
+                if(transactionObject.OutboundTransactionTypeID.Equals(TransactionType.PlayerUpdate.ToInteger()) && !string.IsNullOrEmpty(universalPlayerId))
                 {
                     cacheKeys.Add(universalPlayerId + "-"+ ATI.Loyalty.Models.Constants.CacheKey.PlayerInfo);
                     AtiBackendApiHelper.AccessApi(sessionUserId).InvalidateCache(cacheKeys, PlayerInfo);
