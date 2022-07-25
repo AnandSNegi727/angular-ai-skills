@@ -1295,7 +1295,7 @@
         </div>
  
         <asp:ObjectDataSource ID="odsList" runat="server"
-            SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Lounge.DAL.LoungeListDAL"
+            SelectMethod="GetInvitedPlayers" TypeName="ATI.Loyalty.Doorman.DAL.LoungeListDAL"
             EnablePaging="True" MaximumRowsParameterName="maxRows"
             SelectCountMethod="GetInvitedPlayersCount"
             StartRowIndexParameterName="startRows">
