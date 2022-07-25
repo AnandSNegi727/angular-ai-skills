@@ -56,7 +56,7 @@
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
-                <div class="card card-widget mb-0">
+                <div class="card card-widget mb-0"  style="box-shadow:none !important;">
                     <div class="card-body">
                         <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
@@ -64,7 +64,7 @@
                             </div>
                         </div>
 
-                        <div id="divdbTripDropDown" class="row mb-4">
+                        <div id="divdbTripDropDown" class="row mb-4 mt-2">
                             <div class="col-2 col-md-2">
                                 <%= Localize("DATE_RANGE") %>
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" OnSelectedIndexChanged="DdldbTripsDateRange_SelectedIndexChanged" AutoPostBack="true">
