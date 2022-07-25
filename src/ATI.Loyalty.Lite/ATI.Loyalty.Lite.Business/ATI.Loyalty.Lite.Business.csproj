@@ -52,7 +52,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Bus.1.0.0-11-Daily\lib\net462\ATI.Loyalty.Common.Bus.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Business, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-17-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Business.1.0.0-21-Daily\lib\net462\ATI.Loyalty.Common.Business.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Data, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-69-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
