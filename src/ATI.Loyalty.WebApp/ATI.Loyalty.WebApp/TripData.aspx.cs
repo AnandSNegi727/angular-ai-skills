@@ -26,8 +26,7 @@ namespace ATI.Loyalty.WebApp
                 && Char.TryParse(Request.QueryString["tripDataPointType"].ToString(), out char dataPointType))
             {
                 ucTripDataPoints.TripDataPointType = dataPointType;
-                ucTripDataPoints.SessionUserId = SessionUserId;
-                ucTripDataPoints.IsDisplayMaxDataPointLabel = false;
+                ucTripDataPoints.SessionUserId = SessionUserId;                
 
                 if (Session[AppConstants.TRIP_DATA_POINT] != null
                     && Session[AppConstants.TRIP_DATA_POINT] is List<TripDataPointUserAttributeMapping>)

@@ -20,9 +20,7 @@ namespace ATI.Loyalty.WebApp
     {
         public char TripDataPointType { get; set; }
 
-        public long SessionUserId { get; set; }
-
-        public bool IsDisplayMaxDataPointLabel { get; set; } = true;
+        public long SessionUserId { get; set; }        
 
         public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; } 
 
@@ -31,8 +29,7 @@ namespace ATI.Loyalty.WebApp
             if (!Page.IsPostBack)
             {
                 BindTripDataPoints();
-            }
-            spnMaxAllowed.Visible = IsDisplayMaxDataPointLabel;
+            }            
         }
 
         protected void imgAddOne_Command(object sender, CommandEventArgs e)
