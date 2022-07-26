@@ -316,7 +316,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyCampaign_Click(object sender, EventArgs e)
         {
-            if (btnCopyCampaign.Text == "OK")
+            if (btnCopyCampaign.Text.Equals(GlobalConstants.OK_BUTTON_TEXT, StringComparison.InvariantCultureIgnoreCase))
             {
                 if (wdgCompaigns.Behaviors.Selection.SelectedRows.Count > 0)
                 {

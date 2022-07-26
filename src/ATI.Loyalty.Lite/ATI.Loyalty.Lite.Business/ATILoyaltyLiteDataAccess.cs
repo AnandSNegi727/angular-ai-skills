@@ -18382,7 +18382,7 @@ namespace ATI.Loyalty.Lite.Business
             return ds;
         }
 
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
@@ -18404,6 +18404,7 @@ namespace ATI.Loyalty.Lite.Business
                         database.AddInParameter(dbCommand, "@authorizerID", DbType.String, authorizerId);
                         database.AddInParameter(dbCommand, "@UserID", DbType.Int32, userId);
                         database.AddInParameter(dbCommand, "@OperationType", DbType.String, operationType);
+                        database.AddInParameter(dbCommand, "@PropertyGamingDate", SqlDbType.Structured, propertiesGamingDates);
                         var result = database.ExecuteNonQuery(dbCommand);
                         updateStatus = result == -1 ? true : false;
                         transScope.Complete();

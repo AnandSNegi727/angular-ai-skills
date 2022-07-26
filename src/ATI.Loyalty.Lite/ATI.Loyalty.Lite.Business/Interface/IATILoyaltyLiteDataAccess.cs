@@ -237,7 +237,7 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <summary>
         /// Update the player archiving details stop status code
         /// </summary> 
-        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null);
         /// <summary>
         /// Update a player as "Not Archived".
         /// </summary>

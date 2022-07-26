@@ -537,7 +537,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < properties.Count; i++)
                     {
-                        if (!properties[i].SettingValue.Equals(existingProperties[i].SettingValue))
+                        if(!existingProperties.Any(x => x.SettingValue.Equals(properties[i].SettingValue)))                        
                         {
                             isChanged = true;
                             break;
@@ -548,7 +548,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < ratings.Count; i++)
                     {
-                        if (!ratings[i].SettingValue.Equals(existingRatings[i].SettingValue))
+                        if(!existingRatings.Any(x => x.SettingValue.Equals(ratings[i].SettingValue)))                        
                         {
                             isChanged = true;
                             break;

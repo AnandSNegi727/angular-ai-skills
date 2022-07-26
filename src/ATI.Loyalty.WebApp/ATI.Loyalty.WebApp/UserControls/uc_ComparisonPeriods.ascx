@@ -261,9 +261,22 @@
 <script type="text/javascript">
     $(document).ready(function () {
         RenderMultiSelectDropDown();
+        SetMultiselectDropdown();
         $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
         $("#<%=ddlRatingType.ClientID%>").multiselect('updateButtonText');
+
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_endRequest(function () {
+            SetMultiselectDropdown();
+            RenderMultiSelectDropDown();
+        });
+
     });
+
+    function SetMultiselectDropdown() {
+        $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
+        $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
+    }
 
     // Getting called after page postback
     Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
