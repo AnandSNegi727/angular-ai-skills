@@ -505,31 +505,14 @@ namespace ATI.Loyalty.WebApp
             {
                 ClearSearchBoxAndMsg();
                 if (isAdd)// means if you add items to the right box
-                {
-                    if ((lstDtaPntNotIncluded.GetSelectedIndices().Count() + lstDtPntIncluded.Items.Count) > AppConstants.DetailViewMaxDataPointAllowed)
-                    {
-                        lblErrorMsg.Text = Localize("DataPoint_ValidationMsg");
-                        lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                        lstDtaPntNotIncluded.ClearSelection();
-                        return;
-                    }
+                {                    
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         if (lstDtaPntNotIncluded.Items[i].Selected)
                         {
-                            if (lstDtPntIncluded.Items.Count >= AppConstants.DetailViewMaxDataPointAllowed)
-                            {
-                                lblErrorMsg.Text = Localize("DataPoint_ValidationMsg");
-                                lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                                lstDtaPntNotIncluded.ClearSelection();
-                                return;
-                            }
-                            else
-                            {
-                                lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
-                                lstDtPntIncluded.ClearSelection();
-                                lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
-                            }
+                            lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);
+                            lstDtPntIncluded.ClearSelection();
+                            lstDtaPntNotIncluded.Items.Remove(lstDtaPntNotIncluded.Items[i]);
                         }
                     }
                 }
@@ -559,15 +542,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ClearSearchBoxAndMsg();
                 if (isAddAll)// means if you add ALL items to the right box
-                {
-                    if (lstDtaPntNotIncluded.Items.Count > AppConstants.DetailViewMaxDataPointAllowed
-                        || lstDtPntIncluded.Items.Count == AppConstants.DetailViewMaxDataPointAllowed
-                        || (lstDtaPntNotIncluded.Items.Count + lstDtPntIncluded.Items.Count) > AppConstants.DetailViewMaxDataPointAllowed)
-                    {
-                        lblErrorMsg.Text = Localize("DataPoint_ValidationMsg");
-                        lblErrorMsg.ForeColor = System.Drawing.Color.Red;
-                        return;
-                    }
+                {                    
                     for (int i = lstDtaPntNotIncluded.Items.Count - 1; i >= 0; i--)
                     {
                         lstDtPntIncluded.Items.Add(lstDtaPntNotIncluded.Items[i]);

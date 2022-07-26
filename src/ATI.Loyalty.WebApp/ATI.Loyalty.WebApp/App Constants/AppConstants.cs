@@ -182,8 +182,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string CardSpendRatingType = "CardSpend";
         public const string Parimutuel = "Parimutuel";
         public const string RaceAndSports = "Race and Sports";
-
-        public const int DetailViewMaxDataPointAllowed = 20;
+    
         public const int DetailViewMaxLastTripAllowed = 999;
         public const int DetailViewMaxLastDaysAllowed = 550;
         public const int DetailViewMaxLastMonthAllowed = 18;

@@ -206,10 +206,7 @@
                                                         <div class="row pt-2">
                                                             <div class="col0 col-md0 ml-2">
                                                                 <asp:Label ID="lblTripData" runat="server" Text="Trip Data" Font-Bold="true"></asp:Label>
-                                                            </div>
-                                                            <div class="col-10 col-md-10 text-muted text-sm">
-                                                                <span style="color: cornflowerblue;font-style: italic">(Max Allowed: 20)</span>
-                                                            </div>
+                                                            </div>                                                            
                                                         </div>
 
                                                         <div class="row">
