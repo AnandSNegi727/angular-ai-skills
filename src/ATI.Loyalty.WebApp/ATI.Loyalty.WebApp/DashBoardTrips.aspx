@@ -32,7 +32,8 @@
 
 <asp:Content ID="ContentHolder" runat="server" ContentPlaceHolderID="ContentPlaceHolder1" ClientIDMode="Static">
 
-    <script type="text/javascript">      
+    <script type="text/javascript">    
+
         function SetMultiselectDropdown() {
             $(".multiselect").removeClass("custom-select").removeClass("multiselect").addClass("form-control form-control-sm multiselect custom-select");
             $(".multiselect").css("height", "calc(1.8125rem + 2px)").css("font-size", "14px");
@@ -115,12 +116,12 @@
                     <div class="row form-group mt-3">
                         <div class="col col-md">
                             <span>Trip Number</span>
-                            <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtTripNumber" runat="server" MaxLength="5" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">
                             <span>Rating ID</span>
-                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="3" CssClass="numeric form-control form-control-sm"></asp:TextBox>
+                            <asp:TextBox ID="txtRatingId" runat="server" MaxLength="15" CssClass="numeric form-control form-control-sm"></asp:TextBox>
                         </div>
 
                         <div class="col col-md">

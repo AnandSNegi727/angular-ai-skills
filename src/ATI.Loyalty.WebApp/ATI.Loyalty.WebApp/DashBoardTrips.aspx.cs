@@ -347,7 +347,6 @@ namespace ATI.Loyalty.WebApp
                 ddlPaging.Items.Insert(0, "Go To Page");
             }
         }
-
         private DataSet GetTripRatingData(bool isRating)
         {
             long playerId = Convert.ToInt64(Session["PlayerId"]);
@@ -445,9 +444,9 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<Properties> GetAllSelectedPropertyIds()
+        private List<PropertyIds> GetAllSelectedPropertyIds()
         {
-            List<Properties> selectedProperties = new List<Properties>();
+            List<PropertyIds> selectedProperties = new List<PropertyIds>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
             if (selected > 0)
@@ -457,10 +456,13 @@ namespace ATI.Loyalty.WebApp
                     if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
                         var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                        selectedProperties.Add(new Properties()
+                        if (!selectedProperties.Any(p => p.PropertyId.Equals(propertyGroup.TransactionPropertyGroupID)))
                         {
-                            PropertyID = propertyGroup.TransactionPropertyGroupID,
-                        });
+                            selectedProperties.Add(new PropertyIds()
+                            {
+                                 PropertyId= propertyGroup.TransactionPropertyGroupID,
+                            });
+                        }
                     }
                 }
             }
