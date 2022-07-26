@@ -52,20 +52,7 @@
 
     .multiselect-container {
         width: 404px !important;
-    }
-
-    .fill {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden
-    }
-
-    .fill img {
-        flex-shrink: 0;
-        min-width: 100%;
-        min-height: 100%
-    }
+    }    
 
 </style>
 <asp:UpdateProgress ID="UpdateProgress1" runat="server" AssociatedUpdatePanelID=""
