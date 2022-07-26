@@ -35,25 +35,7 @@ namespace BUSINESS.Manager
         }
         #endregion
 
-        /// <summary>
-        /// Gets the trip details by identifier.
-        /// </summary>
-        /// <param name="tripId">The trip identifier.</param>
-        /// <returns></returns>
-        public TripConfiguration GetTripDetailsById(long tripId)
-        {
-            return _dbtcpDal.GetTripDetailsById(tripId);
-        }
-
-        /// <summary>
-        /// Gets the trips configuration.
-        /// </summary>
-        /// <returns></returns>
-        public List<TripConfiguration> GetTripsConfiguration()
-        {
-            return _dbtcpDal.GetTripsConfiguration();
-        }
-
+        
         /// <summary>
         /// Gets the events.
         /// </summary>
@@ -81,15 +63,6 @@ namespace BUSINESS.Manager
         public long UpdateTrip(TripConfiguration tripConfig)
         {
             return _dbtcpDal.UpdateTrip(tripConfig);
-        }
-
-        /// <summary>
-        /// Gets the trip type list.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetTripTypeList()
-        {
-            return _dbtcpDal.GetTripTypeList();
         }
 
         public long InsertTripType(TripType triptype)
