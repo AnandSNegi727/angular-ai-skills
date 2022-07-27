@@ -105,7 +105,7 @@
                         </div>
                     </div>    
                                         
-                    <div class="row mb-4" style="font-size: small">
+                    <div class="row mb-4 mt-2" style="font-size: small">
                         <div id="dvRatingType" class="col-3 col-md-3">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
                             <asp:ListBox ID="lstRatingType" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" runat="server"></asp:ListBox>
@@ -140,7 +140,7 @@
                         </div>
                     </div>
 
-                    <div id="dvMessage" runat="server" class="col"> 
+                    <div id="dvMessage" runat="server" class="col-0"> 
                         <div class="col col-md text-center text-info" id="pageSpinner" style="display: none">
                             <span class="spinner-border spinner-border-sm" style="width: 2rem; height: 2rem;"></span>
                         </div>
@@ -148,9 +148,7 @@
                             <asp:Label ID="lblMessage" CssClass="error" runat="server"></asp:Label>
                         </div>
                     </div>                                            
-
-                    
-
+                   
                     <div class="row">
                         <div class="col-12 col-md-12">
                             <asp:GridView ID="gvTripList" runat="server" GridLines="None" OnRowDataBound="gvTripList_RowDataBound"
@@ -164,6 +162,7 @@
                             </asp:GridView>
                         </div>
                     </div>
+
                     <div class="row form-group">
                         <div class="col-9 col-md-9">
                         </div>
