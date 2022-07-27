@@ -3215,6 +3215,7 @@
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
+    <Content Include="UserControls\uc_PlayerChart.ascx" />
     <Content Include="UserControls\uc_TripSummaryView.ascx" />
     <Content Include="UserControls\uc_ManageTripTabs.ascx" />
     <Content Include="UserControls\uc_PlayerDashBoardDetails.ascx" />
@@ -5785,6 +5786,13 @@
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.designer.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_PlayerChart.ascx.cs">
+      <DependentUpon>uc_PlayerChart.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_PlayerChart.ascx.designer.cs">
+      <DependentUpon>uc_PlayerChart.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_TripSummaryView.ascx.cs">
       <DependentUpon>uc_TripSummaryView.ascx</DependentUpon>

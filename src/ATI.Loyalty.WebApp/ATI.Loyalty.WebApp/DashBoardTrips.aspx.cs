@@ -16,6 +16,7 @@ using System.Dynamic;
 using ATI.Loyalty.WebApp.Entity;
 using System.Globalization;
 using System.Web;
+using ATI.Loyalty.WebApp.UserControls;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -130,17 +131,22 @@ namespace ATI.Loyalty.WebApp
                     btnPlyrTrpHstry.AddCssClass("active");
                     plyrTripHstry.Visible = true;
                     dvTripPlayerRatings.Visible = false;
+                    divPlayerChart.Visible = false;
                     break;
                 case "btnPlayerRatings":
                     btnPlayerRatings.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = true;
+                    divPlayerChart.Visible = false;
                     SearchTripsAndTripRatings();
                     break;
                 case "btnActivityCharts":
                     btnActivityCharts.AddCssClass("active");
                     plyrTripHstry.Visible = false;
                     dvTripPlayerRatings.Visible = false;
+                    divPlayerChart.Visible = true;
+                    ucPlayerChart.LoadCharts();
+                    //(new uc_PlayerChart()).LoadCharts();
                     break;
             }
         }
@@ -460,7 +466,7 @@ namespace ATI.Loyalty.WebApp
                         {
                             selectedProperties.Add(new PropertyIds()
                             {
-                                 PropertyId= propertyGroup.TransactionPropertyGroupID,
+                                PropertyId = propertyGroup.TransactionPropertyGroupID,
                             });
                         }
                     }
