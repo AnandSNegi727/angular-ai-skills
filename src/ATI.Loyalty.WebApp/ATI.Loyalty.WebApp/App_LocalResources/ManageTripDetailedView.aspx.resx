@@ -120,9 +120,6 @@
   <data name="DataPoint_IsValidMsg" xml:space="preserve">
     <value>Please select at least one data point.</value>
   </data>
-  <data name="DataPoint_ValidationMsg" xml:space="preserve">
-    <value>Maximum Number of Datapoints Allowed : 20</value>
-  </data>
   <data name="DateRange_NotAllowZero" xml:space="preserve">
     <value>Date Range Input should be greater than 0</value>
   </data>

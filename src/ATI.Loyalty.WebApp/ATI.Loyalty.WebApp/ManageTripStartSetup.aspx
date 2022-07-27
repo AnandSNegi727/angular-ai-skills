@@ -33,6 +33,7 @@
             }
             var newOptions = $el.data("options").filter(function () {
                 var text = $(this).text();
+                $(this).attr('title', text);
                 text = text.toLowerCase();
                 var matchedData = text.indexOf(str) >= 0 ? text : null;
                 return matchedData;

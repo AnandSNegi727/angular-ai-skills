@@ -24,6 +24,7 @@ namespace ATI.Loyalty.WebApp
         private const string ID = "ID";
         private const string CAMPAIGN_ID = "CampaignId";
         private const string MANAGE_CAMPAIGNS = "Manage Campaigns";
+        private const string CAMPAIGN = "Campaign";
 
 
         long CampaignId
@@ -253,7 +254,7 @@ namespace ATI.Loyalty.WebApp
                 rdCopyCampaign.Checked = true;
                 rdNewCampaign.Checked = false;
                 ddlCampaign.Enabled = true;
-                btnCopyCampaign.Text = "Copy";
+                btnCopyCampaign.Text = GlobalConstants.COPY_BUTTON_TEXT;
                 UpdateDdlCampaign.Update();
             }
             string headerText = string.Empty;
@@ -263,11 +264,11 @@ namespace ATI.Loyalty.WebApp
                 GridRecord record = wdgCompaigns.Behaviors.Selection.SelectedRows[0];
                 var recordKey = record.DataKey;
                 campaignId = Convert.ToInt64(recordKey[0]);
-                headerText = $"Copy Campaign - {record.Items[1].Text}";
+                headerText = $"{GlobalConstants.COPY_BUTTON_TEXT} {CAMPAIGN} - {record.Items[1].Text}";
             }
             else
             {
-                headerText = $"Copy Campaign";
+                headerText = $"{GlobalConstants.COPY_BUTTON_TEXT} {CAMPAIGN}";
             }
 
             PopulateCampaignDropdown();
@@ -316,7 +317,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnCopyCampaign_Click(object sender, EventArgs e)
         {
-            if (btnCopyCampaign.Text == "OK")
+            if (btnCopyCampaign.Text.Equals(GlobalConstants.OK_BUTTON_TEXT, StringComparison.InvariantCultureIgnoreCase))
             {
                 if (wdgCompaigns.Behaviors.Selection.SelectedRows.Count > 0)
                 {
@@ -329,10 +330,10 @@ namespace ATI.Loyalty.WebApp
                     Response.Redirect("ManageCampaignEdit.aspx?Campid=" + campaignId + "&mode=Copy&CopyType=" + CopyType + "", false);
                 }
             }
-            if (btnCopyCampaign.Text == "Copy")
+            if (btnCopyCampaign.Text.Equals(GlobalConstants.COPY_BUTTON_TEXT, StringComparison.InvariantCultureIgnoreCase))
             {
                 SessionInfo objSessionInfo = new SessionInfo();
-                objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                objSessionInfo = (SessionInfo)Session[GlobalConstants.USERSESSIONDATA];
                 if (grdCampaign.Rows.Count > 0)
                 {
                     foreach (GridViewRow row in grdCampaign.Rows)
@@ -377,7 +378,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void rdCopyCampaign_CheckedChanged(object sender, EventArgs e)
         {
-            btnCopyCampaign.Text = "Copy";
+            btnCopyCampaign.Text = GlobalConstants.COPY_BUTTON_TEXT;
 
             if (rdCopyCampaign.Checked)
             {

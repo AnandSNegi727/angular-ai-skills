@@ -9391,12 +9391,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
             }
             return dsPlayerMassUploadIns;
         }
-        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId)
+        public bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null)
         {
             bool updateStatus = false;
             try
             {
-                updateStatus = ATILoyaltyLiteService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId);
+                updateStatus = ATILoyaltyLiteService.UpdatePlayerArchivingDetailsStopStatusCode(playerArchivalData, operationType, userId, source, authorizerId, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, propertyId, propertiesGamingDates);
             }
             catch (Exception ex)
             {
@@ -11253,6 +11253,11 @@ namespace ATI.Loyalty.Lite.Client.Manager
         public int ImageToDatabase(long playerID, byte[] playerImage, byte[] IDimage)
         {
             return ATILoyaltyLiteService.ImageToDatabase(playerID, playerImage, IDimage);
+        }
+
+        public DataTable GetAllNonUniversePropertiesGamingDate()
+        {
+            return ATILoyaltyLiteService.GetAllNonUniversePropertiesGamingDate();
         }
     }
 

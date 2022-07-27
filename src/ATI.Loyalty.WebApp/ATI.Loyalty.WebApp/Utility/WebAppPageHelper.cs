@@ -1,4 +1,6 @@
+using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Entity;
 using System;
 using System.Collections.Generic;
@@ -69,7 +71,7 @@ namespace ATI.Loyalty.WebApp.Utils
                 {
                     for (int i = 0; i < dsRatings.Tables[0].Rows.Count; i++)
                     {
-                        if (modifyGameParPercent &&  string.Equals(Convert.ToString(dsRatings.Tables[0].Rows[i][name]), gameParPercentage, StringComparison.InvariantCultureIgnoreCase))
+                        if (modifyGameParPercent && string.Equals(Convert.ToString(dsRatings.Tables[0].Rows[i][name]), gameParPercentage, StringComparison.InvariantCultureIgnoreCase))
                         {
                             dsRatings.Tables[0].Rows[i][value] = fixedValue;
                         }
@@ -88,7 +90,7 @@ namespace ATI.Loyalty.WebApp.Utils
         /// <param name="propertyId"></param>
         /// <returns></returns>
         public static DateTime GetPropertyDateTime(long propertyId)
-        {            
+        {
             return TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
         }
 
@@ -97,5 +99,18 @@ namespace ATI.Loyalty.WebApp.Utils
             TimeSpan t = TimeSpan.FromSeconds(duration);
             return t.ToString("hh\\:mm\\:ss");
         }
+
+        public static bool IsDataPointInExist(this List<TripDataPointUserAttributeMapping> configTripDataPoints, List<TripDataPoints> allDataPoints, string dataPointName)
+        {
+            bool isDataPointExists = false;
+            if (configTripDataPoints.IsNullOrEmpty() && allDataPoints.IsNullOrEmpty()) return false;
+            foreach (var item in configTripDataPoints)
+            {
+                isDataPointExists = allDataPoints.Any(p => p.TripDataPointID.Equals(item.TripDataPointID) && p.TripDataPointName.Equals(dataPointName));
+                if (isDataPointExists) break;
+            }
+            return isDataPointExists;
+        }
+
     }
 }

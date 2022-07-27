@@ -15,6 +15,8 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using CommonShared = ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Business.Manager.Interface;
+using ATI.Loyalty.Common.Business.Utilities;
 
 
 namespace ATI.Loyalty.WebApp
@@ -23,7 +25,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Properties
 
-        private GroupPermissionInfo groupPermission = null;
+        private GroupPermissionInfo groupPermission = null;        
 
         private int SessionUserId
         {
@@ -35,6 +37,8 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+        
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["GROUPPERMISSIONS"] != null)
@@ -42,13 +46,10 @@ namespace ATI.Loyalty.WebApp
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
             }
 
-            if (groupPermission != null && groupPermission.MANAGETRIPDEFINITION)
-            {
-            }
-            else
+            if (groupPermission == null || !groupPermission.MANAGETRIPDEFINITION)
             {
                 Response.Redirect("Error.aspx");
-            }
+            }            
         }
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -60,7 +61,7 @@ namespace ATI.Loyalty.WebApp
 
                     if (IsTripConfigurationChanged(tripSummaryView))
                     {
-                        ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());
+                        ApiHelper.RestApiAccess.CreateTripViews(tripSummaryView, GetMenuId());                      
                         ShowMessage(true, Localize("TripSummaryView_SuccessMessage"));
                     }
                     else

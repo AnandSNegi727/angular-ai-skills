@@ -674,7 +674,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     if(ds != null && ds.Tables.Count >0 && ds.Tables[0].Rows.Count >0)
                     {
-                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                        publishHelper.PublishMessageToOutbound(ds, Session["str_UniversalPlayerID"].ToString(), loginUserId);
                     }
                 }
                 SetMessage(Resource.Contact_Updated, true);

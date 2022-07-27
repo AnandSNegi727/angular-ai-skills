@@ -13,12 +13,27 @@ using ATI.Loyalty.WebApp.Common;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO;
 using System.Dynamic;
+using ATI.Loyalty.WebApp.Entity;
+using System.Globalization;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class DashBoardTrips : System.Web.UI.Page
     {
         #region " Variables, Properties "
+
+        private const short NOOFRATINGSPERPAGE = 4;
+
+        private const string CREATEDDATE = "Created Date";
+        private const string ENDDATETIME = "End Date Time";
+        private const string GAMEDATE = "Game Date";
+        private const string STARTDATETIME = "Start Date Time";
+        private const string TRANDATETIME = "Transaction Date Time";
+        private const string RATINGDATADESC = "Rating ID DESC";
+        private const string NOOFRATINGDT = "NumberofRatedDays";
+        private const string TIMEPLAYEDDT = "TimePlayed";
+
 
         readonly TripManager objTripManager = new TripManager();
 
@@ -37,16 +52,29 @@ namespace ATI.Loyalty.WebApp
 
         protected List<List<ExpandoObject>> _allRatingData
         {
-            get => (Session["TripRatingHistory"] != null)
-                    ? (List<List<ExpandoObject>>)Session["TripRatingHistory"]
+            get => (Session["AllTripRatingHistory"] != null)
+                    ? (List<List<ExpandoObject>>)Session["AllTripRatingHistory"]
                     : null;
-            set => Session["TripRatingHistory"] = value;
+            set => Session["AllTripRatingHistory"] = value;
         }
 
-        private const string BTNCSS = "btn bg-olive";
-        private const string BTNCSS_ACTIVE = "btn bg-olive active";
-        private const string CLASS = "class";
+        protected List<List<ExpandoObject>> _filterRatingData
+        {
+            get => (Session["FilteredTripRatingHistory"] != null)
+                    ? (List<List<ExpandoObject>>)Session["FilteredTripRatingHistory"]
+                    : null;
+            set => Session["FilteredTripRatingHistory"] = value;
+        }
 
+        private string DateFormat
+        {
+            get
+            {
+                HiddenField hdnDateFormat = (HiddenField)(Page.Master as PUMA).FindControl("hdnDateFormat");
+                if (hdnDateFormat == null) return string.Empty;
+                return hdnDateFormat.Value.Replace('D', 'd');
+            }
+        }
 
         #endregion
 
@@ -63,6 +91,11 @@ namespace ATI.Loyalty.WebApp
             {
                 if (!Page.IsPostBack)
                 {
+                    _propertyGroups = null;
+                    _tripCardDetails = null;
+                    _allRatingData = null;
+                    _filterRatingData = null;
+                    DefaultTripsTab();
                     BindAllDataForTripRatings();
                 }
             }
@@ -74,15 +107,31 @@ namespace ATI.Loyalty.WebApp
 
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
+            Session[AppConstants.TRIP_DATA_POINT] = null;
+            var linkId = ((LinkButton)sender).ID;
+            DefaultTripsTab(linkId);
+        }
+
+        protected void lnkSearch_Click(object sender, EventArgs e)
+        {
+            //TODO
+            //SearchTripsAndTripRatings();
+        }
+
+        #endregion
+
+        #region " Trip Ratings Function's "
+
+        private void DefaultTripsTab(string linkId = "Default")
+        {
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");
 
-            var linkId = ((LinkButton)sender).ID;
-
             switch (linkId)
             {
                 case "btnPlyrTrpHstry":
+                case "Default":
                     btnPlyrTrpHstry.AddCssClass("active");
                     plyrTripHstry.Visible = true;
                     dvTripPlayerRatings.Visible = false;
@@ -100,21 +149,14 @@ namespace ATI.Loyalty.WebApp
                     break;
             }
         }
-        protected void lnkSearch_Click(object sender, EventArgs e)
-        {
-            SearchTripsAndTripRatings();
-        }
 
         private void SearchTripsAndTripRatings()
         {
             _tripCardDetails = null;
             _allRatingData = null;
+            _filterRatingData = null;
             BindAllDataForTripRatings(true);
         }
-
-        #endregion
-
-        #region " Trip Ratings Function's "
 
         protected decimal GetDecimalFormat(string decimalNo)
         {
@@ -170,11 +212,45 @@ namespace ATI.Loyalty.WebApp
                         List<TripCard> tripCardDetails = ConversionHelper.ConvertDataTableToList<TripCard>(dataset.Tables[0]);
                         List<RatingDataPoints> ratingDataPoints = ConversionHelper.ConvertDataTableToList<RatingDataPoints>(dataset.Tables[1]);
 
+                        List<RatingDataPoints> ratingDatas = new List<RatingDataPoints>();
+
+                        foreach (var dtValue in ratingDataPoints)
+                        {
+                            if (dtValue.Name.IsIn(NOOFRATINGDT, TIMEPLAYEDDT))
+                            {
+                                ratingDatas.Add(new RatingDataPoints()
+                                {
+                                    Name = dtValue.Name,
+                                    Value = dtValue.Value
+                                });
+                            }
+                            else
+                            {
+                                decimal negativeVal = Convert.ToDecimal(dtValue.Value);
+                                if (Math.Sign(negativeVal).Equals(-1))
+                                {
+                                    ratingDatas.Add(new RatingDataPoints()
+                                    {
+                                        Name = dtValue.Name,
+                                        Value = GetFormatedString(negativeVal)
+                                    });
+                                }
+                                else
+                                {
+                                    ratingDatas.Add(new RatingDataPoints()
+                                    {
+                                        Name = dtValue.Name,
+                                        Value = $"${dtValue.Value}"
+                                    });
+                                }
+                            }
+                        }
+
 
                         TripCardDetails cardDetails = new TripCardDetails()
                         {
                             TripCardData = tripCardDetails,
-                            TripRatingPoint = ratingDataPoints.OrderBy(x => x.Name).ToList(),
+                            TripDataPoints = ratingDatas.OrderBy(x => x.Name).ToList(),
                         };
 
                         _tripCardDetails = cardDetails;
@@ -198,7 +274,7 @@ namespace ATI.Loyalty.WebApp
                     if (dataset.HasData(0))
                     {
                         DataView view = dataset.Tables[0].DefaultView;
-                        view.Sort = "Rating ID DESC";
+                        view.Sort = RATINGDATADESC;
                         DataTable sortedDataTable = view.ToTable();
 
                         List<List<ExpandoObject>> collectionOfRatings = new List<List<ExpandoObject>>();
@@ -211,16 +287,37 @@ namespace ATI.Loyalty.WebApp
                                 {
                                     dynamic ratings = new ExpandoObject();
                                     ratings.HeaderName = column.ColumnName;
-                                    ratings.HeaderValue = row[column].ToString();
+
+                                    if (column.ColumnName.IsIn(CREATEDDATE, ENDDATETIME, GAMEDATE, STARTDATETIME, TRANDATETIME))
+                                    {
+                                        ratings.HeaderValue = Convert.ToDateTime(row[column].ToString()).ToString(DateFormat);
+                                    }
+                                    else
+                                    {
+                                        if (row[column].ToString().Contains("-"))
+                                        {
+                                            string negativeVal = row[column].ToString();
+                                            negativeVal = negativeVal.Replace("-", string.Empty);
+                                            ratings.HeaderValue = $"({negativeVal})";
+                                        }
+                                        else
+                                        {
+                                            ratings.HeaderValue = row[column].ToString();
+                                        }
+                                    }
+
                                     listOfRating.Add(ratings);
                                 }
                             }
                             collectionOfRatings.Add(listOfRating);
                         }
                         _allRatingData = collectionOfRatings;
-                        dvPaging.Visible = _allRatingData.Count > 4;
-                        //GetPagingNumberFromList(_allRatingData.Count);
-
+                        _filterRatingData = _allRatingData;
+                        dvPaging.Visible = _allRatingData.Count > NOOFRATINGSPERPAGE;
+                        if (dvPaging.Visible)
+                        {
+                            GetPagingNumberFromList(_allRatingData.Count);
+                        }
                     }
                 }
 
@@ -230,21 +327,32 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
-        //TO-DO
 
-        //private void GetPagingNumberFromList(int numberOfRatings)
-        //{
-        //    if (numberOfRatings > 0)
-        //    {
-        //        int page = numberOfRatings / 4;
-        //        int noOfPage = numberOfRatings % 4;
-        //        if (noOfPage != 0)
-        //        {
-        //            page++;
-        //        }
-        //    }
-        //}
+        private void GetPagingNumberFromList(int numberOfRatings)
+        {
+            if (numberOfRatings > 0)
+            {
+                int page = numberOfRatings / NOOFRATINGSPERPAGE;
+                int remainPage = numberOfRatings % NOOFRATINGSPERPAGE;
+                if (remainPage != 0)
+                {
+                    page++;
+                }
 
+                var source = new Dictionary<int, int>();
+
+                for (int i = 2; i < page; i++)
+                {
+                    source.Add(i - 1, i);
+                }
+
+                ddlPaging.DataSource = source;
+                ddlPaging.DataValueField = "Key";
+                ddlPaging.DataTextField = "Value";
+                ddlPaging.DataBind();
+                ddlPaging.Items.Insert(0, "Go To Page");
+            }
+        }
         private DataSet GetTripRatingData(bool isRating)
         {
             long playerId = Convert.ToInt64(Session["PlayerId"]);
@@ -255,7 +363,7 @@ namespace ATI.Loyalty.WebApp
             {
                 gamingDate = Convert.ToDateTime(txtGamingDate.Text);
             }
-            DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(isRating, playerId, tripNumber, ratingId, gamingDate, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
+            DataSet dataset = objTripManager.USP_UC_PL_TripHistory_TripRatingList(isRating, playerId, tripNumber, ratingId, gamingDate, StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips, GetAllSelectedPropertyIds(), GetAllSelectedRatingIds());
             return dataset;
         }
 
@@ -342,9 +450,9 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private List<Properties> GetAllSelectedPropertyIds()
+        private List<PropertyIds> GetAllSelectedPropertyIds()
         {
-            List<Properties> selectedProperties = new List<Properties>();
+            List<PropertyIds> selectedProperties = new List<PropertyIds>();
             var selected = ddlPropertyGroup.Items.Cast<ListItem>().Where(item => item.Selected).Count();
 
             if (selected > 0)
@@ -354,10 +462,13 @@ namespace ATI.Loyalty.WebApp
                     if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                     {
                         var propertyGroup = _propertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                        selectedProperties.Add(new Properties()
+                        if (!selectedProperties.Any(p => p.PropertyId.Equals(propertyGroup.TransactionPropertyGroupID)))
                         {
-                            PropertyID = propertyGroup.TransactionPropertyGroupID,
-                        });
+                            selectedProperties.Add(new PropertyIds()
+                            {
+                                 PropertyId= propertyGroup.TransactionPropertyGroupID,
+                            });
+                        }
                     }
                 }
             }
@@ -385,53 +496,58 @@ namespace ATI.Loyalty.WebApp
             return selectedRatings;
         }
 
-        #region Paging With Ratings
+        #endregion
+
+        #region " Paging With Ratings "
+
+        private void GetNextRatingsFromPage(int pageNumber = 0)
+        {
+            if (pageNumber != 0)
+            {
+                pageNumber--;
+            }
+
+            int pageNo = pageNumber;
+            int numberOfObjectsPerPage = NOOFRATINGSPERPAGE;
+            List<List<ExpandoObject>> lstKeyValue = new List<List<ExpandoObject>>();
+            lstKeyValue = _allRatingData.Skip(numberOfObjectsPerPage * pageNo).Take(numberOfObjectsPerPage).ToList();
+            _filterRatingData = lstKeyValue;
+        }
+
         protected void btnFirstTrp_Click(object sender, EventArgs e)
         {
-            RemovePagingCss();
-            lblFrstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
-            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
-            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
-        }
-
-        protected void btnPreviousTrp_Click(object sender, EventArgs e)
-        {
-            RemovePagingCss();
-            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
-            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
-        }
-
-        protected void btnNxtTrp_Click(object sender, EventArgs e)
-        {
-            RemovePagingCss();
-            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblNxtTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
-            lblLstTrp.Attributes.Add(CLASS, BTNCSS);
+            GetNextRatingsFromPage();
+            ddlPaging.SelectedIndex = 0;
+            lblFrstTrp.Attributes.Remove("class");
+            lblFrstTrp.Attributes.Add("class", "btn paging-active paging-btn");
+            lblLstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
+            lblNxtTrp.Attributes.Add("class", "btn paging-bg");
         }
 
         protected void btnLstTrp_Click(object sender, EventArgs e)
         {
-            RemovePagingCss();
-            lblFrstTrp.Attributes.Add(CLASS, BTNCSS);
-            lblNxtTrp.Attributes.Add(CLASS, BTNCSS);
-            lblLstTrp.Attributes.Add(CLASS, BTNCSS_ACTIVE);
-        }
-
-        private void RemovePagingCss()
-        {
-            lblFrstTrp.Attributes.Remove("class");
-            lblNxtTrp.Attributes.Remove("class");
+            int lastPageNo = ddlPaging.Items.Count + 1;
+            GetNextRatingsFromPage(lastPageNo);
+            ddlPaging.SelectedIndex = 0;
             lblLstTrp.Attributes.Remove("class");
+            lblLstTrp.Attributes.Add("class", "btn paging-active paging-btn");
+            lblFrstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
+            lblNxtTrp.Attributes.Add("class", "btn paging-bg");
         }
 
-        private void GetNextRatingsFromPage(int pageNumber)
+        protected void ddlPaging_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int numberOfObjectsPerPage = 4;
-            var queryResultPage = _allRatingData.Skip(numberOfObjectsPerPage * pageNumber).Take(numberOfObjectsPerPage);
+            if (ddlPaging.SelectedIndex != 0)
+            {
+                GetNextRatingsFromPage(Convert.ToInt32(ddlPaging.SelectedItem.Text));
+                lblNxtTrp.Attributes.Remove("class");
+                lblNxtTrp.Attributes.Add("class", "btn paging-active");
+                lblFrstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
+                lblLstTrp.Attributes.Add("class", "btn paging-bg paging-btn");
+            }
+            if (ddlPaging.SelectedIndex == 0)
+                btnFirstTrp_Click(null, null);
         }
-
-        #endregion
 
         #endregion
     }

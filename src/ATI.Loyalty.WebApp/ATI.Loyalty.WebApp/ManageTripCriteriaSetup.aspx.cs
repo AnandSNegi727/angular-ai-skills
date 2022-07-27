@@ -184,7 +184,7 @@ namespace ATI.Loyalty.WebApp
                         if (item.Text.Equals(COUNTRY_UNITED_STATES, StringComparison.CurrentCultureIgnoreCase))
                         {
                             ddlcountry.SelectedValue = item.Value;
-                            FillStatesNotIncluded(Convert.ToInt64(item.Value));
+                            FillStatesNotIncluded(GetCountryCodeMasterId(Convert.ToInt64(item.Value)));
                             break;
                         }
                     }
@@ -288,7 +288,7 @@ namespace ATI.Loyalty.WebApp
                             if(selectedCountryID > 0)
                             {
                                 ddlcountry.SelectedValue = selectedCountryID.ToString();
-                                FillStatesNotIncluded(selectedCountryID);
+                                FillStatesNotIncluded(tripDetails.Country.CountryCodeId);
                                 pnlState.Enabled = true;
                             }                                                       
                         }                           
@@ -326,15 +326,24 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// This method gets the country code id from based on viewstate country code master id.
         /// </summary>
-        /// <param name="CountryCodeId"></param>
+        /// <param name="CountryCodeMasterId"></param>
         /// <returns></returns>
-        private long GetCountryCodeId(long CountryCodeId)
+        private long GetCountryCodeId(long CountryCodeMasterId)
         {
             long selectedCountryID = 0;
-            var Country = Countries.Where(x => x.CountryCodeMasterID == CountryCodeId).FirstOrDefault();
+            var Country = Countries.Where(x => x.CountryCodeMasterID == CountryCodeMasterId).FirstOrDefault();
             if (Country != null)
                 selectedCountryID = Country.CountryCodeId;
             return selectedCountryID;
+        }
+
+        private long GetCountryCodeMasterId(long CountryCodeId)
+        {
+            long selectedCountryCodeMasterID = 0;
+            var Country = Countries.Where(x => x.CountryCodeId == CountryCodeId).FirstOrDefault();
+            if (Country != null)
+                selectedCountryCodeMasterID = Country.CountryCodeMasterID;
+            return selectedCountryCodeMasterID;
         }
 
         private void FillStatesNotIncluded(long CountryCodeId)
@@ -574,12 +583,8 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                lblTripCriteriaErrorMessage.Text = string.Empty;
-                long selectedCountryID = 0;
-                var Country = Countries.Where(x => x.CountryCodeId == Convert.ToInt64(ddlcountry.SelectedValue)).FirstOrDefault();
-                if (Country != null)
-                    selectedCountryID = Country.CountryCodeMasterID;                
-                FillStatesNotIncluded(selectedCountryID);
+                lblTripCriteriaErrorMessage.Text = string.Empty;                               
+                FillStatesNotIncluded(GetCountryCodeMasterId(Convert.ToInt64(ddlcountry.SelectedValue)));
             }
             catch (Exception ex)
             {
@@ -614,10 +619,7 @@ namespace ATI.Loyalty.WebApp
                 tripCriteria.TripTypeName = txtTripCriteriaTripType.Text;
 
                 List<Country> countryDetails = new List<Country>();
-                long selectedCountryID = 0;
-                var Country = Countries.Where(x => x.CountryCodeId == Convert.ToInt64(ddlcountry.SelectedValue)).FirstOrDefault();
-                if (Country != null)
-                    selectedCountryID = Country.CountryCodeMasterID;                
+                long selectedCountryID = GetCountryCodeMasterId(Convert.ToInt64(ddlcountry.SelectedValue));                               
                 if (selectedCountryID > 0)
                 {
                     tripCriteria.Country = new Country() { CountryCodeId = selectedCountryID };
@@ -787,11 +789,7 @@ namespace ATI.Loyalty.WebApp
                             long selectedCountryID = GetCountryCodeId(tripCriteria.Country.CountryCodeId);
                             if (selectedCountryID != Convert.ToInt64(ddlcountry.SelectedValue))
                                 isChanged = true;                                                                                  
-                        }
-                        else if(tripCriteria.Country == null && Convert.ToInt64(ddlcountry.SelectedValue) > 0)
-                        {
-                            isChanged = true;
-                        }
+                        }                        
                         if (HasStatesInTripCriteriaChanged(tripCriteria.States))
                         {
                             isChanged = true;

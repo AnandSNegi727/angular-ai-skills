@@ -2896,7 +2896,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// <summary>
         /// Update the player archiving details stop status code
         /// </summary> 
-        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId);
+        bool UpdatePlayerArchivingDetailsStopStatusCode(DataTable playerArchivalData, string operationType, int userId, string source, string authorizerId, string stopCodeStatus, string fromStopCodeStatus, int isUniverse, int archiveFlag, long propertyId, DataTable propertiesGamingDates = null);
         [OperationContract]
         /// <summary>
         /// Update a player as "Not Archived".
@@ -3043,6 +3043,9 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         DateTime GetPropertyGamingDate(long propertyId, DateTimeOffset dto);
+
+        [OperationContract]
+        DataTable GetAllNonUniversePropertiesGamingDate();
 
         [OperationContract]
         DateTime ConvertedPropertyDateTimeByPropertyId(DateTime dateTime, long propertyId);

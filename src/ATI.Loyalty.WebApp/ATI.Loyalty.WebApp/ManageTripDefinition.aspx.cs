@@ -127,6 +127,7 @@ namespace ATI.Loyalty.WebApp
         protected void lstTrips_SelectedIndexChanged(object sender, EventArgs e)
         {
             ResetControls();
+            UIUtility.AddTooltipOnListboxItems(lstTrips);
             long selectedTripID = Convert.ToInt64(lstTrips.SelectedValue);
             TripDefinition tripDetails = ApiHelper.RestApiAccess.GetTripById(selectedTripID);
             if (tripDetails != null && pnlTrip.Visible)
@@ -544,6 +545,7 @@ namespace ATI.Loyalty.WebApp
                 lstTrips.DataTextField = "Name";
                 lstTrips.DataValueField = "ID";
                 lstTrips.DataBind();
+                UIUtility.AddTooltipOnListboxItems(lstTrips);
             }
             catch (Exception ex)
             {

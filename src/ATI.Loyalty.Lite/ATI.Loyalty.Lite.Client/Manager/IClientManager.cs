@@ -6,6 +6,7 @@ using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Entity;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Runtime.CompilerServices;
 
 namespace ATI.Loyalty.Lite.Client.Manager
@@ -125,5 +126,6 @@ namespace ATI.Loyalty.Lite.Client.Manager
         List<DcompBalance> GetDcompBalances(long playerId, string propertyIds, string bucketViewIds);
         List<BucketViewAdGroup> GetAllBucketViewAdGroups();
         List<string> GetPlayerFlagNames(long playerId);
+        DataTable GetAllNonUniversePropertiesGamingDate();
     }
 }

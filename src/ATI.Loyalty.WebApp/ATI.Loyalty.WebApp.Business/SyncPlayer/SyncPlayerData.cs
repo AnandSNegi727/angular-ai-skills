@@ -92,7 +92,7 @@ namespace BUSINESS.SyncPlayer
                         var s2smessage126 = ToPlayerUpdateS2SMessage126(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                         DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "WebApp", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
-                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                        publishHelper.PublishMessageToOutbound(ds,UniversalPlayerId, loginUserId);
                     }
                     catch (Exception ex)
                     {
@@ -106,7 +106,7 @@ namespace BUSINESS.SyncPlayer
                         var s2smessage151 = ToPlayerUpdateS2SMessage151(property.PropertyID, out messageID, property.CorpProp);
                         outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                         DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, property.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "WebApp", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
-                        publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                        publishHelper.PublishMessageToOutbound(ds, UniversalPlayerId, loginUserId);
                     }
                     catch (Exception ex)
                     {
@@ -226,24 +226,24 @@ namespace BUSINESS.SyncPlayer
                             var s2smessage126Enroll = ToPlayerEnrollmentS2SMessage126(playerObj, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126Enroll, S2SVersion.S2S126);
                             DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.WebApp, null, null, "N", DeliveryPropertyMODValue(playerObj.PropertyID));
-                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                            publishHelper.PublishMessageToOutbound(ds, string.Empty, loginUserId);
 
                             var s2smessage126 = ToPlayerUpdateS2SMessage126(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                             DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.WebApp, null, null, "N", DeliveryPropertyMODValue(playerObj.PropertyID));
-                            publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                            publishHelper.PublishMessageToOutbound(dsNew, UniversalPlayerId, loginUserId);
                         }
                         else
                         {
                             var s2smessage151Enroll = ToPlayerEnrollmentS2SMessage151(playerObj, playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             string outBoundMessageEnroll = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyAddPlayerRequest.s2sMessage>(s2smessage151Enroll, S2SVersion.S2S151);
                             DataSet ds = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.ForceEnrollment.ToInteger(), DateTime.Now, outBoundMessageEnroll, string.Empty, null, DateTime.Now, GlobalConstants.WebApp, null, null, "N", DeliveryPropertyMODValue(playerObj.PropertyID));
-                            publishHelper.PublishMessageToOutbound(ds, loginUserId);
+                            publishHelper.PublishMessageToOutbound(ds,string.Empty, loginUserId);
 
                             var s2smessage151 = ToPlayerUpdateS2SMessage151(playerObj.PropertyID, out messageID, playerObj.PropertyIDCode);
                             outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyModifyPlayerInfoRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                             DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageID, playerObj.PropertyID, PlayerId, playerModValue, TransactionType.PlayerUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, GlobalConstants.WebApp, null, null, "N", DeliveryPropertyMODValue(playerObj.PropertyID));
-                            publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                            publishHelper.PublishMessageToOutbound(dsNew,string.Empty, loginUserId);
                         }
 
                         if (playerPin != null && playerPin.Count > 0)
@@ -826,7 +826,7 @@ namespace BUSINESS.SyncPlayer
 
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages.s2sMessage>(s2smessage126);
                 DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "WebApp", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
-                publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                publishHelper.PublishMessageToOutbound(dsNew,string.Empty, loginUserId);
             }
 
             foreach (UC_X_Property property in otherBallyPropertyList)
@@ -835,7 +835,7 @@ namespace BUSINESS.SyncPlayer
 
                 outBoundMessage = SerializeUtils.SerializeObjectToXmlString<ATI.Loyalty.Common.Shared.BusinessObjects.S2S151.BallyPinUpdateRequest.s2sMessage>(s2smessage151, S2SVersion.S2S151);
                 DataSet dsNew = db.usp_UC_PL_ProcessMessageToOutBoundStage(messageId, property.PropertyID, PlayerId, playerModValue, TransactionType.PinUpdate.ToInteger(), DateTime.Now, outBoundMessage, string.Empty, null, DateTime.Now, "WebApp", null, null, "N", DeliveryPropertyMODValue(property.PropertyID));
-                publishHelper.PublishMessageToOutbound(dsNew, loginUserId);
+                publishHelper.PublishMessageToOutbound(dsNew,string.Empty, loginUserId);
             }
         }
 

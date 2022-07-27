@@ -107,7 +107,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
 
         protected void ArchiveButton_Click(object sender, RoutedEventArgs e)
-        {
+        {            
             string operationType = ArchiveButton.Visibility == Visibility.Visible && ArchiveButton.IsEnabled ? Archive : UnArchive;
             int value = 1;
             string source = ((CoreCommonEnums.ApplicationType)value).ToString();
@@ -157,7 +157,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             }
                             else
                             {
-                                operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value);
+                                var dtPropertiesGamingDates = _clientManager.GetAllNonUniversePropertiesGamingDate();
+                                operationSuccess = _playerArchivalStatusVM.UpdatePlayerArchivingDetailsStopStatusCode(playerArchiveData, operationType, ClientManager.LoggedInUserId, source, authorizerID, stopCodeStatus, fromStopCodeStatus, isUniverse, archiveFlag, universeProperty.ln_Value, dtPropertiesGamingDates);
                                 if (operationSuccess)
                                 {
                                     dtPlayerArchivalStatus = _playerArchivalStatusVM.GetArchivalActivity(Convert.ToInt64(ClientManager.objPlayerSearch.PlayerId));
