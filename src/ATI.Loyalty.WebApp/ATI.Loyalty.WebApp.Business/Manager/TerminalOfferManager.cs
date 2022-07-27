@@ -29,7 +29,7 @@ namespace BUSINESS.Manager
         public long UpdateTerminal(Terminal terminal)
         {
             var result = TerminalOfferDAL.UpdateTerminal(terminal);
-            if (result.Equals(1))
+            if (result > 0)
             {
                 result = terminal.TerminalID;
             }
