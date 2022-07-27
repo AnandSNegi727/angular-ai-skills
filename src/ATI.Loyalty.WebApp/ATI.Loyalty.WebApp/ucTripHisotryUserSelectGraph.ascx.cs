@@ -421,7 +421,7 @@ namespace ATI.Loyalty.WebApp
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = fromDate,
-                ToDate = toDate,
+                ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetPropertySelection(),
                 TripDataPoints = GetTripDetailDataPoints(),
@@ -644,7 +644,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP))
                 {
-                    _playerTripDetails = _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open);
+                    _playerTripDetails = _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
                 }
 
                 var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
