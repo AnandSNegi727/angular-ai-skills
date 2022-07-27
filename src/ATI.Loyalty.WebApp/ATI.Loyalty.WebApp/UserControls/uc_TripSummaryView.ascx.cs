@@ -95,6 +95,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
+        private string DateFormat
+        {
+            get
+            {
+                HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
+                if (hdnDateFormat == null) return string.Empty;
+                return hdnDateFormat.Value.Replace('D', 'd');
+            }
+        }
+
         private int PrecisionValue
         {
             get
@@ -707,7 +717,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     playerTripsDT = AddingFixedColumns(playerTripsDT);
 
                     List<TripPeriodAttributes> tripPeriodMappings = GetAllComparisionPeriod();
-                    foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
+                    //Sorted PeriodAttributeValues with sort order. 
+                    var SortedPeriodAttributeValues = tripSummaryViewConfiguration.PeriodAttributeValues.OrderBy(dp => dp.SortOrder);
+                    foreach (var periodAttributes in SortedPeriodAttributeValues)
                     {
                         TripPeriodAttributes tripPeriodDetail = tripPeriodMappings
                             .Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
@@ -785,7 +797,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{fromDate.ToShortDateString()}-{toDate.ToShortDateString()}";
+                                dateRow[0][columnHeader] = $"{ GetFormatedDateTime(fromDate) }-{ GetFormatedDateTime(toDate) }";
 
                                 var distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).Count();
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
@@ -840,6 +852,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             row[Localize("TRIP_DATA")] = $"{NumberOfTripsDisplayName}";
             dataTable.Rows.Add(row);
             return dataTable;
+        }
+
+        private string GetFormatedDateTime(DateTimeOffset? dateTime)
+        {
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : string.Empty;
         }
 
         private string GetColumnHeader(string columnName, string dynamicValue)
