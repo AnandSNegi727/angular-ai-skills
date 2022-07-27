@@ -140,7 +140,7 @@
                         </div>
                     </div>
 
-                    <div id="dvMessage" runat="server" class="col-0"> 
+                    <div id="dvMessage" runat="server"> 
                         <div class="col col-md text-center text-info" id="pageSpinner" style="display: none">
                             <span class="spinner-border spinner-border-sm" style="width: 2rem; height: 2rem;"></span>
                         </div>
