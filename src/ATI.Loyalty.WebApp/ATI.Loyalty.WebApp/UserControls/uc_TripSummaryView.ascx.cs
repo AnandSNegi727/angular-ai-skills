@@ -41,12 +41,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         private const string Trip = "Trip";
         private const string Trips = "Trips";
         private const string Month = "Month";
-        private const string DAY = "Day";        
+        private const string DAY = "Day";
         private const string EmptyGridCellConstant = "&nbsp;";
         private const string Hyphen = "-";
 
 
-        private GroupPermissionInfo groupPermission = null;       
+        private GroupPermissionInfo groupPermission = null;
         private long PlayerID => Convert.ToInt64(Session["PlayerId"]);
         private List<BucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
         private int UniversalPromoBucketViewId => _bucketViewCollection.FirstOrDefault(x => x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture))?.Id ?? 0;
@@ -92,6 +92,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             get
             {
                 return AppConstants.TRIPS_CURRENCY_SYMBOL;
+            }
+        }
+
+        private string DateFormat
+        {
+            get
+            {
+                HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
+                if (hdnDateFormat == null) return string.Empty;
+                return hdnDateFormat.Value.Replace('D', 'd');
             }
         }
 
@@ -272,7 +282,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string popupHeaderTitle = "Comparison Period";
             string pageName = "ComparisionPeriods";
             string popupHeight = "400px";
-          
+
             Session["ShowPopertyRatingPanel"] = false;
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}&tripPrdAttributeType=S','','','lg','{popupHeight}')");
@@ -388,7 +398,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     DateRange = ComparisionPeriod;
                 }
-                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(DAY))                   
+                else if (ComparisionPeriod.Contains(Trip) || ComparisionPeriod.Contains(Month) || ComparisionPeriod.Contains(DAY))
                 {
                     string[] dateRangeArry = ComparisionPeriod.Split(' ');
                     if (dateRangeArry != null && dateRangeArry.Length >= 3)
@@ -707,7 +717,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                     playerTripsDT = AddingFixedColumns(playerTripsDT);
 
                     List<TripPeriodAttributes> tripPeriodMappings = GetAllComparisionPeriod();
-                    foreach (var periodAttributes in tripSummaryViewConfiguration.PeriodAttributeValues)
+                    //Sorted PeriodAttributeValues with sort order. 
+                    var SortedPeriodAttributeValues = tripSummaryViewConfiguration.PeriodAttributeValues.OrderBy(dp => dp.SortOrder);
+                    foreach (var periodAttributes in SortedPeriodAttributeValues)
                     {
                         TripPeriodAttributes tripPeriodDetail = tripPeriodMappings
                             .Where(x => x.TripPeriodAttributeID == periodAttributes.TripPeriodAttributeID).FirstOrDefault();
@@ -785,7 +797,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{fromDate.ToShortDateString()}-{toDate.ToShortDateString()}";
+                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(fromDate)}-{GetFormatedDateTime(toDate)}";
 
                                 var distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).Count();
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
@@ -808,7 +820,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private TripSummaryView GetTripSummaryViewConfiguration()
         {
-            TripSummaryView tripSummaryViewConfiguration;            
+            TripSummaryView tripSummaryViewConfiguration;
             if (PlayerTripSummaryViewConfig != null)
             {
                 tripSummaryViewConfiguration = PlayerTripSummaryViewConfig;
@@ -816,7 +828,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 tripSummaryViewConfiguration = ApiHelper.RestApiAccess.GetTripViews(CommonShared.GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER, true, true, true);
-                PlayerTripSummaryViewConfig = tripSummaryViewConfiguration;                
+                PlayerTripSummaryViewConfig = tripSummaryViewConfiguration;
             }
             return tripSummaryViewConfiguration;
         }
@@ -840,6 +852,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             row[Localize("TRIP_DATA")] = $"{NumberOfTripsDisplayName}";
             dataTable.Rows.Add(row);
             return dataTable;
+        }
+
+        private string GetFormatedDateTime(DateTimeOffset? dateTime)
+        {
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : string.Empty;
         }
 
         private string GetColumnHeader(string columnName, string dynamicValue)
@@ -1277,7 +1294,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = fromDate,
-                ToDate = toDate,
+                ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetSelectedProperties(),
                 TripDataPoints = GetSelectedDataPoints(),
@@ -1293,11 +1310,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (item.Selected && long.TryParse(item.Value, out long pgroupId))
                 {
                     var propertyGroup = PropertyGroups.FirstOrDefault(p => p.ID.Equals(pgroupId));
-                    selectedProperties.Add(new Property()
+
+                    if (!selectedProperties.Any(p => p.PropertyGroupId == propertyGroup.TransactionPropertyGroupID))
                     {
-                        PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
-                        PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
-                    });
+                        selectedProperties.Add(new Property()
+                        {
+                            PropertyGroupId = propertyGroup.TransactionPropertyGroupID,
+                            PropertyId = propertyGroup.PropertyGroupsProperties.FirstOrDefault().PropertyId,
+                        });
+                    }
                 }
             }
             return selectedProperties;
@@ -1370,7 +1391,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private void AddingNoDataRowWithZero(List<IGrouping<string, PlayerTripDetail>> ratingWisePlayerDetails,
             DataTable playerTripDT, string tripDataPointName, string columnHeader)
         {
-            List<RatingType> selectedRatings = GetSelectedRatingTypes();            
+            List<RatingType> selectedRatings = GetSelectedRatingTypes();
 
             List<RatingType> intersectedRatingTypes = selectedRatings
                 .Where(p => !ratingWisePlayerDetails

@@ -40,7 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string TRIP = "Trip";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
-        private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();        
+        private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
 
         private TripDetailedView _tripDetailedViewConfiguration
         {
@@ -172,7 +172,7 @@ namespace ATI.Loyalty.WebApp
         private int SessionUserId => Convert.ToInt32(Session["LoginUserId"]);
 
         #endregion
-        
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session[GROUP_PERMISSIONS] != null)
@@ -421,7 +421,7 @@ namespace ATI.Loyalty.WebApp
                 PlayerID = PlayerID,
                 PromoBucketViewID = (short)UniversalPromoBucketViewId,
                 FromDate = fromDate,
-                ToDate = toDate,
+                ToDate = toDate.AddDays(1),
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = GetPropertySelection(),
                 TripDataPoints = GetTripDetailDataPoints(),
@@ -642,14 +642,10 @@ namespace ATI.Loyalty.WebApp
                 _playerTripDetails = ApiHelper.RestApiAccess.GetPlayerTripDetail(searchOptions);
                 if (_playerTripDetails == null || _playerTripDetails.Count() == 0) return resultSet;
 
-                if (ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.CURRENT_TRIP))
-                {
-                    _playerTripDetails = _playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open);
-                }
-
+                _playerTripDetails = FilterTripDetails(_playerTripDetails);
                 var playerTripGroups = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.GroupBy(p => p.TripNumber);
-                if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
 
+                if (playerTripGroups == null || playerTripGroups.Count() == 0) return resultSet;
                 foreach (var tripDetail in playerTripGroups)
                 {
                     var tripHistory = new PlayerTripHistoryDetail
@@ -701,6 +697,28 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             return resultSet;
+        }
+
+        private IEnumerable<PlayerTripDetail> FilterTripDetails(IEnumerable<PlayerTripDetail> playerTripDetails)
+        {
+            var dateRangeFilterText = ddldbTripsDateRange.SelectedItem.Text;
+            List<PlayerTripDetail> filteredTripDetails = new List<PlayerTripDetail>();
+            switch (dateRangeFilterText)
+            {
+                case AppConstants.CURRENT_TRIP:
+                    filteredTripDetails = playerTripDetails.Where(x => x.TripStatusID == (int)TripStatus.Open).ToList();
+                    break;
+
+                case AppConstants.LastTripPeriodAttribute:
+                    int.TryParse(txtTripPeriodValue.Text, out int value);
+                    filteredTripDetails = _playerTripDetails?.OrderByDescending(t => t.TripNumber)?.Take(value).ToList();
+                    break;
+
+                default:
+                    filteredTripDetails = _playerTripDetails.ToList();
+                    break;
+            }
+            return filteredTripDetails;
         }
 
         private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
@@ -1107,6 +1125,7 @@ namespace ATI.Loyalty.WebApp
             switch (periodAttribute)
             {
                 case AppConstants.LastTripPeriodAttribute:
+                case AppConstants.CURRENT_TRIP:
                 case AppConstants.LTD:
                     startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;

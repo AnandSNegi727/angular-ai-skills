@@ -92,6 +92,10 @@ namespace ATI.Loyalty.WebApp
             {
                 if (!Page.IsPostBack)
                 {
+                    _propertyGroups = null;
+                    _tripCardDetails = null;
+                    _allRatingData = null;
+                    _filterRatingData = null;
                     DefaultTripsTab();
                     BindAllDataForTripRatings();
                 }
@@ -104,6 +108,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void tripHistryTab_Click(object sender, EventArgs e)
         {
+            Session[AppConstants.TRIP_DATA_POINT] = null;
             var linkId = ((LinkButton)sender).ID;
             DefaultTripsTab(linkId);
         }
@@ -155,6 +160,7 @@ namespace ATI.Loyalty.WebApp
         {
             _tripCardDetails = null;
             _allRatingData = null;
+            _filterRatingData = null;
             BindAllDataForTripRatings(true);
         }
 

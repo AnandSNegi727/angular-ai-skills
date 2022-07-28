@@ -326,7 +326,6 @@ namespace ATI.Loyalty.WebApp
                 ShowMessage(false, string.Format(Localize("TripSummaryView_DataPointsAllowed"), AppConstants.MaxDataPointsCount));
                 return false;
             }
-
             return true;
         }
 

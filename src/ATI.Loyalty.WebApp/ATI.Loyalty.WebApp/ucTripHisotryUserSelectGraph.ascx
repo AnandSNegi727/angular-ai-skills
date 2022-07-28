@@ -56,7 +56,7 @@
     <ContentTemplate>
         <div class="row" id="divGraph2x" runat="server">
             <div class="col-12 col-sm-12">
-                <div class="card card-widget mb-0"  style="box-shadow:none !important;">
+                <div class="card card-widget mb-0" style="box-shadow: none !important;">
                     <div class="card-body">
                         <div class="row displayNone">
                             <div id="dvProgressBar" class="col col-md text-center" style="visibility: hidden; margin-top: 18px;">
@@ -71,7 +71,8 @@
                                 </asp:DropDownList>
                             </div>
 
-                            <div class="col-1 col-md-1 pt-3 mt-1" id="dvTripPeriod" style="display: none" runat="server">
+                            <div class="col-1 col-md-1" id="dvTripPeriod" style="display: none" runat="server">
+                                <%= Localize("VALUE") %>
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm" MaxLength="3" />
                             </div>
 
@@ -85,20 +86,10 @@
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
-                            <div class="col col-md">
-                                <div class="row">
-                                    <div class="col-3 col-md-3 pt-3 mt-1">
-                                        <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" Width="100%" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
-                                    </div>
-
-                                    <div class="col-3 col-md-3 pt-3 mt-1" id="dvTripData" runat="server">
-                                        <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Width="100%" Text="Trip Data" OnClick="BtnTripData_Click" />
-                                    </div>
-
-                                    <div class="col-4 col-md-4 pt-3 mt-1" id="dvTripSaveSettings" runat="server">
-                                        <asp:Button ID="btnTripSave" Width="120%" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
-                                    </div>
-                                </div>
+                            <div class="col col-md col col-md mt-3 pt-1">
+                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
+                                <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Text="Trip Data" OnClick="BtnTripData_Click" />
+                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                             </div>
 
                         </div>
@@ -317,12 +308,12 @@
 
     $(document).ready(function () {
         RenderMultiSelectDropDownProperty();
-        SetMultiselectDropdown();  
+        SetMultiselectDropdown();
         $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
 
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
-            SetMultiselectDropdown();  
+            SetMultiselectDropdown();
             RenderMultiSelectDropDownProperty();
         });
     });

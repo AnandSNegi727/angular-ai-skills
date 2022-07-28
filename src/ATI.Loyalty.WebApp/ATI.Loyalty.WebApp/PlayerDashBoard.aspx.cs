@@ -563,7 +563,7 @@ namespace ATI.Loyalty.WebApp
                         LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo start");
 
                         lstPlayerInfo = PlayerDAL.getPlayerInfo(str_UniversalPlayerID.Trim());
-                        Session[PLAYER_INFO] = lstPlayerInfo;
+                        Session[PLAYER_INFO] = lstPlayerInfo.Any()? lstPlayerInfo : null;
 
                         LoggingManager.WriteInfo("PlayerDashBoard.aspx getPlayerInfo end");
                         if (lstPlayerInfo.Count > 0)
