@@ -156,7 +156,7 @@ namespace ATI.Loyalty.WebApp.Business
         public long AssignOfferToPlayer(PatronOffer patronOffer)
         {
             long playerOfferId = 0;
-            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate?.ToString("MM/dd/yyyy"), patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
+            playerOfferId = _dashboardOfferDAL.usp_UC_PL_Offer_Insert(patronOffer.OfferMasterId, patronOffer.PlayerId, patronOffer.PlayerMode, patronOffer.OutletId, patronOffer.GamingDate, patronOffer.TransactionDate, patronOffer.Quantity, patronOffer.Amount, patronOffer.Memo, patronOffer.ExpirationDate, patronOffer.Status, patronOffer.UserId, patronOffer.RedeemedDate, patronOffer.VoidedDate, patronOffer.UserId, null, patronOffer.SourcePropertyId, patronOffer.AuthorizerId);
             return playerOfferId;
         }
 
