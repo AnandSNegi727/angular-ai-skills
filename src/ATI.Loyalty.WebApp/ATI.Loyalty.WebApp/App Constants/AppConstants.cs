@@ -162,7 +162,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string MTD = "MTD";
         public const string YTD = "YTD";
         public const string LTD = "LTD";
-        public const int ComparisionPeriodCount = 6;        
+        public const int ComparisionPeriodCount = 6;
+        public const int MaxDataPointsCount = 12;
         public const string PropertySettingKey = "Property";
         public const string RatingSettingKey = "RatingType";
         public const string PrecisionSettingKey = "Precision";
