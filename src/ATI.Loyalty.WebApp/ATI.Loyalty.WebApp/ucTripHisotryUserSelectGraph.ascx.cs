@@ -1233,11 +1233,16 @@ namespace ATI.Loyalty.WebApp
 
         private void EnableDisableControl()
         {
-            btnTripHistorySearch.Enabled = objGroupPermission.DATADISPLAYCUSTOMVIEW;
+            btnTripHistorySearch.Enabled = btnTripSave.Enabled = BtnTripData.Enabled = objGroupPermission.DATADISPLAYCUSTOMVIEW;
             btnTripHistorySearch.RemoveCssClass("disabled");
-            if (!btnTripHistorySearch.Enabled)
+            btnTripSave.RemoveCssClass("disabled");
+            BtnTripData.RemoveCssClass("disabled");
+
+            if (!objGroupPermission.DATADISPLAYCUSTOMVIEW)
             {
                 btnTripHistorySearch.AddCssClass("disabled");
+                BtnTripData.AddCssClass("disabled");
+                btnTripSave.AddCssClass("disabled");
             }
         }
 
