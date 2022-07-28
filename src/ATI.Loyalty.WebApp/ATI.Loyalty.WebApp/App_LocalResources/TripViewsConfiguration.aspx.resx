@@ -123,9 +123,6 @@
   <data name="TripSummaryView_DataPoints" xml:space="preserve">
     <value>At least one data point should be selected.</value>
   </data>
-  <data name="TripSummaryView_DataPointsAllowed" xml:space="preserve">
-    <value>Maximum {0} datapoints allowed.</value>
-  </data>
   <data name="TripSummaryView_DuplicateData" xml:space="preserve">
     <value>There are no changes to save.</value>
   </data>

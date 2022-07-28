@@ -37,12 +37,12 @@ namespace ATI.Loyalty.WebApp
 
             for (int i = lstDoNotDisplay.Items.Count - 1; i >= 0; i--)
             {
-                if (lstDoNotDisplay.Items[i].Selected && lstDisplay.Items.Count < AppConstants.MaxDataPointsCount)
+                if (lstDoNotDisplay.Items[i].Selected)
                 {
                     lstDisplay.Items.Add(lstDoNotDisplay.Items[i]);
                     lstDisplay.ClearSelection();
                     lstDoNotDisplay.Items.Remove(lstDoNotDisplay.Items[i]);
-                }
+                }                
             }
         }
 
