@@ -15,6 +15,24 @@ namespace ATI.Loyalty.WebApp.UserControls
     {
 
         /// <summary>
+        /// msgTheoWinGraph control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl msgTheoWinGraph;
+
+        /// <summary>
+        /// pnlTheoWinGraph control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTheoWinGraph;
+
+        /// <summary>
         /// lblTheoWinDomProperty control.
         /// </summary>
         /// <remarks>
@@ -33,13 +51,13 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblTheoWinDomReasonDesc;
 
         /// <summary>
-        /// theoWinUltraPieChart control.
+        /// TheoWinUltraPieChart control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::Infragistics.WebUI.UltraWebChart.UltraChart theoWinUltraPieChart;
+        protected global::Infragistics.WebUI.UltraWebChart.UltraChart TheoWinUltraPieChart;
 
         /// <summary>
         /// msgTierPointsGraph control.
@@ -49,6 +67,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl msgTierPointsGraph;
+
+        /// <summary>
+        /// pnlTierPointGraph control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTierPointGraph;
 
         /// <summary>
         /// lblTierPointDomPorperty control.
@@ -69,12 +96,12 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Label lblTierPointDomReasonDesc;
 
         /// <summary>
-        /// tierPointsUltraChart control.
+        /// TierPointsUltraChart control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::Infragistics.WebUI.UltraWebChart.UltraChart tierPointsUltraChart;
+        protected global::Infragistics.WebUI.UltraWebChart.UltraChart TierPointsUltraChart;
     }
 }

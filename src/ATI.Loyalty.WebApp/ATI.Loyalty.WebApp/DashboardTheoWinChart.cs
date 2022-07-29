@@ -7,8 +7,10 @@ namespace ATI.Loyalty.WebApp
 {
     public static class DashboardTheoWinChart
     {
+        // TODO : below code need to move in api 
         public static DataTable GetTheoWinChartData(long playerId, bool isTierPointGraph, int tierPointBucketViewId, int tierPointDataPrecision)
         {
+            DataTable dtCharts = new DataTable();
             var chartDataTable = new DataTable();
             chartDataTable.Columns.Add("PropertyID", typeof(long));
             chartDataTable.Columns.Add("DisplayName", typeof(string));
@@ -18,12 +20,13 @@ namespace ATI.Loyalty.WebApp
             {
                 var dsTheoWinData = PlayerDAL.GetProPlayTheoWin(playerId, tierPointBucketViewId, isTierPointGraph);
                 if (dsTheoWinData != null
-                    && dsTheoWinData.Tables.Count > 0
-                    && dsTheoWinData.Tables[0].Rows.Count > 0)
+                    && dsTheoWinData.Tables.Count > 0)
                 {
-                    dsTheoWinData.Tables[0].DefaultView.RowFilter = "DisplayValue<>0";
-                    dsTheoWinData.Tables[0].DefaultView.Sort = "DisplayValue desc";
-                    var dataViews = dsTheoWinData.Tables[0].DefaultView;
+                    dtCharts = (!isTierPointGraph) ? dsTheoWinData.Tables[0] : dsTheoWinData.Tables[1];
+
+                    dtCharts.DefaultView.RowFilter = "DisplayValue<>0";
+                    dtCharts.DefaultView.Sort = "DisplayValue desc";
+                    DataView dataViews = dtCharts.DefaultView;
 
                     decimal restAmount = 0;
                     for (int index = 0; index < dataViews.Count; index++)
