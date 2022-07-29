@@ -552,7 +552,7 @@ namespace ATI.Loyalty.WebApp
             //Validate start and end date
             lblErrorMessage.Text = string.Empty;
             DateTime? validFrom = null, validTo = null;
-            string DATE_FORMAT = GlobalConstants.MM_DD_YYYY_DateFormat;
+            string[] DATE_FORMAT = { GlobalConstants.MM_DD_YYYY_DateFormat, GlobalConstants.M_DD_YYYY_DateFormat, GlobalConstants.MM_D_YYYY_DateFormat, GlobalConstants.M_D_YYYY_DateFormat };
 
             if (!string.IsNullOrEmpty(txtStartDate.Text))
             {
