@@ -52,9 +52,6 @@
                                             PC
                                         </div>
                                     </div>
-                                    <div class="col-8 col-md-8">
-                                        <span>PBT Cash Account</span>
-                                    </div>
                           </div>
 
                         <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
