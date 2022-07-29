@@ -61,13 +61,13 @@
 
     function ToggleGridView(sender) {
         var element = $(sender)[0].children[0];
-        if ($(element).hasClass('fa-caret-down')) {
-            $(element).removeClass("fa-caret-down");
-            $(element).addClass("fa-caret-right");
+        if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
+            $(element).removeClass("fa fa-chevron-circle-down text-info");
+            $(element).addClass("fa fa-chevron-circle-right text-info");
         }
         else {
-            $(element).removeClass("fa-caret-right");
-            $(element).addClass("fa-caret-down");
+            $(element).removeClass("fa fa-chevron-circle-right text-info");
+            $(element).addClass("fa fa-chevron-circle-down text-info");
         }
         $('.tr_' + sender.id).toggle();
     }
@@ -97,7 +97,7 @@
             <div class="col-12 col-md-12">
                 <div class="card card-widget">
                     <div class="card-header">
-                        <h3 class="card-title" style="font-size: small; font-weight: bold;"><%= Localize("PLAYER_TRIP_SUMMARY") %></h3>
+                        <h3 class="card-title"><%= Localize("PLAYER_TRIP_SUMMARY") %></h3>
                         <div class="card-tools">
                             <button type="button" class="btn btn-tool" data-card-widget="maximize">
                                 <i class="fas fa-expand"></i>
@@ -163,7 +163,8 @@
                         </div>
                     </div>
 
-                    <div class="row form-group">
+                    <div class="card-footer">
+                       <div class="row form-group">
                         <div class="col-9 col-md-9">
                         </div>
                         <div class="col-2 col-md-2" style="display: none;">
@@ -177,7 +178,8 @@
                                 <asp:LinkButton runat="server" ID="lnkExportData" Text="<%$Resources:EXPORT_DATA %>" CssClass="btn btn-info"></asp:LinkButton>
                             </div>
                         </div>
-                    </div>                        
+                    </div>       
+                    </div>                                        
                 </div>
             </div>
         </div>

@@ -507,13 +507,12 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         HtmlGenericControl iTag = new HtmlGenericControl("i");
                         iTag.TagName = "i";
-                        iTag.Attributes["class"] = "fa fa-caret-down";
+                        iTag.Attributes["class"] = "fa fa-chevron-circle-down text-info";
                         gridViewRow.Cells[0].Controls.Add(iTag);
 
                         HtmlGenericControl spanTag = new HtmlGenericControl("s");
                         spanTag.TagName = "span";
-                        spanTag.InnerText = gridViewRow.Cells[0].Text;
-                        spanTag.Style.Add("font-weight", "900");
+                        spanTag.InnerText = " " + gridViewRow.Cells[0].Text;                        
                         gridViewRow.Cells[0].Controls.Add(spanTag);
 
                         string MethodName = "ToggleGridView(" + dataPointName + ");";
@@ -797,7 +796,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(fromDate)}-{GetFormatedDateTime(toDate)}";
+                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
 
                                 var distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).Count();
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
@@ -1070,17 +1069,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                     foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.AvgDailyWin);
                     foreach (var item in ratingWisePlayerDetails)
                     {
-                        foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
-                        if (foundRow != null && foundRow.Length > 0)
+                        if (item.Key != null)
                         {
-                            foundRow[0][columnHeader] = (item.Select(x => x.ActualWinORLoss).Sum());
-                        }
-                        else
-                        {
-                            DataRow dataRow = RatingBasedCalculation(item, playerTripDT, dataPointName);
-                            dataRow[columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
-                            playerTripDT.Rows.Add(dataRow);
-                        }
+                            foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
+                            if (foundRow != null && foundRow.Length > 0)
+                            {
+                                foundRow[0][columnHeader] = (item.Select(x => x.ActualWinORLoss).Sum());
+                            }
+                            else
+                            {
+                                DataRow dataRow = RatingBasedCalculation(item, playerTripDT, dataPointName);
+                                dataRow[columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
+                                playerTripDT.Rows.Add(dataRow);
+                            }
+                        }                            
                     }
                     AddingNoDataRowWithZero(ratingWisePlayerDetails, playerTripDT, dataPointName, columnHeader);
                     break;
