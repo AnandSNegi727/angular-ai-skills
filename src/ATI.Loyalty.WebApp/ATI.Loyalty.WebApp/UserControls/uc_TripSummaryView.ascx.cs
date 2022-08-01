@@ -546,7 +546,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 }
                                 else
                                 {
-                                    if (gridViewRow.Cells[i].Text.Equals("1"))
+                                    if (gridViewRow.Cells[i].Text.Equals("1") || gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO))
                                     {
                                         gridViewRow.Cells[i].Text = gridViewRow.Cells[i].Text + Day;
                                     }
