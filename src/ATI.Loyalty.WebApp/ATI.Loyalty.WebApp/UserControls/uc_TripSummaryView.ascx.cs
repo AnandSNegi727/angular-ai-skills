@@ -341,12 +341,11 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 2; i < gvTripList.Columns.Count; i++)
                     {
-                        HyperLink hpc = new HyperLink();
-                        hpc.ForeColor = Color.Blue;
+                        HyperLink hpc = new HyperLink();                        
 
-                        if (gridViewRow.Cells[i].Text.Equals("0") || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
+                        if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
-                            hpc.Text = "0 " + Trip;
+                            hpc.Text = CommonShared.GlobalConstants.ZERO + " " + Trip;                                                     
                         }
                         else
                         {
@@ -512,7 +511,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         HtmlGenericControl spanTag = new HtmlGenericControl("s");
                         spanTag.TagName = "span";
-                        spanTag.InnerText = " " + gridViewRow.Cells[0].Text;                        
+                        spanTag.InnerText = " " + gridViewRow.Cells[0].Text;
                         gridViewRow.Cells[0].Controls.Add(spanTag);
 
                         string MethodName = "ToggleGridView(" + dataPointName + ");";
@@ -545,7 +544,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 if (gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                                 {
-                                    gridViewRow.Cells[i].Text = "0" + Day;
+                                    gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + Day;
                                 }
                                 else
                                 {
@@ -666,7 +665,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             try
             {
                 ResetGridView();
-                dt = GenerateDataSetForGrid(isCustomSearch);
+                dt = GenerateDataSetForGrid(isCustomSearch);                
                 for (int i = 0; i < dt.Columns.Count; i++)
                 {
                     if (!dt.Columns[i].ColumnName.Equals(AppConstants.TYPE))
@@ -753,15 +752,14 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
 
-                            if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute)
-                            {
-                                List<PlayerTripDetail> distinctTrips = PlayerTripSummary
+                            List<PlayerTripDetail> distinctTrips = PlayerTripSummary
                                     .DistinctBy(x => x.TripNumber)
                                     .Take(Convert.ToInt32(periodAttributes.Value1))
                                     .OrderBy(x => x.TripNumber)
                                     .ToList();
 
-
+                            if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute)
+                            {                                
                                 if (!distinctTrips.IsNullOrEmpty())
                                 {
                                     periodicalTripDetail = PlayerTripSummary
@@ -774,7 +772,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                             else
                             {
                                 periodicalTripDetail = PlayerTripSummary
-                                    .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate))
+                                    .Where(x => (x.TripStartDTO >= fromDate && x.TripEndDTO <= toDate)
+                                           || ( x.TripEndDTO >= fromDate && x.TripEndDTO <= toDate) 
+                                           || ( x.TripStartDTO >= fromDate && x.TripStartDTO <= toDate))
                                     .ToList();
 
                                 if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP)
@@ -796,11 +796,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
-
-                                var distinctTrips = periodicalTripDetail.DistinctBy(x => x.TripNumber).Count();
+                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctTrips.First().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.Last().TripEndDTO)}";
+                                
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
-                                NumberofTripRow[0][columnHeader] = $"{distinctTrips}";
+                                NumberofTripRow[0][columnHeader] = $"{distinctTrips.Count}";
                             }
                         }
                     }
