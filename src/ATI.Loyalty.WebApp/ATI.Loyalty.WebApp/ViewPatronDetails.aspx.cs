@@ -34,10 +34,9 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
-using ATI.Loyalty.Common.Business.Utilities;
-using static ATI.Loyalty.WebApp.Business.Enums.OfferStatus;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -639,7 +638,8 @@ namespace ATI.Loyalty.WebApp
                 patronOffer.UserId = objSessionInfo.LoginName;
                 patronOffer.AuthorizerId = objSessionInfo.LoginName;
                 patronOffer.SourcePropertyId = defaultPropertyID;
-                patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+                ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
+                patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
             }
             return patronOffer;
         }
