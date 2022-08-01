@@ -88,7 +88,8 @@
         border-width: 0px !important;
         border-style: none !important;
         padding-left: 40px !important;
-    }
+    }    
+
 </style>
 
 <asp:UpdatePanel ID="updPlayerTripSummary" UpdateMode="Conditional" runat="server">
@@ -105,12 +106,12 @@
                         </div>
                     </div>    
                                         
-                    <div class="row mb-4 mt-2" style="font-size: small">
-                        <div id="dvRatingType" class="col-3 col-md-3">
+                    <div class="row mb-4 mt-2 ml-2" style="font-size: small">
+                        <div id="dvRatingType" class="col-2 col-md-2">
                             <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE %>" />
                             <asp:ListBox ID="lstRatingType" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" runat="server"></asp:ListBox>
                         </div>
-                        <div id="dvProperty" class="col-3 col-md-3">
+                        <div id="dvProperty" class="col-2 col-md-2">
                             <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY %>" />
                             <asp:ListBox ID="lstPropertyTrip" runat="server" SelectionMode="Multiple" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width"></asp:ListBox>
                         </div>
