@@ -3,7 +3,8 @@
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2" Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
+    <!-- Bootstrap 4 -->
+    <script type="text/javascript" src="Themes/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script type="text/javascript">
        
         function set_str_date_value(sender, args) {
@@ -903,26 +904,26 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                    </div>
-
-                    <div class="row">
-                        <div class="form-group col-12 col-md-12 text-bold">
-                            <asp:Label ID="lblConfirmText" runat="server"></asp:Label>
+                <asp:UpdatePanel runat="server" ID="UpdatePanel1">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-bold">
+                                    <asp:Label ID="lblConfirmText" runat="server"></asp:Label>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                </div>
-
-                <div class="modal-footer">
-                    <div class="row pt-2">
-                        <div class="col-12">
-                            <asp:Button CssClass="btn btn-sm btn-secondary" ID="btnNo" Text="No" runat="server" OnClick="btnNo_OnClick" />
-                            <asp:Button CssClass="btn btn-sm btn-info" ID="btnConfirm" Text="Yes" runat="server" OnClick="btnYes_OnClick" />
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-secondary" id="btnNo" value="No" data-dismiss="modal">No</button>
+                                    <asp:Button CssClass="btn btn-sm btn-info" ID="btnConfirm" Text="Yes" runat="server" OnClick="btnYes_OnClick" />
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
             </div>
         </div>
     </div>
