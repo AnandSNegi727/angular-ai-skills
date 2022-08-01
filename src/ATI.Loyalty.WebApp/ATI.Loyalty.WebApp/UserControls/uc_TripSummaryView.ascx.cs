@@ -341,15 +341,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                 if (DataPointName == NumberOfTrips)
                 {
                     for (int i = 2; i < gvTripList.Columns.Count; i++)
-                    {
-                        HyperLink hpc = new HyperLink();
-
+                    {                        
                         if (gridViewRow.Cells[i].Text.Equals(CommonShared.GlobalConstants.ZERO) || gridViewRow.Cells[i].Text.Equals(EmptyGridCellConstant))
                         {
-                            hpc.Text = CommonShared.GlobalConstants.ZERO + " " + Trip;                            
+                            gridViewRow.Cells[i].Text = CommonShared.GlobalConstants.ZERO + " " + Trip;                            
                         }
                         else
                         {
+                            HyperLink hpc = new HyperLink();
                             if (gridViewRow.Cells[i].Text.Equals("1"))
                             {
                                 hpc.Text = gridViewRow.Cells[i].Text + " " + Trip;
@@ -360,8 +359,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                             }
                             var DateRange = GetDateRange(gvTripList.Columns[i].HeaderText, out string Value);
                             hpc.NavigateUrl = "../DashBoardTrips.aspx?UPlayerId=" + Session[CommonShared.GlobalConstants.UniversalPlayerId_Str] + "&PlayerId=" + Session[CommonShared.GlobalConstants.PLAYER_ID] + "&" + AppConstants.IS_TRIP_SUMMARY_NAVIGATION + "=true&" + AppConstants.TRIP_DATE_RANGE + "=" + DateRange + "&" + AppConstants.TRIP_PERIOD_VALUE + "=" + Value;
-                        }
-                        gridViewRow.Cells[i].Controls.Add(hpc);
+                            gridViewRow.Cells[i].Controls.Add(hpc);
+                        }                        
                     }
                     Session[AppConstants.TRIP_SUMMARY_SELECTED_PROPERTIES] = GetSelectedPropertyGroupIds();
                     Session[AppConstants.TRIP_SUMMARY_SELECTED_RATING_TYPE] = GetSelectedRatingTypes();
@@ -430,7 +429,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     for (int i = 0; i < PropertyCodesArr.Length; i++)
                     {
-                        if (i == 3)
+                        if (i == 2)
                         {
                             if (stringBuilder.Length > 0)
                             {
@@ -512,7 +511,8 @@ namespace ATI.Loyalty.WebApp.UserControls
 
 
                         string MethodName = "ToggleGridView(" + dataPointName + ");";
-                        gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);                        
+                        gridViewRow.Cells[0].Attributes.Add("onclick", MethodName);
+                        gridViewRow.Cells[0].AddCssClass("firstcolwidth");
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), dataPointName, MethodName, true);
                     }
                 }

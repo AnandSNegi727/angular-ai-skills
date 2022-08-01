@@ -90,6 +90,10 @@
         padding-left: 40px !important;
     }    
 
+    .firstcolwidth{        
+        width: 4px !important;
+    }
+
 </style>
 
 <asp:UpdatePanel ID="updPlayerTripSummary" UpdateMode="Conditional" runat="server">
