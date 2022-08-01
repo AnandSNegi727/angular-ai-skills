@@ -330,6 +330,15 @@ namespace ATI.Loyalty.WebApp.UserControls
         protected global::System.Web.UI.WebControls.Button btnPC;
 
         /// <summary>
+        /// btnFO control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnFO;
+
+        /// <summary>
         /// btnWT control.
         /// </summary>
         /// <remarks>

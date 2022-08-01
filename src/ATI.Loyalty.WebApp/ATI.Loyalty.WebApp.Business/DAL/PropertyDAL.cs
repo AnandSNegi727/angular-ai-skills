@@ -156,7 +156,7 @@ namespace BUSINESS.DAL
 
         public List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
         {
-            List<PropertyPlayerFlags> lstProperties = new List<PropertyPlayerFlags>();
+            List<PropertyPlayerFlags> lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
@@ -168,7 +168,7 @@ namespace BUSINESS.DAL
                 {
                     if (dsProperty.HasData(0))
                     {
-                        lstProperties= ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(dsProperty.Tables[0]);
+                        lstPropertyPlayerFlagInfo= ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(dsProperty.Tables[0]);
                     }
                 }
             }
@@ -176,8 +176,7 @@ namespace BUSINESS.DAL
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-
-            return lstProperties;
+            return lstPropertyPlayerFlagInfo;
         }
 
         #region Property Image Methods

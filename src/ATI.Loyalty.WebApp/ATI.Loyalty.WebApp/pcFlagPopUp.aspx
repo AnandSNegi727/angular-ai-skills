@@ -40,7 +40,6 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <%--With Dummy Data--%>
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
                 <div class="card-body">

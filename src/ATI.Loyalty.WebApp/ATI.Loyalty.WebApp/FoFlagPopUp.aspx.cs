@@ -38,8 +38,8 @@ namespace ATI.Loyalty.WebApp
             {
                 Initialize();
                 var _propertyDAL = new PropertyDAL();
-                var propertyList = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.Frozen.GetDescription());
-                grdProperties.DataSource = propertyList;
+                var lstPropertyPlayerFlagInfo = _propertyDAL.GetAllPlayerRelatedProperties(playerId, PlayerFlagType.Frozen.GetDescription());
+                grdProperties.DataSource = lstPropertyPlayerFlagInfo;
                 grdProperties.DataBind();
             }
             catch (Exception ex)

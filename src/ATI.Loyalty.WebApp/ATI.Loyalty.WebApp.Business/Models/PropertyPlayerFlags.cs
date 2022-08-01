@@ -1,6 +1,10 @@
-﻿using System;
+﻿using ATI.Loyalty.Common.Shared;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -9,6 +13,26 @@ namespace ATI.Loyalty.WebApp.Business.Models
     public class PropertyPlayerFlags
     {
         public string PropertyName { get; set; }
-        public string PropertyBuckets { get; set; }
+
+        public string PlayerFlagJson { private get; set; }
+        
+        public string PropertyBuckets
+        {
+            get
+            {
+                var buckets = string.Empty;
+                try
+                {
+                    buckets = JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value").ToString();
+                }
+                catch (Exception ex)
+                {
+                    ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+                    buckets = string.Empty;
+                }
+                
+                return buckets;
+            }
+        }
     }
 }
