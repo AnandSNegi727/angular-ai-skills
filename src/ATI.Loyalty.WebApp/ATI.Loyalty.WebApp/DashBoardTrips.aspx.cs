@@ -32,8 +32,34 @@ namespace ATI.Loyalty.WebApp
         private const string STARTDATETIME = "Start Date Time";
         private const string TRANDATETIME = "Transaction Date Time";
         private const string RATINGDATADESC = "Rating ID DESC";
-        private const string NOOFRATINGDT = "NumberofRatedDays";
-        private const string TIMEPLAYEDDT = "TimePlayed";
+
+        #region " Data Point Constant "
+
+        private const string TheoWin = "TheoWin";
+        private const string ActualWinORLoss = "ActualWinORLoss";
+        private const string Spend = "Spend";
+        private const string NumberofRatedDays = "NumberofRatedDays";
+        private const string TimePlayed = "TimePlayed";
+        private const string AvgDailyTheo = "AvgDailyTheo";
+        private const string AvgDailyWin = "AvgDailyWin";
+        private const string AvgDailySpend = "AvgDailySpend";
+        private const string TotalWager = "TotalWager";
+        private const string AverageBet = "AverageBet";
+        private const string Jackpots = "Jackpots";
+
+        private const string LabelNameTheoWin = "Theo";
+        private const string LabelNameActualWinORLoss = "Actual Win/Loss";
+        private const string LabelNameNumberofRatedDays = "Rated Days";
+        private const string LabelNameTimePlayed = "Time Played";
+        private const string LabelNameAvgDailyTheo = "Avg Daily Theo";
+        private const string LabelNameAvgDailyWin = "Avg Daily Win";
+        private const string LabelNameTotalWager = "Wager";
+        private const string LabelNameAverageBet = "Average Bet";
+        private const string LabelNameAvgDailySpend = "Avg Daily Spend";
+        private const string LabelNameJackpots = "Jackpot";
+        private const string LabelNameGamingDte = "Gaming Date";
+
+        #endregion
 
 
         readonly TripManager objTripManager = new TripManager();
@@ -187,7 +213,7 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                formattedAmount = $"{currency}({Math.Abs(amount)})";
+                formattedAmount = $"{currency}{Math.Abs(amount)}";
             }
 
             return formattedAmount;
@@ -222,34 +248,14 @@ namespace ATI.Loyalty.WebApp
 
                         foreach (var dtValue in ratingDataPoints)
                         {
-                            if (dtValue.Name.IsIn(NOOFRATINGDT, TIMEPLAYEDDT))
+                            string colName;
+                            string colValue;
+                            (colName, colValue) = GetFormattedDataPointLabel(dtValue.Name, dtValue.Value);
+                            ratingDatas.Add(new RatingDataPoints()
                             {
-                                ratingDatas.Add(new RatingDataPoints()
-                                {
-                                    Name = dtValue.Name,
-                                    Value = dtValue.Value
-                                });
-                            }
-                            else
-                            {
-                                decimal negativeVal = Convert.ToDecimal(dtValue.Value);
-                                if (Math.Sign(negativeVal).Equals(-1))
-                                {
-                                    ratingDatas.Add(new RatingDataPoints()
-                                    {
-                                        Name = dtValue.Name,
-                                        Value = GetFormatedString(negativeVal)
-                                    });
-                                }
-                                else
-                                {
-                                    ratingDatas.Add(new RatingDataPoints()
-                                    {
-                                        Name = dtValue.Name,
-                                        Value = $"${dtValue.Value}"
-                                    });
-                                }
-                            }
+                                Name = colName,
+                                Value = colValue
+                            });
                         }
 
 
@@ -267,6 +273,75 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private (string, string) GetFormattedDataPointLabel(string dataPointName, string dataPointVal)
+        {
+            string updatedName = string.Empty;
+            string dataPointValue = string.Empty;
+            if (dataPointName.Equals(TheoWin, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameTheoWin}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(ActualWinORLoss, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameActualWinORLoss}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(Spend, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {Spend}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(NumberofRatedDays, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"{LabelNameNumberofRatedDays}";
+                dataPointValue = dataPointVal;
+            }
+            else if (dataPointName.Equals(TimePlayed, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameTimePlayed}";
+                TimeSpan time = TimeSpan.FromSeconds(Convert.ToDouble(dataPointVal));
+                dataPointValue = time.ToString(@"hh\:mm\:ss");
+            }
+            else if (dataPointName.Equals(AvgDailyTheo, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameAvgDailyTheo}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(AvgDailyWin, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameAvgDailyWin}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(AvgDailySpend, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameAvgDailySpend}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(TotalWager, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameTotalWager}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(TheoWin, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameTheoWin}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(AverageBet, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"Total {LabelNameAverageBet}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(Jackpots, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"{LabelNameJackpots}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+
+            return (string.IsNullOrEmpty(updatedName) ? dataPointName : updatedName, dataPointValue);
         }
 
         private void BindTripRatingCards(bool isSearch)
@@ -292,11 +367,21 @@ namespace ATI.Loyalty.WebApp
                                 if (!string.IsNullOrEmpty(row[column].ToString()))
                                 {
                                     dynamic ratings = new ExpandoObject();
-                                    ratings.HeaderName = column.ColumnName;
+                                    ratings.HeaderName = column.ColumnName.Equals(GAMEDATE, StringComparison.InvariantCultureIgnoreCase) ? LabelNameGamingDte : column.ColumnName;
 
-                                    if (column.ColumnName.IsIn(CREATEDDATE, ENDDATETIME, GAMEDATE, STARTDATETIME, TRANDATETIME))
+                                    if (column.ColumnName.Equals(TimePlayed, StringComparison.InvariantCultureIgnoreCase))
+                                    {
+                                        ratings.HeaderName = LabelNameTimePlayed;
+                                        TimeSpan time = TimeSpan.FromSeconds(Convert.ToDouble(row[column]));
+                                        ratings.HeaderValue = time.ToString(@"hh\:mm\:ss");
+                                    }
+                                    else if (column.ColumnName.IsIn(CREATEDDATE, GAMEDATE))
                                     {
                                         ratings.HeaderValue = Convert.ToDateTime(row[column].ToString()).ToString(DateFormat);
+                                    }
+                                    else if (column.ColumnName.IsIn(ENDDATETIME, STARTDATETIME, TRANDATETIME))
+                                    {
+                                        ratings.HeaderValue = Convert.ToDateTime(row[column].ToString()).ToString(DateFormat + " HH:mm tt");
                                     }
                                     else
                                     {
@@ -408,7 +493,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (item.Value != "-1")
                         {
-                            List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt32(item.Value)))?.PropertyGroupsProperties;
+                            List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = propertyGroups.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
 
                             if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                             {
