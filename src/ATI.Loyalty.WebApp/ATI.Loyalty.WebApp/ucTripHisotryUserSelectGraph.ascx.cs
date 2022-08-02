@@ -218,6 +218,11 @@ namespace ATI.Loyalty.WebApp
             EnableDisableControl();
         }
 
+        protected void Page_Unload(object sender, EventArgs e)
+        {
+        }
+
+
         /// <summary>
         /// Binds the date range.
         /// </summary>

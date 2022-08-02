@@ -1,6 +1,9 @@
 ﻿using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Graph;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonHelper;
 using Infragistics.WebUI.UltraWebChart;
 using System;
@@ -29,16 +32,26 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         }
 
+        private DashboardPlayerChart _dashboardPlayerChart
+        {
+            get => (Session["dashboardPlayerChart"] != null)
+                    ? (DashboardPlayerChart)Session["dashboardPlayerChart"]
+                    : null;
+            set => Session["dashboardPlayerChart"] = value;
+
+        }
+
+        public int TierPointBucketViewId { get; set; }
+        
+        public int TierPointDataPrecision { get; set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             playerID = Convert.ToInt64(Session["PlayerId"]);
             propertyId = Convert.ToInt64(Session["DefaultProp"]);
             if (!Page.IsPostBack)
             {
-                if (_bucketInfoCollection == null)
-                {
-                    _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
-                }
+                LoadData();
             }
         }
 
@@ -49,13 +62,33 @@ namespace ATI.Loyalty.WebApp.UserControls
             BindDominantProperty();
         }
 
+        private void LoadData()
+        {
+            if (_bucketInfoCollection == null)
+            {
+                _bucketInfoCollection = BucketApiHandler.ApiAccess.GetAllExtendedBuckets();
+            }
+            if (!_bucketInfoCollection.IsNullOrEmpty())
+            {
+                TierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
+                TierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
+            }
+
+            if (_dashboardPlayerChart == null)
+            {
+                _dashboardPlayerChart = ApiHelper.RestApiAccess.GetPlayerChart(playerID, TierPointBucketViewId);
+            }
+        }
+
         private void BindTheoWinPieChart()
         {
             var chartDataTable = new DataTable();
             try
             {
-                var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-                if (playerID != 0) { chartDataTable = DashboardTheoWinChart.GetTheoWinChartData(playerID, false, 0, tierPointDataPrecision); }
+                if (playerID != 0)
+                {
+                    chartDataTable = DashboardTheoWinChart.GetTheoWinChartData(_dashboardPlayerChart, false, TierPointDataPrecision);
+                }
 
                 pnlTheoWinGraph.Visible = chartDataTable != null && chartDataTable.Rows.Count > 0;
                 BuildChart(TheoWinUltraPieChart, chartDataTable);
@@ -71,10 +104,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             var chartDataTable = new DataTable();
             try
             {
-                var tierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-                var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-                if (playerID != 0) { chartDataTable = DashboardTheoWinChart.GetTheoWinChartData(playerID, true, tierPointBucketViewId, tierPointDataPrecision); }
-
+                if (playerID != 0) { chartDataTable = DashboardTheoWinChart.GetTheoWinChartData(_dashboardPlayerChart, true, TierPointDataPrecision); }
                 pnlTierPointGraph.Visible = (chartDataTable != null && chartDataTable.Rows.Count > 0);
                 BuildChart(TierPointsUltraChart, chartDataTable);
             }
@@ -151,5 +181,11 @@ namespace ATI.Loyalty.WebApp.UserControls
             Response.Clear();
             ErrorLoggerDAL.ErrorLog(Reflection.MethodBase.GetCurrentMethod().Name, this.GetType().Name, exc.Message + " player:" + playerID.ToString());
         }
+
+        protected void Page_Unload(object sender, EventArgs e)
+        {
+            _dashboardPlayerChart = null;
+        }
+
     }
 }
