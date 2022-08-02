@@ -36,8 +36,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             try
             {
                 long playerID = ClientManager.AccountDetails.PlayerId;
-                lblPC.Visibility = Visibility.Visible;
-                txtBlockOpenContactInfo.Visibility = Visibility.Visible;
                 var lstPropertyPlayerFlagInfo = ClientManager.GetAllPlayerRelatedProperties(playerID,
                                                                            PlayerFlagType.Frozen.GetDescription());
                 PropertiesxamGrid.ItemsSource = lstPropertyPlayerFlagInfo;
