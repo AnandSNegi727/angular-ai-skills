@@ -17177,11 +17177,14 @@ namespace ATI.Loyalty.Lite.Business
         }
 
         /// <summary>
-        /// Validates whether the player account is of wallet type or not
+        /// Determines whether passed player contains the passed player flag type or not
         /// </summary>
         /// <param name="playerID">The player identifier.</param>
-        /// <returns><c>true</c> if player account is of wallet type; otherwise <c>false</c></returns>
-        public bool GetPlayer_WalletAccountInfo(long playerID)
+        /// <param name="flagType">The player flag type identifier.</param>
+        /// <returns>
+        ///   <c>true</c> if player has the passed in player flag type; otherwise, <c>false</c>.
+        /// </returns>
+        public bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType)
         {
             bool result = false;
             try
@@ -17190,39 +17193,7 @@ namespace ATI.Loyalty.Lite.Business
                 {
                     var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
                     result = !playerFlags.IsNullOrEmpty()
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
-                }
-            }
-            catch (Exception ex)
-            {
-                var objErr = new ErrorLogInfo
-                {
-                    Active = true,
-                    LogDate = DateTime.Now,
-                    LogMessage = ex.ToString(),
-                    LogType = MethodBase.GetCurrentMethod().Name,
-                    SourceType = LOYALTY_LITE
-                };
-                LogError(objErr);
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Validates whether the player account is of PBTCash type or not
-        /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <returns><c>true</c> if player account is of PBTCash type; otherwise <c>false</c></returns>
-        public bool GetPlayer_PBTCashAccountInfo(long playerID)
-        {
-            bool result = false;
-            try
-            {
-                if (playerID != 0)
-                {
-                    var playerFlags = GetPlayerExternalFlags(Convert.ToInt64(playerID));
-                    result = !playerFlags.IsNullOrEmpty()
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                        && playerFlags.Any(x => x.Equals(flagType.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
@@ -19347,24 +19318,18 @@ namespace ATI.Loyalty.Lite.Business
         /// </summary>
         /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
-        /// <returns>list of properties related to the passed in player</returns>
-        public static List<PropertyDetail> GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName)
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        public DataSet GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName)
         {
-            var lstProperties = new List<PropertyDetail>();
-
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             var db = factory.Create(GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
-
+            var ds = new DataSet();
             db.AddInParameter(dbCommand, PLAYER_ID, DbType.Int64, playerId);
             db.AddInParameter(dbCommand, FLAGTYPENAME, DbType.String, playerFlagTypeName);
             try
             {
-                var ds = db.ExecuteDataSet(dbCommand);
-                if (ds.HasData(0))
-                {
-                    lstProperties = ConversionHelper.ConvertDataTableToList<PropertyDetail>(ds.Tables[0]);
-                }
+                ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)
             {
@@ -19376,7 +19341,7 @@ namespace ATI.Loyalty.Lite.Business
                 objErr.SourceType = LOYALTY_LITE;
                 LogError(objErr);
             }
-            return lstProperties;
+            return ds;
         }
     }
 }

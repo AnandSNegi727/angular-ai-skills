@@ -628,6 +628,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         btnCr.Visible = lstPlayerInfo[0].IsCredit;
                         btnLt.Visible = lstPlayerInfo[0].IsLimited;
+                        btnFO.Visible = lstPlayerInfo[0].IsFrozenOasis;
 
                         hiPropertyId.Value = lstPlayerInfo[0].EnrollmentPropertyId.ToString();
                     }
@@ -842,24 +843,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ClubInfo();
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails few UI calls end");
-                    #endregion
-
-                    #region Dominant Property
-
-                    if (DsDominantProperty.Tables.Count > 0)
-                    {
-                        if (DsDominantProperty.Tables[0].Rows.Count > 0)
-                        {
-
-                            if (Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Length > 40)
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]).Substring(0, 40);
-                            else
-                                lblDomProperty.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][PROPERTY_NAME]);
-
-                            lblDomReasonDesc.Text = Convert.ToString(DsDominantProperty.Tables[0].Rows[0][REASON_DESC]);
-                        }
-                    }
-
                     #endregion
 
                     #region Default Property
@@ -2846,7 +2829,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             lblTheoWinTitle.Text = PieChartTitle;
-            hdnPieChartTitle.Value = PieChartTitle;
         }
 
         private void transferPage(int index)
@@ -3614,6 +3596,18 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "PBT Cash Account";
             string pageName = "pcFlagPopUp";
+            string popupHeight = "337px";
+
+            StringBuilder jsScriptBuilder = new StringBuilder();
+            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+        }
+        
+        protected void btnFO_Click(object sender, EventArgs e)
+        {
+            string popupHeaderTitle = "Frozen Oasis Account";
+            string pageName = "FoFlagPopUp";
             string popupHeight = "337px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
@@ -4593,24 +4587,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 btnPinLock.BackColor = System.Drawing.ColorTranslator.FromHtml("#FF0000");
                 btnPinLock.Enabled = false;
-            }
-        }
-
-        protected void ddlTheoWinGraph_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Session["TierPointBucketViewId"] = 0;
-            Session["TierPointDataPrecision"] = 0;
-
-            // TPT
-            var tierPointBucketViewId = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketViewInfos.FirstOrDefault()?.BucketViewId ?? 0;
-
-            var tierPointDataPrecision = _bucketInfoCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.DataPrecision ?? 0;
-            hdnPieChartTitle.Value = ddlTheoWinGraph.SelectedItem.Text;
-            Session["SelectedTheoWinGraphType"] = ddlTheoWinGraph.SelectedValue;
-            if (ddlTheoWinGraph.SelectedValue.Equals("TPT"))
-            {
-                Session["TierPointBucketViewId"] = tierPointBucketViewId;
-                Session["TierPointDataPrecision"] = tierPointDataPrecision;
             }
         }
 

@@ -14,6 +14,7 @@
 <%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="ucMessage" TagPrefix="uc1" %>
 
 <%@ Register Src="~/ucTripHisotryUserSelectGraph.ascx" TagName="ucTripHisotryUserSelectGraph" TagPrefix="ucUserSeletedGraph" %>
+<%@ Register Src="~/UserControls/uc_PlayerChart.ascx" TagName="ucPlayerChart" TagPrefix="ucPlayerChart" %>
 
 <asp:Content ID="DashboardTrips" ContentPlaceHolderID="head" runat="server">
     <link href="CSS/dashboard-trips.css" rel="stylesheet" />
@@ -24,7 +25,6 @@
         .multiselect-container {
             width: 100% !important;
         }
-
     </style>
 
 
@@ -96,8 +96,8 @@
     </script>
 
     <div class="card">
-        <div class="card-header" style="padding:0!important;">
-            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom:0px !important;">
+        <div class="card-header" style="padding: 0!important;">
+            <ul class="card-title nav nav-pills ml-auto p-2" style="padding-bottom: 0px !important;">
                 <li class="nav-item">
                     <asp:LinkButton ID="btnPlyrTrpHstry" runat="server" OnClick="tripHistryTab_Click" CssClass="nav-link tripstabs active" Text="Player Trip History" />
                 </li>
@@ -343,6 +343,10 @@
                 </div>
             </asp:Panel>
         </div>
+        <div id="divPlayerChart" class="card-body" runat="server" visible="false">
+            <ucPlayerChart:ucPlayerChart ID="ucPlayerChart" runat="server" />
+        </div>
+
     </div>
     <%--Rating type Modal Pop up--%>
 

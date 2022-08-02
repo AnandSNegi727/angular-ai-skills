@@ -288,6 +288,11 @@ input.playerFlag
     background-color: #154360;
 }
 
+/* Player Frozen Oasis Account flag */
+.playerFlagFO {
+    background-color: #236B84;
+}
+
 .playerFlagCmt {
     background-color: #ABEBC6;
     color: #000000 !important;

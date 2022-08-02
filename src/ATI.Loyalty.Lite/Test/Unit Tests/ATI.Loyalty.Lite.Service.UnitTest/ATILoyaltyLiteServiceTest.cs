@@ -1374,16 +1374,16 @@ namespace ATI.Loyalty.Test.Lite.Service
         }
 
         /// <summary>
-        /// Tests the Get Enrollment Default List Valid.
+        /// Tests the Get wallet account info Valid.
         /// </summary>
         [TestMethod]
         public void Test_GetPlayer_WalletAccountInfo_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayer_WalletAccountInfo(It.IsAny<long>())).Returns(true);
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Returns(true);
 
             //Act
-            var result = _sideCarService.GetPlayer_WalletAccountInfo(1);
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1,PlayerFlagType.Wallet);
 
             //Assert
             Assert.IsNotNull(result);
@@ -1391,16 +1391,16 @@ namespace ATI.Loyalty.Test.Lite.Service
         }
 
         /// <summary>
-        /// Tests the Get Enrollment Default List Valid.
+        /// Tests the Get wallet account info InValid.
         /// </summary>
         [TestMethod]
         public void Test_GetPlayer_WalletAccountInfo_WhenException_Validate()
         {
             //Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayer_WalletAccountInfo(It.IsAny<long>())).Throws(new SystemException());
+            _dataAccessLayer.Setup(x => x.GetPlayer_ValidatePlayerFlagType(It.IsAny<long>(), It.IsAny<PlayerFlagType>())).Throws(new SystemException());
 
             //Act
-            var result = _sideCarService.GetPlayer_WalletAccountInfo(1);
+            var result = _sideCarService.GetPlayer_ValidatePlayerFlagType(1, PlayerFlagType.Wallet);
 
             //Assert
             Assert.IsNotNull(result);
