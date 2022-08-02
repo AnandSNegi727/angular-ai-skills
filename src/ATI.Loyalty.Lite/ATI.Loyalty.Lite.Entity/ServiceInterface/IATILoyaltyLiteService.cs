@@ -2672,6 +2672,9 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         [OperationContract]
         bool IsPlayerInHouse(long playerID, long propertyID);
 
+        [OperationContract]
+        bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType);
+
         /// <summary>
         /// Gets all properties.
         /// </summary>
