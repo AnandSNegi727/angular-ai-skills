@@ -796,11 +796,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 (string propCode, string propName) = GetProperty(periodicalTripDetail);
                                 DataRow[] propertyRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("PROPERTY")}'");
                                 propertyRow[0][columnHeader] = $"{propCode}-{propName}";
+
                                 DataRow[] dateRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='Trip {Localize("DATE_COLUMN")}'");
-                                dateRow[0][columnHeader] = $"{GetFormatedDateTime(distinctTrips.First().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.Last().TripEndDTO)}";
+                                dateRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ||
+                                    tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute ?
+                                    $"{GetFormatedDateTime(distinctTrips.First().TripStartDTO)} - {GetFormatedDateTime(distinctTrips.Last().TripEndDTO)}"
+                                    : $"{GetFormatedDateTime(fromDate)} - {GetFormatedDateTime(toDate)}";
 
                                 DataRow[] NumberofTripRow = playerTripsDT.Select($"[{Localize("TRIP_DATA")}]='{NumberOfTripsDisplayName}'");
-                                NumberofTripRow[0][columnHeader] = $"{distinctTrips.Count}";
+                                NumberofTripRow[0][columnHeader] = tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.CURRENT_TRIP ? 
+                                    $"{periodicalTripDetail.Count}":                                    
+                                    $"{distinctTrips.Count}";
                             }
                         }
                     }
@@ -1074,7 +1080,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                             foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{dataPointName}' AND [{Localize("TRIP_DATA")}]='{item.Key}'");
                             if (foundRow != null && foundRow.Length > 0)
                             {
-                                foundRow[0][columnHeader] = (item.Select(x => x.ActualWinORLoss).Sum());
+                                foundRow[0][columnHeader] = (item.Select(x => x.AvgDailyWin).Sum());
                             }
                             else
                             {
