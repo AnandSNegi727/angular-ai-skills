@@ -43,20 +43,20 @@
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
                 <div class="card-body">
-                    <div id="IncompleteProfile" visible="true" runat="server" style="height: 325px;">
+                    <div id="IncompleteProfile" visible="true" runat="server" style="height: 266px;">
                         
                         <div class="row" style="padding-top:10px; width: 100%;padding-left: 35px;padding-right: 35px;">
-                            <div class="col col-md" style="height: 236px; overflow-x:auto; width:auto">
+                            <div class="col col-md" style="height: 236px; overflow-x: hidden; width: auto; overflow-y: scroll;">
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" OnRowDataBound="grdProperties_RowDataBound">
                                     <Columns>
                                         <asp:BoundField DataField="PropertyName" HeaderText="Property" />
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyBuckets" HeaderText="Bucket Details" />
+                                        <asp:BoundField DataField="PropertyBuckets" HeaderText="Bucket Details"/>
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>

@@ -23,7 +23,7 @@ namespace ATI.Loyalty.WebApp.Business.Models
                 var buckets = string.Empty;
                 try
                 {
-                    if (string.IsNullOrEmpty(this.PlayerFlagJson))
+                    if (!string.IsNullOrEmpty(this.PlayerFlagJson))
                     {
                         buckets = Convert.ToString(JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value"));
                     }

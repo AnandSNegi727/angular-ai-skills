@@ -3608,7 +3608,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             string popupHeaderTitle = "Frozen Oasis Account";
             string pageName = "FoFlagPopUp";
-            string popupHeight = "337px";
+            string popupHeight = "274px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
             jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");

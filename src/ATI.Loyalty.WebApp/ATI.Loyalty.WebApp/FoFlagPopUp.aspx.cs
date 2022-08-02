@@ -16,6 +16,7 @@ using System.Drawing;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.Common.Shared.Utilities;
 using System.Linq;
+using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -61,6 +62,15 @@ namespace ATI.Loyalty.WebApp
             if (Session["DefaultProp"] != null)
             {
                 _propertyID = Convert.ToInt64(Session["DefaultProp"]);
+            }
+        }
+
+        protected void grdProperties_RowDataBound(object sender, EventArgs e)
+        {
+            var gridEvent = e as GridViewRowEventArgs;
+            if (gridEvent != null && gridEvent.Row.RowType == DataControlRowType.DataRow)
+            {
+                gridEvent.Row.Cells[1].ToolTip = gridEvent.Row.Cells[1].Text;
             }
         }
     }
