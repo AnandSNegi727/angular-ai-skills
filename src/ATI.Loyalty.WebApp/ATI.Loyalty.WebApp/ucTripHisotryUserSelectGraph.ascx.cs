@@ -836,6 +836,10 @@ namespace ATI.Loyalty.WebApp
                     properties.Add(property);
                 }
             }
+            
+            //Remove universal property from property to display.
+            properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
+
             var propCodes = properties.Count > 3
                 ? $" {string.Join(", ", properties.Take(3).ToList().Select(p => p.CorpProp))}..."
                 : string.Join(",  ", properties.Select(p => p.CorpProp));
