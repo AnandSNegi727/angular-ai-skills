@@ -632,6 +632,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnRewardsRuleCopy_Click(object sender, EventArgs e)
         {
             lblConfirmText.Text = string.Format(COPY_RULE_CONFIRMATIONMESSAGE, hidRuleName.Value);
+            Session["RuleReadOnly"] = false;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchRewardRulePopUp", "LaunchRewardRulePopUp('Manage Rewards Rules');", true);
         }
 
