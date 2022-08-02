@@ -131,8 +131,6 @@ namespace ATI.Loyalty.WebApp
                             dataRow[2] = FormatUtility.GetFormattedAmount(String.Empty, restAmount, tierPointDataPrecision);
                             chartDataTable.Rows.Add(row);
                         }
-
-
                     }
                 }
             }
