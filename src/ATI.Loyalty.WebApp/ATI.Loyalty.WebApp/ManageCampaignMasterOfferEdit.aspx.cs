@@ -1024,7 +1024,7 @@ namespace ATI.Loyalty.WebApp
 
 				string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
 
-				if (privateCount.HasValue && ddlOfferType.SelectedItem.Text.Equals("Bonusing"))
+				if (privateCount.HasValue && ddlOfferType.SelectedItem.Text.ToUpper() == "BONUSING")
 				{
 					mess = string.Format(Localize("PRIVATE_OFFERWITHBONUSINGTYPE_VALIDATION_MESSAGE"), offerName);
 					return false;
