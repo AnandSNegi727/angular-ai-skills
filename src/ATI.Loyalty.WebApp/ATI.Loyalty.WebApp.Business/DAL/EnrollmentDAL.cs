@@ -16,6 +16,7 @@ using ATI.Loyalty.Common.Business.System.Common;
 using CommonSharedEntity = ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Common.Shared.Enum;
+using System.Linq;
 
 namespace ATI.Loyalty.WebApp.Business
 {
@@ -692,10 +693,13 @@ namespace ATI.Loyalty.WebApp.Business
                     var playerFlags = PlayerDAL.GetPlayerFlagTypes(objPlayerInfo.PlayerId);
                     foreach (var flag in playerFlags)
                     {
-                        if (flag == PlayerFlagType.Credit.GetDescription())
-                            objPlayerInfo.IsCredit = true;
-                        if (flag == PlayerFlagType.CreditLimited.GetDescription())
-                            objPlayerInfo.IsLimited = true;
+                        if (playerFlags.IsNullOrEmpty())
+                        {
+                            break;
+                        }
+
+                        objPlayerInfo.IsCredit = playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                        objPlayerInfo.IsLimited = playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                     }
                 }
             }

@@ -408,15 +408,13 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
-        /// <returns>list of properties related to the passed in player</returns>
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
         [OperationBehavior]
-        public List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        public DataSet GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
         {
-            List<PropertyDetail> prpList = new List<PropertyDetail>();
-
             try
             {
-                prpList = ATILoyaltyLiteDataAccess.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                return _dataAccessLayer.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
             }
             catch (Exception ex)
             {
@@ -427,9 +425,8 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
                 objErr.SourceType = SOURCETYPE;
                 ATILoyaltyLiteDataAccess.LogError(objErr);
+                return new DataSet();
             }
-
-            return prpList;
         }
 
         /// <summary>
@@ -8538,19 +8535,20 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
-        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// Determines whether passed player contains the passed player flag type or not
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="flagType">The player flag type identifier.</param>
         /// <returns>
-        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        ///   <c>true</c> if player has the passed in player flag type; otherwise, <c>false</c>.
         /// </returns>
         [OperationBehavior]
-        public bool GetPlayer_WalletAccountInfo(long playerID)
+        public bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType)
         {
             bool result = false;
             try
             {
-                result = _dataAccessLayer.GetPlayer_WalletAccountInfo(playerID);
+                result = _dataAccessLayer.GetPlayer_ValidatePlayerFlagType(playerID, flagType);
             }
             catch (Exception ex)
             {
@@ -8566,19 +8564,16 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
-        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
+        /// Gets the player external flags.
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        [OperationBehavior]
-        public bool GetPlayer_PBTCashAccountInfo(long playerID)
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        public List<string> GetPlayerExternalFlags(long playerId)
         {
-            bool result = false;
+            var playerFlags = new List<string>();
             try
             {
-                result = _dataAccessLayer.GetPlayer_PBTCashAccountInfo(playerID);
+                playerFlags = ATILoyaltyLiteDataAccess.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
@@ -8587,10 +8582,10 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogDate = DateTime.Now;
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
-                objErr.SourceType = SOURCETYPE;
+                objErr.SourceType = LOYALTY_LITE;
                 ATILoyaltyLiteDataAccess.LogError(objErr);
             }
-            return result;
+            return playerFlags;
         }
 
         /// <summary>
