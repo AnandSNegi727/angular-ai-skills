@@ -31,7 +31,7 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using EbBucketInfo = Ati.Buckets.Models.BO.BucketStore.BucketInfo;
 using EbBucketViewInfo = Ati.Buckets.Models.BO.BucketView.BucketViewInfo;
-
+using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -597,7 +597,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
-            
+
             if (lstPlayerOffers != null)
             {
                 grdPlayerOffers.DataSource = lstPlayerOffers;
@@ -1085,7 +1085,7 @@ namespace ATI.Loyalty.WebApp
             if (viewRow != null)
             {
                 one = dal.GetUC_X_OverrideTypeList(15)[0];
-                hdnAction.Value = "Add";               
+                hdnAction.Value = "Add";
 
                 if (one.ShowPassword || one.ShowComment || one.ShowReason)
                 {
@@ -1398,8 +1398,8 @@ namespace ATI.Loyalty.WebApp
                 Label lblOfferName = viewRow.FindControl("lblOfferName") as Label;
                 Label lblExpirationDate = viewRow.FindControl("lblAvailableStartDate") as Label;
                 Label lblOfferType = viewRow.FindControl("lblOfferTypeName") as Label;
-                Label lblAmount = viewRow.FindControl("lblAmount") as Label;               
-                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);               
+                Label lblAmount = viewRow.FindControl("lblAmount") as Label;
+                long OfferMasterId = Convert.ToInt64(hdnOfferMasterId.Value);
 
                 patronOffer.OfferName = lblOfferName.Text.Trim();
                 string format = "MM/dd/yyyy";
@@ -1439,7 +1439,8 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 patronOffer.SourcePropertyId = Session[DEFAULT_PROP] != null ? Convert.ToInt64(Session[DEFAULT_PROP]) : (long?)null;
-                patronOffer.GamingDate = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, patronOffer.SourcePropertyId.Value);
+                ITimeZoneWrapper _timeZoneWrapper = new TimeZoneWrapper();
+                patronOffer.GamingDate = _timeZoneWrapper.GetPropertyGamingDate(patronOffer.SourcePropertyId.Value, DateTimeOffset.Now);
                 long ret = objOffer.AssignOfferToPlayer(patronOffer);
 
                 bool isServiceError = false;
@@ -2119,12 +2120,12 @@ namespace ATI.Loyalty.WebApp
                 bool isPrivate = false;
                 Label lblPrivate = viewRow.FindControl("lblPrivate") as Label;
                 isPrivate = lblPrivate.ToolTip == GlobalConstants.Yes ? true : false;
-                
-                if(isPrivate)				
-                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER;                
-				else
+
+                if (isPrivate)
+                    btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYERPRIVATEOFFER;
+                else
                     btnRemovePlayerOffer.Enabled = objGroupPermissionInfo.DELETEPLAYEROFFER;
-                
+
                 if (btnReserveOffer.Enabled)
                 {
                     btnReserveOffer.Enabled = Archived ? false : true;
@@ -2173,14 +2174,14 @@ namespace ATI.Loyalty.WebApp
             if (viewRow != null)
             {
                 HiddenField lblPrivate = viewRow.FindControl("hdnIsPrivate") as HiddenField;
-                bool.TryParse(lblPrivate.Value, out bool isPrivate); 
-                
-                if(isPrivate)
-                    btnAddToOffer.Enabled = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
-				else
-                    btnAddToOffer.Enabled = objGroupPermissionInfo.ADDPLAYERTOOFFER;                
+                bool.TryParse(lblPrivate.Value, out bool isPrivate);
 
-            }           
+                if (isPrivate)
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.VIEWASSIGNPLAYERPRIVATEOFFER;
+                else
+                    btnAddToOffer.Enabled = objGroupPermissionInfo.ADDPLAYERTOOFFER;
+
+            }
         }
 
         protected void lnkExpandCllpse_Click(object sender, EventArgs e)
