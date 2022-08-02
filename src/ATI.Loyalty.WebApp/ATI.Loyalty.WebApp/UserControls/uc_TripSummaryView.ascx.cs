@@ -753,13 +753,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                             string columnHeader = GetColumnHeader(tripPeriodDetail.TripPeriodAttributeDisplayName, periodAttributes.Value1);
 
                             List<PlayerTripDetail> distinctTrips = PlayerTripSummary
-                                    .DistinctBy(x => x.TripNumber)
-                                    .Take(Convert.ToInt32(periodAttributes.Value1))
+                                    .DistinctBy(x => x.TripNumber)                                    
                                     .OrderBy(x => x.TripNumber)
                                     .ToList();
 
                             if (tripPeriodDetail.TripPeriodAttributeDisplayName == AppConstants.LastTripPeriodAttribute)
                             {
+                                distinctTrips = distinctTrips.Take(Convert.ToInt32(periodAttributes.Value1)).ToList();
+
                                 if (!distinctTrips.IsNullOrEmpty())
                                 {
                                     periodicalTripDetail = PlayerTripSummary
