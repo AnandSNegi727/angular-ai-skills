@@ -8526,6 +8526,9 @@
     <Content Include="App_LocalResources\ucTripHisotryUserSelectGraph.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Player Enrollment Configuration\App_LocalResources\ucOther.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
