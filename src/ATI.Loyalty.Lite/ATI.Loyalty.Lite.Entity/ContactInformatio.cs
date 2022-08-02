@@ -1,3 +1,4 @@
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -187,8 +188,31 @@ namespace ATI.Loyalty.Lite.Entity
         public bool BadSMS { get; set; }
     }
 
-    public class PropertyDetail
+    public class PropertyPlayerFlags
     {
         public string PropertyName { get; set; }
+
+        public string PlayerFlagJson { private get; set; }
+
+        public string PropertyBuckets
+        {
+            get
+            {
+                var buckets = string.Empty;
+                try
+                {
+                    if (string.IsNullOrEmpty(this.PlayerFlagJson))
+                    {
+                        buckets = Convert.ToString(JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value"));
+                    }
+                }
+                catch (Exception)
+                {
+                    buckets = string.Empty;
+                }
+
+                return buckets ?? string.Empty;
+            }
+        }
     }
 }

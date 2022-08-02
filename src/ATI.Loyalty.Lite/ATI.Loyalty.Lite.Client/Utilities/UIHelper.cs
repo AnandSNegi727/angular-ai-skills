@@ -100,6 +100,7 @@ namespace ATI.Loyalty.Lite.Client.Utilities
         public const string LimitedPopup = @"Usercontrols\uctlFlagPlayerLT.xaml";
         public const string CreditPopup = @"Usercontrols\uctlFlagPlayerCR.xaml";
         public const string PBTCashPopup = @"Usercontrols\uctlFlagPlayerPC.xaml";
+        public const string FOPopUp = @"Usercontrols\uctlFlagPlayerFO.xaml";
         public const string TrPopUP = @"Usercontrols\uctlFlagPlayerTR.xaml";
 		public const string PlayerPropertyDAPPlans = @"Usercontrols\uctlPropertyDapPlans.xaml";
         public const string UserTransactionLog = @"Usercontrols\uctlUserTransactionLog_Popup.xaml";

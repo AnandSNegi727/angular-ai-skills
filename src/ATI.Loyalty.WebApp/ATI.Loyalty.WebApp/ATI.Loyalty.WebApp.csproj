@@ -78,7 +78,7 @@
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Data.1.0.0-76-Daily\lib\net462\ATI.Loyalty.Common.Data.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Shared, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-28-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
+      <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Shared.1.0.0-29-Daily\lib\net462\ATI.Loyalty.Common.Shared.dll</HintPath>
     </Reference>
     <Reference Include="ATI.Loyalty.Common.Utility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\nugetPackages\ATI.Loyalty.Common.Utility.1.0.0-6-Daily\lib\net462\ATI.Loyalty.Common.Utility.dll</HintPath>
@@ -581,6 +581,7 @@
     <Content Include="DiscretionaryComp.aspx" />
     <Content Include="DashboardProfitability.aspx" />
     <Content Include="ExcessiveCoinInRating.aspx" />
+    <Content Include="FoFlagPopUp.aspx" />
     <Content Include="Images\bucket\ExclusiveBucket.jpg" />
     <Content Include="Images\bucket\FreeplayBucket.jpg" />
     <Content Include="Images\bucket\frozen.png" />
@@ -4069,6 +4070,13 @@
     </Compile>
     <Compile Include="BucketVerticalSlice.aspx.ext.cs">
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FoFlagPopUp.aspx.cs">
+      <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FoFlagPopUp.aspx.designer.cs">
+      <DependentUpon>FoFlagPopUp.aspx</DependentUpon>
     </Compile>
     <Compile Include="LinkEncoreAccount_Popup.aspx.cs">
       <DependentUpon>LinkEncoreAccount_Popup.aspx</DependentUpon>

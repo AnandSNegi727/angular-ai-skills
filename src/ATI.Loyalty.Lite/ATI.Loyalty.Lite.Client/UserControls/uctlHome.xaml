@@ -306,6 +306,9 @@
                                                     <Border Height="25" Width="25" Background="#154360" Margin="5" Name="bdrPbtCash" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" ToolTip="PBT Cash Account" MouseLeftButtonUp="PC_MouseLeftButtonUp">PC</TextBlock>
                                                     </Border>
+                                                    <Border Height="25" Width="25" Background="#236B84" Margin="5" Name="bdrFO" Visibility="Collapsed">
+                                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" ToolTip="Frozen Oasis Account" MouseLeftButtonUp="FO_MouseLeftButtonUp">FO</TextBlock>
+                                                    </Border>
                                                     <Border Height="25" Width="25" Background="#42A5F5" Margin="5" Name="bdrWallet" Visibility="Collapsed">
                                                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold" ToolTip="Wallet">WT</TextBlock>
                                                     </Border>

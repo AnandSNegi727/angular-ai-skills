@@ -12,6 +12,7 @@ using BUSINESS.Interfaces;
 using ATI.Loyalty.Common.Shared;
 using System.Reflection;
 using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.Business.Models;
 
 namespace BUSINESS.DAL
 {
@@ -153,9 +154,9 @@ namespace BUSINESS.DAL
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
         /// <returns>list of properties related to the passed in player</returns>
 
-        public List<Property> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        public List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
         {
-            List<Property> lstProperties = new List<Property>();
+            List<PropertyPlayerFlags> lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_PlayerFlagProperties_sel");
@@ -167,7 +168,7 @@ namespace BUSINESS.DAL
                 {
                     if (dsProperty.HasData(0))
                     {
-                        lstProperties= ConversionHelper.ConvertDataTableToList<Property>(dsProperty.Tables[0]);
+                        lstPropertyPlayerFlagInfo= ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(dsProperty.Tables[0]);
                     }
                 }
             }
@@ -175,8 +176,7 @@ namespace BUSINESS.DAL
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-
-            return lstProperties;
+            return lstPropertyPlayerFlagInfo;
         }
 
         #region Property Image Methods
