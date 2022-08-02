@@ -21,6 +21,14 @@
         background-color: #ede9e9;
         font-weight: bold;
     }
+
+    .pl-rating {
+        cursor: pointer;
+    }
+
+    .pr5 {
+        padding-right: 5px;
+    }
 </style>
 
 <script type="text/javascript">
@@ -142,24 +150,26 @@
                                             {
                                                 foreach (var playerTrip in _playerTripHistoryDetail)
                                                 {%>
-                                        <tr onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')" class="pl-rating">
+                                        <tr class="pl-rating">
                                             <td scope="col" class="tblheader">
                                                 <div class="text-center">
-                                                    <i class="fa fa-caret-right"></i>
-                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)"><%: playerTrip.TripNumber %></a>
+                                                    <span class="pr5" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
+                                                        <i id="iPrimaryPoint" class="fa fa-chevron-circle-right text-info"></i>
+                                                    </span>
+                                                    <a id="lnkTripNumber_<%:playerTrip.TripNumber %>" href="javascript:void(0)" onclick="goToTripRating('<%:playerTrip.TripNumber %>')"><%: playerTrip.TripNumber %></a>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripStartDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center">
                                                     <%: playerTrip.TripEndDTO %>
                                                 </div>
                                             </td>
-                                            <td scope="col" class="tblheader">
+                                            <td scope="col" class="tblheader" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <div class="text-center" title="<%:playerTrip.PropertyName %>">
                                                     <%: playerTrip.PropertyCode %>
                                                 </div>
@@ -167,7 +177,7 @@
 
                                             <%foreach (var dataPoint in _configuredDataPoints)
                                                 {%>
-                                            <td scope="col">
+                                            <td scope="col" onclick="togglePlayerRatings(this, '<%: playerTrip.TripNumber %>')">
                                                 <%= HttpUtility.HtmlDecode(GenerateCol(dataPoint.Key, playerTrip)) %>
                                             </td>
 
@@ -231,6 +241,8 @@
                 </div>
             </div>
         </div>
+        <asp:HiddenField ID="hdnSelectedTripNumber" ClientIDMode="Static" runat="server" />
+        <asp:LinkButton ID="lnkBtnTripNumber" ClientIDMode="Static" runat="server" OnClick="NavigateToTripRating" CssClass="displayNone"></asp:LinkButton>
     </ContentTemplate>
 </asp:UpdatePanel>
 <script src="JS/jquery.limitkeypress.min.js" type="text/javascript"></script>
@@ -420,16 +432,20 @@
     }
 
     function togglePlayerRatings(sender, tripNumber) {
-        var element = $(sender).find('i')[0];
-        if ($(element).hasClass('fa-caret-down')) {
-            $(element).removeClass("fa-caret-down");
-            $(element).addClass("fa-caret-right");
+        var element = $(sender).parent().find('i')[0];
+        if ($(element).hasClass('fa fa-chevron-circle-down text-info')) {
+            $(element).removeClass("fa fa-chevron-circle-down text-info");
+            $(element).addClass("fa fa-chevron-circle-right text-info");
         }
         else {
-            $(element).removeClass("fa-caret-right");
-            $(element).addClass("fa-caret-down");
+            $(element).removeClass("fa fa-chevron-circle-right text-info");
+            $(element).addClass("fa fa-chevron-circle-down text-info");
         }
         $('.plrating-' + tripNumber).toggle();
     }
 
+    function goToTripRating(tripNumber) {
+        $('#hdnSelectedTripNumber').val(tripNumber);
+        $('#lnkBtnTripNumber')[0].click();
+    }
 </script>

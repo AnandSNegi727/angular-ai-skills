@@ -1847,6 +1847,8 @@ namespace ATI.Loyalty.WebApp.Business
 
             return lstObjPhoneTypeInfo;
         }
+        
+        // TODO : below code will be removed 
         //Theowin
         /// <summary>
         /// Gets the pro play theo win.
@@ -1863,7 +1865,6 @@ namespace ATI.Loyalty.WebApp.Business
             {
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerID);
                 db.AddInParameter(dbCommand, "@TierBucketViewID ", DbType.Int32, tierBucketViewId);
-                db.AddInParameter(dbCommand, "@DisplayChoice ", DbType.Boolean, isTierPoint);
             }
             try
             {
