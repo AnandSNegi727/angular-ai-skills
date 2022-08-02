@@ -95,11 +95,10 @@
                             </div>
 
                             <div class="col col-md col col-md mt-3 pt-1">
-                                <asp:LinkButton runat="server" ID="btnTripHistorySearch" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:LinkButton>
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click"></asp:Button>
                                 <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Text="Trip Data" OnClick="BtnTripData_Click" />
                                 <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                             </div>
-
                         </div>
 
                         <div id="dvMessage" runat="server" class="row">
