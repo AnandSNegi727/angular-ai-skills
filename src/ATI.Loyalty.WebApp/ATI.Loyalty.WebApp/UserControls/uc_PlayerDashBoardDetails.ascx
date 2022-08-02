@@ -456,64 +456,6 @@
                             <uc1:ucTripSummaryView ID="UcTripSummaryView" runat="server" />
                         </div>
 
-                        <div class="row" style="display: none">
-                            <div class="col-md-6 col-6">
-                                <asp:UpdatePanel ID="updTheoWin" runat="server" UpdateMode="Conditional">
-                                    <ContentTemplate>
-                                        <div class="card card-widget">
-                                            <div class="card-header">
-                                                <h3 class="card-title"></h3>
-                                                <asp:DropDownList CssClass="form-control form-control-sm" ID="ddlTheoWinGraph" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlTheoWinGraph_SelectedIndexChanged">
-                                                    <asp:ListItem Text="Theo Win By Property" Value="THW"></asp:ListItem>
-                                                    <asp:ListItem Text="Tier Points by Type" Value="TPT"></asp:ListItem>
-                                                </asp:DropDownList>
-                                                <asp:HiddenField ID="hdnPieChartTitle" runat="server" />
-                                                <div class="card-tools">
-                                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
-                                                        <i class="fas fa-expand"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            <!-- /.card-header -->
-                                            <div class="card-body" style="display: block; height: 305px;">
-                                                <canvas id="donutChart" style="display: none;"></canvas>
-
-                                                <div class="row">
-                                                    <div class="col col-md">
-                                                        <span>Dom Property:</span>
-                                                        <asp:Label ID="lblDomProperty" runat="server"></asp:Label>
-                                                    </div>
-                                                    <div class="col col-md">
-                                                        <span>Dom Reason:</span>
-                                                        <asp:Label ID="lblDomReasonDesc" runat="server"></asp:Label>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col col-md">
-                                                        <asp:UpdatePanel runat="server" ID="upd2">
-                                                            <ContentTemplate>
-                                                                <div onclick="return launchTheoWindow();">
-                                                                    <iframe id="theiframe" src="PlayerDashboardTheoWinChart.aspx" style="width: 100%; height: 255px;"
-                                                                        frameborder="0" scrolling="no" onload="iframeclick()"></iframe>
-                                                                </div>
-                                                            </ContentTemplate>
-                                                        </asp:UpdatePanel>
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-                                            <!-- /.card-body -->
-                                        </div>
-                                    </ContentTemplate>
-
-                                    <Triggers>
-                                        <asp:AsyncPostBackTrigger ControlID="ddlTheoWinGraph" />
-                                    </Triggers>
-                                </asp:UpdatePanel>
-                            </div>
-                        </div>
-
                     </div>
                     <div class="tab-pane fade" id="custom-tabs-three-profile" role="tabpanel" aria-labelledby="custom-tabs-three-profile-tab">
                         <div class="row">
@@ -528,9 +470,6 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-
-
-
                                         <asp:UpdatePanel ID="updBalanceSummary" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="row">

@@ -520,6 +520,14 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        // TODO : need to put selected parameter for trip rating screen 
+        protected void NavigateToTripRating(object sender, EventArgs e)
+        {
+            var qParams = $"{Request.QueryString}&trpn={hdnSelectedTripNumber.Value}";
+            var url = $"DashBoardTrips.aspx?{qParams}";
+            Response.Redirect(url, false);
+        }
+
         protected void BtnTripHistorySearch_Click(object sender, EventArgs e)
         {
             if (ddldbTripsDateRange.SelectedIndex == 0) return;
