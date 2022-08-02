@@ -102,6 +102,13 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         DataSet GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName);
 
         /// <summary>
+        /// Gets the player external flags.
+        /// </summary>
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        List<string> GetPlayerExternalFlags(long playerId);
+
+        /// <summary>
         /// Gets the override types.
         /// </summary>
         /// <returns></returns>
@@ -2664,9 +2671,6 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
 
         [OperationContract]
         bool IsPlayerInHouse(long playerID, long propertyID);
-
-        [OperationContract]
-        bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType);
 
         /// <summary>
         /// Gets all properties.

@@ -203,7 +203,7 @@ namespace ATI.Loyalty.Lite.Entity
                 {
                     if (string.IsNullOrEmpty(this.PlayerFlagJson))
                     {
-                        buckets = JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value").ToString();
+                        buckets = Convert.ToString(JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value"));
                     }
                 }
                 catch (Exception)

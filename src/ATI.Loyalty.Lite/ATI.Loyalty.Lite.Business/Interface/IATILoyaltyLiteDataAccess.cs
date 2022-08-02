@@ -214,7 +214,6 @@ namespace ATI.Loyalty.Lite.Business.Interface
         /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
         DataSet GetAllPlayerRelatedProperties(long playerId, string playerFlagTypeName);
 
-
         KioskUrl GetKioskUrl(string userName, string domainName);
 
         void UpdateBadPinCount(long pinID, string universalPlayerID, string updatedBy, int badPinCount, long propertyID, string source, string userID);

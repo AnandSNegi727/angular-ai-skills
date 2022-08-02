@@ -8535,20 +8535,16 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         /// <summary>
-        /// Determines whether passed player contains the passed player flag type or not
+        /// Gets the player external flags.
         /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="flagType">The player flag type identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if player has the passed in player flag type; otherwise, <c>false</c>.
-        /// </returns>
-        [OperationBehavior]
-        public bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType)
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        public List<string> GetPlayerExternalFlags(long playerId)
         {
-            bool result = false;
+            var playerFlags = new List<string>();
             try
             {
-                result = _dataAccessLayer.GetPlayer_ValidatePlayerFlagType(playerID, flagType);
+                playerFlags = ATILoyaltyLiteDataAccess.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
@@ -8557,10 +8553,10 @@ namespace ATI.Loyalty.Lite.Service
                 objErr.LogDate = DateTime.Now;
                 objErr.LogMessage = ex.ToString();
                 objErr.LogType = reflection.MethodBase.GetCurrentMethod().Name;
-                objErr.SourceType = SOURCETYPE;
+                objErr.SourceType = LOYALTY_LITE;
                 ATILoyaltyLiteDataAccess.LogError(objErr);
             }
-            return result;
+            return playerFlags;
         }
 
         /// <summary>

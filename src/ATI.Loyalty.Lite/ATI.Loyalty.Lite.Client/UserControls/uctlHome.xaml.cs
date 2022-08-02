@@ -31,7 +31,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ScreenScrapingDLL.Class;
 using static ATI.Loyalty.Lite.Client.Manager.ClientManager;
-
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.Lite.Client.UserControls
 {
@@ -2869,10 +2869,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         {
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
-
-                        bdrWallet.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.Wallet) ? Visibility.Visible : Visibility.Collapsed;
-                        bdrPbtCash.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.PBTCash) ? Visibility.Visible : Visibility.Collapsed;
-                        bdrFO.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.Frozen) ? Visibility.Visible : Visibility.Collapsed;
+                        
+                        // validates and updates the ctrl visibility
+                        this.ValidateAndUpdateValidCtrlVisibility(PlayerID);
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())
@@ -3061,6 +3060,28 @@ namespace ATI.Loyalty.Lite.Client.UserControls
 
                 ClientManager.logEvent(LogLevel.ERROR, "Error in DashBoardLoading function in uctlHome :" + ex.ToString());
             }
+        }
+
+        /// <summary>
+        ///  Validates and updates the ctrl visibility
+        /// </summary>
+        /// <param name="playerID">The player identifier</param>
+        private void ValidateAndUpdateValidCtrlVisibility(long playerID)
+        {
+            var playerFlags = ClientManager.GetPlayerExternalFlags(playerID);
+            
+            bdrWallet.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Wallet.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrPbtCash.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.PBTCash.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
+            bdrFO.Visibility = !playerFlags.IsNullOrEmpty()
+                                    && playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(),
+                                                                    StringComparison.InvariantCultureIgnoreCase))
+                                    ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>

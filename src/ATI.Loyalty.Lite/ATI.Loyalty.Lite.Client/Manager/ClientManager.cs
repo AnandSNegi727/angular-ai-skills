@@ -1920,7 +1920,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             try
             {
                 var ds = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
-                if (ds.HasData(0))
+                if (ds != null && ds.HasData(0))
                 {
                     lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
                 }
@@ -9237,25 +9237,22 @@ namespace ATI.Loyalty.Lite.Client.Manager
         }
 
         /// <summary>
-        /// Determines whether passed player contains the passed flag type.
+        /// Gets the player external flags.
         /// </summary>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="flagType">The player flag type identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if player contains [the specified player flag type identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType)
+        /// <param name="playerId">The player identifier.</param>
+        /// <returns>List of player flags</returns>
+        public List<string> GetPlayerExternalFlags(long playerId)
         {
-            bool result = false;
+            var playerFlags = new List<string>();
             try
             {
-                result = ATILoyaltyLiteService.GetPlayer_ValidatePlayerFlagType(playerID, flagType);
+                playerFlags = ATILoyaltyLiteService.GetPlayerExternalFlags(playerId);
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_ValidatePlayerFlagType :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayerExternalFlags :: " + ex.ToString());
             }
-            return result;
+            return playerFlags;
         }
 
         /// <summary>
