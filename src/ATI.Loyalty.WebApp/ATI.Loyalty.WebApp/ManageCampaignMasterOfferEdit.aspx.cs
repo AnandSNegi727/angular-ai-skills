@@ -1024,6 +1024,12 @@ namespace ATI.Loyalty.WebApp
 
 				string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
 
+				if (privateCount.HasValue && ddlOfferType.SelectedItem.Text.Equals("Bonusing"))
+				{
+					mess = string.Format(Localize("PRIVATE_OFFERWITHBONUSINGTYPE_VALIDATION_MESSAGE"), offerName);
+					return false;
+				}
+
 				if (privateCount.HasValue && privateCount.Value > 0 && selectionList.Split(',').Where(x => x.ToString() == Localize("SELECTED")).Count() == privateCount.Value && _objGroupPermission.MANAGEPRIVATEOFFER)
 				{
 					continue;
@@ -2554,7 +2560,7 @@ namespace ATI.Loyalty.WebApp
 						DateTime endDateTime = DateTime.Parse(dteEnd + ' ' + timeEnd, CultureInfo.InvariantCulture, DateTimeStyles.None);
 						objOffer.AvailableEndDateTime = endDateTime;
 					}
-					objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool?);
+					objOffer.IsPrivate = chkPrivate.Checked ? true : default(bool);
 					this.UpdateWeekDaySelection(objOffer);
 					objOffer.Printable = chkPrintable.Checked ? true : default(bool?);
 					objOffer.AllowPartialRedemption = chkPartialRedemptions.Checked ? true : default(bool?);
