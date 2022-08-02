@@ -2870,8 +2870,9 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                             bdrInHouse.Visibility = Visibility.Collapsed;
                         }
 
-                        bdrWallet.Visibility = ClientManager.GetPlayer_WalletAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
-                        bdrPbtCash.Visibility = ClientManager.GetPlayer_PBTCashAccountInfo(PlayerID) ? Visibility.Visible : Visibility.Collapsed;
+                        bdrWallet.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.Wallet) ? Visibility.Visible : Visibility.Collapsed;
+                        bdrPbtCash.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.PBTCash) ? Visibility.Visible : Visibility.Collapsed;
+                        bdrFO.Visibility = ClientManager.GetPlayer_ValidatePlayerFlagType(PlayerID, PlayerFlagType.Frozen) ? Visibility.Visible : Visibility.Collapsed;
 
                         List<Ati.Buckets.Models.BO.BalanceExpiration> lstBalanceExpiration = ClientManager.GetPlayerBucketExceptions(PlayerID);
                         if (lstBalanceExpiration != null && lstBalanceExpiration.Any())
@@ -3895,6 +3896,16 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private void PC_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             Show_UserControl(UIHelper.PBTCashPopup);
+        }
+
+        /// <summary>
+        /// Handles the MouseLeftButtonUp event of the FO control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="MouseButtonEventArgs" /> instance containing the event data.</param>
+        private void FO_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Show_UserControl(UIHelper.FOPopUp);
         }
     }
 }

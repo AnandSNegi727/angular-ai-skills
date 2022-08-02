@@ -56,7 +56,7 @@
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyBuckets" HeaderText="Bucket" />
+                                        <asp:BoundField DataField="PropertyBuckets" HeaderText="Bucket Details" />
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>

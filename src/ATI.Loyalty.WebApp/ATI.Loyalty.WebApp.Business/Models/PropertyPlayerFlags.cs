@@ -23,7 +23,10 @@ namespace ATI.Loyalty.WebApp.Business.Models
                 var buckets = string.Empty;
                 try
                 {
-                    buckets = JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value").ToString();
+                    if (string.IsNullOrEmpty(this.PlayerFlagJson))
+                    {
+                        buckets = JArray.Parse(this.PlayerFlagJson)?.FirstOrDefault()?.SelectToken("Value").ToString();
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -31,7 +34,7 @@ namespace ATI.Loyalty.WebApp.Business.Models
                     buckets = string.Empty;
                 }
                 
-                return buckets;
+                return buckets ?? string.Empty;
             }
         }
     }

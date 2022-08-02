@@ -1913,20 +1913,24 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// </summary>
         /// <param name="playerId">Passed in player ID of which we need to retrive list of related properties</param>
         /// <param name="playerFlagTypeName">Passed in player flag type for which we need the list of properties</param>
-        /// <returns>list of properties related to the passed in player</returns>
-        public static List<PropertyDetail> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
+        /// <returns>Dataset of properties related to the passed in player and flag type name</returns>
+        public static List<PropertyPlayerFlags> GetAllPlayerRelatedProperties(long playerID, string playerFlagTypeName)
         {
-            List<PropertyDetail> PropertyList = new List<PropertyDetail>();
+            var lstPropertyPlayerFlagInfo = new List<PropertyPlayerFlags>();
             try
             {
-                PropertyList = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                var ds = ATILoyaltyLiteService.GetAllPlayerRelatedProperties(playerID, playerFlagTypeName);
+                if (ds.HasData(0))
+                {
+                    lstPropertyPlayerFlagInfo = ConversionHelper.ConvertDataTableToList<PropertyPlayerFlags>(ds.Tables[0]);
+                }
                 logEvent(LogLevel.INFO, "Client Manager getPropertyList execution successful.");
             }
             catch (Exception ex)
             {
                 logEvent(LogLevel.ERROR, "Error in Client Manager getPropertyList :: " + ex.ToString());
             }
-            return PropertyList;
+            return lstPropertyPlayerFlagInfo;
         }
 
         /// <summary>
@@ -9233,43 +9237,23 @@ namespace ATI.Loyalty.Lite.Client.Manager
         }
 
         /// <summary>
-        /// Determines whether [Get Player Wallet Account Info] [the specified player identifier].
+        /// Determines whether passed player contains the passed flag type.
         /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
+        /// <param name="playerID">The player identifier.</param>
+        /// <param name="flagType">The player flag type identifier.</param>
         /// <returns>
-        ///   <c>true</c> if [Get Player Wallet Account Info] [the specified player identifier]; otherwise, <c>false</c>.
+        ///   <c>true</c> if player contains [the specified player flag type identifier]; otherwise, <c>false</c>.
         /// </returns>
-        public bool GetPlayer_WalletAccountInfo(long playerID)
+        public bool GetPlayer_ValidatePlayerFlagType(long playerID, PlayerFlagType flagType)
         {
             bool result = false;
             try
             {
-                result = ATILoyaltyLiteService.GetPlayer_WalletAccountInfo(playerID);
+                result = ATILoyaltyLiteService.GetPlayer_ValidatePlayerFlagType(playerID, flagType);
             }
             catch (Exception ex)
             {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_WalletAccountInfo :: " + ex.ToString());
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Determines whether [Get Player PBTCash Account Info] [the specified player identifier].
-        /// </summary>
-        /// <param name="PlayerID">The player identifier.</param>
-        /// <returns>
-        ///   <c>true</c> if [Get Player PBTCash Account Info] [the specified player identifier]; otherwise, <c>false</c>.
-        /// </returns>
-        public bool GetPlayer_PBTCashAccountInfo(long playerID)
-        {
-            bool result = false;
-            try
-            {
-                result = ATILoyaltyLiteService.GetPlayer_PBTCashAccountInfo(playerID);
-            }
-            catch (Exception ex)
-            {
-                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_PBTCashAccountInfo :: " + ex.ToString());
+                logEvent(LogLevel.ERROR, "Error in Client Manager GetPlayer_ValidatePlayerFlagType :: " + ex.ToString());
             }
             return result;
         }
