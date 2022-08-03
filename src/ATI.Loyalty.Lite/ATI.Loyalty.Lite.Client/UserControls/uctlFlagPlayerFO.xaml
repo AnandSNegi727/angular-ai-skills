@@ -43,7 +43,7 @@
                                      AutoGenerateColumns="False" 
                                      ColumnWidth="*" 
                                      Width="370" 
-                                     Height="200">
+                                     MaxHeight="200">
                             <ig:XamGrid.Columns>
                                 <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center" MaximumWidth="110">
                                     <ig:TemplateColumn.ItemTemplate>

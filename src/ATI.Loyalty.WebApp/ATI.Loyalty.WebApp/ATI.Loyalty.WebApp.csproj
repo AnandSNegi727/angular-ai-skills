@@ -534,6 +534,7 @@
     <Content Include="AdministrationTransport.aspx" />
     <Content Include="Agreements.aspx" />
     <Content Include="App_LocalResources\BrowseFile.aspx.resx" />
+    <Content Include="App_LocalResources\crFlagPopUp.aspx.resx" />
     <EmbeddedResource Include="App_LocalResources\Error.aspx.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
@@ -8526,6 +8527,8 @@
     <Content Include="App_LocalResources\ucTripHisotryUserSelectGraph.ascx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="App_LocalResources\FoFlagPopUp.aspx.resx" />
+    <Content Include="App_LocalResources\pcFlagPopUp.aspx.resx" />
     <EmbeddedResource Include="Resources\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>

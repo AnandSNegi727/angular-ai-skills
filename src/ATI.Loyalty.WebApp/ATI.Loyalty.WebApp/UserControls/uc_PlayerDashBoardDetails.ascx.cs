@@ -3587,7 +3587,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string popupHeight = "386px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
@@ -3599,7 +3599,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             string popupHeight = "337px";
 
             StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            jsScriptBuilder.Append($"showModelPopupCustom('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','sm-md','{popupHeight}')");
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }

@@ -64,14 +64,5 @@ namespace ATI.Loyalty.WebApp
                 _propertyID = Convert.ToInt64(Session["DefaultProp"]);
             }
         }
-
-        protected void grdProperties_RowDataBound(object sender, EventArgs e)
-        {
-            var gridEvent = e as GridViewRowEventArgs;
-            if (gridEvent != null && gridEvent.Row.RowType == DataControlRowType.DataRow)
-            {
-                gridEvent.Row.Cells[1].ToolTip = gridEvent.Row.Cells[1].Text;
-            }
-        }
     }
 }

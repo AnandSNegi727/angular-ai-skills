@@ -21,49 +21,130 @@
         </Grid.ColumnDefinitions>
 
 
-        <Border x:Name="DialogPanel" Width="450" Height="400" VerticalAlignment="Top" BorderThickness="1,1,1,1" BorderBrush="Black" Background="#FFD0D0D0" Grid.Column="1" Margin="20,37,30,0" Grid.RowSpan="3">
+        <Border x:Name="DialogPanel" 
+                Width="216" 
+                Height="420" 
+                VerticalAlignment="Top" 
+                BorderThickness="1,1,1,1" 
+                BorderBrush="Black" 
+                Background="#FFD0D0D0" 
+                Grid.Column="1" 
+                Margin="20,37,30,0" 
+                Grid.RowSpan="3">
 
             <StackPanel>
-                <Grid  Height="43" >
-                    <StackPanel>
+                <Grid  Height="418" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="34*"></RowDefinition>
+                        <RowDefinition Height="49*"></RowDefinition>
+                        <RowDefinition Height="219*"></RowDefinition>
+                        <RowDefinition Height="55*"></RowDefinition>
+                        <RowDefinition Height="41*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel  Margin="0,0,0,10" Grid.ColumnSpan="3" Grid.Row="0">
                         <Grid Background="{DynamicResource TitleBackGroundColor}">
                             <TextBlock x:Name="DialogTitleLabel" Margin="5,0,0,0" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="White"><Run Text="CREDIT"/></TextBlock>
                             <Button x:Name="CloseButton" Margin="0,2,5,2" HorizontalAlignment="Right"  Click="CloseButton_Click"  Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
                         </Grid>
                     </StackPanel>
-                    <Canvas Margin="10,10,-10,-10">
-                        <Label Name="lblCR3"  Content=" Credit" Canvas.Left="67" Canvas.Top="29" Visibility="Collapsed" FontWeight="Bold" FontSize="14" Height="40" />
-                        <TextBlock x:Name="txtBlockOpenContactInfo" FontWeight="Bold" Canvas.Top="29" Padding="7" VerticalAlignment="Center" FontSize="16" Text="Cr" Visibility="Collapsed"  Cursor="Hand"   Foreground="White"   Height="40" Width="40" RenderTransformOrigin="-0.085,2.392"  Background="#7B1FA2"  TextAlignment="Center" />
 
-                        <ig:XamGrid  Background="GhostWhite" 
-                                     x:Name="PropertiesxamGrid" 
-                                     Margin="0,0,0,0"  
-                                     Canvas.Top="90" 
-                                     HorizontalAlignment="Left"
-                                     VerticalAlignment="Top" 
-                                     AutoGenerateColumns="False" 
-                                     ColumnWidth="*" 
-                                     Width="200" 
-                                     Height="200">
-                            <ig:XamGrid.Columns>
-                                <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
-                                    <ig:TemplateColumn.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding PropertyName}"></TextBlock>
-                                        </DataTemplate>
-                                    </ig:TemplateColumn.ItemTemplate>
-                                </ig:TemplateColumn>
-                            </ig:XamGrid.Columns>
-                            <ig:XamGrid.SortingSettings>
-                                <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
-                            </ig:XamGrid.SortingSettings>
-                        </ig:XamGrid>
-                        <Label Name="lblMessage" Visibility="Collapsed" Canvas.Left="0" Canvas.Top="289" FontSize="14" Height="74" Width="463" />
-                        <Button Name="Editbutton" Click="Editbutton_Click" Canvas.Left="367" Canvas.Top="310"  Content="Edit" Background="{DynamicResource TitleBackGroundColor}" Foreground="Gray" Margin="0 0 10 0" Height="25" Width="60" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
-                    </Canvas>
-                    <Canvas Background="#404040" Margin="0,363,0,-356" Height="35">
-                        <Button Content="OK" Name="btnCancel" Width="75" Canvas.Left="367" Canvas.Top="3" Style="{StaticResource OKButtonStyle}" Click="btnCancel_Click"/>
-                    </Canvas>
+                    <StackPanel
+                          Grid.Row="1"
+                          Grid.Column="0"
+                          Grid.ColumnSpan="1">
+                        <TextBlock
+                               x:Name="txtBlockOpenContactInfo"
+                               FontWeight="Bold" 
+                               Margin="0,5,0,0"
+                               Padding="7" 
+                               VerticalAlignment="Center" 
+                               FontSize="16" 
+                               Text="Cr" 
+                               Cursor="Hand"   
+                               Foreground="White"   
+                               Height="40" Width="40" 
+                               RenderTransformOrigin="-0.085,2.392"  
+                               Background="#7B1FA2"  
+                               TextAlignment="Center"/>
+                    </StackPanel>
+                    <ig:XamGrid  
+                                Background="GhostWhite" 
+                                x:Name="PropertiesxamGrid"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" 
+                                AutoGenerateColumns="False" 
+                                ColumnWidth="*" 
+                                Width="195" 
+                                MaxHeight="220" 
+                                Grid.Row="2" 
+                                Grid.Column="0" 
+                                Grid.ColumnSpan="3">
+                        <ig:XamGrid.Columns>
+                            <ig:TemplateColumn Key="PropertyName" HeaderText="Property" IsReadOnly="True" HeaderTextHorizontalAlignment="Center">
+                                <ig:TemplateColumn.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PropertyName}"></TextBlock>
+                                    </DataTemplate>
+                                </ig:TemplateColumn.ItemTemplate>
+                            </ig:TemplateColumn>
+                        </ig:XamGrid.Columns>
+                        <ig:XamGrid.SortingSettings>
+                            <ig:SortingSettings AllowSorting="True" ShowSortIndicator="True" />
+                        </ig:XamGrid.SortingSettings>
+                    </ig:XamGrid>
+                    <Grid
+                        Margin="1,1,1,1"
+                        Grid.Row="3" 
+                        Grid.Column="0" 
+                        Grid.ColumnSpan="3">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="65"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock 
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Visibility="Collapsed" 
+                            FontSize="14" 
+                            Height="74" 
+                            Width="463" 
+                            Name="lblMessage" 
+                            TextWrapping="WrapWithOverflow"/>
+
+                        <Button 
+                            Grid.Column="2"
+                            Name="Editbutton" 
+                            Click="Editbutton_Click" 
+                            Content="Edit" 
+                            Background="{DynamicResource TitleBackGroundColor}" 
+                            Foreground="Gray" 
+                            Margin="0,0,4,14" 
+                            Height="25" 
+                            Width="60" 
+                            HorizontalAlignment="Right" 
+                            VerticalAlignment="Bottom"/>
+                    </Grid>
+
+                    <Grid Grid.Row="4" 
+                          Grid.ColumnSpan="3" 
+                          Background="#404040">
+                        <Button Content="OK" 
+                                Name="btnCancel" 
+                                Width="75"
+                                Margin="133,6,0,5"
+                                Style="{StaticResource OKButtonStyle}" 
+                                Click="btnCancel_Click"/>
+                    </Grid>
                 </Grid>
 
             </StackPanel>

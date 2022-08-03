@@ -50,15 +50,28 @@
                                 <asp:GridView runat="server" ID="grdProperties" AutoGenerateColumns="False" CellSpacing="5"
                                     ShowHeader="true" GridLines="None" Width="100%" CssClass="table table-head-fixed text-nowrap" class="table table-head-fixed text-nowrap"
                                     AllowPaging="False" PageSize="22" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
-                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding" OnRowDataBound="grdProperties_RowDataBound">
+                                    ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Property" />
+                                        <asp:BoundField DataField="PropertyName" HeaderText="<%$Resources:PropertyText %>" />
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyBuckets" HeaderText="Bucket Details"/>
+                                        <asp:TemplateField>
+                                                    <HeaderTemplate>
+                                                        <div class="row">
+                                                            <div class="col text-center">
+                                                               <span><%=Localize("BucketDetailsText") %></span>
+                                                            </div>
+                                                        </div>
+                                                    </HeaderTemplate>
+                                        <ItemTemplate>
+                                            <asp:Label ID="Label1" runat="server" CssClass="bdrClrTransparent rowPadding" 
+                                                ToolTip='<%# Eval("PropertyBuckets") %>'
+                                                Text='<%# Eval("PropertyBuckets") %>'>
+                                            </asp:Label>
+                                        </ItemTemplate>
+                                        </asp:TemplateField>
                                     </Columns>
-                                    <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>
                             </div>
                         </div>

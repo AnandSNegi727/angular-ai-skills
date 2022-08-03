@@ -62,7 +62,7 @@
                                     AllowPaging="False" PageSize="10" PagerSettings-Visible="False" ShowHeaderWhenEmpty="True" 
                                     ShowFooter="False" HeaderStyle-HorizontalAlign="Center" HeaderStyle-CssClass="rowHeaderPadding">
                                     <Columns>
-                                        <asp:BoundField DataField="PropertyName" HeaderText="Property" />
+                                        <asp:BoundField DataField="PropertyName" HeaderText="<%$Resources:PropertyText %>" />
                                     </Columns>
                                     <RowStyle CssClass="bdrClrTransparent rowPadding"/>
                                 </asp:GridView>

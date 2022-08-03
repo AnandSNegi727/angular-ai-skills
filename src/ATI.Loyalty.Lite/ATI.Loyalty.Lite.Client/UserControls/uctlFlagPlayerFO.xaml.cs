@@ -39,6 +39,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 var lstPropertyPlayerFlagInfo = ClientManager.GetAllPlayerRelatedProperties(playerID,
                                                                            PlayerFlagType.Frozen.GetDescription());
                 PropertiesxamGrid.ItemsSource = lstPropertyPlayerFlagInfo;
+                PropertiesxamGrid.Height = 29 + lstPropertyPlayerFlagInfo.Count * 26;
             }
             catch (Exception ex)
             {
@@ -66,12 +67,6 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 ClientManager.logEvent(LogLevel.ERROR, "Error in  uctlFlafIncompleteProfilePopUp CloseButton_Click -->" + ex.Message);
             }
-        }
-
-        private void Editbutton_Click(object sender, RoutedEventArgs e)
-        {
-            ClientManager.EnrollmentMode = "edit";
-            UIHelper.RemoveAndLoadComponent(this.Parent, UIHelper.EnrollPlayer);
         }
     }
 }

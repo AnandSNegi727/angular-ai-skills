@@ -744,6 +744,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.HtmlControls.HtmlIframe ifModalContent;
 
         /// <summary>
+        /// ifModalContent2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlIframe ifModalContent2;
+
+        /// <summary>
         /// ifAuthModalContent control.
         /// </summary>
         /// <remarks>
