@@ -171,6 +171,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string RatingDataField = "RatingTypeName";
         public const string RatingValueField = "RatingTypeID";
         public const string TYPE = "Type";
+        public const string DataPointName = "DataPointName";
 
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 550;
