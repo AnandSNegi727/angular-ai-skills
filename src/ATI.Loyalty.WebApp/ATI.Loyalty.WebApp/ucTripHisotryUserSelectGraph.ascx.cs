@@ -844,7 +844,7 @@ namespace ATI.Loyalty.WebApp
                     properties.Add(property);
                 }
             }
-            
+
             //Remove universal property from property to display.
             properties.RemoveAll(p => p.PropertyId == AppConstants.UniversalPropertyId);
 
@@ -1091,7 +1091,7 @@ namespace ATI.Loyalty.WebApp
 
         private string GetFormatedDateTime(DateTimeOffset? dateTime)
         {
-            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : "-";
+            return dateTime != null && dateTime.HasValue ? dateTime.Value.Date.ToString(DateFormat) : String.Empty;
         }
 
         private string GetContent(string currencySymbol, string amountText, bool isRatingBreakDown = false)
