@@ -41,7 +41,6 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <%--With Dummy Data--%>
 
         <div class="row">
             <div class="col-12 col-md-12 col-sm-12">
@@ -53,9 +52,6 @@
                                         <div class="IncompleteBox">
                                             Cr
                                         </div>
-                                    </div>
-                                    <div class="col-8 col-md-8">
-                                        <span>Credit</span>
                                     </div>
                           </div>
 
@@ -74,8 +70,8 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-12 col-md-12 text-center">
-                                <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                            <div class="col-12 col-md-12 text-center" style="overflow-wrap: break-word;">
+                                <asp:Label ID="lblMessage" runat="server" ></asp:Label>
                             </div>
                         </div>
                     </div>

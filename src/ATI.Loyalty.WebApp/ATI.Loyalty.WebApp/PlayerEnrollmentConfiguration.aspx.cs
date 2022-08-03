@@ -1,16 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Web.Services;
 using System.Web.Script.Services;
-using Entity;
-using BUSINESS.Manager;
+using System.Web.Services;
+using System.Web.UI.WebControls;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Player_Enrollment_Configuration;
+using BUSINESS.Manager;
+using Entity;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -18,6 +17,10 @@ namespace ATI.Loyalty.WebApp
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session[GlobalConstants.USERSESSIONDATA] == null)
+            {
+                Response.Redirect("Login.aspx");
+            }
             if (!IsPostBack)
             {
                 divEnrollmentTypeControl.Visible = true;
