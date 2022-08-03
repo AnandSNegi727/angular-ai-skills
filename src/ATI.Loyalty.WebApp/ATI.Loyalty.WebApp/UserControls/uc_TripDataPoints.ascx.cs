@@ -22,13 +22,21 @@ namespace ATI.Loyalty.WebApp
 
         public long SessionUserId { get; set; }        
 
-        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; } 
+        public List<TripDataPointUserAttributeMapping> TripDataPointUserAttributeMappings { get; set; }
+
+        public bool IsDisplayMaxDataPointLabel { get; set; } = true;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!Page.IsPostBack)
             {
                 BindTripDataPoints();
+
+                if (TripDataPointType != GlobalConstants.TRIPSUMMARYVIEWIDENTIFIER)
+                {
+                    IsDisplayMaxDataPointLabel = false;
+                }
+                spnMaxAllowed.Visible = IsDisplayMaxDataPointLabel;
             }            
         }
 
