@@ -456,11 +456,15 @@ namespace ATI.Loyalty.WebApp.Business
                 foreach (PlayerInfo objPlayerInfo in lstObjPlayerInfo)
                 {
                     var playerFlags = GetPlayerFlagTypes(objPlayerInfo.PlayerId);
+                    
+                    if (playerFlags.IsNullOrEmpty())
+                    {
+                        break;
+                    }
 
-                    objPlayerInfo.IsCredit = !playerFlags.IsNullOrEmpty() 
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
-                    objPlayerInfo.IsLimited = !playerFlags.IsNullOrEmpty() 
-                        && playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsCredit = playerFlags.Any(x => x.Equals(PlayerFlagType.Credit.GetDescription(),StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsLimited = playerFlags.Any(x => x.Equals(PlayerFlagType.CreditLimited.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
+                    objPlayerInfo.IsFrozenOasis = playerFlags.Any(x => x.Equals(PlayerFlagType.Frozen.GetDescription(), StringComparison.InvariantCultureIgnoreCase));
                 }
             }
             catch (Exception ex)
