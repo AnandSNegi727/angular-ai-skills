@@ -35,9 +35,16 @@
 
     $(document).ready(function () {
         RenderMultiSelectDropDownRating();
+        RenderMultiSelectDropDownProperty();
+
+        SetMultiselectDropdown();
+
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_endRequest(function () {
             RenderMultiSelectDropDownRating();
+            RenderMultiSelectDropDownProperty();
+
+            SetMultiselectDropdown();
         });
 
         $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
@@ -55,6 +62,22 @@
             nonSelectedText: '----Select Rating Type----',
             nSelectedText: 'selected',
             allSelectedText: 'All Rating Types',
+            selectAllText: 'Select all'
+        });
+    }
+
+    function RenderMultiSelectDropDownProperty() {
+
+        $('#<%=ddlProperty.ClientID%>').multiselect({
+            buttonClass: 'form-control form-control-sm text-left',
+            buttonWidth: '100%',
+            maxHeight: 300,
+            numberDisplayed: 1,
+            includeSelectAllOption: true,
+            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
+            nonSelectedText: '----Select Property----',
+            nSelectedText: 'selected',
+            allSelectedText: 'All Properties',
             selectAllText: 'Select all'
         });
     }
@@ -301,33 +324,6 @@
         $('.calendar').hide();
     }
 
-    function RenderMultiSelectDropDownProperty() {
-
-        $('#<%=ddlProperty.ClientID%>').multiselect({
-            buttonClass: 'form-control form-control-sm text-left',
-            buttonWidth: '100%',
-            maxHeight: 300,
-            numberDisplayed: 1,
-            includeSelectAllOption: true,
-            enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/
-            nonSelectedText: '----Select Property----',
-            nSelectedText: 'selected',
-            allSelectedText: 'All Properties',
-            selectAllText: 'Select all'
-        });
-    }
-
-    $(document).ready(function () {
-        RenderMultiSelectDropDownProperty();
-        SetMultiselectDropdown();
-        $("#<%=ddlProperty.ClientID%>").multiselect('updateButtonText');
-
-        var prm = Sys.WebForms.PageRequestManager.getInstance();
-        prm.add_endRequest(function () {
-            SetMultiselectDropdown();
-            RenderMultiSelectDropDownProperty();
-        });
-    });
 
     function MakeStaticHeader(gridId, height, width, headerHeight, isFooter) {
         //alert(headerHeight);
@@ -446,5 +442,11 @@
     function goToTripRating(tripNumber) {
         $('#hdnSelectedTripNumber').val(tripNumber);
         $('#lnkBtnTripNumber')[0].click();
+    }
+
+
+    function btnTripHistorySearch() {
+
+        $('#btnTripHistorySearch')[0].click();
     }
 </script>

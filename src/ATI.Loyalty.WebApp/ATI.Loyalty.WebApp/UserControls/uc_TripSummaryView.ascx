@@ -28,10 +28,10 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/            
-            nonSelectedText: '----Select Property----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Properties',
-            selectAllText: 'Select All'
+            nonSelectedText: '<%= Localize("SEARCH_PROPERTY") %>', //'----Select Property----',
+            nSelectedText: '<%= Localize("SELECTED") %>',
+            allSelectedText: '<%= Localize("ALL_PROPERITES") %>',
+            selectAllText: '<%= Localize("SELECT_ALL") %>'
         });
 
         $('#<%=lstRatingType.ClientID%>').multiselect({
@@ -41,10 +41,10 @@
             numberDisplayed: 1,
             includeSelectAllOption: true,
             enableCaseInsensitiveFiltering: true, /*Searchable dropdown property*/            
-            nonSelectedText: '----Select Rating----',
-            nSelectedText: 'Selected',
-            allSelectedText: 'All Rating',
-            selectAllText: 'Select All'
+            nonSelectedText: '<%= Localize("SELECT_RATING") %>',
+            nSelectedText: '<%= Localize("SELECTED") %>',
+            allSelectedText: '<%= Localize("ALL_RATING") %>',
+            selectAllText: '<%= Localize("SELECT_ALL") %>'
         });
 
     }
@@ -119,7 +119,7 @@
                         </div>
 
                         <div class="col-1 col-md-1 pt-3 mt-1">
-                            <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="Search" Width="100px" OnClientClick="ShowWaitAnimation();" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
+                            <asp:LinkButton runat="server" ID="btnTripSummarySearch" Text="<%$Resources:SEARCH %>" Width="100px" OnClientClick="ShowWaitAnimation();" CssClass="btn btn-sm btn-info" OnClick="btnTripSummarySearch_Click"></asp:LinkButton>
                         </div>
                         <div class="col-2 col-md-2 p-3" style="display: none;">
                             <div class="btn-group btn-group-sm ml-5">
