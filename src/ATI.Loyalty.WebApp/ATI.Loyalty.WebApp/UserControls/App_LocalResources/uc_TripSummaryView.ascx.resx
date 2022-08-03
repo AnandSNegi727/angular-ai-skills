@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ALL_PROPERITES" xml:space="preserve">
+    <value>All Properties</value>
+  </data>
+  <data name="ALL_RATING" xml:space="preserve">
+    <value>All Rating</value>
+  </data>
   <data name="CANCEL" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -158,6 +164,21 @@
   </data>
   <data name="SAVE_SEARCH_SETTINGS" xml:space="preserve">
     <value>Save Search Settings</value>
+  </data>
+  <data name="SEARCH" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SEARCH_PROPERTY" xml:space="preserve">
+    <value>----Select Property----</value>
+  </data>
+  <data name="SELECTED" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="SELECT_ALL" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="SELECT_RATING" xml:space="preserve">
+    <value>----Select Rating----</value>
   </data>
   <data name="TRIP_DATA" xml:space="preserve">
     <value>Trip Data</value>
