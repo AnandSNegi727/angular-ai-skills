@@ -28,13 +28,7 @@ namespace BUSINESS.Manager
 
         public long UpdateTerminal(Terminal terminal)
         {
-            var result = TerminalOfferDAL.UpdateTerminal(terminal);
-            if (result > 0)
-            {
-                result = terminal.TerminalID;
-            }
-
-            return result;
+            return TerminalOfferDAL.UpdateTerminal(terminal);
         }
 
         public long DeleteTerminal(Terminal terminal)
