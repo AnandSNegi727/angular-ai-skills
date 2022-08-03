@@ -1027,7 +1027,7 @@ namespace ATI.Loyalty.WebApp
 				string offerName = list.Where(x => x.OfferID == Convert.ToInt64(off.Split(',')[0])).FirstOrDefault()?.OfferName;
 
 				if (privateCount.HasValue && ddlOfferType.SelectedItem.Text.Equals("BONUSING", StringComparison.InvariantCultureIgnoreCase) ||
-					(ddlOfferType.SelectedIndex == 0)
+					ddlOfferType.SelectedIndex == 0
 					&& offerTypeName.Equals("BONUSING", StringComparison.InvariantCultureIgnoreCase) && chkPrivate.Checked)
 				{
 					mess = string.Format(Localize("BONUSING_CANNOT_PRIVATE"));
