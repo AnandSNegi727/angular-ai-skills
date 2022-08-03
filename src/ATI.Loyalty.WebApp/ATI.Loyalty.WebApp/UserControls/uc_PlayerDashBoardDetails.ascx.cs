@@ -537,7 +537,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 dvTripHistoryGraphHeader.Visible = true;
             }
 
-            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;            
+            dvTripSummaryView.Visible = objGroupPermission.VIEWTRIPSUMMARY;
 
             lnkPlayerTripHistory.Visible = false;
             if (objGroupPermission.VIEWTRIPSTAB)
@@ -783,7 +783,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     DataTable res = new DataTable();
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus start");
-                    
+
                     res = GetPlayerArchivalStatus(_intplayerID);
 
                     LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerArchivalStatus end");
@@ -1333,7 +1333,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             #endregion                     
         }
-       
+
         protected DataTable GetPlayerArchivalStatus(long playerId)
         {
             PlayerArchivalStatusDAL objPlayerArchivalStatus = new PlayerArchivalStatusDAL(new LoggingManagerWrapper());
@@ -2836,7 +2836,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 if (index == 0)
                 {
-                    pnlPlayerInfo.Visible = true;                   
+                    pnlPlayerInfo.Visible = true;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = true;
@@ -2847,17 +2847,17 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 1)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
                     lbLinkedPlayer.Visible = false;
                     pnlAchieverInfo.Visible = false;
                     pnlVoidAchiever.Visible = false;
-                }                
+                }
                 else if (index == 3)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = true;
                     tbAchieverInfo.Visible = false;
                     LblShowLinks.Visible = false;
@@ -2868,7 +2868,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
                 else if (index == 4)
                 {
-                    pnlPlayerInfo.Visible = false;                    
+                    pnlPlayerInfo.Visible = false;
                     tbPlayerImages.Visible = false;
                     tbAchieverInfo.Visible = true;
                     LblShowLinks.Visible = false;
@@ -2935,7 +2935,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     imgTier.ImageUrl = "images/" + lstPlayerTierInfo[0].TITLE + ".png";
                     var tierID = Convert.ToInt64(lstPlayerTierInfo[0].TierId);
                     imgTier.ImageUrl = LoadTierImageData(tierID);
-                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;                    
+                    imgTierLabel.Text = lstPlayerTierInfo[0].TITLE;
                 }
                 if (_printStatus)
                 {
@@ -3007,14 +3007,14 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("GetAchieverInfo", "PlayerDashBoardDetails", ex.Message);
             }
-        }        
+        }
 
         void ClubInfo()
         {
             try
             {
                 string retainTierPoints = string.Empty, retainTierDate = string.Empty, nextTierDate = string.Empty, currency = string.Empty;
-                int dataPrecision = 0;               
+                int dataPrecision = 0;
 
                 var pointBucketId = BucketViewCollection.SingleOrDefault(b => b.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.BucketInfo.FirstOrDefault().Id ?? 0;
 
@@ -3035,7 +3035,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
 
                     var crntTierID = Convert.ToInt64(DsTierProgressInfo.Tables[0].Rows[0]["TierID"]);
-                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);                  
+                    imgTierImage.ImageUrl = LoadTierImageData(crntTierID);
 
                     decimal.TryParse(DsTierProgressInfo.Tables[0].Rows[0]["TierPointBalance"].ToString(), out decimal tierPointBalance);
                     lblTierPoints.Text = GetFormatedBalance(tierPointBalance, dataPrecision, currency);
@@ -3050,10 +3050,10 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                     lblPointsToRetainTier.Text = (!string.IsNullOrEmpty(retainTierDate))
                            ? $"{retainTierPoints} by {retainTierDate}"
-                           : $"{retainTierPoints}";                                                                                                
+                           : $"{retainTierPoints}";
 
                     if (DsTierProgressInfo.Tables[0].Rows[0]["NextTierId"] != DBNull.Value)
-                    {                                                                      
+                    {
                         // string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));                        
 
                         //string.Format("{0:0,0}", Math.Round(Convert.ToDecimal(DsTierProgressInfo.Tables[0].Rows[0]["PointsRequiredforNextTier"])));
@@ -3066,15 +3066,15 @@ namespace ATI.Loyalty.WebApp.UserControls
 
                         lblPointsToEarnNextTier.Text = (!string.IsNullOrEmpty(nextTierDate))
                              ? $"{nextTierPoints} Points by {nextTierDate}"
-                             : $"{nextTierPoints} Points";                        
-                    }                    
+                             : $"{nextTierPoints} Points";
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ClubInfo", "uc_PlayerDashBoardDetails", ex.Message);
             }
-        }        
+        }
 
         void GetPlayerImage()
         {
@@ -3580,7 +3580,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchCreditInformation", "LaunchCreditInformation();", true);
-            
+
             string popupHeaderTitle = "Credit";
             string pageName = "crFlagPopUp";
             string popupHeight = "386px";
@@ -3590,7 +3590,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
         }
-        
+
         protected void btnPC_Click(object sender, EventArgs e)
         {
             string popupHeaderTitle = "PBT Cash Account";
@@ -3902,7 +3902,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 {
                     if (!isTierAndPromo)
                     {
-                        validatedBucketViews= validatedBucketViews?? ValidateBucketViews(extendedBucketViewList);
+                        validatedBucketViews = validatedBucketViews ?? ValidateBucketViews(extendedBucketViewList);
                         extendedBucketViewList = validatedBucketViews;
                     }
 
@@ -4722,7 +4722,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 spnOasisCompBucketAwards.InnerText = GetFormatedBalance(awardAmount, bucketInfo.DataPrecision, bucketInfo.CurrencySymbol);
                 if (spnOasisCompBucketAwards.InnerText.Contains("-"))
                 {
-                    spnOasisCompBucketAwards.InnerText = $"({ spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
+                    spnOasisCompBucketAwards.InnerText = $"({spnOasisCompBucketAwards.InnerText.Replace("-", string.Empty)})";
                     spnOasisCompBucketAwards.Attributes.Add("class", "float-right badge bg-danger");
                 }
 
@@ -4751,13 +4751,16 @@ namespace ATI.Loyalty.WebApp.UserControls
             else
             {
                 // getting primary point bucketview
-                if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                if (downloadablePrimaryBucketView != null)
                 {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
-                }
-                else
-                {
-                    pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    if (downloadablePrimaryBucketView.PrimaryBucketViewId == null)
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.Id);
+                    }
+                    else
+                    {
+                        pointBucketViews = BucketViewCollection.SingleOrDefault(bv => bv.Id == downloadablePrimaryBucketView.PrimaryBucketViewId);
+                    }
                 }
             }
 
@@ -4869,7 +4872,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 ErrorLoggerDAL.ErrorLog("lnkReissueCard_Click", "DashBoardPlayerInfo", ex.Message);
             }
-        }                
+        }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
